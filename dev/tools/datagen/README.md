@@ -21,11 +21,12 @@ generator changes, and commit what changed.
 |---|---|---|
 | The Forever client's DB2 tables of one exact build (`BUILD`, now 1.60.1.71139) | CSV exports of [wago.tools](https://wago.tools) (`/db2/{table}/csv?version=…`), the build's own client data. Its `robots.txt` and `/llms.txt` allow these downloads. Kept in `.cache/<build>/` (not committed) | Instance entrances, map positions, names, levels |
 | Hand-written entrances (`manual/entrances.csv`) | Single facts from public sources, at least two that agree, cited per row. Never another addon's list | Entrances the client data does not have |
-| Harvest data (`harvest/*.csv`) | Recorded in the game with `/ms harvest on` (Debug/Harvest.lua, development only), brought in with `datagen.py harvest` | Dungeon entrances (they count as checked); city services: the places city guards mark when asked for them (`directions.csv`), service NPCs talked to (`npcs.csv`, trainers with the skill they teach) and mailboxes opened (`objects.csv`); graveyards: where the game sends the ghost on dying, and spirit healers talked to as a ghost (`graveyards.csv`) |
-| wow-completionist-data (CC BY-SA 4.0) | Quest and NPC seed (#104) | Not yet |
+| Harvest data (`harvest/*.csv`) | Recorded in the game with `/ms harvest on` (Debug/Harvest.lua, development only), brought in with `datagen.py harvest` | Dungeon entrances (they count as checked); city services: the places city guards mark when asked for them (`directions.csv`), service NPCs talked to (`npcs.csv`, trainers with the skill they teach) and mailboxes opened (`objects.csv`); graveyards: where the game sends the ghost on dying, and spirit healers talked to as a ghost (`graveyards.csv`); quests: offered, accepted and handed in, with their texts, rewards, givers and enders (`quests.csv`, see `quests.py`) |
 
 Never data from other addons' databases, emulator databases or wiki scraping
-(see ARCHITECTURE.md, "Data sources").
+(see ARCHITECTURE.md, "Data sources"). wow-completionist-data (CC BY-SA 4.0)
+is not used either: it is not reliable enough for Forever (many of its points
+come from the wiki's pages of the current game version).
 
 Tables per output:
 
@@ -113,6 +114,19 @@ event, or the interaction manager's), quartermasters as vendors with the line
 under their name (`title` in `npcs.csv`). Anvils and forges have no window:
 stand next to one and type `/ms harvest here anvil` (or `forge`), which notes it in
 `objects.csv` where the player stands.
+
+## Harvesting quests
+
+With `/ms harvest on`, every quest window is recorded (Core/RecorderQuests.lua):
+offering a quest, accepting it, the turn-in windows, and the quests an NPC
+lists when talked to. `datagen.py harvest` brings them into
+`harvest/quests.csv`, one row per quest; importing again only adds what was
+missing (a field, a giver or ender, a place, an objective's text), and an
+objective's text loses the player's progress ("Boar Meat: 3/4"). Texts keep
+`$N`, `$R` and `$C` for the player's name, race and class; a text seen by
+characters of both sexes is kept twice (`other`, with `sexes`), and
+`quests.gendered()` joins them with the game's `$g` marks. No pack category is
+made from them yet.
 
 ## Outputs
 

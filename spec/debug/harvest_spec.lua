@@ -19,6 +19,9 @@ describe("Debug/Harvest.lua", function()
 		death = { ghost = false } -- release: where the game says the ghost will appear, on the continent
 		StubGlobals({
 			UnitIsGhost = function() return death.ghost end,
+			UnitSex = function() return 2 end,
+			UnitRace = function() return "Gnomo", "Gnome" end,
+			UnitClass = function() return "Mago", "MAGE" end,
 			C_DeathInfo = {
 				GetDeathReleasePosition = function(mapID)
 					local at = death.release
@@ -42,17 +45,46 @@ describe("Debug/Harvest.lua", function()
 					return { GetXY = function() return position.x, position.y end }
 				end,
 			},
-			C_GossipInfo = { GetOptions = function() return { { icon = 132052, name = "Hazme tu hogar" } } end },
+			C_GossipInfo = {
+				GetOptions = function() return { { icon = 132052, name = "Hazme tu hogar" } } end,
+				GetAvailableQuests = function() return npc.quests or {} end,
+				GetActiveQuests = function() return {} end,
+			},
 			IsInInstance = function() return instance.inside, instance.kind end,
 			GetInstanceInfo = function() return instance.name, "party", 1, "", 5, 0, false, instance.id end,
 		})
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
-		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "Core/Recorder.lua", "Debug/Harvest.lua" }) do
+		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Debug/Harvest.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
+	end)
+
+	it("keeps quests, one record per quest, and says so only when something is new", function()
+		local giver = { kind = "npc", id = 1427, spawn = "AA", name = "Harlan", map = 1453, x = 0.5, y = 0.7 }
+		ns.Harvest.Keep("quest", { id = 333, step = "offer", title = "Harlan", text = "A", who = giver })
+		ns.Harvest.Keep("quest", { id = 333, step = "offer", title = "Harlan", text = "A", who = giver })
+		assert.are.equal("A", ns.db.harvest.quests[333].text)
+		local said = 0
+		for _, line in ipairs(ChatLog) do
+			if line:find("misión «Harlan» guardada", 1, true) then
+				said = said + 1
+			end
+		end
+		assert.are.equal(1, said)
+	end)
+
+	it("keeps the quests an NPC lists in its gossip window", function()
+		ns.Harvest.SetOn(true)
+		npc.quests = { { questID = 16, title = "Dale de beber a Gerard", questLevel = 5, repeatable = true } }
+		frame:Fire("GOSSIP_SHOW")
+		local quest = ns.db.harvest.quests[16]
+		assert.are.same({ "Dale de beber a Gerard", 5, true }, { quest.title, quest.level, quest.repeatable })
+		assert.is_truthy(quest.givers["npc:4092"])
+		assert.is_truthy(ns.db.harvest.npcs[4092]) -- and the NPC's gossip, as before
+		assert.are.same({}, ReportedErrors)
 	end)
 
 	it("reads the kind and ID of a GUID", function()
