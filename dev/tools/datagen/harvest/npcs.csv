@@ -1,8 +1,16 @@
 npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
-727,esES,Montaraz de Forjaz,Alliance,Nivel 30,,,1426,0.4648,0.5224,,1795811785,1426:0.48:0.5533 1426:0.4641:0.5448 1426:0.4768:0.5609 1426:0.4768:0.5609:0677BDEEAE 1426:0.4641:0.547:3BC3A6A19D 1426:0.4652:0.5291:A80C07CDAE 1426:0.4807:0.5514:0677BDEEAE 1426:0.4643:0.5221:3BC3A6A19D 1426:0.4648:0.5224:F655C9894A
+727,esES,Montaraz de Forjaz,Alliance,Nivel 30,,,1426,0.4762,0.4562,132053:Instructor de profesión | 132053:Instructor de clase | 132053:Maestro de establos | 132053:La posada | 132053:Maestro de hermandad | 132053:Maestro de grifos | 132053:Banco,1795823436,1426:0.48:0.5533 1426:0.4641:0.5448 1426:0.4768:0.5609 1426:0.4768:0.5609:0677BDEEAE 1426:0.4641:0.547:3BC3A6A19D 1426:0.4652:0.5291:A80C07CDAE 1426:0.4807:0.5514:0677BDEEAE 1426:0.4643:0.5221:3BC3A6A19D 1426:0.4648:0.5224:F655C9894A 1426:0.4607:0.5218:1A445F3282
+1226,esES,Maxan Anvol,Alliance,Instructor de sacerdotes,,,1426,0.4729,0.5216,,1795812510,1426:0.4729:0.5216:D1AB3C7EAD
+1287,esES,Marda Weller,Alliance,Mercader de armas,,,1453,0.6399,0.686,132060:Quiero ver tus mercancías.,1795987923,1453:0.6399:0.686:F6302A0041
+1289,esES,Gunther Pozador,Alliance,Mercader de armas,,,1453,0.6399,0.686,132060:Quiero ver tus mercancías.,1795987928,1453:0.6399:0.686:0651F2EC40
+1299,esES,Lisbeth Schneider,Alliance,Sastre,,,1453,0.5811,0.6701,132060:Quiero ver tus mercancías.,1795988424,1453:0.5811:0.6701:B64828F93B
+1309,esES,Wynne Larson,Alliance,Mercader de túnicas,,,1453,0.5195,0.8368,132060:Quiero ver tus mercancías.,1795988701,1453:0.5195:0.8368:7CC451F7D5
+1691,esES,Kreg Bilmn,Alliance,Suministros generales,vendor,,1426,0.472,0.5245,,1795823303,1426:0.4719:0.5233:64C5C24A61
+1703,esES,Uthrar Threx,Alliance,Oficial de sastrería,,,1455,0.4354,0.2792,132058:Instrúyeme.,1795937319,1455:0.4354:0.2792:39D1028C09
 1976,esES,Patrulla urbana de Ventormenta,Alliance,Nivel 55,,,1453,0.5479,0.5673,,1795775059,
+2326,esES,Thamner Pol,Alliance,Médico,,,1426,0.4719,0.5256,132058:Instrúyeme.,1795823300,1426:0.472:0.5254:62F20A1645
 2460,esES,Barnum Mantopétreo,Alliance,,bank,,1455,0.3452,0.5893,,1795733173,
-2461,esES,Bailey Mantopétreo,Alliance,,bank,,1455,0.3544,0.6076,,1795717432,
+2461,esES,Bailey Mantopétreo,Alliance,Banquero,bank,,1455,0.3551,0.605,,1795823673,1455:0.3551:0.605:C57AED21BB
 2784,esES,Rey Magni Barbabronce,Alliance,,,,1455,0.3941,0.5575,,1795717553,
 2878,esES,Peria Lamenur,Alliance,Instructor de mascotas,,,1426,0.4661,0.5409,,1795811667,1426:0.4661:0.5409:D5DD2251FC
 2879,esES,Karrina Mekenda,Alliance,Instructor de mascotas,,,1453,0.6736,0.3691,,1795774864,
@@ -12,14 +20,26 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 5109,esES,Myra Tyrngaarde,Alliance,,vendor,,1455,0.2756,0.7192,,1795733143,
 5124,esES,Sognar Barbarrisco,Alliance,Vendedor de carne,vendor,,1455,0.6307,0.7159,,1795774215,
 5130,esES,Jondor Frenteacerada,Alliance,,,,1455,0.3576,0.854,132055:¿Cómo puedo formar una hermandad? | 132056:Quiero crear el blasón de una hermandad.,1795772884,
+5154,esES,Poranna Trenzanubes,Alliance,Suministros de sastrería,vendor,,1455,0.4339,0.2803,,1795937306,1455:0.4339:0.2803:5CEBF8E204
+5158,esES,Tilli Cardopelusa,Alliance,Objetos de encantamiento,vendor,,1455,0.6078,0.4429,,1795828324,1455:0.6088:0.4409:9A0CC69DAC 1455:0.6078:0.4429:9A0CC69DAC
+5159,esES,Daryl Riknussun,Alliance,Instructor de cocina,,,1455,0.603,0.3669,"132058:Necesito instrucción, Daryl.",1795937209,1455:0.6007:0.3693:4E25DAB6FE 1455:0.603:0.3669:453F38A5BB
+5160,esES,Emrul Riknussun,Alliance,Proveedor de artículos de cocina,vendor,,1455,0.5996,0.3769,,1795828797,1455:0.5996:0.3769:32A3D1B88E
+5164,esES,Grumnus Forjacero,Alliance,Artesano armero,,,1455,0.503,0.4275,,1795937241,1455:0.503:0.4275:F9B033A3A2
 5509,esES,Kathrum Manacha,Alliance,Mercader de hachas,repair vendor,,1453,0.5941,0.3395,132060:Quiero ver tus mercancías.,1795774809,
 5512,esES,Kaita Forjahonda,Alliance,Suministros de herrería,repair vendor,,1453,0.6326,0.3747,132060:Quiero ver tus mercancías.,1795774837,
 5595,esES,Guardia de Forjaz,Alliance,Nivel 55,,,1455,0.5761,0.3523,,1795774478,
 6328,esES,Dannie Chispana,Alliance,Instructor de demonios,,,1426,0.4725,0.5375,,1795802545,
 6491,esES,Ángel de la Resurrección,Neutral,Nivel 60,,,1426,0.5421,0.3903,132054:Devuélveme a la vida.,1795801082,
+8681,esES,Confecciones Eric,Alliance,Suministros de sastrería especializada,vendor,,1455,0.4318,0.2918,,1795937329,1455:0.4318:0.2918:B95E0D9F22
 8720,esES,Subastador Redmuse,Alliance,,auction,,1455,0.2444,0.7443,,1795719302,
-11145,esES,Myolor Furiahendida,Alliance,Nivel 53,,,1455,0.5143,0.4102,,1795774442,
-14991,esES,Emisario de la Liga de Arathor,Alliance,Nivel 40,,,1455,0.5826,0.8032,,1795773942,
+11065,esES,Thonys Piedrapilar,Alliance,Oficial encantador,trainer,,1455,0.6007,0.4533,132058:Instrúyeme.,1795828316,1455:0.6023:0.4487:67817CBB6F 1455:0.6007:0.4533:67817CBB6F
+11145,esES,Myolor Furiahendida,Alliance,Nivel 53,,,1455,0.5198,0.4095,,1795937236,1455:0.5198:0.4095:C0AAB148EC
+11867,esES,Woo Ping,Alliance,Maestro armero,,,1453,0.6396,0.6897,132053:¿Qué pueden enseñar otros maestros de armas? | 132058:Me gustaría aprender a utilizar armas.,1795987919,1453:0.6396:0.6897:C2DC4583C5
+14722,esES,Clavicus Knavingham,Alliance,Intendente de género de la Alianza,,,1453,0.539,0.8158,,1795988520,1453:0.539:0.8158:61C240AAC8
+14723,esES,Mistina Escudacero,Alliance,Intendente de género de la Alianza,,,1455,0.4325,0.3174,,1795940581,1455:0.4344:0.3206:0506ACFE32 1455:0.4325:0.3174:0506ACFE32
+14991,esES,Emisario de la Liga de Arathor,Alliance,Nivel 40,,,1455,0.2763,0.8713,,1795823618,1455:0.2763:0.8713:4B341877E1
+258548,esES,Ellie Petrocejas,Alliance,Recetas de sastrería,vendor,,1455,0.4354,0.2792,,1795937320,1455:0.4354:0.2792:BAF50C7857
 265813,esES,Eric Martillo Radiante,Alliance,Aventurero,,,1426,0.4667,0.5396,,1795802532,
 270581,esES,Fyrenz Vishonar,Alliance,Transfiguradora,transmog,,1453,0.4793,0.8453,4675665:Me gustaría cambiar la apariencia de mi equipamiento. | 4675720:Me gustaría desactivar la transfiguración.,1795775178,
 274781,esES,Guardia regio férreo,Alliance,,,,1455,0.4108,0.5064,,1795732758,
+277024,esES,Jalinek Tijeras,Alliance,Peluquero,,,1453,0.614,0.6518,,1795987862,1453:0.614:0.6518:5003659DBE
