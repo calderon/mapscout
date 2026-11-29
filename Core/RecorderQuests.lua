@@ -1,0 +1,523 @@
+-- MapScout recorder, quests: notices when a quest is offered, accepted or
+-- handed in, and tells it as a "quest" moment (see Core/Recorder.lua). It
+-- stores nothing, like the rest of the recorder.
+-- What fn gets: { id, step, title, locale, at, ... } with step
+--   "offer"     the quest window with Accept (QUEST_DETAIL): text, objective,
+--               money, xp, rewards, choices, spells; who (the giver); follows
+--               (the quest just handed in to that same NPC, when this one is
+--               offered right after it: its next quest)
+--   "accept"    taken into the quest log (QUEST_ACCEPTED): level, group,
+--               frequency, repeatable, tag, elite, dungeon, raid, timed,
+--               objectives ({ type, amount, text: what is asked, without the
+--               player's progress "3/8"; read again a moment later when the
+--               game had not loaded an item's name yet), text and objective
+--   "listed"    a quest an NPC offers in its gossip window or its quest
+--               greeting (several quests and no gossip), taken or not
+--               (GOSSIP_SHOW, QUEST_GREETING): title, level, frequency,
+--               repeatable; who (the giver)
+--   "active"    a quest of the player's log in one of those windows: that
+--               NPC takes it; who (the ender)
+--   "progress"  the window that asks for what the quest needs (QUEST_PROGRESS):
+--               progress text, required items, requiredMoney; who (the ender);
+--               direct when the quest is not in the player's log (an exchange
+--               the NPC asks for straight away: it gives the quest too);
+--               repeatable when it was handed in earlier this session (the
+--               game does not flag a repeatable quest as done; only kept in
+--               memory, never stored)
+--   "complete"  the window with the rewards (QUEST_COMPLETE): completion text,
+--               money, xp, rewards, choices, spells; who (the ender)
+-- who is { kind = "npc", id, spawn, name, map, x, y }, { kind = "object", id,
+-- map, x, y } or { kind = "item", id } (a quest started from a bag item: no
+-- place); nil when the game names nobody. Items are { id, count }; spells
+-- their IDs. The player's name, race and class in the texts are $N, $R, $C;
+-- some words of a text change with the character's sex ("chico"/"chica") and
+-- the game gives them already chosen, so every record says the character's
+-- sex (sex: 2 male, 3 female): the generator compares the texts seen by each
+-- to mark those words ($gchico:chica;). Nothing else about the player is told
+-- (no level, progress nor choices).
+-- What Forever's client lacks is left out (checked in the game, #231):
+-- GetRewardSpell (C_QuestInfoSystem.GetQuestRewardSpells instead),
+-- GetSuggestedGroupNum (the quest log's suggestedGroup instead),
+-- GetQuestTagInfo (C_QuestLog.GetQuestTagInfo instead) and reward currencies.
+-- The quest window keeps the last quest's rewards while it asks for items: they
+-- are read only where the window shows them (offer, complete).
+
+local _, ns = ...
+
+local Recorder = ns.Recorder
+local round = Recorder.Round
+
+Recorder.NEXT_WINDOW = 10 -- seconds after a hand-in: a quest offered by the same NPC is its next one
+Recorder.OBJECTIVES_AGAIN = 2 -- seconds: objectives read again when an item's name had not loaded
+
+-- Enum.QuestTag values that say where a quest is done
+local DUNGEON_TAGS = { [81] = true, [85] = true }
+local RAID_TAGS = { [62] = true, [88] = true, [89] = true }
+
+-- Texts: the player's name, race and class become $N, $R, $C --------------
+
+-- Whether the character that starts at byte i (UTF-8) is part of a word: a
+-- letter or digit, also an accented one; not a space nor a mark such as
+-- ¡ ¿ « » (U+0080-U+00BF) or — “ ” … (U+2000-U+206F)
+local function isWordChar(text, i)
+	local byte = text:byte(i)
+	if not byte then
+		return false
+	end
+	if byte < 128 then
+		return text:sub(i, i):match("%w") ~= nil
+	end
+	if byte == 0xC2 then
+		return false
+	end
+	local second = text:byte(i + 1)
+	return not (byte == 0xE2 and second and second >= 0x80 and second <= 0x81)
+end
+
+-- The byte where the character that ends at byte i starts
+local function charStart(text, i)
+	while i > 1 and (text:byte(i) or 0) >= 0x80 and text:byte(i) < 0xC0 do
+		i = i - 1
+	end
+	return i
+end
+
+-- word as a whole word, first letter as written or in lower case
+local function replaceWord(text, word, token)
+	if type(word) ~= "string" or word == "" then
+		return text
+	end
+	local lower = word:sub(1, 1):lower() .. word:sub(2)
+	for _, form in ipairs({ word, lower }) do
+		local out, from = {}, 1
+		while true do
+			local first, last = text:find(form, from, true)
+			if not first then
+				break
+			end
+			local before = first > 1 and isWordChar(text, charStart(text, first - 1))
+			local after = isWordChar(text, last + 1)
+			out[#out + 1] = text:sub(from, first - 1)
+			out[#out + 1] = (before or after) and form or token
+			from = last + 1
+		end
+		out[#out + 1] = text:sub(from)
+		text = table.concat(out)
+	end
+	return text
+end
+
+-- The words that name the player: { name, races..., classes... }
+function Recorder.PlayerWords()
+	local words = { N = {}, R = {}, C = {} }
+	words.N[1] = UnitName("player")
+	local race = UnitRace("player")
+	words.R[1] = race
+	local class, classFile = UnitClass("player")
+	words.C[1] = class
+	for _, names in ipairs({ _G.LOCALIZED_CLASS_NAMES_MALE, _G.LOCALIZED_CLASS_NAMES_FEMALE }) do
+		if type(names) == "table" and classFile and names[classFile] then
+			words.C[#words.C + 1] = names[classFile]
+		end
+	end
+	return words
+end
+
+-- text without the player in it (pure: words from Recorder.PlayerWords)
+function Recorder.Anonymize(text, words)
+	if type(text) ~= "string" or text == "" then
+		return nil
+	end
+	for _, token in ipairs({ "N", "R", "C" }) do
+		local list = words[token] or {}
+		-- longer words first: "Elfa de sangre" before "Elfa"
+		table.sort(list, function(a, b)
+			return #a > #b
+		end)
+		for _, word in ipairs(list) do
+			text = replaceWord(text, word, "$" .. token)
+		end
+	end
+	return text
+end
+
+-- What an objective asks for, without the player's progress: "Trozo de carne
+-- de jabalí: 3/4" and "3/4 Boar Meat" are "Trozo de carne de jabalí" and
+-- "Boar Meat"; nil when nothing is left (" : 0/8": the item's name had not
+-- loaded yet)
+function Recorder.ObjectiveText(text)
+	if type(text) ~= "string" then
+		return nil
+	end
+	text = text:gsub("%s*:?%s*%d+%s*/%s*%d+%s*$", ""):gsub("^%s*%d+%s*/%s*%d+%s+", "")
+	text = text:gsub("%s*:?%s*%(?%d+%s*%%%)?%s*$", "")
+	text = strtrim(text)
+	return text ~= "" and text or nil
+end
+
+-- Reading the game ---------------------------------------------------------
+
+local function call(fn, ...)
+	if type(fn) ~= "function" then
+		return nil
+	end
+	return fn(...)
+end
+
+-- The items of a part of the quest window ("reward", "choice", "required")
+local function windowItems(what, count)
+	local list = {}
+	for i = 1, count or 0 do
+		local _, _, amount, _, _, itemID = GetQuestItemInfo(what, i)
+		if not itemID and GetQuestItemLink then
+			local link = GetQuestItemLink(what, i)
+			itemID = link and tonumber(link:match("|Hitem:(%d+)"))
+		end
+		if itemID and itemID > 0 then
+			list[#list + 1] = { id = itemID, count = amount or 1 }
+		end
+	end
+	return #list > 0 and list or nil
+end
+
+local function rewardSpells(questID)
+	local info = C_QuestInfoSystem
+	local spells = info and call(info.GetQuestRewardSpells, questID)
+	local list = {}
+	for _, spellID in ipairs(type(spells) == "table" and spells or {}) do
+		if type(spellID) == "number" and spellID > 0 then
+			list[#list + 1] = spellID
+		end
+	end
+	return #list > 0 and list or nil
+end
+
+local function positive(value)
+	return type(value) == "number" and value > 0 and value or nil
+end
+
+-- Who the quest window is with: an NPC or an object where the player stands,
+-- or the bag item that started it
+function Recorder.QuestWho(itemID)
+	if positive(itemID) then
+		return { kind = "item", id = itemID }
+	end
+	local kind, id, spawn = Recorder.ParseGUID(UnitGUID("questnpc") or UnitGUID("npc"))
+	if not id then
+		return nil
+	end
+	local mapID, x, y = Recorder.Where()
+	local who = { id = id, map = mapID, x = mapID and round(x), y = mapID and round(y) }
+	if kind == "Creature" then
+		who.kind, who.spawn, who.name = "npc", spawn, UnitName("questnpc") or UnitName("npc")
+	elseif kind == "GameObject" then
+		who.kind = "object"
+	else
+		return nil
+	end
+	return who
+end
+
+local function guidOfWindow()
+	return UnitGUID("questnpc") or UnitGUID("npc")
+end
+
+local function base(step, questID, title)
+	local sex = UnitSex("player")
+	return { id = questID, step = step, title = title, locale = GetLocale(), sex = (sex == 2 or sex == 3) and sex or nil,
+		at = time() }
+end
+
+-- The quest just handed in, to know the next one: { id, guid, time }
+local lastTurnIn
+-- The quests handed in this session: offered or asked for again, they repeat
+local handedIn = {}
+
+function Recorder.RecordOffer(itemID)
+	local questID = GetQuestID()
+	if not positive(questID) then
+		return nil
+	end
+	local words = Recorder.PlayerWords()
+	local record = base("offer", questID, GetTitleText())
+	record.text = Recorder.Anonymize(GetQuestText(), words)
+	record.objective = Recorder.Anonymize(GetObjectiveText(), words)
+	record.money, record.xp = positive(GetRewardMoney()), positive(GetRewardXP())
+	record.rewards = windowItems("reward", GetNumQuestRewards())
+	record.choices = windowItems("choice", GetNumQuestChoices())
+	record.spells = rewardSpells(questID)
+	record.who = Recorder.QuestWho(itemID)
+	record.repeatable = handedIn[questID]
+	local guid = guidOfWindow()
+	if lastTurnIn and not lastTurnIn.pending and lastTurnIn.guid == guid and lastTurnIn.id ~= questID
+		and GetTime() - lastTurnIn.time <= Recorder.NEXT_WINDOW then
+		record.follows = lastTurnIn.id
+	end
+	return Recorder.Tell("quest", record)
+end
+
+-- The quest log's text of a quest, keeping the quest selected in the log
+local function logText(questID, index)
+	local log = C_QuestLog
+	if not (GetQuestLogQuestText and log.SetSelectedQuest) then
+		return nil
+	end
+	local old = call(log.GetSelectedQuest)
+	log.SetSelectedQuest(questID)
+	local text, objective = GetQuestLogQuestText(index)
+	log.SetSelectedQuest(old or 0)
+	return text, objective
+end
+
+-- The quest log's objectives of a quest, and whether one had no text yet
+local function objectivesOf(questID, words)
+	local list, missing = {}, false
+	for _, objective in ipairs(call(C_QuestLog.GetQuestObjectives, questID) or {}) do
+		local text = Recorder.Anonymize(Recorder.ObjectiveText(objective.text), words)
+		missing = missing or not text
+		list[#list + 1] = { type = objective.type, amount = objective.numRequired, text = text }
+	end
+	return #list > 0 and list or nil, missing
+end
+
+-- again: the second look, a moment later, for the objectives' texts
+function Recorder.RecordAccept(questID, again)
+	local log = C_QuestLog
+	local index = positive(questID) and log and call(log.GetLogIndexForQuestID, questID)
+	local info = index and call(log.GetInfo, index)
+	if not info then
+		return nil
+	end
+	local words = Recorder.PlayerWords()
+	local record = base("accept", questID, info.title)
+	record.level = positive(info.level)
+	record.group = positive(info.suggestedGroup)
+	record.frequency = positive(info.frequency)
+	local tag = call(log.GetQuestTagInfo, questID)
+	if type(tag) == "table" then
+		record.tag = positive(tag.tagID)
+		record.elite = tag.isElite and true or nil
+		record.dungeon = DUNGEON_TAGS[tag.tagID] or nil
+		record.raid = RAID_TAGS[tag.tagID] or nil
+	end
+	record.timed = positive(call(log.GetTimeAllowed, questID)) and true or nil
+	record.repeatable = call(log.IsRepeatableQuest, questID) and true or nil
+	local missing
+	record.objectives, missing = objectivesOf(questID, words)
+	local text, objective = logText(questID, index)
+	record.text = Recorder.Anonymize(text, words)
+	record.objective = Recorder.Anonymize(objective, words)
+	if missing and not again then
+		C_Timer.After(Recorder.OBJECTIVES_AGAIN, function()
+			if Recorder.IsRunning() then
+				Recorder.RecordAccept(questID, true)
+			end
+		end)
+	end
+	return Recorder.Tell("quest", record)
+end
+
+function Recorder.RecordProgress()
+	local questID = GetQuestID()
+	if not positive(questID) then
+		return nil
+	end
+	local record = base("progress", questID, GetTitleText())
+	record.progress = Recorder.Anonymize(GetProgressText(), Recorder.PlayerWords())
+	record.required = windowItems("required", GetNumQuestItems())
+	record.requiredMoney = positive(GetQuestMoneyToGet())
+	record.who = Recorder.QuestWho()
+	local log = C_QuestLog
+	if log and log.GetLogIndexForQuestID and not log.GetLogIndexForQuestID(questID) then
+		record.direct = true
+	end
+	record.repeatable = handedIn[questID]
+	return Recorder.Tell("quest", record)
+end
+
+function Recorder.RecordComplete()
+	local questID = GetQuestID()
+	if not positive(questID) then
+		return nil
+	end
+	local record = base("complete", questID, GetTitleText())
+	record.completion = Recorder.Anonymize(GetRewardText(), Recorder.PlayerWords())
+	record.money, record.xp = positive(GetRewardMoney()), positive(GetRewardXP())
+	record.rewards = windowItems("reward", GetNumQuestRewards())
+	record.choices = windowItems("choice", GetNumQuestChoices())
+	record.spells = rewardSpells(questID)
+	record.who = Recorder.QuestWho()
+	lastTurnIn = { id = questID, guid = guidOfWindow(), time = GetTime(), pending = true }
+	return Recorder.Tell("quest", record)
+end
+
+-- Only a quest really handed in can have a next one
+function Recorder.TurnedIn(questID)
+	if positive(questID) then
+		handedIn[questID] = true
+	end
+	if lastTurnIn and lastTurnIn.id == questID then
+		lastTurnIn.pending, lastTurnIn.time = nil, GetTime()
+	end
+end
+
+-- The quests an NPC's gossip window lists: the ones it offers and the ones of
+-- the player's log it takes
+function Recorder.RecordGossipQuests()
+	local gossip = C_GossipInfo
+	if not gossip or UnitIsGhost("player") then
+		return
+	end
+	local who = Recorder.QuestWho()
+	if not (who and who.kind == "npc") then
+		return
+	end
+	for _, quest in ipairs(call(gossip.GetAvailableQuests) or {}) do
+		if positive(quest.questID) then
+			local record = base("listed", quest.questID, quest.title)
+			record.level = positive(quest.questLevel)
+			record.frequency = positive(quest.frequency)
+			record.repeatable = quest.repeatable and true or nil
+			record.who = who
+			Recorder.Tell("quest", record)
+		end
+	end
+	for _, quest in ipairs(call(gossip.GetActiveQuests) or {}) do
+		if positive(quest.questID) then
+			local record = base("active", quest.questID, quest.title)
+			record.who = who
+			Recorder.Tell("quest", record)
+		end
+	end
+end
+
+-- The quest greeting: an NPC with several quests and no gossip
+function Recorder.RecordGreetingQuests()
+	local who = Recorder.QuestWho()
+	if not (who and who.kind) then
+		return
+	end
+	for i = 1, call(GetNumAvailableQuests) or 0 do
+		local _, frequency, repeatable, _, questID = call(GetAvailableQuestInfo, i)
+		if positive(questID) then
+			local record = base("listed", questID, call(GetAvailableTitle, i))
+			record.level = positive(call(GetAvailableLevel, i))
+			record.frequency = positive(frequency)
+			record.repeatable = repeatable and true or nil
+			record.who = who
+			Recorder.Tell("quest", record)
+		end
+	end
+	for i = 1, call(GetNumActiveQuests) or 0 do
+		local questID = call(GetActiveQuestID, i)
+		if positive(questID) then
+			local record = base("active", questID, call(GetActiveTitle, i))
+			record.who = who
+			Recorder.Tell("quest", record)
+		end
+	end
+end
+
+Recorder.Listen("GOSSIP_SHOW", function() Recorder.RecordGossipQuests() end)
+Recorder.Listen("QUEST_GREETING", function() Recorder.RecordGreetingQuests() end)
+Recorder.Listen("QUEST_DETAIL", function(_, itemID) Recorder.RecordOffer(itemID) end)
+Recorder.Listen("QUEST_ACCEPTED", function(_, a, b) Recorder.RecordAccept(b or a) end)
+Recorder.Listen("QUEST_PROGRESS", function() Recorder.RecordProgress() end)
+Recorder.Listen("QUEST_COMPLETE", function() Recorder.RecordComplete() end)
+Recorder.Listen("QUEST_TURNED_IN", function(_, questID) Recorder.TurnedIn(questID) end)
+
+-- Keeping quests (pure, for whoever stores them) ---------------------------
+
+-- What a quest record keeps, by step; a field already known is not changed
+Recorder.QUEST_FIELDS = {
+	"title", "locale", "text", "objective", "progress", "completion", "money", "xp", "rewards", "choices",
+	"spells", "required", "requiredMoney", "level", "group", "frequency", "tag", "elite", "dungeon", "raid",
+	"timed", "repeatable", "objectives",
+}
+
+-- The texts that may change with the character's sex
+Recorder.QUEST_TEXTS = { text = true, objective = true, progress = true, completion = true }
+
+-- Who a step names: the giver or the ender
+local ROLES = { offer = "givers", listed = "givers", progress = "enders", complete = "enders", active = "enders" }
+
+-- "npc:264943", "object:1561", "item:6766"
+local function whoKey(who)
+	return who.kind .. ":" .. tostring(who.id)
+end
+
+-- Adds a "quest" record to quests (quest ID -> what is known of it). Only what
+-- was missing is added: a field, a giver or ender, or a new place of one.
+-- givers and enders are { [whoKey] = { kind, id, name, seen = { { map, x, y,
+-- spawn }, ... } } }. sexes says the sex of the character each text was seen
+-- by ({ text = 2 }), and other has a text as a character of the other sex saw
+-- it, when it differed ({ text = "Hola, chica." }). A quest offered right after another was handed in to
+-- the same NPC is that one's next. Returns the quest's entry and what was new
+-- ({ quest = true, giver = who, ender = who, place = true, fields = true }), or
+-- nil when nothing was.
+function Recorder.AddQuest(quests, record)
+	local entry = quests[record.id]
+	local new = {}
+	if not entry then
+		entry = { id = record.id }
+		quests[record.id] = entry
+		new.quest = true
+	end
+	for _, field in ipairs(Recorder.QUEST_FIELDS) do
+		local value = record[field]
+		if entry[field] == nil and value ~= nil then
+			entry[field] = value
+			new.fields = true
+			if Recorder.QUEST_TEXTS[field] and record.sex then
+				entry.sexes = entry.sexes or {}
+				entry.sexes[field] = record.sex
+			end
+		elseif Recorder.QUEST_TEXTS[field] and value ~= nil and value ~= entry[field] and record.sex
+			and entry.sexes and entry.sexes[field] and entry.sexes[field] ~= record.sex
+			and not (entry.other and entry.other[field]) then
+			-- the same text seen by a character of the other sex
+			entry.other = entry.other or {}
+			entry.other[field] = value
+			new.fields = true
+		end
+	end
+	-- an objective's text that was missing (its item's name had not loaded)
+	if entry.objectives ~= record.objectives then
+		for i, objective in ipairs(record.objectives or {}) do
+			local known = entry.objectives[i]
+			if known and not known.text and objective.text then
+				known.text = objective.text
+				new.fields = true
+			end
+		end
+	end
+	local who = record.who
+	if who and who.kind then
+		for _, role in ipairs({ ROLES[record.step], record.direct and "givers" or nil }) do
+			entry[role] = entry[role] or {}
+			local key = whoKey(who)
+			local known = entry[role][key]
+			if not known then
+				known = { kind = who.kind, id = who.id, name = who.name }
+				entry[role][key] = known
+				new[role == "givers" and "giver" or "ender"] = who
+			end
+			known.name = known.name or who.name
+			if who.map then
+				local before = #(known.seen or {})
+				Recorder.AddSighting(known, who.map, who.x, who.y, who.spawn)
+				if #known.seen > before and before > 0 then
+					new.place = true
+				end
+			end
+		end
+	end
+	if record.follows and quests[record.follows] and not quests[record.follows].next then
+		quests[record.follows].next = record.id
+		new.fields = true
+	end
+	if next(new) == nil then
+		return entry, nil
+	end
+	return entry, new
+end

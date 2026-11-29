@@ -69,7 +69,7 @@ describe("Core/Contribute.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "Core/Recorder.lua",
-			"Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua" }) do
+			"Core/RecorderQuests.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		frame:Fire("ADDON_LOADED", "MapScout")
@@ -677,6 +677,101 @@ describe("Core/Contribute.lua", function()
 				EncodeBase64 = function(data) return data end,
 			} })
 			assert.matches("PLAIN", Export.Wrap(("x"):rep(200)))
+		end)
+	end)
+
+	describe("quests", function()
+		local harlan = { kind = "npc", id = 1427, spawn = "AA", name = "Harlan Bagley", map = 1453, x = 0.5, y = 0.7 }
+
+		local function said(text)
+			local n = 0
+			for _, line in ipairs(ChatLog) do
+				if line:find(text, 1, true) then
+					n = n + 1
+				end
+			end
+			return n
+		end
+
+		it("keeps one record per quest and names a new giver or ender as a location, once", function()
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("quest", { id = 333, step = "offer", title = "Harlan", text = "A", who = harlan, at = 5 })
+			ns.Contribute.Keep("quest", { id = 333, step = "offer", title = "Harlan", text = "A", who = harlan, at = 6 })
+			ns.Contribute.Keep("quest", { id = 333, step = "accept", title = "Harlan", level = 2, at = 7 })
+			local quest = _G.MapScoutDB.contribution.quests[333]
+			assert.are.same({ "A", 2 }, { quest.text, quest.level })
+			assert.is_nil(quest.at)
+			assert.are.equal(1, said("location saved: Harlan Bagley (quest: Harlan)."))
+			assert.are.equal(1, ns.Contribute.CountNew())
+		end)
+
+		it("sends a quest again when something new about it is added", function()
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("quest", { id = 333, step = "offer", title = "Harlan", who = harlan })
+			_G.MapScoutDB.contribution.quests[333].sent = true
+			ns.Contribute.Keep("quest", { id = 333, step = "offer", title = "Harlan", who = harlan })
+			assert.is_true(_G.MapScoutDB.contribution.quests[333].sent)
+			ns.Contribute.Keep("quest", { id = 333, step = "complete", title = "Harlan", completion = "Gracias." })
+			assert.is_nil(_G.MapScoutDB.contribution.quests[333].sent)
+		end)
+
+		it("keeps nothing in combat until the fight is over", function()
+			ns.Contribute.SetOn(true)
+			combat = true
+			ns.Contribute.Keep("quest", { id = 333, step = "offer", title = "Harlan", who = harlan })
+			assert.is_nil(_G.MapScoutDB.contribution.quests and _G.MapScoutDB.contribution.quests[333])
+			combat = false
+			frame:Fire("PLAYER_REGEN_ENABLED")
+			assert.is_truthy(_G.MapScoutDB.contribution.quests[333])
+		end)
+
+		it("holds at most MAX quests", function()
+			ns.Contribute.SetOn(true)
+			ns.Contribute.MAX.quests = 1
+			ns.Contribute.Keep("quest", { id = 1, step = "offer", title = "A", who = harlan })
+			ns.Contribute.Keep("quest", { id = 2, step = "offer", title = "B", who = harlan })
+			assert.is_nil(_G.MapScoutDB.contribution.quests[2])
+			ns.Contribute.MAX.quests = 150
+		end)
+
+		it("are never dropped by a new pack version (the pack has no quests yet)", function()
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("quest", { id = 333, step = "offer", title = "Harlan", who = harlan })
+			pack = { version = "0.3.0", categories = {} }
+			fakePack(pack.categories)
+			assert.are.equal(0, ns.Contribute.Prune())
+			assert.is_truthy(_G.MapScoutDB.contribution.quests[333])
+		end)
+
+		it("are sent as a quest line and its own lines", function()
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("quest", { id = 333, step = "offer", title = "Harlan", locale = "enUS", sex = 2, who = harlan,
+				text = "Hola, chico.\n\nVe a C:\\Rema.", objective = "Lleva el paño.", money = 17, xp = 40,
+				choices = { { id = 279897, count = 1 }, { id = 280095, count = 1 } }, spells = { 1459 } })
+			ns.Contribute.Keep("quest", { id = 333, step = "offer", title = "Harlan", sex = 3, text = "Hola, chica.\n\nVe a C:\\Rema." })
+			ns.Contribute.Keep("quest", { id = 333, step = "accept", title = "Harlan", level = 2, elite = true, repeatable = true,
+				objectives = { { type = "item", amount = 8, text = "Paño" }, { type = "monster", amount = 2 } } })
+			ns.Contribute.Keep("quest", { id = 333, step = "complete", title = "Harlan", required = { { id = 2592, count = 60 } },
+				who = { kind = "npc", id = 1428, spawn = "BB", name = "Rema", map = 1453, x = 0.6, y = 0.3 } })
+			ns.Contribute.Keep("quest", { id = 334, step = "offer", title = "Next", locale = "enUS", who = { kind = "item", id = 6766 },
+				follows = 333 })
+			local text, n, counts = ns.Contribute.Export.Collect()
+			assert.are.equal(2, n)
+			assert.are.equal(2, counts.quests)
+			local lines = { strsplitStub("\n", text) }
+			table.remove(lines, 1)
+			assert.are.same({
+				"quest\t333\tenUS\tHarlan\t2\t\t\t1\t\t1\t\t\t\t17\t40\t\t\t279897:1 280095:1\t1459\t2592:60\t334",
+				"questtext\t333\ttext\t2\tHola, chico.\\n\\nVe a C:\\\\Rema.",
+				"questtext\t333\ttext\t3\tHola, chica.\\n\\nVe a C:\\\\Rema.",
+				"questtext\t333\tobjective\t2\tLleva el paño.",
+				"questobjective\t333\t1\titem\t8\tPaño",
+				"questobjective\t333\t2\tmonster\t2\t",
+				"questwho\t333\tgiver\tnpc\t1427\tHarlan Bagley\t1453:0.5:0.7:AA",
+				"questwho\t333\tender\tnpc\t1428\tRema\t1453:0.6:0.3:BB",
+				"quest\t334\tenUS\tNext\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"questwho\t334\tgiver\titem\t6766\t\t",
+			}, lines)
 		end)
 	end)
 

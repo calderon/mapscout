@@ -19,6 +19,8 @@
 --   * directions: the places city guards mark, one record per place
 --   * graveyards: on dying ("death:time") and spirit healers talked to as a
 --     ghost ("healer:time"); the generator joins those of one graveyard
+--   * quests: by quest ID, what is known of each (Recorder.AddQuest): texts,
+--     rewards, who gives and takes it and where
 
 local _, ns = ...
 
@@ -99,6 +101,28 @@ function keep.direction(direction)
 	end
 end
 
+local STEP_TEXT = { offer = "ofrecida", accept = "aceptada", progress = "progreso", complete = "entregada" }
+
+function keep.quest(record)
+	local data = store()
+	data.quests = data.quests or {}
+	local _, new = Recorder.AddQuest(data.quests, record)
+	if not new then
+		return
+	end
+	local who = new.giver or new.ender
+	local parts = { STEP_TEXT[record.step] or record.step }
+	if new.quest then
+		parts[#parts + 1] = "nueva"
+	end
+	if who then
+		parts[#parts + 1] = ("%s %s"):format(new.giver and "da" or "recoge", tostring(who.name or (who.kind .. " " .. who.id)))
+	elseif new.place then
+		parts[#parts + 1] = "otro sitio"
+	end
+	ns.Print(("harvest: misión «%s» guardada (%s)"):format(tostring(record.title), table.concat(parts, ", ")))
+end
+
 function Harvest.Keep(kind, record, why)
 	if keep[kind] then
 		keep[kind](record, why)
@@ -158,9 +182,9 @@ ns.RegisterCommand("harvest", function(args)
 		store().on = on
 	end
 	local data = store()
-	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios"):format(
+	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones"):format(
 		data.on and "|cff00ff00ON|r" or "OFF", count(data.entrances), count(data.npcs), count(data.objects),
-		count(data.directions or {}), count(data.graveyards)))
+		count(data.directions or {}), count(data.graveyards), count(data.quests or {})))
 end)
 
 ns.RegisterEvent("PLAYER_LOGIN", "Harvest", function()

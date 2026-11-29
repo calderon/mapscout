@@ -53,6 +53,12 @@ read_globals = {
 	"IsInInstance", "GetInstanceInfo", "C_GossipInfo", "CanMerchantRepair",
 	"IsAltKeyDown", "IsControlKeyDown", "IsShiftKeyDown", "PlaySound", "UnitFactionGroup",
 	"UnitGUID", "UnitName", "UpdateAddOnMemoryUsage", "GetAddOnMemoryUsage", "UnitIsGhost", "C_DeathInfo",
+	-- the quest window and log (Core/RecorderQuests.lua)
+	"C_QuestInfoSystem", "GetQuestID", "GetTitleText", "GetQuestText", "GetObjectiveText", "GetProgressText",
+	"GetRewardText", "GetRewardMoney", "GetRewardXP", "GetNumQuestRewards", "GetNumQuestChoices", "GetNumQuestItems",
+	"GetQuestItemInfo", "GetQuestItemLink", "GetQuestMoneyToGet", "GetQuestLogQuestText", "UnitSex",
+	"GetNumAvailableQuests", "GetAvailableQuestInfo", "GetAvailableTitle", "GetAvailableLevel", "GetNumActiveQuests",
+	"GetActiveQuestID", "GetActiveTitle",
 	-- Frames and UI
 	"UIParent", "WorldFrame", "WorldMapFrame", "GameTooltip", "MenuUtil", "Settings", "UiMapPoint",
 	"ChatFrame_OpenChat", "DEFAULT_CHAT_FRAME", "EventRegistry", "TomTom", "UISpecialFrames",

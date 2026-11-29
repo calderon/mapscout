@@ -18,6 +18,23 @@
 --   entrance   instance  name  kind  uiMap  x  y
 --   direction  locale  asked  name  poi  texture  guard  uiMap  x  y
 --   graveyard  how  npc  uiMap  x  y  continent  cx  cy  died
+--   quest      quest  locale  title  level  group  frequency  repeatable  tag
+--              elite  dungeon  raid  timed  money  xp  requiredMoney  rewards
+--              choices  spells  required  next
+--     flags (repeatable, elite, dungeon, raid, timed) 1 or empty; rewards,
+--     choices and required space-separated "item:count"; spells
+--     space-separated IDs; next the quest offered right after it. Each quest
+--     line is followed by its own lines, in this order:
+--   questtext       quest  field  sex  text
+--     field text, objective, progress or completion; sex of the character
+--     who saw it (2 male, 3 female, empty unknown); a second line of the same
+--     field is that text as a character of the other sex saw it. A text keeps
+--     its line breaks as \n and its backslashes as \\ (the only text field
+--     that does)
+--   questobjective  quest  index  type  amount  text
+--   questwho        quest  role  kind  id  name  seen
+--     role giver or ender; kind npc, object or item; seen as an npc's (an
+--     item has none)
 -- What is copied (Export.Wrap) has marks around it, so a cut copy is noticed:
 --   -----BEGIN MAPSCOUT 1 PLAIN-----     the text as it is, or
 --   -----BEGIN MAPSCOUT 1 DEFLATE-----   compressed (Deflate) and in Base64,
@@ -70,7 +87,59 @@ local function seenText(seen)
 	return table.concat(spots, " ")
 end
 
--- kind -> { tag, row(entry) }
+local function flag(value)
+	return value and 1 or nil
+end
+
+local function itemsText(items)
+	local list = {}
+	for i, item in ipairs(items or {}) do
+		list[i] = ("%s:%s"):format(field(item.id), field(item.count))
+	end
+	return table.concat(list, " ")
+end
+
+-- A quest's text: line breaks and backslashes kept as \n and \\
+local function textField(text)
+	return (tostring(text):gsub("\\", "\\\\"):gsub("\r", ""):gsub("\n", "\\n"):gsub("\t", " "))
+end
+
+local TEXTS = { "text", "objective", "progress", "completion" }
+
+-- The lines after a quest's own (see the format above)
+local function questLines(e)
+	local lines = {}
+	for _, name in ipairs(TEXTS) do
+		if e[name] then
+			lines[#lines + 1] = "questtext\t" .. line({ e.id, name, e.sexes and e.sexes[name] }, 3) .. "\t" .. textField(e[name])
+			if e.other and e.other[name] then
+				local sex = e.sexes and e.sexes[name]
+				lines[#lines + 1] = "questtext\t" .. line({ e.id, name, sex and (5 - sex) }, 3) .. "\t"
+					.. textField(e.other[name])
+			end
+		end
+	end
+	for i, objective in ipairs(e.objectives or {}) do
+		lines[#lines + 1] = "questobjective\t" .. line({ e.id, i, objective.type, objective.amount }, 4) .. "\t"
+			.. (objective.text and textField(objective.text) or "")
+	end
+	for _, role in ipairs({ "givers", "enders" }) do
+		local keys = {}
+		for key in pairs(e[role] or {}) do
+			keys[#keys + 1] = key
+		end
+		table.sort(keys)
+		for _, key in ipairs(keys) do
+			local who = e[role][key]
+			lines[#lines + 1] = "questwho\t" .. line({ e.id, role == "givers" and "giver" or "ender", who.kind, who.id,
+				who.name, seenText(who.seen) }, 6)
+		end
+	end
+	return lines
+end
+
+-- kind -> { tag, row(entry), more(entry) }: the row's fields and how many,
+-- and the lines that follow it, if any
 local ROWS = {
 	{ "npcs", "npc", function(e)
 		return { e.id, e.locale, e.name, e.faction, e.title, table.concat(sortedKeys(e.services), " "), e.skill,
@@ -88,6 +157,11 @@ local ROWS = {
 	{ "graveyards", "graveyard", function(e)
 		return { e.how, e.npc, e.map, e.x, e.y, e.continent, e.cx, e.cy, e.died }, 9
 	end },
+	{ "quests", "quest", function(e)
+		return { e.id, e.locale, e.title, e.level, e.group, e.frequency, flag(e.repeatable), e.tag, flag(e.elite),
+			flag(e.dungeon), flag(e.raid), flag(e.timed), e.money, e.xp, e.requiredMoney, itemsText(e.rewards),
+			itemsText(e.choices), table.concat(e.spells or {}, " "), itemsText(e.required), e.next }, 20
+	end, questLines },
 }
 
 function Export.Header(id)
@@ -110,12 +184,19 @@ function Export.Collect(limit)
 	end
 	local rows = {}
 	for _, spec in ipairs(ROWS) do
-		local kind, tag, row = spec[1], spec[2], spec[3]
+		local kind, tag, row, more = spec[1], spec[2], spec[3], spec[4]
 		local list = {}
 		for key, entry in pairs(data[kind] or {}) do
 			if not entry.sent then
 				local fields, count = row(entry)
-				list[#list + 1] = { tag .. "\t" .. line(fields, count), kind, key, entry }
+				local text = tag .. "\t" .. line(fields, count)
+				if more then
+					local lines = more(entry)
+					if #lines > 0 then
+						text = text .. "\n" .. table.concat(lines, "\n")
+					end
+				end
+				list[#list + 1] = { text, kind, key, entry }
 			end
 		end
 		table.sort(list, function(a, b)

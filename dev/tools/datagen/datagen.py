@@ -21,6 +21,8 @@ import dungeons  # noqa: E402
 import graveyards  # noqa: E402
 import harvest  # noqa: E402
 import places  # noqa: E402
+import quests  # noqa: E402
+import savedvars  # noqa: E402
 import roams  # noqa: E402
 import services  # noqa: E402
 import terrain  # noqa: E402
@@ -44,7 +46,10 @@ def import_harvest(path):
     if not path or not os.path.exists(path):
         sys.exit("Where is MapScout.lua? Pass the path of SavedVariables/MapScout.lua")
     with open(path, encoding="utf-8") as source:
-        counts = harvest.merge(HARVEST, harvest.rows_from_saved(source.read()))
+        text = source.read()
+    counts = harvest.merge(HARVEST, harvest.rows_from_saved(text))
+    saved = (savedvars.load(text).get("MapScoutDB") or {}).get("harvest") or {}
+    counts["quests"] = quests.import_saved(HARVEST, saved.get("quests"))
     for name, (added, updated) in counts.items():
         print("harvest/%s.csv: %d new, %d updated" % (name, added, updated))
     print("Now run the generator again.")

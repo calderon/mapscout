@@ -168,9 +168,15 @@ function lacks.graveyards(entry)
 	return true
 end
 
+-- Kinds the pack has nothing of yet: every one is lacking
+PackCheck.NOT_IN_PACK = { quests = true }
+
 -- Whether an entry has something the pack lacks (kind: "npcs", "objects",
--- "entrances", "directions" or "graveyards")
+-- "entrances", "directions", "graveyards" or "quests")
 function PackCheck.Lacks(kind, entry)
+	if PackCheck.NOT_IN_PACK[kind] then
+		return entry ~= nil
+	end
 	local check = lacks[kind]
 	if not (check and entry and entry.map and entry.x and entry.y) then
 		return false

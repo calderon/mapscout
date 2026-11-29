@@ -30,12 +30,15 @@
 --   npcs, objects, entrances, directions, graveyards: as the harvest mode
 --        keeps them, one record per place, without the time it was seen;
 --        sent = true once the player has sent it (the export window)
+--   quests  by quest ID, as the harvest mode keeps them (Recorder.AddQuest):
+--        sent again when something new about it was added
 --   pack the data pack's version the records were last checked against
 --   quiet true when the chat should not say each location saved
 --   noremind  true when the chat should not remind to send
 --   played    seconds played since the last reminder or sending
 -- Only what the data pack lacks is kept (Core/PackCheck.lua): a service, a
--- mailbox, an entrance or a graveyard the pack has near that place is not.
+-- mailbox, an entrance or a graveyard the pack has near that place is not;
+-- quests are not in the pack yet, so all are kept.
 -- When the pack changes version, what it has gained is dropped, sent or not.
 -- Each kind holds at most MAX records (vendors apart from the other NPCs,
 -- MAX.vendors); when full, a sent one makes room.
@@ -52,8 +55,9 @@ local PackCheck = ns.PackCheck
 local Contribute = {}
 ns.Contribute = Contribute
 
-Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards" }
-Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50 }
+Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests" }
+Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
+	quests = 150 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -239,6 +243,25 @@ function keep.direction(direction)
 		if new then
 			return entry.name or L.CONTRIBUTE_PLACE, entry.asked ~= "" and entry.asked or zoneName(entry.map)
 		end
+	end
+	return nil
+end
+
+-- A quest: a new giver or ender somewhere is a new location ("Harlan Bagley",
+-- "quest: Harlan needs a resupply")
+function keep.quest(record)
+	local quests = store().quests
+	if not quests[record.id] and not fits("quests", false) then
+		return nil
+	end
+	local entry, new = Recorder.AddQuest(quests, record)
+	if not new then
+		return nil
+	end
+	entry.sent = nil -- something new about it: not sent yet
+	local who = new.giver or new.ender
+	if who and who.map and who.name then
+		return who.name, L.CONTRIBUTE_QUEST:format(record.title or entry.title or "?")
 	end
 	return nil
 end

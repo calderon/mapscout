@@ -23,6 +23,7 @@
 --   "direction": { map, x, y, name, texture, poi, guard, asked, locale, at }.
 --     The place a city guard marks on the map when asked for a service
 --     ("Profession trainer > Alchemy": the choices that led to it)
+--   "quest": a quest offered, accepted or handed in (Core/RecorderQuests.lua)
 -- When an entrance or a death happened but gave no place, record is nil and
 -- why says what there was: entrance { name, kind, instance, age, noPosition },
 -- death { map, continent }.
@@ -66,6 +67,7 @@ local function tell(kind, record, why)
 	end
 	return record
 end
+Recorder.Tell = tell
 
 -- Helpers -----------------------------------------------------------------
 
@@ -507,6 +509,16 @@ local OTHERS = {
 	GOSSIP_CLOSED = function() choices = {} end,
 }
 
+-- Another file of the recorder listens to an event too (while it runs), as
+-- an owner of its own: it may be an event the recorder already listens to
+local extra = {} -- event -> fn
+function Recorder.Listen(event, fn)
+	extra[event] = fn
+	if running and Recorder.HasEvent(event) then
+		ns.RegisterEvent(event, "RecorderExtra", fn)
+	end
+end
+
 local function listen(on)
 	running = on
 	for event in pairs(Recorder.SERVICES) do
@@ -521,6 +533,13 @@ local function listen(on)
 			ns.RegisterEvent(event, "Recorder", fn)
 		else
 			ns.UnregisterEvent(event, "Recorder")
+		end
+	end
+	for event, fn in pairs(extra) do
+		if on and Recorder.HasEvent(event) then
+			ns.RegisterEvent(event, "RecorderExtra", fn)
+		else
+			ns.UnregisterEvent(event, "RecorderExtra")
 		end
 	end
 	if ticker then

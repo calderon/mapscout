@@ -1,0 +1,51 @@
+quest,locale,title,level,group,frequency,repeatable,tag,elite,dungeon,raid,timed,money,xp,requiredMoney,rewards,choices,spells,required,next,objectives,givers,enders,text,objective,progress,completion,sexes,other
+16,esES,Dale de beber a Gerard,,,,1,,,,,,,,,"[[4536,1]]",,,"[[159,1]]",,,"[{""kind"":""npc"",""id"":255,""name"":""Gerard Tiller"",""seen"":""1429:0.4308:0.8556:2D9CED20CD""}]","[{""kind"":""npc"",""id"":255,""name"":""Gerard Tiller"",""seen"":""1429:0.4306:0.8559:2D9CED20CD""}]",,,"El trabajo en la granja es agotador, por eso intento siempre tener una buena reserva de agua de manantial que ayude a soportarlo.
+
+Si tienes algo de agua, podríamos hacer un intercambio.","¡Gracias, $N! Y vuelve si quieres hacer otro intercambio.",,
+60,esES,Las velas de los kobolds,7,,,,,,,,,125,240,,"[[1434,5]]",,,"[[772,8]]",,"[[""item"",8,null]]","[{""kind"":""npc"",""id"":253,""name"":""William Mortero"",""seen"":""1429:0.4333:0.658:C56F84388B""}]","[{""kind"":""npc"",""id"":253,""name"":""William Mortero"",""seen"":""1429:0.4328:0.6592:C56F84388B""}]","Hola, chico. ¿Tienes un momento?
+
+Mi hermano y yo tenemos un herbolario en Ventormenta. Yo estoy aquí para conseguir velas grandes, por la cera, ya me entiendes. ¿Puedes ayudarme?
+
+Puedes conseguir velas grandes de los kobolds. He oído rumores de que están infestando las minas de Elwynn... La Mina Abisal del sur y la Cantera de Jaspe del este. Puedes empezar la búsqueda en esos lugares.",Lleva 8 velas grandes a William Mortero a Villadorada.,¿Has reunido las velas ya?,,,
+84,esES,Vuelve con Billy,6,,,,,,,,,,65,,,,,"[[962,1]]",87,"[[""log"",1,""Lleva el pastel de tripa de cerdo a Billy Maclure a Los Viñedos de Maclure.""]]","[{""kind"":""npc"",""id"":246,""name"":""\""Tía\"" Bernice Pedregosa"",""seen"":""1429:0.3452:0.8436:FB404670E6""}]","[{""kind"":""npc"",""id"":247,""name"":""Billy Maclure"",""seen"":""1429:0.4308:0.8579:D484101155""}]","Aquí tienes. Y cuando le des el pastel a Billy, ¡dile que espero que se atragante con él!",Lleva el pastel de tripa de cerdo a Billy Maclure a Los Viñedos de Maclure.,"Ay... ¡Me muero de hambre! ¿Me has traído el pastel, $N?","¡Mm, qué rico! ¡Este pastel es lo mejor que he comido en mi vida!
+
+Creo que me está volviendo la memoria...",,
+85,esES,El collar perdido,6,,,,,,,,,,65,,,,,,86,,"[{""kind"":""npc"",""id"":246,""name"":""\""Tía\"" Bernice Pedregosa"",""seen"":""1429:0.345:0.843:FB404670E6""}]","[{""kind"":""npc"",""id"":247,""name"":""Billy Maclure"",""seen"":""1429:0.4304:0.8577:D484101155""}]","He perdido mi collar... creo que me lo robó ese granuja de Billy Maclure. Normalmente pasa el día escondido como una rata en Los Viñedos de Maclure, al este de aquí.
+
+Recupera mi collar y darás una alegría al corazón de una anciana viuda.",Habla con Billy Maclure.,,"¿Que has perdido qué? Pues yo no he robado ningún collar, ¡no soy un ladrón!
+
+Creo que sé quién lo hizo, pero...<sonríe>tengo demasiada hambre para que me funcione la memoria.",,
+86,esES,Un pastel para Billy,6,,,,,,,,,,200,,,,,"[[769,4]]",84,"[[""item"",4,""Trozo de carne de jabalí""]]","[{""kind"":""npc"",""id"":247,""name"":""Billy Maclure"",""seen"":""1429:0.4304:0.8577:D484101155""}]","[{""kind"":""npc"",""id"":246,""name"":""\""Tía\"" Bernice Pedregosa"",""seen"":""1429:0.3452:0.8436:FB404670E6""}]","Si me dieras un pastel, puede que te diga quién tiene el collar. Bernice, esa anciana de la otra granja, hace unos pasteles de tripa de cerdo increíbles...
+
+Si le llevas algo de carne de jabalí de los jabalíes que rondan por nuestras granjas, y le dices para qué es, seguro que te hace un pastel.",Lleva 4 trozos de carne de jabalí a la tía Bernice Pedregosa a La Granja Pedregosa.,"No creo que esté bien dar de comer al pillo que me robó el collar, pero si es lo que hay que hacer para recuperar lo que es mío, ¡habrá que hacerlo!
+
+¿Tienes la carne de jabalí?","Esta carne de jabalí está un poco dura pero, si la hierves lo suficiente, ¡quedará estupenda!",,
+87,esES,Dientes de oro,8,,,,,,,,,,440,,"[[1359,1]]",,,"[[981,1]]",,"[[""item"",1,null]]","[{""kind"":""npc"",""id"":247,""name"":""Billy Maclure"",""seen"":""1429:0.4308:0.8579:D484101155""}]","[{""kind"":""npc"",""id"":246,""name"":""\""Tía\"" Bernice Pedregosa"",""seen"":""1429:0.3453:0.8436:FB404670E6""}]","Estaba jugando cerca de la Mina Abisal y creo que se me cayó... esto... quiero decir, creo que vi el collar de la señora. No me preguntes cómo llegó allí, ¡porque no lo sé!
+
+Pues eso, que vi a un enorme kóbold con dientes de oro que lo recogía y entraba corriendo a la mina. Si encuentras a ese kóbold, encontrarás el collar, ¡lo juro!",Lleva el collar de Bernice a tía Bernice Pedregosa a La Granja Pedregosa.,"Hola, $N. ¿Has encontrado mi collar?","¡Oh, lo has encontrado! ¡Gracias, muchas gracias!
+
+Ten, toma esto. Era de mi marido. Siempre dijo que le traía suerte. ¡Es una pena que no lo llevara en su última campaña! *snif*",,
+88,esES,¡Princesa debe morir!,9,,,,,,,,,,390,,,"[[1173,1],[1182,1],[11191,1]]",,"[[1006,1]]",,"[[""item"",1,null]]","[{""kind"":""npc"",""id"":244,""name"":""La vieja Pedregosa"",""seen"":""1429:0.3469:0.8448:7B8EF83FC4""}]","[{""kind"":""npc"",""id"":244,""name"":""La vieja Pedregosa"",""seen"":""1429:0.3462:0.8444:7B8EF83FC4""}]","Los Brackwell tienen una cerda que ganaría cualquier concurso. Se llama Princesa. Está ENORME, ¡y es gracias a mí! ¡Porque se alimenta de mis verduras!
+
+¡Princesa debe morir antes de que llegue a nuestros campos! Tráeme su collar como prueba de que está muerta y te daré algo para recompensarte.
+
+Princesa suele estar en la Plantación de Calabazas de Brackwell. Está al este, más allá de la granja de los Maclure. ¡Ve! ¡Antes de que le entre hambre y vuelva!","Mata a Princesa, coge su collar y llévaselo a la vieja Pedregosa a La Granja Pedregosa.",¿La has visto ya? ¿Te has ocupado de ella?,,,
+106,esES,Jóvenes enamorados,6,,,,,,,,,,65,,,,,"[[1208,1]]",111,"[[""log"",1,""Entrega a Tommy Joe Pedregosa la carta de amor de Maybell.""]]","[{""kind"":""npc"",""id"":251,""name"":""Maybell Maclure"",""seen"":""1429:0.4312:0.896:5DD69A4659""}]","[{""kind"":""npc"",""id"":252,""name"":""Tommy Joe Pedregosa"",""seen"":""1429:0.2987:0.8593:A5FF095EE1""}]","¡Oh, estoy maldita! He entregado mi corazón a Tommy Joe Stonefield, pero nuestras familias se odian a muerte. Así que no puedo verlo, ¡aunque me duelan los ojos por no poder mirar su hermoso rostro!
+
+Te lo ruego, lleva esta carta a Tommy Joe. Suele estar en el río que está al oeste de La Granja Pedregosa, al oeste de aquí.",Entrega a Tommy Joe Pedregosa la carta de amor de Maybell.,"¡¿Que tienes qué?! Maybell es la luz que ilumina mi tediosa vida. ¡Déjame ver su carta, deprisa!",¡Ah! No puedo soportar estar separado de ella. ¡¡Tengo que verla!!,,
+107,esES,Una nota para William,6,,,,,,,,,,65,,,,,,,"[[""log"",1,""Lleva la nota de la Abuela Pedregosa a William Mortero.""]]","[{""kind"":""npc"",""id"":248,""name"":""Abuela Pedregosa"",""seen"":""1429:0.3494:0.839:E3F5D2724B""}]",,"¡Seguro que William Mortero tiene una poción que reúna a los dos jóvenes amantes!
+
+Ten, llévale esta nota a William. Está en la Posada Orgullo de León, en Villadorada.",Lleva la nota de la Abuela Pedregosa a William Mortero.,,,,
+111,esES,Habla con la abuelita,6,,,,,,,,,,65,,,,,,107,,"[{""kind"":""npc"",""id"":252,""name"":""Tommy Joe Pedregosa"",""seen"":""1429:0.2987:0.8593:A5FF095EE1""}]","[{""kind"":""npc"",""id"":248,""name"":""Abuela Pedregosa"",""seen"":""1429:0.3494:0.839:E3F5D2724B""}]","Por favor, $N, habla con mi abuelita. Si alguien puede encontrar la forma de reunirme con Maybell, esa es ella.
+
+Está en nuestra casa, al este de aquí.",Habla con la Abuela Pedregosa.,,"Mientras nuestras familias sigan siendo enemigas, Tommy Joe y Maybell no tendrán futuro. Pero quizás podamos reunirlos, aunque sea por poco tiempo.
+
+Mm, ¿qué podríamos hacer?",,
+1078,esES,Escamas cristalizadas para Mauren,26,,,,,,,,,,2100,,"[[6677,1]]",,,,,"[[""item"",8,null]]","[{""kind"":""npc"",""id"":4078,""name"":""Collin Mauren"",""seen"":""1453:0.5287:0.8648:E1176F79C5""}]",,"Todos los viajeros siguen preguntándome por Sierra Espolón. Parece ser un lugar muy popular para aventureros... No importa si buscas dracoleones, elementales, o tienes algo que hacer con Ventura y Cía.
+
+En La Vega Carbonizada, en Espolón, solía haber una especie de basiliscos cuyas escamas, al molerlas, producían un increíble componente para alguno de los hechizos que he creado.
+
+Si esos basiliscos siguen con vida, me encantaría conseguir algunas escamas.
+
+Tómate tu tiempo, no corre prisa, pero puedo pagarte generosamente.",Lleva 8 escamas cristalizadas a Collin Mauren en Ventormenta.,,,,
+1921,esES,Recolección de materiales,,,,,,,,,,,,,,,,"[[2589,10],[7249,6]]",,,,"[{""kind"":""npc"",""id"":1309,""name"":""Wynne Larson"",""seen"":""1453:0.5195:0.8368:7CC451F7D5""}]",,,"Hola, $N. Jennea me dijo que vendrías. ¿Tienes algo para mí?",,,
