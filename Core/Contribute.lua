@@ -10,11 +10,19 @@
 --   /ms contribute status   whether it is on and how much is kept
 --   /ms contribute clear    forget everything kept and the anonymous ID
 --   /ms contribute messages on|off   whether the chat says when it saves
+--   /ms contribute reminder on|off   whether the chat reminds to send
 -- At login, one line says MapScout is loaded and, while contributing is on,
 -- how many locations are new (not sent yet), with a chat link that opens the
 -- window to send them, or thanks the player when none is; while it is off, it says how to turn it on. While it is on, the chat also says
 -- each time a new location is saved (one kept already says nothing): those
 -- can be silenced without turning it off (quiet = true); the login line can't.
+-- Now and then, the chat also reminds the player to send what is new, with
+-- the same link: after each REMIND.every of play (an hour, added up across
+-- sessions; counted again from the last reminder or the last time something
+-- was sent), when at least one location is not sent yet; with none, nothing
+-- is said and the hour starts again. In combat it waits for the fight to end;
+-- never at login (the login line has the link). It can be turned off
+-- (noremind = true); the location lines' switch does not silence it.
 -- What it keeps, in MapScoutDB.contribution (account SavedVariables):
 --   on   true while it is on
 --   id   a random anonymous ID for this installation, made the first time
@@ -24,6 +32,8 @@
 --        sent = true once the player has sent it (the export window)
 --   pack the data pack's version the records were last checked against
 --   quiet true when the chat should not say each location saved
+--   noremind  true when the chat should not remind to send
+--   played    seconds played since the last reminder or sending
 -- Only what the data pack lacks is kept (Core/PackCheck.lua): a service, a
 -- mailbox, an entrance or a graveyard the pack has near that place is not.
 -- When the pack changes version, what it has gained is dropped, sent or not.
@@ -46,8 +56,10 @@ Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards" 
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
+Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
 
 local listeners = {} -- fn(on) when it is turned on or off
+local clock -- the ticker that counts the time played while contributing
 
 local function saved()
 	local db = ns.db
@@ -319,8 +331,10 @@ function Contribute.SetOn(on)
 	data.on = on or nil
 	if on then
 		Recorder.Start("Contribute", Contribute.Keep)
+		Contribute.StartClock()
 	else
 		Recorder.Stop("Contribute")
+		Contribute.StopClock()
 	end
 	for _, fn in ipairs(listeners) do
 		xpcall(fn, geterrorhandler(), on)
@@ -344,16 +358,93 @@ function Contribute.SetTells(on)
 	end
 end
 
+-- Whether the chat reminds now and then to send what is new
+function Contribute.Reminds()
+	local data = saved()
+	return not (data and data.noremind)
+end
+
+function Contribute.SetReminds(on)
+	local data = saved()
+	if not data then
+		return
+	end
+	data.noremind = not on or nil
+	for _, fn in ipairs(listeners) do
+		xpcall(fn, geterrorhandler(), Contribute.IsOn())
+	end
+end
+
+-- Notes that something was sent: the hour starts again
+function Contribute.NoteSent()
+	local data = saved()
+	if data then
+		data.played = nil
+	end
+end
+
+-- Reminds to send what is new, with the link to the window, and starts the
+-- hour again; with nothing new, it only starts the hour again. Returns true
+-- when it said something.
+function Contribute.Remind()
+	local data = saved()
+	if not data then
+		return false
+	end
+	data.played = nil
+	local n = Contribute.CountNew()
+	if n == 0 or not (Contribute.Reminds() and Contribute.ShareLink) then
+		return false
+	end
+	local text = n == 1 and L.CONTRIBUTE_REMIND_ONE or L.CONTRIBUTE_REMIND:format(n)
+	ns.Print(text .. " " .. Contribute.ShareLink(n))
+	return true
+end
+
+-- Each tick adds to the time played; once it is an hour, the reminder (after
+-- the fight, in combat)
+local due = false -- waiting for a fight to end
+
+local function tick()
+	local data = saved()
+	if not data or due then
+		return
+	end
+	data.played = (data.played or 0) + Contribute.REMIND.tick
+	if data.played >= Contribute.REMIND.every then
+		due = true
+		afterCombat(function()
+			due = false
+			Contribute.Remind()
+		end)
+	end
+end
+Contribute.Tick = tick
+
+function Contribute.StartClock()
+	if not clock then
+		clock = C_Timer.NewTicker(Contribute.REMIND.tick, tick)
+	end
+end
+
+function Contribute.StopClock()
+	if clock then
+		clock:Cancel()
+		clock = nil
+	end
+end
+
 -- fn(on) when contributing is turned on or off, or its messages (the options)
 function Contribute.Listen(fn)
 	listeners[#listeners + 1] = fn
 end
 
--- Forgets everything kept and the anonymous ID; on or off stays as it was
+-- Forgets everything kept and the anonymous ID; on or off, and whether the
+-- chat tells and reminds, stay as they were
 function Contribute.Clear()
 	local data = saved()
 	if data then
-		ns.db.contribution = { on = data.on, quiet = data.quiet }
+		ns.db.contribution = { on = data.on, quiet = data.quiet, noremind = data.noremind }
 	end
 end
 
@@ -417,6 +508,9 @@ ns.RegisterCommand("contribute", function(args)
 	elseif args == "messages on" or args == "messages off" then
 		Contribute.SetTells(args == "messages on")
 		ns.Print(args == "messages on" and L.CONTRIBUTE_MESSAGES_ON or L.CONTRIBUTE_MESSAGES_OFF)
+	elseif args == "reminder on" or args == "reminder off" then
+		Contribute.SetReminds(args == "reminder on")
+		ns.Print(args == "reminder on" and L.CONTRIBUTE_REMINDER_ON or L.CONTRIBUTE_REMINDER_OFF)
 	elseif args == "" then
 		Contribute.Share()
 	elseif args == "status" then

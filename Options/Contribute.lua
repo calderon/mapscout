@@ -1,9 +1,10 @@
 -- MapScout options: help improve MapScout's data. One checkbox that turns the
 -- contribution mode (Core/Contribute.lua) on or off, with a line on what it
 -- does, in a box of its own so it stands out, and one under it for the chat
--- messages (greyed while contributing is off), and a button that opens the
--- window to send what was saved (UI/ContributeWindow.lua; with nothing new,
--- the chat says so). They follow /ms contribute on|off and messages on|off too.
+-- messages and one for the reminder to send (both greyed while contributing is
+-- off), and a button that opens the window to send what was saved
+-- (UI/ContributeWindow.lua; with nothing new, the chat says so). They follow
+-- /ms contribute on|off, messages on|off and reminder on|off too.
 
 local _, ns = ...
 local L = ns.L
@@ -11,7 +12,7 @@ local L = ns.L
 local PADDING = 14
 local SPACING = 3 -- between the lines of the explanation
 
-local check, messages
+local check, messages, reminder
 
 local function refresh()
 	if not check then
@@ -20,11 +21,14 @@ local function refresh()
 	local on = ns.Contribute.IsOn()
 	check:SetChecked(on)
 	messages:SetChecked(ns.Contribute.Tells())
-	messages.Label:SetFontObject(on and "GameFontHighlightSmall" or "GameFontDisableSmall")
-	if on then
-		messages:Enable()
-	else
-		messages:Disable()
+	reminder:SetChecked(ns.Contribute.Reminds())
+	for _, box in ipairs({ messages, reminder }) do
+		box.Label:SetFontObject(on and "GameFontHighlightSmall" or "GameFontDisableSmall")
+		if on then
+			box:Enable()
+		else
+			box:Disable()
+		end
 	end
 end
 
@@ -71,17 +75,27 @@ local function build(parent, anchor)
 		ns.Contribute.SetTells(self:GetChecked())
 	end)
 
+	reminder = CreateFrame("CheckButton", "MapScoutOptionsContributeReminder", box, "UICheckButtonTemplate")
+	reminder:SetSize(20, 20)
+	reminder:SetPoint("TOPLEFT", messages, "BOTTOMLEFT", 0, -2)
+	reminder.Label = reminder:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+	reminder.Label:SetPoint("LEFT", reminder, "RIGHT", 4, 0)
+	reminder.Label:SetText(L.OPTIONS_CONTRIBUTE_REMINDER)
+	reminder:SetScript("OnClick", function(self)
+		ns.Contribute.SetReminds(self:GetChecked())
+	end)
+
 	local share = CreateFrame("Button", "MapScoutOptionsContributeShare", box, "UIPanelButtonTemplate")
 	share:SetText(L.OPTIONS_CONTRIBUTE_SHARE)
 	share:SetSize(math.max(160, share:GetFontString():GetStringWidth() + 32), 22)
-	share:SetPoint("TOPLEFT", messages, "BOTTOMLEFT", 2, -8)
+	share:SetPoint("TOPLEFT", reminder, "BOTTOMLEFT", 2, -8)
 	share:SetScript("OnClick", function()
 		ns.Contribute.Share()
 	end)
 
 	-- The box grows with the explanation (its lines depend on the page's width)
 	local function fit()
-		box:SetHeight(PADDING + 24 + 4 + help:GetStringHeight() + 6 + 20 + 8 + 22 + PADDING)
+		box:SetHeight(PADDING + 24 + 4 + help:GetStringHeight() + 6 + 20 + 2 + 20 + 8 + 22 + PADDING)
 	end
 	box:SetScript("OnSizeChanged", fit)
 	box:SetScript("OnShow", fit)
