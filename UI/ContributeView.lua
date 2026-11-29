@@ -1,0 +1,248 @@
+-- MapScout contributions: the window that shows what was saved, readable,
+-- before sending it (the copy window, UI/CopyWindow.lua, without an address
+-- nor a button). Every record kept, sent or not, by group:
+--   services   NPCs with a service (vendors and quartermasters too)
+--   trainers   NPCs that teach (with the skill)
+--   objects    mailboxes, anvils and forges
+--   directions what city guards marked when asked
+--   entrances  dungeon and raid entrances
+--   graveyards graveyards (on dying, or talking to a spirit healer)
+--   quests     quests, with who gives and who takes them
+-- Each group says how many it has and how many are not sent yet, and one line
+-- per record with what will be sent of it (name, what it is, where); a sent
+-- one says so. Opened from the options and the link in /ms contribute status
+-- (Contribute.SavedLink), which also lists each group's counts.
+
+local _, ns = ...
+local L = ns.L
+
+local Contribute = ns.Contribute
+
+local LINK = "addon:MapScout:saved"
+local LINK_COLOR = "ff71d5ff" -- as the game's links
+
+local View = {}
+Contribute.View = View
+
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests" }
+
+-- Which group a kept record is in (kind as in Contribute.KINDS)
+local function groupOf(kind, entry)
+	if kind == "npcs" then
+		return entry.services and entry.services.trainer and "trainers" or "services"
+	end
+	return kind
+end
+
+local function zoneName(mapID)
+	local info = mapID and C_Map.GetMapInfo and C_Map.GetMapInfo(mapID)
+	return info and info.name or nil
+end
+
+-- "Ironforge 35.6, 60.4" (without a known name, only the numbers)
+local function where(mapID, x, y)
+	local spot = (x and y) and ("%.1f, %.1f"):format(x * 100, y * 100) or nil
+	local zone = zoneName(mapID)
+	if zone and spot then
+		return zone .. " " .. spot
+	end
+	return zone or spot or "?"
+end
+
+local function serviceName(service)
+	local key = "SERVICE_" .. service
+	return ns.L_EN[key] and L[key] or service
+end
+
+-- What the record's services are called: "Bank, Repairs"
+local SERVICE_KEYS = {
+	bank = "bank", auction = "auction", vendor = "vendor", stable = "stable", guild = "guild", tabard = "guild",
+	battlemaster = "battle", innkeeper = "inn", transmog = "transmog", barber = "barber", repair = "repair",
+	mailbox = "mailbox", anvil = "anvil", forge = "forge",
+}
+
+local function servicesText(services)
+	local names = {}
+	for service, on in pairs(services or {}) do
+		if on and service ~= "trainer" then
+			if service == "guildbank" then
+				names[#names + 1] = L.CONTRIBUTE_GUILD_BANK
+			else
+				names[#names + 1] = serviceName(SERVICE_KEYS[service] or service)
+			end
+		end
+	end
+	table.sort(names)
+	return table.concat(names, ", ")
+end
+
+local function named(entry)
+	if entry.title and entry.title ~= "" then
+		return ("%s (%s)"):format(entry.name or "?", entry.title)
+	end
+	return entry.name or "?"
+end
+
+local function whoNames(list)
+	local names = {}
+	for _, who in pairs(list or {}) do
+		names[#names + 1] = who.name or "?"
+	end
+	table.sort(names)
+	return table.concat(names, ", ")
+end
+
+-- One line per record: what it is and where
+local LINE = {}
+
+function LINE.services(e)
+	local what = servicesText(e.services)
+	return ("%s: %s · %s"):format(named(e), what ~= "" and what or "?", where(e.map, e.x, e.y))
+end
+
+function LINE.trainers(e)
+	local what = e.skill and e.skill ~= "" and L.CONTRIBUTE_VIEW_TRAINER:format(e.skill) or L.SERVICE_trainer
+	return ("%s: %s · %s"):format(named(e), what, where(e.map, e.x, e.y))
+end
+
+function LINE.objects(e)
+	return ("%s · %s"):format(serviceName(SERVICE_KEYS[e.service] or e.service or "?"), where(e.map, e.x, e.y))
+end
+
+function LINE.directions(e)
+	local text = ("%s · %s"):format(e.name or L.CONTRIBUTE_PLACE, where(e.map, e.x, e.y))
+	if e.asked and e.asked ~= "" then
+		text = text .. " · " .. L.CONTRIBUTE_VIEW_ASKED:format(e.asked)
+	end
+	return text
+end
+
+function LINE.entrances(e)
+	return ("%s (%s) · %s"):format(e.name or "?", e.kind == "raid" and L.DUNGEONS_RAID or L.DUNGEONS_DUNGEON,
+		where(e.map, e.x, e.y))
+end
+
+function LINE.graveyards(e)
+	local how = e.how == "healer" and L.CONTRIBUTE_VIEW_HEALER or L.CONTRIBUTE_VIEW_DIED
+	return ("%s (%s) · %s"):format(L.CONTRIBUTE_GRAVEYARD, how, where(e.map, e.x, e.y))
+end
+
+function LINE.quests(e)
+	local text = e.title or "?"
+	if e.level then
+		text = text .. " · " .. L.CONTRIBUTE_VIEW_LEVEL:format(e.level)
+	end
+	local givers, enders = whoNames(e.givers), whoNames(e.enders)
+	if givers ~= "" then
+		text = text .. " · " .. L.CONTRIBUTE_VIEW_GIVER:format(givers)
+	end
+	if enders ~= "" then
+		text = text .. " · " .. L.CONTRIBUTE_VIEW_ENDER:format(enders)
+	end
+	return text
+end
+
+-- Every group with what it has: { group, total, new, lines }, in GROUPS'
+-- order; lines sorted, the ones not sent yet first
+function View.Groups()
+	local data = ns.db and ns.db.contribution or {}
+	local byGroup = {}
+	for _, group in ipairs(View.GROUPS) do
+		byGroup[group] = { group = group, total = 0, new = 0, unsent = {}, sent = {} }
+	end
+	for _, kind in ipairs(Contribute.KINDS) do
+		for _, entry in pairs(data[kind] or {}) do
+			local g = byGroup[groupOf(kind, entry)]
+			g.total = g.total + 1
+			local text = LINE[g.group](entry)
+			if entry.sent then
+				g.sent[#g.sent + 1] = text .. " " .. L.CONTRIBUTE_VIEW_SENT
+			else
+				g.new = g.new + 1
+				g.unsent[#g.unsent + 1] = text
+			end
+		end
+	end
+	local list = {}
+	for _, group in ipairs(View.GROUPS) do
+		local g = byGroup[group]
+		table.sort(g.unsent)
+		table.sort(g.sent)
+		g.lines = g.unsent
+		for _, text in ipairs(g.sent) do
+			g.lines[#g.lines + 1] = text
+		end
+		g.unsent, g.sent = nil, nil
+		list[#list + 1] = g
+	end
+	return list
+end
+
+-- "Services: 3 in all, 2 not sent" for each group that has something
+function View.CountLines(groups)
+	local lines = {}
+	for _, g in ipairs(groups or View.Groups()) do
+		if g.total > 0 then
+			lines[#lines + 1] = "· " .. L.CONTRIBUTE_VIEW_COUNT:format(L["CONTRIBUTE_GROUP_" .. g.group], g.total, g.new)
+		end
+	end
+	return lines
+end
+
+-- What the copy window is given (nil when nothing is kept)
+function View.Spec()
+	local groups = View.Groups()
+	local counts = View.CountLines(groups)
+	if #counts == 0 then
+		return nil
+	end
+	local text = {}
+	for _, g in ipairs(groups) do
+		if g.total > 0 then
+			if #text > 0 then
+				text[#text + 1] = ""
+			end
+			text[#text + 1] = L["CONTRIBUTE_GROUP_" .. g.group]
+			for _, line in ipairs(g.lines) do
+				text[#text + 1] = "· " .. line
+			end
+		end
+	end
+	return {
+		title = L.CONTRIBUTE_VIEW_TITLE,
+		intro = L.CONTRIBUTE_VIEW_INTRO .. "\n" .. table.concat(counts, "\n"),
+		text = table.concat(text, "\n"),
+	}
+end
+
+-- Opens the window; with nothing kept, says so in the chat instead
+function Contribute.ShowSaved()
+	local spec = View.Spec()
+	if spec then
+		ns.CopyWindow.Open(spec)
+	else
+		ns.Print(L.CONTRIBUTE_NOTHING_SAVED)
+	end
+end
+
+-- The chat link that opens the window: "See what was saved"
+function Contribute.SavedLink()
+	return ("|c%s|H%s|h%s|h|r"):format(LINK_COLOR, LINK, L.CONTRIBUTE_VIEW_LINK)
+end
+
+local function onLink(link)
+	if link == LINK then
+		Contribute.ShowSaved()
+		return true
+	end
+	return false
+end
+View.OnLink = onLink
+
+if EventRegistry and EventRegistry.RegisterCallback then
+	EventRegistry:RegisterCallback("SetItemRef", function(_, link)
+		onLink(link)
+	end, View)
+elseif hooksecurefunc then
+	hooksecurefunc("SetItemRef", onLink)
+end

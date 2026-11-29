@@ -19,11 +19,14 @@ While it is on, MapScout saves on your computer only what its data is still miss
 - where service NPCs are (bank, auction house, innkeeper, stable master, vendors and quartermasters, repairs, barber, guild master, battlemaster, transmogrifier) and trainers, with the skill they teach;
 - the places city guards mark on the map when you ask them for directions;
 - mailboxes, dungeon and raid entrances, and graveyards;
+- the quests you take and hand in: their texts, objectives and rewards, who gives them and who takes them;
 - your game client's language and a random ID, so the same contribution is not counted twice.
 
 It never saves your character's, account's, realm's or guild's name, your chat, nor when you played. It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
 
-Nothing leaves your computer unless you send it yourself. To stop: `/ms contribute off` (what was saved is kept). To forget everything saved: `/ms contribute clear`. To see how much is saved: `/ms contribute status`.
+To see exactly what has been saved, as it will be sent: the *See what you saved* button in the options, or the link in `/ms contribute status`, which also says how much of each kind is saved and how much is not sent yet, with a link to share it.
+
+Nothing leaves your computer unless you send it yourself. To stop: `/ms contribute off` (what was saved is kept). To forget everything saved: `/ms contribute clear`. To see how much is saved: `/ms contribute status` (see above).
 
 To send what you saved: `/ms contribute`, the *Share what you saved* button in the options, or the link in the chat when you log in. A window shows what is new and a text: copy it and paste it in the form the window shows ([in English](https://forms.gle/LZ7aBC4aH2Yb7Kgj8) or [in Spanish](https://forms.gle/SG6tvwH6ovp8QLpD8)), in your browser. Then press *I sent it*, so the same locations are not sent again.
 
@@ -60,11 +63,14 @@ Mientras está encendido, MapScout guarda en tu ordenador solo lo que a sus dato
 - dónde están los PNJ de servicio (banco, casa de subastas, tabernero, maestro de establos, vendedores e intendentes, reparaciones, peluquería, maestro de hermandad, maestro de batalla, transfigurador) y los instructores, con la habilidad que enseñan;
 - los sitios que marcan en el mapa los guardias de las ciudades cuando les preguntas por algo;
 - buzones, entradas de mazmorras y bandas, y cementerios;
+- las misiones que aceptas y entregas: sus textos, objetivos y recompensas, quién las da y a quién se entregan;
 - el idioma de tu juego y un identificador al azar, para no contar dos veces la misma contribución.
 
 Nunca guarda el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
 
-Nada sale de tu ordenador si no lo envías tú. Para parar: `/ms contribute off` (lo guardado se conserva). Para olvidar todo lo guardado: `/ms contribute clear`. Para ver cuánto hay guardado: `/ms contribute status`.
+Para ver exactamente qué se ha guardado, tal y como se enviará: el botón *Ver lo guardado* de las opciones o el enlace de `/ms contribute status`, que además dice cuánto hay guardado de cada tipo y cuánto falta por enviar, con un enlace para compartirlo.
+
+Nada sale de tu ordenador si no lo envías tú. Para parar: `/ms contribute off` (lo guardado se conserva). Para olvidar todo lo guardado: `/ms contribute clear`. Para ver cuánto hay guardado: `/ms contribute status` (ver arriba).
 
 Para enviar lo guardado: `/ms contribute`, el botón *Compartir lo guardado* de las opciones o el enlace del chat al entrar en el juego. Una ventana te enseña lo nuevo y un texto: cópialo y pégalo en el formulario que indica la ventana ([en español](https://forms.gle/SG6tvwH6ovp8QLpD8) o [en inglés](https://forms.gle/LZ7aBC4aH2Yb7Kgj8)), en tu navegador. Después pulsa *Ya lo he enviado*, para no enviar dos veces las mismas ubicaciones.
 

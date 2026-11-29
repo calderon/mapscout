@@ -515,9 +515,26 @@ function Contribute.NewText(n)
 	return L.CONTRIBUTE_NEW:format(n)
 end
 
+-- Whether it is on and how much is kept; with something kept, a link to see it
+-- (UI/ContributeView.lua), the link to share when something is not sent yet,
+-- and how many of each group, sent or not
 local function status()
 	local text = Contribute.IsOn() and L.CONTRIBUTE_STATUS_ON or L.CONTRIBUTE_STATUS_OFF
-	ns.Print(text:format(Contribute.PlacesText(Contribute.Count())))
+	local n = Contribute.Count()
+	text = text:format(Contribute.PlacesText(n))
+	if n == 0 or not Contribute.View then
+		ns.Print(text)
+		return
+	end
+	text = text .. " " .. Contribute.SavedLink()
+	local new = Contribute.CountNew()
+	if new > 0 and Contribute.ShareLink then
+		text = text .. " · " .. Contribute.ShareLink(new)
+	end
+	ns.Print(text)
+	for _, line in ipairs(Contribute.View.CountLines()) do
+		DEFAULT_CHAT_FRAME:AddMessage("  " .. line)
+	end
 end
 
 ns.RegisterCommand("contribute", function(args)
