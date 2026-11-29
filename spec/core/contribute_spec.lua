@@ -250,6 +250,133 @@ describe("Core/Contribute.lua", function()
 		end)
 	end)
 
+	describe("reminds to send what is new", function()
+		-- n new graveyards, each one a new location
+		local from = 0
+		local function keep(n)
+			for _ = 1, n do
+				from = from + 1
+				ns.Contribute.Keep("healer", { npc = 6491, map = 1426, x = from / 100, y = 0.7 })
+			end
+		end
+
+		-- Plays that many minutes (the clock ticks each minute)
+		local function play(minutes)
+			for _ = 1, minutes do
+				RunTimers()
+			end
+		end
+
+		local function reminders()
+			local n = 0
+			for _, line in ipairs(ChatLog) do
+				if line:find("not sent. Sending", 1, true) then
+					n = n + 1
+				end
+			end
+			return n
+		end
+
+		before_each(function()
+			from = 0
+			ns.Contribute.SetOn(true)
+		end)
+
+		it("after an hour of play, with the link, and again each hour", function()
+			keep(7)
+			play(59)
+			assert.are.equal(0, reminders())
+			play(1)
+			assert.are.equal("|cff33ff99MapScout|r: you already have 7 locations not sent. Sending them helps us a lot. "
+				.. "|cff71d5ff|Haddon:MapScout:contribute|hShare them now!|h|r", ChatLog[#ChatLog])
+			play(59)
+			assert.are.equal(1, reminders())
+			play(1)
+			assert.are.equal(2, reminders())
+		end)
+
+		it("with one location, in the singular", function()
+			keep(1)
+			play(60)
+			assert.are.equal("|cff33ff99MapScout|r: you already have 1 location not sent. Sending it helps us a lot. "
+				.. "|cff71d5ff|Haddon:MapScout:contribute|hShare it now!|h|r", ChatLog[#ChatLog])
+		end)
+
+		it("adds up the time across sessions, and says nothing at login", function()
+			keep(3)
+			play(40)
+			session(_G.MapScoutDB)
+			assert.are.equal(0, reminders())
+			play(19)
+			assert.are.equal(0, reminders())
+			play(1)
+			assert.are.equal(1, reminders())
+		end)
+
+		it("with nothing new, says nothing and starts the hour again", function()
+			play(60)
+			assert.are.equal(0, reminders())
+			keep(2)
+			play(59)
+			assert.are.equal(0, reminders())
+			play(1)
+			assert.are.equal(1, reminders())
+		end)
+
+		it("starts the hour again after sending", function()
+			keep(2)
+			play(50)
+			local picked = {}
+			for key, entry in pairs(_G.MapScoutDB.contribution.graveyards) do
+				picked[#picked + 1] = { "graveyards", key, entry }
+			end
+			ns.Contribute.Export.MarkSent(picked)
+			keep(1)
+			play(59)
+			assert.are.equal(0, reminders())
+			play(1)
+			assert.are.equal(1, reminders())
+			assert.matches("1 location not sent", ChatLog[#ChatLog], 1, true)
+		end)
+
+		it("waits for the fight to end", function()
+			keep(2)
+			combat = true
+			play(65)
+			assert.are.equal(0, reminders())
+			combat = false
+			frame:Fire("PLAYER_REGEN_ENABLED")
+			assert.are.equal(1, reminders())
+			play(59)
+			assert.are.equal(1, reminders())
+		end)
+
+		it("does not count while contributing is off", function()
+			keep(2)
+			play(30)
+			ns.Contribute.SetOn(false)
+			play(60)
+			assert.are.equal(0, reminders())
+			ns.Contribute.SetOn(true)
+			play(30)
+			assert.are.equal(1, reminders())
+		end)
+
+		it("can be turned off, also kept by clear, and the location lines' switch does not silence it", function()
+			SlashCmdList.MAPSCOUT("contribute reminder off")
+			assert.matches("we won't remind you", ChatLog[#ChatLog], 1, true)
+			SlashCmdList.MAPSCOUT("contribute clear")
+			assert.is_false(ns.Contribute.Reminds())
+			keep(3)
+			play(60)
+			assert.are.equal(0, reminders())
+			SlashCmdList.MAPSCOUT("contribute reminder on")
+			SlashCmdList.MAPSCOUT("contribute messages off")
+			play(60)
+			assert.are.equal(1, reminders())
+		end)
+	end)
+
 	describe("keeps only what the data pack lacks", function()
 		local services, trainers, dungeons, healers
 

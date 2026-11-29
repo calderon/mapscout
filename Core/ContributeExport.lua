@@ -180,6 +180,9 @@ function Export.MarkSent(picked)
 			n = n + 1
 		end
 	end
+	if n > 0 then
+		Contribute.NoteSent()
+	end
 	return n
 end
 
