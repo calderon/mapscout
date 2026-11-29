@@ -69,7 +69,8 @@ describe("Core/Contribute.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "Core/Recorder.lua",
-			"Core/RecorderQuests.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua" }) do
+			"Core/RecorderQuests.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
+			"UI/ContributeView.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		frame:Fire("ADDON_LOADED", "MapScout")
@@ -141,15 +142,123 @@ describe("Core/Contribute.lua", function()
 
 	it("status says whether it is on and how much is saved", function()
 		SlashCmdList.MAPSCOUT("contribute status")
-		assert.matches("no location is saved yet", ChatLog[#ChatLog], 1, true)
+		assert.matches("no location is saved yet.$", ChatLog[#ChatLog])
 		ns.Contribute.SetOn(true)
 		frame:Fire("BANKFRAME_OPENED")
 		SlashCmdList.MAPSCOUT("contribute status")
-		assert.matches("thank you for helping improve MapScout. Right now one location is saved.", ChatLog[#ChatLog], 1, true)
+		assert.matches("thank you for helping improve MapScout. Right now one location is saved.", ChatLog[#ChatLog - 1], 1, true)
 		npc.guid = "Creature-0-1-2-3-5000-000"
 		frame:Fire("BANKFRAME_OPENED")
 		SlashCmdList.MAPSCOUT("contribute status")
-		assert.matches("2 locations are saved", ChatLog[#ChatLog], 1, true)
+		assert.matches("2 locations are saved", ChatLog[#ChatLog - 1], 1, true)
+	end)
+
+	describe("shows what was saved", function()
+		local opened
+
+		local function keepSome()
+			pack = { version = "0.2.0", categories = {} }
+			session(nil)
+			ns.Contribute.SetOn(true)
+			StubGlobals({ CanMerchantRepair = function() return true end })
+			frame:Fire("BANKFRAME_OPENED")
+			frame:Fire("MERCHANT_SHOW")
+			ns.Contribute.Keep("npc", { service = "trainer", id = 5144, name = "Bink", title = "Mage Trainer",
+				skill = "Fire", locale = "enUS", faction = "Alliance", map = 1455, x = 0.25, y = 0.1 })
+			ns.Contribute.Keep("entrance", { instance = 90, name = "Gnomeregan", kind = "party", map = 1426, x = 0.3, y = 0.3 })
+			ns.Contribute.Keep("direction", { map = 1455, x = 0.2, y = 0.2, name = "The Vault", locale = "enUS",
+				asked = "Bank", poi = 0, texture = 7, guard = 5595 })
+			ns.Contribute.Keep("healer", { npc = 6491, map = 1426, x = 0.7, y = 0.7 })
+			npc.guid = nil
+			frame:Fire("MAIL_SHOW")
+			_G.MapScoutDB.contribution.entrances[next(_G.MapScoutDB.contribution.entrances)].sent = true
+			opened = nil
+			ns.CopyWindow = { Open = function(spec) opened = spec end }
+		end
+
+		it("in the status, with a link and how many of each group, sent or not", function()
+			keepSome()
+			local from = #ChatLog
+			SlashCmdList.MAPSCOUT("contribute status")
+			assert.are.same({
+				"|cff33ff99MapScout|r: thank you for helping improve MapScout. Right now 6 locations are saved. "
+					.. "|cff71d5ff|Haddon:MapScout:saved|hSee what was saved|h|r · "
+					.. "|cff71d5ff|Haddon:MapScout:contribute|hShare them now!|h|r",
+				"  · Services: 1 in all, 1 not sent",
+				"  · Trainers: 1 in all, 1 not sent",
+				"  · Mailboxes, anvils and forges: 1 in all, 1 not sent",
+				"  · Guards' directions: 1 in all, 1 not sent",
+				"  · Dungeon entrances: 1 in all, 0 not sent",
+				"  · Graveyards: 1 in all, 1 not sent",
+			}, { unpack(ChatLog, from + 1) })
+			assert.is_true(ns.Contribute.View.OnLink("addon:MapScout:saved"))
+			assert.is_not_nil(opened)
+			assert.is_false(ns.Contribute.View.OnLink("addon:MapScout:contribute"))
+		end)
+
+		it("in the status, without the link to share once everything is sent", function()
+			keepSome()
+			for _, kind in ipairs(ns.Contribute.KINDS) do
+				for _, entry in pairs(_G.MapScoutDB.contribution[kind]) do
+					entry.sent = true
+				end
+			end
+			local from = #ChatLog
+			SlashCmdList.MAPSCOUT("contribute status")
+			assert.matches("|hSee what was saved|h|r$", ChatLog[from + 1])
+		end)
+
+		it("in a window, one readable line per record, the sent ones said", function()
+			keepSome()
+			ns.Contribute.ShowSaved()
+			assert.are.equal("What you saved", opened.title)
+			assert.is_nil(opened.address)
+			assert.is_nil(opened.confirm)
+			assert.matches("as it will be sent", opened.intro, 1, true)
+			assert.matches("· Dungeon entrances: 1 in all, 0 not sent", opened.intro, 1, true)
+			assert.are.same({
+				"Services",
+				"· Banquero Tilda: Bank, Repairs, Vendor · 35.6, 60.4",
+				"",
+				"Trainers",
+				"· Bink (Mage Trainer): Trainer: Fire · 25.0, 10.0",
+				"",
+				"Mailboxes, anvils and forges",
+				"· Mailbox · 35.6, 60.4",
+				"",
+				"Guards' directions",
+				"· The Vault · 20.0, 20.0 · asked: Bank",
+				"",
+				"Dungeon entrances",
+				"· Gnomeregan (Dungeon) · 30.0, 30.0 (already sent)",
+				"",
+				"Graveyards",
+				"· Graveyard (spirit healer) · 70.0, 70.0",
+			}, { strsplit("\n", opened.text) })
+		end)
+
+		it("names the zone when the game knows it, and a quest's givers", function()
+			keepSome()
+			StubGlobals({ C_Map = setmetatable({ GetMapInfo = function(id)
+				return id == 1426 and { name = "Dun Morogh" } or nil
+			end }, { __index = C_Map }) })
+			_G.MapScoutDB.contribution.quests[7] = { id = 7, title = "Kobold Camp Cleanup", level = 4,
+				givers = { a = { name = "Marshal McBride" } }, enders = { a = { name = "Marshal McBride" } } }
+			ns.Contribute.ShowSaved()
+			assert.matches("· Gnomeregan (Dungeon) · Dun Morogh 30.0, 30.0 (already sent)", opened.text, 1, true)
+			assert.matches("Quests\n· Kobold Camp Cleanup · level 4 · given by Marshal McBride · handed in to "
+				.. "Marshal McBride", opened.text, 1, true)
+		end)
+
+		it("with nothing saved, says so instead of opening", function()
+			pack = { version = "0.2.0", categories = {} }
+			session(nil)
+			opened = nil
+			ns.CopyWindow = { Open = function(spec) opened = spec end }
+			ns.Contribute.ShowSaved()
+			assert.is_nil(opened)
+			assert.matches("there is nothing to send yet", ChatLog[#ChatLog], 1, true)
+		end)
 	end)
 
 	it("tells whoever listens when it is turned on or off", function()

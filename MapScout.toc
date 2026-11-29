@@ -48,6 +48,7 @@ UI/Results.lua
 UI/Waypoint.lua
 UI/CopyWindow.lua
 UI/ContributeWindow.lua
+UI/ContributeView.lua
 Options/Panel.lua
 Options/Contribute.lua
 Options/Categories.lua

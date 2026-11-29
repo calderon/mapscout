@@ -7,7 +7,7 @@
 --     intro = "...",        what it is and what to do (may have line breaks)
 --     text = "...",         the text to copy
 --     addressLabel = "...", what the address is
---     address = "https://...",
+--     address = "https://...", optional: without it, the text fills its place
 --     confirm = { label = "...", onClick = fn }, optional: a button that
 --                           closes the window after fn (closing does not call it)
 --   })
@@ -115,8 +115,8 @@ local function build()
 
 	local back = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
 	back:SetPoint("TOPLEFT", intro, "BOTTOMLEFT", -4, -10)
-	back:SetPoint("BOTTOMRIGHT", addressLabel, "TOPRIGHT", 4, 12)
 	back:SetColorTexture(0, 0, 0, 0.5)
+	frame.Back = back
 
 	local scroll = CreateFrame("ScrollFrame", "MapScoutCopyWindowScroll", frame, "UIPanelScrollFrameTemplate")
 	scroll:SetPoint("TOPLEFT", back, "TOPLEFT", 6, -6)
@@ -157,6 +157,18 @@ function CopyWindow.Open(spec)
 	frame.AddressLabel:SetText(spec.addressLabel or "")
 	frame.Address:SetText(spec.address or "")
 	frame.Address:SetCursorPosition(0)
+	-- without an address, the text reaches down to the buttons
+	frame.Back:ClearAllPoints()
+	frame.Back:SetPoint("TOPLEFT", frame.Intro, "BOTTOMLEFT", -4, -10)
+	if spec.address then
+		frame.Address:Show()
+		frame.AddressLabel:Show()
+		frame.Back:SetPoint("BOTTOMRIGHT", frame.AddressLabel, "TOPRIGHT", 4, 12)
+	else
+		frame.Address:Hide()
+		frame.AddressLabel:Hide()
+		frame.Back:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -PADDING + 4, PADDING + 30)
+	end
 	frame.Text:SetText(spec.text or "")
 	frame.Text:SetCursorPosition(0)
 	frame.Scroll:SetVerticalScroll(0)

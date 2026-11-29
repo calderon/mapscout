@@ -3,7 +3,8 @@
 -- does, in a box of its own so it stands out, and one under it for the chat
 -- messages and one for the reminder to send (both greyed while contributing is
 -- off), and a button that opens the window to send what was saved
--- (UI/ContributeWindow.lua; with nothing new, the chat says so). They follow
+-- (UI/ContributeWindow.lua; with nothing new, the chat says so) and one beside
+-- it that shows what was saved (UI/ContributeView.lua). They follow
 -- /ms contribute on|off, messages on|off and reminder on|off too.
 
 local _, ns = ...
@@ -91,6 +92,14 @@ local function build(parent, anchor)
 	share:SetPoint("TOPLEFT", reminder, "BOTTOMLEFT", 2, -8)
 	share:SetScript("OnClick", function()
 		ns.Contribute.Share()
+	end)
+
+	local view = CreateFrame("Button", "MapScoutOptionsContributeView", box, "UIPanelButtonTemplate")
+	view:SetText(L.OPTIONS_CONTRIBUTE_VIEW)
+	view:SetSize(math.max(160, view:GetFontString():GetStringWidth() + 32), 22)
+	view:SetPoint("LEFT", share, "RIGHT", 8, 0)
+	view:SetScript("OnClick", function()
+		ns.Contribute.ShowSaved()
 	end)
 
 	-- The box grows with the explanation (its lines depend on the page's width)
