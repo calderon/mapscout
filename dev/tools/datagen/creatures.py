@@ -22,13 +22,22 @@ of its points widened by questitems.MARGIN_YARDS, as for quest items. A
 smaller group stays as points, one row each.
   npc, uiMap, kind ("area" or "point"), quests, points (how many points made
   it), outline ("x:y x:y ...", 0..1)
+
+The pack's Creatures.lua (#246): for each creature of creature_areas.csv, its
+names (in each language some kill was recorded in, the most common spelling),
+the quests that ask to kill it, and its areas (outlines) and single points.
+A typo in the game's own name is fixed by hand in manual/creature_names.csv
+(with its sources): the pack shows the fixed name and keeps the game's
+spelling as a search word ("also").
 """
 
 import csv
 import math
 import os
 
+import lua
 import questitems
+from geo import to_int
 from questitems import AREA_YARDS, MIN_POINTS, groups, outline
 
 KILLS = ["key", "npc", "locale", "name", "level", "quests", "uiMap", "x", "y"]
@@ -153,3 +162,111 @@ def write_areas(folder, rows):
         writer.writeheader()
         for row in rows:
             writer.writerow({c: row.get(c, "") for c in AREAS})
+
+
+def names(folder):
+    """{npc: {locale: name}}: per language, the name most kills were recorded
+    with (ties: the first in alphabetical order)."""
+    counts = {}
+    for row in read(folder).values():
+        if row.get("locale") and row.get("name"):
+            by_name = counts.setdefault(int(row["npc"]), {}).setdefault(row["locale"], {})
+            by_name[row["name"]] = by_name.get(row["name"], 0) + 1
+    return {npc: {locale: sorted(by_name.items(), key=lambda item: (-item[1], item[0]))[0][0]
+                  for locale, by_name in by_locale.items()}
+            for npc, by_locale in counts.items()}
+
+
+def fixes(path):
+    """{(npc, locale): (game's name, fixed name)} of manual/creature_names.csv;
+    each row needs its sources."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, newline="", encoding="utf-8") as source:
+        lines = [line for line in source if line.strip() and not line.lstrip().startswith("#")]
+    found = {}
+    for row in csv.DictReader(lines):
+        if not (row.get("sources") or "").strip():
+            raise ValueError("%s: NPC %s needs its sources" % (path, row["npc"]))
+        found[(int(row["npc"]), row["locale"])] = (row["game"], row["name"])
+    return found
+
+
+def fixed_names(creature_names, typos):
+    """({npc: {locale: name}}, {npc: [game's names]}): the names with the typos
+    of manual/creature_names.csv fixed (only while the game still writes them
+    so), and the game's spellings that were replaced."""
+    names, also = {}, {}
+    for npc, by_locale in creature_names.items():
+        names[npc] = dict(by_locale)
+        for locale, name in by_locale.items():
+            game, fixed = typos.get((npc, locale), (None, None))
+            if game == name:
+                names[npc][locale] = fixed
+                also.setdefault(npc, []).append(game)
+    return names, also
+
+
+def pack(area_rows, creature_names, also=None):
+    """{npc: {"names", "also", "quests", "areas", "points"}} for the pack, from
+    the rows of creature_areas.csv; creatures with no name are left out. also:
+    {npc: [other spellings that find it]}."""
+    out = {}
+    for row in area_rows:
+        npc = int(row["npc"])
+        if not creature_names.get(npc):
+            continue
+        creature = out.setdefault(npc, {"names": creature_names[npc], "also": sorted((also or {}).get(npc, [])),
+                                        "quests": set(), "areas": [], "points": []})
+        creature["quests"].update(_objective_key(q)[0] for q in _quests(row["quests"]))
+        coords = []
+        for point in str(row["outline"]).split():
+            x, _, y = point.partition(":")
+            coords += [to_int(float(x)), to_int(float(y))]
+        target = creature["areas"] if row["kind"] == "area" else creature["points"]
+        target.append([int(row["uiMap"])] + coords)
+    for creature in out.values():
+        creature["quests"] = sorted(creature["quests"])
+        creature["areas"].sort()
+        creature["points"].sort()
+    return out
+
+
+def write_pack(path, version, date, creatures):
+    """Writes Creatures.lua; returns how many creatures."""
+    out = [lua.header("creatures", version, date, [
+        "harvest/creature_areas.csv and harvest/creature_kills.csv (where creatures were killed): "
+        "recorded in the game with the harvest mode",
+    ])]
+    out.append("local _, pack = ...\n")
+    out.append("-- Built only when MapScout asks for it (see Pack.lua)")
+    out.append("pack.categories.creatures = function()")
+    out.append("\treturn {")
+    out.append("\t\tbuild = %s," % lua.string(version))
+    out.append("\t\t-- [npcID] = { names = { [locale] = name }, also = { the game's misspelt names, searchable },")
+    out.append("\t\t--   quests = { questID, ... },")
+    out.append("\t\t--   areas = { { uiMapID, x1, y1, x2, y2, ... } } (outlines), points = { { uiMapID, x, y } } }")
+    out.append("\t\t-- x, y 0-10000 on the map")
+    out.append("\t\tcreatures = {")
+    for npc in sorted(creatures):
+        creature = creatures[npc]
+        out.append("\t\t\t[%d] = {" % npc)
+        out.append("\t\t\t\tnames = { %s }," % ", ".join(
+            "%s = %s" % (locale, lua.string(name)) for locale, name in sorted(creature["names"].items())))
+        if creature.get("also"):
+            out.append("\t\t\t\talso = { %s }," % ", ".join(lua.string(n) for n in creature["also"]))
+        if creature["quests"]:
+            out.append("\t\t\t\tquests = %s," % lua.row(creature["quests"]))
+        for field in ("areas", "points"):
+            if creature[field]:
+                out.append("\t\t\t\t%s = {" % field)
+                for row in creature[field]:
+                    out.append("\t\t\t\t\t%s," % lua.row(row))
+                out.append("\t\t\t\t},")
+        out.append("\t\t\t},")
+    out.append("\t\t},")
+    out.append("\t}")
+    out.append("end")
+    with open(path, "w", encoding="utf-8", newline="\n") as target:
+        target.write("\n".join(out) + "\n")
+    return len(creatures)

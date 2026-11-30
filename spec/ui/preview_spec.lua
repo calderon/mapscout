@@ -170,6 +170,43 @@ describe("UI/Preview.lua", function()
 		assert.is_nil(marker())
 	end)
 
+	it("splits areas into closed outlines and single points", function()
+		local outlines, points = ns.Preview.SplitAreas({
+			{ mapID = 1455, points = { 0.1, 0.1, 0.2, 0.1, 0.2, 0.3 } },
+			{ mapID = 1455, points = { 0.5, 0.5 } },
+		})
+		assert.are.same({ { mapID = 1455, points = { 0.1, 0.1, 0.2, 0.1, 0.2, 0.3, 0.1, 0.1 } } }, outlines)
+		assert.are.same({ { mapID = 1455, points = { 0.5, 0.5 } } }, points)
+	end)
+
+	it("draws the outline of each area and the single points of a result with areas, without the pin", function()
+		local place = { mapID = 1455, x = 0.1, y = 0.1, areas = {
+			{ mapID = 1455, points = { 0.1, 0.1, 0.2, 0.1, 0.2, 0.3 } },
+			{ mapID = 1455, points = { 0.5, 0.5 } },
+		} }
+		assert.is_true(ns.Preview.Show(place))
+		assert.is_nil(marker())
+		assert.is_true(ns.Preview.shown.areas)
+		-- a closed line: back to the first point
+		assert.are.same({ { 200, -120, 400, -120 }, { 400, -120, 400, -360 }, { 400, -360, 200, -120 } }, shownLines())
+		local s = spotsFrame()
+		assert.is_true(s:IsShown())
+		assert.are.same({ "CENTER", s, "TOPLEFT", 1000, -600 }, s.dots[1][1].points[1])
+		local a
+		for _, f in ipairs(FakeFrames) do
+			a = f.name == "MapScoutPreviewAreas" and f or a
+		end
+		assert.is_true(a:IsShown())
+		assert.are.equal(0.5, a.scale)
+		ns.Preview.Hide()
+		assert.is_false(a:IsShown())
+		assert.is_false(s:IsShown())
+		-- none on the open map: nothing, not a pin
+		map.mapID = 1453
+		assert.is_false(ns.Preview.Show(place))
+		assert.is_nil(marker())
+	end)
+
 	it("shows a big soft circle without the pin for a place that roams with no route here", function()
 		assert.is_true(ns.Preview.Show({ mapID = 1455, x = 0.3, y = 0.6, roams = true }))
 		local m = marker()

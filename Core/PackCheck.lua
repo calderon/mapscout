@@ -169,8 +169,52 @@ function lacks.graveyards(entry)
 	return true
 end
 
+-- Whether x, y (0-1) is inside an outline of the pack: { uiMapID, x1, y1,
+-- x2, y2, ... } with 0-10000 coordinates (even-odd rule)
+function PackCheck.Inside(outline, x, y)
+	local inside = false
+	local n = #outline
+	local jx, jy = outline[n - 1], outline[n]
+	for i = 2, n - 1, 2 do
+		local ix, iy = outline[i] / 10000, outline[i + 1] / 10000
+		local px, py = jx / 10000, jy / 10000
+		if (iy > y) ~= (py > y) and x < (px - ix) * (y - iy) / (py - iy) + ix then
+			inside = not inside
+		end
+		jx, jy = outline[i], outline[i + 1]
+	end
+	return inside
+end
+
+-- The same creature inside one of its areas on that map, or near one of its
+-- points or the corners of an area (on any map)
+function lacks.kills(entry)
+	local data = category("creatures")
+	local creature = data and data.creatures and data.creatures[entry.npc]
+	if not creature then
+		return true
+	end
+	local yards = PackCheck.YARDS.kills
+	for _, area in ipairs(creature.areas or {}) do
+		if area[1] == entry.map and PackCheck.Inside(area, entry.x, entry.y) then
+			return false
+		end
+		for i = 2, #area - 1, 2 do
+			if near(entry.map, entry.x, entry.y, area[1], area[i], area[i + 1], yards) then
+				return false
+			end
+		end
+	end
+	for _, point in ipairs(creature.points or {}) do
+		if near(entry.map, entry.x, entry.y, point[1], point[2], point[3], yards) then
+			return false
+		end
+	end
+	return true
+end
+
 -- Kinds the pack has nothing of yet: every one is lacking
-PackCheck.NOT_IN_PACK = { quests = true, questitems = true, kills = true, drops = true }
+PackCheck.NOT_IN_PACK = { quests = true, questitems = true, drops = true }
 
 -- Whether an entry has something the pack lacks (kind: "npcs", "objects",
 -- "entrances", "directions", "graveyards", "quests", "questitems", "kills" or

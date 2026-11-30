@@ -41,6 +41,7 @@ Providers/Services.lua
 Providers/Trainers.lua
 Providers/SpiritHealers.lua
 Providers/Gathering.lua
+Providers/Creatures.lua
 Providers/Quests.lua
 Adapters/QuestieDB.lua
 Adapters/QuestieDBServices.lua

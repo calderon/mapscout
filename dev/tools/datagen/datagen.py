@@ -169,6 +169,11 @@ def main(argv=None):
     creatures.write_areas(HARVEST, found_areas)
     print("harvest/creature_areas.csv: %d areas, %d single points" % (
         sum(1 for a in found_areas if a["kind"] == "area"), sum(1 for a in found_areas if a["kind"] == "point")))
+    creature_names, also = creatures.fixed_names(
+        creatures.names(HARVEST), creatures.fixes(os.path.join(MANUAL, "creature_names.csv")))
+    count = creatures.write_pack(os.path.join(OUT, "Creatures.lua"), args.build, date,
+                                 creatures.pack(found_areas, creature_names, also))
+    print("Creatures.lua: %d creatures" % count)
 
     found_areas, unknown = drops.areas(HARVEST, maps)
     for ui_map in unknown:

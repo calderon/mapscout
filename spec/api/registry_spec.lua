@@ -172,6 +172,24 @@ describe("API/Registry.lua", function()
 				Registry.SpotsProblem({ { mapID = 1, points = { 0, 2 } } }), 1, true)
 		end)
 
+		it("checks the areas of an entry: outlines or single points on a map", function()
+			load()
+			login()
+			local provider = MapScoutAPI:RegisterProvider("p", { name = "P" })
+			local areas = { { mapID = 1429, points = { 0.1, 0.1, 0.2, 0.1, 0.2, 0.3 } }, { mapID = 1455, points = { 0.5, 0.5 } } }
+			provider:SetEntries({
+				entry(1, { areas = areas }),
+				entry(2, { areas = {} }), -- none
+				entry(3, { areas = { { mapID = 1429, points = { 0.1, 2 } } } }), -- off the map
+			})
+			local stored = Registry.Get("p").entries
+			assert.are.equal(1, #stored)
+			assert.are.same(areas, stored[1].areas)
+			assert.are.equal(2, Registry.Get("p").skipped)
+			assert.matches("areas[1]: points must be numbers from 0 to 1",
+				Registry.SpotsProblem({ { mapID = 1, points = { 0, 2 } } }, "areas"), 1, true)
+		end)
+
 		it("forwards Invalidate to the listeners", function()
 			load()
 			login()

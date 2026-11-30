@@ -67,6 +67,7 @@ local EN = {
 	PREVIEW_SPOTS = "It can appear at any of these points, and moves between them: it may not be there now.",
 	RESULTS_SPOTS = "%d spots",
 	RESULTS_SPOT = "1 spot",
+	PREVIEW_AREAS = "Found around these areas.",
 	PREVIEW_DISTANCE = "%s away",
 
 	-- Going to a result
@@ -196,6 +197,10 @@ local EN = {
 	GATHERING_HELP_IMPORT = "No nodes yet. They come from GatherMate2: type /gathermate, go to Import and import GatherMate2Data (Merge).",
 	GATHERING_ORE = "Ore veins",
 	GATHERING_HERB = "Herbs",
+	CREATURES_NAME = "Creatures",
+	CREATURES_DESCRIPTION = "Where creatures and enemies are found",
+	DEBUG_CREATURES = "creatures",
+	DEBUG_CREATURES_RESULT = "%d creatures (data pack: %s)",
 	DEBUG_GATHERING = "gathering nodes",
 	DEBUG_GATHERING_RESULT = "%d results from other sources (data pack: %s)",
 	DEBUG_GATHERMATE = "GatherMate2 adapter",
@@ -468,6 +473,7 @@ local WORDS = {
 	GATHERING_ORE = { "ore", "vein", "mining" },
 	GATHERING_HERBS = { "herb", "herbalism", "plant", "herbs", "plants" },
 	GATHERING_HERB = { "herb", "herbalism", "plant" },
+	CREATURES = { "creature", "enemy", "mob", "creatures", "enemies", "mobs" },
 }
 
 ns.L_EN = EN

@@ -487,12 +487,13 @@ describe("Core/Contribute.lua", function()
 	end)
 
 	describe("keeps only what the data pack lacks", function()
-		local services, trainers, dungeons, healers
+		local services, trainers, dungeons, healers, creatures
 
 		-- Logs in with that pack and turns contributing on
 		local function withPack(version)
 			pack = { version = version or "0.2.0", categories = {
 				services = services, trainers = trainers, dungeons = dungeons, spirithealers = healers,
+				creatures = creatures,
 			} }
 			session(_G.MapScoutDB)
 			ns.Contribute.SetOn(true)
@@ -518,6 +519,26 @@ describe("Core/Contribute.lua", function()
 				doors = { [189] = { { "library", 1426, 1000, 1000 } } },
 			}
 			healers = { maps = { [1426] = { { 4000, 4286 } } } }
+			creatures = { creatures = {
+				[116] = { names = { enUS = "Defias Thug" }, areas = { { 1455, 4000, 4000, 6000, 4000, 6000, 6000, 4000, 6000 } } },
+				[46] = { names = { enUS = "Murloc Scout" }, points = { { 1455, 2000, 2000 } } },
+			} }
+		end)
+
+		it("not a creature killed inside its area or near its point, but elsewhere", function()
+			withPack()
+			local function kill(npcID, x, y)
+				ns.Contribute.Keep("kill", { npc = npcID, name = "?", locale = "enUS", map = 1455, x = x, y = y, at = 7 })
+			end
+			kill(116, 0.5, 0.5) -- inside its area
+			kill(116, 0.605, 0.4) -- 5 yards from a corner
+			kill(46, 0.205, 0.2) -- 5 yards from its point
+			assert.are.equal(0, kept("kills"))
+			kill(116, 0.8, 0.8) -- far from its area
+			kill(46, 0.5, 0.5) -- far from its point
+			kill(118, 0.5, 0.5) -- a creature the pack does not have
+			assert.are.equal(3, kept("kills"))
+			assert.are.same({}, ReportedErrors)
 		end)
 
 		it("not a service the pack has near that place, but one farther away", function()

@@ -1,0 +1,5 @@
+# Typos in the game's own creature names, fixed by hand (see creatures.py): the
+# result shows the fixed name, and the game's spelling still finds it.
+# npc, locale, game (as the game writes it), name (fixed), sources
+npc,locale,game,name,sources
+40,esES,Minero klbold,Minero kóbold,"Forever's typo: every other kobold is ""kóbold"" (Geomántico kóbold, 476); Daniel 2026-11-30"

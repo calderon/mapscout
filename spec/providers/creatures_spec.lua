@@ -1,0 +1,168 @@
+-- Providers/Creatures.lua: where creatures are found, from the static data pack
+describe("Providers/Creatures.lua", function()
+	local ns, frame, loads, locale, log
+	local MAPS = dofile("spec/fixtures/maps.lua")
+
+	local PACK = {
+		creatures = {
+			[40] = {
+				names = { esES = "Minero kóbold", enUS = "Kobold Miner" },
+				also = { "Minero klbold" },
+				areas = { { 1426, 4000, 4000, 6000, 4000, 6000, 6000, 4000, 6000 } },
+				points = { { 1455, 1000, 2000 } },
+			},
+			[476] = {
+				names = { esES = "Geomántico kóbold" },
+				quests = { 91723 },
+				areas = { { 1426, 1000, 1000, 2000, 1000, 2000, 2000 } },
+			},
+			[1922] = {
+				names = { esMX = "Lobo gris del bosque" },
+				points = { { 1426, 6408, 6534 }, { 1426, 6708, 6818 } },
+			},
+		},
+	}
+
+	before_each(function()
+		ResetWoW()
+		rawset(_G, "MapScoutDataForever", nil)
+		loads, locale, log = 0, "esES", {}
+		StubGlobals({
+			WOW_PROJECT_ID = 18,
+			GetLocale = function() return locale end,
+			C_Map = {
+				GetMapInfo = function(id)
+					return MAPS[id] or { mapID = id, name = "?", mapType = 3, parentMapID = 1415 }
+				end,
+				GetMapChildrenInfo = function() return {} end,
+			},
+			C_XMLUtil = { GetTemplateInfo = function() return {} end },
+			C_QuestLog = {
+				GetNumQuestLogEntries = function() return #log end,
+				GetInfo = function(i) return { questID = log[i].id } end,
+				GetQuestObjectives = function(id)
+					for _, quest in ipairs(log) do
+						if quest.id == id then
+							return quest.objectives
+						end
+					end
+				end,
+			},
+			C_AddOns = {
+				LoadAddOn = function()
+					loads = loads + 1
+					rawset(_G, "MapScoutDataForever", { categories = { creatures = function() return PACK end } })
+					return true
+				end,
+				IsAddOnLoadOnDemand = function() return true end,
+				GetAddOnMetadata = function() end,
+			},
+		})
+	end)
+
+	local function start()
+		local before = #FakeFrames
+		ns = LoadAddonFile("Core/Init.lua")
+		frame = FakeFrames[before + 1]
+		for _, file in ipairs({ "Locales/enUS.lua", "Locales/esES.lua", "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua",
+			"Core/Packs.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Core/RecorderKills.lua",
+			"API/MapScoutAPI.lua", "API/Registry.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
+			"Providers/Creatures.lua" }) do
+			LoadAddonFile(file, ns)
+		end
+		frame:Fire("ADDON_LOADED", "MapScout")
+		frame:Fire("PLAYER_LOGIN")
+	end
+
+	after_each(function()
+		rawset(_G, "MapScoutDataForever", nil)
+	end)
+
+	local function entries()
+		return ns.Registry.Get("creatures").entries
+	end
+
+	local function entry(id)
+		for _, e in ipairs(entries()) do
+			if e.id == id then
+				return e
+			end
+		end
+	end
+
+	local function search(text)
+		local found = {}
+		for i, r in ipairs((ns.Engine.Search(ns.Query.Parse(text)))) do
+			found[i] = r.item.entry
+		end
+		return found
+	end
+
+	it("gives one result per creature, with every area and point and the zone of each", function()
+		start()
+		assert.are.equal(1, loads)
+		assert.are.equal(3, #entries())
+		local miner = entry(40)
+		assert.are.equal("Minero kóbold", miner.name)
+		assert.are.equal("Dun Morogh, Forjaz", miner.subtitle)
+		assert.are.same({
+			{ mapID = 1426, points = { 0.4, 0.4, 0.6, 0.4, 0.6, 0.6, 0.4, 0.6 } },
+			{ mapID = 1455, points = { 0.1, 0.2 } },
+		}, miner.areas)
+		-- its own point: the middle of its first area
+		assert.are.same({ 1426, 0.5, 0.5 }, { miner.mapID, miner.x, miner.y })
+		assert.are.same({}, ReportedErrors)
+	end)
+
+	it("names a creature in the player's language, a close one, English or any", function()
+		start()
+		assert.are.equal("Lobo gris del bosque", entry(1922).name) -- esMX for an esES player
+		locale = "enUS"
+		ns.Registry.SetEnabled("creatures", false)
+		ns.Registry.SetEnabled("creatures", true)
+		assert.are.equal("Kobold Miner", entry(40).name)
+		assert.are.equal("Geomántico kóbold", entry(476).name) -- the only one there is
+	end)
+
+	it("is found by its name in any language, and with @ words", function()
+		start()
+		assert.are.equal(40, search("kobold miner")[1].id)
+		assert.are.equal(40, search("minero")[1].id)
+		assert.are.equal(40, search("klbold")[1].id) -- the game's typo still finds it
+		assert.are.equal(1922, search("@enemigo lobo")[1].id)
+		assert.are.equal(1922, search("@enemy lobo")[1].id)
+		assert.are.equal(3, #search("@criatura"))
+		assert.are.equal(3, #search("@creature"))
+	end)
+
+	it("puts first the creatures a quest of the log asks to kill", function()
+		start()
+		assert.are.equal(entry(40).weight, entry(476).weight)
+		-- a quest the pack knows asks for it
+		log = { { id = 91723, objectives = {} } }
+		frame:Fire("QUEST_LOG_UPDATE")
+		RunTimers()
+		assert.are.equal(ns.Creatures.QUEST_WEIGHT, entry(476).weight)
+		assert.are.equal(ns.Creatures.WEIGHT, entry(40).weight)
+		local all = search("kobold")
+		assert.are.equal(476, all[1].id)
+		-- a kill objective that names it, in any of its languages
+		log = { { id = 7, objectives = { { type = "monster", text = "Kobold Miner slain: 0/10" } } } }
+		frame:Fire("QUEST_LOG_UPDATE")
+		RunTimers()
+		assert.are.equal(ns.Creatures.QUEST_WEIGHT, entry(40).weight)
+		assert.are.equal(ns.Creatures.WEIGHT, entry(476).weight)
+	end)
+
+	it("loads nothing and listens to nothing while off", function()
+		start()
+		ns.Registry.SetEnabled("creatures", false)
+		assert.is_false(ns.Packs.IsBuilt("creatures"))
+		log = { { id = 91723, objectives = {} } }
+		frame:Fire("QUEST_LOG_UPDATE")
+		RunTimers()
+		assert.are.same({}, entries())
+		ns.Registry.SetEnabled("creatures", true)
+		assert.are.equal(ns.Creatures.QUEST_WEIGHT, entry(476).weight)
+	end)
+end)
