@@ -36,6 +36,7 @@
 --   quiet true when the chat should not say each location saved
 --   noremind  true when the chat should not remind to send
 --   played    seconds played since the last reminder or sending
+--   ask  the answer to the question asked the first time (Core/ContributeAsk.lua)
 -- Only what the data pack lacks is kept (Core/PackCheck.lua): a service, a
 -- mailbox, an entrance or a graveyard the pack has near that place is not;
 -- quests are not in the pack yet, so all are kept.
@@ -364,6 +365,16 @@ function Contribute.SetOn(on)
 	end
 end
 
+-- The player's own choice (the command, the options, the question): it is
+-- also their answer to the question (Core/ContributeAsk.lua), so turned on
+-- or off by hand they are not asked
+function Contribute.Choose(on)
+	Contribute.SetOn(on)
+	if Contribute.Ask then
+		Contribute.Ask.Note(on and "yes" or "no")
+	end
+end
+
 -- Whether the chat says each new location saved
 function Contribute.Tells()
 	local data = saved()
@@ -462,12 +473,12 @@ function Contribute.Listen(fn)
 	listeners[#listeners + 1] = fn
 end
 
--- Forgets everything kept and the anonymous ID; on or off, and whether the
--- chat tells and reminds, stay as they were
+-- Forgets everything kept and the anonymous ID; on or off, whether the chat
+-- tells and reminds, and the answer to the question stay as they were
 function Contribute.Clear()
 	local data = saved()
 	if data then
-		ns.db.contribution = { on = data.on, quiet = data.quiet, noremind = data.noremind }
+		ns.db.contribution = { on = data.on, quiet = data.quiet, noremind = data.noremind, ask = data.ask }
 	end
 end
 
@@ -540,7 +551,7 @@ end
 ns.RegisterCommand("contribute", function(args)
 	args = strtrim(args or ""):lower()
 	if args == "on" or args == "off" then
-		Contribute.SetOn(args == "on")
+		Contribute.Choose(args == "on")
 		ns.Print(args == "on" and L.CONTRIBUTE_TURNED_ON or L.CONTRIBUTE_TURNED_OFF)
 	elseif args == "clear" then
 		Contribute.Clear()

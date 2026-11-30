@@ -316,6 +316,11 @@ local EN = {
 	CONTRIBUTE_GROUP_entrances = "Dungeon entrances",
 	CONTRIBUTE_GROUP_graveyards = "Graveyards",
 	CONTRIBUTE_GROUP_quests = "Quests",
+	CONTRIBUTE_ASK_TITLE = "Help improve MapScout",
+	CONTRIBUTE_ASK_TEXT = "Help make MapScout better! While you play, MapScout can note down what you find: where each trainer, each mailbox, each dungeon entrance is… With what you send us, the search gets better for you and for every player.\n\nWhat is saved:\n· where service NPCs, trainers, mailboxes, anvils and forges, dungeon entrances and graveyards are\n· what guards answer when you ask them the way\n· the quests you take and hand in\n· your game's language and a random anonymous ID\n\nWhat is never saved: your character's, realm's or guild's names, your chat, nor the time you were anywhere.\n\nEverything stays on your computer until you choose to send it. You can change your mind at any time in the options or with /ms contribute on|off.",
+	CONTRIBUTE_ASK_BUTTON_YES = "Yes, help",
+	CONTRIBUTE_ASK_BUTTON_LATER = "Not now",
+	CONTRIBUTE_ASK_LATER = "all right. If you change your mind: /ms contribute on.",
 
 	-- Search providers
 	PROVIDER_FAILED = "the search source \"%s\" failed %d times and is turned off until you reload the interface.",

@@ -53,7 +53,7 @@ local function build(parent, anchor)
 	label:SetPoint("LEFT", check, "RIGHT", 4, 0)
 	label:SetText(L.OPTIONS_CONTRIBUTE)
 	check:SetScript("OnClick", function(self)
-		ns.Contribute.SetOn(self:GetChecked())
+		ns.Contribute.Choose(self:GetChecked())
 	end)
 
 	local help = box:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
