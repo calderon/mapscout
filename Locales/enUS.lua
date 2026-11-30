@@ -201,6 +201,16 @@ local EN = {
 	CREATURES_DESCRIPTION = "Where creatures and enemies are found",
 	DEBUG_CREATURES = "creatures",
 	DEBUG_CREATURES_RESULT = "%d creatures (data pack: %s)",
+	ITEMS_NAME = "Items",
+	ITEMS_DESCRIPTION = "Where to get an item: what it drops from, and where",
+	ITEMS_FOR_QUEST = "For: %s",
+	ITEMS_FROM_BAGS = "Opened from the bags",
+	ITEMS_SOURCE_NPC = "A creature",
+	ITEMS_SOURCE_OBJECT = "A chest or object",
+	ITEMS_SOURCE_ITEM = "A container",
+	RESULTS_MORE_SOURCES = "… and %d more",
+	DEBUG_ITEMS = "items",
+	DEBUG_ITEMS_RESULT = "%d items (data pack: %s)",
 	DEBUG_GATHERING = "gathering nodes",
 	DEBUG_GATHERING_RESULT = "%d results from other sources (data pack: %s)",
 	DEBUG_GATHERMATE = "GatherMate2 adapter",
@@ -474,6 +484,7 @@ local WORDS = {
 	GATHERING_HERBS = { "herb", "herbalism", "plant", "herbs", "plants" },
 	GATHERING_HERB = { "herb", "herbalism", "plant" },
 	CREATURES = { "creature", "enemy", "mob", "creatures", "enemies", "mobs" },
+	ITEMS = { "item", "loot", "drop", "items" },
 }
 
 ns.L_EN = EN

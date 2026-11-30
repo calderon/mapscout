@@ -1,0 +1,96 @@
+"""Tests for where to get an item (no game, no network)."""
+
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import drops  # noqa: E402
+import items  # noqa: E402
+import questitems  # noqa: E402
+
+
+def point(item, name="Paño de lino", locale="esES"):
+    return {"item": str(item), "name": name, "locale": locale}
+
+
+def quest_row(item, quests, source="npc", source_id=116, source_name="Bandido Defias"):
+    return {"item": str(item), "quests": quests, "source": source, "sourceID": str(source_id),
+            "sourceName": source_name, "locale": "esES"}
+
+
+def area(item, source, source_id, kind, outline="", ui_map="1429"):
+    return {"item": str(item), "source": source, "sourceID": str(source_id), "uiMap": ui_map if outline else "",
+            "kind": kind, "points": "1", "outline": outline}
+
+
+class Items(unittest.TestCase):
+    def test_names_take_the_most_common_spelling_per_language(self):
+        rows = [point(2589), point(2589), point(2589, "Paño de lino viejo"), point(2589, "Linen Cloth", "enUS")]
+        self.assertEqual({2589: {"esES": "Paño de lino", "enUS": "Linen Cloth"}}, items.names(rows))
+
+    def test_quests_join_every_row_of_an_item(self):
+        rows = [quest_row(1019, "83"), quest_row(1019, "83 7"), quest_row(2589, "")]
+        self.assertEqual({1019: [7, 83]}, items.quests(rows))
+
+    def test_source_names_prefer_the_creatures_names(self):
+        rows = [quest_row(1019, "83", source_id=116, source_name="Bandida Defias"),
+                quest_row(1019, "83", source_id=117, source_name="Gnoll"),
+                quest_row(1019, "83", source="object", source_id=55, source_name="Cofre"),
+                quest_row(1019, "83", source="item", source_id=9, source_name="")]
+        found = items.source_names(rows, {116: {"esES": "Bandido Defias", "enUS": "Defias Thug"}})
+        self.assertEqual({116: {"esES": "Bandido Defias", "enUS": "Defias Thug"}, 117: {"esES": "Gnoll"}},
+                         found["npc"])
+        self.assertEqual({55: {"esES": "Cofre"}}, found["object"])
+
+    def test_pack_joins_the_sources_of_each_item(self):
+        rows = [area(2589, "object", 9, "point", "0.6:0.6"),
+                area(2589, "npc", 40, "area", "0.5:0.5 0.52:0.5 0.52:0.53"),
+                area(2589, "npc", 40, "point", "0.9:0.9"),
+                area(247884, "item", 247883, "container"),
+                area(3, "npc", 40, "point", "0.1:0.1")]
+        found = items.pack(rows, {2589: {"esES": "Paño de lino"}, 247884: {"esES": "Residuo luminoso"}},
+                           {2589: [1921]})
+        self.assertEqual([2589, 247884], sorted(found))  # no name: left out
+        self.assertEqual({"names": {"esES": "Paño de lino"}, "quests": [1921], "sources": [
+            {"kind": "npc", "id": 40, "areas": [[1429, 5000, 5000, 5200, 5000, 5200, 5300]],
+             "points": [[1429, 9000, 9000]]},
+            {"kind": "object", "id": 9, "areas": [], "points": [[1429, 6000, 6000]]},
+        ]}, found[2589])
+        self.assertEqual([{"kind": "item", "id": 247883, "areas": [], "points": []}], found[247884]["sources"])
+
+    def test_write_pack_names_only_the_sources_used(self):
+        folder = tempfile.mkdtemp()
+        path = os.path.join(folder, "Items.lua")
+        found = {2589: {"names": {"esES": "Paño de lino"}, "quests": [], "sources": [
+            {"kind": "npc", "id": 40, "areas": [], "points": [[1429, 9000, 9000]]},
+            {"kind": "item", "id": 7, "areas": [], "points": []}]}}
+        names = {"npc": {40: {"esES": "Minero kóbold"}, 41: {"esES": "Otro"}}, "object": {}}
+        self.assertEqual(1, items.write_pack(path, "1.60.1.71139", "2026-11-25", found, names))
+        with open(path, encoding="utf-8") as source:
+            text = source.read()
+        self.assertIn('names = { esES = "Paño de lino" },', text)
+        self.assertIn('{ "npc", 40, points = { { 1429, 9000, 9000 } } },', text)
+        self.assertIn('{ "item", 7 },', text)
+        self.assertIn('[40] = { esES = "Minero kóbold" },', text)
+        self.assertNotIn("Otro", text)
+        self.assertNotIn("quests", text.split("items = {")[1].split("npcs")[0])
+
+    def test_drops_take_in_the_quest_items_points(self):
+        folder = tempfile.mkdtemp()
+        drops.import_saved(folder, {"2589:npc:40:1429:500:500": {
+            "item": 2589, "name": "Paño de lino", "locale": "esES", "source": "npc", "sourceID": 40,
+            "map": 1429, "x": 0.5, "y": 0.5}})
+        questitems.import_saved(folder, {
+            "2589:npc:40:1429:500:500": {"item": 2589, "name": "Paño de lino", "locale": "esES", "source": "npc",
+                                         "sourceID": 40, "quests": [1921], "map": 1429, "x": 0.5, "y": 0.5},
+            "1019:npc:116:1429:700:780": {"item": 1019, "name": "Pañuelo", "locale": "esES", "source": "npc",
+                                          "sourceID": 116, "quests": [83], "map": 1429, "x": 0.7, "y": 0.78}})
+        self.assertEqual(["1019:npc:116:1429:700:780", "2589:npc:40:1429:500:500"],
+                         sorted(r["key"] for r in drops.loot_points(folder)))
+
+
+if __name__ == "__main__":
+    unittest.main()

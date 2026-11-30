@@ -140,6 +140,32 @@ local function spotsProblem(spots, field)
 end
 Registry.SpotsProblem = spotsProblem
 
+-- What is wrong with sources, or nil: where to get something (an item: what
+-- it drops from), a list of { name, subtitle, icon, mapID, x, y, areas }, a
+-- name each; the place and areas as an entry's, and optional (a container
+-- from the bags has none)
+local function sourcesProblem(sources)
+	if type(sources) ~= "table" then
+		return "sources must be a list"
+	end
+	for i, source in ipairs(sources) do
+		if type(source) ~= "table" or type(source.name) ~= "string" or source.name == "" then
+			return ("sources[%d] needs a name"):format(i)
+		end
+		if source.mapID ~= nil and not (type(source.mapID) == "number" and isCoord(source.x) and isCoord(source.y)) then
+			return ("sources[%d]: mapID must be a number, x and y from 0 to 1"):format(i)
+		end
+		if source.areas ~= nil then
+			local problem = spotsProblem(source.areas, ("sources[%d].areas"):format(i))
+			if problem then
+				return problem
+			end
+		end
+	end
+	return nil
+end
+Registry.SourcesProblem = sourcesProblem
+
 -- Returns nil if the entry is fine, or what is wrong with it.
 local function entryProblem(record, entry)
 	if type(entry) ~= "table" then
@@ -178,7 +204,13 @@ local function entryProblem(record, entry)
 		end
 	end
 	if entry.areas ~= nil then
-		return spotsProblem(entry.areas, "areas")
+		local problem = spotsProblem(entry.areas, "areas")
+		if problem then
+			return problem
+		end
+	end
+	if entry.sources ~= nil then
+		return sourcesProblem(entry.sources)
 	end
 	return nil
 end

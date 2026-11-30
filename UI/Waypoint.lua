@@ -121,7 +121,7 @@ function Waypoint.Go(result, text)
 		ns.SearchBar.box:ClearFocus()
 	end
 	if entry.isMap then -- a whole map (a zone, a continent): opening it is all
-		Waypoint.Remember(result, text)
+		Waypoint.Remember(result.parent or result, text)
 		return true
 	end
 	local options = ns.db and ns.db.options.waypoint or {}
@@ -129,6 +129,6 @@ function Waypoint.Go(result, text)
 		ns.Print(L.WAYPOINT_NOT_POSSIBLE:format(entry.name))
 	end
 	ns.Preview.Show(entry) -- stays until the map closes or changes
-	Waypoint.Remember(result, text)
+	Waypoint.Remember(result.parent or result, text) -- a source row: its item
 	return true
 end

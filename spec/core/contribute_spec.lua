@@ -487,13 +487,13 @@ describe("Core/Contribute.lua", function()
 	end)
 
 	describe("keeps only what the data pack lacks", function()
-		local services, trainers, dungeons, healers, creatures
+		local services, trainers, dungeons, healers, creatures, items
 
 		-- Logs in with that pack and turns contributing on
 		local function withPack(version)
 			pack = { version = version or "0.2.0", categories = {
 				services = services, trainers = trainers, dungeons = dungeons, spirithealers = healers,
-				creatures = creatures,
+				creatures = creatures, items = items,
 			} }
 			session(_G.MapScoutDB)
 			ns.Contribute.SetOn(true)
@@ -523,6 +523,48 @@ describe("Core/Contribute.lua", function()
 				[116] = { names = { enUS = "Defias Thug" }, areas = { { 1455, 4000, 4000, 6000, 4000, 6000, 6000, 4000, 6000 } } },
 				[46] = { names = { enUS = "Murloc Scout" }, points = { { 1455, 2000, 2000 } } },
 			} }
+			items = { items = {
+				[2589] = { names = { enUS = "Linen Cloth" }, sources = {
+					{ "npc", 116, areas = { { 1455, 4000, 4000, 6000, 4000, 6000, 6000, 4000, 6000 } } },
+					{ "object", 55, points = { { 1455, 2000, 2000 } } },
+				} },
+				[1019] = { names = { enUS = "Red Linen Bandana" }, quests = { 83 }, sources = { { "npc", 116,
+					points = { { 1455, 8000, 8000 } } } } },
+				[247884] = { names = { enUS = "Glowing Residue" }, sources = { { "item", 247883 } } },
+			} }
+		end)
+
+		it("not an item looted from a source the pack has there, but elsewhere or from another source", function()
+			withPack()
+			local function drop(item, source, sourceID, x, y)
+				local record = { item = item, name = "?", source = source, sourceID = sourceID, locale = "enUS", at = 7 }
+				if x then
+					record.map, record.x, record.y = 1455, x, y
+				end
+				ns.Contribute.Keep("drop", record)
+			end
+			drop(2589, "npc", 116, 0.5, 0.5) -- inside its area
+			drop(2589, "object", 55, 0.205, 0.2) -- 5 yards from its point
+			drop(247884, "item", 247883) -- a container the pack has
+			assert.are.equal(0, kept("drops"))
+			drop(2589, "npc", 116, 0.8, 0.2) -- far from that source's area
+			drop(2589, "npc", 46, 0.5, 0.5) -- a source the pack does not have for it
+			drop(247884, "item", 9) -- another container
+			drop(7, "npc", 116, 0.5, 0.5) -- an item the pack does not have
+			assert.are.equal(4, kept("drops"))
+			assert.are.same({}, ReportedErrors)
+		end)
+
+		it("not a quest item the pack has there for that quest, but one for a quest it does not know", function()
+			withPack()
+			local function questitem(quest)
+				ns.Contribute.Keep("questitem", { item = 1019, name = "?", quests = { quest }, source = "npc", sourceID = 116,
+					locale = "enUS", map = 1455, x = 0.8, y = 0.8, at = 7 })
+			end
+			questitem(83)
+			assert.are.equal(0, kept("questitems"))
+			questitem(84)
+			assert.are.equal(1, kept("questitems"))
 		end)
 
 		it("not a creature killed inside its area or near its point, but elsewhere", function()

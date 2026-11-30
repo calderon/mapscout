@@ -186,6 +186,28 @@ function PackCheck.Inside(outline, x, y)
 	return inside
 end
 
+-- Whether a place is inside one of these areas on its map, or near one of
+-- their points or the corners of an area (on any map). areas and points:
+-- pack rows { uiMapID, x1, y1, ... }.
+local function covered(entry, areas, points, yards)
+	for _, area in ipairs(areas or {}) do
+		if area[1] == entry.map and PackCheck.Inside(area, entry.x, entry.y) then
+			return true
+		end
+		for i = 2, #area - 1, 2 do
+			if near(entry.map, entry.x, entry.y, area[1], area[i], area[i + 1], yards) then
+				return true
+			end
+		end
+	end
+	for _, point in ipairs(points or {}) do
+		if near(entry.map, entry.x, entry.y, point[1], point[2], point[3], yards) then
+			return true
+		end
+	end
+	return false
+end
+
 -- The same creature inside one of its areas on that map, or near one of its
 -- points or the corners of an area (on any map)
 function lacks.kills(entry)
@@ -194,27 +216,52 @@ function lacks.kills(entry)
 	if not creature then
 		return true
 	end
-	local yards = PackCheck.YARDS.kills
-	for _, area in ipairs(creature.areas or {}) do
-		if area[1] == entry.map and PackCheck.Inside(area, entry.x, entry.y) then
-			return false
-		end
-		for i = 2, #area - 1, 2 do
-			if near(entry.map, entry.x, entry.y, area[1], area[i], area[i + 1], yards) then
-				return false
-			end
+	return not covered(entry, creature.areas, creature.points, PackCheck.YARDS.kills)
+end
+
+-- The same item from the same source: inside one of that source's areas or
+-- near one of its points, as kills; a container from the bags (no place)
+-- only needs the source. A quest item also needs the pack to know every
+-- quest it was looted for.
+local function lacksItem(entry, yards)
+	local data = category("items")
+	local item = data and data.items and data.items[entry.item]
+	if not item then
+		return true
+	end
+	local quests = {}
+	for _, questID in ipairs(item.quests or {}) do
+		quests[questID] = true
+	end
+	for _, questID in ipairs(entry.quests or {}) do
+		if not quests[questID] then
+			return true
 		end
 	end
-	for _, point in ipairs(creature.points or {}) do
-		if near(entry.map, entry.x, entry.y, point[1], point[2], point[3], yards) then
-			return false
+	for _, source in ipairs(item.sources or {}) do
+		if source[1] == entry.source and source[2] == entry.sourceID then
+			if not entry.map then
+				return false
+			end
+			return not covered(entry, source.areas, source.points, yards)
 		end
 	end
 	return true
 end
 
+function lacks.questitems(entry)
+	return lacksItem(entry, PackCheck.YARDS.questitems)
+end
+
+function lacks.drops(entry)
+	return lacksItem(entry, PackCheck.YARDS.drops)
+end
+
+-- Kinds checked even without a place: a container opened from the bags
+PackCheck.PLACELESS = { questitems = true, drops = true }
+
 -- Kinds the pack has nothing of yet: every one is lacking
-PackCheck.NOT_IN_PACK = { quests = true, questitems = true, drops = true }
+PackCheck.NOT_IN_PACK = { quests = true }
 
 -- Whether an entry has something the pack lacks (kind: "npcs", "objects",
 -- "entrances", "directions", "graveyards", "quests", "questitems", "kills" or
@@ -224,7 +271,10 @@ function PackCheck.Lacks(kind, entry)
 		return entry ~= nil
 	end
 	local check = lacks[kind]
-	if not (check and entry and entry.map and entry.x and entry.y) then
+	if not (check and entry) then
+		return false
+	end
+	if not (entry.map and entry.x and entry.y) and not (PackCheck.PLACELESS[kind] and not entry.map) then
 		return false
 	end
 	return check(entry)

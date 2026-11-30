@@ -97,6 +97,43 @@ describe("UI/Results.lua", function()
 		assert.are.equal("50 yd", ns.Results.lines[2].distance)
 	end)
 
+	it("lists a result's sources under it, the nearest first, then how many more", function()
+		StubGlobals({
+			UnitPosition = function() return 0, 0, 0, 0 end,
+			CreateVector2D = function(x, y) return { x = x, y = y } end,
+		})
+		_G.C_Map.GetWorldPosFromMapPos = function(_, pos)
+			return 0, { GetXY = function() return pos.x * 100, 0 end }
+		end
+		local sources = {
+			{ id = "a", name = "Lejos", subtitle = "Forjaz", mapID = 1455, x = 0.9, y = 0.5 },
+			{ id = "b", name = "Bolsas", subtitle = "Se abre desde las bolsas" },
+			{ id = "c", name = "Cerca", subtitle = "Forjaz", mapID = 1455, x = 0.2, y = 0.5 },
+		}
+		for i = 1, 4 do
+			sources[#sources + 1] = { id = "x" .. i, name = "Otro " .. i }
+		end
+		MapScoutAPI:RegisterProvider("items", { name = "Objetos" }):SetEntries({
+			{ id = 1, name = "Paño de lino", mapID = 1455, x = 0.5, y = 0.5, sources = sources },
+		})
+		assert.are.same({
+			"zone: In Forjaz",
+			"result: Paño de lino | Objetos",
+			"result: Cerca | Forjaz",
+			"result: Lejos | Forjaz",
+			"result: Bolsas | Se abre desde las bolsas",
+			"result: Otro 1",
+			"result: Otro 2",
+			"more: … and 2 more",
+		}, search("paño"))
+		local near = ns.Results.lines[3]
+		assert.is_true(near.source)
+		assert.are.equal("20 yd", near.distance)
+		assert.are.equal("Cerca", near.result.item.entry.name)
+		assert.are.equal(ns.Results.lines[2].result, near.result.parent) -- what the history remembers
+		assert.are.equal(ns.Results.lines[2].result, ns.Results.FirstResult())
+	end)
+
 	describe("a click outside", function()
 		local box
 
