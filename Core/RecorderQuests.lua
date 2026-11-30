@@ -10,7 +10,12 @@
 --               frequency, repeatable, tag, elite, dungeon, raid, timed,
 --               objectives ({ type, amount, text: what is asked, without the
 --               player's progress "3/8"; read again a moment later when the
---               game had not loaded an item's name yet), text and objective
+--               game had not loaded an item's name yet), text and objective.
+--               Also every quest already in the log when the recorder starts,
+--               with scan = true and the rewards the log gives (money, xp,
+--               rewards, choices, spells, where the client tells them:
+--               Forever does, checked in the game); a
+--               quest already kept adds nothing (Recorder.AddQuest)
 --   "listed"    a quest an NPC offers in its gossip window or its quest
 --               greeting (several quests and no gossip), taken or not
 --               (GOSSIP_SHOW, QUEST_GREETING): title, level, frequency,
@@ -256,8 +261,31 @@ function Recorder.RecordOffer(itemID)
 	return Recorder.Tell("quest", record)
 end
 
--- The quest log's text of a quest, keeping the quest selected in the log
-local function logText(questID, index)
+-- The items of a part of a quest in the log ("reward", "choice"): the quest
+-- is selected, and its ID given too, for clients that ask for it
+local function logItems(count, info, questID)
+	local list = {}
+	for i = 1, count or 0 do
+		local _, _, amount, _, _, itemID = call(info, i, questID)
+		if positive(itemID) then
+			list[#list + 1] = { id = itemID, count = amount or 1 }
+		end
+	end
+	return #list > 0 and list or nil
+end
+
+-- What the quest log says a quest gives, where the client can tell it
+local function logRewards(record, questID)
+	record.money = positive(call(GetQuestLogRewardMoney, questID))
+	record.xp = positive(call(GetQuestLogRewardXP, questID))
+	record.rewards = logItems(call(GetNumQuestLogRewards, questID), GetQuestLogRewardInfo, questID)
+	record.choices = logItems(call(GetNumQuestLogChoices, questID), GetQuestLogChoiceInfo, questID)
+	record.spells = rewardSpells(questID)
+end
+
+-- The quest log's text of a quest (and its rewards, when rewards), keeping the
+-- quest selected in the log
+local function logText(questID, index, record, rewards)
 	local log = C_QuestLog
 	if not (GetQuestLogQuestText and log.SetSelectedQuest) then
 		return nil
@@ -265,6 +293,9 @@ local function logText(questID, index)
 	local old = call(log.GetSelectedQuest)
 	log.SetSelectedQuest(questID)
 	local text, objective = GetQuestLogQuestText(index)
+	if rewards then
+		logRewards(record, questID)
+	end
 	log.SetSelectedQuest(old or 0)
 	return text, objective
 end
@@ -280,8 +311,10 @@ local function objectivesOf(questID, words)
 	return #list > 0 and list or nil, missing
 end
 
--- again: the second look, a moment later, for the objectives' texts
-function Recorder.RecordAccept(questID, again)
+-- again: the second look, a moment later, for the objectives' texts. fromLog: a
+-- quest already in the log when the recorder started (scan, with the rewards
+-- the log gives: no quest window told them)
+function Recorder.RecordAccept(questID, again, fromLog)
 	local log = C_QuestLog
 	local index = positive(questID) and log and call(log.GetLogIndexForQuestID, questID)
 	local info = index and call(log.GetInfo, index)
@@ -304,9 +337,10 @@ function Recorder.RecordAccept(questID, again)
 	record.repeatable = call(log.IsRepeatableQuest, questID) and true or nil
 	local missing
 	record.objectives, missing = objectivesOf(questID, words)
-	local text, objective = logText(questID, index)
+	local text, objective = logText(questID, index, record, fromLog)
 	record.text = Recorder.Anonymize(text, words)
 	record.objective = Recorder.Anonymize(objective, words)
+	record.scan = fromLog and true or nil
 	if missing and not again then
 		C_Timer.After(Recorder.OBJECTIVES_AGAIN, function()
 			if Recorder.IsRunning() then
@@ -418,6 +452,69 @@ function Recorder.RecordGreetingQuests()
 	end
 end
 
+-- The quests already in the log: taken before the recorder ran (before
+-- MapScout was installed, or before contributing). Each one is told as if just
+-- accepted (scan = true): no giver nor place, and no chat line. Returns how
+-- many were told.
+function Recorder.RecordLog()
+	local log = C_QuestLog
+	local told = 0
+	for index = 1, (log and call(log.GetNumQuestLogEntries)) or 0 do
+		local info = call(log.GetInfo, index)
+		if info and not info.isHeader and not info.isHidden and positive(info.questID)
+			and Recorder.RecordAccept(info.questID, nil, true) then
+			told = told + 1
+		end
+	end
+	return told
+end
+
+-- When the recorder starts (logging in, or contributing or the harvest turned
+-- on), the log is read once the game has loaded it: at the first
+-- QUEST_LOG_UPDATE or SCAN_DELAY seconds later, whichever comes first, and
+-- never in combat. An empty log may not have loaded yet: it waits for the next
+-- QUEST_LOG_UPDATE.
+Recorder.SCAN_DELAY = 3
+local scanWanted
+
+local function stopWaiting()
+	ns.UnregisterEvent("QUEST_LOG_UPDATE", "RecorderScan")
+	ns.UnregisterEvent("PLAYER_REGEN_ENABLED", "RecorderScan")
+end
+
+local function scan()
+	if not scanWanted then
+		return
+	end
+	if not Recorder.IsRunning() then
+		scanWanted = nil
+		stopWaiting()
+		return
+	end
+	if InCombatLockdown() then
+		ns.RegisterEvent("PLAYER_REGEN_ENABLED", "RecorderScan", scan)
+		return
+	end
+	ns.UnregisterEvent("PLAYER_REGEN_ENABLED", "RecorderScan")
+	if ((C_QuestLog and call(C_QuestLog.GetNumQuestLogEntries)) or 0) == 0 then
+		return -- maybe not loaded yet
+	end
+	scanWanted = nil
+	stopWaiting()
+	Recorder.RecordLog()
+end
+
+function Recorder.WantScan()
+	if scanWanted then
+		return
+	end
+	scanWanted = true
+	ns.RegisterEvent("QUEST_LOG_UPDATE", "RecorderScan", scan)
+	C_Timer.After(Recorder.SCAN_DELAY, scan)
+end
+
+Recorder.OnStart(function() Recorder.WantScan() end)
+
 Recorder.Listen("GOSSIP_SHOW", function() Recorder.RecordGossipQuests() end)
 Recorder.Listen("QUEST_GREETING", function() Recorder.RecordGreetingQuests() end)
 Recorder.Listen("QUEST_DETAIL", function(_, itemID) Recorder.RecordOffer(itemID) end)
@@ -455,8 +552,12 @@ end
 -- the same NPC is that one's next. Returns the quest's entry and what was new
 -- ({ quest = true, giver = who, ender = who, place = true, fields = true }), or
 -- nil when nothing was.
+-- A quest read from the log (record.scan) adds nothing to one already known.
 function Recorder.AddQuest(quests, record)
 	local entry = quests[record.id]
+	if entry and record.scan then
+		return entry, nil
+	end
 	local new = {}
 	if not entry then
 		entry = { id = record.id }

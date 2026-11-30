@@ -107,7 +107,7 @@ function keep.quest(record)
 	local data = store()
 	data.quests = data.quests or {}
 	local _, new = Recorder.AddQuest(data.quests, record)
-	if not new then
+	if not new or record.scan then -- the quests of the log: kept without a line each
 		return
 	end
 	local who = new.giver or new.ender

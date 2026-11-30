@@ -89,8 +89,24 @@ describe("Core/RecorderQuests.lua", function()
 			end,
 			C_QuestInfoSystem = { GetQuestRewardSpells = function() return window.spells or {} end },
 			C_QuestLog = {
-				GetLogIndexForQuestID = function() return log.index end,
-				GetInfo = function() return log.info end,
+				GetNumQuestLogEntries = function() return log.entries and #log.entries or 0 end,
+				GetLogIndexForQuestID = function(questID)
+					if not log.entries then
+						return log.index
+					end
+					for index, entry in ipairs(log.entries) do
+						if entry.questID == questID then
+							return index
+						end
+					end
+					return nil
+				end,
+				GetInfo = function(index)
+					if log.entries then
+						return log.entries[index]
+					end
+					return log.info
+				end,
 				GetQuestTagInfo = function() return log.tag end,
 				GetTimeAllowed = function() return log.time end,
 				IsRepeatableQuest = function() return log.repeatable end,
@@ -215,6 +231,121 @@ describe("Core/RecorderQuests.lua", function()
 		local _, new = Recorder.AddQuest(kept, quests()[2])
 		assert.is_true(new.fields)
 		assert.are.equal("Escama cristalizada", kept[333].objectives[1].text)
+	end)
+
+	describe("the quests already in the log", function()
+		local function loadLog()
+			log.entries = {
+				{ title = "Elwynn", isHeader = true },
+				{ questID = 333, title = "Harlan necesita un nuevo suministro", level = 2, frequency = 0 },
+				{ questID = 96394, title = "Una de Forever", level = 5, suggestedGroup = 3 },
+				{ questID = 5, title = "Oculta", isHidden = true },
+			}
+		end
+
+		local function scanned()
+			local list = {}
+			for _, record in ipairs(quests()) do
+				if record.scan then
+					list[#list + 1] = record
+				end
+			end
+			return list
+		end
+
+		it("are told as accepted at the first QUEST_LOG_UPDATE, once, without giver nor place", function()
+			loadLog()
+			assert.are.equal(0, #quests())
+			frame:Fire("QUEST_LOG_UPDATE")
+			local list = scanned()
+			assert.are.equal(2, #list)
+			assert.are.same({ "accept", 333, "Harlan necesita un nuevo suministro", 2 },
+				{ list[1].step, list[1].id, list[1].title, list[1].level })
+			assert.are.same({ 96394, 3 }, { list[2].id, list[2].group })
+			assert.are.same({ { type = "item", amount = 8, text = "Paño de lana" } }, list[1].objectives)
+			assert.are.equal("Texto del registro, $N.", list[1].text)
+			assert.is_nil(list[1].who)
+			assert.are.equal(12, log.selected)
+			frame:Fire("QUEST_LOG_UPDATE")
+			RunTimers()
+			assert.are.equal(2, #scanned())
+		end)
+
+		it("are read a moment later when no QUEST_LOG_UPDATE comes, and an empty log waits for one", function()
+			RunTimers()
+			assert.are.equal(0, #quests()) -- not loaded yet
+			loadLog()
+			frame:Fire("QUEST_LOG_UPDATE")
+			assert.are.equal(2, #scanned())
+		end)
+
+		it("are read again each time someone starts the recorder", function()
+			loadLog()
+			RunTimers()
+			Recorder.Start("other", function() end)
+			RunTimers()
+			assert.are.equal(4, #scanned())
+		end)
+
+		it("wait for the end of a fight", function()
+			loadLog()
+			StubGlobals({ InCombatLockdown = function() return true end })
+			frame:Fire("QUEST_LOG_UPDATE")
+			assert.are.equal(0, #quests())
+			StubGlobals({ InCombatLockdown = function() return false end })
+			frame:Fire("PLAYER_REGEN_ENABLED")
+			assert.are.equal(2, #scanned())
+		end)
+
+		it("are not read once the recorder stopped", function()
+			loadLog()
+			Recorder.Stop("test")
+			RunTimers()
+			assert.are.equal(0, #quests())
+			assert.is_nil(frame.events.QUEST_LOG_UPDATE)
+		end)
+
+		it("say the rewards the log gives, where the client tells them", function()
+			loadLog()
+			local asked = {}
+			StubGlobals({
+				GetQuestLogRewardMoney = function() return 250 end,
+				GetQuestLogRewardXP = function() return 0 end,
+				GetNumQuestLogRewards = function() return 1 end,
+				GetQuestLogRewardInfo = function(i, questID)
+					asked[#asked + 1] = { i, questID, log.selected }
+					return "", 134400, 2, 1, true, 2592
+				end,
+				GetNumQuestLogChoices = function() return 2 end,
+				GetQuestLogChoiceInfo = function(i) return "", 134400, 1, 1, true, i == 1 and 279897 or 0 end,
+			})
+			window.spells = { 1459 }
+			frame:Fire("QUEST_LOG_UPDATE")
+			local record = scanned()[1]
+			assert.are.same({ 250, nil, 1459 }, { record.money, record.xp, record.spells[1] })
+			assert.are.same({ { id = 2592, count = 2 } }, record.rewards)
+			assert.are.same({ { id = 279897, count = 1 } }, record.choices)
+			assert.are.same({ 1, 333, 333 }, asked[1]) -- with the quest selected
+		end)
+
+		it("leave the rewards out when the client cannot tell them", function()
+			loadLog()
+			frame:Fire("QUEST_LOG_UPDATE")
+			local record = scanned()[1]
+			assert.are.same({}, { record.money, record.xp, record.rewards, record.choices, record.spells })
+		end)
+
+		it("add nothing to a quest already kept", function()
+			local kept = {}
+			Recorder.AddQuest(kept, { id = 333, step = "offer", title = "T", text = "A" })
+			local _, new = Recorder.AddQuest(kept, { id = 333, step = "accept", title = "T", level = 2, scan = true })
+			assert.is_nil(new)
+			assert.is_nil(kept[333].level)
+			_, new = Recorder.AddQuest(kept, { id = 334, step = "accept", title = "U", level = 4, scan = true })
+			assert.is_true(new.quest)
+			assert.is_nil(kept[334].givers)
+			assert.is_nil(kept[334].scan)
+		end)
 	end)
 
 	it("tells the quests an NPC's gossip window offers and takes", function()
