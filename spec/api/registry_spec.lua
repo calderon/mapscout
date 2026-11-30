@@ -151,6 +151,27 @@ describe("API/Registry.lua", function()
 			assert.matches("route[1]: points must be numbers from 0 to 1", Registry.RouteProblem({ { mapID = 1, points = { 0, 0, 2, 0 } } }), 1, true)
 		end)
 
+		it("checks the spots of an entry: one point or more on a map", function()
+			load()
+			login()
+			local provider = MapScoutAPI:RegisterProvider("p", { name = "P" })
+			local spots = { { mapID = 1429, points = { 0.1, 0.2, 0.3, 0.4 } }, { mapID = 1455, points = { 0.5, 0.5 } } }
+			provider:SetEntries({
+				entry(1, { spots = spots }),
+				entry(2, { spots = {} }), -- none
+				entry(3, { spots = { { mapID = 1429, points = { 0.1 } } } }), -- half a point
+				entry(4, { spots = { { points = { 0.1, 0.2 } } } }), -- no map
+				entry(5, { spots = { { mapID = 1429, points = { 0.1, 1.5 } } } }), -- off the map
+			})
+			local stored = Registry.Get("p").entries
+			assert.are.equal(1, #stored)
+			assert.are.same(spots, stored[1].spots)
+			assert.are.equal(4, Registry.Get("p").skipped)
+			assert.is_nil(Registry.SpotsProblem(spots))
+			assert.matches("spots[1]: points must be numbers from 0 to 1",
+				Registry.SpotsProblem({ { mapID = 1, points = { 0, 2 } } }), 1, true)
+		end)
+
 		it("forwards Invalidate to the listeners", function()
 			load()
 			login()

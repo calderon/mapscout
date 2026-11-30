@@ -64,6 +64,9 @@ local EN = {
 
 	-- Preview
 	PREVIEW_COORDS = "%.1f, %.1f",
+	PREVIEW_SPOTS = "It can appear at any of these points, and moves between them: it may not be there now.",
+	RESULTS_SPOTS = "%d spots",
+	RESULTS_SPOT = "1 spot",
 	PREVIEW_DISTANCE = "%s away",
 
 	-- Going to a result
@@ -188,6 +191,15 @@ local EN = {
 	SPIRIT_HEALERS_DESCRIPTION = "The spirit healers at the graveyards, to come back to life after dying",
 	DEBUG_SPIRIT_HEALERS = "spirit healers",
 	DEBUG_SPIRIT_HEALERS_RESULT = "%d spirit healers from our data, %d from other sources (data pack: %s)",
+	GATHERING_NAME = "Gathering",
+	GATHERING_DESCRIPTION = "Mining veins and herbs, also without Mining or Herbalism",
+	GATHERING_HELP_IMPORT = "No nodes yet. They come from GatherMate2: type /gathermate, go to Import and import GatherMate2Data (Merge).",
+	GATHERING_ORE = "Ore veins",
+	GATHERING_HERB = "Herbs",
+	DEBUG_GATHERING = "gathering nodes",
+	DEBUG_GATHERING_RESULT = "%d results from other sources (data pack: %s)",
+	DEBUG_GATHERMATE = "GatherMate2 adapter",
+	DEBUG_GATHERMATE_RESULT = "%d maps read, %d results, %.0f ms",
 	DEBUG_QUESTIE_HEALERS = "spirit healers from QuestieDB",
 	DEBUG_QUESTIE_HEALERS_RESULT = "QuestieDB: %d NPCs, %d spirit healers, built in %.0f ms",
 
@@ -451,6 +463,11 @@ local WORDS = {
 	VENDOR = { "vendor", "merchant", "shop", "vendors" },
 	SPIRIT_HEALERS = { "spirithealer", "graveyard", "spirithealers", "graveyards" },
 	SPIRIT_HEALER = { "spirit healer", "graveyard", "angel", "cemetery", "resurrect" },
+	GATHERING = { "gathering", "gather", "node", "nodes" },
+	GATHERING_ORES = { "ore", "vein", "mining", "ores", "veins" },
+	GATHERING_ORE = { "ore", "vein", "mining" },
+	GATHERING_HERBS = { "herb", "herbalism", "plant", "herbs", "plants" },
+	GATHERING_HERB = { "herb", "herbalism", "plant" },
 }
 
 ns.L_EN = EN

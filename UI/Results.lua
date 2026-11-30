@@ -45,6 +45,13 @@ local function subtitle(result)
 	if entry.roams or entry.route then
 		parts[#parts + 1] = L.RESULTS_ROAMS -- one spot of its route, not where it is now
 	end
+	if entry.spots then
+		local count = 0
+		for _, list in ipairs(entry.spots) do
+			count = count + #list.points / 2
+		end
+		parts[#parts + 1] = count == 1 and L.RESULTS_SPOT or L.RESULTS_SPOTS:format(count) -- may be at any of them
+	end
 	local place = ns.MapPlace(entry.mapID)
 	if place and result.inZone and place.mapID ~= ns.Map.GetMapID() then
 		parts[#parts + 1] = place.name -- a city or place inside the open map
@@ -140,7 +147,7 @@ function Results.Build(results, query, stats)
 		local entry = result.item.entry
 		local line = { kind = "result", result = result, text = entry.name, subtitle = subtitle(result) }
 		if result.inZone and not entry.isMap then
-			local yards = ns.DistanceToPlayer(entry.mapID, entry.x, entry.y)
+			local yards = ns.EntryDistance(entry)
 			line.distance = yards and ns.FormatDistance(yards)
 		end
 		lines[#lines + 1] = line
@@ -355,7 +362,7 @@ function Results.UpdateDistances()
 		local line = row.line
 		if line and line.kind == "result" and line.distance then
 			local entry = line.result.item.entry
-			local yards = ns.DistanceToPlayer(entry.mapID, entry.x, entry.y)
+			local yards = ns.EntryDistance(entry)
 			line.distance = yards and ns.FormatDistance(yards) or line.distance
 			row.Distance:SetText(line.distance)
 		end

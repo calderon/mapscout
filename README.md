@@ -10,6 +10,13 @@ Any other addon can add its own results and actions to the search through the pu
 
 > MapScout is in development. Bugs and ideas: [GitHub Issues](https://github.com/calderon/mapscout/issues).
 
+### Works better with
+
+Strongly recommended: MapScout uses them by itself when installed.
+
+- **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: available quests, vendors, spirit healers and more services.
+- **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (both needed): mining veins and herbs. Import its data once: `/gathermate` › *Import* › *GatherMate2Data*.
+
 ### Helping improve MapScout's data
 
 MapScout can help improve its own data while you play. It is **off** until you turn it on, in the options (*Help improve MapScout's data*) or with `/ms contribute on`.
@@ -54,6 +61,13 @@ Any addon can add its own results and actions to MapScout through `MapScoutAPI`.
 Cualquier otro addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`.
 
 > MapScout está en desarrollo. Errores e ideas: [GitHub Issues](https://github.com/calderon/mapscout/issues).
+
+### Funciona mejor con
+
+Muy recomendados: MapScout los usa solo si están instalados.
+
+- **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: misiones disponibles, vendedores, ángeles de la resurrección y más servicios.
+- **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (hacen falta los dos): menas y hierbas. Importa sus datos una vez: `/gathermate` › *Importar* › *GatherMate2Data*.
 
 ### Ayudar a mejorar los datos de MapScout
 

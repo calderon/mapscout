@@ -41,10 +41,25 @@ function Waypoint.PinMap(mapID, x, y)
 	return nil
 end
 
+-- The point to pin for a result with spots (a mining vein may be at any of
+-- them): the one nearest to the player, or its own point when that can't be
+-- known. A copy of the entry with that point.
+function Waypoint.SpotFor(entry)
+	local mapID, x, y = ns.PlayerMapPosition()
+	local spotMap, sx, sy
+	if mapID then
+		spotMap, sx, sy = ns.NearestSpot(entry.spots, mapID, x, y)
+	end
+	return { name = entry.name, mapID = spotMap or entry.mapID, x = sx or entry.x, y = sy or entry.y }
+end
+
 -- Sets the pins the player wants for a place. Returns the map of the game's
 -- pin, or nil when it couldn't be set.
 function Waypoint.Set(entry)
 	local options = ns.db and ns.db.options.waypoint or {}
+	if entry.spots then
+		entry = Waypoint.SpotFor(entry)
+	end
 	local pinMap
 	if options.native and UiMapPoint and C_Map.SetUserWaypoint then
 		local mapID, x, y = Waypoint.PinMap(entry.mapID, entry.x, entry.y)

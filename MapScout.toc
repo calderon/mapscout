@@ -8,7 +8,7 @@
 ## Version: 0.0.0
 # x-release-please-end
 ## Category: Map
-## OptionalDeps: Bridge, TomTom, QuestieDB
+## OptionalDeps: Bridge, TomTom, QuestieDB, GatherMate2
 ## SavedVariables: MapScoutDB
 ## SavedVariablesPerCharacter: MapScoutCharDB
 
@@ -40,10 +40,12 @@ Providers/Transport.lua
 Providers/Services.lua
 Providers/Trainers.lua
 Providers/SpiritHealers.lua
+Providers/Gathering.lua
 Providers/Quests.lua
 Adapters/QuestieDB.lua
 Adapters/QuestieDBServices.lua
 Adapters/QuestieDBSpiritHealers.lua
+Adapters/GatherMate2.lua
 UI/Map.lua
 UI/SearchBar.lua
 UI/Preview.lua

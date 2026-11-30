@@ -272,6 +272,9 @@ function Frame:AddLine(text)
 	rawset(self, "lines", lines)
 	table.insert(lines, text)
 end
+function Frame:SetTexture(texture)
+	self.texture = texture
+end
 function Frame:CreateTexture()
 	return newFrame("Texture", nil, self)
 end

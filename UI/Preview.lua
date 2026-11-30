@@ -5,6 +5,9 @@
 -- An NPC who walks a route has no exact point: its route is drawn instead
 -- (the part on the open map), or, when the route isn't known, a big soft
 -- circle without the pin.
+-- Something that may be at any of several spots (a mining vein, an herb) has
+-- all of them drawn as small pulsing dots (its own icon when it has one,
+-- spotIcon), without the pin.
 -- The marker is MapScout's own frame hung on the map's canvas (as Bridge's
 -- pins), so it follows zoom and panning, and keeps its size on screen.
 -- ns.Preview.Show(place) / ns.Preview.Hide() are the only way in: the results
@@ -23,8 +26,11 @@ Preview.PIN_TEXTURE = "Interface\\Minimap\\MiniMap-TrackingBorder"
 Preview.GLOW_TEXTURE = "Interface\\Cooldown\\ping4"
 Preview.ROAM_SIZE = 140 -- the soft circle of an NPC that roams with no known route
 Preview.ROUTE_THICKNESS = 3 -- route lines, on screen
+Preview.SPOT_SIZE = 16 -- the dots of a result with spots, on screen
+Preview.SPOT_TEXTURE = "Interface\\Cooldown\\star4"
+Preview.SPOT_ICON_SIZE = 14 -- a spot drawn with the result's own icon (spotIcon)
 
-local marker, routeFrame
+local marker, routeFrame, spotsFrame
 
 -- Where a point of some map is on the open map (kept here for existing callers)
 Preview.PositionOnMap = function(...)
@@ -93,8 +99,8 @@ end
 
 -- The route's own frame on the canvas: its lines are drawn in a frame scaled
 -- like the marker, so they keep their thickness on screen
-local function createRouteFrame(parent)
-	local frame = CreateFrame("Frame", "MapScoutPreviewRoute", parent)
+local function createRouteFrame(parent, name)
+	local frame = CreateFrame("Frame", name or "MapScoutPreviewRoute", parent)
 	frame:EnableMouse(false)
 	frame.lines = {}
 	local pulse = frame:CreateAnimationGroup()
@@ -166,6 +172,80 @@ local function showRoute(target, route, openMapID)
 	return true
 end
 
+-- Where the spots of a result are on the open map: { x, y } (0-1) per spot
+-- that falls inside it
+function Preview.SpotPositions(spots, openMapID)
+	local list = {}
+	for _, spot in ipairs(spots or {}) do
+		local points = spot.points or {}
+		for i = 1, #points - 1, 2 do
+			local x, y = ns.PositionOnMap(spot.mapID, points[i], points[i + 1], openMapID)
+			if x and x >= 0 and x <= 1 and y >= 0 and y <= 1 then
+				list[#list + 1] = { x, y }
+			end
+		end
+	end
+	return list
+end
+
+-- Dot i of the spots frame, made once, drawn as the result's own icon or,
+-- without one, a golden star
+local function spotDot(i, icon)
+	local dot = spotsFrame.dots[i]
+	if not dot then
+		dot = { spotsFrame:CreateTexture(nil, "ARTWORK") }
+		spotsFrame.dots[i] = dot
+	end
+	local texture = dot[1]
+	if icon then
+		texture:SetTexture(icon)
+		texture:SetBlendMode("BLEND")
+		texture:SetVertexColor(1, 1, 1)
+		texture:SetSize(Preview.SPOT_ICON_SIZE, Preview.SPOT_ICON_SIZE)
+	else
+		texture:SetTexture(Preview.SPOT_TEXTURE)
+		texture:SetBlendMode("ADD")
+		texture:SetVertexColor(1, 0.82, 0)
+		texture:SetSize(Preview.SPOT_SIZE, Preview.SPOT_SIZE)
+	end
+	return dot
+end
+
+-- Draws every spot on the canvas. Returns true if some are on the open map.
+local function showSpots(target, spots, openMapID, icon)
+	local positions = Preview.SpotPositions(spots, openMapID)
+	if #positions == 0 then
+		return false
+	end
+	if not spotsFrame then
+		spotsFrame = createRouteFrame(target, "MapScoutPreviewSpots") -- the same kind of frame: own scale, pulsing
+		spotsFrame.dots = {}
+	end
+	spotsFrame:SetParent(target)
+	local scale = canvasScaleOf()
+	local width, height = target:GetWidth() * scale, target:GetHeight() * scale
+	spotsFrame:SetScale(1 / scale) -- same size on screen at any zoom
+	spotsFrame:ClearAllPoints()
+	spotsFrame:SetPoint("TOPLEFT", target, "TOPLEFT", 0, 0)
+	spotsFrame:SetSize(width, height)
+	spotsFrame:SetFrameLevel(math.min(math.max(target:GetFrameLevel() + 1500, 9000), 9990))
+	for i, position in ipairs(positions) do
+		for _, texture in ipairs(spotDot(i, icon)) do
+			texture:ClearAllPoints()
+			texture:SetPoint("CENTER", spotsFrame, "TOPLEFT", position[1] * width, -position[2] * height)
+			texture:Show()
+		end
+	end
+	for i = #positions + 1, #spotsFrame.dots do
+		for _, texture in ipairs(spotsFrame.dots[i]) do
+			texture:Hide()
+		end
+	end
+	spotsFrame:Show()
+	spotsFrame.Pulse:Play()
+	return true
+end
+
 -- Shows a place { mapID, x, y } if it is on the open map: its route when it
 -- has one, a big soft circle when it roams with no known route, else the
 -- marker on the point. Returns true when something is shown.
@@ -173,6 +253,13 @@ function Preview.Show(place)
 	Preview.Hide()
 	local target = canvas()
 	local openMapID = ns.Map.GetMapID()
+	if target and place.spots then
+		if showSpots(target, place.spots, openMapID, place.spotIcon) then
+			Preview.shown = { mapID = place.mapID, x = place.x, y = place.y, spots = true }
+			return true
+		end
+		return false -- none on this map: no pin on one of them, as if it were there
+	end
 	if target and place.route and showRoute(target, place.route, openMapID) then
 		Preview.shown = { mapID = place.mapID, x = place.x, y = place.y, route = true }
 		return true
@@ -211,6 +298,10 @@ function Preview.Hide()
 		routeFrame.Pulse:Stop()
 		routeFrame:Hide()
 	end
+	if spotsFrame then
+		spotsFrame.Pulse:Stop()
+		spotsFrame:Hide()
+	end
 	Preview.shown = nil
 end
 
@@ -229,7 +320,9 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 		end
 		tooltip:AddLine(where, 1, 0.82, 0)
 	end
-	if entry.x and entry.y then
+	if entry.spots then
+		tooltip:AddLine(L.PREVIEW_SPOTS, 0.7, 0.7, 0.7, true) -- any of them, not that it is there now
+	elseif entry.x and entry.y then
 		tooltip:AddLine(L.PREVIEW_COORDS:format(entry.x * 100, entry.y * 100), 0.7, 0.7, 0.7)
 	end
 	if distance then

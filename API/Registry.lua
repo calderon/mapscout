@@ -116,6 +116,28 @@ local function routeProblem(route)
 end
 Registry.RouteProblem = routeProblem
 
+-- What is wrong with spots, or nil: the points where something may be (a
+-- mining vein, an herb), any of them, as a list of { mapID, points = { x1,
+-- y1, x2, y2... } } (0-1), at least one point each
+local function spotsProblem(spots)
+	if type(spots) ~= "table" or #spots == 0 then
+		return "spots must be a list of points on maps"
+	end
+	for i, list in ipairs(spots) do
+		local mapID, points = type(list) == "table" and list.mapID, type(list) == "table" and list.points
+		if type(mapID) ~= "number" or type(points) ~= "table" or #points < 2 or #points % 2 ~= 0 then
+			return ("spots[%d] needs a mapID and at least one point (x1, y1, x2, y2...)"):format(i)
+		end
+		for _, value in ipairs(points) do
+			if not isCoord(value) then
+				return ("spots[%d]: points must be numbers from 0 to 1"):format(i)
+			end
+		end
+	end
+	return nil
+end
+Registry.SpotsProblem = spotsProblem
+
 -- Returns nil if the entry is fine, or what is wrong with it.
 local function entryProblem(record, entry)
 	if type(entry) ~= "table" then
@@ -142,7 +164,13 @@ local function entryProblem(record, entry)
 		return "roams must be true or false"
 	end
 	if entry.route ~= nil then
-		return routeProblem(entry.route)
+		local problem = routeProblem(entry.route)
+		if problem then
+			return problem
+		end
+	end
+	if entry.spots ~= nil then
+		return spotsProblem(entry.spots)
 	end
 	return nil
 end
