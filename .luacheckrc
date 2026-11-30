@@ -58,7 +58,8 @@ read_globals = {
 	"GetRewardText", "GetRewardMoney", "GetRewardXP", "GetNumQuestRewards", "GetNumQuestChoices", "GetNumQuestItems",
 	"GetQuestItemInfo", "GetQuestItemLink", "GetQuestMoneyToGet", "GetQuestLogQuestText", "UnitSex",
 	"GetNumAvailableQuests", "GetAvailableQuestInfo", "GetAvailableTitle", "GetAvailableLevel", "GetNumActiveQuests",
-	"GetActiveQuestID", "GetActiveTitle",
+	"GetActiveQuestID", "GetActiveTitle", "GetQuestLogRewardMoney", "GetQuestLogRewardXP", "GetNumQuestLogRewards",
+	"GetQuestLogRewardInfo", "GetNumQuestLogChoices", "GetQuestLogChoiceInfo",
 	-- Frames and UI
 	"UIParent", "WorldFrame", "WorldMapFrame", "GameTooltip", "MenuUtil", "Settings", "UiMapPoint",
 	"ChatFrame_OpenChat", "DEFAULT_CHAT_FRAME", "EventRegistry", "TomTom", "UISpecialFrames",

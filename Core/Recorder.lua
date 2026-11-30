@@ -23,7 +23,8 @@
 --   "direction": { map, x, y, name, texture, poi, guard, asked, locale, at }.
 --     The place a city guard marks on the map when asked for a service
 --     ("Profession trainer > Alchemy": the choices that led to it)
---   "quest": a quest offered, accepted or handed in (Core/RecorderQuests.lua)
+--   "quest": a quest offered, accepted or handed in, or already in the
+--     player's log when the recorder starts (Core/RecorderQuests.lua)
 -- When an entrance or a death happened but gave no place, record is nil and
 -- why says what there was: entrance { name, kind, instance, age, noPosition },
 -- death { map, continent }.
@@ -554,12 +555,22 @@ local function listen(on)
 	end
 end
 
+-- Another file of the recorder does something each time someone starts it
+-- (also when it already ran for someone else): fn(owner)
+local starters = {}
+function Recorder.OnStart(fn)
+	starters[#starters + 1] = fn
+end
+
 function Recorder.Start(owner, fn)
 	assert(owner ~= nil, "owner is required")
 	assert(type(fn) == "function", "fn must be a function")
 	listeners[owner] = fn
 	if not running then
 		listen(true)
+	end
+	for _, start in ipairs(starters) do
+		xpcall(start, geterrorhandler(), owner)
 	end
 end
 

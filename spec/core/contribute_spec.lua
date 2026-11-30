@@ -824,6 +824,21 @@ describe("Core/Contribute.lua", function()
 			assert.is_nil(_G.MapScoutDB.contribution.quests[333].sent)
 		end)
 
+		it("keeps a quest of the log without a line in the chat, and a later giver as a location", function()
+			ns.Contribute.SetOn(true)
+			local before = #ChatLog
+			ns.Contribute.Keep("quest", { id = 333, step = "accept", title = "Harlan", level = 2, scan = true })
+			assert.are.equal(before, #ChatLog)
+			assert.are.equal(2, _G.MapScoutDB.contribution.quests[333].level)
+			assert.is_nil(_G.MapScoutDB.contribution.quests[333].givers)
+			_G.MapScoutDB.contribution.quests[333].sent = true
+			ns.Contribute.Keep("quest", { id = 333, step = "accept", title = "Harlan", text = "A", scan = true })
+			assert.is_true(_G.MapScoutDB.contribution.quests[333].sent) -- already kept: nothing added
+			ns.Contribute.Keep("quest", { id = 333, step = "complete", title = "Harlan", who = harlan })
+			assert.are.equal(1, said("location saved: Harlan Bagley (quest: Harlan)."))
+			assert.is_truthy(_G.MapScoutDB.contribution.quests[333].enders["npc:1427"])
+		end)
+
 		it("keeps nothing in combat until the fight is over", function()
 			ns.Contribute.SetOn(true)
 			combat = true

@@ -64,6 +64,22 @@ class Quests(unittest.TestCase):
             self.assertTrue(row["repeatable"])
             self.assertEqual(17, row["money"])
 
+    def test_a_quest_of_the_log_without_giver_nor_place(self):
+        # read from the player's log: no giver, ender nor place yet
+        from_log = {96394: {"title": "Una de Forever", "locale": "esES", "level": 5, "group": 3,
+                            "objectives": {1: {"type": "monster", "amount": 6, "text": "Lobo asesinado: 2/6"}}}}
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual((1, 0), quests.import_saved(folder, from_log))
+            row = quests.read(folder)[96394]
+            self.assertEqual(([], []), (row["givers"], row["enders"]))
+            self.assertEqual("Lobo asesinado", row["objectives"][0][2])
+            later = {96394: {"givers": {"npc:1427": {"kind": "npc", "id": 1427, "name": "Harlan Bagley",
+                                                     "seen": {1: {1: 1453, 2: 0.5, 3: 0.7, 4: "AA"}}}}}}
+            self.assertEqual((0, 1), quests.import_saved(folder, later))
+            row = quests.read(folder)[96394]
+            self.assertEqual("Harlan Bagley", row["givers"][0]["name"])
+            self.assertEqual(5, row["level"])
+
     def test_gendered_marks_the_words_that_change(self):
         self.assertEqual("Hola, $gchico:chica;. ¿Listo, $gamigo:amiga;?",
                          quests.gendered("Hola, chico. ¿Listo, amigo?", "Hola, chica. ¿Listo, amiga?"))
