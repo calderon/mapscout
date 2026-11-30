@@ -16,7 +16,7 @@ ns.PackCheck = PackCheck
 -- has it. A player talks to an NPC within a few steps; an entrance's point is
 -- where the player stood up to 3 s before the loading screen.
 PackCheck.YARDS = { npcs = 10, objects = 10, directions = 10, entrances = 20, graveyards = 20, questitems = 10,
-	kills = 10 }
+	kills = 10, drops = 10 }
 
 -- A service NPC's service as kept -> the pack's service kind. Vendors (with
 -- their title, which tells quartermasters apart) are not in the pack yet: so
@@ -170,10 +170,11 @@ function lacks.graveyards(entry)
 end
 
 -- Kinds the pack has nothing of yet: every one is lacking
-PackCheck.NOT_IN_PACK = { quests = true, questitems = true, kills = true }
+PackCheck.NOT_IN_PACK = { quests = true, questitems = true, kills = true, drops = true }
 
 -- Whether an entry has something the pack lacks (kind: "npcs", "objects",
--- "entrances", "directions", "graveyards", "quests", "questitems" or "kills")
+-- "entrances", "directions", "graveyards", "quests", "questitems", "kills" or
+-- "drops")
 function PackCheck.Lacks(kind, entry)
 	if PackCheck.NOT_IN_PACK[kind] then
 		return entry ~= nil

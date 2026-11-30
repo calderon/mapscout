@@ -25,6 +25,8 @@
 --     source and place (Recorder.AddQuestItem)
 --   * kills: where creatures are killed, one record per creature and place
 --     (Recorder.AddKill)
+--   * drops: where items drop, one record per item, source and place
+--     (Recorder.AddDrop)
 
 local _, ns = ...
 
@@ -148,6 +150,16 @@ function keep.kill(record)
 	end
 end
 
+function keep.drop(record)
+	local data = store()
+	data.drops = data.drops or {}
+	local _, _, new = Recorder.AddDrop(data.drops, record, ns.PackCheck.YARDS.drops)
+	if new then
+		ns.Print(("harvest: botín «%s» guardado (%s %d, %s)"):format(tostring(record.name), record.source,
+			record.sourceID, record.map and point(record.map, record.x, record.y) or "sin sitio"))
+	end
+end
+
 function Harvest.Keep(kind, record, why)
 	if keep[kind] then
 		keep[kind](record, why)
@@ -207,10 +219,10 @@ ns.RegisterCommand("harvest", function(args)
 		store().on = on
 	end
 	local data = store()
-	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos"):format(
+	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d botines"):format(
 		data.on and "|cff00ff00ON|r" or "OFF", count(data.entrances), count(data.npcs), count(data.objects),
 		count(data.directions or {}), count(data.graveyards), count(data.quests or {}), count(data.questitems or {}),
-		count(data.kills or {})))
+		count(data.kills or {}), count(data.drops or {})))
 end)
 
 ns.RegisterEvent("PLAYER_LOGIN", "Harvest", function()

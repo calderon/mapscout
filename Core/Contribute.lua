@@ -38,6 +38,8 @@
 --   kills  where creatures are killed: one record per creature and place
 --        (Recorder.AddKill, within PackCheck.YARDS.kills); sent again when a
 --        quest was added to it
+--   drops  where items drop, whatever quests ask for: one record per item,
+--        source and place (Recorder.AddDrop, within PackCheck.YARDS.drops)
 --   pack the data pack's version the records were last checked against
 --   quiet true when the chat should not say each location saved
 --   noremind  true when the chat should not remind to send
@@ -62,9 +64,9 @@ local PackCheck = ns.PackCheck
 local Contribute = {}
 ns.Contribute = Contribute
 
-Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills" }
+Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills", "drops" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
-	quests = 150, questitems = 150, kills = 150 }
+	quests = 150, questitems = 150, kills = 150, drops = 200 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -324,6 +326,19 @@ function keep.kill(record)
 	end
 	Recorder.AddKill(kills, entry, PackCheck.YARDS.kills)
 	return nil -- kept without a chat line: one per kill was too much (Daniel, 30/11/2026)
+end
+
+function keep.drop(record)
+	local drops = store().drops
+	local entry = timeless(record)
+	if Recorder.FindDrop(drops, entry, PackCheck.YARDS.drops) then
+		return nil
+	end
+	if not (PackCheck.Lacks("drops", entry) and fits("drops", false)) then
+		return nil
+	end
+	Recorder.AddDrop(drops, entry, PackCheck.YARDS.drops)
+	return nil -- kept without a chat line, as kills: one per loot would be too much
 end
 
 -- In combat nothing is checked nor kept: the moments wait for the fight to end

@@ -29,6 +29,8 @@
 --     from and where (Core/RecorderLoot.lua)
 --   "kill": a creature killed by the player, their pet or their group, and
 --     where (Core/RecorderKills.lua)
+--   "drop": any item looted worth noting, what it came from and where
+--     (Core/RecorderLoot.lua)
 -- When an entrance or a death happened but gave no place, record is nil and
 -- why says what there was: entrance { name, kind, instance, age, noPosition },
 -- death { map, continent }.
