@@ -313,6 +313,11 @@ L.CONTRIBUTE_GROUP_directions = "Indicaciones de guardias"
 L.CONTRIBUTE_GROUP_entrances = "Entradas de mazmorras"
 L.CONTRIBUTE_GROUP_graveyards = "Cementerios"
 L.CONTRIBUTE_GROUP_quests = "Misiones"
+L.CONTRIBUTE_ASK_TITLE = "Ayuda a mejorar MapScout"
+L.CONTRIBUTE_ASK_TEXT = "¡Colabora con MapScout! Mientras juegas, MapScout puede ir apuntando lo que encuentras: dónde está cada instructor, cada buzón, cada entrada de mazmorra… Con lo que nos envíes, el buscador será mejor para ti y para todos los jugadores.\n\nQué se guarda:\n· dónde están los PNJ de servicio, instructores, buzones, yunques y forjas, entradas de mazmorras y cementerios\n· lo que te contestan los guardias al preguntarles el camino\n· las misiones que aceptas y entregas\n· el idioma de tu juego y un identificador anónimo al azar\n\nQué no se guarda nunca: el nombre de tu personaje, tu reino o tu hermandad, tu chat, ni la hora a la que estuviste en ningún sitio.\n\nTodo se queda en tu ordenador hasta que tú decidas enviarlo. Puedes cambiar de opinión cuando quieras en las opciones o con /ms contribute on|off."
+L.CONTRIBUTE_ASK_BUTTON_YES = "Sí, ayudar"
+L.CONTRIBUTE_ASK_BUTTON_LATER = "Ahora no"
+L.CONTRIBUTE_ASK_LATER = "de acuerdo. Si cambias de opinión: /ms contribute on."
 
 -- Proveedores de búsqueda
 L.PROVIDER_FAILED = "la fuente de búsqueda «%s» ha fallado %d veces y queda desactivada hasta que recargues la interfaz."

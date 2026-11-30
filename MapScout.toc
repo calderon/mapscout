@@ -24,6 +24,7 @@ Core/RecorderQuests.lua
 Core/PackCheck.lua
 Core/Contribute.lua
 Core/ContributeExport.lua
+Core/ContributeAsk.lua
 API/MapScoutAPI.lua
 API/Registry.lua
 Search/Query.lua
@@ -49,6 +50,7 @@ UI/Waypoint.lua
 UI/CopyWindow.lua
 UI/ContributeWindow.lua
 UI/ContributeView.lua
+UI/ContributeAsk.lua
 Options/Panel.lua
 Options/Contribute.lua
 Options/Categories.lua

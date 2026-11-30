@@ -192,3 +192,12 @@ ns.RegisterEvent("PLAYER_LOGIN", "Harvest", function()
 		Harvest.SetOn(true)
 	end
 end)
+
+-- /ms debug ask: shows the contribution mode's question now, as the first
+-- time (Core/ContributeAsk.lua), whatever was answered before: to test it
+ns.RegisterDebug("ask", function()
+	local Ask = ns.Contribute and ns.Contribute.Ask
+	if Ask and Ask.Show then
+		Ask.Show()
+	end
+end, "show the question to help improve the data, as the first time")
