@@ -15,10 +15,10 @@ describe("Core/RecorderLoot.lua", function()
 		return { x = x, y = y, GetXY = function() return x, y end }
 	end
 
-	local function told()
+	local function told(kind)
 		local list = {}
 		for _, moment in ipairs(heard) do
-			if moment.kind == "questitem" then
+			if moment.kind == (kind or "questitem") then
 				list[#list + 1] = moment.record
 			end
 		end
@@ -27,9 +27,10 @@ describe("Core/RecorderLoot.lua", function()
 
 	-- A loot slot as Forever gives it: icon, name, quantity, currency, quality,
 	-- locked, isQuestItem...; its link; its sources (GUID, quantity, ...)
-	local function slot(itemID, name, sources, isQuest)
-		return { info = { 135437, name, 1, nil, 1, false, isQuest or false },
-			link = ("|cnIQ1:|Hitem:%d::::::::18:1482:::::::::|h[%s]|h|r"):format(itemID, name), sources = sources }
+	local function slot(itemID, name, sources, isQuest, quality, startsQuest)
+		return { info = { 135437, name, 1, nil, quality or 1, false, isQuest or false, startsQuest },
+			link = ("|cnIQ%d:|Hitem:%d::::::::18:1482:::::::::|h[%s]|h|r"):format(quality or 1, itemID, name),
+			sources = sources }
 	end
 
 	local BUNDLE = "GameObject-0-18792-0-7718906-176793-CA3AA7D315"
@@ -181,6 +182,70 @@ describe("Core/RecorderLoot.lua", function()
 			loot = { slot(13872, "Fardo de madera", { BUNDLE, 1 }, true) }
 			frame:Fire("LOOT_OPENED", false, false)
 			assert.are.equal(0, #told())
+		end)
+	end)
+
+	describe("drops", function()
+		it("tells every item of common quality or better, with its source and where, but no creature name", function()
+			log.entries = {}
+			mouseover = WOLF
+			loot = { slot(2672, "Carne fibrosa de lobo", { WOLF, 1 }), slot(4865, "Garra rota", { WOLF, 1 }, false, 0),
+				slot(15013, "Cinturón tosco", { WOLF, 1 }, false, 2) }
+			frame:Fire("LOOT_OPENED", false, false)
+			local list = told("drop")
+			assert.are.equal(2, #list)
+			assert.are.same({ 2672, "Carne fibrosa de lobo", "npc", 118, 1429, 0.8123, 0.6011 },
+				{ list[1].item, list[1].name, list[1].source, list[1].sourceID, list[1].map, list[1].x, list[1].y })
+			assert.are.equal(15013, list[2].item)
+			assert.is_nil(list[1].sourceName)
+			assert.is_nil(list[1].quests)
+			assert.are.equal(0, #told())
+		end)
+
+		it("tells quest items of any quality: one that starts a quest, or one for a quest not taken yet", function()
+			log.entries = {}
+			loot = { slot(20000, "Libro viejo", { BUNDLE, 1 }, true, 0), slot(20001, "Carta arrugada", { WOLF, 1 }, false, 0,
+				9001) }
+			frame:Fire("LOOT_OPENED", false, false)
+			local list = told("drop")
+			assert.are.same({ 20000, 20001 }, { list[1].item, list[2].item })
+		end)
+
+		it("tells an item a quest asks for both as a quest item and as a drop", function()
+			loot = { slot(13872, "Fardo de madera", { BUNDLE, 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(1, #told())
+			assert.are.equal(1, #told("drop"))
+		end)
+
+		it("leaves out money and currencies, which have no item link", function()
+			loot = { { info = { 133784, "3 Cobre", 0, nil, 0 }, sources = { WOLF, 3 } } }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(0, #told("drop"))
+		end)
+
+		it("takes the quality from the link when the slot does not say it", function()
+			assert.is_true(Recorder.IsDrop(1, false))
+			assert.is_false(Recorder.IsDrop(0, false))
+			assert.is_false(Recorder.IsDrop(nil, nil))
+			loot = { slot(15013, "Cinturón tosco", { WOLF, 1 }, false, 2) }
+			loot[1].info[5] = nil
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(1, #told("drop"))
+		end)
+
+		it("keeps one record per item, source and place (pure)", function()
+			local drops = {}
+			local function belt(x, sourceID)
+				return { item = 15013, name = "Cinturón tosco", source = "npc", sourceID = sourceID or 118, map = 1429,
+					x = x, y = 0.5 }
+			end
+			local _, key, new = Recorder.AddDrop(drops, belt(0.5), 10)
+			assert.is_true(new)
+			assert.are.equal("15013:npc:118:1429:500:500", key)
+			assert.is_false(select(3, Recorder.AddDrop(drops, belt(0.505), 10)))
+			assert.is_true(select(3, Recorder.AddDrop(drops, belt(0.52), 10)))
+			assert.is_true(select(3, Recorder.AddDrop(drops, belt(0.5, 1922), 10)))
 		end)
 	end)
 

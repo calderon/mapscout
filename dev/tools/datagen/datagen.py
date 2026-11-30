@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import creatures  # noqa: E402
+import drops  # noqa: E402
 import dungeons  # noqa: E402
 import graveyards  # noqa: E402
 import harvest  # noqa: E402
@@ -54,6 +55,7 @@ def import_harvest(path):
     counts["quests"] = quests.import_saved(HARVEST, saved.get("quests"))
     counts["quest_item_drops"] = questitems.import_saved(HARVEST, saved.get("questitems"))
     counts["creature_kills"] = creatures.import_saved(HARVEST, saved.get("kills"))
+    counts["item_drop_points"] = drops.import_saved(HARVEST, saved.get("drops"))
     for name, (added, updated) in counts.items():
         print("harvest/%s.csv: %d new, %d updated" % (name, added, updated))
     print("Now run the generator again.")
@@ -166,6 +168,13 @@ def main(argv=None):
         print("creatures: map %d has no known size: its points are left out" % ui_map)
     creatures.write_areas(HARVEST, found_areas)
     print("harvest/creature_areas.csv: %d areas, %d single points" % (
+        sum(1 for a in found_areas if a["kind"] == "area"), sum(1 for a in found_areas if a["kind"] == "point")))
+
+    found_areas, unknown = drops.areas(HARVEST, maps)
+    for ui_map in unknown:
+        print("drops: map %d has no known size: its points are left out" % ui_map)
+    drops.write_areas(HARVEST, found_areas)
+    print("harvest/item_drops.csv: %d areas, %d single points" % (
         sum(1 for a in found_areas if a["kind"] == "area"), sum(1 for a in found_areas if a["kind"] == "point")))
 
     placed = sum(1 for e in found if e[2])

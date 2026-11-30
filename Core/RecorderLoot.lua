@@ -1,6 +1,15 @@
--- MapScout recorder, quest items: notices where an item that a quest of the
--- player's log asks for drops, and tells it as a "questitem" moment (see
--- Core/Recorder.lua). It stores nothing, like the rest of the recorder.
+-- MapScout recorder, loot: notices where items drop, and tells it as moments
+-- (see Core/Recorder.lua). It stores nothing, like the rest of the recorder.
+-- Two moments, both from the same loot window:
+--   "questitem"  an item a quest of the player's log asks for (#239)
+--   "drop"       any item worth noting, whatever quests ask for (#242): of at
+--                least Recorder.DROP_QUALITY, or a quest item of any quality
+--                (one that starts a quest, or is handed in for one the player
+--                doesn't have yet, as Forever's library books)
+-- What a "drop" fn gets, once per item and source:
+--   { item, name, source, sourceID, locale, map, x, y, at }
+-- as below, without quests nor the creature's name (a "kill" has it: the NPC
+-- ID and the place join them).
 -- What fn gets, once per item and source of a loot window (LOOT_OPENED):
 --   { item, name, quests, source, sourceID, sourceName, locale, map, x, y, at }
 --   item       the item's ID (from its link)
@@ -25,6 +34,8 @@
 -- an item disenchanted) has an Item GUID that does not say which item it is,
 -- so its loot is told only where the client can tell its ID
 -- (C_Item.GetItemIDByGUID); and GetItemInfo does not exist there.
+-- A loot slot's quality is GetLootSlotInfo's fifth value (or the link's
+-- "|cnIQ<n>:" colour); money and currencies have no item link and are left out.
 
 local _, ns = ...
 
@@ -33,6 +44,10 @@ local round = Recorder.Round
 
 -- The kind of a source's GUID -> what it is
 Recorder.LOOT_SOURCES = { Creature = "npc", Vehicle = "npc", GameObject = "object", Item = "item" }
+
+-- The lowest quality a "drop" is told of: 1, common (white); poor (grey) items
+-- are left out, unless they are quest items
+Recorder.DROP_QUALITY = 1
 
 local function call(fn, ...)
 	if type(fn) ~= "function" then
@@ -156,35 +171,64 @@ local function nameOf(guid)
 	return nil
 end
 
--- Tells each item of the loot window that a quest of the log asks for, once
--- per source. Returns how many were told.
+-- A loot slot's quality, from its info or its link (nil when neither says)
+local function qualityOf(quality, link)
+	if type(quality) == "number" then
+		return quality
+	end
+	return tonumber(link:match("|cnIQ(%d+)"))
+end
+
+-- Whether a loot slot is told as a "drop" (pure): of at least DROP_QUALITY,
+-- or a quest item (isQuestItem, or the quest it starts), whatever its quality
+function Recorder.IsDrop(quality, isQuestItem, startsQuest)
+	if isQuestItem == true or positive(startsQuest) then
+		return true
+	end
+	return type(quality) == "number" and quality >= Recorder.DROP_QUALITY
+end
+
+-- Tells each item of the loot window: as a "questitem" when a quest of the log
+-- asks for it, and as a "drop" when it is worth noting; once per source each.
+-- Returns how many were told.
 function Recorder.RecordLoot()
 	local count = call(GetNumLootItems) or 0
 	if count == 0 then
 		return 0
 	end
 	local wanted = Recorder.QuestItemsWanted()
-	if not wanted then
-		return 0
-	end
 	local mapID, x, y = Recorder.Where()
+	local locale, now = GetLocale(), time()
 	local told = 0
 	for slot = 1, count do
-		local _, name = GetLootSlotInfo(slot)
+		local _, name, _, _, quality, _, isQuestItem, startsQuest = GetLootSlotInfo(slot)
 		local link = call(GetLootSlotLink, slot)
 		local itemID = link and tonumber(link:match("|Hitem:(%d+)"))
-		local quests = itemID and Recorder.QuestsAsking(wanted, itemID, name)
-		if quests then
+		local quests = itemID and wanted and Recorder.QuestsAsking(wanted, itemID, name)
+		local drop = itemID and Recorder.IsDrop(qualityOf(quality, link), isQuestItem, startsQuest)
+		if quests or drop then
 			for _, source in ipairs(sourcesOf(slot)) do
-				local record = {
-					item = itemID, name = name, quests = quests, source = source[1], sourceID = source[2],
-					sourceName = source[1] == "npc" and nameOf(source[3]) or nil, locale = GetLocale(), at = time(),
-				}
-				if source[1] ~= "item" and mapID then
-					record.map, record.x, record.y = mapID, round(x), round(y)
+				local placed = source[1] ~= "item" and mapID
+				if quests then
+					local record = {
+						item = itemID, name = name, quests = quests, source = source[1], sourceID = source[2],
+						sourceName = source[1] == "npc" and nameOf(source[3]) or nil, locale = locale, at = now,
+					}
+					if placed then
+						record.map, record.x, record.y = mapID, round(x), round(y)
+					end
+					Recorder.Tell("questitem", record)
+					told = told + 1
 				end
-				Recorder.Tell("questitem", record)
-				told = told + 1
+				if drop then
+					local record = { item = itemID, name = name, source = source[1], sourceID = source[2], locale = locale,
+						at = now }
+					if placed then
+						record.map, record.x, record.y = mapID, round(x), round(y)
+					end
+					Recorder.Tell("drop", record)
+					told = told + 1
+				end
 			end
 		end
 	end
@@ -266,6 +310,30 @@ function Recorder.AddQuestItem(drops, record, yards)
 	end
 	entry.quests = {}
 	Recorder.AddItemQuests(entry, record)
+	key = Recorder.QuestItemKey(record)
+	drops[key] = entry
+	return entry, key, true
+end
+
+-- Keeping drops (pure) -------------------------------------------------------
+
+-- The kept drop of the same item and source within yards of record's place
+-- (drops: key -> record), or nil: its key and the record
+Recorder.FindDrop = Recorder.FindQuestItem
+
+-- Adds a "drop" record to drops: a new one when no record of the same item and
+-- source is within yards of it, as quest items. Returns the record kept, its
+-- key ("2589:npc:40:1429:644:621", as Recorder.QuestItemKey), and whether it is
+-- a new place.
+function Recorder.AddDrop(drops, record, yards)
+	local key, entry = Recorder.FindDrop(drops, record, yards)
+	if entry then
+		return entry, key, false
+	end
+	entry = {}
+	for field, value in pairs(record) do
+		entry[field] = value
+	end
 	key = Recorder.QuestItemKey(record)
 	drops[key] = entry
 	return entry, key, true

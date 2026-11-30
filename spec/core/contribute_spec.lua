@@ -1176,10 +1176,77 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal(1, n)
 			assert.are.equal(1, counts.kills)
 			assert.matches("\nkill\t116\tenUS\tDefias Thug\t8\t1921:2 83:1\t1455\t0.5\t0.5$", text)
+			local shown
+			for _, group in ipairs(ns.Contribute.View.Groups()) do
+				shown = group.group == "kills" and group or shown
+			end
+			assert.are.same({ "Defias Thug · enemy, level 8 · 50.0, 50.0" }, shown.lines)
+		end)
+	end)
+
+	describe("drops", function()
+		-- 1455 is 1000 x 700 yards: 0.01 of its width is 10 yards
+		local function cloth(x, source)
+			return { item = 2589, name = "Linen Cloth", source = source or "npc", sourceID = 40, locale = "enUS",
+				map = 1455, x = x, y = 0.5, at = 7 }
+		end
+
+		local function count(t)
+			local n = 0
+			for _ in pairs(t) do
+				n = n + 1
+			end
+			return n
+		end
+
+		it("keeps one record per item, source and place, without a chat line", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local before = #ChatLog
+			ns.Contribute.Keep("drop", cloth(0.5))
+			ns.Contribute.Keep("drop", cloth(0.505)) -- 5 yards: the same place
+			ns.Contribute.Keep("drop", cloth(0.53)) -- 30 yards: another point
+			ns.Contribute.Keep("drop", cloth(0.5, "object")) -- another source
+			local drops = _G.MapScoutDB.contribution.drops
+			assert.are.equal(3, count(drops))
+			assert.are.equal(before, #ChatLog)
+			for _, entry in pairs(drops) do
+				assert.is_nil(entry.at)
+			end
+		end)
+
+		it("holds at most MAX.drops, a sent one making room", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local saved = ns.Contribute.MAX.drops
+			ns.Contribute.MAX.drops = 2
+			ns.Contribute.Keep("drop", cloth(0.1))
+			ns.Contribute.Keep("drop", cloth(0.3))
+			ns.Contribute.Keep("drop", cloth(0.5))
+			assert.are.equal(2, count(_G.MapScoutDB.contribution.drops))
+			local _, first = next(_G.MapScoutDB.contribution.drops)
+			first.sent = true
+			ns.Contribute.Keep("drop", cloth(0.5))
+			assert.are.equal(2, count(_G.MapScoutDB.contribution.drops))
+			ns.Contribute.MAX.drops = saved
+		end)
+
+		it("sends a line of its own, counts it and shows it", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("drop", cloth(0.5))
+			local text, n, counts = ns.Contribute.Export.Collect()
+			assert.are.equal(1, n)
+			assert.are.equal(1, counts.drops)
+			assert.matches("\ndrop\t2589\tenUS\tLinen Cloth\tnpc\t40\t1455\t0.5\t0.5$", text)
 			local groups = ns.Contribute.View.Groups()
 			local last = groups[#groups]
-			assert.are.equal("kills", last.group)
-			assert.are.same({ "Defias Thug · enemy, level 8 · 50.0, 50.0" }, last.lines)
+			assert.are.equal("drops", last.group)
+			assert.are.same({ "Linen Cloth · from a creature · 50.0, 50.0" }, last.lines)
+			-- named after a kept kill of the same creature
+			ns.Contribute.Keep("kill", { npc = 40, name = "Kobold Miner", locale = "enUS", map = 1455, x = 0.1, y = 0.1 })
+			groups = ns.Contribute.View.Groups()
+			assert.are.same({ "Linen Cloth · from Kobold Miner · 50.0, 50.0" }, groups[#groups].lines)
 		end)
 	end)
 end)

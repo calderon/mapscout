@@ -27,7 +27,7 @@ local Contribute = ns.Contribute
 local Ask = {}
 Contribute.Ask = Ask
 
-Ask.CONSENT = 3 -- raise it when what is kept changes: everyone is asked again
+Ask.CONSENT = 4 -- raise it when what is kept changes: everyone is asked again
 Ask.DELAY = 6 -- seconds after entering the world (or after a fight)
 Ask.LATER = 2 -- «Not now» this many times in a row: not asked again
 

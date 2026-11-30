@@ -10,6 +10,7 @@
 --   quests     quests, with who gives and who takes them
 --   questitems where items that quests ask for drop, and from what
 --   kills      where creatures are killed
+--   drops      where items drop, and from what
 -- Each group says how many it has and how many are not sent yet, and one line
 -- per record with what will be sent of it (name, what it is, where); a sent
 -- one says so. Opened from the options and the link in /ms contribute status
@@ -26,7 +27,7 @@ local LINK_COLOR = "ff71d5ff" -- as the game's links
 local View = {}
 Contribute.View = View
 
-View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills" }
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "drops" }
 
 -- Which group a kept record is in (kind as in Contribute.KINDS)
 local function groupOf(kind, entry)
@@ -146,6 +147,31 @@ end
 
 function LINE.questitems(e)
 	local text = ("%s · %s"):format(e.name or "?", Contribute.FromText(e))
+	if e.map then
+		text = text .. " · " .. where(e.map, e.x, e.y)
+	end
+	return text
+end
+
+-- A drop keeps no creature name (a kill has it): the name of a kept kill of
+-- the same creature, or only what kind of source it was, as the place follows
+local function dropFrom(e)
+	if e.source == "item" then
+		return L.CONTRIBUTE_FROM_CONTAINER
+	elseif e.source == "npc" then
+		local data = ns.db and ns.db.contribution or {}
+		for _, kill in pairs(data.kills or {}) do
+			if kill.npc == e.sourceID and kill.name then
+				return L.CONTRIBUTE_FROM:format(kill.name)
+			end
+		end
+		return L.CONTRIBUTE_FROM_CREATURE_PLAIN
+	end
+	return L.CONTRIBUTE_FROM_OBJECT_PLAIN
+end
+
+function LINE.drops(e)
+	local text = ("%s · %s"):format(e.name or "?", dropFrom(e))
 	if e.map then
 		text = text .. " · " .. where(e.map, e.x, e.y)
 	end

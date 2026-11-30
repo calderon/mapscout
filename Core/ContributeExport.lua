@@ -41,6 +41,8 @@
 --   kill  npc  locale  name  level  quests  uiMap  x  y
 --     a creature killed there: quests space-separated "quest:objective" of the
 --     kill objectives that name it
+--   drop  item  locale  name  source  sourceID  uiMap  x  y
+--     an item looted there, whatever quests ask for: source as in questitem
 -- What is copied (Export.Wrap) has marks around it, so a cut copy is noticed:
 --   -----BEGIN MAPSCOUT 1 PLAIN-----     the text as it is, or
 --   -----BEGIN MAPSCOUT 1 DEFLATE-----   compressed (Deflate) and in Base64,
@@ -174,6 +176,9 @@ local ROWS = {
 	end },
 	{ "kills", "kill", function(e)
 		return { e.npc, e.locale, e.name, e.level, table.concat(e.quests or {}, " "), e.map, e.x, e.y }, 8
+	end },
+	{ "drops", "drop", function(e)
+		return { e.item, e.locale, e.name, e.source, e.sourceID, e.map, e.x, e.y }, 8
 	end },
 }
 
