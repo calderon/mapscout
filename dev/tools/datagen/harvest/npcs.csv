@@ -1,10 +1,14 @@
 npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 727,esES,Montaraz de Forjaz,Alliance,Nivel 30,,,1426,0.4762,0.4562,132053:Instructor de profesión | 132053:Instructor de clase | 132053:Maestro de establos | 132053:La posada | 132053:Maestro de hermandad | 132053:Maestro de grifos | 132053:Banco,1795823436,1426:0.48:0.5533 1426:0.4641:0.5448 1426:0.4768:0.5609 1426:0.4768:0.5609:0677BDEEAE 1426:0.4641:0.547:3BC3A6A19D 1426:0.4652:0.5291:A80C07CDAE 1426:0.4807:0.5514:0677BDEEAE 1426:0.4643:0.5221:3BC3A6A19D 1426:0.4648:0.5224:F655C9894A 1426:0.4607:0.5218:1A445F3282
+1103,esES,Eldrin,Alliance,Oficial de sastrería,trainer,,1429,0.7924,0.6901,132058:Instrúyeme.,1796002216,1429:0.7924:0.6901:BC2C0AFF20
+1198,esES,Rallic Finn,Alliance,Fabricante de arcos,repair vendor,,1429,0.8329,0.6603,,1796002253,1429:0.8329:0.6603:94765D69C1
 1226,esES,Maxan Anvol,Alliance,Instructor de sacerdotes,,,1426,0.4729,0.5216,,1795812510,1426:0.4729:0.5216:D1AB3C7EAD
+1250,esES,Draco Lindgren,Alliance,Suministros generales y objetos comerciables,vendor,,1429,0.8327,0.6667,,1796001961,1429:0.8327:0.6667:9E88FB6339
 1287,esES,Marda Weller,Alliance,Mercader de armas,,,1453,0.6399,0.686,132060:Quiero ver tus mercancías.,1795987923,1453:0.6399:0.686:F6302A0041
 1289,esES,Gunther Pozador,Alliance,Mercader de armas,,,1453,0.6399,0.686,132060:Quiero ver tus mercancías.,1795987928,1453:0.6399:0.686:0651F2EC40
 1299,esES,Lisbeth Schneider,Alliance,Sastre,,,1453,0.5811,0.6701,132060:Quiero ver tus mercancías.,1795988424,1453:0.5811:0.6701:B64828F93B
 1309,esES,Wynne Larson,Alliance,Mercader de túnicas,,,1453,0.5195,0.8368,132060:Quiero ver tus mercancías.,1795988701,1453:0.5195:0.8368:7CC451F7D5
+1650,esES,Terry Palin,Alliance,Leñador,vendor,,1429,0.8298,0.6339,,1796001985,1429:0.8298:0.6339:3AB3662F4E
 1691,esES,Kreg Bilmn,Alliance,Suministros generales,vendor,,1426,0.472,0.5245,,1795823303,1426:0.4719:0.5233:64C5C24A61
 1703,esES,Uthrar Threx,Alliance,Oficial de sastrería,,,1455,0.4354,0.2792,132058:Instrúyeme.,1795937319,1455:0.4354:0.2792:39D1028C09
 1976,esES,Patrulla urbana de Ventormenta,Alliance,Nivel 55,,,1453,0.5479,0.5673,,1795775059,
