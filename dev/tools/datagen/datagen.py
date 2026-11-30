@@ -22,6 +22,7 @@ import drops  # noqa: E402
 import dungeons  # noqa: E402
 import graveyards  # noqa: E402
 import harvest  # noqa: E402
+import items  # noqa: E402
 import places  # noqa: E402
 import quests  # noqa: E402
 import questitems  # noqa: E402
@@ -181,6 +182,11 @@ def main(argv=None):
     drops.write_areas(HARVEST, found_areas)
     print("harvest/item_drops.csv: %d areas, %d single points" % (
         sum(1 for a in found_areas if a["kind"] == "area"), sum(1 for a in found_areas if a["kind"] == "point")))
+    quest_rows = list(questitems.read(HARVEST).values())
+    count = items.write_pack(os.path.join(OUT, "Items.lua"), args.build, date,
+                             items.pack(found_areas, items.names(drops.loot_points(HARVEST)), items.quests(quest_rows)),
+                             items.source_names(quest_rows, creature_names))
+    print("Items.lua: %d items" % count)
 
     placed = sum(1 for e in found if e[2])
     print("Dungeons.lua: %d instances, %d with a checked entrance, %d by hand (build %s, %s)%s" % (

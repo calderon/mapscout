@@ -3,6 +3,9 @@
 --   Elsewhere
 --     Continent › Zone     the rest, grouped, groups in the order of their best result
 -- Each row: icon, name, subtitle (category · place) and, in this zone, distance.
+-- A result with sources (an item: what it drops from) has a row for each one
+-- under it, indented, the nearest first (up to MAX_SOURCES, then "... and N
+-- more"); hovering or clicking one shows that source alone.
 -- With text but no results, a short hint. The list has a limited height and
 -- scrolls; rows are reused (#35 will only lay out the visible ones).
 -- Hovering a row previews the place on the map (UI/Preview.lua); clicking
@@ -21,6 +24,8 @@ Results.MAX_VISIBLE_ROWS = 12
 Results.WIDTH_EXTRA = 28 -- the gear and some air to the right of the box
 Results.MIN_WIDTH = 300 -- never narrower, even when the box is
 Results.DEFAULT_ICON = "Interface\\Icons\\INV_Misc_Map_01"
+Results.MAX_SOURCES = 5 -- source rows under a result
+Results.SOURCE_INDENT = 16
 
 local rows = {} -- reused row frames
 Results.lines = {} -- what is shown: { kind = "zone"|"elsewhere"|"group"|"result"|"empty"|"hint", ... }
@@ -100,6 +105,39 @@ local function disabledFilters(filters)
 	return names
 end
 
+-- The rows of a result's sources (an item's: what it drops from), the
+-- nearest first (those whose distance can't be known last, in their order).
+-- Each is a result of its own for the preview and the click, its parent the
+-- result (what the history remembers).
+function Results.AddSources(lines, result)
+	local list = {}
+	for i, source in ipairs(result.item.entry.sources) do
+		list[i] = { source = source, order = i, yards = source.mapID and ns.EntryDistance(source) }
+	end
+	table.sort(list, function(a, b)
+		if (a.yards ~= nil) ~= (b.yards ~= nil) then
+			return a.yards ~= nil
+		end
+		if a.yards and a.yards ~= b.yards then
+			return a.yards < b.yards
+		end
+		return a.order < b.order
+	end)
+	for i, each in ipairs(list) do
+		if i > Results.MAX_SOURCES then
+			lines[#lines + 1] = { kind = "more", text = L.RESULTS_MORE_SOURCES:format(#list - Results.MAX_SOURCES) }
+			break
+		end
+		local item = { provider = result.item.provider, category = result.item.category, key = result.item.key,
+			entry = each.source }
+		lines[#lines + 1] = {
+			kind = "result", source = true, text = each.source.name, subtitle = each.source.subtitle,
+			distance = result.inZone and each.yards and ns.FormatDistance(each.yards) or nil,
+			result = { item = item, inZone = result.inZone, parent = result },
+		}
+	end
+end
+
 -- Turns the engine's results into the lines of the list.
 function Results.Build(results, query, stats)
 	local lines = {}
@@ -151,6 +189,9 @@ function Results.Build(results, query, stats)
 			line.distance = yards and ns.FormatDistance(yards)
 		end
 		lines[#lines + 1] = line
+		if type(entry.sources) == "table" then
+			Results.AddSources(lines, result)
+		end
 	end
 
 	if #zone > 0 then
@@ -245,6 +286,8 @@ local function fillRow(row, line)
 	row.Sub:SetShown(isResult)
 	row.Distance:SetShown(isResult and line.distance ~= nil)
 	row.Name:ClearAllPoints()
+	row.Icon:ClearAllPoints()
+	row.Icon:SetPoint("LEFT", line.source and 4 + Results.SOURCE_INDENT or 4, 0)
 	if isResult then
 		setIcon(row.Icon, iconOf(line.result.item))
 		row.Name:SetPoint("LEFT", row.Icon, "RIGHT", 4, 0)
@@ -261,8 +304,8 @@ local function fillRow(row, line)
 		row.Name:SetPoint("RIGHT", row, "RIGHT", -4, 0)
 		row.Name:SetTextColor(HEADER_COLOR[1], HEADER_COLOR[2], HEADER_COLOR[3])
 	else
-		row.Name:SetPoint("LEFT", line.kind == "group" and 12 or 4, 0)
-		local color = line.kind == "group" and GROUP_COLOR or HEADER_COLOR
+		row.Name:SetPoint("LEFT", (line.kind == "group" and 12) or (line.kind == "more" and 24 + Results.SOURCE_INDENT) or 4, 0)
+		local color = (line.kind == "group" or line.kind == "more") and GROUP_COLOR or HEADER_COLOR
 		row.Name:SetTextColor(color[1], color[2], color[3])
 	end
 	local wraps = line.kind == "empty" or line.kind == "hint"

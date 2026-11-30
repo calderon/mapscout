@@ -19,3 +19,4 @@ Services.lua
 Trainers.lua
 SpiritHealers.lua
 Creatures.lua
+Items.lua

@@ -24,23 +24,7 @@ Creatures.WEIGHT = 0.5
 Creatures.QUEST_WEIGHT = 0.8 -- a quest of the log asks to kill it
 Creatures.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
 
--- Locales that read each other's names when theirs is missing
-local NEAR_LOCALES = { esES = "esMX", esMX = "esES" }
-
--- The name to show: the player's language, a close one, English, or any
-function Creatures.Name(names, locale)
-	local name = names[locale] or names[NEAR_LOCALES[locale] or ""] or names.enUS
-	if name then
-		return name
-	end
-	local first
-	for key, other in pairs(names) do
-		if not first or key < first then
-			first, name = key, other
-		end
-	end
-	return name
-end
+Creatures.Name = ns.LocalName
 
 -- The middle of an outline's points (it is convex: the middle is inside)
 local function middle(points)

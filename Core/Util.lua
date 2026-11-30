@@ -361,6 +361,29 @@ function ns.PlayerMapPosition()
 	return mapID, x, y
 end
 
+-- Locales that read each other's names when theirs is missing
+local NEAR_LOCALES = { esES = "esMX", esMX = "esES" }
+
+-- The name to show of { [locale] = name } (a creature, an item recorded in
+-- the game): the player's language, a close one, English, or any (the first
+-- language in alphabetical order). nil when there is none.
+function ns.LocalName(names, locale)
+	if not names then
+		return nil
+	end
+	local name = names[locale] or names[NEAR_LOCALES[locale] or ""] or names.enUS
+	if name then
+		return name
+	end
+	local first
+	for key, other in pairs(names) do
+		if not first or key < first then
+			first, name = key, other
+		end
+	end
+	return name
+end
+
 -- Yards from the player to a result: its point, or for a result with spots
 -- (a mining vein: any of them) or areas (a creature: the points of their
 -- outlines) the nearest one. nil when it can't be known.

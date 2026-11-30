@@ -15,7 +15,8 @@ NPC ID and the place.
   sourceID    that creature's, object's or item's ID
   uiMap, x, y where the player stood when looting
 
-item_drops.csv: for each item, source and map, the points closer than
+item_drops.csv: for each item, source and map, the points (also those of
+quest items, questitems.py: the ones recorded before every drop was) closer than
 questitems.AREA_YARDS to each other make a group, as for quest items; a group
 of at least questitems.MIN_POINTS is an area (its outline the convex hull
 widened by questitems.MARGIN_YARDS), a smaller one stays as points. A
@@ -100,11 +101,20 @@ def import_saved(folder, saved):
     return added, updated
 
 
+def loot_points(folder):
+    """The loot points of item_drop_points.csv and of quest_item_drops.csv,
+    once each (both have the recorder's keys)."""
+    rows = dict(questitems.read(folder))
+    rows.update(read(folder))
+    return list(rows.values())
+
+
 def areas(folder, maps):
-    """The rows of item_drops.csv from item_drop_points.csv. Maps whose size
-    is not known are left out (and listed: the second value)."""
+    """The rows of item_drops.csv from item_drop_points.csv and the quest
+    items' points. Maps whose size is not known are left out (and listed: the
+    second value)."""
     by_place, containers = {}, set()
-    for row in read(folder).values():
+    for row in loot_points(folder):
         source = (int(row["item"]), row["source"], int(row["sourceID"]))
         if row.get("uiMap") in (None, "") or row.get("x") in (None, ""):
             containers.add(source)  # a container opened from the bags: no place

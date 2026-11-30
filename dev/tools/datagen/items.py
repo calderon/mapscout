@@ -1,0 +1,159 @@
+"""Where to get an item (#247): the pack's Items.lua, from the item sources
+the generator makes of the loot recorded in the game (harvest/item_drops.csv,
+see drops.py, which also takes in the quest items of quest_item_drops.csv).
+
+For each item: its names (in each language it was looted in, the most common
+spelling), the quests that asked for it, and its sources, each a creature
+("npc"), an object ("object": a chest, a plant...) or a container opened from
+the bags ("item"), with the areas (outlines) and single points where it
+dropped from that source. Next to them, the names of the creatures (from
+their kills, creature_kills.csv, with the typos of manual/creature_names.csv
+fixed, else the name a quest item's loot told) and of the objects (the name
+a quest item's loot told), so a source can be named; a container is named
+by its own item names when the pack has them.
+"""
+
+import lua
+import questitems
+from geo import to_int
+
+KINDS = ("npc", "object", "item")
+
+
+def _most_common(counts):
+    """{key: {locale: name}} from {key: {locale: {name: count}}}: per
+    language, the most common name (ties: the first in alphabetical order)."""
+    return {key: {locale: sorted(by_name.items(), key=lambda item: (-item[1], item[0]))[0][0]
+                  for locale, by_name in by_locale.items()}
+            for key, by_locale in counts.items()}
+
+
+def _count(counts, key, locale, name):
+    if locale and name:
+        by_name = counts.setdefault(key, {}).setdefault(locale, {})
+        by_name[name] = by_name.get(name, 0) + 1
+
+
+def names(point_rows):
+    """{item: {locale: name}} of the loot points (drops and quest items)."""
+    counts = {}
+    for row in point_rows:
+        _count(counts, int(row["item"]), row.get("locale"), row.get("name"))
+    return _most_common(counts)
+
+
+def quests(quest_rows):
+    """{item: [questID, ...]}: the quests that asked for each item."""
+    out = {}
+    for row in quest_rows:
+        out.setdefault(int(row["item"]), set()).update(questitems._quests(row.get("quests")))
+    return {item: sorted(found) for item, found in out.items() if found}
+
+
+def source_names(quest_rows, creature_names):
+    """{"npc": {id: {locale: name}}, "object": {...}}: the creatures' names
+    (creature_names first, as fixed), else the names a quest item's loot
+    told."""
+    counts = {"npc": {}, "object": {}}
+    for row in quest_rows:
+        if row.get("source") in counts:
+            _count(counts[row["source"]], int(row["sourceID"]), row.get("locale"), row.get("sourceName"))
+    found = {kind: _most_common(by_id) for kind, by_id in counts.items()}
+    for npc, by_locale in creature_names.items():
+        found["npc"][npc] = dict(found["npc"].get(npc, {}), **by_locale)
+    return found
+
+
+def pack(area_rows, item_names, item_quests=None):
+    """{item: {"names", "quests", "sources": [{"kind", "id", "areas",
+    "points"}]}} for the pack, from the rows of item_drops.csv; items with no
+    name are left out. Sources in the order of the rows (kind, ID)."""
+    out = {}
+    for row in area_rows:
+        item = int(row["item"])
+        if not item_names.get(item) or row["source"] not in KINDS:
+            continue
+        entry = out.setdefault(item, {"names": item_names[item], "quests": list((item_quests or {}).get(item, [])),
+                                      "sources": [], "_by": {}})
+        source_key = (row["source"], int(row["sourceID"]))
+        source = entry["_by"].get(source_key)
+        if source is None:
+            source = {"kind": row["source"], "id": int(row["sourceID"]), "areas": [], "points": []}
+            entry["_by"][source_key] = source
+            entry["sources"].append(source)
+        if row["kind"] == "container" or not row.get("outline"):
+            continue
+        coords = []
+        for point in str(row["outline"]).split():
+            x, _, y = point.partition(":")
+            coords += [to_int(float(x)), to_int(float(y))]
+        target = source["areas"] if row["kind"] == "area" else source["points"]
+        target.append([int(row["uiMap"])] + coords)
+    for entry in out.values():
+        del entry["_by"]
+        entry["sources"].sort(key=lambda s: (KINDS.index(s["kind"]), s["id"]))
+        for source in entry["sources"]:
+            source["areas"].sort()
+            source["points"].sort()
+    return out
+
+
+def used_names(items, found_names):
+    """Only the names of the sources some item has: {"npc": {...}, "object": {...}}."""
+    used = {"npc": {}, "object": {}}
+    for entry in items.values():
+        for source in entry["sources"]:
+            name = found_names.get(source["kind"], {}).get(source["id"])
+            if source["kind"] in used and name:
+                used[source["kind"]][source["id"]] = name
+    return used
+
+
+def _names_text(by_locale):
+    return "{ %s }" % ", ".join("%s = %s" % (locale, lua.string(name)) for locale, name in sorted(by_locale.items()))
+
+
+def write_pack(path, version, date, items, found_names):
+    """Writes Items.lua; returns how many items."""
+    used = used_names(items, found_names)
+    out = [lua.header("items", version, date, [
+        "harvest/item_drops.csv, harvest/item_drop_points.csv and harvest/quest_item_drops.csv (where items "
+        "drop): recorded in the game with the harvest mode",
+    ])]
+    out.append("local _, pack = ...\n")
+    out.append("-- Built only when MapScout asks for it (see Pack.lua)")
+    out.append("pack.categories.items = function()")
+    out.append("\treturn {")
+    out.append("\t\tbuild = %s," % lua.string(version))
+    out.append("\t\t-- [itemID] = { names = { [locale] = name }, quests = { questID, ... },")
+    out.append('\t\t--   sources = { { "npc"|"object"|"item", id, areas = { { uiMapID, x1, y1, ... } } (outlines),')
+    out.append("\t\t--     points = { { uiMapID, x, y } } } } } (\"item\": a container from the bags, no place)")
+    out.append("\t\t-- x, y 0-10000 on the map")
+    out.append("\t\titems = {")
+    for item in sorted(items):
+        entry = items[item]
+        out.append("\t\t\t[%d] = {" % item)
+        out.append("\t\t\t\tnames = %s," % _names_text(entry["names"]))
+        if entry["quests"]:
+            out.append("\t\t\t\tquests = %s," % lua.row(entry["quests"]))
+        out.append("\t\t\t\tsources = {")
+        for source in entry["sources"]:
+            parts = [lua.string(source["kind"]), str(source["id"])]
+            for field in ("areas", "points"):
+                if source[field]:
+                    parts.append("%s = { %s }" % (field, ", ".join(lua.row(r) for r in source[field])))
+            out.append("\t\t\t\t\t{ %s }," % ", ".join(parts))
+        out.append("\t\t\t\t},")
+        out.append("\t\t\t},")
+    out.append("\t\t},")
+    for kind, field in (("npc", "npcs"), ("object", "objects")):
+        out.append("\t\t-- [%s] = { [locale] = name }: the sources' names" % ("npcID" if kind == "npc" else "objectID"))
+        out.append("\t\t%s = {" % field)
+        for source_id in sorted(used[kind]):
+            out.append("\t\t\t[%d] = %s," % (source_id, _names_text(used[kind][source_id])))
+        out.append("\t\t},")
+    out.append("\t}")
+    out.append("end")
+    with open(path, "w", encoding="utf-8", newline="\n") as target:
+        target.write("\n".join(out) + "\n")
+    return len(items)
