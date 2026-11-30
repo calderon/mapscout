@@ -43,12 +43,13 @@ end
 
 -- The point to pin for a result with spots (a mining vein may be at any of
 -- them): the one nearest to the player, or its own point when that can't be
--- known. A copy of the entry with that point.
+-- known. A copy of the entry with that point. Also for a result with areas
+-- (a creature): the nearest point of their outlines.
 function Waypoint.SpotFor(entry)
 	local mapID, x, y = ns.PlayerMapPosition()
 	local spotMap, sx, sy
 	if mapID then
-		spotMap, sx, sy = ns.NearestSpot(entry.spots, mapID, x, y)
+		spotMap, sx, sy = ns.NearestSpot(entry.spots or entry.areas, mapID, x, y)
 	end
 	return { name = entry.name, mapID = spotMap or entry.mapID, x = sx or entry.x, y = sy or entry.y }
 end
@@ -57,7 +58,7 @@ end
 -- pin, or nil when it couldn't be set.
 function Waypoint.Set(entry)
 	local options = ns.db and ns.db.options.waypoint or {}
-	if entry.spots then
+	if entry.spots or entry.areas then
 		entry = Waypoint.SpotFor(entry)
 	end
 	local pinMap

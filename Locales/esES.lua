@@ -67,6 +67,7 @@ L.RESULTS_ROAMS = "Recorre una ruta · posición aproximada"
 L.RESULTS_SPOTS = "%d puntos"
 L.RESULTS_SPOT = "1 punto"
 L.PREVIEW_SPOTS = "Puede aparecer en cualquiera de estos puntos, y cambia de uno a otro: puede que ahora no esté."
+L.PREVIEW_AREAS = "Se encuentra por estas zonas."
 
 -- Vista previa
 L.PREVIEW_DISTANCE = "a %s"
@@ -198,6 +199,10 @@ L.GATHERING_DESCRIPTION = "Menas y hierbas, también sin Minería ni Botánica"
 L.GATHERING_HELP_IMPORT = "Aún no hay nodos. Salen de GatherMate2: escribe /gathermate, ve a Importar e importa GatherMate2Data (Fusionar)."
 L.GATHERING_ORE = "Menas"
 L.GATHERING_HERB = "Hierbas"
+L.CREATURES_NAME = "Criaturas"
+L.CREATURES_DESCRIPTION = "Dónde se encuentran las criaturas y los enemigos"
+L.DEBUG_CREATURES = "criaturas"
+L.DEBUG_CREATURES_RESULT = "%d criaturas (paquete de datos: %s)"
 L.DEBUG_GATHERING = "nodos de recolección"
 L.DEBUG_GATHERING_RESULT = "%d resultados de otras fuentes (paquete de datos: %s)"
 L.DEBUG_GATHERMATE = "adaptador de GatherMate2"
@@ -459,3 +464,4 @@ ns.W.GATHERING_ORES = { "mena", "veta", "filon", "mineria", "menas", "vetas", "f
 ns.W.GATHERING_ORE = { "mena", "veta", "filon", "mineria" }
 ns.W.GATHERING_HERBS = { "hierba", "botanica", "planta", "hierbas", "plantas" }
 ns.W.GATHERING_HERB = { "hierba", "botanica", "planta" }
+ns.W.CREATURES = { "criatura", "enemigo", "bicho", "criaturas", "enemigos", "bichos" }

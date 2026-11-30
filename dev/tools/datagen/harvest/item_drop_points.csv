@@ -1,0 +1,6 @@
+key,item,locale,name,source,sourceID,uiMap,x,y
+2589:npc:40:1429:644:565,2589,esES,Paño de lino,npc,40,1429,0.6441,0.5658
+2589:npc:40:1429:648:589,2589,esES,Paño de lino,npc,40,1429,0.648,0.5891
+247883:npc:476:1429:644:565,247883,esES,Efigie de cera rudimentaria,npc,476,1429,0.6441,0.5658
+247883:npc:476:1429:649:582,247883,esES,Efigie de cera rudimentaria,npc,476,1429,0.6499,0.5823
+247884:item:247883,247884,esES,Residuo luminoso,item,247883,,,

@@ -69,6 +69,51 @@ class Creatures(unittest.TestCase):
         self.save(kill(116, 0.5, 0.5))
         self.assertEqual(([], [1429]), creatures.areas(self.folder, Maps([], [])))
 
+    def test_names_take_the_most_common_spelling_per_language(self):
+        self.save(kill(116, 0.1, 0.1), kill(116, 0.3, 0.3), kill(116, 0.5, 0.5, name="Bandido Defías"),
+                  dict(kill(116, 0.7, 0.7, name="Defias Thug"), locale="enUS"))
+        self.assertEqual({116: {"esES": "Bandido Defias", "enUS": "Defias Thug"}}, creatures.names(self.folder))
+
+    def test_pack_joins_the_areas_and_points_of_each_creature(self):
+        rows = [{"npc": "116", "uiMap": "1429", "kind": "area", "quests": "7:1 83:2", "points": "3",
+                 "outline": "0.5:0.5 0.52:0.5 0.52:0.53"},
+                {"npc": "116", "uiMap": "1429", "kind": "point", "quests": "7:2", "points": "1",
+                 "outline": "0.9:0.9"},
+                {"npc": "118", "uiMap": "1429", "kind": "point", "quests": "", "points": "1", "outline": "0.5:0.5"}]
+        found = creatures.pack(rows, {116: {"esES": "Bandido Defias"}})
+        self.assertEqual([116], list(found))  # no name: left out
+        self.assertEqual({"names": {"esES": "Bandido Defias"}, "also": [], "quests": [7, 83],
+                          "areas": [[1429, 5000, 5000, 5200, 5000, 5200, 5300]], "points": [[1429, 9000, 9000]]},
+                         found[116])
+
+    def test_typos_are_fixed_by_hand_and_the_game_spelling_still_finds_it(self):
+        path = os.path.join(self.folder, "creature_names.csv")
+        with open(path, "w", encoding="utf-8") as out:
+            out.write("# comment\nnpc,locale,game,name,sources\n40,esES,Minero klbold,Minero kóbold,Daniel\n"
+                      "41,esES,Old,New,Daniel\n")
+        typos = creatures.fixes(path)
+        names, also = creatures.fixed_names({40: {"esES": "Minero klbold", "enUS": "Kobold Miner"},
+                                             41: {"esES": "Already right"}}, typos)
+        self.assertEqual({40: {"esES": "Minero kóbold", "enUS": "Kobold Miner"}, 41: {"esES": "Already right"}}, names)
+        self.assertEqual({40: ["Minero klbold"]}, also)
+        with open(path, "w", encoding="utf-8") as out:
+            out.write("npc,locale,game,name,sources\n40,esES,a,b,\n")
+        with self.assertRaises(ValueError):
+            creatures.fixes(path)
+
+    def test_write_pack(self):
+        path = os.path.join(self.folder, "Creatures.lua")
+        found = {116: {"names": {"esES": "Bandido Defias"}, "also": ["Bandido Defías"], "quests": [7], "areas": [],
+                       "points": [[1429, 9000, 9000]]}}
+        self.assertEqual(1, creatures.write_pack(path, "1.60.1.71139", "2026-11-25", found))
+        with open(path, encoding="utf-8") as source:
+            text = source.read()
+        self.assertIn('names = { esES = "Bandido Defias" },', text)
+        self.assertIn("quests = { 7 },", text)
+        self.assertIn('also = { "Bandido Defías" },', text)
+        self.assertIn("{ 1429, 9000, 9000 },", text)
+        self.assertNotIn("areas", text.split("creatures = {")[1])
+
 
 if __name__ == "__main__":
     unittest.main()

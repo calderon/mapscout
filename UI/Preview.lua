@@ -8,6 +8,8 @@
 -- Something that may be at any of several spots (a mining vein, an herb) has
 -- all of them drawn as small pulsing dots (its own icon when it has one,
 -- spotIcon), without the pin.
+-- Something found over areas (a creature) has each area's outline drawn as a
+-- closed golden line, and its single points as dots, without the pin.
 -- The marker is MapScout's own frame hung on the map's canvas (as Bridge's
 -- pins), so it follows zoom and panning, and keeps its size on screen.
 -- ns.Preview.Show(place) / ns.Preview.Hide() are the only way in: the results
@@ -30,7 +32,7 @@ Preview.SPOT_SIZE = 16 -- the dots of a result with spots, on screen
 Preview.SPOT_TEXTURE = "Interface\\Cooldown\\star4"
 Preview.SPOT_ICON_SIZE = 14 -- a spot drawn with the result's own icon (spotIcon)
 
-local marker, routeFrame, spotsFrame
+local marker, routeFrame, spotsFrame, areasFrame
 
 -- Where a point of some map is on the open map (kept here for existing callers)
 Preview.PositionOnMap = function(...)
@@ -114,18 +116,18 @@ local function createRouteFrame(parent, name)
 	return frame
 end
 
--- Line i of the route frame (a dark border under a golden line), made once
-local function routeLine(i)
-	local line = routeFrame.lines[i]
+-- Line i of a frame of lines (a dark border under a golden line), made once
+local function frameLine(frame, i)
+	local line = frame.lines[i]
 	if not line then
-		local border = routeFrame:CreateLine(nil, "BORDER")
+		local border = frame:CreateLine(nil, "BORDER")
 		border:SetColorTexture(0, 0, 0, 0.6)
 		border:SetThickness(Preview.ROUTE_THICKNESS + 2)
-		local gold = routeFrame:CreateLine(nil, "ARTWORK")
+		local gold = frame:CreateLine(nil, "ARTWORK")
 		gold:SetColorTexture(1, 0.82, 0, 1)
 		gold:SetThickness(Preview.ROUTE_THICKNESS)
 		line = { border, gold }
-		routeFrame.lines[i] = line
+		frame.lines[i] = line
 	end
 	return line
 end
@@ -138,6 +140,32 @@ local function canvasScaleOf()
 	return scale
 end
 
+-- Draws segments (Preview.RouteSegments) in a frame of lines on the canvas
+local function drawLines(frame, target, segments)
+	frame:SetParent(target)
+	local scale = canvasScaleOf()
+	local width, height = target:GetWidth() * scale, target:GetHeight() * scale
+	frame:SetScale(1 / scale) -- same thickness on screen at any zoom
+	frame:ClearAllPoints()
+	frame:SetPoint("TOPLEFT", target, "TOPLEFT", 0, 0)
+	frame:SetSize(width, height)
+	frame:SetFrameLevel(math.min(math.max(target:GetFrameLevel() + 1500, 9000), 9990))
+	for i, segment in ipairs(segments) do
+		for _, line in ipairs(frameLine(frame, i)) do
+			line:SetStartPoint("TOPLEFT", frame, segment[1] * width, -segment[2] * height)
+			line:SetEndPoint("TOPLEFT", frame, segment[3] * width, -segment[4] * height)
+			line:Show()
+		end
+	end
+	for i = #segments + 1, #frame.lines do
+		for _, line in ipairs(frame.lines[i]) do
+			line:Hide()
+		end
+	end
+	frame:Show()
+	frame.Pulse:Play()
+end
+
 -- Draws a route on the canvas. Returns true if some of it is on the open map.
 local function showRoute(target, route, openMapID)
 	local segments = Preview.RouteSegments(route, openMapID)
@@ -147,28 +175,42 @@ local function showRoute(target, route, openMapID)
 	if not routeFrame then
 		routeFrame = createRouteFrame(target)
 	end
-	routeFrame:SetParent(target)
-	local scale = canvasScaleOf()
-	local width, height = target:GetWidth() * scale, target:GetHeight() * scale
-	routeFrame:SetScale(1 / scale) -- same thickness on screen at any zoom
-	routeFrame:ClearAllPoints()
-	routeFrame:SetPoint("TOPLEFT", target, "TOPLEFT", 0, 0)
-	routeFrame:SetSize(width, height)
-	routeFrame:SetFrameLevel(math.min(math.max(target:GetFrameLevel() + 1500, 9000), 9990))
-	for i, segment in ipairs(segments) do
-		for _, line in ipairs(routeLine(i)) do
-			line:SetStartPoint("TOPLEFT", routeFrame, segment[1] * width, -segment[2] * height)
-			line:SetEndPoint("TOPLEFT", routeFrame, segment[3] * width, -segment[4] * height)
-			line:Show()
+	drawLines(routeFrame, target, segments)
+	return true
+end
+
+-- An area list ({ { mapID, points = { x1, y1, ... } } }) split in two: its
+-- outlines (at least 3 points) as closed paths, for RouteSegments, and its
+-- single points (fewer than 3), as spots
+function Preview.SplitAreas(areas)
+	local outlines, points = {}, {}
+	for _, area in ipairs(areas or {}) do
+		local list = area.points or {}
+		if #list >= 6 then
+			local closed = {}
+			for i, value in ipairs(list) do
+				closed[i] = value
+			end
+			closed[#closed + 1], closed[#closed + 2] = list[1], list[2]
+			outlines[#outlines + 1] = { mapID = area.mapID, points = closed }
+		else
+			points[#points + 1] = area
 		end
 	end
-	for i = #segments + 1, #routeFrame.lines do
-		for _, line in ipairs(routeFrame.lines[i]) do
-			line:Hide()
-		end
+	return outlines, points
+end
+
+-- Draws the outlines of areas on the canvas. Returns true if some of them
+-- are on the open map.
+local function showOutlines(target, outlines, openMapID)
+	local segments = Preview.RouteSegments(outlines, openMapID)
+	if #segments == 0 then
+		return false
 	end
-	routeFrame:Show()
-	routeFrame.Pulse:Play()
+	if not areasFrame then
+		areasFrame = createRouteFrame(target, "MapScoutPreviewAreas")
+	end
+	drawLines(areasFrame, target, segments)
 	return true
 end
 
@@ -253,6 +295,16 @@ function Preview.Show(place)
 	Preview.Hide()
 	local target = canvas()
 	local openMapID = ns.Map.GetMapID()
+	if target and place.areas then
+		local outlines, points = Preview.SplitAreas(place.areas)
+		local drawn = showOutlines(target, outlines, openMapID)
+		drawn = (#points > 0 and showSpots(target, points, openMapID, place.spotIcon)) or drawn
+		if drawn then
+			Preview.shown = { mapID = place.mapID, x = place.x, y = place.y, areas = true }
+			return true
+		end
+		return false -- none on this map: no pin, as if it were only there
+	end
 	if target and place.spots then
 		if showSpots(target, place.spots, openMapID, place.spotIcon) then
 			Preview.shown = { mapID = place.mapID, x = place.x, y = place.y, spots = true }
@@ -302,6 +354,10 @@ function Preview.Hide()
 		spotsFrame.Pulse:Stop()
 		spotsFrame:Hide()
 	end
+	if areasFrame then
+		areasFrame.Pulse:Stop()
+		areasFrame:Hide()
+	end
 	Preview.shown = nil
 end
 
@@ -322,6 +378,8 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 	end
 	if entry.spots then
 		tooltip:AddLine(L.PREVIEW_SPOTS, 0.7, 0.7, 0.7, true) -- any of them, not that it is there now
+	elseif entry.areas then
+		tooltip:AddLine(L.PREVIEW_AREAS, 0.7, 0.7, 0.7, true) -- found around there, not at a point
 	elseif entry.x and entry.y then
 		tooltip:AddLine(L.PREVIEW_COORDS:format(entry.x * 100, entry.y * 100), 0.7, 0.7, 0.7)
 	end

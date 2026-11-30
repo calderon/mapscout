@@ -119,18 +119,20 @@ Registry.RouteProblem = routeProblem
 -- What is wrong with spots, or nil: the points where something may be (a
 -- mining vein, an herb), any of them, as a list of { mapID, points = { x1,
 -- y1, x2, y2... } } (0-1), at least one point each
-local function spotsProblem(spots)
+-- (areas: the same shape, each an outline or a single point)
+local function spotsProblem(spots, field)
+	field = field or "spots"
 	if type(spots) ~= "table" or #spots == 0 then
-		return "spots must be a list of points on maps"
+		return field .. " must be a list of points on maps"
 	end
 	for i, list in ipairs(spots) do
 		local mapID, points = type(list) == "table" and list.mapID, type(list) == "table" and list.points
 		if type(mapID) ~= "number" or type(points) ~= "table" or #points < 2 or #points % 2 ~= 0 then
-			return ("spots[%d] needs a mapID and at least one point (x1, y1, x2, y2...)"):format(i)
+			return ("%s[%d] needs a mapID and at least one point (x1, y1, x2, y2...)"):format(field, i)
 		end
 		for _, value in ipairs(points) do
 			if not isCoord(value) then
-				return ("spots[%d]: points must be numbers from 0 to 1"):format(i)
+				return ("%s[%d]: points must be numbers from 0 to 1"):format(field, i)
 			end
 		end
 	end
@@ -170,7 +172,13 @@ local function entryProblem(record, entry)
 		end
 	end
 	if entry.spots ~= nil then
-		return spotsProblem(entry.spots)
+		local problem = spotsProblem(entry.spots)
+		if problem then
+			return problem
+		end
+	end
+	if entry.areas ~= nil then
+		return spotsProblem(entry.areas, "areas")
 	end
 	return nil
 end

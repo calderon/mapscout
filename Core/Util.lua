@@ -362,16 +362,18 @@ function ns.PlayerMapPosition()
 end
 
 -- Yards from the player to a result: its point, or for a result with spots
--- (a mining vein: any of them) the nearest one. nil when it can't be known.
+-- (a mining vein: any of them) or areas (a creature: the points of their
+-- outlines) the nearest one. nil when it can't be known.
 function ns.EntryDistance(entry)
-	if not entry.spots then
+	local spots = entry.spots or entry.areas
+	if not spots then
 		return ns.DistanceToPlayer(entry.mapID, entry.x, entry.y)
 	end
 	local mapID, x, y = ns.PlayerMapPosition()
 	if not mapID then
 		return nil
 	end
-	local _, _, _, yards = ns.NearestSpot(entry.spots, mapID, x, y)
+	local _, _, _, yards = ns.NearestSpot(spots, mapID, x, y)
 	return yards
 end
 

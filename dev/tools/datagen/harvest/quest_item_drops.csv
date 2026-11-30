@@ -1,4 +1,16 @@
 key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
+1019:npc:116:1429:682:771,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandida Defias,1429,0.6821,0.7716
+1019:npc:116:1429:700:782,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandida Defias,1429,0.7,0.7824
+1019:npc:116:1429:705:764,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandido Defias,1429,0.7056,0.7648
+1019:npc:116:1429:716:816,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandida Defias,1429,0.7166,0.8162
+2589:npc:40:1429:644:565,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6441,0.5658
 2589:npc:40:1429:644:621,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6449,0.6212
+2589:npc:40:1429:648:578,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6488,0.5782
+2589:npc:40:1429:648:589,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.648,0.5891
 2589:npc:40:1429:648:601,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6481,0.6017
 2589:npc:40:1429:653:590,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6536,0.5906
+2589:npc:116:1429:682:771,2589,esES,Paño de lino,1921,npc,116,Bandida Defias,1429,0.6821,0.7716
+2589:npc:116:1429:692:774,2589,esES,Paño de lino,1921,npc,116,Bandida Defias,1429,0.692,0.7745
+2589:npc:116:1429:701:784,2589,esES,Paño de lino,1921,npc,116,Bandido Defias,1429,0.7018,0.7842
+2589:object:106318:1429:649:563,2589,esES,Paño de lino,1921,object,106318,,1429,0.6494,0.5634
+247884:item:247883,247884,esES,Residuo luminoso,91753,item,247883,,,,

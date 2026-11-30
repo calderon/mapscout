@@ -18,3 +18,4 @@ Transport.lua
 Services.lua
 Trainers.lua
 SpiritHealers.lua
+Creatures.lua

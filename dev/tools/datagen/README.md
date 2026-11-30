@@ -44,6 +44,9 @@ Tables per output:
   two public sources that agree, cited in each row).
 - `Trainers.lua`: only the harvest, like `Services.lua`.
 - `SpiritHealers.lua`: only the harvest (the client has no graveyard table).
+- `Creatures.lua`: only the harvest (the client's `Creature` table has only pets),
+  plus `manual/creature_names.csv`: typos in the game's own names, fixed by
+  hand with their sources (the game's spelling still finds the creature).
 - `Transport.lua`: `TaxiPathNode`, `AreaTrigger`, `AreaPOI` (enUS, esES, esMX), `UiMap`, `UiMapAssignment`, plus `manual/transport.csv`.
 
 `manual/transport.csv` lists the transport lines players ride, one row each:
@@ -152,7 +155,10 @@ brings them into `harvest/creature_kills.csv`, one row per creature and place
 (see `creatures.py`); importing again adds a known row's missing quests,
 names and level. The generator then writes `harvest/creature_areas.csv`, with
 the same grouping as quest items (`AREA_YARDS`, outline widened by 5 yards,
-fewer than 3 points stay as points), per creature and map.
+fewer than 3 points stay as points), per creature and map, and the pack's
+`Creatures.lua` from it: per creature, its names (per language, the spelling
+most kills were recorded with), the quests that asked to kill it, its areas
+(outlines) and its single points. A creature with no name is left out.
 
 ## Harvesting where items drop
 
