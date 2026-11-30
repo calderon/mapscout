@@ -121,6 +121,17 @@ describe("Core/Recorder.lua", function()
 		assert.are.same({}, heard)
 	end)
 
+	it("tells nothing inside an instance but the entrance", function()
+		Recorder.Start("A", listener("A"))
+		StubGlobals({ IsInInstance = function() return true, "party" end })
+		frame:Fire("BANKFRAME_OPENED")
+		frame:Fire("MAIL_SHOW")
+		assert.is_nil(Recorder.Tell("quest", { id = 1 }))
+		assert.are.same({}, heard)
+		Recorder.Tell("entrance", { instance = 36 })
+		assert.are.equal("entrance", heard[1].kind)
+	end)
+
 	it("tells why an entrance gave no place", function()
 		Recorder.Start("A", listener("A"))
 		StubGlobals({

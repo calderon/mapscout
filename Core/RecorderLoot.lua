@@ -196,7 +196,8 @@ Recorder.Listen("LOOT_OPENED", function() Recorder.RecordLoot() end)
 -- Keeping quest items (pure, for whoever stores them) ----------------------
 
 -- Whether two records are the same place: both without one (a container), or
--- closer than yards (or, where yards can't be measured, the same spot of one map)
+-- closer than yards (or, where yards can't be measured, the same spot of one
+-- map). Kills use it too (Core/RecorderKills.lua).
 local function samePlace(a, b, yards)
 	if not (a.map and b.map) then
 		return not (a.map or b.map)
@@ -207,6 +208,7 @@ local function samePlace(a, b, yards)
 	end
 	return a.map == b.map and math.abs(a.x - b.x) < Recorder.SAME_SPOT and math.abs(a.y - b.y) < Recorder.SAME_SPOT
 end
+Recorder.SamePlace = samePlace
 
 -- The kept record of the same item and source within yards of record's
 -- place (drops: key -> record), or nil: its key and the record

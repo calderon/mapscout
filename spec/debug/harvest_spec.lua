@@ -55,7 +55,7 @@ describe("Debug/Harvest.lua", function()
 		})
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
-		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/PackCheck.lua", "Debug/Harvest.lua" }) do
+		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/PackCheck.lua", "Debug/Harvest.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		frame:Fire("ADDON_LOADED", "MapScout")
@@ -298,6 +298,26 @@ describe("Debug/Harvest.lua", function()
 		SlashCmdList.MAPSCOUT("harvest on")
 		frame:Fire("TRANSMOGRIFY_OPEN")
 		assert.is_nil(next(ns.db.harvest.npcs))
+	end)
+
+	it("keeps where creatures are killed, one record per creature and place", function()
+		local thug = { npc = 116, name = "Bandido Defias", level = 8, quests = { "7:1" }, map = 1455, x = 0.5, y = 0.5,
+			at = 7 }
+		ns.Harvest.Keep("kill", thug)
+		ns.Harvest.Keep("kill", thug)
+		local n = 0
+		for _, entry in pairs(ns.db.harvest.kills) do
+			n = n + 1
+			assert.are.same({ "7:1" }, entry.quests)
+		end
+		assert.are.equal(1, n)
+		local said = 0
+		for _, line in ipairs(ChatLog) do
+			if line:find("enemigo «Bandido Defias» guardado (npc 116, nivel 8", 1, true) then
+				said = said + 1
+			end
+		end
+		assert.are.equal(1, said)
 	end)
 
 	it("keeps where quest items drop, one record per item, source and place", function()

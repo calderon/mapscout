@@ -35,6 +35,9 @@
 --   questitems  where items that quests ask for drop: one record per item,
 --        source and place (Recorder.AddQuestItem, within
 --        PackCheck.YARDS.questitems); sent again when a quest was added to it
+--   kills  where creatures are killed: one record per creature and place
+--        (Recorder.AddKill, within PackCheck.YARDS.kills); sent again when a
+--        quest was added to it
 --   pack the data pack's version the records were last checked against
 --   quiet true when the chat should not say each location saved
 --   noremind  true when the chat should not remind to send
@@ -59,9 +62,9 @@ local PackCheck = ns.PackCheck
 local Contribute = {}
 ns.Contribute = Contribute
 
-Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems" }
+Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
-	quests = 150, questitems = 150 }
+	quests = 150, questitems = 150, kills = 150 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -298,6 +301,29 @@ function keep.questitem(record)
 	end
 	Recorder.AddQuestItem(drops, entry, PackCheck.YARDS.questitems)
 	return record.name or "?", fromText(record)
+end
+
+-- What a kept kill is called in the saved view ("enemy, level 8")
+local function killText(record)
+	return record.level and L.CONTRIBUTE_KILL:format(record.level) or L.CONTRIBUTE_KILL_PLAIN
+end
+Contribute.KillText = killText
+
+function keep.kill(record)
+	local kills = store().kills
+	local entry = timeless(record)
+	local _, found = Recorder.FindKill(kills, entry, PackCheck.YARDS.kills)
+	if found then
+		if Recorder.AddItemQuests(found, entry) then
+			found.sent = nil -- something new about it: not sent yet
+		end
+		return nil
+	end
+	if not (PackCheck.Lacks("kills", entry) and fits("kills", false)) then
+		return nil
+	end
+	Recorder.AddKill(kills, entry, PackCheck.YARDS.kills)
+	return nil -- kept without a chat line: one per kill was too much (Daniel, 30/11/2026)
 end
 
 -- In combat nothing is checked nor kept: the moments wait for the fight to end
