@@ -9,6 +9,7 @@
 --   graveyards graveyards (on dying, or talking to a spirit healer)
 --   quests     quests, with who gives and who takes them
 --   questitems where items that quests ask for drop, and from what
+--   kills      where creatures are killed
 -- Each group says how many it has and how many are not sent yet, and one line
 -- per record with what will be sent of it (name, what it is, where); a sent
 -- one says so. Opened from the options and the link in /ms contribute status
@@ -25,7 +26,7 @@ local LINK_COLOR = "ff71d5ff" -- as the game's links
 local View = {}
 Contribute.View = View
 
-View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems" }
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills" }
 
 -- Which group a kept record is in (kind as in Contribute.KINDS)
 local function groupOf(kind, entry)
@@ -149,6 +150,10 @@ function LINE.questitems(e)
 		text = text .. " · " .. where(e.map, e.x, e.y)
 	end
 	return text
+end
+
+function LINE.kills(e)
+	return ("%s · %s · %s"):format(e.name or "?", Contribute.KillText(e), where(e.map, e.x, e.y))
 end
 
 -- Every group with what it has: { group, total, new, lines }, in GROUPS'

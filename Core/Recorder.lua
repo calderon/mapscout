@@ -27,6 +27,8 @@
 --     player's log when the recorder starts (Core/RecorderQuests.lua)
 --   "questitem": an item a quest of the log asks for, looted: what it came
 --     from and where (Core/RecorderLoot.lua)
+--   "kill": a creature killed by the player, their pet or their group, and
+--     where (Core/RecorderKills.lua)
 -- When an entrance or a death happened but gave no place, record is nil and
 -- why says what there was: entrance { name, kind, instance, age, noPosition },
 -- death { map, continent }.
@@ -64,7 +66,15 @@ local OBJECTS = { mailbox = true, guildbank = true }
 local listeners = {} -- owner -> fn
 local running = false
 
+-- Inside an instance (dungeon, raid, battleground, arena) the game gives no
+-- position and nothing is told yet: what can be recorded there is #249. Only
+-- an entrance, told on arriving inside, has its place outside.
+Recorder.INSIDE_TOO = { entrance = true }
+
 local function tell(kind, record, why)
+	if not Recorder.INSIDE_TOO[kind] and IsInInstance() then
+		return nil
+	end
 	for _, fn in pairs(listeners) do
 		xpcall(fn, geterrorhandler(), kind, record, why)
 	end

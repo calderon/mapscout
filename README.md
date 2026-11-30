@@ -20,9 +20,10 @@ While it is on, MapScout saves on your computer only what its data is still miss
 - the places city guards mark on the map when you ask them for directions;
 - mailboxes, dungeon and raid entrances, and graveyards;
 - the quests you take and hand in: their texts, objectives and rewards, who gives them and who takes them;
+- where the items quests ask for drop, and where you and your group defeat enemies (which one, its level, and the quest that asks for it);
 - your game client's language and a random ID, so the same contribution is not counted twice.
 
-It never saves your character's, account's, realm's or guild's name, your chat, nor when you played. It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
+It never saves your character's, account's, realm's or guild's name, your chat, nor when you played. Inside dungeons, raids and battlegrounds it saves nothing but where you entered. It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
 
 To see exactly what has been saved, as it will be sent: the *See what you saved* button in the options, or the link in `/ms contribute status`, which also says how much of each kind is saved and how much is not sent yet, with a link to share it.
 
@@ -64,9 +65,10 @@ Mientras está encendido, MapScout guarda en tu ordenador solo lo que a sus dato
 - los sitios que marcan en el mapa los guardias de las ciudades cuando les preguntas por algo;
 - buzones, entradas de mazmorras y bandas, y cementerios;
 - las misiones que aceptas y entregas: sus textos, objetivos y recompensas, quién las da y a quién se entregan;
+- dónde caen los objetos que piden las misiones, y dónde derrotáis a los enemigos tú y tu grupo (cuál, su nivel y la misión que lo pide);
 - el idioma de tu juego y un identificador al azar, para no contar dos veces la misma contribución.
 
-Nunca guarda el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
+Nunca guarda el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. Dentro de mazmorras, bandas y campos de batalla no guarda nada salvo por dónde entraste. No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
 
 Para ver exactamente qué se ha guardado, tal y como se enviará: el botón *Ver lo guardado* de las opciones o el enlace de `/ms contribute status`, que además dice cuánto hay guardado de cada tipo y cuánto falta por enviar, con un enlace para compartirlo.
 

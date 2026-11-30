@@ -69,7 +69,7 @@ describe("Core/Contribute.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "Core/Recorder.lua",
-			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
+			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
 			"UI/ContributeView.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -1080,10 +1080,106 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal(1, n)
 			assert.are.equal(1, counts.questitems)
 			assert.matches("\nquestitem\t13872\tenUS\tFardo de madera\t5545 9000\tobject\t176793\t\t1455\t0.5\t0.5$", text)
+			local shown
+			for _, group in ipairs(ns.Contribute.View.Groups()) do
+				shown = group.group == "questitems" and group or shown
+			end
+			assert.are.same({ "Fardo de madera · from an object in ? · 50.0, 50.0" }, shown.lines)
+		end)
+	end)
+
+	describe("kills", function()
+		-- 1455 is 1000 x 700 yards: 0.01 of its width is 10 yards
+		local function thug(x, quests, level)
+			return { npc = 116, name = "Defias Thug", level = level == nil and 8 or level or nil, quests = quests,
+				locale = "enUS", map = 1455, x = x, y = 0.5, at = 7 }
+		end
+
+		local function said(text)
+			local n = 0
+			for _, line in ipairs(ChatLog) do
+				if line:find(text, 1, true) then
+					n = n + 1
+				end
+			end
+			return n
+		end
+
+		local function count(t)
+			local n = 0
+			for _ in pairs(t) do
+				n = n + 1
+			end
+			return n
+		end
+
+		it("keeps one record per creature and place, without a chat line", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("kill", thug(0.5))
+			ns.Contribute.Keep("kill", thug(0.505)) -- 5 yards: the same place
+			ns.Contribute.Keep("kill", thug(0.53)) -- 30 yards: another point
+			ns.Contribute.Keep("kill", thug(0.6, nil, false)) -- no level known
+			local kills = _G.MapScoutDB.contribution.kills
+			assert.are.equal(3, count(kills))
+			assert.are.equal(0, said("Defias Thug"))
+			for _, entry in pairs(kills) do
+				assert.is_nil(entry.at)
+			end
+		end)
+
+		it("sends a record again when a quest asks for that creature", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("kill", thug(0.5))
+			local _, entry = next(_G.MapScoutDB.contribution.kills)
+			entry.sent = true
+			ns.Contribute.Keep("kill", thug(0.5))
+			assert.is_true(entry.sent)
+			ns.Contribute.Keep("kill", thug(0.5, { "83:1" }))
+			assert.is_nil(entry.sent)
+			assert.are.same({ "83:1" }, entry.quests)
+		end)
+
+		it("waits for the fight to end", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			combat = true
+			ns.Contribute.Keep("kill", thug(0.5))
+			assert.are.equal(0, count(_G.MapScoutDB.contribution.kills or {}))
+			combat = false
+			frame:Fire("PLAYER_REGEN_ENABLED")
+			assert.are.equal(1, count(_G.MapScoutDB.contribution.kills))
+		end)
+
+		it("holds at most MAX.kills, a sent one making room", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local saved = ns.Contribute.MAX.kills
+			ns.Contribute.MAX.kills = 2
+			ns.Contribute.Keep("kill", thug(0.1))
+			ns.Contribute.Keep("kill", thug(0.3))
+			ns.Contribute.Keep("kill", thug(0.5))
+			assert.are.equal(2, count(_G.MapScoutDB.contribution.kills))
+			local _, first = next(_G.MapScoutDB.contribution.kills)
+			first.sent = true
+			ns.Contribute.Keep("kill", thug(0.5))
+			assert.are.equal(2, count(_G.MapScoutDB.contribution.kills))
+			ns.Contribute.MAX.kills = saved
+		end)
+
+		it("sends a line of its own, counts it and shows it", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("kill", thug(0.5, { "83:1", "1921:2" }))
+			local text, n, counts = ns.Contribute.Export.Collect()
+			assert.are.equal(1, n)
+			assert.are.equal(1, counts.kills)
+			assert.matches("\nkill\t116\tenUS\tDefias Thug\t8\t1921:2 83:1\t1455\t0.5\t0.5$", text)
 			local groups = ns.Contribute.View.Groups()
 			local last = groups[#groups]
-			assert.are.equal("questitems", last.group)
-			assert.are.same({ "Fardo de madera · from an object in ? · 50.0, 50.0" }, last.lines)
+			assert.are.equal("kills", last.group)
+			assert.are.same({ "Defias Thug · enemy, level 8 · 50.0, 50.0" }, last.lines)
 		end)
 	end)
 end)
