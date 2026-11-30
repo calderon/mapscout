@@ -69,7 +69,7 @@ describe("Core/Contribute.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "Core/Recorder.lua",
-			"Core/RecorderQuests.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
+			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
 			"UI/ContributeView.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -142,15 +142,15 @@ describe("Core/Contribute.lua", function()
 
 	it("status says whether it is on and how much is saved", function()
 		SlashCmdList.MAPSCOUT("contribute status")
-		assert.matches("no location is saved yet.$", ChatLog[#ChatLog])
+		assert.matches("nothing is saved yet.$", ChatLog[#ChatLog])
 		ns.Contribute.SetOn(true)
 		frame:Fire("BANKFRAME_OPENED")
 		SlashCmdList.MAPSCOUT("contribute status")
-		assert.matches("thank you for helping improve MapScout. Right now one location is saved.", ChatLog[#ChatLog - 1], 1, true)
+		assert.matches("thank you for helping improve MapScout. Right now one entry is saved.", ChatLog[#ChatLog - 1], 1, true)
 		npc.guid = "Creature-0-1-2-3-5000-000"
 		frame:Fire("BANKFRAME_OPENED")
 		SlashCmdList.MAPSCOUT("contribute status")
-		assert.matches("2 locations are saved", ChatLog[#ChatLog - 1], 1, true)
+		assert.matches("2 entries are saved", ChatLog[#ChatLog - 1], 1, true)
 	end)
 
 	describe("shows what was saved", function()
@@ -181,7 +181,7 @@ describe("Core/Contribute.lua", function()
 			local from = #ChatLog
 			SlashCmdList.MAPSCOUT("contribute status")
 			assert.are.same({
-				"|cff33ff99MapScout|r: thank you for helping improve MapScout. Right now 6 locations are saved. "
+				"|cff33ff99MapScout|r: thank you for helping improve MapScout. Right now 6 entries are saved. "
 					.. "|cff71d5ff|Haddon:MapScout:saved|hSee what was saved|h|r · "
 					.. "|cff71d5ff|Haddon:MapScout:contribute|hShare them now!|h|r",
 				"  · Services: 1 in all, 1 not sent",
@@ -291,7 +291,7 @@ describe("Core/Contribute.lua", function()
 			_G.MapScoutDB.contribution.npcs[4092].sent = true
 			session(_G.MapScoutDB)
 			assert.are.same({ "|cff33ff99MapScout|r: v0.0.0 loaded. "
-				.. "You have 1 new location. |cff71d5ff|Haddon:MapScout:contribute|hShare it now!|h|r" }, ChatLog)
+				.. "You have 1 new entry. |cff71d5ff|Haddon:MapScout:contribute|hShare it now!|h|r" }, ChatLog)
 		end)
 
 		it("at login says when nothing is new yet, and while off how to turn it on", function()
@@ -307,20 +307,20 @@ describe("Core/Contribute.lua", function()
 		it("each new location once, with what it is", function()
 			ns.Contribute.SetOn(true)
 			frame:Fire("BANKFRAME_OPENED")
-			assert.are.equal("|cff33ff99MapScout|r: location saved: Banquero Tilda (Bank).", ChatLog[#ChatLog])
+			assert.are.equal("|cff33ff99MapScout|r: saved: Banquero Tilda (Bank).", ChatLog[#ChatLog])
 			local lines = #ChatLog
 			frame:Fire("BANKFRAME_OPENED") -- kept already
 			frame:Fire("MERCHANT_SHOW") -- one more service of the same NPC
 			assert.are.equal(lines, #ChatLog)
 			npc.guid = nil
 			frame:Fire("MAIL_SHOW")
-			assert.matches("location saved: Mailbox.", ChatLog[#ChatLog], 1, true)
+			assert.matches("saved: Mailbox.", ChatLog[#ChatLog], 1, true)
 		end)
 
 		it("a dungeon once, even entered again by another spot", function()
 			ns.Contribute.SetOn(true)
 			ns.Contribute.Keep("entrance", { instance = 90, name = "Gnomeregan", kind = "party", map = 1426, x = 0.3, y = 0.3 })
-			assert.matches("location saved: Gnomeregan (Dungeon).", ChatLog[#ChatLog], 1, true)
+			assert.matches("saved: Gnomeregan (Dungeon).", ChatLog[#ChatLog], 1, true)
 			local lines = #ChatLog
 			ns.Contribute.Keep("entrance", { instance = 90, name = "Gnomeregan", kind = "party", map = 1426, x = 0.4, y = 0.3 })
 			assert.are.equal(lines, #ChatLog)
@@ -330,15 +330,15 @@ describe("Core/Contribute.lua", function()
 		it("a guard's answer with the question asked, and a graveyard", function()
 			ns.Contribute.SetOn(true)
 			ns.Contribute.Keep("direction", { map = 1455, x = 0.2, y = 0.2, name = "Las Arcas", locale = "esES", asked = "Banco" })
-			assert.matches("location saved: Las Arcas (Banco).", ChatLog[#ChatLog], 1, true)
+			assert.matches("saved: Las Arcas (Banco).", ChatLog[#ChatLog], 1, true)
 			ns.Contribute.Keep("healer", { npc = 6491, map = 1426, x = 0.7, y = 0.7 })
-			assert.matches("location saved: Graveyard.", ChatLog[#ChatLog], 1, true)
+			assert.matches("saved: Graveyard.", ChatLog[#ChatLog], 1, true)
 		end)
 
 		it("each location can be silenced without turning contributing off, also after clear", function()
 			ns.Contribute.SetOn(true)
 			SlashCmdList.MAPSCOUT("contribute messages off")
-			assert.matches("we keep saving them", ChatLog[#ChatLog], 1, true)
+			assert.matches("we keep saving.", ChatLog[#ChatLog], 1, true)
 			SlashCmdList.MAPSCOUT("contribute clear")
 			local lines = #ChatLog
 			frame:Fire("BANKFRAME_OPENED")
@@ -346,16 +346,16 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal(1, ns.Contribute.Count())
 			session(_G.MapScoutDB)
 			assert.is_true(ns.Contribute.IsOn())
-			assert.is_true(said("v0.0.0 loaded. You have 1 new location")) -- the login line always
+			assert.is_true(said("v0.0.0 loaded. You have 1 new entry")) -- the login line always
 			SlashCmdList.MAPSCOUT("contribute messages on")
 			npc.guid = "Creature-0-1-2-3-5000-000"
 			frame:Fire("BANKFRAME_OPENED")
-			assert.matches("location saved:", ChatLog[#ChatLog], 1, true)
+			assert.matches("saved:", ChatLog[#ChatLog], 1, true)
 		end)
 
 		it("says nothing while off", function()
 			ns.Contribute.Keep("entrance", { instance = 90, name = "Gnomeregan", kind = "party", map = 1426, x = 0.3, y = 0.3 })
-			assert.is_false(said("location saved"))
+			assert.is_false(said("saved:"))
 		end)
 	end)
 
@@ -396,7 +396,7 @@ describe("Core/Contribute.lua", function()
 			play(59)
 			assert.are.equal(0, reminders())
 			play(1)
-			assert.are.equal("|cff33ff99MapScout|r: you already have 7 locations not sent. Sending them helps us a lot. "
+			assert.are.equal("|cff33ff99MapScout|r: you already have 7 entries not sent. Sending them helps us a lot. "
 				.. "|cff71d5ff|Haddon:MapScout:contribute|hShare them now!|h|r", ChatLog[#ChatLog])
 			play(59)
 			assert.are.equal(1, reminders())
@@ -407,7 +407,7 @@ describe("Core/Contribute.lua", function()
 		it("with one location, in the singular", function()
 			keep(1)
 			play(60)
-			assert.are.equal("|cff33ff99MapScout|r: you already have 1 location not sent. Sending it helps us a lot. "
+			assert.are.equal("|cff33ff99MapScout|r: you already have 1 entry not sent. Sending it helps us a lot. "
 				.. "|cff71d5ff|Haddon:MapScout:contribute|hShare it now!|h|r", ChatLog[#ChatLog])
 		end)
 
@@ -445,7 +445,7 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal(0, reminders())
 			play(1)
 			assert.are.equal(1, reminders())
-			assert.matches("1 location not sent", ChatLog[#ChatLog], 1, true)
+			assert.matches("1 entry not sent", ChatLog[#ChatLog], 1, true)
 		end)
 
 		it("waits for the fight to end", function()
@@ -695,14 +695,14 @@ describe("Core/Contribute.lua", function()
 		it("the login line links to the window, with the plural", function()
 			keepTwo()
 			session(_G.MapScoutDB)
-			assert.is_true(said("You have 2 new locations. |cff71d5ff|Haddon:MapScout:contribute|hShare them now!|h|r"))
+			assert.is_true(said("You have 2 new entries. |cff71d5ff|Haddon:MapScout:contribute|hShare them now!|h|r"))
 		end)
 
 		it("/ms contribute and the chat link open the window with what is new", function()
 			keepTwo()
 			SlashCmdList.MAPSCOUT("contribute")
 			assert.are.equal("Share what you saved", opened.title)
-			assert.matches("New since you last sent: 2 locations.\n· 1 NPC\n· 1 dungeon entrance\n", opened.intro, 1, true)
+			assert.matches("New since you last sent: 2 entries.\n· 1 NPC\n· 1 dungeon entrance\n", opened.intro, 1, true)
 			assert.matches("Ctrl+C", opened.intro, 1, true)
 			assert.are.equal("https://forms.gle/LZ7aBC4aH2Yb7Kgj8", opened.address)
 			assert.matches("^%-%-%-%-%-BEGIN MAPSCOUT 1 PLAIN%-%-%-%-%-\ncontribution\t1\t", opened.text)
@@ -721,7 +721,7 @@ describe("Core/Contribute.lua", function()
 			ns.Contribute.Keep("graveyard", nil) -- nothing
 			ns.Contribute.Keep("healer", { npc = 6491, map = 1426, x = 0.7, y = 0.7 }) -- after the text was made
 			opened.confirm.onClick()
-			assert.are.equal("|cff33ff99MapScout|r: Thank you for contributing! We have marked the locations as sent.",
+			assert.are.equal("|cff33ff99MapScout|r: Thank you for contributing! We have marked the entries as sent.",
 				ChatLog[#ChatLog])
 			assert.are.equal(1, ns.Contribute.CountNew()) -- the graveyard was not in the text
 			assert.are.equal(3, ns.Contribute.Count())
@@ -810,7 +810,7 @@ describe("Core/Contribute.lua", function()
 			local quest = _G.MapScoutDB.contribution.quests[333]
 			assert.are.same({ "A", 2 }, { quest.text, quest.level })
 			assert.is_nil(quest.at)
-			assert.are.equal(1, said("location saved: Harlan Bagley (quest: Harlan)."))
+			assert.are.equal(1, said("saved: Harlan Bagley (quest: Harlan)."))
 			assert.are.equal(1, ns.Contribute.CountNew())
 		end)
 
@@ -835,7 +835,7 @@ describe("Core/Contribute.lua", function()
 			ns.Contribute.Keep("quest", { id = 333, step = "accept", title = "Harlan", text = "A", scan = true })
 			assert.is_true(_G.MapScoutDB.contribution.quests[333].sent) -- already kept: nothing added
 			ns.Contribute.Keep("quest", { id = 333, step = "complete", title = "Harlan", who = harlan })
-			assert.are.equal(1, said("location saved: Harlan Bagley (quest: Harlan)."))
+			assert.are.equal(1, said("saved: Harlan Bagley (quest: Harlan)."))
 			assert.is_truthy(_G.MapScoutDB.contribution.quests[333].enders["npc:1427"])
 		end)
 
@@ -977,11 +977,113 @@ describe("Core/Contribute.lua", function()
 			ns.CopyWindow = { Open = function(spec) shown[#shown + 1] = spec end }
 			ns.Contribute.Share()
 			assert.matches("in parts", shown[1].intro, 1, true)
-			assert.matches("New since you last sent: 3 locations", shown[1].intro, 1, true)
+			assert.matches("New since you last sent: 3 entries", shown[1].intro, 1, true)
 			shown[1].confirm.onClick()
 			assert.are.equal(2, #shown)
 			assert.is_nil(shown[2].intro:find("in parts", 1, true))
 			Export.LIMIT = saved
+		end)
+	end)
+	describe("quest items", function()
+		-- 1455 is 1000 x 700 yards: 0.01 of its width is 10 yards
+		local function bundle(x, quests)
+			return { item = 13872, name = "Fardo de madera", quests = quests or { 5545 }, source = "object",
+				sourceID = 176793, locale = "enUS", map = 1455, x = x, y = 0.5, at = 7 }
+		end
+
+		local function said(text)
+			local n = 0
+			for _, line in ipairs(ChatLog) do
+				if line:find(text, 1, true) then
+					n = n + 1
+				end
+			end
+			return n
+		end
+
+		local function count(t)
+			local n = 0
+			for _ in pairs(t) do
+				n = n + 1
+			end
+			return n
+		end
+
+		it("keeps one record per item, source and place, and names each new one", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("questitem", bundle(0.5))
+			ns.Contribute.Keep("questitem", bundle(0.505)) -- 5 yards: the same place
+			ns.Contribute.Keep("questitem", bundle(0.53)) -- 30 yards: another point
+			local drops = _G.MapScoutDB.contribution.questitems
+			assert.are.equal(2, count(drops))
+			assert.are.equal(2, said("saved: Fardo de madera (from an object in ?)."))
+			for _, entry in pairs(drops) do
+				assert.is_nil(entry.at)
+			end
+		end)
+
+		it("names the creature it came from", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local wolf = bundle(0.5)
+			wolf.source, wolf.sourceID, wolf.sourceName = "npc", 118, "Merodeador"
+			ns.Contribute.Keep("questitem", wolf)
+			assert.are.equal(1, said("saved: Fardo de madera (from Merodeador)."))
+		end)
+
+		it("sends a record again when another quest asks for it", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("questitem", bundle(0.5))
+			local _, entry = next(_G.MapScoutDB.contribution.questitems)
+			entry.sent = true
+			ns.Contribute.Keep("questitem", bundle(0.5))
+			assert.is_true(entry.sent)
+			ns.Contribute.Keep("questitem", bundle(0.5, { 9000 }))
+			assert.is_nil(entry.sent)
+			assert.are.same({ 5545, 9000 }, entry.quests)
+		end)
+
+		it("waits for the fight to end", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			combat = true
+			ns.Contribute.Keep("questitem", bundle(0.5))
+			assert.are.equal(0, count(_G.MapScoutDB.contribution.questitems or {}))
+			combat = false
+			frame:Fire("PLAYER_REGEN_ENABLED")
+			assert.are.equal(1, count(_G.MapScoutDB.contribution.questitems))
+		end)
+
+		it("holds at most MAX.questitems, a sent one making room", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local saved = ns.Contribute.MAX.questitems
+			ns.Contribute.MAX.questitems = 2
+			ns.Contribute.Keep("questitem", bundle(0.1))
+			ns.Contribute.Keep("questitem", bundle(0.3))
+			ns.Contribute.Keep("questitem", bundle(0.5))
+			assert.are.equal(2, count(_G.MapScoutDB.contribution.questitems))
+			local _, first = next(_G.MapScoutDB.contribution.questitems)
+			first.sent = true
+			ns.Contribute.Keep("questitem", bundle(0.5))
+			assert.are.equal(2, count(_G.MapScoutDB.contribution.questitems))
+			ns.Contribute.MAX.questitems = saved
+		end)
+
+		it("sends a line of its own, counts it and shows it under quests", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("questitem", bundle(0.5, { 9000, 5545 }))
+			local text, n, counts = ns.Contribute.Export.Collect()
+			assert.are.equal(1, n)
+			assert.are.equal(1, counts.questitems)
+			assert.matches("\nquestitem\t13872\tenUS\tFardo de madera\t5545 9000\tobject\t176793\t\t1455\t0.5\t0.5$", text)
+			local groups = ns.Contribute.View.Groups()
+			local last = groups[#groups]
+			assert.are.equal("questitems", last.group)
+			assert.are.same({ "Fardo de madera · from an object in ? · 50.0, 50.0" }, last.lines)
 		end)
 	end)
 end)

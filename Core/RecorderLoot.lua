@@ -1,0 +1,270 @@
+-- MapScout recorder, quest items: notices where an item that a quest of the
+-- player's log asks for drops, and tells it as a "questitem" moment (see
+-- Core/Recorder.lua). It stores nothing, like the rest of the recorder.
+-- What fn gets, once per item and source of a loot window (LOOT_OPENED):
+--   { item, name, quests, source, sourceID, sourceName, locale, map, x, y, at }
+--   item       the item's ID (from its link)
+--   name       its name, as the game wrote it (the client's language)
+--   quests     the IDs of the quests of the log that ask for it, sorted
+--   source     what it came from: "npc" (a creature), "object" (a chest, a
+--              plant, a bundle in the world) or "item" (a container opened
+--              from the bags)
+--   sourceID   that creature's NPC ID, object's ID or item's ID
+--   sourceName the creature's name, when it is the target or under the mouse
+--   map, x, y  where the player stood when looting; none for a container
+--              opened from the bags
+-- A quest asks for an item when one of its objectives of type item has the
+-- item's name (the objective's text without the player's progress, "Fardo de
+-- madera: 3/8"), or when its progress window asked for that item ID earlier
+-- this session (kept only in memory).
+-- Checked in Forever's client (#239): GetLootSourceInfo gives the GUID of
+-- each source (a creature's or an object's, also in combat); quest
+-- objectives give no item ID, only their text; the game flags quest items in
+-- GetLootSlotInfo, but the name is what tells which quest asks for it.
+-- What Forever can't give is left out: a container opened from the bags (or
+-- an item disenchanted) has an Item GUID that does not say which item it is,
+-- so its loot is told only where the client can tell its ID
+-- (C_Item.GetItemIDByGUID); and GetItemInfo does not exist there.
+
+local _, ns = ...
+
+local Recorder = ns.Recorder
+local round = Recorder.Round
+
+-- The kind of a source's GUID -> what it is
+Recorder.LOOT_SOURCES = { Creature = "npc", Vehicle = "npc", GameObject = "object", Item = "item" }
+
+local function call(fn, ...)
+	if type(fn) ~= "function" then
+		return nil
+	end
+	return fn(...)
+end
+
+local function positive(value)
+	return type(value) == "number" and value > 0 and value or nil
+end
+
+-- Items that progress windows asked for this session: item ID -> { [quest] = true }
+local required = {}
+
+function Recorder.NoteRequired(questID, items)
+	if not positive(questID) then
+		return
+	end
+	for _, item in ipairs(items or {}) do
+		if positive(item.id) then
+			required[item.id] = required[item.id] or {}
+			required[item.id][questID] = true
+		end
+	end
+end
+
+-- What the quests of the player's log ask for: { names = { [name] = { quest,
+-- ... } }, ids = { [item] = { quest, ... } } }, or nil when nothing
+function Recorder.QuestItemsWanted()
+	local log = C_QuestLog
+	local names, ids, any = {}, {}, false
+	local inLog = {}
+	for index = 1, (log and call(log.GetNumQuestLogEntries)) or 0 do
+		local info = call(log.GetInfo, index)
+		local questID = info and not info.isHeader and positive(info.questID)
+		if questID then
+			inLog[questID] = true
+			for _, objective in ipairs(call(log.GetQuestObjectives, questID) or {}) do
+				local name = objective.type == "item" and Recorder.ObjectiveText(objective.text)
+				if name then
+					names[name] = names[name] or {}
+					table.insert(names[name], questID)
+					any = true
+				end
+			end
+		end
+	end
+	for itemID, quests in pairs(required) do
+		for questID in pairs(quests) do
+			if inLog[questID] then
+				ids[itemID] = ids[itemID] or {}
+				table.insert(ids[itemID], questID)
+				any = true
+			end
+		end
+	end
+	return any and { names = names, ids = ids } or nil
+end
+
+-- The quests that ask for an item (pure: wanted from Recorder.QuestItemsWanted),
+-- sorted, or nil
+function Recorder.QuestsAsking(wanted, itemID, name)
+	local set = {}
+	for _, list in ipairs({ wanted.names[name or ""] or {}, wanted.ids[itemID or 0] or {} }) do
+		for _, questID in ipairs(list) do
+			set[questID] = true
+		end
+	end
+	local quests = {}
+	for questID in pairs(set) do
+		quests[#quests + 1] = questID
+	end
+	table.sort(quests)
+	return #quests > 0 and quests or nil
+end
+
+-- The ID of a container's item from its GUID, where the client can tell it
+local function itemOfGUID(guid)
+	local item = C_Item
+	if not (item and item.GetItemIDByGUID) then
+		return nil
+	end
+	local ok, id = pcall(item.GetItemIDByGUID, guid)
+	return ok and positive(id) or nil
+end
+
+-- The sources of a loot slot: { { source, id, guid }, ... }. Without
+-- GetLootSourceInfo, the dead target.
+local function sourcesOf(slot)
+	local guids = {}
+	if GetLootSourceInfo then
+		local info = { GetLootSourceInfo(slot) }
+		for i = 1, #info, 2 do -- GUID, quantity, GUID, quantity...
+			guids[#guids + 1] = info[i]
+		end
+	elseif UnitIsDead("target") then
+		guids[1] = UnitGUID("target")
+	end
+	local list = {}
+	for _, guid in ipairs(guids) do
+		local kind, id = Recorder.ParseGUID(guid)
+		local source = Recorder.LOOT_SOURCES[kind]
+		if source == "item" then
+			id = itemOfGUID(guid)
+		end
+		if source and positive(id) then
+			list[#list + 1] = { source, id, guid }
+		end
+	end
+	return list
+end
+
+-- A creature's name, when it is the target or under the mouse
+local function nameOf(guid)
+	for _, unit in ipairs({ "target", "mouseover" }) do
+		if UnitGUID(unit) == guid then
+			return UnitName(unit)
+		end
+	end
+	return nil
+end
+
+-- Tells each item of the loot window that a quest of the log asks for, once
+-- per source. Returns how many were told.
+function Recorder.RecordLoot()
+	local count = call(GetNumLootItems) or 0
+	if count == 0 then
+		return 0
+	end
+	local wanted = Recorder.QuestItemsWanted()
+	if not wanted then
+		return 0
+	end
+	local mapID, x, y = Recorder.Where()
+	local told = 0
+	for slot = 1, count do
+		local _, name = GetLootSlotInfo(slot)
+		local link = call(GetLootSlotLink, slot)
+		local itemID = link and tonumber(link:match("|Hitem:(%d+)"))
+		local quests = itemID and Recorder.QuestsAsking(wanted, itemID, name)
+		if quests then
+			for _, source in ipairs(sourcesOf(slot)) do
+				local record = {
+					item = itemID, name = name, quests = quests, source = source[1], sourceID = source[2],
+					sourceName = source[1] == "npc" and nameOf(source[3]) or nil, locale = GetLocale(), at = time(),
+				}
+				if source[1] ~= "item" and mapID then
+					record.map, record.x, record.y = mapID, round(x), round(y)
+				end
+				Recorder.Tell("questitem", record)
+				told = told + 1
+			end
+		end
+	end
+	return told
+end
+
+Recorder.Listen("LOOT_OPENED", function() Recorder.RecordLoot() end)
+
+-- Keeping quest items (pure, for whoever stores them) ----------------------
+
+-- Whether two records are the same place: both without one (a container), or
+-- closer than yards (or, where yards can't be measured, the same spot of one map)
+local function samePlace(a, b, yards)
+	if not (a.map and b.map) then
+		return not (a.map or b.map)
+	end
+	local distance = ns.Yards(a.map, a.x, a.y, b.map, b.x, b.y)
+	if distance then
+		return distance <= yards
+	end
+	return a.map == b.map and math.abs(a.x - b.x) < Recorder.SAME_SPOT and math.abs(a.y - b.y) < Recorder.SAME_SPOT
+end
+
+-- The kept record of the same item and source within yards of record's
+-- place (drops: key -> record), or nil: its key and the record
+function Recorder.FindQuestItem(drops, record, yards)
+	for key, entry in pairs(drops) do
+		if entry.item == record.item and entry.source == record.source and entry.sourceID == record.sourceID
+			and samePlace(entry, record, yards) then
+			return key, entry
+		end
+	end
+	return nil
+end
+
+-- The key of a new record ("3169:npc:822:1429:870:647", "1234:item:5678")
+function Recorder.QuestItemKey(record)
+	local key = ("%d:%s:%d"):format(record.item, record.source, record.sourceID)
+	if record.map then
+		key = key .. ":" .. Recorder.PlaceKey(nil, record.map, record.x, record.y)
+	end
+	return key
+end
+
+-- Adds to entry the quests of record it did not have. Returns true when one
+-- was added.
+function Recorder.AddItemQuests(entry, record)
+	local known, added = {}, false
+	entry.quests = entry.quests or {}
+	for _, questID in ipairs(entry.quests) do
+		known[questID] = true
+	end
+	for _, questID in ipairs(record.quests or {}) do
+		if not known[questID] then
+			entry.quests[#entry.quests + 1] = questID
+			known[questID] = true
+			added = true
+		end
+	end
+	table.sort(entry.quests)
+	return added
+end
+
+-- Adds a "questitem" record to drops: a new one when no record of the same
+-- item and source is within yards of it (an item looted many times leaves a
+-- spread of points); otherwise only the quests it did not have. Returns the
+-- record kept, its key, and whether it is a new place.
+function Recorder.AddQuestItem(drops, record, yards)
+	local key, entry = Recorder.FindQuestItem(drops, record, yards)
+	if entry then
+		Recorder.AddItemQuests(entry, record)
+		return entry, key, false
+	end
+	entry = {}
+	for field, value in pairs(record) do
+		entry[field] = value
+	end
+	entry.quests = {}
+	Recorder.AddItemQuests(entry, record)
+	key = Recorder.QuestItemKey(record)
+	drops[key] = entry
+	return entry, key, true
+end

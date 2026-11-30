@@ -25,6 +25,8 @@
 --     ("Profession trainer > Alchemy": the choices that led to it)
 --   "quest": a quest offered, accepted or handed in, or already in the
 --     player's log when the recorder starts (Core/RecorderQuests.lua)
+--   "questitem": an item a quest of the log asks for, looted: what it came
+--     from and where (Core/RecorderLoot.lua)
 -- When an entrance or a death happened but gave no place, record is nil and
 -- why says what there was: entrance { name, kind, instance, age, noPosition },
 -- death { map, continent }.

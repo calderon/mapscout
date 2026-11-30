@@ -21,6 +21,8 @@
 --     ghost ("healer:time"); the generator joins those of one graveyard
 --   * quests: by quest ID, what is known of each (Recorder.AddQuest): texts,
 --     rewards, who gives and takes it and where
+--   * questitems: where items that quests ask for drop, one record per item,
+--     source and place (Recorder.AddQuestItem)
 
 local _, ns = ...
 
@@ -123,6 +125,16 @@ function keep.quest(record)
 	ns.Print(("harvest: misión «%s» guardada (%s)"):format(tostring(record.title), table.concat(parts, ", ")))
 end
 
+function keep.questitem(record)
+	local data = store()
+	data.questitems = data.questitems or {}
+	local _, _, new = Recorder.AddQuestItem(data.questitems, record, ns.PackCheck.YARDS.questitems)
+	if new then
+		ns.Print(("harvest: objeto de misión «%s» guardado (%s %s%s)"):format(tostring(record.name), record.source,
+			tostring(record.sourceID), record.map and (", " .. point(record.map, record.x, record.y)) or ""))
+	end
+end
+
 function Harvest.Keep(kind, record, why)
 	if keep[kind] then
 		keep[kind](record, why)
@@ -182,9 +194,9 @@ ns.RegisterCommand("harvest", function(args)
 		store().on = on
 	end
 	local data = store()
-	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones"):format(
+	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión"):format(
 		data.on and "|cff00ff00ON|r" or "OFF", count(data.entrances), count(data.npcs), count(data.objects),
-		count(data.directions or {}), count(data.graveyards), count(data.quests or {})))
+		count(data.directions or {}), count(data.graveyards), count(data.quests or {}), count(data.questitems or {})))
 end)
 
 ns.RegisterEvent("PLAYER_LOGIN", "Harvest", function()

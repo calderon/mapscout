@@ -8,6 +8,7 @@
 --   entrances  dungeon and raid entrances
 --   graveyards graveyards (on dying, or talking to a spirit healer)
 --   quests     quests, with who gives and who takes them
+--   questitems where items that quests ask for drop, and from what
 -- Each group says how many it has and how many are not sent yet, and one line
 -- per record with what will be sent of it (name, what it is, where); a sent
 -- one says so. Opened from the options and the link in /ms contribute status
@@ -24,7 +25,7 @@ local LINK_COLOR = "ff71d5ff" -- as the game's links
 local View = {}
 Contribute.View = View
 
-View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests" }
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems" }
 
 -- Which group a kept record is in (kind as in Contribute.KINDS)
 local function groupOf(kind, entry)
@@ -138,6 +139,14 @@ function LINE.quests(e)
 	end
 	if enders ~= "" then
 		text = text .. " · " .. L.CONTRIBUTE_VIEW_ENDER:format(enders)
+	end
+	return text
+end
+
+function LINE.questitems(e)
+	local text = ("%s · %s"):format(e.name or "?", Contribute.FromText(e))
+	if e.map then
+		text = text .. " · " .. where(e.map, e.x, e.y)
 	end
 	return text
 end

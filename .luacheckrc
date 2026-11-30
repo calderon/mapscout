@@ -60,6 +60,8 @@ read_globals = {
 	"GetNumAvailableQuests", "GetAvailableQuestInfo", "GetAvailableTitle", "GetAvailableLevel", "GetNumActiveQuests",
 	"GetActiveQuestID", "GetActiveTitle", "GetQuestLogRewardMoney", "GetQuestLogRewardXP", "GetNumQuestLogRewards",
 	"GetQuestLogRewardInfo", "GetNumQuestLogChoices", "GetQuestLogChoiceInfo",
+	-- loot windows (Core/RecorderLoot.lua)
+	"GetNumLootItems", "GetLootSlotInfo", "GetLootSlotLink", "GetLootSourceInfo", "UnitIsDead", "C_Item",
 	-- Frames and UI
 	"UIParent", "WorldFrame", "WorldMapFrame", "GameTooltip", "MenuUtil", "Settings", "UiMapPoint",
 	"ChatFrame_OpenChat", "DEFAULT_CHAT_FRAME", "EventRegistry", "TomTom", "UISpecialFrames",

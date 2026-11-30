@@ -55,7 +55,7 @@ describe("Debug/Harvest.lua", function()
 		})
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
-		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Debug/Harvest.lua" }) do
+		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/PackCheck.lua", "Debug/Harvest.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		frame:Fire("ADDON_LOADED", "MapScout")
@@ -298,6 +298,26 @@ describe("Debug/Harvest.lua", function()
 		SlashCmdList.MAPSCOUT("harvest on")
 		frame:Fire("TRANSMOGRIFY_OPEN")
 		assert.is_nil(next(ns.db.harvest.npcs))
+	end)
+
+	it("keeps where quest items drop, one record per item, source and place", function()
+		local bundle = { item = 13872, name = "Fardo de madera", quests = { 5545 }, source = "object", sourceID = 176793,
+			map = 1455, x = 0.5, y = 0.5, at = 7 }
+		ns.Harvest.Keep("questitem", bundle)
+		ns.Harvest.Keep("questitem", bundle)
+		local n = 0
+		for _, entry in pairs(ns.db.harvest.questitems) do
+			n = n + 1
+			assert.are.equal(7, entry.at)
+		end
+		assert.are.equal(1, n)
+		local said = 0
+		for _, line in ipairs(ChatLog) do
+			if line:find("objeto de misión «Fardo de madera» guardado", 1, true) then
+				said = said + 1
+			end
+		end
+		assert.are.equal(1, said)
 	end)
 
 	it("notes anvils and forges where the player stands", function()
