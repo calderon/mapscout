@@ -1,0 +1,147 @@
+-- MapScout: gathering nodes, mining veins and herbs (built-in provider,
+-- through MapScoutAPI). Also for players without Mining or Herbalism.
+--   @gathering (@recoleccion), categories @ore (@mena) and @herb (@hierba)
+-- One result per kind of node and map ("Copper Vein", subtitle "Elwynn
+-- Forest"), with every point where it may be (spots): a node appears at one
+-- of them, and moves, so choosing the result shows all of them, not a pin.
+-- Our own data will come from the pack (category "gathering", #252: harvested
+-- in the game); until then the GatherMate2 adapter fills the gaps
+-- (Adapters/GatherMate2.lua, through Gathering.SetExtra), and leaves out a
+-- kind of node on a map where our pack has that kind.
+-- Pack format: { maps = { [mapID] = { ore = { ... }, herb = { ... } } } }.
+-- The pack is only loaded while this provider is on.
+
+local _, ns = ...
+local L = ns.L
+
+local Gathering = {}
+ns.Gathering = Gathering
+
+Gathering.ICON = "Interface\\Icons\\Trade_Herbalism"
+Gathering.KINDS = {
+	ore = { icon = "Interface\\Icons\\INV_Ore_Copper_01", words = "GATHERING_ORE" },
+	herb = { icon = "Interface\\Icons\\INV_Misc_Herb_07", words = "GATHERING_HERB" },
+}
+
+-- Whether our pack has nodes of this kind on this map: there, other sources
+-- are left out
+function Gathering.Covers(data, kind, mapID)
+	local map = data and data.maps and data.maps[mapID]
+	return map ~= nil and type(map[kind]) == "table" and next(map[kind]) ~= nil
+end
+
+-- The point of a list (x1, y1, x2, y2...) nearest to their middle: one of the
+-- real spots, so the result's own point is a place where the node may be
+function Gathering.Middle(points)
+	local sx, sy, n = 0, 0, #points / 2
+	for i = 1, #points - 1, 2 do
+		sx, sy = sx + points[i], sy + points[i + 1]
+	end
+	sx, sy = sx / n, sy / n
+	local bestX, bestY, best
+	for i = 1, #points - 1, 2 do
+		local dx, dy = points[i] - sx, points[i + 1] - sy
+		local d = dx * dx + dy * dy
+		if not best or d < best then
+			bestX, bestY, best = points[i], points[i + 1], d
+		end
+	end
+	return bestX, bestY
+end
+
+-- One result: a kind of node ("ore", "herb") on a map, with its spots.
+-- id: unique for its source; name: in the player's language; english: its
+-- English name too, when known (searchable in every language);
+-- points: x1, y1, x2, y2... (0-1) on mapID; icon: the node's own, if known
+function Gathering.Entry(id, kind, mapID, name, points, english, icon)
+	local map = ns.MapPlace(mapID)
+	local words = { name:lower() }
+	if english and english ~= "" and english:lower() ~= words[1] then
+		words[#words + 1] = english:lower()
+	end
+	for _, word in ipairs(ns.Words(Gathering.KINDS[kind].words)) do
+		words[#words + 1] = word
+	end
+	if map and map.name then
+		words[#words + 1] = map.name:lower() -- "cobre bosque de elwynn"
+	end
+	local x, y = Gathering.Middle(points)
+	return {
+		id = id,
+		name = name,
+		subtitle = map and map.name or nil,
+		keywords = words,
+		category = kind,
+		icon = icon or Gathering.KINDS[kind].icon,
+		spotIcon = icon, -- on the map, each spot drawn with the node's own icon (a star without one)
+		mapID = mapID,
+		x = x,
+		y = y,
+		spots = { { mapID = mapID, points = points } },
+	}
+end
+
+local provider
+local extra = {} -- source -> its entries (Gathering.SetExtra)
+local description = L.GATHERING_DESCRIPTION
+
+-- With no nodes at all, the help in the options says where they come from
+local function updateHelp(count)
+	if provider then
+		local record = ns.Registry.Get("gathering")
+		if record then
+			record.spec.description = count > 0 and description or (description .. "\n\n" .. L.GATHERING_HELP_IMPORT)
+		end
+	end
+end
+
+local function push()
+	if not (provider and provider:IsEnabled()) then
+		return
+	end
+	local list = {}
+	for _, entries in pairs(extra) do
+		for _, entry in ipairs(entries) do
+			list[#list + 1] = entry
+		end
+	end
+	updateHelp(#list)
+	provider:SetEntries(list)
+end
+
+-- Entries from another source (nil drops them), shown with the pack's
+function Gathering.SetExtra(source, entries)
+	extra[source] = entries
+	push()
+end
+
+-- /ms debug gathering: how many results, from where
+ns.RegisterDebug("gathering", function()
+	local others = 0
+	for _, entries in pairs(extra) do
+		others = others + #entries
+	end
+	local _, reason = ns.Packs.Get("gathering")
+	ns.Print(L.DEBUG_GATHERING_RESULT:format(others, tostring(reason or "ok")))
+end, L.DEBUG_GATHERING)
+
+local function category(kind, name)
+	local words = ns.Words(Gathering.KINDS[kind].words .. "S")
+	return { id = kind, name = name, filter = table.remove(words, 1), filterAliases = words }
+end
+
+local aliases = ns.Words("GATHERING")
+provider = MapScoutAPI:RegisterProvider("gathering", {
+	name = L.GATHERING_NAME,
+	description = description .. "\n\n" .. L.GATHERING_HELP_IMPORT, -- until some nodes are found
+	icon = Gathering.ICON,
+	filter = table.remove(aliases, 1), -- the main @ word (English, singular)
+	filterAliases = aliases,
+	categories = { category("ore", L.GATHERING_ORE), category("herb", L.GATHERING_HERB) },
+	OnEnable = function()
+		push()
+	end,
+	OnDisable = function()
+		ns.Packs.Release("gathering")
+	end,
+})

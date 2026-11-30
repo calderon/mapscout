@@ -333,6 +333,48 @@ function ns.Yards(mapA, xa, ya, mapB, xb, yb)
 	return math.sqrt(dx * dx + dy * dy)
 end
 
+-- The spot of a list of spots ({ { mapID, points = { x1, y1... } } }) nearest
+-- to a point: its map, x, y and the yards to it. Spots whose distance can't be
+-- known (another continent) are skipped; with none, nil.
+function ns.NearestSpot(spots, mapID, x, y)
+	local bestMap, bestX, bestY, best
+	for _, list in ipairs(spots or {}) do
+		local points = list.points or {}
+		for i = 1, #points - 1, 2 do
+			local yards = ns.Yards(mapID, x, y, list.mapID, points[i], points[i + 1])
+			if yards and (not best or yards < best) then
+				bestMap, bestX, bestY, best = list.mapID, points[i], points[i + 1], yards
+			end
+		end
+	end
+	return bestMap, bestX, bestY, best
+end
+
+-- Where the player is on the map the game says they are in: mapID, x, y, or nil
+function ns.PlayerMapPosition()
+	local mapID = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+	local position = mapID and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(mapID, "player")
+	if not position then
+		return nil
+	end
+	local x, y = position:GetXY()
+	return mapID, x, y
+end
+
+-- Yards from the player to a result: its point, or for a result with spots
+-- (a mining vein: any of them) the nearest one. nil when it can't be known.
+function ns.EntryDistance(entry)
+	if not entry.spots then
+		return ns.DistanceToPlayer(entry.mapID, entry.x, entry.y)
+	end
+	local mapID, x, y = ns.PlayerMapPosition()
+	if not mapID then
+		return nil
+	end
+	local _, _, _, yards = ns.NearestSpot(entry.spots, mapID, x, y)
+	return yards
+end
+
 -- The game measures in yards: meters for every client but enUS (as Bridge).
 function ns.FormatDistance(yards)
 	if GetLocale() == "enUS" then

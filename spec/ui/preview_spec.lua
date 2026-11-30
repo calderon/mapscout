@@ -127,6 +127,49 @@ describe("UI/Preview.lua", function()
 		assert.is_false(r:IsShown())
 	end)
 
+	local function spotsFrame()
+		for _, f in ipairs(FakeFrames) do
+			if f.name == "MapScoutPreviewSpots" then
+				return f
+			end
+		end
+	end
+
+	it("finds where the spots of a result are on the open map", function()
+		local spots = { { mapID = 1455, points = { 0.1, 0.2, 0.3, 0.4 } }, { mapID = 9001, points = { 0.5, 0.5 } },
+			{ mapID = 1453, points = { 0.7, 0.7 } } }
+		-- (in this fake world every map lies on Forjaz's, and Forjaz's points are off every other map)
+		assert.are.same({ { 0.1, 0.2 }, { 0.3, 0.4 }, { 0.25, 0.25 }, { 0.7, 0.7 } }, ns.Preview.SpotPositions(spots, 1455))
+		assert.are.same({ { 0.7, 0.7 } }, ns.Preview.SpotPositions(spots, 1453))
+	end)
+
+	it("draws every spot of a result that has them, without the pin", function()
+		local place = { mapID = 1455, x = 0.1, y = 0.2, spots = { { mapID = 1455, points = { 0.1, 0.2, 0.3, 0.4 } } } }
+		assert.is_true(ns.Preview.Show(place))
+		local s = spotsFrame()
+		assert.is_true(s:IsShown())
+		assert.are.equal(0.5, s.scale)
+		assert.is_nil(marker())
+		assert.is_true(ns.Preview.shown.spots)
+		assert.are.same({ "CENTER", s, "TOPLEFT", 200, -240 }, s.dots[1][1].points[1]) -- 0.1*2000, 0.2*1200
+		assert.are.same({ "CENTER", s, "TOPLEFT", 600, -480 }, s.dots[2][1].points[1])
+		-- fewer spots later hide the dots they don't use
+		place.spots[1].points = { 0.5, 0.5 }
+		ns.Preview.Show(place)
+		assert.is_true(s.dots[1][1]:IsShown())
+		assert.is_false(s.dots[2][1]:IsShown())
+		ns.Preview.Hide()
+		assert.is_false(s:IsShown())
+		-- with an icon of its own, the spots are drawn with it
+		place.spotIcon = "Mine\\copper.tga"
+		ns.Preview.Show(place)
+		assert.are.equal("Mine\\copper.tga", s.dots[1][1].texture)
+		-- none on the open map: nothing, not a pin on one of them
+		map.mapID = 1453
+		assert.is_false(ns.Preview.Show(place))
+		assert.is_nil(marker())
+	end)
+
 	it("shows a big soft circle without the pin for a place that roams with no route here", function()
 		assert.is_true(ns.Preview.Show({ mapID = 1455, x = 0.3, y = 0.6, roams = true }))
 		local m = marker()
