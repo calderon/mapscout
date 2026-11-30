@@ -21,6 +21,7 @@ Core/DB.lua
 Core/Packs.lua
 Core/Recorder.lua
 Core/RecorderQuests.lua
+Core/RecorderLoot.lua
 Core/PackCheck.lua
 Core/Contribute.lua
 Core/ContributeExport.lua

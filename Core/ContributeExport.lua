@@ -35,6 +35,9 @@
 --   questwho        quest  role  kind  id  name  seen
 --     role giver or ender; kind npc, object or item; seen as an npc's (an
 --     item has none)
+--   questitem  item  locale  name  quests  source  sourceID  sourceName  uiMap  x  y
+--     an item that quests ask for, where it dropped: quests space-separated
+--     IDs; source npc, object or item (a container from the bags: no place)
 -- What is copied (Export.Wrap) has marks around it, so a cut copy is noticed:
 --   -----BEGIN MAPSCOUT 1 PLAIN-----     the text as it is, or
 --   -----BEGIN MAPSCOUT 1 DEFLATE-----   compressed (Deflate) and in Base64,
@@ -162,6 +165,10 @@ local ROWS = {
 			flag(e.dungeon), flag(e.raid), flag(e.timed), e.money, e.xp, e.requiredMoney, itemsText(e.rewards),
 			itemsText(e.choices), table.concat(e.spells or {}, " "), itemsText(e.required), e.next }, 20
 	end, questLines },
+	{ "questitems", "questitem", function(e)
+		return { e.item, e.locale, e.name, table.concat(e.quests or {}, " "), e.source, e.sourceID, e.sourceName,
+			e.map, e.x, e.y }, 10
+	end },
 }
 
 function Export.Header(id)

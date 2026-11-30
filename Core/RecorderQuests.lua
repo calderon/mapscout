@@ -366,6 +366,9 @@ function Recorder.RecordProgress()
 		record.direct = true
 	end
 	record.repeatable = handedIn[questID]
+	if Recorder.NoteRequired then -- the loot knows these items are asked for (Core/RecorderLoot.lua)
+		Recorder.NoteRequired(questID, record.required)
+	end
 	return Recorder.Tell("quest", record)
 end
 

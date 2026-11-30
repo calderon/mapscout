@@ -32,6 +32,9 @@
 --        sent = true once the player has sent it (the export window)
 --   quests  by quest ID, as the harvest mode keeps them (Recorder.AddQuest):
 --        sent again when something new about it was added
+--   questitems  where items that quests ask for drop: one record per item,
+--        source and place (Recorder.AddQuestItem, within
+--        PackCheck.YARDS.questitems); sent again when a quest was added to it
 --   pack the data pack's version the records were last checked against
 --   quiet true when the chat should not say each location saved
 --   noremind  true when the chat should not remind to send
@@ -56,9 +59,9 @@ local PackCheck = ns.PackCheck
 local Contribute = {}
 ns.Contribute = Contribute
 
-Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests" }
+Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
-	quests = 150 }
+	quests = 150, questitems = 150 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -265,6 +268,36 @@ function keep.quest(record)
 		return who.name, L.CONTRIBUTE_QUEST:format(record.title or entry.title or "?")
 	end
 	return nil
+end
+
+-- An item a quest asks for, looted: a new place of that item and source is a
+-- new location ("Fardo de madera", "from Merodeador")
+local function fromText(record)
+	if record.source == "item" then
+		return L.CONTRIBUTE_FROM_CONTAINER
+	elseif record.sourceName then
+		return L.CONTRIBUTE_FROM:format(record.sourceName)
+	end
+	local zone = zoneName(record.map) or "?"
+	return (record.source == "object" and L.CONTRIBUTE_FROM_OBJECT or L.CONTRIBUTE_FROM_CREATURE):format(zone)
+end
+Contribute.FromText = fromText
+
+function keep.questitem(record)
+	local drops = store().questitems
+	local entry = timeless(record)
+	local _, found = Recorder.FindQuestItem(drops, entry, PackCheck.YARDS.questitems)
+	if found then
+		if Recorder.AddItemQuests(found, entry) then
+			found.sent = nil -- something new about it: not sent yet
+		end
+		return nil
+	end
+	if not (PackCheck.Lacks("questitems", entry) and fits("questitems", false)) then
+		return nil
+	end
+	Recorder.AddQuestItem(drops, entry, PackCheck.YARDS.questitems)
+	return record.name or "?", fromText(record)
 end
 
 -- In combat nothing is checked nor kept: the moments wait for the fight to end

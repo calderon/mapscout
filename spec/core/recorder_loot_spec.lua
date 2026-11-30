@@ -1,0 +1,229 @@
+-- Core/RecorderLoot.lua: where items that quests ask for drop
+describe("Core/RecorderLoot.lua", function()
+	local ns, frame, Recorder, heard, position, log, loot, target, mouseover
+
+	local function strsplitStub(sep, text)
+		local parts = {}
+		for part in (text .. sep):gmatch("(.-)" .. sep:gsub("%p", "%%%0")) do
+			parts[#parts + 1] = part
+		end
+		return unpack(parts)
+	end
+
+	-- Map 1429 (Elwynn) is a rectangle of the world 1000 x 1000 yards
+	local function vector(x, y)
+		return { x = x, y = y, GetXY = function() return x, y end }
+	end
+
+	local function told()
+		local list = {}
+		for _, moment in ipairs(heard) do
+			if moment.kind == "questitem" then
+				list[#list + 1] = moment.record
+			end
+		end
+		return list
+	end
+
+	-- A loot slot as Forever gives it: icon, name, quantity, currency, quality,
+	-- locked, isQuestItem...; its link; its sources (GUID, quantity, ...)
+	local function slot(itemID, name, sources, isQuest)
+		return { info = { 135437, name, 1, nil, 1, false, isQuest or false },
+			link = ("|cnIQ1:|Hitem:%d::::::::18:1482:::::::::|h[%s]|h|r"):format(itemID, name), sources = sources }
+	end
+
+	local BUNDLE = "GameObject-0-18792-0-7718906-176793-CA3AA7D315"
+	local WOLF = "Creature-0-47440-0-10566583-118-B8D2F07B3E"
+
+	before_each(function()
+		ResetWoW()
+		heard = {}
+		position = { map = 1429, x = 0.81234, y = 0.60111 }
+		target, mouseover = nil, nil
+		log = { entries = { { questID = 5545, title = "Un fardo de problemas" }, { questID = 52, title = "Proteger la frontera" } },
+			objectives = {
+				[5545] = { { type = "item", text = "Fardo de madera: 3/8", numRequired = 8 } },
+				[52] = { { type = "monster", text = "Merodeador: 8/8", numRequired = 8 } },
+			} }
+		loot = {}
+		StubGlobals({
+			strsplit = strsplitStub,
+			GetTime = function() return 100 end,
+			UnitGUID = function(unit)
+				return (unit == "target" and target) or (unit == "mouseover" and mouseover) or nil
+			end,
+			UnitName = function(unit)
+				local guid = (unit == "target" and target) or (unit == "mouseover" and mouseover)
+				return guid == WOLF and "Merodeador" or nil
+			end,
+			UnitIsDead = function() return target ~= nil end,
+			UnitIsGhost = function() return false end,
+			IsInInstance = function() return false end,
+			CreateVector2D = vector,
+			C_Map = {
+				GetBestMapForUnit = function() return position.map end,
+				GetMapInfo = function() return nil end,
+				GetPlayerMapPosition = function()
+					return { GetXY = function() return position.x, position.y end }
+				end,
+				GetWorldPosFromMapPos = function(mapID, v)
+					if mapID ~= 1429 then
+						return nil
+					end
+					return 0, vector(v.x * 1000, v.y * 1000)
+				end,
+			},
+			C_QuestLog = {
+				GetNumQuestLogEntries = function() return #log.entries end,
+				GetInfo = function(index) return log.entries[index] end,
+				GetQuestObjectives = function(questID) return log.objectives[questID] end,
+			},
+			GetNumLootItems = function() return #loot end,
+			GetLootSlotInfo = function(i) return unpack(loot[i].info, 1, 10) end,
+			GetLootSlotLink = function(i) return loot[i].link end,
+			GetLootSourceInfo = function(i) return unpack(loot[i].sources) end,
+		})
+		ns = LoadAddonFile("Core/Init.lua")
+		frame = FakeFrames[1]
+		for _, file in ipairs({ "Core/Util.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Core/RecorderLoot.lua" }) do
+			LoadAddonFile(file, ns)
+		end
+		Recorder = ns.Recorder
+		Recorder.Start("test", function(kind, record, why)
+			heard[#heard + 1] = { kind = kind, record = record, why = why }
+		end)
+	end)
+
+	describe("looting", function()
+		it("tells an item a quest of the log asks for, with its source and where", function()
+			loot = { slot(13872, "Fardo de madera", { BUNDLE, 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			local list = told()
+			assert.are.equal(1, #list)
+			local record = list[1]
+			assert.are.same({ 13872, "Fardo de madera", { 5545 }, "object", 176793 },
+				{ record.item, record.name, record.quests, record.source, record.sourceID })
+			assert.are.same({ 1429, 0.8123, 0.6011 }, { record.map, record.x, record.y })
+			assert.is_nil(record.sourceName)
+		end)
+
+		it("tells nothing of the items no quest asks for, nor anything with no item objectives", function()
+			loot = { slot(2672, "Carne fibrosa de lobo", { WOLF, 1 }), slot(3300, "Pata de conejo", { WOLF, 1 }) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(0, #told())
+			log.objectives[5545] = {}
+			loot = { slot(13872, "Fardo de madera", { BUNDLE, 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(0, #told())
+		end)
+
+		it("names a creature that is the target or under the mouse", function()
+			log.objectives[5545][1].text = "Carne fibrosa de lobo: 0/4"
+			loot = { slot(2672, "Carne fibrosa de lobo", { WOLF, 1 }) }
+			mouseover = WOLF
+			frame:Fire("LOOT_OPENED", false, false)
+			local record = told()[1]
+			assert.are.same({ "npc", 118, "Merodeador" }, { record.source, record.sourceID, record.sourceName })
+		end)
+
+		it("tells one record per source of a slot (several bodies looted at once)", function()
+			log.objectives[5545][1].text = "Carne fibrosa de lobo: 0/4"
+			local other = "Creature-0-1-0-2-1922-AAAA"
+			loot = { slot(2672, "Carne fibrosa de lobo", { WOLF, 1, other, 1 }) }
+			frame:Fire("LOOT_OPENED", false, false)
+			local list = told()
+			assert.are.same({ 118, 1922 }, { list[1].sourceID, list[2].sourceID })
+		end)
+
+		it("leaves out a container from the bags when the client can't tell which item it is", function()
+			loot = { slot(13872, "Fardo de madera", { "Item-6937-0-40000000BC6D3026", 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(0, #told())
+			StubGlobals({ C_Item = { GetItemIDByGUID = function() return 6643 end } })
+			frame:Fire("LOOT_OPENED", false, false)
+			local record = told()[1]
+			assert.are.same({ "item", 6643 }, { record.source, record.sourceID })
+			assert.is_nil(record.map) -- no place
+		end)
+
+		it("takes the dead target as the source when the client can't tell it", function()
+			rawset(_G, "GetLootSourceInfo", nil)
+			log.objectives[5545][1].text = "Carne fibrosa de lobo: 0/4"
+			loot = { slot(2672, "Carne fibrosa de lobo", {}) }
+			target = WOLF
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(118, told()[1].sourceID)
+		end)
+
+		it("knows an item asked for by a quest's progress window this session, by its ID", function()
+			log.objectives[5545] = {}
+			Recorder.NoteRequired(5545, { { id = 13872, count = 8 } })
+			loot = { slot(13872, "Fardo de madera", { BUNDLE, 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.same({ 5545 }, told()[1].quests)
+			-- only while the quest is in the log
+			log.entries = {}
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(1, #told())
+		end)
+
+		it("lists every quest that asks for the item, once each", function()
+			table.insert(log.entries, { questID = 9000 })
+			log.objectives[9000] = { { type = "item", text = "Fardo de madera: 0/2" } }
+			Recorder.NoteRequired(5545, { { id = 13872, count = 8 } })
+			loot = { slot(13872, "Fardo de madera", { BUNDLE, 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.same({ 5545, 9000 }, told()[1].quests)
+		end)
+
+		it("listens only while the recorder runs", function()
+			Recorder.Stop("test")
+			loot = { slot(13872, "Fardo de madera", { BUNDLE, 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(0, #told())
+		end)
+	end)
+
+	describe("keeping (pure)", function()
+		local function bundle(x, y, quests)
+			return { item = 13872, name = "Fardo de madera", quests = quests or { 5545 }, source = "object",
+				sourceID = 176793, map = 1429, x = x, y = y }
+		end
+
+		it("keeps one record per item, source and place, and every farther place", function()
+			local drops = {}
+			local _, key, new = Recorder.AddQuestItem(drops, bundle(0.5, 0.5), 10)
+			assert.is_true(new)
+			assert.are.equal("13872:object:176793:1429:500:500", key)
+			-- 5 yards away: the same place
+			assert.is_false(select(3, Recorder.AddQuestItem(drops, bundle(0.505, 0.5), 10)))
+			-- 20 yards away: a new point
+			assert.is_true(select(3, Recorder.AddQuestItem(drops, bundle(0.52, 0.5), 10)))
+			-- another source at the same place: a record of its own
+			local wolf = bundle(0.5, 0.5)
+			wolf.source, wolf.sourceID = "npc", 118
+			assert.is_true(select(3, Recorder.AddQuestItem(drops, wolf, 10)))
+			local n = 0
+			for _ in pairs(drops) do
+				n = n + 1
+			end
+			assert.are.equal(3, n)
+		end)
+
+		it("adds the quests a kept record did not have", function()
+			local drops = {}
+			local entry = Recorder.AddQuestItem(drops, bundle(0.5, 0.5), 10)
+			assert.is_false(Recorder.AddItemQuests(entry, bundle(0.5, 0.5)))
+			assert.is_true(Recorder.AddItemQuests(entry, bundle(0.5, 0.5, { 9000, 5545 })))
+			assert.are.same({ 5545, 9000 }, entry.quests)
+		end)
+
+		it("keeps a container's loot (no place) once", function()
+			local drops = {}
+			local box = { item = 1, quests = { 2 }, source = "item", sourceID = 6643 }
+			local _, key, new = Recorder.AddQuestItem(drops, box, 10)
+			assert.are.same({ "1:item:6643", true }, { key, new })
+			assert.is_false(select(3, Recorder.AddQuestItem(drops, box, 10)))
+		end)
+	end)
+end)

@@ -32,7 +32,7 @@ To send what you saved: `/ms contribute`, the *Share what you saved* button in t
 
 The form is a Google Form: you don't need an account or to sign in, and it asks only for that text. What you send goes to a spreadsheet that only MapScout's author can see; nothing reaches MapScout's data until several players agree on it and it has been reviewed.
 
-While it is on, the chat says when you log in how many new locations you have, with a link to share them, and says each time a new location is saved. To hide those and keep contributing: `/ms contribute messages off`, or the checkbox under it in the options.
+While it is on, the chat says when you log in how many new entries you have, with a link to share them, and says each time something new is saved. To hide those and keep contributing: `/ms contribute messages off`, or the checkbox under it in the options.
 
 ### For developers
 
@@ -76,7 +76,7 @@ Para enviar lo guardado: `/ms contribute`, el botón *Compartir lo guardado* de 
 
 El formulario es de Google Forms: no necesitas cuenta ni iniciar sesión, y solo te pide ese texto. Lo que envías va a una hoja de cálculo que solo ve el autor de MapScout; nada llega a los datos de MapScout hasta que varios jugadores coinciden y se ha revisado.
 
-Mientras está encendido, el chat te dice al entrar en el juego cuántas ubicaciones nuevas tienes, con un enlace para compartirlas y avisa cada vez que se guarda una ubicación nueva. Para no ver esos avisos y seguir contribuyendo: `/ms contribute messages off`, o la casilla de debajo en las opciones.
+Mientras está encendido, el chat te dice al entrar en el juego cuántos datos nuevos tienes, con un enlace para compartirlos, y avisa cada vez que se guarda algo nuevo. Para no ver esos avisos y seguir contribuyendo: `/ms contribute messages off`, o la casilla de debajo en las opciones.
 
 ### Para desarrolladores
 

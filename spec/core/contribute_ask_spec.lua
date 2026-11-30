@@ -17,7 +17,7 @@ describe("Core/ContributeAsk.lua", function()
 		ns.VERSION = version or "0.5.0"
 		frame = FakeFrames[1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "Core/Recorder.lua",
-			"Core/RecorderQuests.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeAsk.lua" }) do
+			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeAsk.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		shown = 0
