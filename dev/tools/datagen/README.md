@@ -226,6 +226,12 @@ game (`ns.PlaceOnMap`).
   Raids with no door outside, entered from inside a dungeon (Molten Core,
   Blackwing Lair: `VIA` in `dungeons.py`), go in `via`: MapScout puts them on
   that dungeon's entrance and says they are entered from it.
+  Instances inside a place with more than one way in (Blackrock Mountain, from
+  Searing Gorge or the Burning Steppes: `HINTS` in `dungeons.py`) go in
+  `hints`: MapScout tells the ways in in their note, and in the note of the
+  raids entered through them. They keep a single point until the other way in
+  is checked (in the game or from contributions); then each one becomes its own
+  result.
 - `Transport.lua`: the docks of boats, zeppelins and skyships (the stops of
   their routes in the client) and the two entrances of the Deeprun Tram, each
   with the docks it goes to, named after the town or capital next to it (none:

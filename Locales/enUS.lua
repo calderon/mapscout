@@ -111,6 +111,7 @@ local EN = {
 	DUNGEONS_WING_NORTH = "North",
 	DUNGEONS_WING_UPPER = "Upper",
 	DUNGEONS_VIA = "Entered from %s.",
+	DUNGEONS_HINT_BLACKROCK_MOUNTAIN = "Blackrock Mountain is entered from Searing Gorge or from the Burning Steppes.",
 	DUNGEONS_NO_ENTRANCE = "MapScout doesn't know yet where its entrance is: it will show it once it has been checked in the game.",
 	DEBUG_DUNGEONS = "dungeon and raid entrances and the map each one is placed in",
 	DEBUG_DUNGEONS_RESULT = "%d entrances (data pack: %s):",

@@ -198,18 +198,23 @@ class ManualTest(unittest.TestCase):
                  (409, "raid", 0, 0, 0, 60)]
         self.assertEqual(dungeons.via(found), {409: (230, "")})
 
+    def test_hints_only_for_kept_instances(self):
+        found = [(230, "dungeon", 1427, 3480, 8400, 48)]
+        self.assertEqual(dungeons.hints(found), {230: "blackrock_mountain"})
+
     def test_write_doors(self):
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "Dungeons.lua")
             dungeons.write(path, "1.60.1.1", "2026-01-02", [(329, "dungeon", 0, 0, 0, 55)], {"enUS": {329: "Stratholme"}},
                            [(329, 1423, 0.3, 0.15, "s", "main")], {329: [("main", 1423, 3000, 1500)]},
-                           {409: (230, ""), 469: (229, "upper")})
+                           {409: (230, ""), 469: (229, "upper")}, None, {230: "blackrock_mountain"})
             with open(path, encoding="utf-8") as source:
                 text = source.read()
         self.assertIn("-- Source: instance 329 (main): s", text)
         self.assertIn('\t\t\t[329] = {\n\t\t\t\t{ "main", 1423, 3000, 1500 },\n\t\t\t},', text)
         self.assertIn("[409] = { 230 },", text)
         self.assertIn('[469] = { 229, "upper" },', text)
+        self.assertIn('hints = {\n\t\t\t[230] = "blackrock_mountain",\n\t\t},', text)
 
 
 def poi(id_, name, flags, continent=0, x=750, y=600, condition=0):

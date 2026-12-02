@@ -97,6 +97,12 @@ pack.categories.dungeons = function()
 			[409] = { 230 },
 			[469] = { 229, "upper" },
 		},
+		-- Instances inside a place with more than one way in: [instance mapID] = hint,
+		-- told in their note (and in the note of the ones entered through them)
+		hints = {
+			[229] = "blackrock_mountain",
+			[230] = "blackrock_mountain",
+		},
 		-- Names in MapScout's languages; any other uses enUS
 		names = {
 			enUS = {

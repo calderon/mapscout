@@ -38,6 +38,16 @@ VIA = {
     469: (229, "upper"),  # Blackwing Lair, from Upper Blackrock Spire
 }
 
+# Instances inside a place with more than one way in: {instance: hint}.
+# MapScout adds the hint's text (Locales: DUNGEONS_HINT_<HINT>) to their note,
+# and to the note of the ones entered through them (VIA). Blackrock Mountain is
+# entered from Searing Gorge or from the Burning Steppes; its dungeons keep a
+# single point (Searing Gorge) until the Burning Steppes one is checked.
+HINTS = {
+    229: "blackrock_mountain",  # Blackrock Spire
+    230: "blackrock_mountain",  # Blackrock Depths
+}
+
 # Map name -> LFGDungeons name, where they differ (wings share the level)
 NAMES = {
     "Stormwind Stockade": "Stormwind Stockades",
@@ -199,8 +209,14 @@ def via(found):
     return {k: v for k, v in VIA.items() if k in kept and v[0] in kept}
 
 
+def hints(found):
+    """The HINTS rows whose instances are kept: {instance: hint}."""
+    kept = {row[0] for row in found}
+    return {k: v for k, v in HINTS.items() if k in kept}
+
+
 def write(path, version, date, found, names_by_locale, manual_rows=(), doors_by_instance=None, via_by_instance=None,
-          other_names_by_locale=None):
+          other_names_by_locale=None, hints_by_instance=None):
     lines = [lua.header("dungeon and raid entrances", version, date, [
         "the client's Map (Corpse_0/1, CorpseMapID), AreaTable, UiMapAssignment, UiMap, LFGDungeons and ContentTuning tables, through wago.tools",
     ] + ["instance %d%s: %s" % (row[0], " (%s)" % row[5] if row[5] else "", row[4]) for row in manual_rows])]
@@ -230,6 +246,12 @@ def write(path, version, date, found, names_by_locale, manual_rows=(), doors_by_
     for instance in sorted(via_by_instance or {}):
         source, part = via_by_instance[instance]
         lines.append("\t\t\t[%d] = %s," % (instance, lua.row([source, part] if part else [source])))
+    lines.append("\t\t},")
+    lines.append("\t\t-- Instances inside a place with more than one way in: [instance mapID] = hint,\n"
+                 "\t\t-- told in their note (and in the note of the ones entered through them)")
+    lines.append("\t\thints = {")
+    for instance in sorted(hints_by_instance or {}):
+        lines.append("\t\t\t[%d] = %s," % (instance, lua.string(hints_by_instance[instance])))
     lines.append("\t\t},")
     lines.append("\t\t-- Names in MapScout's languages; any other uses enUS")
     lines.append("\t\tnames = {")

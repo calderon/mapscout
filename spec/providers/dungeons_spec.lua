@@ -106,8 +106,19 @@ describe("Providers/Dungeons.lua", function()
 		local core, depths = entry(409), entry(230)
 		assert.are.equal("Banda · nivel 60", core.subtitle)
 		assert.are.same({ depths.mapID, depths.x, depths.y }, { core.mapID, core.x, core.y })
-		assert.are.same({ "Se entra desde Profundidades de Roca Negra." }, core.details)
-		assert.are.same({ "Se entra desde Cumbre de Roca Negra (Superior)." }, entry(469).details)
+		assert.are.same({ "Se entra desde Profundidades de Roca Negra.", ns.L.DUNGEONS_HINT_BLACKROCK_MOUNTAIN }, core.details)
+		assert.are.same({ "Se entra desde Cumbre de Roca Negra (Superior).", ns.L.DUNGEONS_HINT_BLACKROCK_MOUNTAIN },
+			entry(469).details)
+	end)
+
+	it("tells that Blackrock Mountain has two ways in, on a single point", function()
+		local hint = "A la Montaña Roca Negra se entra desde la Garganta de Fuego o desde las Estepas Ardientes."
+		for _, id in ipairs({ 229, 230 }) do
+			local dungeon = entry(id)
+			assert.are.same({ hint }, dungeon.details)
+			assert.is_not_nil(dungeon.mapID)
+		end
+		assert.is_nil(entry(36).details) -- a dungeon with one way in has no note
 	end)
 
 	it("places Forever's new dungeons", function()

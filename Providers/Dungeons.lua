@@ -19,6 +19,10 @@
 -- search words: either name finds it, the result shows the main one.
 -- A raid with no door outside (the pack's via: Molten Core, Blackwing Lair) is
 -- on the entrance of the dungeon it is entered from, and says so.
+-- An instance inside a place with more than one way in (the pack's hints:
+-- Blackrock Mountain, from Searing Gorge or the Burning Steppes) tells it in
+-- its note (DUNGEONS_HINT_<HINT>), and so do the ones entered through it. Each
+-- way in becomes its own result only once its point is checked in the game.
 -- A point on a continent map (the pack stores it there when zone maps overlap)
 -- is placed in its zone by the game, always on the outdoor zone or city
 -- (ns.PlaceOutdoors).
@@ -60,12 +64,12 @@ function Dungeons.Entries(data)
 		return entries
 	end
 	local names, english = data.names[GetLocale()] or data.names.enUS or {}, data.names.enUS or {}
-	local doors, via = data.doors or {}, data.via or {}
+	local doors, via, hints = data.doors or {}, data.via or {}, data.hints or {}
 	-- Other names players use ("The Temple of Atal'Hakkar"): found too, the result keeps the main name
 	local others = data.otherNames or {}
 	local otherNames, otherEnglish = others[GetLocale()] or {}, others.enUS or {}
 	local order = {}
-	local function add(instance, kind, uiMap, x, y, level, wing, index, note)
+	local function add(instance, kind, uiMap, x, y, level, wing, index, note, hint)
 		local name = names[instance] or english[instance]
 		if not (name and CATEGORY[kind]) then
 			return
@@ -76,6 +80,11 @@ function Dungeons.Entries(data)
 			details = note and { note }
 		else
 			details = { L.DUNGEONS_NO_ENTRANCE }
+		end
+		local hintText = hint and L["DUNGEONS_HINT_" .. hint:upper()]
+		if hintText then
+			details = details or {}
+			details[#details + 1] = hintText
 		end
 		local what = kind == "raid" and L.DUNGEONS_RAID or L.DUNGEONS_DUNGEON
 		if level and level > 0 then
@@ -129,13 +138,14 @@ function Dungeons.Entries(data)
 			if part then
 				sourceName = L.DUNGEONS_WITH_WING:format(sourceName, (wingNames(part)))
 			end
-			add(instance, kind, from[2], from[3] / 10000, from[4] / 10000, level, nil, nil, L.DUNGEONS_VIA:format(sourceName))
+			add(instance, kind, from[2], from[3] / 10000, from[4] / 10000, level, nil, nil, L.DUNGEONS_VIA:format(sourceName),
+				hints[source])
 		elseif doors[instance] and #doors[instance] > 0 then
 			for index, door in ipairs(doors[instance]) do
-				add(instance, kind, door[2], door[3] / 10000, door[4] / 10000, level, door[1], index)
+				add(instance, kind, door[2], door[3] / 10000, door[4] / 10000, level, door[1], index, nil, hints[instance])
 			end
 		else
-			add(instance, kind, row[2], row[3] / 10000, row[4] / 10000, level)
+			add(instance, kind, row[2], row[3] / 10000, row[4] / 10000, level, nil, nil, nil, hints[instance])
 		end
 	end
 	table.sort(entries, function(a, b) return order[a] < order[b] end)
