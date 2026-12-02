@@ -97,12 +97,77 @@ local function lastCrumbRight()
 	return right
 end
 
+-- Where the gear's right edge goes: at 'right', or further left until it
+-- overlaps none of the buttons in the title strip (each { left, right }),
+-- with 'gap' between them. Pure, for the tests.
+function SearchBar.GearRight(right, width, buttons, gap)
+	for _ = 1, #buttons + 1 do
+		local moved = false
+		for _, button in ipairs(buttons) do
+			if button[1] < right + gap and button[2] > right - width - gap then
+				right = button[1] - gap
+				moved = true
+			end
+		end
+		if not moved then
+			break
+		end
+	end
+	return right
+end
+
+SearchBar.BUTTON_MAX = 48 -- larger than this, a frame in the title strip isn't a button
+SearchBar.BUTTON_GAP = 4
+
+-- The small buttons other than MapScout's in the title strip, at the gear's
+-- height ({ left, right } in the layer's units): the map's own (maximize,
+-- close) and those other addons put there. Only looked at, never changed.
+local function titleButtons(layer, gear)
+	local buttons = {}
+	local layerScale = layer:GetEffectiveScale()
+	local top = layer:GetTop()
+	if not (top and layerScale and layerScale > 0) then
+		return buttons
+	end
+	local rowTop, rowBottom = top + SearchBar.TITLE_Y + gear:GetHeight() / 2, top + SearchBar.TITLE_Y - gear:GetHeight() / 2
+	local parents = { WorldMapFrame, WorldMapFrame.BorderFrame, WorldMapFrame.ScrollContainer }
+	for _, parent in ipairs(parents) do
+		if type(parent) == "table" and parent.GetChildren then
+			for _, child in ipairs({ parent:GetChildren() }) do
+				if child ~= layer and child.IsVisible and child:IsVisible() and child.GetLeft then
+					local k = child:GetEffectiveScale() / layerScale
+					local left, right = child:GetLeft(), child:GetRight()
+					local bottom, childTop = child:GetBottom(), child:GetTop()
+					if left and right and bottom and childTop then
+						left, right, bottom, childTop = left * k, right * k, bottom * k, childTop * k
+						if right - left <= SearchBar.BUTTON_MAX and childTop - bottom <= SearchBar.BUTTON_MAX
+							and bottom < rowTop and childTop > rowBottom then
+							buttons[#buttons + 1] = { left, right }
+						end
+					end
+				end
+			end
+		end
+	end
+	return buttons
+end
+
 -- Places the bar: in the title strip when the zone path leaves room for it,
 -- otherwise inside the map. Only MapScout's frames move.
 local function layout()
 	local box, gear, layer = SearchBar.box, SearchBar.gear, ns.Map.layer
 	gear:ClearAllPoints()
-	gear:SetPoint("RIGHT", layer, "TOPRIGHT", SearchBar.TITLE_X, SearchBar.TITLE_Y)
+	local x = SearchBar.TITLE_X
+	local layerRight = layer.GetRight and layer:GetRight()
+	if layerRight then
+		-- Left of the map's buttons (maximize moves when the map is maximized)
+		-- and of any other addon's button there, never on top of them
+		local ok, buttons = pcall(titleButtons, layer, gear)
+		if ok then
+			x = SearchBar.GearRight(layerRight + x, gear:GetWidth(), buttons, SearchBar.BUTTON_GAP) - layerRight
+		end
+	end
+	gear:SetPoint("RIGHT", layer, "TOPRIGHT", x, SearchBar.TITLE_Y)
 	local width = SearchBar.WIDTH
 	local gearLeft, crumbRight = gear:GetLeft(), lastCrumbRight()
 	if gearLeft and crumbRight then
@@ -269,6 +334,7 @@ ns.Map.Listen(function(what)
 		end
 	elseif what == "resized" and SearchBar.box then
 		layout()
+		C_Timer.After(0, layout) -- again once the map's buttons have moved too
 	end
 end)
 

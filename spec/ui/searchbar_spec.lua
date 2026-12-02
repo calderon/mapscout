@@ -75,6 +75,28 @@ describe("UI/SearchBar.lua", function()
 		assert.are.equal(2018, box.level)
 	end)
 
+	describe("buttons in the title strip", function()
+		local GearRight = function(...) return ns.SearchBar.GearRight(...) end
+
+		it("stays where it is with nothing in the way", function()
+			assert.are.equal(970, GearRight(970, 20, {}, 4))
+			assert.are.equal(970, GearRight(970, 20, { { 980, 1000 } }, 4)) -- a button 6 to the right: room enough
+		end)
+
+		it("moves left of a button it would cover (maximize on the maximized map)", function()
+			assert.are.equal(951, GearRight(970, 20, { { 955, 975 } }, 4))
+		end)
+
+		it("keeps moving left past buttons side by side (another addon's next to maximize)", function()
+			-- maximize at 955-975, another addon's button just left of it at 925-947
+			assert.are.equal(921, GearRight(970, 20, { { 925, 947 }, { 955, 975 } }, 4))
+		end)
+
+		it("ignores buttons further left than the gear", function()
+			assert.are.equal(970, GearRight(970, 20, { { 900, 940 } }, 4))
+		end)
+	end)
+
 	describe("room left by the zone path", function()
 		local function withZonePath(crumbRight)
 			ns.SearchBar.gear.GetLeft = function() return 900 end
