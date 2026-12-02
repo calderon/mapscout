@@ -27,6 +27,7 @@ SearchBar.CRUMB_GAP = 12 -- space kept after the last step of the zone path
 
 local listeners = {} -- fn(results, query, stats)
 local timer
+local timerQuiet = false -- the pending search is a quiet one (see Search)
 local live = false -- /ms debug bar live: print every search
 
 function SearchBar.Listen(fn)
@@ -34,7 +35,9 @@ function SearchBar.Listen(fn)
 end
 
 -- Runs the search for the bar's current text now and tells the listeners.
-function SearchBar.Search()
+-- quiet: a search nobody asked for (something changed in what can be found);
+-- it refreshes the results but doesn't open the list (stats.quiet).
+function SearchBar.Search(quiet)
 	if timer then
 		timer:Cancel()
 		timer = nil
@@ -45,6 +48,7 @@ function SearchBar.Search()
 	local start = debugprofilestop()
 	local results, stats = ns.Engine.Search(query, { zoneMapID = ns.Map.GetMapID() })
 	stats.ms = debugprofilestop() - start
+	stats.quiet = quiet == true or nil
 	SearchBar.last = { text = text, query = query, results = results, stats = stats }
 	for _, fn in ipairs(listeners) do
 		ns.API.SafeCall(fn, results, query, stats)
@@ -54,11 +58,15 @@ function SearchBar.Search()
 	end
 end
 
-local function schedule()
+-- quiet: see Search. A typed search pending stays a typed one.
+local function schedule(quiet)
+	timerQuiet = quiet == true and (timer == nil or timerQuiet)
 	if timer then
 		timer:Cancel()
 	end
-	timer = C_Timer.NewTimer(SearchBar.DEBOUNCE, SearchBar.Search)
+	timer = C_Timer.NewTimer(SearchBar.DEBOUNCE, function()
+		SearchBar.Search(timerQuiet)
+	end)
 end
 
 -- The gear: the options panel once it exists (#49); for now, the help.
@@ -229,11 +237,13 @@ end
 
 -- Something changed in what can be found (a provider turned on or off, new
 -- entries, also when a provider finishes building, a category turned on or
--- off): the search typed in the bar runs again, after the same short pause.
+-- off): the search typed in the bar runs again, after the same short pause,
+-- quietly: it never opens the list by itself (providers finish building
+-- while the map opens, and the list would cover the map).
 ns.Registry.Listen(function(what)
 	if what == "toggled" or what == "entries" or what == "categories" or what == "removed" then
 		if SearchBar.box and SearchBar.box:GetText() ~= "" then
-			schedule()
+			schedule(true)
 		end
 	end
 end)
