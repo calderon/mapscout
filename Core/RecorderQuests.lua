@@ -31,6 +31,9 @@
 --               memory, never stored)
 --   "complete"  the window with the rewards (QUEST_COMPLETE): completion text,
 --               money, xp, rewards, choices, spells; who (the ender)
+--   "provided"  the items the player received on accepting it (#238):
+--               provided ({ id, count }), told PROVIDED_WINDOW seconds after
+--               QUEST_ACCEPTED, only when there was one
 -- who is { kind = "npc", id, spawn, name, map, x, y }, { kind = "object", id,
 -- map, x, y } or { kind = "item", id } (a quest started from a bag item: no
 -- place); nil when the game names nobody. Items are { id, count }; spells
@@ -521,10 +524,194 @@ Recorder.OnStart(function() Recorder.WantScan() end)
 Recorder.Listen("GOSSIP_SHOW", function() Recorder.RecordGossipQuests() end)
 Recorder.Listen("QUEST_GREETING", function() Recorder.RecordGreetingQuests() end)
 Recorder.Listen("QUEST_DETAIL", function(_, itemID) Recorder.RecordOffer(itemID) end)
-Recorder.Listen("QUEST_ACCEPTED", function(_, a, b) Recorder.RecordAccept(b or a) end)
+Recorder.Listen("QUEST_ACCEPTED", function(_, a, b)
+	local record = Recorder.RecordAccept(b or a)
+	Recorder.NoteAccepted(b or a, record and record.title)
+end)
 Recorder.Listen("QUEST_PROGRESS", function() Recorder.RecordProgress() end)
-Recorder.Listen("QUEST_COMPLETE", function() Recorder.RecordComplete() end)
+Recorder.Listen("QUEST_COMPLETE", function()
+	local record = Recorder.RecordComplete()
+	Recorder.NoteRewards(record)
+end)
 Recorder.Listen("QUEST_TURNED_IN", function(_, questID) Recorder.TurnedIn(questID) end)
+
+-- Items given on accepting a quest (#238) -----------------------------------
+-- Checked in Forever's client (#238): the item comes with a chat line
+-- "Recibes: [item]" (LOOT_ITEM_PUSHED_SELF, "... x5" with
+-- LOOT_ITEM_PUSHED_SELF_MULTIPLE), about 0.3 s before QUEST_ACCEPTED. The same
+-- line tells a quest's rewards and an item bought; loot says "Recibes botín:"
+-- (LOOT_ITEM_SELF) and is never taken. So an item received counts for a
+-- quest when it comes within PROVIDED_WINDOW seconds of accepting it, and not
+-- while a merchant, trade or mail window is open, nor while a quest's reward
+-- window is (or from that quest's rewards a moment later). ITEM_PUSH and
+-- BAG_UPDATE say nothing of the item (only the bag and icon), and the item is
+-- not in the bags yet when the line comes. A delivery's item is not an
+-- objective of the quest (its objective is of type "log"), but the game
+-- makes it a quest item (class 12): only such items, or one a quest of the
+-- log asks for, are kept. The amount is the line's, not the bags'.
+
+Recorder.PROVIDED_WINDOW = 3 -- seconds around QUEST_ACCEPTED
+Recorder.QUEST_ITEM_CLASS = 12 -- Enum.ItemClass.Questitem
+
+-- A Lua pattern of one of the game's chat formats ("Recibes: %s x%d" ->
+-- "^Recibes: (.+) x(%d+)$")
+function Recorder.FormatPattern(format)
+	if type(format) ~= "string" or format == "" then
+		return nil
+	end
+	local pattern = format:gsub("%%s", "\1"):gsub("%%d", "\2"):gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")
+	return "^" .. pattern:gsub("\1", "(.+)"):gsub("\2", "(%%d+)") .. "$"
+end
+
+-- The item a chat line says the player received (pure: single and multiple
+-- are the game's formats, LOOT_ITEM_PUSHED_SELF and its _MULTIPLE): its ID,
+-- count and name, or nil when the line is something else (loot, money, someone
+-- else's)
+function Recorder.ReceivedItem(text, single, multiple)
+	if type(text) ~= "string" then
+		return nil
+	end
+	local link, count
+	local pattern = Recorder.FormatPattern(multiple)
+	if pattern then
+		link, count = text:match(pattern)
+	end
+	pattern = not link and Recorder.FormatPattern(single)
+	if pattern then
+		link = text:match(pattern)
+	end
+	local id = link and tonumber(link:match("|Hitem:(%d+)"))
+	if not id or id <= 0 then
+		return nil
+	end
+	return id, tonumber(count) or 1, link:match("|h%[(.-)%]|h")
+end
+
+-- Items received lately: { id, count, name, time, quest }, quest once a quest
+-- took it
+local received = {}
+-- Windows that give items with the same chat line: merchant, trade, mail;
+-- and the quest reward window ("reward")
+local busy = {}
+-- The last quest reward window's items: { items = { [id] = true }, time }
+local lastRewards
+
+local function forget(now)
+	for i = #received, 1, -1 do
+		if now - received[i].time > 2 * Recorder.PROVIDED_WINDOW then
+			table.remove(received, i)
+		end
+	end
+end
+
+function Recorder.NoteRewards(record)
+	busy.reward = true
+	local items = {}
+	for _, list in ipairs({ record and record.rewards or {}, record and record.choices or {} }) do
+		for _, item in ipairs(list) do
+			items[item.id] = true
+		end
+	end
+	lastRewards = { items = items, time = GetTime() }
+end
+
+function Recorder.NoteReceived(text)
+	local id, count, name = Recorder.ReceivedItem(text, _G.LOOT_ITEM_PUSHED_SELF, _G.LOOT_ITEM_PUSHED_SELF_MULTIPLE)
+	if not id or next(busy) then
+		return nil
+	end
+	local now = GetTime()
+	if lastRewards and lastRewards.items[id] and now - lastRewards.time <= Recorder.NEXT_WINDOW then
+		return nil
+	end
+	forget(now)
+	local entry = { id = id, count = count, name = name, time = now }
+	received[#received + 1] = entry
+	return entry
+end
+
+-- The item's class, where the client can tell it without loading it
+local function itemClass(id)
+	local fn = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+	if type(fn) ~= "function" then
+		return nil
+	end
+	local ok, _, _, _, _, _, classID = pcall(fn, id)
+	return ok and classID or nil
+end
+
+-- Whether an item received on accepting a quest is kept: a quest item, or one
+-- a quest of the log asks for (wanted from Recorder.QuestItemsWanted)
+function Recorder.IsQuestGiven(id, name, wanted)
+	if itemClass(id) == Recorder.QUEST_ITEM_CLASS then
+		return true
+	end
+	return wanted ~= nil and Recorder.QuestsAsking(wanted, id, name) ~= nil
+end
+
+-- The items received for a quest accepted at time: the ones before it that no
+-- quest took yet, and with after, the ones after it too (an item belongs to
+-- the next accept, if one comes)
+local function take(questID, time, after)
+	local list = {}
+	for _, entry in ipairs(received) do
+		local before = entry.time <= time and time - entry.time <= Recorder.PROVIDED_WINDOW
+		local later = after and entry.time > time and entry.time - time <= Recorder.PROVIDED_WINDOW
+		if not entry.quest and (before or later) then
+			entry.quest = questID
+		end
+		if entry.quest == questID then
+			list[#list + 1] = entry
+		end
+	end
+	return list
+end
+
+-- Tells what the player received on accepting the quest, PROVIDED_WINDOW
+-- seconds later (an item may come after QUEST_ACCEPTED too): a "provided"
+-- step, only when something is kept
+function Recorder.NoteAccepted(questID, title)
+	if not positive(questID) then
+		return
+	end
+	local time = GetTime()
+	forget(time)
+	take(questID, time, false)
+	C_Timer.After(Recorder.PROVIDED_WINDOW, function()
+		if not Recorder.IsRunning() then
+			return
+		end
+		local wanted = Recorder.QuestItemsWanted and Recorder.QuestItemsWanted()
+		local counts, order = {}, {}
+		for _, entry in ipairs(take(questID, time, true)) do
+			if Recorder.IsQuestGiven(entry.id, entry.name, wanted) then
+				if not counts[entry.id] then
+					order[#order + 1] = entry.id
+				end
+				counts[entry.id] = (counts[entry.id] or 0) + entry.count
+			end
+		end
+		if #order == 0 then
+			return
+		end
+		local record = base("provided", questID, title)
+		record.provided = {}
+		for i, id in ipairs(order) do
+			record.provided[i] = { id = id, count = counts[id] }
+		end
+		Recorder.Tell("quest", record)
+	end)
+end
+
+Recorder.Listen("CHAT_MSG_LOOT", function(_, text) Recorder.NoteReceived(text) end)
+Recorder.Listen("QUEST_FINISHED", function() busy.reward = nil end)
+for open, close in pairs({ MERCHANT_SHOW = "MERCHANT_CLOSED", TRADE_SHOW = "TRADE_CLOSED", MAIL_SHOW = "MAIL_CLOSED" }) do
+	Recorder.Listen(open, function() busy[open] = true end)
+	Recorder.Listen(close, function() busy[open] = nil end)
+end
+Recorder.OnStart(function()
+	busy, received = {}, {}
+end)
 
 -- Keeping quests (pure, for whoever stores them) ---------------------------
 
@@ -532,7 +719,7 @@ Recorder.Listen("QUEST_TURNED_IN", function(_, questID) Recorder.TurnedIn(questI
 Recorder.QUEST_FIELDS = {
 	"title", "locale", "text", "objective", "progress", "completion", "money", "xp", "rewards", "choices",
 	"spells", "required", "requiredMoney", "level", "group", "frequency", "tag", "elite", "dungeon", "raid",
-	"timed", "repeatable", "objectives",
+	"timed", "repeatable", "objectives", "provided",
 }
 
 -- The texts that may change with the character's sex

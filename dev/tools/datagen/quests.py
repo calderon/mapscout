@@ -6,7 +6,8 @@ almost no quest data (QuestV2 only lists IDs), so this is our only source.
 Importing again only adds what was missing, as the game does: a field still
 empty, a giver or ender, a new place of one, an objective's text. Lists are
 JSON in their cells:
-  rewards, choices, required   [[item, count], ...]
+  rewards, choices, required,  [[item, count], ...]; provided: the items
+  provided                      received on accepting the quest
   spells                        [spell, ...]
   objectives                    [[type, amount, text], ...]
   givers, enders                [{"kind", "id", "name", "seen"}, ...], seen as
@@ -27,12 +28,12 @@ import re
 import harvest
 
 COLUMNS = ["quest", "locale", "title", "level", "group", "frequency", "repeatable", "tag", "elite", "dungeon",
-           "raid", "timed", "money", "xp", "requiredMoney", "rewards", "choices", "spells", "required", "next",
-           "objectives", "givers", "enders", "text", "objective", "progress", "completion", "sexes", "other"]
+           "raid", "timed", "money", "xp", "requiredMoney", "rewards", "choices", "spells", "required", "provided",
+           "next", "objectives", "givers", "enders", "text", "objective", "progress", "completion", "sexes", "other"]
 
 SCALARS = ["locale", "title", "level", "group", "frequency", "repeatable", "tag", "elite", "dungeon", "raid", "timed",
            "money", "xp", "requiredMoney", "next", "text", "objective", "progress", "completion"]
-LISTS = ["rewards", "choices", "spells", "required"]
+LISTS = ["rewards", "choices", "spells", "required", "provided"]
 FLAGS = ["repeatable", "elite", "dungeon", "raid", "timed"]
 TEXTS = ["text", "objective", "progress", "completion"]
 
@@ -87,6 +88,7 @@ def from_saved(saved):
             row[field] = value
         row["rewards"], row["choices"], row["required"] = _items(q.get("rewards")), _items(q.get("choices")), \
             _items(q.get("required"))
+        row["provided"] = _items(q.get("provided"))
         row["spells"] = [int(s) for s in _list(q.get("spells"))]
         row["objectives"] = [[o.get("type", ""), o.get("amount"), objective_text(o.get("text"))]
                              for o in _list(q.get("objectives")) if isinstance(o, dict)]

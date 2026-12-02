@@ -26,6 +26,7 @@ import items  # noqa: E402
 import places  # noqa: E402
 import quests  # noqa: E402
 import questitems  # noqa: E402
+import questsources  # noqa: E402
 import savedvars  # noqa: E402
 import roams  # noqa: E402
 import services  # noqa: E402
@@ -187,6 +188,12 @@ def main(argv=None):
                              items.pack(found_areas, items.names(drops.loot_points(HARVEST)), items.quests(quest_rows)),
                              items.source_names(quest_rows, creature_names))
     print("Items.lua: %d items" % count)
+
+    known_quests = list(quests.read(HARVEST).values())
+    found_sources = questsources.sources(known_quests, questsources.asked(
+        known_quests, questitems.read(HARVEST).values(), items.names(drops.loot_points(HARVEST))))
+    questsources.write(HARVEST, found_sources)
+    print("harvest/quest_item_sources.csv: %d items given by quests" % len({row["item"] for row in found_sources}))
 
     placed = sum(1 for e in found if e[2])
     print("Dungeons.lua: %d instances, %d with a checked entrance, %d by hand (build %s, %s)%s" % (

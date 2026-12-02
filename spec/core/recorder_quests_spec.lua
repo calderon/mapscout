@@ -467,6 +467,104 @@ describe("Core/RecorderQuests.lua", function()
 		assert.is_nil(quests()[6].follows)
 	end)
 
+	describe("items received on accepting a quest", function()
+		local QUEST, FOOD = 12, 0
+		local classes
+
+		local function line(id, name, count)
+			local link = ("|cnIQ1:|Hitem:%d::::::::18:1482:::::::::|h[%s]|h|r"):format(id, name)
+			return count and ("Recibes: %s x%d"):format(link, count) or ("Recibes: %s"):format(link)
+		end
+
+		local function provided()
+			local list = {}
+			for _, record in ipairs(quests()) do
+				if record.step == "provided" then
+					list[#list + 1] = record
+				end
+			end
+			return list
+		end
+
+		before_each(function()
+			classes = { [2832] = QUEST, [5057] = FOOD, [1274] = QUEST }
+			StubGlobals({
+				LOOT_ITEM_PUSHED_SELF = "Recibes: %s",
+				LOOT_ITEM_PUSHED_SELF_MULTIPLE = "Recibes: %s x%d",
+				C_Item = { GetItemInfoInstant = function(id) return id, "", "", "", 0, classes[id], 0 end },
+			})
+		end)
+
+		it("reads the item, count and name of a line, and nothing else", function()
+			local single, multiple = "Recibes: %s", "Recibes: %s x%d"
+			assert.are.same({ 2832, 1, "Receta de Verna" },
+				{ Recorder.ReceivedItem(line(2832, "Receta de Verna"), single, multiple) })
+			assert.are.same({ 5057, 5, "Sandía madura" },
+				{ Recorder.ReceivedItem(line(5057, "Sandía madura", 5), single, multiple) })
+			assert.is_nil(Recorder.ReceivedItem(line(1274, "Lúpulos"):gsub("Recibes:", "Recibes botín:"), single, multiple))
+			assert.is_nil(Recorder.ReceivedItem("Recibes moneda: 5", single, multiple))
+			assert.are.same({ 2832, 1, "Recipe" }, { Recorder.ReceivedItem(
+				"You receive item: |cnIQ1:|Hitem:2832::|h[Recipe]|h|r.", "You receive item: %s.", "You receive item: %sx%d.") })
+		end)
+
+		it("tells the quest items received just before or after QUEST_ACCEPTED, a moment later", function()
+			frame:Fire("CHAT_MSG_LOOT", line(2832, "Receta de Verna"))
+			now = now + 0.3
+			frame:Fire("QUEST_ACCEPTED", 333)
+			now = now + 1
+			frame:Fire("CHAT_MSG_LOOT", line(1274, "Lúpulos", 2))
+			assert.are.equal(0, #provided())
+			RunTimers()
+			local record = provided()[1]
+			assert.are.same({ 333, "Harlan necesita un nuevo suministro" }, { record.id, record.title })
+			assert.are.same({ { id = 2832, count = 1 }, { id = 1274, count = 2 } }, record.provided)
+		end)
+
+		it("leaves out what is not a quest item, and tells nothing then", function()
+			frame:Fire("CHAT_MSG_LOOT", line(5057, "Sandía madura", 5))
+			frame:Fire("QUEST_ACCEPTED", 333)
+			RunTimers()
+			assert.are.equal(0, #provided())
+		end)
+
+		it("leaves out what came too long before, a reward, and what a merchant gives", function()
+			frame:Fire("CHAT_MSG_LOOT", line(2832, "Receta de Verna"))
+			now = now + Recorder.PROVIDED_WINDOW + 1
+			window.rewards = { item(1274, 1) }
+			frame:Fire("QUEST_COMPLETE")
+			frame:Fire("CHAT_MSG_LOOT", line(1274, "Lúpulos"))
+			frame:Fire("QUEST_FINISHED")
+			frame:Fire("CHAT_MSG_LOOT", line(1274, "Lúpulos")) -- the reward, told a moment late
+			frame:Fire("MERCHANT_SHOW")
+			frame:Fire("CHAT_MSG_LOOT", line(2832, "Receta de Verna"))
+			frame:Fire("MERCHANT_CLOSED")
+			frame:Fire("QUEST_ACCEPTED", 333)
+			RunTimers()
+			assert.are.equal(0, #provided())
+		end)
+
+		it("gives an item to the next quest accepted, not to the one before", function()
+			frame:Fire("QUEST_ACCEPTED", 333)
+			now = now + 2
+			frame:Fire("CHAT_MSG_LOOT", line(2832, "Receta de Verna"))
+			now = now + 0.3
+			frame:Fire("QUEST_ACCEPTED", 334)
+			RunTimers()
+			local list = provided()
+			assert.are.equal(1, #list)
+			assert.are.equal(334, list[1].id)
+		end)
+
+		it("is kept with the quest", function()
+			local kept = {}
+			Recorder.AddQuest(kept, { id = 333, step = "accept", title = "T", level = 2 })
+			local _, new = Recorder.AddQuest(kept, { id = 333, step = "provided", title = "T",
+				provided = { { id = 2832, count = 1 } } })
+			assert.is_true(new.fields)
+			assert.are.same({ { id = 2832, count = 1 } }, kept[333].provided)
+		end)
+	end)
+
 	describe("keeping quests (AddQuest)", function()
 		local giver = { kind = "npc", id = 1427, spawn = "AA", name = "Harlan", map = 1453, x = 0.5, y = 0.7 }
 
