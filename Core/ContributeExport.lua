@@ -20,10 +20,11 @@
 --   graveyard  how  npc  uiMap  x  y  continent  cx  cy  died
 --   quest      quest  locale  title  level  group  frequency  repeatable  tag
 --              elite  dungeon  raid  timed  money  xp  requiredMoney  rewards
---              choices  spells  required  next
+--              choices  spells  required  next  provided
 --     flags (repeatable, elite, dungeon, raid, timed) 1 or empty; rewards,
---     choices and required space-separated "item:count"; spells
---     space-separated IDs; next the quest offered right after it. Each quest
+--     choices, required and provided space-separated "item:count"; spells
+--     space-separated IDs; next the quest offered right after it; provided
+--     the items received on accepting it. Each quest
 --     line is followed by its own lines, in this order:
 --   questtext       quest  field  sex  text
 --     field text, objective, progress or completion; sex of the character
@@ -168,7 +169,8 @@ local ROWS = {
 	{ "quests", "quest", function(e)
 		return { e.id, e.locale, e.title, e.level, e.group, e.frequency, flag(e.repeatable), e.tag, flag(e.elite),
 			flag(e.dungeon), flag(e.raid), flag(e.timed), e.money, e.xp, e.requiredMoney, itemsText(e.rewards),
-			itemsText(e.choices), table.concat(e.spells or {}, " "), itemsText(e.required), e.next }, 20
+			itemsText(e.choices), table.concat(e.spells or {}, " "), itemsText(e.required), e.next,
+			itemsText(e.provided) }, 21
 	end, questLines },
 	{ "questitems", "questitem", function(e)
 		return { e.item, e.locale, e.name, table.concat(e.quests or {}, " "), e.source, e.sourceID, e.sourceName,

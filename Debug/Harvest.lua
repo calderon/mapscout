@@ -107,7 +107,8 @@ function keep.direction(direction)
 	end
 end
 
-local STEP_TEXT = { offer = "ofrecida", accept = "aceptada", progress = "progreso", complete = "entregada" }
+local STEP_TEXT = { offer = "ofrecida", accept = "aceptada", progress = "progreso", complete = "entregada",
+	provided = "da objetos al aceptarla" }
 
 function keep.quest(record)
 	local data = store()

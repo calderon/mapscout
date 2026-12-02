@@ -21,7 +21,7 @@ generator changes, and commit what changed.
 |---|---|---|
 | The Forever client's DB2 tables of one exact build (`BUILD`, now 1.60.1.71139) | CSV exports of [wago.tools](https://wago.tools) (`/db2/{table}/csv?version=…`), the build's own client data. Its `robots.txt` and `/llms.txt` allow these downloads. Kept in `.cache/<build>/` (not committed) | Instance entrances, map positions, names, levels |
 | Hand-written entrances (`manual/entrances.csv`) | Single facts from public sources, at least two that agree, cited per row. Never another addon's list | Entrances the client data does not have |
-| Harvest data (`harvest/*.csv`) | Recorded in the game with `/ms harvest on` (Debug/Harvest.lua, development only), brought in with `datagen.py harvest` | Dungeon entrances (they count as checked); city services: the places city guards mark when asked for them (`directions.csv`), service NPCs talked to (`npcs.csv`, trainers with the skill they teach) and mailboxes opened (`objects.csv`); graveyards: where the game sends the ghost on dying, and spirit healers talked to as a ghost (`graveyards.csv`); quests: offered, accepted and handed in, with their texts, rewards, givers and enders (`quests.csv`, see `quests.py`); where quest items drop (`quest_item_drops.csv`, see `questitems.py`); where creatures are killed (`creature_kills.csv`, see `creatures.py`); where any item drops (`item_drop_points.csv`, see `drops.py`) |
+| Harvest data (`harvest/*.csv`) | Recorded in the game with `/ms harvest on` (Debug/Harvest.lua, development only), brought in with `datagen.py harvest` | Dungeon entrances (they count as checked); city services: the places city guards mark when asked for them (`directions.csv`), service NPCs talked to (`npcs.csv`, trainers with the skill they teach) and mailboxes opened (`objects.csv`); graveyards: where the game sends the ghost on dying, and spirit healers talked to as a ghost (`graveyards.csv`); quests: offered, accepted and handed in, with their texts, rewards, items given on accepting, givers and enders (`quests.csv`, see `quests.py`; which quests give the items others ask for: `quest_item_sources.csv`, see `questsources.py`); where quest items drop (`quest_item_drops.csv`, see `questitems.py`); where creatures are killed (`creature_kills.csv`, see `creatures.py`); where any item drops (`item_drop_points.csv`, see `drops.py`) |
 
 Never data from other addons' databases, emulator databases or wiki scraping
 (see ARCHITECTURE.md, "Data sources"). wow-completionist-data (CC BY-SA 4.0)
@@ -132,6 +132,14 @@ objective's text loses the player's progress ("Boar Meat: 3/4"). Texts keep
 characters of both sexes is kept twice (`other`, with `sexes`), and
 `quests.gendered()` joins them with the game's `$g` marks. No pack category is
 made from them yet.
+
+The items received on accepting a quest (a delivery's letter) are its
+`provided` items. The generator then joins, by item ID, every item a quest
+asks for (its turn-in window's required items, the quests its loot was for,
+or an item objective's name, matched with the names the item was looted
+with) with the quests that give it, in `harvest/quest_item_sources.csv`:
+`item`, `quest` that gives it, `how` (`accept`, `reward` or `choice`) and
+`askedBy` (the quests that ask for it), see `questsources.py`.
 
 ## Harvesting where quest items drop
 

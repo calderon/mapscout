@@ -942,13 +942,15 @@ describe("Core/Contribute.lua", function()
 				who = { kind = "npc", id = 1428, spawn = "BB", name = "Rema", map = 1453, x = 0.6, y = 0.3 } })
 			ns.Contribute.Keep("quest", { id = 334, step = "offer", title = "Next", locale = "enUS", who = { kind = "item", id = 6766 },
 				follows = 333 })
+			ns.Contribute.Keep("quest", { id = 333, step = "provided", title = "Harlan",
+				provided = { { id = 2832, count = 1 }, { id = 5057, count = 5 } } })
 			local text, n, counts = ns.Contribute.Export.Collect()
 			assert.are.equal(2, n)
 			assert.are.equal(2, counts.quests)
 			local lines = { strsplitStub("\n", text) }
 			table.remove(lines, 1)
 			assert.are.same({
-				"quest\t333\tenUS\tHarlan\t2\t\t\t1\t\t1\t\t\t\t17\t40\t\t\t279897:1 280095:1\t1459\t2592:60\t334",
+				"quest\t333\tenUS\tHarlan\t2\t\t\t1\t\t1\t\t\t\t17\t40\t\t\t279897:1 280095:1\t1459\t2592:60\t334\t2832:1 5057:5",
 				"questtext\t333\ttext\t2\tHola, chico.\\n\\nVe a C:\\\\Rema.",
 				"questtext\t333\ttext\t3\tHola, chica.\\n\\nVe a C:\\\\Rema.",
 				"questtext\t333\tobjective\t2\tLleva el paño.",
@@ -956,7 +958,7 @@ describe("Core/Contribute.lua", function()
 				"questobjective\t333\t2\tmonster\t2\t",
 				"questwho\t333\tgiver\tnpc\t1427\tHarlan Bagley\t1453:0.5:0.7:AA",
 				"questwho\t333\tender\tnpc\t1428\tRema\t1453:0.6:0.3:BB",
-				"quest\t334\tenUS\tNext\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+				"quest\t334\tenUS\tNext\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
 				"questwho\t334\tgiver\titem\t6766\t\t",
 			}, lines)
 		end)
