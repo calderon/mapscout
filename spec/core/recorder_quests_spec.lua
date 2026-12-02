@@ -53,6 +53,7 @@ describe("Core/RecorderQuests.lua", function()
 				return npc.name
 			end,
 			UnitRace = function() return "Gnomo", "Gnome" end,
+			C_Item = { GetItemNameByID = function(id) return id == 6766 and "Pergamino viejo" or nil end },
 			UnitSex = function() return 2 end,
 			UnitClass = function() return "Mago", "MAGE" end,
 			LOCALIZED_CLASS_NAMES_FEMALE = { MAGE = "Maga" },
@@ -181,13 +182,21 @@ describe("Core/RecorderQuests.lua", function()
 	it("tells a quest started from a bag item, without a place", function()
 		npc.guid = nil
 		frame:Fire("QUEST_DETAIL", 6766)
-		assert.are.same({ kind = "item", id = 6766 }, quests()[1].who)
+		assert.are.same({ kind = "item", id = 6766, name = "Pergamino viejo" }, quests()[1].who)
 	end)
 
-	it("tells a quest offered by an object", function()
+	it("tells a bag item whose name the client does not know yet, without a name", function()
+		npc.guid = nil
+		frame:Fire("QUEST_DETAIL", 7000)
+		assert.are.same({ kind = "item", id = 7000 }, quests()[1].who)
+	end)
+
+	it("tells a quest offered by an object, with its name", function()
 		npc.guid = "GameObject-0-1-2-3-1561-000"
+		npc.name = "Cartel de se busca"
 		frame:Fire("QUEST_DETAIL", 0)
-		assert.are.same({ kind = "object", id = 1561, map = 1453, x = 0.5123, y = 0.7123 }, quests()[1].who)
+		assert.are.same({ kind = "object", id = 1561, name = "Cartel de se busca", map = 1453, x = 0.5123, y = 0.7123 },
+			quests()[1].who)
 	end)
 
 	it("tells what the quest log says once accepted, without the player's progress", function()

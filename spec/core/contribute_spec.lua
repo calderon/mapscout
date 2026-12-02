@@ -877,6 +877,24 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal(1, ns.Contribute.CountNew())
 		end)
 
+		it("names an object that offers a quest as a location", function()
+			ns.Contribute.SetOn(true)
+			local poster = { kind = "object", id = 1561, name = "Wanted Poster", map = 1453, x = 0.5, y = 0.7 }
+			ns.Contribute.Keep("quest", { id = 334, step = "offer", title = "Wanted: Hogger", who = poster })
+			assert.are.equal(1, said("saved: Wanted Poster (quest: Wanted: Hogger)."))
+			assert.are.equal("Wanted Poster", _G.MapScoutDB.contribution.quests[334].givers["object:1561"].name)
+		end)
+
+		it("names a bag item that starts a quest, from the bags, and one without a name not at all", function()
+			ns.Contribute.SetOn(true)
+			local scroll = { kind = "item", id = 6766, name = "Old Scroll" }
+			ns.Contribute.Keep("quest", { id = 335, step = "offer", title = "The Scroll", who = scroll })
+			assert.are.equal(1, said("saved: Old Scroll (quest: The Scroll, from your bags)."))
+			ns.Contribute.Keep("quest", { id = 336, step = "offer", title = "Unnamed", who = { kind = "item", id = 7000 } })
+			assert.are.equal(0, said("Unnamed"))
+			assert.is_truthy(_G.MapScoutDB.contribution.quests[336].givers["item:7000"])
+		end)
+
 		it("sends a quest again when something new about it is added", function()
 			ns.Contribute.SetOn(true)
 			ns.Contribute.Keep("quest", { id = 333, step = "offer", title = "Harlan", who = harlan })

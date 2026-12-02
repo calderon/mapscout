@@ -204,11 +204,19 @@ local function positive(value)
 	return type(value) == "number" and value > 0 and value or nil
 end
 
--- Who the quest window is with: an NPC or an object where the player stands,
--- or the bag item that started it
+-- The name of an item by its ID, when the client knows it (Forever has no
+-- GetItemInfo)
+local function itemName(itemID)
+	local item = C_Item
+	local ok, name = pcall(call, item and item.GetItemNameByID, itemID)
+	return ok and type(name) == "string" and name ~= "" and name or nil
+end
+
+-- Who the quest window is with: an NPC or an object where the player stands
+-- (with its name), or the bag item that started it (with its name, no place)
 function Recorder.QuestWho(itemID)
 	if positive(itemID) then
-		return { kind = "item", id = itemID }
+		return { kind = "item", id = itemID, name = itemName(itemID) }
 	end
 	local kind, id, spawn = Recorder.ParseGUID(UnitGUID("questnpc") or UnitGUID("npc"))
 	if not id then
@@ -217,12 +225,13 @@ function Recorder.QuestWho(itemID)
 	local mapID, x, y = Recorder.Where()
 	local who = { id = id, map = mapID, x = mapID and round(x), y = mapID and round(y) }
 	if kind == "Creature" then
-		who.kind, who.spawn, who.name = "npc", spawn, UnitName("questnpc") or UnitName("npc")
+		who.kind, who.spawn = "npc", spawn
 	elseif kind == "GameObject" then
 		who.kind = "object"
 	else
 		return nil
 	end
+	who.name = UnitName("questnpc") or UnitName("npc")
 	return who
 end
 
