@@ -257,7 +257,8 @@ function keep.direction(direction)
 end
 
 -- A quest: a new giver or ender somewhere is a new location ("Harlan Bagley",
--- "quest: Harlan needs a resupply")
+-- "quest: Harlan needs a resupply"); one of the bags has no place
+-- ("Pergamino viejo", "quest: …, from your bags")
 function keep.quest(record)
 	local quests = store().quests
 	if not quests[record.id] and not fits("quests", false) then
@@ -269,8 +270,11 @@ function keep.quest(record)
 	end
 	entry.sent = nil -- something new about it: not sent yet
 	local who = new.giver or new.ender
-	if who and who.map and who.name then
-		return who.name, L.CONTRIBUTE_QUEST:format(record.title or entry.title or "?")
+	local title = record.title or entry.title or "?"
+	if who and who.name and who.kind == "item" then
+		return who.name, L.CONTRIBUTE_QUEST_BAGS:format(title)
+	elseif who and who.map and who.name then
+		return who.name, L.CONTRIBUTE_QUEST:format(title)
 	end
 	return nil
 end

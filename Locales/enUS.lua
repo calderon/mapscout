@@ -319,6 +319,7 @@ local EN = {
 	CONTRIBUTE_SAVED_PLAIN = "saved: %s.",
 	CONTRIBUTE_GRAVEYARD = "Graveyard",
 	CONTRIBUTE_QUEST = "quest: %s",
+	CONTRIBUTE_QUEST_BAGS = "quest: %s, from your bags",
 	CONTRIBUTE_FROM = "from %s",
 	CONTRIBUTE_FROM_OBJECT = "from an object in %s",
 	CONTRIBUTE_FROM_CREATURE = "from a creature in %s",
