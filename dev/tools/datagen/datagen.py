@@ -103,7 +103,7 @@ def main(argv=None):
                                        {locale: tables.rows("AreaTable", locale) for locale in LOCALES},
                                        [e[0] for e in found])
     dungeons.write(os.path.join(OUT, "Dungeons.lua"), args.build, date, found, names, manual, doors, dungeons.via(found),
-                   other_names)
+                   other_names, dungeons.hints(found))
     pois = tables.rows("AreaPOI")
     found_places = places.places(maps, pois)
     place_names = places.names({locale: tables.rows("AreaPOI", locale) for locale in LOCALES}, [p[0] for p in found_places])
