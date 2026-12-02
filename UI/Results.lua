@@ -11,6 +11,8 @@
 -- Hovering a row previews the place on the map (UI/Preview.lua); clicking
 -- it goes there (UI/Waypoint.lua). A click anywhere else (the map, one of its
 -- pins...) closes the list and leaves the box; clicking the box shows it again.
+-- The list opens only when the box is used (typing, focus, Enter): searches
+-- run by themselves (a provider finishing its build) never open it.
 
 local _, ns = ...
 local L = ns.L
@@ -555,6 +557,14 @@ ns.Map.Listen(function(what)
 	end
 end)
 
+-- A quiet search (nobody used the box: something changed in what can be
+-- found) only refreshes a list already open or a box in use; it never opens it.
 ns.SearchBar.Listen(function(results, query, stats)
+	if stats and stats.quiet and not Results.IsShown() then
+		local box = ns.SearchBar.box
+		if not (box and box:HasFocus()) then
+			return
+		end
+	end
 	Results.Show(Results.Build(results, query, stats))
 end)

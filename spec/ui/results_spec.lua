@@ -172,6 +172,39 @@ describe("UI/Results.lua", function()
 			assert.are.equal("zone: In Ciudad de Ventormenta", ns.Results.lines[1].kind .. ": " .. ns.Results.lines[1].text)
 		end)
 
+		it("keeps it closed when a provider finishes building, until the box is used again", function()
+			frame:Fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+			MapScoutAPI:RegisterProvider("late", { name = "Late" }):SetEntries({
+				{ id = 1, name = "Buzón tardío", mapID = 1455, x = 0.5, y = 0.5 },
+			})
+			RunTimers() -- the search runs again by itself...
+			assert.is_false(ns.Results.frame:IsShown()) -- ...but doesn't open the list
+			box:Run("OnEditFocusGained")
+			assert.is_true(ns.Results.frame:IsShown())
+		end)
+
+		it("refreshes the list in use when a provider finishes building", function()
+			MapScoutAPI:RegisterProvider("late", { name = "Late" }):SetEntries({
+				{ id = 1, name = "Buzón tardío", mapID = 1455, x = 0.5, y = 0.5 },
+			})
+			RunTimers()
+			assert.is_true(ns.Results.frame:IsShown())
+			local found = false
+			for _, line in ipairs(ns.Results.lines) do
+				found = found or line.text == "Buzón tardío"
+			end
+			assert.is_true(found)
+		end)
+
+		it("a typed search pending stays one that opens the list", function()
+			frame:Fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+			box:SetText("buzon de")
+			box:Run("OnTextChanged", true) -- typed (the box may have lost the focus before the pause ends)
+			MapScoutAPI:RegisterProvider("late", { name = "Late" }):SetEntries({})
+			RunTimers()
+			assert.is_true(ns.Results.frame:IsShown())
+		end)
+
 		it("searches again when the map changes with the list open", function()
 			map.mapID = 1453
 			map:OnMapChanged()
