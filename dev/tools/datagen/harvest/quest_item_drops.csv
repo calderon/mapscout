@@ -1,16 +1,174 @@
 key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
+723:npc:157:1436:479:508,723,esES,Hígado de Dentosangre,22,npc,157,Dentosangre,1436,0.4798,0.5086
+723:npc:454:1436:442:316,723,esES,Hígado de Dentosangre,22,npc,454,Dentosangre joven,1436,0.4427,0.3167
+723:npc:454:1436:446:301,723,esES,Hígado de Dentosangre,22,npc,454,Dentosangre joven,1436,0.4469,0.3014
+723:npc:454:1436:470:189,723,esES,Hígado de Dentosangre,22,npc,454,Dentosangre joven,1436,0.4704,0.1893
+723:npc:454:1436:483:430,723,esES,Hígado de Dentosangre,22,npc,454,Dentosangre joven,1436,0.4836,0.43
+723:npc:454:1436:485:183,723,esES,Hígado de Dentosangre,22,npc,454,Dentosangre joven,1436,0.4856,0.1839
+723:npc:454:1436:523:168,723,esES,Hígado de Dentosangre,22,npc,454,Dentosangre joven,1436,0.5232,0.1688
+723:npc:454:1436:526:169,723,esES,Hígado de Dentosangre,22,npc,454,Dentosangre joven,1436,0.5267,0.1695
+725:npc:117:1436:461:153,725,esES,Garra gnoll,102,npc,117,Gnoll Zarparrío,1436,0.4613,0.1536
+725:npc:117:1436:468:140,725,esES,Garra gnoll,102,npc,117,Gnoll Zarparrío,1436,0.4684,0.14
+725:npc:117:1436:519:177,725,esES,Garra gnoll,102,npc,117,Gnoll Zarparrío,1436,0.5197,0.177
+725:npc:117:1436:529:148,725,esES,Garra gnoll,102,npc,117,Gnoll Zarparrío,1436,0.5292,0.1482
+725:npc:500:1436:459:167,725,esES,Garra gnoll,102,npc,500,Explorador Zarparrío,1436,0.459,0.1676
+725:npc:500:1436:505:152,725,esES,Garra gnoll,102,npc,500,Explorador Zarparrío,1436,0.5051,0.1523
+725:npc:500:1436:509:146,725,esES,Garra gnoll,102,npc,500,Explorador Zarparrío,1436,0.5096,0.1466
+725:npc:500:1436:516:144,725,esES,Garra gnoll,102,npc,500,Explorador Zarparrío,1436,0.5165,0.1441
+729:npc:199:1436:485:177,729,esES,Carne fibrosa de buitre,38,npc,199,Desgarrador joven,1436,0.4857,0.1772
+729:npc:199:1436:503:155,729,esES,Carne fibrosa de buitre,38,npc,199,Desgarrador joven,1436,0.5037,0.1553
+729:npc:1109:1436:405:382,729,esES,Carne fibrosa de buitre,38,npc,1109,Desgarrador,1436,0.4057,0.3821
+730:npc:126:1436:424:121,730,esES,Ojo de múrloc,38,npc,126,Correcostas múrloc,1436,0.4244,0.121
+730:npc:126:1436:444:100,730,esES,Ojo de múrloc,38,npc,126,Correcostas múrloc,1436,0.4449,0.1005
+730:npc:126:1436:450:86,730,esES,Ojo de múrloc,38,npc,126,Correcostas múrloc,1436,0.4503,0.0864
+730:npc:126:1436:462:70,730,esES,Ojo de múrloc,38,npc,126,Correcostas múrloc,1436,0.4625,0.0703
+730:npc:171:1436:328:272,730,esES,Ojo de múrloc,38,npc,171,Guerrero múrloc,1436,0.3281,0.272
+730:npc:171:1436:342:232,730,esES,Ojo de múrloc,38,npc,171,Guerrero múrloc,1436,0.3422,0.232
+730:npc:171:1436:358:194,730,esES,Ojo de múrloc,38,npc,171,Guerrero múrloc,1436,0.358,0.194
+730:npc:456:1436:386:137,730,esES,Ojo de múrloc,38,npc,456,Oráculo menor múrloc,1436,0.3864,0.1379
+730:npc:456:1436:426:122,730,esES,Ojo de múrloc,38,npc,456,Oráculo menor múrloc,1436,0.4263,0.122
+730:npc:456:1436:428:92,730,esES,Ojo de múrloc,38,npc,456,Oráculo menor múrloc,1436,0.4289,0.0927
+730:npc:456:1436:437:97,730,esES,Ojo de múrloc,38,npc,456,Oráculo menor múrloc,1436,0.4376,0.0974
+730:npc:513:1436:325:274,730,esES,Ojo de múrloc,38,npc,513,Redista múrloc,1436,0.3255,0.2741
+730:npc:513:1436:357:230,730,esES,Ojo de múrloc,38,npc,513,Redista múrloc,1436,0.3577,0.23
+730:npc:513:1436:365:170,730,esES,Ojo de múrloc,38,npc,513,Redista múrloc,1436,0.3657,0.1705
+730:npc:513:1436:369:164,730,esES,Ojo de múrloc,38,npc,513,Redista múrloc,1436,0.3697,0.164
+730:npc:513:1436:389:148,730,esES,Ojo de múrloc,38,npc,513,Redista múrloc,1436,0.3892,0.1485
+730:npc:515:1436:448:95,730,esES,Ojo de múrloc,38,npc,515,Asaltante múrloc,1436,0.4481,0.095
+730:npc:515:1436:472:89,730,esES,Ojo de múrloc,38,npc,515,Asaltante múrloc,1436,0.4726,0.089
+731:npc:157:1436:391:415,731,esES,Morro de dentrosangre,38,npc,157,Dentosangre,1436,0.3915,0.4155
+731:npc:157:1436:479:508,731,esES,Morro de dentrosangre,38,npc,157,Dentosangre,1436,0.4798,0.5086
+731:npc:454:1436:436:326,731,esES,Morro de dentrosangre,38,npc,454,Dentosangre joven,1436,0.4369,0.3265
+731:npc:454:1436:442:316,731,esES,Morro de dentrosangre,38,npc,454,Dentosangre joven,1436,0.4427,0.3167
+731:npc:454:1436:450:315,731,esES,Morro de dentrosangre,38,npc,454,Dentosangre joven,1436,0.4508,0.3152
+731:npc:454:1436:467:412,731,esES,Morro de dentrosangre,38,npc,454,Dentosangre joven,1436,0.4674,0.4129
+731:npc:454:1436:470:189,731,esES,Morro de dentrosangre,38,npc,454,Dentosangre joven,1436,0.4704,0.1893
+731:npc:454:1436:483:430,731,esES,Morro de dentrosangre,38,npc,454,Dentosangre joven,1436,0.4836,0.43
+731:npc:454:1436:496:362,731,esES,Morro de dentrosangre,38,npc,454,Dentosangre joven,1436,0.4967,0.3624
+731:npc:454:1436:526:169,731,esES,Morro de dentrosangre,38,npc,454,Dentosangre joven,1436,0.5267,0.1695
+731:npc:454:1436:531:467,731,esES,Morro de dentrosangre,38,npc,454,Dentosangre joven,1436,0.531,0.4671
+731:npc:454:1436:556:428,731,esES,Morro de dentrosangre,38,npc,454,Dentosangre joven,1436,0.5566,0.4283
+732:npc:36:1436:342:460,732,esES,Okra,38,npc,36,Gólem de la cosecha,1436,0.3427,0.4602
+732:npc:36:1436:350:469,732,esES,Okra,38,npc,36,Gólem de la cosecha,1436,0.3501,0.4693
+732:npc:36:1436:485:342,732,esES,Okra,38,npc,36,Gólem de la cosecha,1436,0.4857,0.3422
+732:npc:36:1436:486:328,732,esES,Okra,38,npc,36,Gólem de la cosecha,1436,0.4862,0.3286
+732:npc:114:1436:372:515,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.3729,0.5153
+732:npc:114:1436:382:545,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.3821,0.5459
+732:npc:114:1436:383:540,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.3832,0.5406
+732:npc:114:1436:396:555,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.3964,0.5557
+732:npc:114:1436:399:548,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.3998,0.5484
+732:npc:114:1436:405:539,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4051,0.5398
+732:npc:114:1436:433:352,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4336,0.3526
+732:npc:114:1436:435:357,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4351,0.3579
+732:npc:114:1436:437:340,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4378,0.3406
+732:npc:114:1436:447:369,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4478,0.3692
+732:npc:114:1436:450:332,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4508,0.3322
+732:npc:114:1436:453:375,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4537,0.3752
+732:npc:114:1436:461:354,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4613,0.3549
+732:npc:114:1436:462:342,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4622,0.342
+732:npc:114:1436:470:344,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4708,0.3446
+780:npc:46:1429:782:575,780,esES,Aletas de múrloc rotas,46,npc,46,Batidor múrloc,1429,0.7823,0.5759
+780:npc:46:1429:792:552,780,esES,Aletas de múrloc rotas,46,npc,46,Batidor múrloc,1429,0.7925,0.5529
+780:npc:46:1429:794:573,780,esES,Aletas de múrloc rotas,46,npc,46,Batidor múrloc,1429,0.794,0.5738
+780:npc:46:1429:799:588,780,esES,Aletas de múrloc rotas,46,npc,46,Batidor múrloc,1429,0.7998,0.588
+780:npc:46:1429:800:543,780,esES,Aletas de múrloc rotas,46,npc,46,Batidor múrloc,1429,0.8004,0.5431
+780:npc:732:1429:769:589,780,esES,Aletas de múrloc rotas,46,npc,732,Rondador múrloc,1429,0.7693,0.5893
+780:npc:732:1429:781:586,780,esES,Aletas de múrloc rotas,46,npc,732,Rondador múrloc,1429,0.7813,0.586
+780:npc:732:1429:792:579,780,esES,Aletas de múrloc rotas,46,npc,732,Rondador múrloc,1429,0.7925,0.5799
+782:npc:97:1429:253:883,782,esES,Banda gnoll pintada,11,npc,97,Jabato Zarparrío,1429,0.2539,0.8836
+782:npc:97:1429:274:866,782,esES,Banda gnoll pintada,11,npc,97,Jabato Zarparrío,1429,0.2743,0.866
+782:npc:478:1429:245:938,782,esES,Banda gnoll pintada,11,npc,478,Avanzado Zarparrío,1429,0.2457,0.9385
+782:npc:478:1429:249:933,782,esES,Banda gnoll pintada,11,npc,478,Avanzado Zarparrío,1429,0.2492,0.9335
+782:npc:478:1429:257:882,782,esES,Banda gnoll pintada,11,npc,478,Avanzado Zarparrío,1429,0.2572,0.8823
+782:npc:478:1429:277:812,782,esES,Banda gnoll pintada,11,npc,478,Avanzado Zarparrío,1429,0.2778,0.8123
+782:npc:478:1429:283:880,782,esES,Banda gnoll pintada,11,npc,478,Avanzado Zarparrío,1429,0.2834,0.8802
+782:npc:478:1429:284:875,782,esES,Banda gnoll pintada,11,npc,478,Avanzado Zarparrío,1429,0.2845,0.8759
+829:npc:95:1436:407:408,829,esES,Pañuelo de cuero rojo,153,npc,95,Contrabandista Defias,1436,0.4078,0.4081
+829:npc:95:1436:465:378,829,esES,Pañuelo de cuero rojo,153,npc,95,Contrabandista Defias,1436,0.4651,0.3782
+829:npc:95:1436:472:370,829,esES,Pañuelo de cuero rojo,153,npc,95,Contrabandista Defias,1436,0.4727,0.3706
+829:npc:95:1436:478:379,829,esES,Pañuelo de cuero rojo,153,npc,95,Contrabandista Defias,1436,0.4785,0.3793
+829:npc:95:1436:478:409,829,esES,Pañuelo de cuero rojo,153,npc,95,Contrabandista Defias,1436,0.4789,0.4091
+829:npc:95:1436:486:449,829,esES,Pañuelo de cuero rojo,153,npc,95,Contrabandista Defias,1436,0.4869,0.4498
+829:npc:95:1436:512:463,829,esES,Pañuelo de cuero rojo,153,npc,95,Contrabandista Defias,1436,0.512,0.4634
+829:npc:504:1436:468:463,829,esES,Pañuelo de cuero rojo,153,npc,504,Trampera Defias,1436,0.4687,0.4633
+829:npc:504:1436:471:471,829,esES,Pañuelo de cuero rojo,153,npc,504,Trampera Defias,1436,0.4712,0.4713
+829:npc:504:1436:477:368,829,esES,Pañuelo de cuero rojo,153,npc,504,Trampero Defias,1436,0.4777,0.3687
+829:npc:504:1436:482:474,829,esES,Pañuelo de cuero rojo,153,npc,504,Trampera Defias,1436,0.4826,0.4742
+829:npc:504:1436:489:200,829,esES,Pañuelo de cuero rojo,153,npc,504,Trampero Defias,1436,0.4891,0.2004
+829:npc:504:1436:498:174,829,esES,Pañuelo de cuero rojo,153,npc,504,Trampera Defias,1436,0.4985,0.174
+829:npc:504:1436:499:187,829,esES,Pañuelo de cuero rojo,153,npc,504,Trampero Defias,1436,0.4997,0.1873
 1019:npc:116:1429:682:771,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandida Defias,1429,0.6821,0.7716
 1019:npc:116:1429:700:782,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandida Defias,1429,0.7,0.7824
 1019:npc:116:1429:705:764,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandido Defias,1429,0.7056,0.7648
 1019:npc:116:1429:716:816,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandida Defias,1429,0.7166,0.8162
+1528:object:2724:1436:367:566,1528,esES,Un puñado de copos,151,object,2724,,1436,0.3677,0.5663
+1528:object:2724:1436:372:509,1528,esES,Un puñado de copos,151,object,2724,,1436,0.3728,0.5095
+1528:object:2724:1436:427:367,1528,esES,Un puñado de copos,151,object,2724,,1436,0.4274,0.3679
+1528:object:2724:1436:438:350,1528,esES,Un puñado de copos,151,object,2724,,1436,0.4387,0.3502
+1528:object:2724:1436:465:377,1528,esES,Un puñado de copos,151,object,2724,,1436,0.4652,0.3774
+1528:object:2724:1436:515:319,1528,esES,Un puñado de copos,151,object,2724,,1436,0.5153,0.3191
+1528:object:2724:1436:517:143,1528,esES,Un puñado de copos,151,object,2724,,1436,0.5177,0.1432
+2239:npc:473:1429:710:806,2239,esES,El anillo del coleccionista,147,npc,473,Morgan el Coleccionista,1429,0.7109,0.8065
+2589:npc:40:1429:608:510,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6082,0.5101
+2589:npc:40:1429:614:481,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6141,0.481
+2589:npc:40:1429:614:487,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6145,0.4876
+2589:npc:40:1429:617:537,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.617,0.5379
+2589:npc:40:1429:625:566,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6258,0.5662
 2589:npc:40:1429:644:565,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6441,0.5658
 2589:npc:40:1429:644:621,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6449,0.6212
 2589:npc:40:1429:648:578,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6488,0.5782
 2589:npc:40:1429:648:589,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.648,0.5891
 2589:npc:40:1429:648:601,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6481,0.6017
 2589:npc:40:1429:653:590,2589,esES,Paño de lino,1921,npc,40,Minero klbold,1429,0.6536,0.5906
+2589:npc:97:1429:253:883,2589,esES,Paño de lino,1921,npc,97,Jabato Zarparrío,1429,0.2539,0.8836
+2589:npc:97:1429:283:880,2589,esES,Paño de lino,1921,npc,97,Jabato Zarparrío,1429,0.2834,0.8802
+2589:npc:97:1429:681:457,2589,esES,Paño de lino,1921,npc,97,Jabato Zarparrío,1429,0.6817,0.457
+2589:npc:116:1429:454:747,2589,esES,Paño de lino,1921,npc,116,Bandido Defias,1429,0.4542,0.7476
 2589:npc:116:1429:682:771,2589,esES,Paño de lino,1921,npc,116,Bandida Defias,1429,0.6821,0.7716
 2589:npc:116:1429:692:774,2589,esES,Paño de lino,1921,npc,116,Bandida Defias,1429,0.692,0.7745
 2589:npc:116:1429:701:784,2589,esES,Paño de lino,1921,npc,116,Bandido Defias,1429,0.7018,0.7842
+2589:npc:474:1429:739:556,2589,esES,Paño de lino,1921,npc,474,Zahorí bribón Defias,1429,0.7397,0.5562
+2589:npc:474:1429:744:539,2589,esES,Paño de lino,1921,npc,474,Zahorí bribona Defias,1429,0.7448,0.539
+2589:npc:474:1429:773:516,2589,esES,Paño de lino,1921,npc,474,Zahorí bribón Defias,1429,0.7732,0.5163
+2589:npc:478:1429:246:933,2589,esES,Paño de lino,1921,npc,478,Avanzado Zarparrío,1429,0.2461,0.9332
+2589:npc:478:1429:251:930,2589,esES,Paño de lino,1921,npc,478,Avanzado Zarparrío,1429,0.2515,0.9306
+2589:npc:478:1429:254:884,2589,esES,Paño de lino,1921,npc,478,Avanzado Zarparrío,1429,0.2548,0.8844
+2589:npc:478:1429:274:864,2589,esES,Paño de lino,1921,npc,478,Avanzado Zarparrío,1429,0.2747,0.8649
+2589:npc:478:1429:282:866,2589,esES,Paño de lino,1921,npc,478,Avanzado Zarparrío,1429,0.2822,0.8666
+2589:npc:478:1429:283:878,2589,esES,Paño de lino,1921,npc,478,Avanzado Zarparrío,1429,0.2834,0.8781
+2589:npc:478:1429:680:451,2589,esES,Paño de lino,1921,npc,478,Avanzado Zarparrío,1429,0.6807,0.4516
+2589:npc:478:1429:684:456,2589,esES,Paño de lino,1921,npc,478,Avanzado Zarparrío,1429,0.6848,0.4569
+2589:npc:478:1429:690:460,2589,esES,Paño de lino,1921,npc,478,Avanzado Zarparrío,1429,0.6909,0.4601
+2589:npc:248474:1429:614:487,2589,esES,Paño de lino,1921,npc,248474,Geoescultora Yip,1429,0.6145,0.4876
 2589:object:106318:1429:649:563,2589,esES,Paño de lino,1921,object,106318,,1429,0.6494,0.5634
+2589:object:106318:1429:683:448,2589,esES,Paño de lino,1921,object,106318,,1429,0.6836,0.448
+2998:object:1166:1436:363:546,2998,esES,Una sencilla brújula,399,object,1166,,1436,0.3632,0.5462
+247805:object:561159:1429:666:417,247805,esES,Suministros de encantamiento robados,91725,object,561159,,1429,0.666,0.4171
+247805:object:561159:1429:678:495,247805,esES,Suministros de encantamiento robados,91725,object,561159,,1429,0.6788,0.4957
+247805:object:561159:1429:680:415,247805,esES,Suministros de encantamiento robados,91725,object,561159,,1429,0.6802,0.4152
+247805:object:561159:1429:684:456,247805,esES,Suministros de encantamiento robados,91725,object,561159,,1429,0.6845,0.4562
+247805:object:561159:1429:687:511,247805,esES,Suministros de encantamiento robados,91725,object,561159,,1429,0.6875,0.5117
+247816:object:562114:1429:609:514,247816,esES,Herramientas de minería,91732,object,562114,,1429,0.6092,0.5141
+247816:object:562114:1429:612:500,247816,esES,Herramientas de minería,91732,object,562114,,1429,0.6126,0.5004
+247816:object:562114:1429:614:531,247816,esES,Herramientas de minería,91732,object,562114,,1429,0.6143,0.5315
+247816:object:562114:1429:615:501,247816,esES,Herramientas de minería,91732,object,562114,,1429,0.6158,0.5018
 247884:item:247883,247884,esES,Residuo luminoso,91753,item,247883,,,,
+255007:npc:36:1436:337:470,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3371,0.4709
+255007:npc:36:1436:346:456,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3468,0.4568
+255007:npc:36:1436:350:469,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3501,0.4693
+255007:npc:36:1436:360:473,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3608,0.4738
+255007:npc:36:1436:363:475,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3637,0.4755
+255007:npc:114:1436:382:547,255007,esES,Isomuelle de gólem,92909,npc,114,Vigilante de la cosecha,1436,0.3822,0.5472
+255007:npc:114:1436:411:528,255007,esES,Isomuelle de gólem,92909,npc,114,Vigilante de la cosecha,1436,0.4115,0.5288
+255007:npc:114:1436:433:352,255007,esES,Isomuelle de gólem,92909,npc,114,Vigilante de la cosecha,1436,0.4336,0.3526
+255007:npc:114:1436:435:357,255007,esES,Isomuelle de gólem,92909,npc,114,Vigilante de la cosecha,1436,0.4351,0.3579
+255007:npc:114:1436:442:375,255007,esES,Isomuelle de gólem,92909,npc,114,Vigilante de la cosecha,1436,0.4426,0.3756
+255007:npc:114:1436:451:336,255007,esES,Isomuelle de gólem,92909,npc,114,Vigilante de la cosecha,1436,0.4514,0.3361
+255007:npc:114:1436:453:375,255007,esES,Isomuelle de gólem,92909,npc,114,Vigilante de la cosecha,1436,0.4537,0.3752
+255007:npc:114:1436:456:358,255007,esES,Isomuelle de gólem,92909,npc,114,Vigilante de la cosecha,1436,0.4562,0.3582
+255007:npc:114:1436:462:359,255007,esES,Isomuelle de gólem,92909,npc,114,Vigilante de la cosecha,1436,0.4628,0.3598
+255010:npc:114:1436:372:515,255010,esES,Giroestabilizador de cosechador,92909,npc,114,Vigilante de la cosecha,1436,0.3729,0.5153
+255010:npc:114:1436:405:539,255010,esES,Giroestabilizador de cosechador,92909,npc,114,Vigilante de la cosecha,1436,0.4051,0.5398
+255010:npc:114:1436:435:352,255010,esES,Giroestabilizador de cosechador,92909,npc,114,Vigilante de la cosecha,1436,0.4352,0.3529
+255010:npc:114:1436:447:369,255010,esES,Giroestabilizador de cosechador,92909,npc,114,Vigilante de la cosecha,1436,0.4478,0.3692
+255010:npc:114:1436:462:342,255010,esES,Giroestabilizador de cosechador,92909,npc,114,Vigilante de la cosecha,1436,0.4622,0.342
