@@ -8,7 +8,7 @@
 
 It is **light and fast**: it looks like part of the game, and anything you turn off in its options is not loaded at all.
 
-<!-- Screenshot: the search bar in the world map, with a list of results -->
+![Searching for a bank in Stormwind](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/banco.jpg)
 
 ### ✨ Features
 
@@ -78,10 +78,14 @@ Start with `@` and a word to search only one kind of thing. You can add more tex
 
 The options page shows the main word for each kind, in your language, and the other words that work in its tooltip.
 
+![Trainers in Stormwind with @trainer](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/instructor.jpg)
+
 #### Coordinates
 
 * `45 67`, `45.2 67.8` or `45,2 67,8`: that point in the map you have open.
 * `Elwynn 42 65`: that point in the zone you name.
+
+![Going to some coordinates in Loch Modan](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/coordenadas.jpg)
 
 #### Options
 
@@ -116,6 +120,8 @@ MapScout works on its own, and it gets better with these addons. When they are i
 * **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: quests you can take now (`@available`), vendors, quartermasters, spirit healers and more services.
 * **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (both needed): mining veins and herbs, even if you don't have the profession. Import its data once: `/gathermate` › *Import* › *GatherMate2Data*.
 * **[Bridge](https://www.curseforge.com/wow/addons/bridge)** (routes of stops on the map): MapScout finds the place, Bridge takes you there. Search for it, click the result and **Alt + click** (**⌥ Option + click** on Mac) on the golden halo to add it as a stop. MapScout puts no pins of its own on the map, so the two never get in each other's way.
+
+![Copper veins in Loch Modan](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/mena.jpg)
 
 ---
 
@@ -194,7 +200,7 @@ English @ words always work, whatever the game's language.
 
 Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones ni siquiera se carga.
 
-<!-- Captura: la barra de búsqueda en el mapa del mundo, con una lista de resultados -->
+![Buscando un banco en Ventormenta](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/banco.jpg)
 
 ### ✨ Funciones
 
@@ -264,10 +270,14 @@ Empieza con `@` y una palabra para buscar solo un tipo de cosa. Puedes seguir es
 
 No hace falta poner tildes. La página de opciones enseña la palabra principal de cada tipo y, en su tooltip, las demás que funcionan.
 
+![Instructores de Ventormenta con @instructor](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/instructor.jpg)
+
 #### Coordenadas
 
 * `45 67`, `45.2 67.8` o `45,2 67,8`: ese punto en el mapa que tienes abierto.
 * `Elwynn 42 65`: ese punto en la zona que nombras.
+
+![Ir a unas coordenadas en Loch Modan](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/coordenadas.jpg)
 
 #### Opciones
 
@@ -302,6 +312,8 @@ MapScout funciona solo, y mejora con estos addons. Si están instalados, MapScou
 * **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: misiones que puedes coger ya (`@disponible`), vendedores, intendentes, ángeles de la resurrección y más servicios.
 * **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (hacen falta los dos): menas y hierbas, aunque no tengas la profesión. Importa sus datos una vez: `/gathermate` › *Importar* › *GatherMate2Data*.
 * **[Bridge](https://www.curseforge.com/wow/addons/bridge)** (rutas de paradas en el mapa): MapScout encuentra el sitio y Bridge te lleva. Búscalo, pulsa el resultado y haz **Alt + clic** (**⌥ Opción + clic** en Mac) sobre el halo dorado para añadirlo como parada. MapScout no pone chinchetas propias en el mapa, así que no se estorban.
+
+![Filones de cobre en Loch Modan](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/mena.jpg)
 
 ---
 
