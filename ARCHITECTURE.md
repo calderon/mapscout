@@ -95,6 +95,7 @@ A provider is anything that adds results. All of them, ours and other addons', g
 - **Discovery.** Addons can declare `## X-MapScout-Provider: <id>` in their `.toc`. MapScout reads it with `C_AddOns.GetAddOnMetadata`, lists them in the options before they load and loads LoadOnDemand ones only when enabled.
 - **Merging.** Results for the same place from several providers (same map, close position, same NPC/object or similar name) become one row with both sources and both providers' actions.
 - **Cost.** Each provider's time per search and approximate memory are measured (`debugprofilestop`, `/ms diag`, options). A provider over its budget is skipped for that keystroke and retried after the debounce; one provider can never freeze the search.
+- **Copies.** `SetEntries` keeps a copy of each entry, so the provider may change its own tables afterwards. `SetEntries(list, { frozen = true })` keeps the entries themselves (no copy: half the memory and no pause copying thousands of entries); the provider promises never to change that list or its entries again, and pushes a new list to change anything. MapScout's own providers use it.
 - **On and off.** `OnEnable` runs when a provider is turned on, also at login: that is where pushed providers call `SetEntries` (entries set before login are applied first). A disabled provider keeps nothing: its entries are dropped and `SetEntries` is ignored until it is on again. Only choices that differ from `defaultEnabled` are saved.
 - **Validation.** A bad spec (no name, bad id or field types) raises a clear error to the registering addon. Bad entries (no id or name, coordinates outside 0–1, unknown category) are skipped and reported once per provider through the game's error handler.
 - **Errors.** Every call into a provider or action runs in `xpcall`; after 3 errors in a session the provider is disabled for the session (not saved) and reported once in chat.
@@ -126,7 +127,10 @@ OnTextChanged
 ```
 
 - **Normalization once.** Each entry's text is normalized when indexed (lowercase, accents removed, punctuation and apostrophes ignored), never per keystroke.
-- **Narrowing.** If the new query extends the previous one, only the previous candidates are filtered.
+- **Narrowing.** If the new query extends one of the last 20 searched (also after deleting letters), only that search's matches are checked again. The list of candidates is kept until the index changes, so typing builds no new list.
+- **Quick check.** Each indexed item has all its words in one text (`haystack`, each word after a space): a typed word that isn't in it can't match, so most items are passed over with one `find`.
+- **Short words.** A typed word of 1 or 2 letters only matches words that start with it ("v" finds "Ventormenta", not "Cueva"); from 3 letters it also matches inside words. Typos need words of 4+ letters, so the typo pass is skipped without them.
+- **Index warmed in steps.** When the map opens (and when a provider's entries change while it is open), the parts of the index not built yet are built in steps within the frame budget; a search before it's done builds what it needs at once.
 - **No `OnUpdate`.** Live providers are refreshed by events (throttled when bursty) and only while the map is open.
 - **No new frames while typing.** Result rows come from a small pool, only as many as fit in view: each line's height is worked out first, and only the lines in view get a row (laid out again on scroll).
 
@@ -186,6 +190,26 @@ What the client cannot tell us at runtime (NPC services, mailboxes and other obj
 **Creatures** (`Creatures.lua`, #246): where creatures and enemies are found, from the kills recorded in the game (#241). The generator joins the kills of each creature on a map into areas (close points make a group; a group of at least 3 is an outline, the convex hull widened a little; smaller ones stay single points) and writes them with the creature's names (each language some kill was recorded in) and the quests that asked to kill it (`creatures` pack category, `{ creatures = { [npcID] = { names = { [locale] = … }, quests = { … }, areas = { { uiMapID, x1, y1, … } }, points = { { uiMapID, x, y } } } } }`). One result per creature (`@creature`, `@enemy`, `@criatura`, `@enemigo`), named in the player's language (else the other Spanish, English, or any), found by every name it has (a typo in the game's own name is fixed by hand in `manual/creature_names.csv`, with its sources, and the game's spelling, `also`, still finds it), subtitle the zones of its areas, with `areas`. Creatures a quest of the log asks to kill come first (a quest of the pack's list in the log, or a kill objective that names the creature, as the recorder links them), checked again a second after the quest log changes, only while on. The contribution mode keeps a kill only when the pack has no area of that creature around it and no point near it.
 
 **Items** (`Items.lua`, #247): where to get an item, from the loot recorded in the game (#239, #242). The generator joins each item's loot points per source and map into areas as for creatures (taking in the quest items' points too) and writes them with the item's names, the quests that asked for it, and the names of the creatures and objects it drops from (`items` pack category, `{ items = { [itemID] = { names = { [locale] = … }, quests = { … }, sources = { { "npc"|"object"|"item", id, areas = { … }, points = { … } } } } }, npcs = { [npcID] = { [locale] = … } }, objects = { … } }`; `"item"` is a container opened from the bags, with no place). One result per item (`@item`, `@objeto`), named in the player's language as creatures are, found by every name it has and by the zones it drops in (not by its sources' names), its icon the client's, subtitle those zones, with `areas` (every place) and `sources` (each creature, object or container, named from the pack, else the container's item name from the client, else what it is; a container from the bags takes the places where that container drops, following containers in containers, each once). The game's objects (chests, ores) are not a filter: they show as sources. Items a quest of the log asks for come first, the subtitle "For: <quest>" (a quest of the pack's list in the log, an item objective that names the item, or an item the quest's progress window asked for, as the recorder links them), checked again a second after the quest log changes, only while on. The contribution mode keeps a drop or a quest item only when the pack has no area of that item and source around it and no point near it (a container: no such source), and a quest item also when the pack does not know one of its quests.
+
+## Performance budget
+
+Measured on Daniel's Mac in Forever (2026-12-03, #86) with every provider on, QuestieDB and GatherMate2 loaded, 12 providers and 3,670 indexed entries. The game's addon profiler (`C_AddOnProfiler`) gives MapScout's CPU time per frame; a frame of the whole game took about 10 ms.
+
+| Situation | Budget | Measured |
+|---|---|---|
+| Map closed, playing (questing, fighting, looting) | no CPU | 0.0003 ms per frame on average; only the recorder's events while contributing |
+| Map open, idle | no CPU | under 0.001 ms per frame (the distances ticker only while results show distances) |
+| Search of 3+ letters, or deleting letters | under 2 ms | 0.2–1.8 ms (a fresh 3-letter search up to ~4 ms) |
+| Search of 1–2 letters from scratch | one frame | 4–8 ms |
+| First search after the map opens | one frame | ~8 ms (was 35 ms before warming the index in steps) |
+| Background work per frame (adapters building, index warming) | `ns.FRAME_BUDGET_MS` = 4 ms, shared | at login, 6 frames over 5 ms in 30 s (was ~30) |
+| Memory with every provider off | minimal | ~4 MB (1.2 MB of it was development harvest data) |
+| Memory with everything on | — | ~15–19 MB: QuestieDB's available quests ~4 MB and services/trainers ~3.5 MB, geography ~2.8 MB, GatherMate2 nodes ~2.5 MB |
+
+- **Shared frame budget.** Every job done in steps (the QuestieDB and GatherMate2 adapters, warming the index) asks `ns.FrameBudget()` how much of this frame is left and tells `ns.SpendFrameBudget(ms)` what it used: several builds at once never add up to a frozen frame.
+- **Entries without a copy.** MapScout's own providers push `SetEntries(list, { frozen = true })` (see Providers).
+- **Known costs left.** Turning every provider on at login takes ~26 ms in one frame, while the loading screen is still up. Validating a big list of entries (QuestieDB's 1,100 quests with their points) takes ~11 ms, once per change.
+- **How to measure** (development only, `Debug/Perf.lua`, not in the zip): `/ms debug perf on <name>` … `off` records each event handler, each `SetEntries`, each search (text, ms, candidates, memory made) and, every few seconds, the profiler's numbers, apart for map closed and open; `/ms debug perf login` measures the next login; `/ms debug perf memory` turns the providers off one by one to see what each costs. Everything goes to `MapScoutDB.perf`, read from the SavedVariables file after `/reload`. Reading the addons' memory (`UpdateAddOnMemoryUsage`) takes over 50 ms and is charged to MapScout: never do it every few seconds.
 
 ## Persistence
 
@@ -248,6 +272,7 @@ Audited in game (#20) on **WoW Forever 1.60.1 (build 71139)**, `toc=16001`, `WOW
 | `C_Calendar` (`OpenCalendar`, `GetMonthInfo`, `GetNumDayEvents`, `GetDayEvent`, `GetHolidayInfo`) | ✅ | — | Checked for #147 (27/11/2026): holidays come as `calendarType = "HOLIDAY"` with the `Holidays` table ID as `eventID` (Hallow's End 324, Darkmoon Faire 263/264, Call to Arms 1840–1842...). Loaded in the background after `OpenCalendar` (`CALENDAR_UPDATE_EVENT_LIST`); only the current and next month have events |
 | `C_AddOns` (`LoadAddOn`, `GetAddOnMetadata`, `IsAddOnLoaded`, `IsAddOnLoadOnDemand`, `GetAddOnInfo`) | ✅ | `loadOnDemand` | LoadOnDemand data packs and `## X-MapScout-Provider` discovery are possible |
 | `C_Timer.NewTimer`, `debugprofilestop`, `GetAddOnMemoryUsage`, `UpdateAddOnMemoryUsage` | ✅ | — | Debounce and cost measurement |
+| `C_AddOnProfiler` (`GetAddOnMetric`, `GetOverallMetric`, `GetApplicationMetric`, `Enum.AddOnProfilerMetric`) | ✅ | — | Development only: CPU per frame of MapScout and of the game (`Debug/Perf.lua`) |
 | `WorldMapFrame` (`ScrollContainer`, `BorderFrame`, `BorderFrame.MaximizeMinimizeFrame`, `SidePanelToggle`, `SetMapID`, `GetMapID`, `pinPools`) | ✅ | — | |
 | `TomTom` | ⚠️ | — | Present as a table when **Bridge** is loaded: Bridge defines a fake `TomTom` (`TomTom.isBridge`) when the real one is missing. Treat both the same (its `AddWaypoint` turns into a Bridge stop) |
 

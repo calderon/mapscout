@@ -38,7 +38,6 @@ local Services = {}
 ns.QuestieServices = Services
 
 Services.STEP = 400 -- most NPCs checked per frame
-Services.BUDGET_MS = 8 -- and at most this long per frame
 
 -- In priority order: { category, flags, word key, icon }
 Services.SERVICES = {
@@ -227,6 +226,13 @@ step = function(build)
 		return
 	end
 	local stop = math.min(build.index + Services.STEP - 1, #build.ids)
+	local budget = ns.FrameBudget() -- shared with the other builds
+	if budget <= 0 then
+		C_Timer.After(0, function()
+			step(build)
+		end)
+		return
+	end
 	local started = debugprofilestop()
 	local i = build.index
 	while i <= stop do
@@ -235,10 +241,11 @@ step = function(build)
 			build.entries[#build.entries + 1] = entry
 		end
 		i = i + 1
-		if debugprofilestop() - started > Services.BUDGET_MS then
+		if debugprofilestop() - started > budget then
 			break
 		end
 	end
+	ns.SpendFrameBudget(debugprofilestop() - started)
 	build.index = i
 	if build.index <= #build.ids then
 		C_Timer.After(0, function()

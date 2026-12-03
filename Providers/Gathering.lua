@@ -106,7 +106,7 @@ local function push()
 		end
 	end
 	updateHelp(#list)
-	provider:SetEntries(list)
+	provider:SetEntries(list, { frozen = true })
 end
 
 -- Entries from another source (nil drops them), shown with the pack's

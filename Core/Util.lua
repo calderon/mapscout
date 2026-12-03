@@ -418,3 +418,23 @@ end
 ns.RegisterDebug("normalize", function(text)
 	ns.Print(L.DEBUG_NORMALIZE_RESULT:format(text, ns.Normalize(text)))
 end, L.DEBUG_NORMALIZE)
+
+-- Background work (adapters building their entries in steps) shares one
+-- budget per frame: several builds at once (as at login) must not add up to a
+-- frozen frame. ns.FrameBudget() is how many ms a step may still use in this
+-- frame (0 or less: wait for the next one); ns.SpendFrameBudget(ms) after the
+-- step. A frame is told by GetTime(), which stays the same during a frame.
+ns.FRAME_BUDGET_MS = 4
+local budgetFrame, budgetUsed = nil, 0
+
+function ns.FrameBudget()
+	local now = GetTime and GetTime()
+	if now == nil or now ~= budgetFrame then
+		budgetFrame, budgetUsed = now, 0
+	end
+	return ns.FRAME_BUDGET_MS - budgetUsed
+end
+
+function ns.SpendFrameBudget(ms)
+	budgetUsed = budgetUsed + ms
+end

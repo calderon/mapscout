@@ -22,7 +22,6 @@ local Adapter = {}
 ns.GatherMateAdapter = Adapter
 
 Adapter.STEP = 4 -- most maps read per frame
-Adapter.BUDGET_MS = 8 -- and at most this long per frame
 Adapter.REBUILD_DELAY = 3 -- seconds after GatherMate2 changes, to join many changes in one build
 Adapter.TYPES = { { kind = "ore", db = "Mining" }, { kind = "herb", db = "Herb Gathering" } }
 Adapter.MESSAGES = { "GatherMate2NodeAdded", "GatherMate2NodeDeleted", "GatherMate2Cleanup", "GatherMateData2Import",
@@ -138,6 +137,13 @@ step = function(build)
 	if build ~= building then
 		return -- replaced by a newer build, or turned off
 	end
+	local budget = ns.FrameBudget() -- shared with the other builds
+	if budget <= 0 then
+		C_Timer.After(0, function()
+			step(build)
+		end)
+		return
+	end
 	local started = debugprofilestop()
 	local done = 0
 	while build.index <= #build.jobs and done < Adapter.STEP do
@@ -145,10 +151,11 @@ step = function(build)
 		Adapter.EntriesFor(build.gm, job.kind, job.db, job.mapID, build.entries)
 		build.index = build.index + 1
 		done = done + 1
-		if debugprofilestop() - started > Adapter.BUDGET_MS then
+		if debugprofilestop() - started > budget then
 			break
 		end
 	end
+	ns.SpendFrameBudget(debugprofilestop() - started)
 	if build.index <= #build.jobs then
 		C_Timer.After(0, function()
 			step(build)

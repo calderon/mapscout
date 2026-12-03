@@ -17,6 +17,12 @@
 --   })
 --   provider:SetEntries(list)  provider:Invalidate([mapID])  provider:IsEnabled()
 --
+-- SetEntries keeps a copy of each entry, so a provider may change its own
+-- tables afterwards. provider:SetEntries(list, { frozen = true }) keeps the
+-- entries themselves instead (no copy: half the memory, and no pause copying
+-- thousands of entries): the provider promises never to change that list or
+-- its entries again; to change anything, it calls SetEntries with a new list.
+--
 -- A disabled provider keeps nothing: its entries are dropped and SetEntries
 -- is ignored until it is enabled again (then OnEnable is called, and pushes
 -- them again). A provider whose code fails 3 times is turned off for the
@@ -265,9 +271,9 @@ local function enable(record)
 	record.enabled = true
 	notify("toggled", record.id, true)
 	if record.pendingEntries then -- set before login: older than what OnEnable may push
-		local list = record.pendingEntries
-		record.pendingEntries = nil
-		record.handle:SetEntries(list)
+		local list, options = record.pendingEntries, record.pendingOptions
+		record.pendingEntries, record.pendingOptions = nil, nil
+		record.handle:SetEntries(list, options)
 	end
 	callProvider(record, "OnEnable")
 end
@@ -278,7 +284,7 @@ function disable(record)
 	end
 	record.enabled = false
 	record.entries = {}
-	record.pendingEntries = nil
+	record.pendingEntries, record.pendingOptions = nil, nil
 	notify("toggled", record.id, false)
 	if not record.failed then
 		callProvider(record, "OnDisable")
@@ -290,15 +296,19 @@ end
 local Handle = {}
 Handle.__index = Handle
 
-function Handle:SetEntries(list)
+function Handle:SetEntries(list, options)
 	local record = self.record
 	if type(list) ~= "table" then
 		error("provider:SetEntries needs a list", 2)
 	end
+	if options ~= nil and type(options) ~= "table" then
+		error("provider:SetEntries: options must be a table", 2)
+	end
 	if not record.active then
-		record.pendingEntries = list -- applied when MapScout is ready
+		record.pendingEntries, record.pendingOptions = list, options -- applied when MapScout is ready
 		return
 	end
+	local frozen = options ~= nil and options.frozen == true
 	if not record.enabled then
 		return -- nothing is kept for a disabled provider
 	end
@@ -309,7 +319,7 @@ function Handle:SetEntries(list)
 			skipped = skipped + 1
 			firstProblem = firstProblem or problem
 		else
-			entries[#entries + 1] = ns.CopyTable(entry)
+			entries[#entries + 1] = frozen and entry or ns.CopyTable(entry)
 		end
 	end
 	record.entries = entries

@@ -28,7 +28,6 @@ ns.QuestieAdapter = QuestieAdapter
 
 QuestieAdapter.CONTRACT = 4
 QuestieAdapter.STEP = 200 -- most quests checked per frame while building
-QuestieAdapter.BUDGET_MS = 8 -- and at most this long per frame
 QuestieAdapter.THROTTLE = 1 -- seconds after a change before rebuilding
 QuestieAdapter.ICON = "Interface\\GossipFrame\\AvailableQuestIcon"
 QuestieAdapter.HIGH_LEVEL_GAP = 10 -- more levels above the player than this: hidden
@@ -443,6 +442,13 @@ step = function(build)
 		return
 	end
 	local stop = math.min(build.index + QuestieAdapter.STEP - 1, #build.ids)
+	local budget = ns.FrameBudget() -- shared with the other builds
+	if budget <= 0 then
+		C_Timer.After(0, function()
+			step(build)
+		end)
+		return
+	end
 	local started = debugprofilestop()
 	local i = build.index
 	while i <= stop do
@@ -456,10 +462,11 @@ step = function(build)
 			end
 		end
 		i = i + 1
-		if debugprofilestop() - started > QuestieAdapter.BUDGET_MS then
+		if debugprofilestop() - started > budget then
 			break -- the rest on the next frame
 		end
 	end
+	ns.SpendFrameBudget(debugprofilestop() - started)
 	build.index = i
 	if build.index <= #build.ids then
 		C_Timer.After(0, function()
@@ -473,7 +480,7 @@ step = function(build)
 		ms = debugprofilestop() - build.start,
 	}
 	if provider and provider:IsEnabled() then
-		provider:SetEntries(build.entries)
+		provider:SetEntries(build.entries, { frozen = true })
 	end
 end
 

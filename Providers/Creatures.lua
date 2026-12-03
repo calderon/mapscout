@@ -161,7 +161,7 @@ local function push(force)
 	local key = keyOf(wanted)
 	if force or key ~= wantedKey then
 		wantedKey = key
-		provider:SetEntries(Creatures.Entries(data, GetLocale(), wanted))
+		provider:SetEntries(Creatures.Entries(data, GetLocale(), wanted), { frozen = true })
 	end
 end
 

@@ -156,7 +156,7 @@ function Geography.Rebuild()
 	else
 		ns.Packs.Release("places")
 	end
-	provider:SetEntries(entries)
+	provider:SetEntries(entries, { frozen = true })
 end
 
 provider = MapScoutAPI:RegisterProvider("geography", {
