@@ -290,17 +290,17 @@ describe("Core/Contribute.lua", function()
 			frame:Fire("BANKFRAME_OPENED")
 			_G.MapScoutDB.contribution.npcs[4092].sent = true
 			session(_G.MapScoutDB)
-			assert.are.same({ "|cff33ff99MapScout|r: v0.0.0 loaded. "
+			assert.are.same({ "|cff33ff99MapScout|r: v" .. ns.VERSION .. " loaded. "
 				.. "You have 1 new entry. |cff71d5ff|Haddon:MapScout:contribute|hShare it now!|h|r" }, ChatLog)
 		end)
 
 		it("at login says when nothing is new yet, and while off how to turn it on", function()
 			ns.Contribute.SetOn(true)
 			session(_G.MapScoutDB)
-			assert.are.same({ "|cff33ff99MapScout|r: v0.0.0 loaded. Thank you for helping improve MapScout." }, ChatLog)
+			assert.are.same({ "|cff33ff99MapScout|r: v" .. ns.VERSION .. " loaded. Thank you for helping improve MapScout." }, ChatLog)
 			ns.Contribute.SetOn(false)
 			session(_G.MapScoutDB)
-			assert.are.same({ "|cff33ff99MapScout|r: v0.0.0 loaded. Help us improve MapScout with /ms contribute on. "
+			assert.are.same({ "|cff33ff99MapScout|r: v" .. ns.VERSION .. " loaded. Help us improve MapScout with /ms contribute on. "
 				.. "For more help type /ms help" }, ChatLog)
 		end)
 
@@ -346,7 +346,7 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal(1, ns.Contribute.Count())
 			session(_G.MapScoutDB)
 			assert.is_true(ns.Contribute.IsOn())
-			assert.is_true(said("v0.0.0 loaded. You have 1 new entry")) -- the login line always
+			assert.is_true(said("v" .. ns.VERSION .. " loaded. You have 1 new entry")) -- the login line always
 			SlashCmdList.MAPSCOUT("contribute messages on")
 			npc.guid = "Creature-0-1-2-3-5000-000"
 			frame:Fire("BANKFRAME_OPENED")
