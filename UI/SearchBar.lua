@@ -10,6 +10,10 @@
 -- Typing searches after a short pause (debounce), so fast typing runs one
 -- search, not one per letter. Esc clears the text, then leaves the box: it
 -- never closes the map by accident (the box has the keyboard while focused).
+-- The keyboard also walks the results (#56): Up/Down select one, Tab the
+-- first of the next group (Shift+Tab back), Alt+1-9 goes to the Nth one,
+-- Enter to the selected one (or the first). While the box has the focus no
+-- key reaches the game.
 -- Other modules (the results list) hear every search with ns.SearchBar.Listen.
 
 local _, ns = ...
@@ -29,6 +33,7 @@ local listeners = {} -- fn(results, query, stats)
 local timer
 local timerQuiet = false -- the pending search is a quiet one (see Search)
 local live = false -- /ms debug bar live: print every search
+local altPick -- Alt+number just went to a result: { text, cursor } to put back
 
 function SearchBar.Listen(fn)
 	listeners[#listeners + 1] = fn
@@ -67,6 +72,14 @@ local function schedule(quiet)
 	timer = C_Timer.NewTimer(SearchBar.DEBOUNCE, function()
 		SearchBar.Search(timerQuiet)
 	end)
+end
+
+-- A search still waiting for its pause runs now: the keys act on the list
+-- of what is typed, not on the one before
+local function flush()
+	if timer then
+		SearchBar.Search(timerQuiet)
+	end
 end
 
 -- The gear: the options panel once it exists (#49); for now, the help.
@@ -234,10 +247,51 @@ function SearchBar.Create()
 
 	-- MapScout's own box: the template's OnTextChanged (clear button, placeholder)
 	-- is kept with HookScript; OnEscapePressed is ours.
-	box:HookScript("OnTextChanged", function(_, userInput)
+	box:HookScript("OnTextChanged", function(self, userInput)
+		if userInput and altPick then
+			-- the letter Alt+number writes (Option+1 is "¡" on a Mac) is not typed
+			local text, cursor = altPick.text, altPick.cursor
+			altPick = nil
+			self:SetText(text)
+			self:SetCursorPosition(cursor)
+			return
+		end
 		if userInput then
 			schedule()
 		end
+	end)
+	-- Up/Down: select a result; Tab: the next group (Shift+Tab: back)
+	box:HookScript("OnArrowPressed", function(_, key)
+		if key == "UP" or key == "DOWN" then
+			flush()
+			if ns.Results then
+				ns.Results.Move(key == "UP" and -1 or 1)
+			end
+		end
+	end)
+	box:HookScript("OnTabPressed", function()
+		flush()
+		if ns.Results then
+			ns.Results.MoveGroup(IsShiftKeyDown())
+		end
+	end)
+	-- Alt+1-9: go to the Nth result
+	box:HookScript("OnKeyDown", function(self, key)
+		local n = IsAltKeyDown() and tonumber(key)
+		if not (n and n >= 1 and n <= 9) then
+			return
+		end
+		flush()
+		local result = ns.Results and ns.Results.IsShown() and ns.Results.NthResult(n)
+		if not result then
+			return
+		end
+		local text = self:GetText()
+		altPick = { text = text, cursor = self:GetCursorPosition() }
+		C_Timer.After(0, function()
+			altPick = nil -- no letter came (Windows)
+		end)
+		ns.Waypoint.Go(result, text)
 	end)
 	-- Back to a box that still has text: show its results again
 	box:HookScript("OnEditFocusGained", function(self)
@@ -255,10 +309,12 @@ function SearchBar.Create()
 		end
 	end)
 	box:SetScript("OnEnterPressed", function(self)
-		SearchBar.Search()
-		local first = ns.Results and ns.Results.FirstResult()
-		if first then
-			ns.Waypoint.Go(first, self:GetText()) -- Enter: the first result
+		if timer or not (ns.Results and ns.Results.IsShown()) then
+			SearchBar.Search() -- what is typed now
+		end
+		local chosen = ns.Results and ns.Results.Chosen()
+		if chosen then
+			ns.Waypoint.Go(chosen, self:GetText()) -- Enter: the selected result, or the first
 		end
 	end)
 	if type(box.clearButton) == "table" then

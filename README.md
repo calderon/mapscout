@@ -50,7 +50,10 @@ Open the world map (**M** key). The search bar is at the top of the map, next to
 | Search | Click the bar and type | Same |
 | See where a result is (the map doesn't change) | Hover over it | Same |
 | Go to a result | **Click** on it | Same |
-| Go to the first result | **Enter** | **Return** |
+| Select a result | **↑ / ↓** while typing | Same |
+| Jump to the next group of results | **Tab** (**Shift + Tab** goes back) | Same |
+| Go to the selected result (or the first one) | **Enter** | **Return** |
+| Go to the 1st…9th result | **Alt + 1…9** | **⌥ Option + 1…9** |
 | Clear the text / leave the bar | **Esc** (once clears, twice leaves) | Same |
 | Options | The **gear** next to the bar, or `/ms` | Same |
 | Copy a text from a MapScout window | **Ctrl + C** | **⌘ Cmd + C** |
@@ -242,7 +245,10 @@ Abre el mapa del mundo (tecla **M**). La barra de búsqueda está arriba del map
 | Buscar | Pulsa en la barra y escribe | Igual |
 | Ver dónde está un resultado (el mapa no cambia) | Pasa el ratón por encima | Igual |
 | Ir a un resultado | **Clic** en él | Igual |
-| Ir al primer resultado | **Intro** | **Retorno** |
+| Elegir un resultado | **↑ / ↓** mientras escribes | Igual |
+| Saltar al siguiente grupo de resultados | **Tab** (**Mayús + Tab** vuelve atrás) | Igual |
+| Ir al resultado elegido (o al primero) | **Intro** | **Retorno** |
+| Ir al resultado 1.º…9.º | **Alt + 1…9** | **⌥ Opción + 1…9** |
 | Borrar el texto / salir de la barra | **Esc** (una vez borra, dos sale) | Igual |
 | Opciones | La **rueda dentada** junto a la barra, o `/ms` | Igual |
 | Copiar un texto de una ventana de MapScout | **Ctrl + C** | **⌘ Cmd + C** |

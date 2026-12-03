@@ -65,6 +65,102 @@ describe("UI/Results.lua", function()
 		}, search("buzon"))
 	end)
 
+	describe("keyboard", function()
+		-- "buzon": 1 In Forjaz, 2 museo, 3 Gran Fundición, 4 Elsewhere, 5 Dun Morogh,
+		-- 6 Kharanos, 7 Orgrimmar, 8 Orgrimmar's, 9 Ventormenta, 10 Ventormenta's
+		local function selected()
+			return ns.Results.lines[ns.Results.selected].text
+		end
+
+		it("moves the selection over results only, going round", function()
+			search("buzon")
+			assert.is_nil(ns.Results.selected)
+			ns.Results.Move(1)
+			assert.are.equal("Buzón del museo", selected())
+			ns.Results.Move(1)
+			ns.Results.Move(1) -- over the headers
+			assert.are.equal("Buzón de Kharanos", selected())
+			ns.Results.Move(-1)
+			ns.Results.Move(-1)
+			ns.Results.Move(-1) -- round to the last
+			assert.are.equal("Buzón de Ventormenta", selected())
+			ns.Results.Move(1)
+			assert.are.equal("Buzón del museo", selected())
+		end)
+
+		it("starts from the last one going up", function()
+			search("buzon")
+			ns.Results.Move(-1)
+			assert.are.equal("Buzón de Ventormenta", selected())
+		end)
+
+		it("jumps to the first result of the next group, and back", function()
+			search("buzon")
+			ns.Results.MoveGroup()
+			assert.are.equal("Buzón del museo", selected())
+			ns.Results.Move(1) -- Gran Fundición, still in Forjaz
+			ns.Results.MoveGroup()
+			assert.are.equal("Buzón de Kharanos", selected())
+			ns.Results.MoveGroup()
+			ns.Results.MoveGroup()
+			assert.are.equal("Buzón de Ventormenta", selected())
+			ns.Results.MoveGroup() -- round to the first group
+			assert.are.equal("Buzón del museo", selected())
+			ns.Results.MoveGroup(true) -- back, from a group's start: the last group
+			assert.are.equal("Buzón de Ventormenta", selected())
+			ns.Results.MoveGroup(true)
+			assert.are.equal("Buzón de Orgrimmar", selected())
+			ns.Results.Select(3) -- Gran Fundición: back goes to its group's start
+			ns.Results.MoveGroup(true)
+			assert.are.equal("Buzón del museo", selected())
+		end)
+
+		it("numbers the results for Alt+number", function()
+			search("buzon")
+			assert.are.equal("Buzón del museo", ns.Results.NthResult(1).item.entry.name)
+			assert.are.equal("Buzón de Kharanos", ns.Results.NthResult(3).item.entry.name)
+			assert.is_nil(ns.Results.NthResult(9))
+		end)
+
+		it("goes with Enter to the selected result, or the first one", function()
+			search("buzon")
+			assert.are.equal("Buzón del museo", ns.Results.Chosen().item.entry.name)
+			ns.Results.Move(1)
+			ns.Results.Move(1)
+			assert.are.equal("Buzón de la Gran Fundición", ns.Results.Chosen().item.entry.name)
+			search("buzon") -- a new list: nothing selected
+			assert.is_nil(ns.Results.selected)
+		end)
+
+		it("does nothing while the list is closed", function()
+			search("buzon")
+			ns.Results.Hide()
+			assert.is_false(ns.Results.Move(1))
+			assert.is_false(ns.Results.MoveGroup())
+			assert.is_nil(ns.Results.selected)
+		end)
+
+		it("lights the selected row and keeps it in view", function()
+			local many = {}
+			for i = 1, 60 do
+				many[i] = { id = i, name = "Posada " .. i, mapID = 1455, x = 0.5, y = 0.5 }
+			end
+			MapScoutAPI:RegisterProvider("inns", { name = "Inns" }):SetEntries(many)
+			search("posada")
+			ns.Results.Move(-1) -- the last one, at the bottom
+			assert.is_true(ns.Results.offset > 0)
+			local lit = {}
+			for _, f in ipairs(FakeFrames) do
+				if f.type == "Button" and f.index and f:IsShown() and rawget(f, "Selected") and f.Selected:IsShown() then
+					lit[#lit + 1] = f.line
+				end
+			end
+			assert.are.same({ ns.Results.lines[ns.Results.selected] }, lit)
+			ns.Results.Move(1) -- round to the top
+			assert.are.equal(0, ns.Results.offset)
+		end)
+	end)
+
 	it("says when a result walks a route, so its place is approximate", function()
 		MapScoutAPI:RegisterProvider("npcs", { name = "NPCs" }):SetEntries({
 			{ id = 1, name = "Guardia que patrulla", subtitle = "Guardia", mapID = 1455, x = 0.5, y = 0.5, roams = true },

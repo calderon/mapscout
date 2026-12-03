@@ -58,6 +58,7 @@ local EN = {
 	RESULTS_NO_PLACE = "Unknown place",
 	RESULTS_NONE = "No results",
 	RESULTS_HINT = "Try @ or coordinates (45 67)",
+	RESULTS_KEY = "%s+%d: go here from the search box",
 	RESULTS_WIDENED = "Nothing in %s; showing all of %s",
 	RESULTS_DISABLED = "%s: turned off in the options (/ms)",
 	RESULTS_ROAMS = "Walks a route · approximate position",

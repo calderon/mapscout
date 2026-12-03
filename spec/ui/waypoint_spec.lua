@@ -181,6 +181,30 @@ describe("UI/Waypoint.lua", function()
 		assert.matches("doesn't allow a map pin for Buzón de Forjaz", ChatLog[#ChatLog], 1, true)
 	end)
 
+	it("goes to the Nth result with Alt+number, without typing its letter", function()
+		local box = ns.SearchBar.box
+		box:SetText("museo")
+		ns.SearchBar.Search()
+		StubGlobals({ IsAltKeyDown = function() return true end })
+		box:Run("OnKeyDown", "2") -- there is only one
+		assert.are.equal(1453, map.mapID)
+		box:Run("OnKeyDown", "1")
+		assert.are.equal(9001, map.mapID)
+		box:SetText("museo¡") -- what Option+1 writes on a Mac
+		box:Run("OnTextChanged", true)
+		assert.are.equal("museo", box:GetText())
+	end)
+
+	it("goes with Enter to the result selected with the arrows", function()
+		local box = ns.SearchBar.box
+		box:SetText("buzon")
+		ns.SearchBar.Search()
+		box:Run("OnArrowPressed", "UP") -- the last one
+		local last = ns.Results.lines[ns.Results.selected].result.item.entry
+		box:Run("OnEnterPressed")
+		assert.are.equal(last.mapID, map.mapID)
+	end)
+
 	it("goes on click, and Enter goes to the first result", function()
 		ns.SearchBar.box:SetText("museo")
 		ns.SearchBar.box:Run("OnEnterPressed")

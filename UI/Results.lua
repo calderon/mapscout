@@ -10,7 +10,9 @@
 -- scrolls. Rows come from a small pool: only the lines in view have a row,
 -- laid out again as the list scrolls, so no frames are created while typing.
 -- Hovering a row previews the place on the map (UI/Preview.lua); clicking
--- it goes there (UI/Waypoint.lua). A click anywhere else (the map, one of its
+-- it goes there (UI/Waypoint.lua). From the box, the keyboard selects a
+-- result (Up/Down, Tab for the next group, Alt+1-9 for the Nth one): the
+-- selected row is lit, kept in view and previewed like a hovered one. A click anywhere else (the map, one of its
 -- pins...) closes the list and leaves the box; clicking the box shows it again.
 -- The list opens only when the box is used (typing, focus, Enter): searches
 -- run by themselves (a provider finishing its build) never open it.
@@ -255,6 +257,10 @@ local function createRow(parent, index)
 	row.Highlight = row:CreateTexture(nil, "HIGHLIGHT")
 	row.Highlight:SetAllPoints()
 	row.Highlight:SetColorTexture(1, 1, 1, 0.08)
+	row.Selected = row:CreateTexture(nil, "BACKGROUND")
+	row.Selected:SetAllPoints()
+	row.Selected:SetColorTexture(1, 0.82, 0, 0.18) -- the game's gold, faint
+	row.Selected:Hide()
 	-- Hover: preview on the map and tooltip (MapScout's own rows)
 	row:SetScript("OnEnter", function(self)
 		local line = self.line
@@ -264,6 +270,9 @@ local function createRow(parent, index)
 		ns.Preview.Show(line.result.item.entry)
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 		ns.Preview.FillTooltip(GameTooltip, line.result, line.subtitle, line.distance)
+		if line.number and line.number <= 9 then -- its key from the box (Option on Mac)
+			GameTooltip:AddLine(L.RESULTS_KEY:format(ns.KeyName("ALT"), line.number), 0.5, 0.5, 0.5)
+		end
 		GameTooltip:Show()
 	end)
 	row:SetScript("OnLeave", function()
@@ -285,6 +294,7 @@ end
 local function fillRow(row, line, height)
 	row.line = line
 	local isResult = line.kind == "result"
+	row.Selected:SetShown(isResult and Results.lines[Results.selected or 0] == line)
 	row:EnableMouse(isResult)
 	row.Icon:SetShown(isResult)
 	row.Sub:SetShown(isResult)
@@ -524,6 +534,14 @@ end
 -- Shows these lines (or hides the list when there are none).
 function Results.Show(lines)
 	Results.lines = lines
+	Results.selected = nil -- a new list: nothing selected (Enter: the first)
+	local number = 0
+	for _, line in ipairs(lines) do
+		if line.kind == "result" then
+			number = number + 1
+			line.number = number -- Alt+number picks it
+		end
+	end
 	local frame = Results.frame
 	if not frame then
 		return
@@ -570,6 +588,7 @@ end
 
 function Results.Hide()
 	stopDistances()
+	Results.selected = nil
 	if Results.frame then
 		Results.frame:Hide()
 	end
@@ -606,6 +625,130 @@ function Results.FirstResult()
 			return line.result
 		end
 	end
+end
+
+-- Keyboard (#56) ------------------------------------------------------------------
+-- The box moves the selection; Results.selected is the index of a result line.
+
+-- The next result line after i (step 1) or before it (step -1), going round
+-- the list; from 0, the first (or, step -1, the last).
+local function nextResult(lines, i, step)
+	local n = #lines
+	for _ = 1, n do
+		i = i + step
+		if i > n then
+			i = 1
+		elseif i < 1 then
+			i = n
+		end
+		if lines[i].kind == "result" then
+			return i
+		end
+	end
+end
+
+-- Where each group starts: this zone and each zone elsewhere
+local function groupStarts(lines)
+	local starts = {}
+	for i, line in ipairs(lines) do
+		if line.kind == "zone" or line.kind == "group" then
+			starts[#starts + 1] = i
+		end
+	end
+	return starts
+end
+
+-- Selects line i: lit, scrolled into view, previewed (with its tooltip)
+function Results.Select(i)
+	local line = Results.lines[i]
+	if not (line and line.kind == "result") then
+		return false
+	end
+	Results.selected = i
+	local offset, view = Results.offset or 0, Results.viewHeight or 0
+	local bottom = (tops[i] or 0) + (heights[i] or 0)
+	local first = i -- going up, the headers right above it come into view too
+	while first > 1 and Results.lines[first - 1].kind ~= "result" do
+		first = first - 1
+	end
+	local top = tops[first] or 0
+	if top < offset then
+		offset = top
+	elseif bottom > offset + view then
+		offset = bottom - view
+	end
+	if Results.scroll and offset ~= Results.offset then
+		Results.scroll:SetVerticalScroll(offset)
+	end
+	Results.Render(offset)
+	ns.Preview.Show(line.result.item.entry)
+	for _, row in ipairs(rows) do
+		if row.line == line and row:IsShown() then
+			row:GetScript("OnEnter")(row)
+			return true
+		end
+	end
+	GameTooltip:Hide()
+	return true
+end
+
+-- Up (-1) or Down (1)
+function Results.Move(step)
+	if not Results.IsShown() then
+		return false
+	end
+	local i = nextResult(Results.lines, Results.selected or 0, step)
+	return i ~= nil and Results.Select(i)
+end
+
+-- Tab: the first result of the next group (back: of this group, or of the
+-- one before when already at its start), going round
+function Results.MoveGroup(back)
+	if not Results.IsShown() then
+		return false
+	end
+	local lines, selected = Results.lines, Results.selected or 0
+	local starts, target = groupStarts(lines), nil
+	if #starts == 0 then
+		return Results.Move(back and -1 or 1)
+	end
+	if back then
+		for k = #starts, 1, -1 do
+			local first = nextResult(lines, starts[k], 1)
+			if first and first < selected then
+				target = first
+				break
+			end
+		end
+		target = target or nextResult(lines, starts[#starts], 1)
+	else
+		for _, start in ipairs(starts) do
+			if start > selected then
+				target = nextResult(lines, start, 1)
+				break
+			end
+		end
+		target = target or nextResult(lines, starts[1], 1)
+	end
+	return target ~= nil and Results.Select(target)
+end
+
+-- The Nth result of the list (Alt+N), or nil
+function Results.NthResult(n)
+	for _, line in ipairs(Results.lines) do
+		if line.number == n then
+			return line.result
+		end
+	end
+end
+
+-- What Enter goes to: the selected result, or the first one
+function Results.Chosen()
+	local line = Results.lines[Results.selected or 0]
+	if line and line.kind == "result" then
+		return line.result
+	end
+	return Results.FirstResult()
 end
 
 -- Rows created so far (the pool: reused between searches and scrolling)
