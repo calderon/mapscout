@@ -84,41 +84,41 @@ describe("Providers/Transport.lua", function()
 		return false
 	end
 
-	it("names each dock after its town, with where it goes in the subtitle", function()
+	it("names each dock after the trip, with its town in the subtitle", function()
 		assert.are.equal(1, loads)
 		local bootyBay = entry(2412)
-		assert.are.equal("Bahía del Botín", bootyBay.name)
-		assert.are.equal("Barco a Trinquete", bootyBay.subtitle)
+		assert.are.equal("Barco a Trinquete", bootyBay.name)
+		assert.are.equal("Bahía del Botín", bootyBay.subtitle)
 		assert.are.equal("boats", bootyBay.category)
 		assert.are.equal(1434, bootyBay.mapID)
 		assert.are.equal(0.2567, bootyBay.x)
 		local ratchet = entry(2411)
-		assert.are.equal("Trinquete", ratchet.name)
-		assert.are.equal("Barco a Bahía del Botín", ratchet.subtitle)
+		assert.are.equal("Barco a Bahía del Botín", ratchet.name)
+		assert.are.equal("Trinquete", ratchet.subtitle)
 	end)
 
 	it("lists both ends of every line, and every destination of a shared pier", function()
 		local entries = ns.Registry.Get("transport").entries
 		assert.are.equal(27, #entries)
-		assert.are.equal("Zepelín a Orgrimmar", entry(2851).subtitle)
-		assert.are.equal("Zepelín a Campamento Grom'Gol", entry(2852).subtitle)
+		assert.are.equal("Zepelín a Orgrimmar", entry(2851).name)
+		assert.are.equal("Zepelín a Campamento Grom'Gol", entry(2852).name)
 		local menethil = entry(2951)
-		assert.are.equal("Puerto de Menethil", menethil.name)
-		assert.is_truthy(menethil.subtitle:find("Auberdine", 1, true))
-		assert.is_truthy(menethil.subtitle:find("Costasur", 1, true))
+		assert.are.equal("Puerto de Menethil", menethil.subtitle)
+		assert.is_truthy(menethil.name:find("Auberdine", 1, true))
+		assert.is_truthy(menethil.name:find("Costasur", 1, true))
 	end)
 
-	it("names a dock with no town after its map, and covers skyships and the tram", function()
+	it("gives a dock with no town its map in the subtitle, and covers skyships and the tram", function()
 		local zephras = entry(113982)
-		assert.are.equal("Isla de Zephras", zephras.name)
+		assert.are.equal("Isla de Zephras", zephras.subtitle)
 		assert.are.equal("zeppelins", zephras.category)
-		assert.is_truthy(zephras.subtitle:find("^Aeronave a "))
+		assert.is_truthy(zephras.name:find("^Aeronave a "))
 		local stormwind = entry(3691) -- on the Eastern Kingdoms map: placed in Stormwind by the game
-		assert.are.equal("Ciudad de Ventormenta", stormwind.name)
+		assert.are.equal("Ciudad de Ventormenta", stormwind.subtitle)
 		assert.are.equal(1453, stormwind.mapID)
-		assert.are.equal("Tranvía a Forjaz", stormwind.subtitle)
+		assert.are.equal("Tranvía a Forjaz", stormwind.name)
 		assert.are.equal("trams", stormwind.category)
-		assert.are.equal("Zona 1438", entry(2931).name) -- Rut'theran: no town in the data
+		assert.are.equal("Zona 1438", entry(2931).subtitle) -- Rut'theran: no town in the data
 	end)
 
 	it("finds a dock by where it is and by where it goes, in both languages", function()
@@ -129,6 +129,7 @@ describe("Providers/Transport.lua", function()
 		assert.is_true(has(search("ratchet"), 2412))
 		assert.is_true(has(search("tranvia"), 3691))
 		assert.is_true(has(search("deeprun"), 3692))
+		assert.is_true(has(search("ciudad de ventormenta"), 3691)) -- where it is, now the subtitle
 	end)
 
 	it("filters by kind with @ words", function()
@@ -167,7 +168,7 @@ describe("Providers/Transport.lua", function()
 		assert.is_truthy(entry(114571))
 		assert.are.equal(0, #search("@tranvia"))
 		for _, e in ipairs(ns.Registry.Get("transport").entries) do
-			assert.is_nil(e.subtitle:find("Forjaz", 1, true)) -- no destination of the other faction
+			assert.is_nil(e.name:find("Forjaz", 1, true)) -- no destination of the other faction
 		end
 	end)
 
@@ -177,6 +178,6 @@ describe("Providers/Transport.lua", function()
 		assert.are.same({}, ns.Packs.Built())
 		ns.Registry.SetEnabled("transport", true)
 		assert.are.same({ "transport" }, ns.Packs.Built())
-		assert.are.equal("Bahía del Botín", entry(2412).name)
+		assert.are.equal("Bahía del Botín", entry(2412).subtitle)
 	end)
 end)

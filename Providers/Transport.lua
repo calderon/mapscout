@@ -1,8 +1,9 @@
 -- MapScout: boats, zeppelins, skyships and trams (built-in provider, through
--- MapScoutAPI). One result per dock, named after where it is (the town next to
--- it, or its map), with where it goes in the subtitle: "Boat to Ratchet". The
--- destinations are search words too, so "Booty Bay" and "Ratchet" both find
--- the Booty Bay dock. Docks of the other faction (the zeppelins for the
+-- MapScoutAPI). One result per dock, named after the trip ("Boat to
+-- Ratchet"), with where it is in the subtitle (the town next to it, or its
+-- map): in a city, every dock would otherwise be named after the city. Where
+-- it is and where it goes are both search words, so "Booty Bay" and "Ratchet"
+-- both find the Booty Bay dock. Docks of the other faction (the zeppelins for the
 -- Alliance, the tram for the Horde) are left out, and so are they as
 -- destinations.
 --   @transport (all)  @boat  @zeppelin (skyships too)  @tram
@@ -64,6 +65,7 @@ function Transport.Entries(data)
 	for id, dock in pairs(docks) do
 		local kind = dock.row[1]
 		local keywords = ns.Words(WORDS[kind])
+		keywords[#keywords + 1] = dock.name:lower() -- where it is: now the subtitle
 		if dock.english and dock.english ~= dock.name then
 			keywords[#keywords + 1] = dock.english:lower()
 		end
@@ -81,8 +83,8 @@ function Transport.Entries(data)
 		if #to > 0 then
 			entries[#entries + 1] = {
 				id = id,
-				name = dock.name,
-				subtitle = L[SUBTITLE[kind]]:format(table.concat(to, ", ")),
+				name = L[SUBTITLE[kind]]:format(table.concat(to, ", ")),
+				subtitle = dock.name,
 				category = CATEGORY[kind],
 				keywords = keywords,
 				mapID = dock.mapID,
