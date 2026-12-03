@@ -4,7 +4,7 @@ name: Release
 # (new version in MapScout.toc and Core/Init.lua, CHANGELOG.md) when there are feat
 # or fix commits. Merging that pull request creates the tag vX.Y.Z and the GitHub
 # release; then the Package workflow builds MapScout-vX.Y.Z.zip and attaches it to
-# the release (and uploads it to CurseForge once the project exists, 1.0).
+# the release and uploads it to CurseForge.
 # GitHub doesn't run the checks on pull requests made by this workflow: the
 # repository admin merges the release pull request bypassing the required checks.
 on:
