@@ -63,6 +63,21 @@ function Index.Items(providerID)
 	return buckets[providerID] or build(record)
 end
 
+-- The item with this key ("provider:id", as the history keeps it), or nil
+-- when its provider is off or no longer has it
+function Index.Find(key)
+	local providerID = type(key) == "string" and key:match("^([^:]+):")
+	if not providerID then
+		return nil
+	end
+	for _, item in ipairs(Index.Items(providerID)) do
+		if item.key == key then
+			return item
+		end
+	end
+	return nil
+end
+
 -- Warming: builds the parts not built yet in small steps (sharing the frame
 -- budget with other background work), so neither opening the map nor the
 -- first letter typed pays for a whole part at once. A part whose entries
