@@ -4,112 +4,365 @@
 
 ## English
 
-**MapScout** is a light, fast search bar built into the world map. Type a place, a service, a flight path, a quest or coordinates, and MapScout shows you where it is and sets a waypoint.
+**MapScout** is a search bar built into the world map. Type what you are looking for (a zone, a bank, a flight master, a dungeon, a quest from your log, an item, some coordinates…) and MapScout shows you where it is, right on the map.
 
-Any other addon can add its own results and actions to the search through the public API, `MapScoutAPI`.
+It is **light and fast**: it looks like part of the game, and anything you turn off in its options is not loaded at all.
 
-> MapScout is in development. Ideas: [GitHub Issues](https://github.com/calderon/mapscout/issues). Problems: `/ms bug` in the game (see *Reporting a problem*).
+<!-- Screenshot: the search bar in the world map, with a list of results -->
 
-### Works better with
+### ✨ Features
 
-Strongly recommended: MapScout uses them by itself when installed.
+* **One bar for everything**: places, dungeons and raids, flight masters, boats, zeppelins and trams, city services, trainers, spirit healers, quests, creatures, items, mining veins and herbs.
+* **Results near you first**: what is in the zone you are looking at comes first, with its distance; the rest of the world below, grouped by continent and zone.
+* **Preview on the map**: hover a result and a marker pulses on the spot, without changing the map. Click it and MapScout opens its map and keeps it highlighted.
+* **Choose what to search with @**: `@bank`, `@zone`, `@quest`, `@trainer`… narrow the search to one kind of thing.
+* **Coordinates**: type `45 67` (or `Elwynn 42 65`) and go to that point.
+* **Forgives typos**: *"stormwnd"* still finds Stormwind.
+* **Your quests**: the quests in your log, where to do them or where to turn them in.
+* **Things that move**: an NPC who walks a route shows that route; a vein or an herb that can appear in several spots shows all of them; a creature shows the areas where it is found.
+* **Items**: where an item drops and what drops it, the nearest source first.
+* **Light**: untick a whole group in the options and MapScout stops loading it.
+* **Helps improve itself**: if you want, it notes down what you discover while playing so you can send it (off by default, see below).
 
-- **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: available quests, vendors, spirit healers and more services.
-- **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (both needed): mining veins and herbs. Import its data once: `/gathermate` › *Import* › *GatherMate2Data*.
+---
 
-### Helping improve MapScout's data
+### ⚙️ Installation
 
-MapScout can help improve its own data while you play. It is **off** until you turn it on, in the options (*Share data with MapScout*) or with `/ms contribute on`.
+**With the CurseForge app (recommended):** search for **MapScout** in the CurseForge app, under World of Warcraft (WoW Forever), and click **Install**. The app keeps it up to date.
 
-While it is on, MapScout saves on your computer only what its data is still missing, or has in the wrong place:
+**By hand:**
 
-- where service NPCs are (bank, auction house, innkeeper, stable master, vendors and quartermasters, repairs, barber, guild master, battlemaster, transmogrifier) and trainers, with the skill they teach;
-- the places city guards mark on the map when you ask them for directions;
-- mailboxes, dungeon and raid entrances, and graveyards;
-- the quests you take and hand in: their texts, objectives and rewards, who gives them and who takes them;
-- the items you loot (not money nor poor-quality items), what they came from and where, and where you and your group defeat enemies (which one, its level, and the quest that asks for it);
-- your game client's language and a random ID, so the same contribution is not counted twice.
+1. Close the game.
+2. Download the zip from the CurseForge page. It has **two folders**, `MapScout` and `MapScout_Data_Forever`: copy both into `World of Warcraft/<your version>/Interface/AddOns/`. *(On WoW Forever, `<your version>` is the Forever folder, for example `_forever_`).*
+   * **On Mac**, the folder is usually in `/Applications/World of Warcraft/`. If you can't find it: Battle.net app → game's gear icon → **Show in Finder**.
+3. Start the game. The chat should show: `MapScout: v… loaded`.
 
-It never saves your character's, account's, realm's or guild's name, your chat, nor when you played. Inside dungeons, raids and battlegrounds it saves nothing but where you entered. It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
+> `MapScout_Data_Forever` holds MapScout's data (dungeons, services, trainers…). It is loaded only when a search needs it: keep it enabled in the addon list.
 
-To see exactly what has been saved, as it will be sent: the *See data* button in the options, or the link in `/ms contribute status`, which also says how much of each kind is saved and how much is not sent yet, with a link to share it.
+---
 
-Nothing leaves your computer unless you send it yourself. To stop: `/ms contribute off` (what was saved is kept). To forget everything saved: `/ms contribute clear`. To see how much is saved: `/ms contribute status` (see above).
+### 🖱️ Usage
 
-To send what you saved: `/ms contribute`, the *Send data* button in the options, or the link in the chat when you log in. A window shows what is new and a text: copy it and paste it in the form the window shows ([in English](https://forms.gle/LZ7aBC4aH2Yb7Kgj8) or [in Spanish](https://forms.gle/SG6tvwH6ovp8QLpD8)), in your browser. Then press *I sent it*, so the same locations are not sent again.
+Open the world map (**M** key). The search bar is at the top of the map, next to the zone name, with a gear button beside it.
 
-The form is a Google Form: you don't need an account or to sign in, and it asks only for that text. What you send goes to a spreadsheet that only MapScout's author can see; nothing reaches MapScout's data until several players agree on it and it has been reviewed.
+| What you want to do | Windows | Mac |
+|---|---|---|
+| Search | Click the bar and type | Same |
+| See where a result is (the map doesn't change) | Hover over it | Same |
+| Go to a result | **Click** on it | Same |
+| Go to the first result | **Enter** | **Return** |
+| Clear the text / leave the bar | **Esc** (once clears, twice leaves) | Same |
+| Options | The **gear** next to the bar, or `/ms` | Same |
+| Copy a text from a MapScout window | **Ctrl + C** | **⌘ Cmd + C** |
 
-While it is on, the chat says when you log in how many new entries you have, with a link to share them, and says each time something new is saved. To hide those and keep contributing: `/ms contribute messages off`, or the checkbox under it in the options.
+#### Reading the results
 
-### Reporting a problem
+* **In <zone>**: results in the map you have open, with how far they are.
+* **Elsewhere**: the rest of the world, grouped by continent and zone.
+* Each result has an icon, its name and, below, what it is and where.
+* Going to a result opens its map and leaves a golden halo on the spot until you close the map or change it.
 
-Something doesn't work as it should? Type `/ms bug` in the game, or press *Report a problem* in MapScout's options. A window shows a report: copy it, open the page the window shows ([new bug report](https://github.com/calderon/mapscout/issues/new?template=bug.yml), it needs a GitHub account) in your browser, say what you were doing and what you expected, and paste the report there.
+#### Choosing what to search: @ words
 
-The report has MapScout's version and its data's, the game's version and language, the map you are on, the options you changed and the last MapScout errors of this session (also when the game doesn't show Lua errors). It has no names of your character, guild or realm.
+Start with `@` and a word to search only one kind of thing. You can add more text after it: `@bank ironforge`, `@trainer mage`. Words work in English and in the game's language.
 
-### For developers
+| Search | Examples |
+|---|---|
+| Places | `@place`, `@zone`, `@city`, `@town`, `@subzone`, `@continent` |
+| Dungeons and raids | `@instance`, `@dungeon`, `@raid` |
+| Travel | `@flight`, `@transport`, `@boat`, `@zeppelin`, `@tram` |
+| Services | `@service`, `@bank`, `@auction`, `@inn`, `@mailbox`, `@repair`, `@stable`, `@vendor`, `@barber`… |
+| Trainers | `@trainer`, `@class`, `@profession`, `@riding`, `@weapon`, `@mage`, `@alchemy`… |
+| Quests | `@quest`, `@available` |
+| Others | `@spirithealer`, `@creature`, `@item`, `@ore`, `@herb` |
 
-Any addon can add its own results and actions to MapScout through `MapScoutAPI`. How MapScout is built: [ARCHITECTURE.md](ARCHITECTURE.md).
+The options page shows the main word for each kind, in your language, and the other words that work in its tooltip.
 
-### Credits
+#### Coordinates
 
-- Dungeon entrances: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) by **Exehn**, used with permission. Thank you!
+* `45 67`, `45.2 67.8` or `45,2 67,8`: that point in the map you have open.
+* `Elwynn 42 65`: that point in the zone you name.
 
+#### Options
+
+Under **What to search**, untick what you don't need (a single kind, or a whole group): it won't show up in the results, and a whole group is not even loaded. **Restore defaults** turns everything back on. Some groups have options of their own, such as which available quests to show.
+
+---
+
+### ⌨️ Commands
+
+Almost everything is done from the map. `/mapscout` works the same as `/ms`.
+
+| Command | Result |
+|---|---|
+| `/ms` | Open the options. |
+| `/ms help` | List of commands. |
+| `/ms version` | Show the installed version. |
+| `/ms bug` | Report a problem (see *Contact and bug reports*). |
+| `/ms contribute` | Send the data you saved (see *Help improve MapScout's data*). |
+| `/ms contribute on` / `off` | Start or stop saving data. |
+| `/ms contribute status` | How much is saved, and how much is not sent yet. |
+| `/ms contribute clear` | Forget everything saved. |
+| `/ms contribute messages on` / `off` | Show or hide the chat line each time something is saved. |
+| `/ms contribute reminder on` / `off` | Turn the reminder to send what you saved on or off. |
+| `/ms diag` | Game version and MapScout's status (for bug reports). |
+
+---
+
+### 🤝 Synergies
+
+MapScout works on its own, and it gets better with these addons. When they are installed, MapScout uses them by itself:
+
+* **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: quests you can take now (`@available`), vendors, quartermasters, spirit healers and more services.
+* **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (both needed): mining veins and herbs, even if you don't have the profession. Import its data once: `/gathermate` › *Import* › *GatherMate2Data*.
+* **[Bridge](https://www.curseforge.com/wow/addons/bridge)** (by the same author, for building routes of stops on the map): MapScout finds the place, Bridge takes you there. Search for it, click the result and **Alt + click** (**⌥ Option + click** on Mac) on the golden halo to add it as a stop. MapScout puts no pins of its own on the map, so the two never get in each other's way.
+
+---
+
+### 🗺️ Help improve MapScout's data
+
+MapScout can help improve its own data while you play. It is **off** until you turn it on, in the options (*Share data with MapScout*) or with `/ms contribute on`. The first time you log in, a window asks you whether you want to help; *Not now* leaves it off.
+
+**What it saves** (on your computer, and only what MapScout's data is still missing or has in the wrong place):
+
+* where service NPCs are (bank, auction house, innkeeper, stable master, vendors and quartermasters, repairs, barber, guild master, battlemaster, transmogrifier) and trainers, with the skill they teach;
+* the places city guards mark on the map when you ask them for directions;
+* mailboxes, dungeon and raid entrances, and graveyards;
+* the quests you take and hand in: their texts, objectives and rewards, who gives them and who takes them;
+* the items you loot (not money nor poor-quality items), what they came from and where, and where you and your group defeat enemies (which one, its level, and the quest that asks for it);
+* your game client's language and a random ID, so the same contribution is not counted twice.
+
+**What it never saves**: your character's, account's, realm's or guild's name, your chat, nor when you played. Inside dungeons, raids and battlegrounds it saves nothing but where you entered. It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
+
+**See what was saved**, exactly as it will be sent: the *See data* button in the options, or the link in `/ms contribute status`.
+
+**Send it**: `/ms contribute`, the *Send data* button in the options, or the link in the chat when you log in. A window shows a text: copy it and paste it in the form the window shows ([in English](https://forms.gle/LZ7aBC4aH2Yb7Kgj8) or [in Spanish](https://forms.gle/SG6tvwH6ovp8QLpD8)), in your browser. Then press *I sent it*, so the same data is not sent again. If there is a lot, it goes in parts: the next part appears when you send one.
+
+* The form is a Google Form: you don't need an account or to sign in, and it asks only for that text.
+* What you send goes to a spreadsheet that only MapScout's author can see. Nothing reaches MapScout's data until several players agree on it and it has been reviewed.
+* **Nothing leaves your computer unless you send it yourself.**
+
+**Messages**: while it is on, the chat says when you log in how many new entries you have, with a link to share them, and a short line each time something new is saved. Now and then (once an hour of play at most) it reminds you to send what you have. To hide the lines: `/ms contribute messages off`; to stop the reminder: `/ms contribute reminder off` (both also in the options).
+
+**To stop**: `/ms contribute off` (what was saved is kept). **To forget everything saved**: `/ms contribute clear`.
+
+---
+
+### 🌍 Languages
+
+* **Spanish**: when the game is in Spanish (Spain or Mexico).
+* **English**: in any other language.
+
+English @ words always work, whatever the game's language.
+
+---
+
+### 🧩 For developers
+
+* **API**: any addon can add its own results and actions to the search through the public API, `MapScoutAPI`. How MapScout is built: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md).
+* **Diagnostics**: `/ms diag` shows the game version, what this client can do and MapScout's memory; `/ms debug` lists developer checks.
+* **Saved data**: `World of Warcraft/<your version>/WTF/Account/<ACCOUNT>/SavedVariables/MapScout.lua` (options and contributions) and `…/WTF/Account/<ACCOUNT>/<realm>/<character>/SavedVariables/MapScout.lua` (recent searches, known flight paths). The game writes them when you reload (`/reload`) or log out.
+* **License**: MapScout and its data pack are *All Rights Reserved*: their code and data may not be copied, modified or re-uploaded without permission. Using the public API from your own addon is free and needs no permission.
+
+---
+
+### 🐞 Contact and bug reports
+
+* **Bugs**: type `/ms bug` in the game, or press *Report a problem* in the options. A window shows a report: copy it, open the page the window shows ([new bug report](https://github.com/calderon/mapscout/issues/new?template=bug.yml), you need a GitHub account), say what you were doing and what you expected, and paste the report there.
+  * The report has MapScout's version and its data's, the game's version and language, the map you are on, the options you changed and the last MapScout errors of this session (also when the game doesn't show Lua errors). It has no names of your character, guild or realm.
+* **Ideas and comments**: open an issue at [github.com/calderon/mapscout/issues](https://github.com/calderon/mapscout/issues), or leave a comment on the CurseForge project page.
+
+---
+
+### 🙏 Credits
+
+* **Names, places and maps**: from the WoW Forever game client's own data. World of Warcraft is a trademark of Blizzard Entertainment, Inc.
+* **Dungeon entrances**: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) by **Exehn**, used with permission. Thank you!
+* **Services, quests, creatures and items**: recorded in the game by MapScout's author and by every player who shares their data. Thank you!
+* **Available quests**: when installed, read in the game from [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), by the Questie team. Mining veins and herbs: from [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). MapScout does not copy their data.
+
+<br>
+
+---
 ---
 
 <a name="espanol"></a>
 
 ## Español
 
-**MapScout** es un buscador ligero y rápido integrado en el mapa del mundo. Escribe un lugar, un servicio, un maestro de vuelo, una misión o unas coordenadas, y MapScout te enseña dónde está y te marca el destino.
+**MapScout** es un buscador integrado en el mapa del mundo. Escribe lo que buscas (una zona, un banco, un maestro de vuelo, una mazmorra, una misión de tu registro, un objeto, unas coordenadas…) y MapScout te enseña dónde está, en el propio mapa.
 
-Cualquier otro addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`.
+Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones ni siquiera se carga.
 
-> MapScout está en desarrollo. Ideas: [GitHub Issues](https://github.com/calderon/mapscout/issues). Problemas: `/ms bug` en el juego (ver *Informar de un problema*).
+<!-- Captura: la barra de búsqueda en el mapa del mundo, con una lista de resultados -->
 
-### Funciona mejor con
+### ✨ Funciones
 
-Muy recomendados: MapScout los usa solo si están instalados.
+* **Una barra para todo**: lugares, mazmorras y bandas, maestros de vuelo, barcos, zepelines y tranvías, servicios de las ciudades, instructores, ángeles de la resurrección, misiones, criaturas, objetos, menas y hierbas.
+* **Primero lo que tienes cerca**: lo que está en la zona que miras sale primero, con su distancia; el resto del mundo debajo, agrupado por continente y zona.
+* **Vista previa en el mapa**: pasa el ratón por un resultado y una marca parpadea en el sitio, sin cambiar el mapa. Pulsa y MapScout abre su mapa y lo deja marcado.
+* **Elige qué buscar con @**: `@banco`, `@zona`, `@mision`, `@instructor`… limitan la búsqueda a un tipo de cosa.
+* **Coordenadas**: escribe `45 67` (o `Elwynn 42 65`) y ve a ese punto.
+* **Perdona las erratas**: *«ventormneta»* encuentra Ventormenta.
+* **Tus misiones**: las misiones de tu registro, dónde hacerlas o dónde entregarlas.
+* **Lo que se mueve**: un PNJ que recorre un camino enseña ese camino; una mena o una hierba que puede salir en varios sitios los enseña todos; una criatura enseña las zonas donde se encuentra.
+* **Objetos**: dónde cae un objeto y qué lo suelta, lo más cercano primero.
+* **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo.
+* **Ayuda a mejorarse**: si quieres, apunta lo que descubres jugando para que lo envíes (apagado por defecto, ver más abajo).
 
-- **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: misiones disponibles, vendedores, ángeles de la resurrección y más servicios.
-- **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (hacen falta los dos): menas y hierbas. Importa sus datos una vez: `/gathermate` › *Importar* › *GatherMate2Data*.
+---
 
-### Ayudar a mejorar los datos de MapScout
+### ⚙️ Instalación
 
-MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apagado** hasta que lo enciendas, en las opciones (*Compartir datos con MapScout*) o con `/ms contribute on`.
+**Con la aplicación de CurseForge (recomendado):** busca **MapScout** en la aplicación de CurseForge, en World of Warcraft (WoW Forever), y pulsa **Instalar**. La aplicación lo mantiene al día.
 
-Mientras está encendido, MapScout guarda en tu ordenador solo lo que a sus datos todavía les falta, o tienen en un sitio equivocado:
+**A mano:**
 
-- dónde están los PNJ de servicio (banco, casa de subastas, tabernero, maestro de establos, vendedores e intendentes, reparaciones, peluquería, maestro de hermandad, maestro de batalla, transfigurador) y los instructores, con la habilidad que enseñan;
-- los sitios que marcan en el mapa los guardias de las ciudades cuando les preguntas por algo;
-- buzones, entradas de mazmorras y bandas, y cementerios;
-- las misiones que aceptas y entregas: sus textos, objetivos y recompensas, quién las da y a quién se entregan;
-- los objetos que consigues (no el dinero ni los objetos de calidad pobre), de dónde salen y dónde, y dónde derrotáis a los enemigos tú y tu grupo (cuál, su nivel y la misión que lo pide);
-- el idioma de tu juego y un identificador al azar, para no contar dos veces la misma contribución.
+1. Cierra el juego.
+2. Descarga el zip de la página de CurseForge. Trae **dos carpetas**, `MapScout` y `MapScout_Data_Forever`: copia las dos en `World of Warcraft/<tu versión>/Interface/AddOns/`. *(En WoW Forever, `<tu versión>` es la carpeta de Forever, por ejemplo `_forever_`).*
+   * **En Mac**, la carpeta suele estar en `/Aplicaciones/World of Warcraft/`. Si no la encuentras: aplicación de Battle.net → rueda dentada del juego → **Mostrar en el Finder**.
+3. Arranca el juego. En el chat debe salir: `MapScout: v… cargada`.
 
-Nunca guarda el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. Dentro de mazmorras, bandas y campos de batalla no guarda nada salvo por dónde entraste. No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
+> `MapScout_Data_Forever` guarda los datos de MapScout (mazmorras, servicios, instructores…). Solo se carga cuando una búsqueda lo necesita: déjalo activado en la lista de addons.
 
-Para ver exactamente qué se ha guardado, tal y como se enviará: el botón *Ver datos* de las opciones o el enlace de `/ms contribute status`, que además dice cuánto hay guardado de cada tipo y cuánto falta por enviar, con un enlace para compartirlo.
+---
 
-Nada sale de tu ordenador si no lo envías tú. Para parar: `/ms contribute off` (lo guardado se conserva). Para olvidar todo lo guardado: `/ms contribute clear`. Para ver cuánto hay guardado: `/ms contribute status` (ver arriba).
+### 🖱️ Uso
 
-Para enviar lo guardado: `/ms contribute`, el botón *Enviar datos* de las opciones o el enlace del chat al entrar en el juego. Una ventana te enseña lo nuevo y un texto: cópialo y pégalo en el formulario que indica la ventana ([en español](https://forms.gle/SG6tvwH6ovp8QLpD8) o [en inglés](https://forms.gle/LZ7aBC4aH2Yb7Kgj8)), en tu navegador. Después pulsa *Ya lo he enviado*, para no enviar dos veces las mismas ubicaciones.
+Abre el mapa del mundo (tecla **M**). La barra de búsqueda está arriba del mapa, junto al nombre de la zona, con una rueda dentada al lado.
 
-El formulario es de Google Forms: no necesitas cuenta ni iniciar sesión, y solo te pide ese texto. Lo que envías va a una hoja de cálculo que solo ve el autor de MapScout; nada llega a los datos de MapScout hasta que varios jugadores coinciden y se ha revisado.
+| Qué quieres hacer | Windows | Mac |
+|---|---|---|
+| Buscar | Pulsa en la barra y escribe | Igual |
+| Ver dónde está un resultado (el mapa no cambia) | Pasa el ratón por encima | Igual |
+| Ir a un resultado | **Clic** en él | Igual |
+| Ir al primer resultado | **Intro** | **Retorno** |
+| Borrar el texto / salir de la barra | **Esc** (una vez borra, dos sale) | Igual |
+| Opciones | La **rueda dentada** junto a la barra, o `/ms` | Igual |
+| Copiar un texto de una ventana de MapScout | **Ctrl + C** | **⌘ Cmd + C** |
 
-Mientras está encendido, el chat te dice al entrar en el juego cuántos datos nuevos tienes, con un enlace para compartirlos, y avisa cada vez que se guarda algo nuevo. Para no ver esos avisos y seguir contribuyendo: `/ms contribute messages off`, o la casilla de debajo en las opciones.
+#### Cómo leer los resultados
 
-### Informar de un problema
+* **En <zona>**: resultados del mapa que tienes abierto, con la distancia a la que están.
+* **En el resto del mundo**: lo demás, agrupado por continente y zona.
+* Cada resultado lleva un icono, su nombre y, debajo, qué es y dónde está.
+* Al ir a un resultado se abre su mapa y queda un halo dorado en el sitio hasta que cierras el mapa o lo cambias.
 
-¿Algo no funciona como debería? Escribe `/ms bug` en el juego, o pulsa *Informar de un problema* en las opciones de MapScout. Una ventana te enseña un informe: cópialo, abre en tu navegador la página que indica la ventana ([nuevo informe de error](https://github.com/calderon/mapscout/issues/new?template=bug.yml), hace falta una cuenta de GitHub), cuenta qué estabas haciendo y qué esperabas, y pega allí el informe.
+#### Elegir qué buscar: palabras @
 
-El informe lleva la versión de MapScout y la de sus datos, la versión y el idioma del juego, el mapa donde estás, las opciones que has cambiado y los últimos errores de MapScout de esta sesión (también si el juego no enseña los errores de Lua). No lleva el nombre de tu personaje, hermandad ni reino.
+Empieza con `@` y una palabra para buscar solo un tipo de cosa. Puedes seguir escribiendo detrás: `@banco forjaz`, `@instructor mago`. Las palabras funcionan en español y en inglés.
 
-### Para desarrolladores
+| Buscar | Ejemplos |
+|---|---|
+| Lugares | `@lugar`, `@zona`, `@ciudad`, `@pueblo`, `@subzona`, `@continente` |
+| Mazmorras y bandas | `@instancia`, `@mazmorra`, `@banda` |
+| Viajes | `@vuelo`, `@transporte`, `@barco`, `@zepelin`, `@tranvia` |
+| Servicios | `@servicio`, `@banco`, `@subasta`, `@posada`, `@buzon`, `@reparar`, `@establo`, `@vendedor`, `@peluqueria`… |
+| Instructores | `@instructor`, `@clase`, `@profesion`, `@equitacion`, `@arma`, `@mago`, `@alquimia`… |
+| Misiones | `@mision`, `@disponible` |
+| Otros | `@angel`, `@criatura`, `@objeto`, `@mena`, `@hierba` |
 
-Cualquier addon puede añadir sus propios resultados y acciones a MapScout con `MapScoutAPI`. Cómo está hecho MapScout: [ARCHITECTURE.md](ARCHITECTURE.md) (en inglés).
+No hace falta poner tildes. La página de opciones enseña la palabra principal de cada tipo y, en su tooltip, las demás que funcionan.
 
-### Créditos
+#### Coordenadas
 
-- Entradas de las mazmorras: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal), de **Exehn**, con su permiso. ¡Gracias!
+* `45 67`, `45.2 67.8` o `45,2 67,8`: ese punto en el mapa que tienes abierto.
+* `Elwynn 42 65`: ese punto en la zona que nombras.
+
+#### Opciones
+
+En **Qué buscar**, desmarca lo que no te interese (un tipo suelto o un grupo entero): no saldrá en los resultados, y un grupo entero ni siquiera se carga. **Valores por defecto** lo vuelve a encender todo. Algunos grupos tienen opciones propias, como qué misiones disponibles enseñar.
+
+---
+
+### ⌨️ Comandos
+
+Casi todo se hace desde el mapa. `/mapscout` funciona igual que `/ms`.
+
+| Comando | Resultado |
+|---|---|
+| `/ms` | Abrir las opciones. |
+| `/ms help` | Lista de comandos. |
+| `/ms version` | Ver la versión instalada. |
+| `/ms bug` | Informar de un problema (ver *Contacto y errores*). |
+| `/ms contribute` | Enviar los datos guardados (ver *Ayudar a mejorar los datos de MapScout*). |
+| `/ms contribute on` / `off` | Empezar o dejar de guardar datos. |
+| `/ms contribute status` | Cuánto hay guardado y cuánto falta por enviar. |
+| `/ms contribute clear` | Olvidar todo lo guardado. |
+| `/ms contribute messages on` / `off` | Ver u ocultar la línea del chat cada vez que se guarda algo. |
+| `/ms contribute reminder on` / `off` | Encender o apagar el recordatorio de enviar lo guardado. |
+| `/ms diag` | Versión del juego y estado de MapScout (para informar de errores). |
+
+---
+
+### 🤝 Sinergias
+
+MapScout funciona solo, y mejora con estos addons. Si están instalados, MapScout los usa por sí mismo:
+
+* **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: misiones que puedes coger ya (`@disponible`), vendedores, intendentes, ángeles de la resurrección y más servicios.
+* **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (hacen falta los dos): menas y hierbas, aunque no tengas la profesión. Importa sus datos una vez: `/gathermate` › *Importar* › *GatherMate2Data*.
+* **[Bridge](https://www.curseforge.com/wow/addons/bridge)** (del mismo autor, para hacer rutas de paradas en el mapa): MapScout encuentra el sitio y Bridge te lleva. Búscalo, pulsa el resultado y haz **Alt + clic** (**⌥ Opción + clic** en Mac) sobre el halo dorado para añadirlo como parada. MapScout no pone chinchetas propias en el mapa, así que no se estorban.
+
+---
+
+### 🗺️ Ayudar a mejorar los datos de MapScout
+
+MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apagado** hasta que lo enciendas, en las opciones (*Compartir datos con MapScout*) o con `/ms contribute on`. La primera vez que entras, una ventana te pregunta si quieres ayudar; *Ahora no* lo deja apagado.
+
+**Qué guarda** (en tu ordenador, y solo lo que a los datos de MapScout todavía les falta, o tienen en un sitio equivocado):
+
+* dónde están los PNJ de servicio (banco, casa de subastas, tabernero, maestro de establos, vendedores e intendentes, reparaciones, peluquería, maestro de hermandad, maestro de batalla, transfigurador) y los instructores, con la habilidad que enseñan;
+* los sitios que marcan en el mapa los guardias de las ciudades cuando les preguntas por algo;
+* buzones, entradas de mazmorras y bandas, y cementerios;
+* las misiones que aceptas y entregas: sus textos, objetivos y recompensas, quién las da y a quién se entregan;
+* los objetos que consigues (no el dinero ni los objetos de calidad pobre), de dónde salen y dónde, y dónde derrotáis a los enemigos tú y tu grupo (cuál, su nivel y la misión que lo pide);
+* el idioma de tu juego y un identificador al azar, para no contar dos veces la misma contribución.
+
+**Qué no guarda nunca**: el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. Dentro de mazmorras, bandas y campos de batalla no guarda nada salvo por dónde entraste. No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
+
+**Ver lo guardado**, tal y como se enviará: el botón *Ver datos* de las opciones o el enlace de `/ms contribute status`.
+
+**Enviarlo**: `/ms contribute`, el botón *Enviar datos* de las opciones o el enlace del chat al entrar en el juego. Una ventana te enseña un texto: cópialo y pégalo en el formulario que indica la ventana ([en español](https://forms.gle/SG6tvwH6ovp8QLpD8) o [en inglés](https://forms.gle/LZ7aBC4aH2Yb7Kgj8)), en tu navegador. Después pulsa *Ya lo he enviado*, para no enviar dos veces lo mismo. Si hay mucho, va por partes: al enviar una aparece la siguiente.
+
+* El formulario es de Google Forms: no necesitas cuenta ni iniciar sesión, y solo te pide ese texto.
+* Lo que envías va a una hoja de cálculo que solo ve el autor de MapScout. Nada llega a los datos de MapScout hasta que varios jugadores coinciden y se ha revisado.
+* **Nada sale de tu ordenador si no lo envías tú.**
+
+**Avisos**: mientras está encendido, el chat te dice al entrar en el juego cuántos datos nuevos tienes, con un enlace para compartirlos, y una línea corta cada vez que se guarda algo nuevo. De vez en cuando (como mucho una vez por hora de juego) te recuerda que envíes lo que tienes. Para ocultar las líneas: `/ms contribute messages off`; para quitar el recordatorio: `/ms contribute reminder off` (los dos también en las opciones).
+
+**Para parar**: `/ms contribute off` (lo guardado se conserva). **Para olvidar todo lo guardado**: `/ms contribute clear`.
+
+---
+
+### 🌍 Idiomas
+
+* **Español**: si el juego está en español (de España o de México).
+* **Inglés**: en cualquier otro idioma.
+
+Las palabras @ en inglés funcionan siempre, esté el juego en el idioma que esté.
+
+---
+
+### 🧩 Para desarrolladores
+
+* **API**: cualquier addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`. Cómo está hecho MapScout: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md) (en inglés).
+* **Diagnóstico**: `/ms diag` enseña la versión del juego, lo que puede hacer este cliente y la memoria de MapScout; `/ms debug` lista las comprobaciones para desarrolladores.
+* **Datos guardados**: `World of Warcraft/<tu versión>/WTF/Account/<CUENTA>/SavedVariables/MapScout.lua` (opciones y contribuciones) y `…/WTF/Account/<CUENTA>/<reino>/<personaje>/SavedVariables/MapScout.lua` (búsquedas recientes, maestros de vuelo conocidos). El juego los escribe al recargar (`/reload`) o al salir.
+* **Licencia**: MapScout y su paquete de datos son *Todos los derechos reservados*: no se puede copiar, modificar ni volver a subir su código ni sus datos sin permiso. Usar la API pública desde tu propio addon es libre y no necesita permiso.
+
+---
+
+### 🐞 Contacto y errores
+
+* **Errores**: escribe `/ms bug` en el juego, o pulsa *Informar de un problema* en las opciones. Una ventana te enseña un informe: cópialo, abre en tu navegador la página que indica la ventana ([nuevo informe de error](https://github.com/calderon/mapscout/issues/new?template=bug.yml), hace falta una cuenta de GitHub), cuenta qué estabas haciendo y qué esperabas, y pega allí el informe.
+  * El informe lleva la versión de MapScout y la de sus datos, la versión y el idioma del juego, el mapa donde estás, las opciones que has cambiado y los últimos errores de MapScout de esta sesión (también si el juego no enseña los errores de Lua). No lleva el nombre de tu personaje, hermandad ni reino.
+* **Ideas y comentarios**: abre una issue en [github.com/calderon/mapscout/issues](https://github.com/calderon/mapscout/issues) o deja un comentario en la página del proyecto en CurseForge.
+
+---
+
+### 🙏 Créditos
+
+* **Nombres, lugares y mapas**: de los datos del propio cliente de WoW Forever. World of Warcraft es una marca de Blizzard Entertainment, Inc.
+* **Entradas de las mazmorras**: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal), de **Exehn**, con su permiso. ¡Gracias!
+* **Servicios, misiones, criaturas y objetos**: recogidos en el juego por el autor de MapScout y por cada jugador que comparte sus datos. ¡Gracias!
+* **Misiones disponibles**: si está instalado, se leen en el juego de [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), del equipo de Questie. Menas y hierbas: de [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). MapScout no copia sus datos.
