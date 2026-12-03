@@ -11,6 +11,7 @@
 --   questitems where items that quests ask for drop, and from what
 --   kills      where creatures are killed
 --   drops      where items drop, and from what
+--   stock      what vendors sell (how many items)
 -- Each group says how many it has and how many are not sent yet, and one line
 -- per record with what will be sent of it (name, what it is, where); a sent
 -- one says so. Opened from the options and the link in /ms contribute status
@@ -27,7 +28,7 @@ local LINK_COLOR = "ff71d5ff" -- as the game's links
 local View = {}
 Contribute.View = View
 
-View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "drops" }
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "drops", "stock" }
 
 -- Which group a kept record is in (kind as in Contribute.KINDS)
 local function groupOf(kind, entry)
@@ -176,6 +177,14 @@ function LINE.drops(e)
 		text = text .. " · " .. where(e.map, e.x, e.y)
 	end
 	return text
+end
+
+function LINE.stock(e)
+	local n = 0
+	for _ in pairs(e.items or {}) do
+		n = n + 1
+	end
+	return ("%s · %s"):format(e.name or "?", n == 1 and L.CONTRIBUTE_STOCK_ONE or L.CONTRIBUTE_STOCK:format(n))
 end
 
 function LINE.kills(e)

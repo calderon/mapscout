@@ -55,7 +55,7 @@ describe("Debug/Harvest.lua", function()
 		})
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
-		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/PackCheck.lua", "Debug/Harvest.lua" }) do
+		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/RecorderStock.lua", "Core/PackCheck.lua", "Debug/Harvest.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		frame:Fire("ADDON_LOADED", "MapScout")

@@ -21,7 +21,7 @@ generator changes, and commit what changed.
 |---|---|---|
 | The Forever client's DB2 tables of one exact build (`BUILD`, now 1.60.1.71139) | CSV exports of [wago.tools](https://wago.tools) (`/db2/{table}/csv?version=…`), the build's own client data. Its `robots.txt` and `/llms.txt` allow these downloads. Kept in `.cache/<build>/` (not committed) | Instance entrances, map positions, names, levels |
 | Hand-written entrances (`manual/entrances.csv`) | Single facts from public sources, at least two that agree, cited per row. Never another addon's list | Entrances the client data does not have |
-| Harvest data (`harvest/*.csv`) | Recorded in the game with `/ms harvest on` (Debug/Harvest.lua, development only), brought in with `datagen.py harvest` | Dungeon entrances (they count as checked); city services: the places city guards mark when asked for them (`directions.csv`), service NPCs talked to (`npcs.csv`, trainers with the skill they teach) and mailboxes opened (`objects.csv`); graveyards: where the game sends the ghost on dying, and spirit healers talked to as a ghost (`graveyards.csv`); quests: offered, accepted and handed in, with their texts, rewards, items given on accepting, givers and enders (`quests.csv`, see `quests.py`; which quests give the items others ask for: `quest_item_sources.csv`, see `questsources.py`); where quest items drop (`quest_item_drops.csv`, see `questitems.py`); where creatures are killed (`creature_kills.csv`, see `creatures.py`); where any item drops (`item_drop_points.csv`, see `drops.py`) |
+| Harvest data (`harvest/*.csv`) | Recorded in the game with `/ms harvest on` (Debug/Harvest.lua, development only), brought in with `datagen.py harvest` | Dungeon entrances (they count as checked); city services: the places city guards mark when asked for them (`directions.csv`), service NPCs talked to (`npcs.csv`, trainers with the skill they teach) and mailboxes opened (`objects.csv`); graveyards: where the game sends the ghost on dying, and spirit healers talked to as a ghost (`graveyards.csv`); quests: offered, accepted and handed in, with their texts, rewards, items given on accepting, givers and enders (`quests.csv`, see `quests.py`; which quests give the items others ask for: `quest_item_sources.csv`, see `questsources.py`); where quest items drop (`quest_item_drops.csv`, see `questitems.py`); where creatures are killed (`creature_kills.csv`, see `creatures.py`); where any item drops (`item_drop_points.csv`, see `drops.py`); what vendors sell (`vendor_items.csv`, see `vendors.py`) |
 
 Never data from other addons' databases, emulator databases or wiki scraping
 (see ARCHITECTURE.md, "Data sources"). wow-completionist-data (CC BY-SA 4.0)
@@ -189,6 +189,18 @@ the quests that asked for it, and its sources, each with its areas and single
 points; next to them the names of the creatures (from their kills, typos
 fixed, else the name a quest item's loot told) and of the objects (the name a
 quest item's loot told). An item with no name is left out.
+
+## Harvesting what vendors sell
+
+With `/ms harvest on`, opening a vendor's window records what it shows
+(Core/RecorderStock.lua): per item, its price in copper, how many one purchase
+gives, whether the vendor has only some in stock (`limited`) and whether it is
+paid with something else than money (`extended`: tokens, marks, without that
+cost). What a vendor shows depends on faction, reputation and the window's
+filter, so it is what was seen, never a full list. `datagen.py harvest` brings
+it into `harvest/vendor_items.csv`, one row per NPC and item, adding up every
+import and keeping the highest price seen (a reputation discount lowers it);
+the vendor's name and place are in `npcs.csv`. Nothing in the pack uses it yet.
 
 ## Outputs
 
