@@ -178,7 +178,7 @@ English @ words always work, whatever the game's language.
 
 * **Names, places and maps**: from the WoW Forever game client's own data. World of Warcraft is a trademark of Blizzard Entertainment, Inc.
 * **Dungeon entrances**: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) by **Exehn**, used with permission. Thank you!
-* **Services, quests, creatures and items**: recorded in the game by MapScout's author and by every player who shares their data. Thank you!
+* **Services, quests, creatures and items**: recorded in the game by the players who share their data. Thank you!
 * **Available quests**: when installed, read in the game from [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), by the Questie team. Mining veins and herbs: from [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). MapScout does not copy their data.
 
 <br>
@@ -364,5 +364,5 @@ Las palabras @ en inglés funcionan siempre, esté el juego en el idioma que est
 
 * **Nombres, lugares y mapas**: de los datos del propio cliente de WoW Forever. World of Warcraft es una marca de Blizzard Entertainment, Inc.
 * **Entradas de las mazmorras**: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal), de **Exehn**, con su permiso. ¡Gracias!
-* **Servicios, misiones, criaturas y objetos**: recogidos en el juego por el autor de MapScout y por cada jugador que comparte sus datos. ¡Gracias!
+* **Servicios, misiones, criaturas y objetos**: recogidos en el juego por los jugadores que comparten sus datos. ¡Gracias!
 * **Misiones disponibles**: si está instalado, se leen en el juego de [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), del equipo de Questie. Menas y hierbas: de [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). MapScout no copia sus datos.
