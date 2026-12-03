@@ -31,6 +31,8 @@
 --     where (Core/RecorderKills.lua)
 --   "drop": any item looted worth noting, what it came from and where
 --     (Core/RecorderLoot.lua)
+--   "stock": what a vendor sells, when its window opens
+--     (Core/RecorderStock.lua)
 -- When an entrance or a death happened but gave no place, record is nil and
 -- why says what there was: entrance { name, kind, instance, age, noPosition },
 -- death { map, continent }.

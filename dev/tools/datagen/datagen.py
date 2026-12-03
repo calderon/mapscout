@@ -33,6 +33,7 @@ import services  # noqa: E402
 import terrain  # noqa: E402
 import trainers  # noqa: E402
 import transport  # noqa: E402
+import vendors  # noqa: E402
 from geo import Maps  # noqa: E402
 from wago import Files, Tables, build_date  # noqa: E402
 
@@ -58,6 +59,7 @@ def import_harvest(path):
     counts["quest_item_drops"] = questitems.import_saved(HARVEST, saved.get("questitems"))
     counts["creature_kills"] = creatures.import_saved(HARVEST, saved.get("kills"))
     counts["item_drop_points"] = drops.import_saved(HARVEST, saved.get("drops"))
+    counts["vendor_items"] = vendors.import_saved(HARVEST, saved.get("stock"))
     for name, (added, updated) in counts.items():
         print("harvest/%s.csv: %d new, %d updated" % (name, added, updated))
     print("Now run the generator again.")

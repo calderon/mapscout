@@ -1,0 +1,45 @@
+"""Tests for what vendors sell (no game, no network)."""
+
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import vendors  # noqa: E402
+
+
+def stock(npc, items):
+    return {npc: {"npc": npc, "name": "Tabernero Farley", "locale": "esES", "items": items}}
+
+
+class Vendors(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.mkdtemp()
+
+    def test_one_row_per_vendor_and_item(self):
+        added = vendors.import_saved(self.folder, stock(295, {
+            4540: {"price": 25, "quantity": 1},
+            159: {"price": 20, "quantity": 1, "limited": True},
+            29434: {"price": 0, "quantity": 1, "extended": True}}))
+        self.assertEqual((3, 0), added)
+        rows = vendors.read(self.folder)
+        self.assertEqual({"npc": "295", "item": "159", "price": "20", "quantity": "1", "limited": "1",
+                          "extended": ""}, rows[(295, 159)])
+        self.assertEqual("1", rows[(295, 29434)]["extended"])
+
+    def test_adds_up_looks_keeping_the_highest_price(self):
+        vendors.import_saved(self.folder, stock(295, {4540: {"price": 24, "quantity": 1}}))
+        self.assertEqual((1, 1), vendors.import_saved(self.folder, stock(295, {
+            4540: {"price": 25, "quantity": 1}, 159: {"price": 20, "quantity": 1}})))
+        self.assertEqual((0, 0), vendors.import_saved(self.folder, stock(295, {4540: {"price": 23, "quantity": 1}})))
+        self.assertEqual("25", vendors.read(self.folder)[(295, 4540)]["price"])
+
+    def test_skips_broken_records(self):
+        self.assertEqual((0, 0), vendors.import_saved(self.folder, {
+            1: "junk", 2: {"npc": 2}, 3: {"npc": 3, "items": {"x": {"price": 1}, 7: "junk"}}}))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -40,6 +40,8 @@
 --        quest was added to it
 --   drops  where items drop, whatever quests ask for: one record per item,
 --        source and place (Recorder.AddDrop, within PackCheck.YARDS.drops)
+--   stock  what vendors sell, by NPC ID: every item any look showed
+--        (Recorder.AddStock); sent again when an item was added
 --   pack the data pack's version the records were last checked against
 --   quiet true when the chat should not say each location saved
 --   noremind  true when the chat should not remind to send
@@ -47,7 +49,7 @@
 --   ask  the answer to the question asked the first time (Core/ContributeAsk.lua)
 -- Only what the data pack lacks is kept (Core/PackCheck.lua): a service, a
 -- mailbox, an entrance or a graveyard the pack has near that place is not;
--- quests are not in the pack yet, so all are kept.
+-- quests and vendors' stock are not in the pack yet, so all are kept.
 -- When the pack changes version, what it has gained is dropped, sent or not.
 -- Each kind holds at most MAX records (vendors apart from the other NPCs,
 -- MAX.vendors); when full, a sent one makes room.
@@ -64,9 +66,10 @@ local PackCheck = ns.PackCheck
 local Contribute = {}
 ns.Contribute = Contribute
 
-Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills", "drops" }
+Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills", "drops",
+	"stock" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
-	quests = 150, questitems = 150, kills = 150, drops = 200 }
+	quests = 150, questitems = 150, kills = 150, drops = 200, stock = 100 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -343,6 +346,20 @@ function keep.drop(record)
 	end
 	Recorder.AddDrop(drops, entry, PackCheck.YARDS.drops)
 	return nil -- kept without a chat line, as kills: one per loot would be too much
+end
+
+-- What a vendor sells: a new item makes it new again (not sent yet). Kept
+-- without a chat line: the vendor's own line ("saved: … (Vendor)") says it.
+function keep.stock(record)
+	local stock = store().stock
+	if not stock[record.npc] and not fits("stock", false) then
+		return nil
+	end
+	local entry, changed = Recorder.AddStock(stock, timeless(record))
+	if changed > 0 then
+		entry.sent = nil
+	end
+	return nil
 end
 
 -- In combat nothing is checked nor kept: the moments wait for the fight to end

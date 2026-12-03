@@ -44,6 +44,12 @@
 --     kill objectives that name it
 --   drop  item  locale  name  source  sourceID  uiMap  x  y
 --     an item looted there, whatever quests ask for: source as in questitem
+--   stock  npc  locale  name  items
+--     what a vendor sells, as far as seen: items space-separated
+--     "item:price:quantity:limited:extended" (price in copper, the highest
+--     seen; limited and extended 1 or empty)
+-- A reader skips the kinds of lines it does not know: a new kind of line
+-- (stock came after 1.0) is not a new format.
 -- What is copied (Export.Wrap) has marks around it, so a cut copy is noticed:
 --   -----BEGIN MAPSCOUT 1 PLAIN-----     the text as it is, or
 --   -----BEGIN MAPSCOUT 1 DEFLATE-----   compressed (Deflate) and in Base64,
@@ -98,6 +104,22 @@ end
 
 local function flag(value)
 	return value and 1 or nil
+end
+
+-- A vendor's items, by item ID: "item:price:quantity:limited:extended"
+local function stockText(items)
+	local ids = {}
+	for id in pairs(items or {}) do
+		ids[#ids + 1] = id
+	end
+	table.sort(ids)
+	local list = {}
+	for i, id in ipairs(ids) do
+		local item = items[id]
+		list[i] = ("%s:%s:%s:%s:%s"):format(field(id), field(item.price), field(item.quantity), field(flag(item.limited)),
+			field(flag(item.extended)))
+	end
+	return table.concat(list, " ")
 end
 
 local function itemsText(items)
@@ -181,6 +203,9 @@ local ROWS = {
 	end },
 	{ "drops", "drop", function(e)
 		return { e.item, e.locale, e.name, e.source, e.sourceID, e.map, e.x, e.y }, 8
+	end },
+	{ "stock", "stock", function(e)
+		return { e.npc, e.locale, e.name, stockText(e.items) }, 4
 	end },
 }
 

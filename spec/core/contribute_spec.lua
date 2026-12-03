@@ -2,6 +2,16 @@
 describe("Core/Contribute.lua", function()
 	local ns, frame, npc, pack, combat, here
 
+	-- A group of the saved view (UI/ContributeView.lua) by name
+	local function viewGroup(name)
+		for _, g in ipairs(ns.Contribute.View.Groups()) do
+			if g.group == name then
+				return g
+			end
+		end
+		return nil
+	end
+
 	-- Every map is a rectangle of the world: 1455 (Ironforge) 1000 x 700 yards,
 	-- 1426 (Dun Morogh) 5000 x 3500 yards around it, both on continent 0
 	local WORLD = { [1455] = { 0, 2000, 1500, 1000, 700 }, [1426] = { 0, 0, 0, 5000, 3500 } }
@@ -69,7 +79,7 @@ describe("Core/Contribute.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "Core/Recorder.lua",
-			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
+			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/RecorderStock.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
 			"UI/ContributeView.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -1322,14 +1332,59 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal(1, n)
 			assert.are.equal(1, counts.drops)
 			assert.matches("\ndrop\t2589\tenUS\tLinen Cloth\tnpc\t40\t1455\t0.5\t0.5$", text)
-			local groups = ns.Contribute.View.Groups()
-			local last = groups[#groups]
-			assert.are.equal("drops", last.group)
-			assert.are.same({ "Linen Cloth · from a creature · 50.0, 50.0" }, last.lines)
+			assert.are.same({ "Linen Cloth · from a creature · 50.0, 50.0" }, viewGroup("drops").lines)
 			-- named after a kept kill of the same creature
 			ns.Contribute.Keep("kill", { npc = 40, name = "Kobold Miner", locale = "enUS", map = 1455, x = 0.1, y = 0.1 })
-			groups = ns.Contribute.View.Groups()
-			assert.are.same({ "Linen Cloth · from Kobold Miner · 50.0, 50.0" }, groups[#groups].lines)
+			assert.are.same({ "Linen Cloth · from Kobold Miner · 50.0, 50.0" }, viewGroup("drops").lines)
+		end)
+	end)
+
+	describe("vendors' stock", function()
+		local function stock(items, name)
+			return { npc = 1247, name = name or "Innkeeper Farley", locale = "enUS", items = items, at = 7 }
+		end
+		local BREAD = { price = 25, quantity = 1 }
+		local WATER = { price = 20, quantity = 1, limited = true }
+
+		it("adds up what each look showed, per vendor, without a chat line", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local before = #ChatLog
+			ns.Contribute.Keep("stock", stock({ [4540] = BREAD }))
+			ns.Contribute.Keep("stock", stock({ [159] = WATER }))
+			local entry = _G.MapScoutDB.contribution.stock[1247]
+			assert.are.same({ [4540] = BREAD, [159] = WATER }, entry.items)
+			assert.is_nil(entry.at)
+			assert.are.equal(before, #ChatLog)
+		end)
+
+		it("is new again when an item was added, and holds at most MAX.stock vendors", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("stock", stock({ [4540] = BREAD }))
+			local entry = _G.MapScoutDB.contribution.stock[1247]
+			entry.sent = true
+			ns.Contribute.Keep("stock", stock({ [4540] = BREAD })) -- nothing new
+			assert.is_true(entry.sent)
+			ns.Contribute.Keep("stock", stock({ [159] = WATER }))
+			assert.is_nil(entry.sent)
+			local saved = ns.Contribute.MAX.stock
+			ns.Contribute.MAX.stock = 1
+			ns.Contribute.Keep("stock", { npc = 5, name = "Other", locale = "enUS", items = { [1] = BREAD } })
+			assert.is_nil(_G.MapScoutDB.contribution.stock[5])
+			ns.Contribute.MAX.stock = saved
+		end)
+
+		it("sends a line of its own, counts it and shows it", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("stock", stock({ [4540] = BREAD, [159] = WATER,
+				[29434] = { price = 0, quantity = 1, extended = true } }))
+			local text, n, counts = ns.Contribute.Export.Collect()
+			assert.are.equal(1, n)
+			assert.are.equal(1, counts.stock)
+			assert.matches("\nstock\t1247\tenUS\tInnkeeper Farley\t159:20:1:1: 4540:25:1:: 29434:0:1::1$", text)
+			assert.are.same({ "Innkeeper Farley · 3 items on sale" }, viewGroup("stock").lines)
 		end)
 	end)
 end)

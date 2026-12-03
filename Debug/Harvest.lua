@@ -27,6 +27,8 @@
 --     (Recorder.AddKill)
 --   * drops: where items drop, one record per item, source and place
 --     (Recorder.AddDrop)
+--   * stock: what vendors sell, by NPC ID, every item any look showed
+--     (Recorder.AddStock)
 
 local _, ns = ...
 
@@ -161,6 +163,20 @@ function keep.drop(record)
 	end
 end
 
+function keep.stock(record)
+	local data = store()
+	data.stock = data.stock or {}
+	local entry, changed, new = Recorder.AddStock(data.stock, record)
+	if changed > 0 then
+		local n = 0
+		for _ in pairs(entry.items) do
+			n = n + 1
+		end
+		ns.Print(("harvest: vendedor «%s» %s (npc %d, %d objetos, %d nuevos o con otro precio)"):format(
+			tostring(record.name), new and "guardado" or "actualizado", record.npc, n, changed))
+	end
+end
+
 function Harvest.Keep(kind, record, why)
 	if keep[kind] then
 		keep[kind](record, why)
@@ -220,10 +236,10 @@ ns.RegisterCommand("harvest", function(args)
 		store().on = on
 	end
 	local data = store()
-	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d botines"):format(
+	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d botines, %d vendedores"):format(
 		data.on and "|cff00ff00ON|r" or "OFF", count(data.entrances), count(data.npcs), count(data.objects),
 		count(data.directions or {}), count(data.graveyards), count(data.quests or {}), count(data.questitems or {}),
-		count(data.kills or {}), count(data.drops or {})))
+		count(data.kills or {}), count(data.drops or {}), count(data.stock or {})))
 end)
 
 ns.RegisterEvent("PLAYER_LOGIN", "Harvest", function()

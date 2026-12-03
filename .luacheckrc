@@ -64,6 +64,8 @@ read_globals = {
 	"GetNumLootItems", "GetLootSlotInfo", "GetLootSlotLink", "GetLootSourceInfo", "UnitIsDead", "C_Item",
 	-- kills (Core/RecorderKills.lua)
 	"UnitCreatureType", "UnitCanAttack", "UnitIsPlayer", "UnitPlayerControlled", "issecretvalue",
+	-- vendor windows (Core/RecorderStock.lua)
+	"C_MerchantFrame", "GetMerchantItemInfo", "GetMerchantItemID", "GetMerchantItemLink", "GetMerchantNumItems",
 	-- Frames and UI
 	"UIParent", "WorldFrame", "WorldMapFrame", "GameTooltip", "MenuUtil", "Settings", "UiMapPoint",
 	"ChatFrame_OpenChat", "DEFAULT_CHAT_FRAME", "EventRegistry", "TomTom", "UISpecialFrames",
