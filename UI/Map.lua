@@ -16,7 +16,7 @@ local Map = {}
 ns.Map = Map
 
 -- fn(what, ...): "attached" (the layer exists), "shown", "hidden",
--- "mapChanged" (mapID), "resized"
+-- "mapChanged" (mapID), "resized", "zoomed" (the canvas scale or size changed)
 local listeners = {}
 
 -- Modules follow the map with this (register at load time: "attached" comes
@@ -72,6 +72,15 @@ function Map.Attach()
 		hooksecurefunc(WorldMapFrame, "OnMapChanged", function()
 			notify("mapChanged", Map.GetMapID())
 		end)
+	end
+
+	-- Zoom: hooks on the map's own methods, as Bridge does (no taint)
+	for _, method in ipairs({ "OnCanvasScaleChanged", "OnCanvasSizeChanged" }) do
+		if type(WorldMapFrame[method]) == "function" then
+			hooksecurefunc(WorldMapFrame, method, function()
+				notify("zoomed")
+			end)
+		end
 	end
 
 	notify("attached")

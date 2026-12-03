@@ -248,6 +248,7 @@ function SearchBar.Create()
 	box:SetScript("OnEscapePressed", function(self)
 		if self:GetText() ~= "" then
 			self:SetText("")
+			ns.Preview.Unpin() -- the clicked result goes with the search
 			SearchBar.Search()
 		else
 			self:ClearFocus()
@@ -262,6 +263,7 @@ function SearchBar.Create()
 	end)
 	if type(box.clearButton) == "table" then
 		box.clearButton:HookScript("OnClick", function()
+			ns.Preview.Unpin()
 			SearchBar.Search()
 		end)
 	end

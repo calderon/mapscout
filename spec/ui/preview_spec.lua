@@ -32,6 +32,8 @@ describe("UI/Preview.lua", function()
 		canvas:SetSize(1000, 600)
 		map.mapID, map.canvasScale = 1455, 2
 		function map:GetMapID() return self.mapID end
+		function map:OnMapChanged() end
+		function map:OnCanvasScaleChanged() end
 		function map:GetCanvas() return canvas end
 		function map:GetCanvasScale() return self.canvasScale end
 		StubGlobals({ WorldMapFrame = map })
@@ -229,6 +231,100 @@ describe("UI/Preview.lua", function()
 		assert.are.equal(1455, map.mapID)
 		map:Hide()
 		assert.is_false(marker():IsShown())
+	end)
+
+	local function named(name)
+		for _, f in ipairs(FakeFrames) do
+			if f.name == name then
+				return f
+			end
+		end
+	end
+
+	it("keeps a clicked place, pulsing a few seconds and then still", function()
+		assert.is_true(ns.Preview.Pin({ mapID = 1455, x = 0.3, y = 0.6 }))
+		local pinned = named("MapScoutPinnedMarker")
+		assert.is_true(pinned:IsShown())
+		assert.is_true(pinned.Pulse:IsPlaying())
+		assert.are.same({ "CENTER", canvas, "TOPLEFT", 600, -720 }, pinned.points[1])
+		RunTimers()
+		assert.is_true(pinned:IsShown())
+		assert.is_false(pinned.Pulse:IsPlaying())
+		assert.are.equal(1455, ns.Preview.pinned.mapID)
+	end)
+
+	it("draws a hovered place over the pinned one; leaving it shows the pinned one", function()
+		ns.Preview.Pin({ mapID = 1455, x = 0.3, y = 0.6 })
+		ns.Preview.Show({ mapID = 1455, x = 0.5, y = 0.5 })
+		local pinned, hovered = named("MapScoutPinnedMarker"), marker()
+		assert.are_not.equal(pinned, hovered)
+		assert.is_true(pinned:IsShown())
+		assert.is_true(hovered:IsShown())
+		assert.is_true(hovered.level > pinned.level)
+		assert.are.equal(0.5, ns.Preview.shown.x) -- the hovered one is on top
+		ns.Preview.Hide()
+		assert.is_false(hovered:IsShown())
+		assert.is_true(pinned:IsShown())
+		assert.are.equal(0.3, ns.Preview.shown.x)
+	end)
+
+	it("doesn't start the pulse over when the map zooms many times in a row", function()
+		ns.Preview.Pin({ mapID = 1455, x = 0.3, y = 0.6 })
+		local pinned = named("MapScoutPinnedMarker")
+		for _ = 1, 5 do
+			map:OnCanvasScaleChanged()
+		end
+		assert.is_true(pinned:IsShown())
+		assert.is_true(pinned.Pulse:IsPlaying())
+		assert.are.equal(1, pinned.Pulse.plays)
+		-- another kind of place: the marker goes, the spots come
+		ns.Preview.Pin({ mapID = 1455, x = 0.1, y = 0.1, spots = { { mapID = 1455, points = { 0.1, 0.1 } } } })
+		assert.is_false(pinned:IsShown())
+		assert.is_true(named("MapScoutPinnedSpots"):IsShown())
+	end)
+
+	it("doesn't draw the pinned place twice when it is hovered", function()
+		local place = { name = "Buzón", mapID = 1455, x = 0.3, y = 0.6 }
+		ns.Preview.Pin(place)
+		RunTimers()
+		ns.Preview.Show({ mapID = 1455, x = 0.5, y = 0.5 }) -- another one
+		assert.is_true(marker():IsShown())
+		assert.is_true(ns.Preview.Show({ name = "Buzón", mapID = 1455, x = 0.3, y = 0.6 })) -- back: the same, built again
+		assert.is_false(marker():IsShown())
+		assert.is_true(named("MapScoutPinnedMarker"):IsShown())
+		assert.are.equal(0.3, ns.Preview.shown.x)
+	end)
+
+	it("replaces the pinned place with the next one, and forgets it on Unpin", function()
+		ns.Preview.Pin({ mapID = 1455, x = 0.3, y = 0.6 })
+		ns.Preview.Pin({ mapID = 1455, x = 0.1, y = 0.1, spots = { { mapID = 1455, points = { 0.1, 0.1, 0.2, 0.2 } } } })
+		assert.is_false(named("MapScoutPinnedMarker"):IsShown())
+		assert.is_true(named("MapScoutPinnedSpots"):IsShown())
+		assert.is_true(ns.Preview.shown.spots)
+		ns.Preview.Unpin()
+		assert.is_false(named("MapScoutPinnedSpots"):IsShown())
+		assert.is_nil(ns.Preview.shown)
+		assert.is_nil(ns.Preview.pinned)
+	end)
+
+	it("draws the pinned place again on another map or zoom, and keeps it while the map is closed", function()
+		ns.Preview.Pin({ mapID = 9001, x = 0.5, y = 0.5 }) -- a sub-map of Forjaz
+		local pinned = named("MapScoutPinnedMarker")
+		map.mapID = 1453
+		map:OnMapChanged()
+		assert.is_false(pinned:IsShown()) -- not on this map
+		assert.is_table(ns.Preview.pinned)
+		map.mapID = 1455
+		map:OnMapChanged()
+		assert.is_true(pinned:IsShown())
+		map.canvasScale = 4
+		map:OnCanvasScaleChanged()
+		assert.are.equal(0.25, pinned.scale) -- still its size on screen
+		assert.are.same({ "CENTER", canvas, "TOPLEFT", 1000, -600 }, pinned.points[1]) -- 0.25*1000*4, 0.25*600*4
+		map:Hide()
+		assert.is_false(pinned:IsShown())
+		map:Show()
+		assert.is_true(pinned:IsShown())
 	end)
 
 	it("fills the tooltip with name, subtitle, place, coordinates and distance", function()

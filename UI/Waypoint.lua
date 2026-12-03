@@ -1,6 +1,7 @@
 -- MapScout: going to a result (click on it, or Enter for the first one).
 --   1. opens its map, if it isn't the open one (for a whole map, isMap, that's all)
---   2. shows the golden halo on the place, until the map closes or changes
+--   2. keeps the place drawn on the map (Preview.Pin), until another result
+--      is clicked or the search is cleared
 --   3. only if the player turns them on (off by default, so nothing clashes
 --      with Bridge's own pins): the game's map pin, tracking it (the on-screen
 --      marker), and a TomTom waypoint (with Bridge loaded and no TomTom,
@@ -121,6 +122,7 @@ function Waypoint.Go(result, text)
 		ns.SearchBar.box:ClearFocus()
 	end
 	if entry.isMap then -- a whole map (a zone, a continent): opening it is all
+		ns.Preview.Unpin()
 		Waypoint.Remember(result.parent or result, text)
 		return true
 	end
@@ -128,7 +130,7 @@ function Waypoint.Go(result, text)
 	if not Waypoint.Set(entry) and options.native then
 		ns.Print(L.WAYPOINT_NOT_POSSIBLE:format(entry.name))
 	end
-	ns.Preview.Show(entry) -- stays until the map closes or changes
+	ns.Preview.Pin(entry) -- stays until another result is clicked
 	Waypoint.Remember(result.parent or result, text) -- a source row: its item
 	return true
 end

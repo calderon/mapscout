@@ -1,4 +1,5 @@
--- MapScout: previewing a place on the map (hovering a result).
+-- MapScout: drawing a place on the map, while hovering a result and after
+-- clicking it.
 -- A pulsing marker on the point, if it falls inside the open map (also from a
 -- sub-map: a Forjaz mailbox shows on the Eastern Kingdoms map), and nothing
 -- else: the map never changes on hover, only on click.
@@ -10,10 +11,15 @@
 -- spotIcon), without the pin.
 -- Something found over areas (a creature) has each area's outline drawn as a
 -- closed golden line, and its single points as dots, without the pin.
+-- Two layers, each with its own frames: the clicked result (pinned) stays on
+-- the map until another one is clicked or the search is cleared, redrawn on
+-- each map it falls in; it pulses for a few seconds, then stays still. The
+-- hovered result is drawn over it, pulsing, and goes away with the mouse.
 -- The marker is MapScout's own frame hung on the map's canvas (as Bridge's
 -- pins), so it follows zoom and panning, and keeps its size on screen.
--- ns.Preview.Show(place) / ns.Preview.Hide() are the only way in: the results
--- list uses them, and so will the API that lets other addons highlight places.
+-- ns.Preview.Show(place) / Hide() (hover) and Pin(place) / Unpin() (click)
+-- are the only way in: the results list uses them, and so will the API that
+-- lets other addons highlight places.
 
 local _, ns = ...
 local L = ns.L
@@ -31,8 +37,18 @@ Preview.ROUTE_THICKNESS = 3 -- route lines, on screen
 Preview.SPOT_SIZE = 16 -- the dots of a result with spots, on screen
 Preview.SPOT_TEXTURE = "Interface\\Cooldown\\star4"
 Preview.SPOT_ICON_SIZE = 14 -- a spot drawn with the result's own icon (spotIcon)
+Preview.PIN_PULSE = 3 -- seconds a clicked result pulses before it stays still
 
-local marker, routeFrame, spotsFrame, areasFrame
+-- The two layers: frames made when first needed (marker, route, spots,
+-- areas), the frame names, whether they pulse, and the place drawn.
+-- The hover layer keeps the frame names it always had.
+local layers = {
+	pin = { names = { marker = "MapScoutPinnedMarker", route = "MapScoutPinnedRoute",
+		spots = "MapScoutPinnedSpots", areas = "MapScoutPinnedAreas" }, above = 0 },
+	hover = { names = { marker = "MapScoutPreviewMarker", route = "MapScoutPreviewRoute",
+		spots = "MapScoutPreviewSpots", areas = "MapScoutPreviewAreas" }, above = 10, pulsing = true },
+}
+local FRAMES = { "marker", "route", "spots", "areas" }
 
 -- Where a point of some map is on the open map (kept here for existing callers)
 Preview.PositionOnMap = function(...)
@@ -43,8 +59,13 @@ local function canvas()
 	return WorldMapFrame and WorldMapFrame.GetCanvas and WorldMapFrame:GetCanvas()
 end
 
-local function createMarker(parent)
-	local frame = CreateFrame("Frame", "MapScoutPreviewMarker", parent)
+-- Over the map's pins; the hover layer over the pinned one
+local function frameLevel(layer, target)
+	return math.min(math.max(target:GetFrameLevel() + 1500, 9000), 9980) + layer.above
+end
+
+local function createMarker(parent, name)
+	local frame = CreateFrame("Frame", name, parent)
 	frame:SetSize(Preview.SIZE, Preview.SIZE)
 	frame:EnableMouse(false) -- the map under it keeps working
 
@@ -99,10 +120,11 @@ function Preview.RouteSegments(route, openMapID)
 	return segments
 end
 
--- The route's own frame on the canvas: its lines are drawn in a frame scaled
--- like the marker, so they keep their thickness on screen
+-- A frame of lines on the canvas (route, outlines; also the spots): its
+-- lines are drawn in a frame scaled like the marker, so they keep their
+-- thickness on screen
 local function createRouteFrame(parent, name)
-	local frame = CreateFrame("Frame", name or "MapScoutPreviewRoute", parent)
+	local frame = CreateFrame("Frame", name, parent)
 	frame:EnableMouse(false)
 	frame.lines = {}
 	local pulse = frame:CreateAnimationGroup()
@@ -114,6 +136,38 @@ local function createRouteFrame(parent, name)
 	frame.Pulse = pulse
 	frame:Hide()
 	return frame
+end
+
+-- The frame `kind` of a layer, made once
+local function layerFrame(layer, kind, target)
+	local frame = layer[kind]
+	if not frame then
+		if kind == "marker" then
+			frame = createMarker(target, layer.names.marker)
+		else
+			frame = createRouteFrame(target, layer.names[kind])
+			if kind == "spots" then
+				frame.dots = {}
+			end
+		end
+		layer[kind] = frame
+	end
+	return frame
+end
+
+-- Shows a layer's frame, pulsing or still as the layer is. A pulse already
+-- playing goes on: drawing again (the map zooms many times in a row after
+-- opening another map) must not start it over.
+local function showFrame(layer, frame)
+	frame:Show()
+	if layer.drawing then
+		layer.drawing[frame] = true
+	end
+	if not layer.pulsing then
+		frame.Pulse:Stop() -- back to full light and size
+	elseif not frame.Pulse:IsPlaying() then
+		frame.Pulse:Play()
+	end
 end
 
 -- Line i of a frame of lines (a dark border under a golden line), made once
@@ -140,16 +194,23 @@ local function canvasScaleOf()
 	return scale
 end
 
--- Draws segments (Preview.RouteSegments) in a frame of lines on the canvas
-local function drawLines(frame, target, segments)
+-- Puts a layer's frame over the whole canvas, scaled so that what it draws
+-- keeps its size on screen. Returns its width and height.
+local function coverCanvas(layer, frame, target)
 	frame:SetParent(target)
 	local scale = canvasScaleOf()
 	local width, height = target:GetWidth() * scale, target:GetHeight() * scale
-	frame:SetScale(1 / scale) -- same thickness on screen at any zoom
+	frame:SetScale(1 / scale) -- same size on screen at any zoom
 	frame:ClearAllPoints()
 	frame:SetPoint("TOPLEFT", target, "TOPLEFT", 0, 0)
 	frame:SetSize(width, height)
-	frame:SetFrameLevel(math.min(math.max(target:GetFrameLevel() + 1500, 9000), 9990))
+	frame:SetFrameLevel(frameLevel(layer, target))
+	return width, height
+end
+
+-- Draws segments (Preview.RouteSegments) in a frame of lines on the canvas
+local function drawLines(layer, frame, target, segments)
+	local width, height = coverCanvas(layer, frame, target)
 	for i, segment in ipairs(segments) do
 		for _, line in ipairs(frameLine(frame, i)) do
 			line:SetStartPoint("TOPLEFT", frame, segment[1] * width, -segment[2] * height)
@@ -162,20 +223,17 @@ local function drawLines(frame, target, segments)
 			line:Hide()
 		end
 	end
-	frame:Show()
-	frame.Pulse:Play()
+	showFrame(layer, frame)
 end
 
--- Draws a route on the canvas. Returns true if some of it is on the open map.
-local function showRoute(target, route, openMapID)
+-- Draws a route (or outlines, kind "areas") on the canvas. Returns true if
+-- some of it is on the open map.
+local function showRoute(layer, target, route, openMapID, kind)
 	local segments = Preview.RouteSegments(route, openMapID)
 	if #segments == 0 then
 		return false
 	end
-	if not routeFrame then
-		routeFrame = createRouteFrame(target)
-	end
-	drawLines(routeFrame, target, segments)
+	drawLines(layer, layerFrame(layer, kind or "route", target), target, segments)
 	return true
 end
 
@@ -200,20 +258,6 @@ function Preview.SplitAreas(areas)
 	return outlines, points
 end
 
--- Draws the outlines of areas on the canvas. Returns true if some of them
--- are on the open map.
-local function showOutlines(target, outlines, openMapID)
-	local segments = Preview.RouteSegments(outlines, openMapID)
-	if #segments == 0 then
-		return false
-	end
-	if not areasFrame then
-		areasFrame = createRouteFrame(target, "MapScoutPreviewAreas")
-	end
-	drawLines(areasFrame, target, segments)
-	return true
-end
-
 -- Where the spots of a result are on the open map: { x, y } (0-1) per spot
 -- that falls inside it
 function Preview.SpotPositions(spots, openMapID)
@@ -230,13 +274,13 @@ function Preview.SpotPositions(spots, openMapID)
 	return list
 end
 
--- Dot i of the spots frame, made once, drawn as the result's own icon or,
+-- Dot i of a spots frame, made once, drawn as the result's own icon or,
 -- without one, a golden star
-local function spotDot(i, icon)
-	local dot = spotsFrame.dots[i]
+local function spotDot(frame, i, icon)
+	local dot = frame.dots[i]
 	if not dot then
-		dot = { spotsFrame:CreateTexture(nil, "ARTWORK") }
-		spotsFrame.dots[i] = dot
+		dot = { frame:CreateTexture(nil, "ARTWORK") }
+		frame.dots[i] = dot
 	end
 	local texture = dot[1]
 	if icon then
@@ -254,111 +298,174 @@ local function spotDot(i, icon)
 end
 
 -- Draws every spot on the canvas. Returns true if some are on the open map.
-local function showSpots(target, spots, openMapID, icon)
+local function showSpots(layer, target, spots, openMapID, icon)
 	local positions = Preview.SpotPositions(spots, openMapID)
 	if #positions == 0 then
 		return false
 	end
-	if not spotsFrame then
-		spotsFrame = createRouteFrame(target, "MapScoutPreviewSpots") -- the same kind of frame: own scale, pulsing
-		spotsFrame.dots = {}
-	end
-	spotsFrame:SetParent(target)
-	local scale = canvasScaleOf()
-	local width, height = target:GetWidth() * scale, target:GetHeight() * scale
-	spotsFrame:SetScale(1 / scale) -- same size on screen at any zoom
-	spotsFrame:ClearAllPoints()
-	spotsFrame:SetPoint("TOPLEFT", target, "TOPLEFT", 0, 0)
-	spotsFrame:SetSize(width, height)
-	spotsFrame:SetFrameLevel(math.min(math.max(target:GetFrameLevel() + 1500, 9000), 9990))
+	local frame = layerFrame(layer, "spots", target)
+	local width, height = coverCanvas(layer, frame, target)
 	for i, position in ipairs(positions) do
-		for _, texture in ipairs(spotDot(i, icon)) do
+		for _, texture in ipairs(spotDot(frame, i, icon)) do
 			texture:ClearAllPoints()
-			texture:SetPoint("CENTER", spotsFrame, "TOPLEFT", position[1] * width, -position[2] * height)
+			texture:SetPoint("CENTER", frame, "TOPLEFT", position[1] * width, -position[2] * height)
 			texture:Show()
 		end
 	end
-	for i = #positions + 1, #spotsFrame.dots do
-		for _, texture in ipairs(spotsFrame.dots[i]) do
+	for i = #positions + 1, #frame.dots do
+		for _, texture in ipairs(frame.dots[i]) do
 			texture:Hide()
 		end
 	end
-	spotsFrame:Show()
-	spotsFrame.Pulse:Play()
+	showFrame(layer, frame)
 	return true
 end
 
--- Shows a place { mapID, x, y } if it is on the open map: its route when it
--- has one, a big soft circle when it roams with no known route, else the
--- marker on the point. Returns true when something is shown.
-function Preview.Show(place)
-	Preview.Hide()
-	local target = canvas()
-	local openMapID = ns.Map.GetMapID()
-	if target and place.areas then
-		local outlines, points = Preview.SplitAreas(place.areas)
-		local drawn = showOutlines(target, outlines, openMapID)
-		drawn = (#points > 0 and showSpots(target, points, openMapID, place.spotIcon)) or drawn
-		if drawn then
-			Preview.shown = { mapID = place.mapID, x = place.x, y = place.y, areas = true }
-			return true
-		end
-		return false -- none on this map: no pin, as if it were only there
-	end
-	if target and place.spots then
-		if showSpots(target, place.spots, openMapID, place.spotIcon) then
-			Preview.shown = { mapID = place.mapID, x = place.x, y = place.y, spots = true }
-			return true
-		end
-		return false -- none on this map: no pin on one of them, as if it were there
-	end
-	if target and place.route and showRoute(target, place.route, openMapID) then
-		Preview.shown = { mapID = place.mapID, x = place.x, y = place.y, route = true }
-		return true
-	end
-	local x, y = Preview.PositionOnMap(place.mapID, place.x, place.y, openMapID)
-	if not (target and x) then
-		return false
-	end
-	if not marker then
-		marker = createMarker(target)
-	end
+-- Draws the marker on a point of the open map
+local function showMarker(layer, target, place, x, y)
+	local marker = layerFrame(layer, "marker", target)
 	marker:SetParent(target)
 	local canvasScale = canvasScaleOf()
 	marker:SetScale(1 / canvasScale) -- same size on screen at any zoom
 	marker:ClearAllPoints()
 	marker:SetPoint("CENTER", target, "TOPLEFT", x * target:GetWidth() * canvasScale,
 		-y * target:GetHeight() * canvasScale)
-	marker:SetFrameLevel(math.min(math.max(target:GetFrameLevel() + 1500, 9000), 9990)) -- over the map's pins
+	marker:SetFrameLevel(frameLevel(layer, target))
 	-- Roaming with no known route: somewhere around here, not on this spot
 	local roams = (place.roams or place.route) and true or false
 	local glowSize = roams and Preview.ROAM_SIZE or Preview.GLOW_SIZE
 	marker.Glow:SetSize(glowSize, glowSize)
 	marker.Pin:SetShown(not roams)
-	marker:Show()
-	marker.Pulse:Play()
-	Preview.shown = { mapID = place.mapID, x = place.x, y = place.y, onMap = { x, y }, roams = roams or nil }
-	return true
+	showFrame(layer, marker)
+	return roams
 end
 
+-- Hides what a layer draws (it keeps its place), but for the frames in keep
+local function clear(layer, keep)
+	for _, kind in ipairs(FRAMES) do
+		local frame = layer[kind]
+		if frame and not (keep and keep[frame]) then
+			frame.Pulse:Stop()
+			frame:Hide()
+		end
+	end
+	if not keep then
+		layer.shown = nil
+	end
+end
+
+-- Draws a place { mapID, x, y } in a layer, if it is on the open map: its
+-- route when it has one, a big soft circle when it roams with no known
+-- route, else the marker on the point. Returns what was drawn (a table), or
+-- nil when it isn't on this map.
+local function draw(layer, place)
+	local target = canvas()
+	if not (target and place) then
+		clear(layer)
+		return nil
+	end
+	layer.drawing = {} -- the frames shown this time; the others are hidden after
+	local openMapID = ns.Map.GetMapID()
+	local shown
+	if place.areas then
+		local outlines, points = Preview.SplitAreas(place.areas)
+		local drawn = showRoute(layer, target, outlines, openMapID, "areas")
+		drawn = (#points > 0 and showSpots(layer, target, points, openMapID, place.spotIcon)) or drawn
+		-- none on this map: no pin, as if it were only there
+		shown = drawn and { mapID = place.mapID, x = place.x, y = place.y, areas = true } or nil
+	elseif place.spots then
+		-- none on this map: no pin on one of them, as if it were there
+		shown = showSpots(layer, target, place.spots, openMapID, place.spotIcon)
+			and { mapID = place.mapID, x = place.x, y = place.y, spots = true } or nil
+	elseif place.route and showRoute(layer, target, place.route, openMapID) then
+		shown = { mapID = place.mapID, x = place.x, y = place.y, route = true }
+	else
+		local x, y = Preview.PositionOnMap(place.mapID, place.x, place.y, openMapID)
+		if x then
+			local roams = showMarker(layer, target, place, x, y)
+			shown = { mapID = place.mapID, x = place.x, y = place.y, onMap = { x, y }, roams = roams or nil }
+		end
+	end
+	clear(layer, layer.drawing)
+	layer.drawing = nil
+	layer.shown = shown
+	return shown
+end
+
+-- What is drawn on top: the hovered place, else the pinned one
+local function update()
+	Preview.shown = layers.hover.shown or layers.pin.shown
+	Preview.pinned = layers.pin.place
+end
+
+-- The same place? (the same entry, or one built again with the same data,
+-- as coordinates are on each search)
+function Preview.SamePlace(a, b)
+	return a ~= nil and b ~= nil and (a == b or (a.name == b.name and a.mapID == b.mapID
+		and a.x == b.x and a.y == b.y))
+end
+
+-- Shows a hovered place over the pinned one, pulsing; the pinned place itself
+-- isn't drawn twice. Returns true when something is shown.
+function Preview.Show(place)
+	if Preview.SamePlace(place, layers.pin.place) then
+		Preview.Hide()
+		return layers.pin.shown ~= nil
+	end
+	layers.hover.place = place
+	draw(layers.hover, place)
+	update()
+	return layers.hover.shown ~= nil
+end
+
+-- Hides the hovered place; the pinned one stays
 function Preview.Hide()
-	if marker then
-		marker.Pulse:Stop()
-		marker:Hide()
+	layers.hover.place = nil
+	clear(layers.hover)
+	update()
+end
+
+-- Keeps a clicked place on the map (instead of the one before): it pulses
+-- for PIN_PULSE seconds, then stays still. Returns true when it is on the
+-- open map.
+function Preview.Pin(place)
+	local layer = layers.pin
+	layer.place, layer.pulsing = place, true
+	local token = {}
+	layer.token = token
+	C_Timer.After(Preview.PIN_PULSE, function()
+		if layer.token == token then
+			layer.pulsing = nil
+			for _, kind in ipairs(FRAMES) do
+				if layer[kind] then
+					layer[kind].Pulse:Stop() -- back to full light and size
+				end
+			end
+		end
+	end)
+	draw(layer, place)
+	update()
+	return layer.shown ~= nil
+end
+
+-- Forgets the clicked place
+function Preview.Unpin()
+	local layer = layers.pin
+	layer.place, layer.pulsing, layer.token = nil, nil, nil
+	clear(layer)
+	update()
+end
+
+-- Draws both layers again for the open map (another map, another zoom)
+function Preview.Redraw()
+	for _, layer in pairs(layers) do
+		if layer.place then
+			draw(layer, layer.place)
+		else
+			clear(layer)
+		end
 	end
-	if routeFrame then
-		routeFrame.Pulse:Stop()
-		routeFrame:Hide()
-	end
-	if spotsFrame then
-		spotsFrame.Pulse:Stop()
-		spotsFrame:Hide()
-	end
-	if areasFrame then
-		areasFrame.Pulse:Stop()
-		areasFrame:Hide()
-	end
-	Preview.shown = nil
+	update()
 end
 
 -- The tooltip of a result: name, subtitle, place and coordinates, distance.
@@ -392,8 +499,17 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 	end
 end
 
+-- The map closes: nothing is drawn, the pinned place is kept for next time.
+-- Another map or zoom: the pinned place is drawn again where it falls.
 ns.Map.Listen(function(what)
-	if what == "hidden" or what == "mapChanged" then
+	if what == "hidden" then
 		Preview.Hide()
+		clear(layers.pin)
+		update()
+	elseif what == "mapChanged" then
+		Preview.Hide()
+		Preview.Redraw()
+	elseif what == "zoomed" then
+		Preview.Redraw()
 	end
 end)
