@@ -97,6 +97,7 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 829:npc:504:1436:489:200,829,esES,Pañuelo de cuero rojo,153,npc,504,Trampero Defias,1436,0.4891,0.2004
 829:npc:504:1436:498:174,829,esES,Pañuelo de cuero rojo,153,npc,504,Trampera Defias,1436,0.4985,0.174
 829:npc:504:1436:499:187,829,esES,Pañuelo de cuero rojo,153,npc,504,Trampero Defias,1436,0.4997,0.1873
+841:object:290:1436:493:192,841,esES,Reloj de bolsillo de Cejade,64,object,290,,1436,0.4936,0.1923
 1019:npc:116:1429:682:771,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandida Defias,1429,0.6821,0.7716
 1019:npc:116:1429:700:782,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandida Defias,1429,0.7,0.7824
 1019:npc:116:1429:705:764,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandido Defias,1429,0.7056,0.7648
@@ -142,6 +143,14 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 2589:npc:248474:1429:614:487,2589,esES,Paño de lino,1921,npc,248474,Geoescultora Yip,1429,0.6145,0.4876
 2589:object:106318:1429:649:563,2589,esES,Paño de lino,1921,object,106318,,1429,0.6494,0.5634
 2589:object:106318:1429:683:448,2589,esES,Paño de lino,1921,object,106318,,1429,0.6836,0.448
+2636:npc:1165:1432:691:631,2636,esES,Ídolo de piedra grabado,297,npc,1165,Geomántico Rompecantos,1432,0.6913,0.6311
+2636:npc:1165:1432:697:595,2636,esES,Ídolo de piedra grabado,297,npc,1165,Geomántico Rompecantos,1432,0.6979,0.5952
+2636:npc:1165:1432:697:627,2636,esES,Ídolo de piedra grabado,297,npc,1165,Geomántico Rompecantos,1432,0.6973,0.6279
+2636:npc:1165:1432:698:588,2636,esES,Ídolo de piedra grabado,297,npc,1165,Geomántico Rompecantos,1432,0.6983,0.5882
+2636:npc:1165:1432:703:625,2636,esES,Ídolo de piedra grabado,297,npc,1165,Geomántico Rompecantos,1432,0.7038,0.625
+2636:npc:1393:1432:682:632,2636,esES,Ídolo de piedra grabado,297,npc,1393,Trogg rabioso,1432,0.6829,0.6321
+2636:npc:1393:1432:693:631,2636,esES,Ídolo de piedra grabado,297,npc,1393,Trogg rabioso,1432,0.6933,0.631
+2636:npc:1393:1432:695:680,2636,esES,Ídolo de piedra grabado,297,npc,1393,Trogg rabioso,1432,0.6953,0.6809
 2998:object:1166:1436:363:546,2998,esES,Una sencilla brújula,399,object,1166,,1436,0.3632,0.5462
 247805:object:561159:1429:666:417,247805,esES,Suministros de encantamiento robados,91725,object,561159,,1429,0.666,0.4171
 247805:object:561159:1429:678:495,247805,esES,Suministros de encantamiento robados,91725,object,561159,,1429,0.6788,0.4957
@@ -153,6 +162,13 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 247816:object:562114:1429:614:531,247816,esES,Herramientas de minería,91732,object,562114,,1429,0.6143,0.5315
 247816:object:562114:1429:615:501,247816,esES,Herramientas de minería,91732,object,562114,,1429,0.6158,0.5018
 247884:item:247883,247884,esES,Residuo luminoso,91753,item,247883,,,,
+254548:npc:126:1436:433:90,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,126,Correcostas múrloc,1436,0.4339,0.0908
+254548:npc:126:1436:446:77,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,126,Correcostas múrloc,1436,0.4464,0.0775
+254548:npc:126:1436:536:105,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,126,Correcostas múrloc,1436,0.5369,0.1057
+254548:npc:126:1436:537:115,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,126,Correcostas múrloc,1436,0.5372,0.1153
+254548:npc:171:1436:353:198,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,171,Guerrero múrloc,1436,0.3533,0.1983
+254548:npc:171:1436:358:196,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,171,Guerrero múrloc,1436,0.3587,0.1963
+254548:npc:513:1436:375:152,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,513,Redista múrloc,1436,0.3758,0.1522
 255007:npc:36:1436:337:470,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3371,0.4709
 255007:npc:36:1436:346:456,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3468,0.4568
 255007:npc:36:1436:350:469,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3501,0.4693
@@ -172,3 +188,7 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 255010:npc:114:1436:435:352,255010,esES,Giroestabilizador de cosechador,92909,npc,114,Vigilante de la cosecha,1436,0.4352,0.3529
 255010:npc:114:1436:447:369,255010,esES,Giroestabilizador de cosechador,92909,npc,114,Vigilante de la cosecha,1436,0.4478,0.3692
 255010:npc:114:1436:462:342,255010,esES,Giroestabilizador de cosechador,92909,npc,114,Vigilante de la cosecha,1436,0.4622,0.342
+278398:object:665282:1432:685:597,278398,esES,Herramientas de excavación,86613,object,665282,,1432,0.6854,0.597
+278398:object:665282:1432:695:626,278398,esES,Herramientas de excavación,86613,object,665282,,1432,0.6955,0.6266
+278398:object:665282:1432:701:633,278398,esES,Herramientas de excavación,86613,object,665282,,1432,0.7019,0.6337
+278398:object:665282:1432:723:616,278398,esES,Herramientas de excavación,86613,object,665282,,1432,0.7239,0.6168
