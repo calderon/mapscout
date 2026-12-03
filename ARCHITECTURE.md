@@ -128,7 +128,7 @@ OnTextChanged
 - **Normalization once.** Each entry's text is normalized when indexed (lowercase, accents removed, punctuation and apostrophes ignored), never per keystroke.
 - **Narrowing.** If the new query extends the previous one, only the previous candidates are filtered.
 - **No `OnUpdate`.** Live providers are refreshed by events (throttled when bursty) and only while the map is open.
-- **No new frames while typing.** Result rows come from a pool.
+- **No new frames while typing.** Result rows come from a small pool, only as many as fit in view: each line's height is worked out first, and only the lines in view get a row (laid out again on scroll).
 
 ## Data sources
 

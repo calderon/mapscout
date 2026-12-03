@@ -7,7 +7,8 @@
 -- under it, indented, the nearest first (up to MAX_SOURCES, then "... and N
 -- more"); hovering or clicking one shows that source alone.
 -- With text but no results, a short hint. The list has a limited height and
--- scrolls; rows are reused (#35 will only lay out the visible ones).
+-- scrolls. Rows come from a small pool: only the lines in view have a row,
+-- laid out again as the list scrolls, so no frames are created while typing.
 -- Hovering a row previews the place on the map (UI/Preview.lua); clicking
 -- it goes there (UI/Waypoint.lua). A click anywhere else (the map, one of its
 -- pins...) closes the list and leaves the box; clicking the box shows it again.
@@ -29,7 +30,8 @@ Results.DEFAULT_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 Results.MAX_SOURCES = 5 -- source rows under a result
 Results.SOURCE_INDENT = 16
 
-local rows = {} -- reused row frames
+local rows = {} -- the pool of row frames, as many as fit in view
+local tops, heights = {}, {} -- where each line starts in the list, and how tall it is
 Results.lines = {} -- what is shown: { kind = "zone"|"elsewhere"|"group"|"result"|"empty"|"hint", ... }
 
 -- Building the lines ------------------------------------------------------------
@@ -279,10 +281,10 @@ local function createRow(parent, index)
 	return row
 end
 
-local function fillRow(row, line)
+-- Fills a row with a line; its height was worked out before (lineHeight)
+local function fillRow(row, line, height)
 	row.line = line
 	local isResult = line.kind == "result"
-	row:SetHeight(isResult and Results.ROW_HEIGHT or Results.HEADER_HEIGHT)
 	row:EnableMouse(isResult)
 	row.Icon:SetShown(isResult)
 	row.Sub:SetShown(isResult)
@@ -313,13 +315,80 @@ local function fillRow(row, line)
 	local wraps = line.kind == "empty" or line.kind == "hint"
 	row.Name:SetWordWrap(wraps)
 	row.Name:SetText(line.text)
-	if wraps then
-		row.height = math.max(Results.HEADER_HEIGHT, (row.Name:GetStringHeight() or 0) + 6)
-	else
-		row.height = isResult and Results.ROW_HEIGHT or Results.HEADER_HEIGHT
-	end
-	row:SetHeight(row.height)
+	row:SetHeight(height)
 	row:Show()
+end
+
+-- How tall a line is in a list this wide: notes wrap onto more lines when
+-- they don't fit (measured with a hidden text like the row's).
+local function lineHeight(line, inner)
+	if line.kind == "empty" or line.kind == "hint" then
+		local measure = Results.measure
+		measure:SetWidth(inner - 8)
+		measure:SetText(line.text)
+		return math.max(Results.HEADER_HEIGHT, (measure:GetStringHeight() or 0) + 6)
+	end
+	return line.kind == "result" and Results.ROW_HEIGHT or Results.HEADER_HEIGHT
+end
+
+-- Works out where each line goes; returns the height of the whole list
+local function measureLines(lines, inner)
+	local y = 0
+	for i, line in ipairs(lines) do
+		tops[i], heights[i] = y, lineHeight(line, inner)
+		y = y + heights[i]
+	end
+	for i = #lines + 1, #tops do
+		tops[i], heights[i] = nil, nil
+	end
+	return y
+end
+
+-- The tooltip of a row that now shows another line (the list scrolled
+-- under the mouse) follows it
+local function refreshHover(row)
+	if not (GameTooltip.GetOwner and GameTooltip:GetOwner() == row) then
+		return
+	end
+	if row.line and row.line.kind == "result" and row:IsShown() then
+		row:GetScript("OnEnter")(row)
+	else
+		row:GetScript("OnLeave")(row)
+	end
+end
+
+-- Gives a row to each line in view (scrolled down by offset) and hides the
+-- rows left over. Rows are created only the first times, up to what fits.
+function Results.Render(offset)
+	local content = Results.content
+	if not content then
+		return
+	end
+	-- never past the end (the last lines stay in view)
+	offset = math.max(0, math.min(offset or 0, (Results.total or 0) - (Results.viewHeight or 0)))
+	Results.offset = offset
+	local lines, bottom, used = Results.lines, offset + (Results.viewHeight or 0), 0
+	for i = 1, #lines do
+		local top = tops[i]
+		if not top or top >= bottom then
+			break
+		end
+		if top + heights[i] > offset then
+			used = used + 1
+			local row = rows[used] or createRow(content, used)
+			rows[used] = row
+			row:ClearAllPoints()
+			row:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -top)
+			row:SetWidth(Results.inner) -- before filling: wrapping depends on it
+			fillRow(row, lines[i], heights[i])
+			refreshHover(row)
+		end
+	end
+	for i = used + 1, #rows do
+		rows[i]:Hide()
+		rows[i].line = nil
+		refreshHover(rows[i])
+	end
 end
 
 function Results.Create()
@@ -356,6 +425,15 @@ function Results.Create()
 	local content = CreateFrame("Frame", nil, scroll)
 	content:SetSize(1, 1)
 	scroll:SetScrollChild(content)
+	-- measures the notes that wrap (same font as a row's name)
+	local measure = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+	measure:SetWordWrap(true)
+	measure:Hide()
+	Results.measure = measure
+	-- scrolling lays out the lines that come into view
+	scroll:HookScript("OnVerticalScroll", function(_, offset)
+		Results.Render(offset)
+	end)
 	-- The template shows its scroll bar on its own when the range changes:
 	-- put back what the list decided (shown only when it doesn't fit).
 	scroll:HookScript("OnScrollRangeChanged", function()
@@ -403,13 +481,16 @@ function Results.UpdateDistances()
 		return false -- hasn't moved
 	end
 	lastX, lastY = px, py
-	for _, row in ipairs(rows) do
-		local line = row.line
-		if line and line.kind == "result" and line.distance then
-			local entry = line.result.item.entry
-			local yards = ns.EntryDistance(entry)
+	-- every line, also those out of view (they get a row when scrolled to)
+	for _, line in ipairs(Results.lines) do
+		if line.kind == "result" and line.distance then
+			local yards = ns.EntryDistance(line.result.item.entry)
 			line.distance = yards and ns.FormatDistance(yards) or line.distance
-			row.Distance:SetText(line.distance)
+		end
+	end
+	for _, row in ipairs(rows) do
+		if row.line and row.line.distance then
+			row.Distance:SetText(row.line.distance)
 		end
 	end
 	return true
@@ -466,37 +547,22 @@ function Results.Show(lines)
 	local maxHeight = Results.MAX_VISIBLE_ROWS * Results.ROW_HEIGHT
 	local scroll, content = Results.scroll, Results.content
 
-	-- Lays the rows out for a width; notes that wrap make their rows taller,
-	-- so the height is known only after filling them
-	local function layout(inner)
-		local y = 0
-		for i, line in ipairs(lines) do
-			local row = rows[i] or createRow(content, i)
-			rows[i] = row
-			row:ClearAllPoints()
-			row:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -y)
-			row:SetWidth(inner) -- before filling: wrapping depends on it
-			fillRow(row, line)
-			y = y + row.height
-		end
-		return y
-	end
-	local y = layout(width - 8)
+	-- Notes that wrap make their lines taller, so whether the list fits is
+	-- known only after measuring them
+	local y = measureLines(lines, width - 8)
 	Results.overflows = y > maxHeight
 	if Results.overflows then
-		y = layout(width - 8 - SCROLL_BAR_SPACE) -- narrower, room for the scroll bar
+		y = measureLines(lines, width - 8 - SCROLL_BAR_SPACE) -- narrower, room for the scroll bar
 	end
 	local inner = width - 8 - (Results.overflows and SCROLL_BAR_SPACE or 0)
+	Results.inner, Results.viewHeight, Results.total = inner, math.min(y, maxHeight), y
 	scroll:ClearAllPoints()
 	scroll:SetPoint("TOPLEFT", 4, -4)
 	scroll:SetPoint("BOTTOMRIGHT", -4 - (Results.overflows and SCROLL_BAR_SPACE or 0), 4)
-	for i = #lines + 1, #rows do
-		rows[i]:Hide()
-		rows[i].line = nil
-	end
 	content:SetSize(inner, y)
-	frame:SetSize(width, math.min(y, maxHeight) + 8)
+	frame:SetSize(width, Results.viewHeight + 8)
 	scroll:SetVerticalScroll(0)
+	Results.Render(0) -- also when the scroll was already at the top
 	Results.UpdateScrollBar()
 	frame:Show()
 	startDistances(lines)
@@ -542,7 +608,7 @@ function Results.FirstResult()
 	end
 end
 
--- Rows created so far (reused between searches)
+-- Rows created so far (the pool: reused between searches and scrolling)
 function Results.RowCount()
 	return #rows
 end
