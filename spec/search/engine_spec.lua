@@ -346,6 +346,65 @@ describe("Search engine", function()
 		assert.matches('"vent": [%d.]+ ms, 2 candidates, 2 results, typos: yes · typed letter by letter %(4 searches%): [%d.]+ ms, slowest [%d.]+ ms · index: 1 providers, 2 entries, built in',
 			ChatLog[#ChatLog])
 	end)
+
+	describe("did you mean", function()
+		local function suggest(text, opts)
+			local _, stats = search(text, opts)
+			return stats.didYouMean and stats.didYouMean.text
+		end
+
+		it("suggests a close word when nothing is found, even with the first letter wrong", function()
+			provider("p", { entry(1, "Ventormenta"), entry(2, "Posada") })
+			assert.are.same({}, (search("bentormenta")))
+			assert.are.equal("ventormenta", suggest("bentormenta"))
+			assert.are.equal("posada", suggest("posafa")) -- a changed letter, which typos don't take
+			assert.are.equal("posada", suggest("pesafa")) -- two in a word of 5+ letters
+		end)
+
+		it("writes the word as the name has it, with its accents", function()
+			provider("p", { entry(1, "Buzón de Forjaz") })
+			local _, stats = search("bizon")
+			assert.are.equal("buzón", stats.didYouMean.text)
+			assert.are.same({ "buzón" }, stats.didYouMean.words)
+		end)
+
+		it("keeps the words that are right, and the @ words", function()
+			provider("p", { entry(1, "Banco de Forjaz"), entry(2, "Banco de Ventormenta") }, { filter = "things" })
+			assert.are.equal("@things Banco ventormenta", suggest("@things Banco bentormenta"))
+		end)
+
+		it("only suggests what would find something", function()
+			provider("a", { entry(1, "Ventormenta") }, { filter = "aaa" })
+			provider("b", { entry(1, "Forjaz") }, { filter = "bbb" })
+			assert.is_nil(suggest("@bbb bentormenta")) -- the word is in another provider
+			-- each word exists, but not together: the next closest one is tried
+			provider("c", { entry(1, "Gran posada"), entry(2, "Posadas del puerto") })
+			assert.are.equal("posadas puerto", suggest("posadqs puerto"))
+		end)
+
+		it("suggests the closest word first, then the one more things have", function()
+			provider("p", { entry(1, "Banco"), entry(2, "Barco"), entry(3, "Barco de pesca") })
+			assert.are.equal("barco", suggest("barcp"))
+			assert.are.equal("barco", suggest("bauco")) -- banco and barco both one away: barco is in two
+		end)
+
+		it("says nothing when it can't help", function()
+			provider("p", { entry(1, "Ventormenta") })
+			assert.is_nil(suggest("zzzzzz")) -- nothing close
+			assert.is_nil(suggest("vx")) -- too short
+			assert.is_nil(suggest("12345"))
+			local names, stats = search("ventormenta")
+			assert.are.equal(1, #names)
+			assert.is_nil(stats.didYouMean) -- something found: no suggestion
+		end)
+
+		it("gathers the words again when the index changes", function()
+			local p = provider("p", { entry(1, "Ventormenta") })
+			assert.is_nil(suggest("korjaz"))
+			p:SetEntries({ entry(1, "Forjaz") })
+			assert.are.equal("forjaz", suggest("korjaz"))
+		end)
+	end)
 end)
 
 describe("Search engine with the open map", function()

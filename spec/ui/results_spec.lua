@@ -316,6 +316,24 @@ describe("UI/Results.lua", function()
 		assert.is_false(ns.Results.frame:IsShown())
 	end)
 
+	it("suggests a close word when nothing matches; clicking it or Enter searches it", function()
+		assert.are.same({ "empty: No results", "didyoumean: Did you mean «museo»?", "hint: Try @ or coordinates (45 67)" },
+			search("muzeo"))
+		local row
+		for _, f in ipairs(FakeFrames) do
+			if f.type == "Button" and f.index and f:IsShown() and type(rawget(f, "line")) == "table" and f.line.kind == "didyoumean" then
+				row = f
+			end
+		end
+		assert.is_not_nil(row)
+		row:GetScript("OnClick")(row)
+		assert.are.equal("museo", ns.SearchBar.box:GetText())
+		assert.are.equal("result", ns.Results.lines[#ns.Results.lines].kind)
+		search("muzeo")
+		ns.SearchBar.box:GetScript("OnEnterPressed")(ns.SearchBar.box)
+		assert.are.equal("museo", ns.SearchBar.box:GetText())
+	end)
+
 	it("reuses its rows between searches", function()
 		search("buzon")
 		local created = ns.Results.RowCount()
