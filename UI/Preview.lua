@@ -39,10 +39,11 @@ Preview.SPOT_SIZE = 16 -- the dots of a result with spots, on screen
 Preview.SPOT_TEXTURE = "Interface\\Cooldown\\star4"
 Preview.SPOT_ICON_SIZE = 14 -- a spot drawn with the result's own icon (spotIcon)
 -- The glow around a spot with an icon of its own (a vendor's coin): the
--- game's highlighted action button border, hugging the icon (in a button it
--- is ~1.7 times the icon's size)
+-- game's highlighted action button border, golden, behind the icon (over it,
+-- it washed the coin white): only its luminous rim shows around the icon
 Preview.SPOT_MARK_TEXTURE = "Interface\\Buttons\\UI-ActionButton-Border"
-Preview.SPOT_MARK_SIZE = 24
+Preview.SPOT_MARK_SIZE = 28
+Preview.SPOT_MARK_COLOR = { 1, 0.75, 0.1 }
 Preview.PIN_PULSE = 3 -- seconds a clicked result pulses before it stays still
 
 -- The two layers: frames made when first needed (marker, route, spots,
@@ -309,9 +310,10 @@ local function spotDot(frame, i, icon, marked)
 		return { texture }
 	end
 	if not dot[2] then
-		dot[2] = frame:CreateTexture(nil, "OVERLAY")
+		dot[2] = frame:CreateTexture(nil, "BACKGROUND")
 		dot[2]:SetTexture(Preview.SPOT_MARK_TEXTURE)
 		dot[2]:SetBlendMode("ADD")
+		dot[2]:SetVertexColor(unpack(Preview.SPOT_MARK_COLOR))
 		dot[2]:SetSize(Preview.SPOT_MARK_SIZE, Preview.SPOT_MARK_SIZE)
 	end
 	return { dot[2], texture }
