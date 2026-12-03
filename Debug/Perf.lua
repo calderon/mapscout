@@ -1,0 +1,419 @@
+-- MapScout: performance measurement, for development only (#86).
+-- Not in the released zip: its .toc line is inside #@do-not-package@ and the
+-- Debug folder is ignored in .pkgmeta.
+--   /ms debug perf on <name>   start measuring a scenario (idle, map, typing…)
+--   /ms debug perf off         stop, print a summary and keep it
+--   /ms debug perf login       measure the next login (until 30 s after it)
+--   /ms debug perf memory      memory each provider costs (turns them off one by
+--                              one, then back on; a short freeze is normal)
+--   /ms debug perf clear       forget every scenario kept, and old probes' data
+-- Kept in MapScoutDB.perf[<name>] (written to the SavedVariables file on
+-- /reload or logout), so the numbers can be read outside the game.
+--
+-- What it measures, split by map closed / map open:
+--   * each event handler of MapScout (owner and event): calls, total and worst ms
+--   * each provider's SetEntries: calls, entries, total and worst ms
+--   * each search: text, ms, candidates, results and Lua memory it created
+--   * MapScout's memory at the start and the end; every few seconds, the Lua
+--     memory of all addons and, where the
+--     client has the addon profiler, MapScout's and the whole game's CPU time
+--     per frame (the numbers of the game's addon list)
+
+local _, ns = ...
+
+local Perf = {}
+ns.Perf = Perf
+
+Perf.SAMPLE_EVERY = 5 -- seconds
+
+local session, ticker, originalSetEntries
+
+local function state()
+	return ns.Map and ns.Map.IsShown() and "open" or "closed"
+end
+
+local function add(bucket, key, ms, extra)
+	local stats = bucket[key]
+	if not stats then
+		stats = { calls = 0, ms = 0, worst = 0 }
+		bucket[key] = stats
+	end
+	stats.calls = stats.calls + 1
+	stats.ms = stats.ms + ms
+	if ms > stats.worst then
+		stats.worst = ms
+	end
+	if extra then
+		stats.entries = (stats.entries or 0) + extra
+	end
+end
+
+local function part(name)
+	return session[name][state()]
+end
+
+-- The addon profiler (the CPU column of the game's addon list), if any:
+-- every metric it has, by name, for MapScout, all addons and the whole game
+local function profiler()
+	local P = C_AddOnProfiler
+	local metrics = Enum and Enum.AddOnProfilerMetric
+	if not (P and metrics and P.GetAddOnMetric) then
+		return nil
+	end
+	local out = { enabled = P.IsEnabled and P.IsEnabled() or nil, addon = {}, overall = {}, app = {} }
+	for name, metric in pairs(metrics) do
+		local ok, value = pcall(P.GetAddOnMetric, "MapScout", metric)
+		out.addon[name] = ok and value or nil
+		if P.GetOverallMetric then
+			ok, value = pcall(P.GetOverallMetric, metric)
+			out.overall[name] = ok and value or nil
+		end
+		if P.GetApplicationMetric then
+			ok, value = pcall(P.GetApplicationMetric, metric)
+			out.app[name] = ok and value or nil
+		end
+	end
+	return out
+end
+
+local function memory()
+	local update = (C_AddOns and C_AddOns.UpdateAddOnMemoryUsage) or UpdateAddOnMemoryUsage
+	local get = (C_AddOns and C_AddOns.GetAddOnMemoryUsage) or GetAddOnMemoryUsage
+	if update then
+		pcall(update)
+	end
+	local out = { lua = collectgarbage("count") }
+	if get then
+		for _, addon in ipairs({ "MapScout", "MapScout_Data_Forever" }) do
+			local ok, kb = pcall(get, addon)
+			out[addon] = ok and kb or nil
+		end
+	end
+	return out
+end
+
+-- The addon memory (UpdateAddOnMemoryUsage) is read only at the start and the
+-- end: it walks every addon and takes over 50 ms, charged to MapScout. Each
+-- sample keeps the whole Lua memory instead, which costs nothing.
+local function sample()
+	local prof = profiler()
+	session.samples[#session.samples + 1] = {
+		t = math.floor(GetTime() - session.started + 0.5),
+		map = state(),
+		lua = collectgarbage("count"),
+		cpu = prof and prof.addon.RecentAverageTime,
+		all = prof and prof.overall.RecentAverageTime,
+		app = prof and prof.app.RecentAverageTime,
+		peak = prof and prof.addon.PeakTime,
+		over5 = prof and prof.addon.CountTimeOver5Ms,
+	}
+end
+
+local function newSession(name)
+	return {
+		name = name,
+		date = date("%Y-%m-%d %H:%M"),
+		version = ns.VERSION,
+		started = GetTime(),
+		events = { closed = {}, open = {} },
+		entries = { closed = {}, open = {} },
+		searches = { closed = {}, open = {} },
+		list = {}, -- each search
+		samples = {},
+	}
+end
+
+local function handleClass()
+	for _, record in ipairs(ns.Registry.List()) do
+		local mt = record.handle and getmetatable(record.handle)
+		if mt and type(mt.__index) == "table" and mt.__index.SetEntries then
+			return mt.__index
+		end
+	end
+	return nil
+end
+
+function Perf.Start(name, every)
+	if session then
+		Perf.Stop()
+	end
+	session = newSession(name)
+	session.every = every
+	session.before = { profiler = profiler(), memory = memory() }
+	ns.SetEventProbe(function(owner, event, ms)
+		add(part("events"), tostring(owner) .. " " .. event, ms)
+	end)
+	local Handle = handleClass()
+	if Handle then
+		originalSetEntries = Handle.SetEntries
+		Handle.SetEntries = function(self, list)
+			local start = debugprofilestop()
+			originalSetEntries(self, list)
+			add(part("entries"), self.record.id, debugprofilestop() - start, type(list) == "table" and #list or 0)
+		end
+		session.handle = Handle
+	end
+	local search = ns.Engine.Search
+	session.search = search
+	ns.Engine.Search = function(query, opts)
+		if opts and opts.noWiden then
+			return search(query, opts) -- inside another search: counted there
+		end
+		local kb = collectgarbage("count")
+		local start = debugprofilestop()
+		local results, stats = search(query, opts)
+		local ms = debugprofilestop() - start
+		local made = collectgarbage("count") - kb
+		add(part("searches"), "bar", ms)
+		if #session.list < 200 then
+			session.list[#session.list + 1] = {
+				text = query and query.raw, ms = ms, kb = made >= 0 and made or nil,
+				candidates = stats and stats.candidates, results = stats and stats.results,
+				narrowed = stats and stats.narrowed or nil, fuzzy = stats and stats.fuzzy or nil,
+			}
+		end
+		return results, stats
+	end
+	sample()
+	ticker = C_Timer.NewTicker(session.every or Perf.SAMPLE_EVERY, sample)
+	ns.Print(("perf: midiendo «%s». Para parar: /ms debug perf off"):format(name))
+end
+
+local function total(bucket)
+	local calls, ms = 0, 0
+	for _, stats in pairs(bucket) do
+		calls, ms = calls + stats.calls, ms + stats.ms
+	end
+	return calls, ms
+end
+
+local function worst(bucket)
+	local key, stats
+	for k, s in pairs(bucket) do
+		if not stats or s.ms > stats.ms then
+			key, stats = k, s
+		end
+	end
+	return key, stats
+end
+
+function Perf.Stop()
+	if not session then
+		ns.Print("perf: no se está midiendo nada")
+		return
+	end
+	ns.SetEventProbe(nil)
+	if ticker then
+		ticker:Cancel()
+		ticker = nil
+	end
+	if session.handle then
+		session.handle.SetEntries = originalSetEntries
+		session.handle, originalSetEntries = nil, nil
+	end
+	if session.search then
+		ns.Engine.Search = session.search
+		session.search = nil
+	end
+	local built, items = ns.Index.Stats()
+	session.index = { built = built, items = items }
+	session.adapters = {}
+	for _, name in ipairs({ "QuestieAdapter", "QuestieServices", "QuestieSpiritHealers", "GatherMateAdapter" }) do
+		local module = ns[name]
+		if module and module.stats then
+			session.adapters[name] = ns.CopyTable(module.stats)
+		end
+	end
+	sample()
+	session.seconds = math.floor(GetTime() - session.started + 0.5)
+	session.started = nil
+	session.after = { profiler = profiler(), memory = memory() }
+	MapScoutDB.perf = MapScoutDB.perf or {}
+	MapScoutDB.perf[session.name] = session
+	ns.Print(("perf: «%s» guardado (%d s). Haz /reload para escribirlo en el archivo."):format(session.name,
+		session.seconds))
+	for _, map in ipairs({ "closed", "open" }) do
+		local calls, ms = total(session.events[map])
+		local key, stats = worst(session.events[map])
+		DEFAULT_CHAT_FRAME:AddMessage(("  mapa %s: %d eventos, %.1f ms%s"):format(map == "open" and "abierto" or "cerrado",
+			calls, ms, key and (" (el que más: %s, %.1f ms)"):format(key, stats.ms) or ""))
+		local scalls, sms = total(session.searches[map])
+		if scalls > 0 then
+			DEFAULT_CHAT_FRAME:AddMessage(("  búsquedas: %d, media %.2f ms, peor %.2f ms"):format(scalls, sms / scalls,
+				session.searches[map].bar.worst))
+		end
+	end
+	local last = session.samples[#session.samples]
+	local kb = session.after.memory.MapScout
+	if last then
+		DEFAULT_CHAT_FRAME:AddMessage(("  memoria: %s KB; CPU por fotograma: %s ms de %s ms del juego"):format(
+			kb and ("%.0f"):format(kb) or "?", last.cpu and ("%.3f"):format(last.cpu) or "?",
+			last.app and ("%.2f"):format(last.app) or "?"))
+	end
+	session = nil
+end
+
+-- Memory each provider costs: turned off one after another (each one's
+-- memory goes away with it), with a full collection before each reading;
+-- what is left at the end is MapScout without providers. Then the ones that
+-- were on are turned on again (their saved choice stays the same).
+local function used()
+	collectgarbage("collect")
+	local update = (C_AddOns and C_AddOns.UpdateAddOnMemoryUsage) or UpdateAddOnMemoryUsage
+	local get = (C_AddOns and C_AddOns.GetAddOnMemoryUsage) or GetAddOnMemoryUsage
+	update()
+	return get("MapScout"), get("MapScout_Data_Forever")
+end
+
+-- Rough size of a table and all it holds, in KB (Lua 5.1, 64 bits: a table
+-- ~56 bytes, 16 per array slot and 40 per key, a string 25 + its length; each
+-- table and string counted once)
+local function pow2(n)
+	local p = 1
+	while p < n do
+		p = p * 2
+	end
+	return n > 0 and p or 0
+end
+
+function Perf.Size(root)
+	local seen, bytes = {}, 0
+	local stack = { root }
+	while #stack > 0 do
+		local t = table.remove(stack)
+		if not seen[t] then
+			seen[t] = true
+			local array, hash = #t, 0
+			for k, v in pairs(t) do
+				if not (type(k) == "number" and k >= 1 and k <= array and k % 1 == 0) then
+					hash = hash + 1
+				end
+				for _, x in ipairs({ k, v }) do
+					if type(x) == "table" and not seen[x] and type(rawget(x, 0)) ~= "userdata" then
+						stack[#stack + 1] = x
+					elseif type(x) == "string" and not seen[x] then
+						seen[x] = true
+						bytes = bytes + 25 + #x
+					end
+				end
+			end
+			bytes = bytes + 56 + 16 * pow2(array) + 40 * pow2(hash)
+		end
+	end
+	return bytes / 1024
+end
+
+-- Adapters let go of their data a frame after their provider is turned off:
+-- each reading waits this long
+Perf.MEMORY_WAIT = 0.5
+
+local function finishMemory(result, on)
+	result.saved = {}
+	for key, value in pairs(MapScoutDB) do
+		if type(value) == "table" and key ~= "perf" then
+			result.saved[key] = Perf.Size(value)
+		end
+	end
+	result.savedChar = type(MapScoutCharDB) == "table" and Perf.Size(MapScoutCharDB) or nil
+	-- with every provider off: what each module of MapScout still holds
+	-- (rough; a table shared by two modules counts in both; the QuestieDB
+	-- adapter points at QuestieDB's own database, which is not ours)
+	result.modules = {}
+	for key, value in pairs(ns) do
+		if type(value) == "table" and type(rawget(value, 0)) ~= "userdata" and key ~= "db" and key ~= "Perf"
+			and key ~= "QuestieAdapter" then
+			result.modules[key] = Perf.Size(value)
+		end
+	end
+	for _, id in ipairs(on) do
+		ns.Registry.SetEnabled(id, true)
+	end
+	MapScoutDB.perf = MapScoutDB.perf or {}
+	MapScoutDB.perf.memory = result
+	local sorted = {}
+	for i, p in ipairs(result.providers) do
+		sorted[i] = p
+	end
+	table.sort(sorted, function(a, b) return a.kb > b.kb end)
+	ns.Print(("perf: memoria %.0f KB; sin proveedores %.0f KB. Los que más:"):format(result.total, result.core))
+	for i = 1, math.min(5, #sorted) do
+		DEFAULT_CHAT_FRAME:AddMessage(("  %s: %.0f KB"):format(sorted[i].id, sorted[i].kb))
+	end
+	ns.Print("perf: guardado. Haz /reload para escribirlo en el archivo.")
+end
+
+function Perf.Memory()
+	if InCombatLockdown() then
+		ns.Print("perf: en combate no")
+		return
+	end
+	local on = {}
+	for _, record in ipairs(ns.Registry.List()) do
+		if record.enabled then
+			on[#on + 1] = record.id
+		end
+	end
+	ns.Print(("perf: midiendo %d proveedores, espera unos segundos…"):format(#on))
+	local result = { date = date("%Y-%m-%d %H:%M"), version = ns.VERSION, providers = {} }
+	local before, pack = used()
+	result.total, result.pack = before, pack
+	local i = 0
+	local function nextOne()
+		i = i + 1
+		local id = on[i]
+		if not id then
+			result.core, result.packLeft = before, pack
+			finishMemory(result, on)
+			return
+		end
+		ns.Registry.SetEnabled(id, false)
+		C_Timer.After(Perf.MEMORY_WAIT, function()
+			local now, packNow = used()
+			result.providers[#result.providers + 1] = { id = id, kb = before - now, pack = pack - packNow }
+			before, pack = now, packNow
+			nextOne()
+		end)
+	end
+	nextOne()
+end
+
+-- The next login: from MapScout's ADDON_LOADED until 30 s after entering the
+-- world, sampled every second
+Perf.LOGIN_FOR = 30
+
+ns.RegisterEvent("ADDON_LOADED", "Perf", function(_, name)
+	if name ~= "MapScout" then
+		return
+	end
+	ns.UnregisterEvent("ADDON_LOADED", "Perf")
+	if not (MapScoutDB and MapScoutDB.perfLogin) then
+		return
+	end
+	MapScoutDB.perfLogin = nil
+	session = nil
+	Perf.Start("login", 1)
+	ns.RegisterEvent("PLAYER_ENTERING_WORLD", "Perf", function()
+		ns.UnregisterEvent("PLAYER_ENTERING_WORLD", "Perf")
+		C_Timer.After(Perf.LOGIN_FOR, Perf.Stop)
+	end)
+end)
+
+ns.RegisterDebug("perf", function(args)
+	local action, rest = ns.ParseCommand(args or "")
+	if action == "on" or action == "start" then
+		Perf.Start(rest ~= "" and rest or "test")
+	elseif action == "off" or action == "stop" then
+		Perf.Stop()
+	elseif action == "login" then
+		MapScoutDB.perfLogin = true
+		ns.Print("perf: se medirá la próxima entrada. Sal del juego y vuelve a entrar (o /reload).")
+	elseif action == "memory" then
+		Perf.Memory()
+	elseif action == "clear" then
+		MapScoutDB.perf, MapScoutDB.perfLogin = nil, nil
+		MapScoutDB.probe = nil -- what old probes of the game left (development only)
+		ns.Print("perf: borradas las mediciones y los sondeos antiguos")
+	else
+		ns.Print("perf: /ms debug perf on <nombre> | off | login | memory | clear")
+	end
+end, "medir memoria y CPU (on <nombre> | off | login | memory | clear)")

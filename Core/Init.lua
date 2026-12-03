@@ -63,13 +63,27 @@ function ns.UnregisterEvent(event, owner)
 	end
 end
 
+-- ns.SetEventProbe(fn): while set, fn(owner, event, ms) is told how long each
+-- handler took (development: /ms debug perf). nil turns it off.
+local probe
+
+function ns.SetEventProbe(fn)
+	probe = fn
+end
+
 local function dispatch(_, event, ...)
 	local list = handlers[event]
 	if not list then
 		return
 	end
 	for i = 1, #list do
-		xpcall(list[i].fn, geterrorhandler(), event, ...)
+		if probe then
+			local start = debugprofilestop()
+			xpcall(list[i].fn, geterrorhandler(), event, ...)
+			probe(list[i].owner, event, debugprofilestop() - start)
+		else
+			xpcall(list[i].fn, geterrorhandler(), event, ...)
+		end
 	end
 end
 eventFrame:SetScript("OnEvent", dispatch)

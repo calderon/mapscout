@@ -89,7 +89,7 @@ local function push()
 			list[#list + 1] = entry
 		end
 	end
-	provider:SetEntries(list)
+	provider:SetEntries(list, { frozen = true })
 end
 
 -- Entries from another source of ours (nil drops them), shown with the pack's

@@ -87,4 +87,25 @@ describe("Core/Util.lua", function()
 		SlashCmdList.MAPSCOUT("debug normalize Grom'gol, Tierras Inhóspitas")
 		assert.matches('"Grom\'gol, Tierras Inhóspitas" is searched as "gromgol tierras inhospitas"', ChatLog[#ChatLog], 1, true)
 	end)
+
+	describe("frame budget", function()
+		local now
+		before_each(function()
+			now = 10
+			_G.GetTime = function() return now end
+		end)
+		after_each(function()
+			_G.GetTime = nil
+		end)
+
+		it("is shared by every step of the same frame and starts again next frame", function()
+			assert.are.equal(ns.FRAME_BUDGET_MS, ns.FrameBudget())
+			ns.SpendFrameBudget(3)
+			assert.are.equal(ns.FRAME_BUDGET_MS - 3, ns.FrameBudget())
+			ns.SpendFrameBudget(ns.FRAME_BUDGET_MS)
+			assert.is_true(ns.FrameBudget() <= 0)
+			now = 10.016
+			assert.are.equal(ns.FRAME_BUDGET_MS, ns.FrameBudget())
+		end)
+	end)
 end)

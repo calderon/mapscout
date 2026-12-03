@@ -239,6 +239,79 @@ describe("Search engine", function()
 			assert.are.equal(2, #names)
 		end)
 
+		it("narrows also when letters are deleted, from an earlier search", function()
+			provider("p", { entry(1, "Ventana"), entry(2, "Ventisca"), entry(3, "Venado"), entry(4, "Puerta") })
+			search("ven")
+			search("ventan")
+			local names, stats = search("venta") -- back: narrowed from "ven", not from all
+			assert.is_true(stats.narrowed)
+			assert.are.equal(3, stats.candidates)
+			assert.are.equal(1, #names)
+			local _, again = search("ventan") -- searched before: only its own matches
+			assert.is_true(again.narrowed)
+			assert.are.equal(1, again.candidates)
+		end)
+
+		it("warms the index in steps, and starts a part again if its entries change", function()
+			local list = {}
+			for i = 1, 120 do
+				list[i] = entry(i, "Sitio " .. i)
+			end
+			local p = provider("p", list)
+			ns.FRAME_BUDGET_MS = 1e9 -- the test machine's clock: never short of time
+			ns.Index.WARM_STEP = 50
+			ns.Index.Warm()
+			assert.are.equal(0, (ns.Index.Stats()))
+			RunTimers()
+			local built, items = ns.Index.Stats()
+			assert.are.equal(1, built)
+			assert.are.equal(120, items)
+			p:SetEntries({ entry(1, "Otro") }) -- map closed: not warmed again by itself
+			assert.are.equal(0, (ns.Index.Stats()))
+			ns.Index.Warm()
+			RunTimers()
+			assert.are.same({ "Otro" }, search("otro"))
+		end)
+
+		it("matches 1 or 2 letters only at a word's start, 3 also inside", function()
+			provider("p", { entry(1, "Ventormenta"), entry(2, "Cueva"), entry(3, "Valle de Elwynn"),
+				entry(4, "Aventura", { keywords = { "Puerto Vela" } }) })
+			assert.are.same({ "Cueva" }, search("cu"))
+			local names = search("v")
+			table.sort(names)
+			assert.are.same({ "Aventura", "Valle de Elwynn", "Ventormenta" }, names) -- Aventura by its keyword
+			local _, stats = search("ve")
+			assert.is_false(stats.narrowed) -- never from a shorter, start-only search
+			names, stats = search("ven")
+			assert.is_false(stats.narrowed)
+			table.sort(names)
+			assert.are.same({ "Aventura", "Ventormenta" }, names) -- inside a word again
+			names, stats = search("vm")
+			assert.are.same({}, names)
+			assert.is_false(stats.fuzzy) -- no typos in short words: the pass is skipped
+		end)
+
+		it("matches keywords through the quick check too, and words in any order", function()
+			provider("p", { entry(1, "Banco", { keywords = { "Oro de Forjaz" } }), entry(2, "Puerta") })
+			assert.are.same({ "Banco" }, search("forj"))
+			assert.are.same({ "Banco" }, search("oro banc"))
+			assert.are.same({}, search("banco puerta"))
+		end)
+
+		it("reuses the candidates while the index is the same, and not after a change", function()
+			local p = provider("p", { entry(1, "Ventana"), entry(2, "Puerta", { category = "door" }) }, {
+				categories = { { id = "door", name = "Doors" } },
+			})
+			assert.are.same({ "Puerta" }, search("puer"))
+			assert.are.same({}, search("venx")) -- not an extension: candidates again, from the kept list
+			assert.are.same({ "Puerta" }, search("puer"))
+			Registry.SetCategoryEnabled("p", "door", false)
+			assert.are.same({}, search("puer"))
+			Registry.SetCategoryEnabled("p", "door", true)
+			p:SetEntries({ entry(1, "Ventana"), entry(3, "Puertas") })
+			assert.are.same({ "Puertas" }, search("puer"))
+		end)
+
 		it("normalizes each entry once, not on every search", function()
 			provider("p", { entry(1, "Cañón"), entry(2, "Árbol") })
 			search("can")

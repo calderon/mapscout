@@ -25,7 +25,6 @@ local Healers = {}
 ns.QuestieSpiritHealers = Healers
 
 Healers.STEP = 400 -- most NPCs checked per frame
-Healers.BUDGET_MS = 8 -- and at most this long per frame
 
 -- The entries of one NPC (one per spawn on a known map) added to into
 function Healers.EntriesFor(npcID, who, into)
@@ -78,15 +77,23 @@ step = function(build)
 		return
 	end
 	local stop = math.min(build.index + Healers.STEP - 1, #build.ids)
+	local budget = ns.FrameBudget() -- shared with the other builds
+	if budget <= 0 then
+		C_Timer.After(0, function()
+			step(build)
+		end)
+		return
+	end
 	local started = debugprofilestop()
 	local i = build.index
 	while i <= stop do
 		Healers.EntriesFor(build.ids[i], build.who, build.entries)
 		i = i + 1
-		if debugprofilestop() - started > Healers.BUDGET_MS then
+		if debugprofilestop() - started > budget then
 			break
 		end
 	end
+	ns.SpendFrameBudget(debugprofilestop() - started)
 	build.index = i
 	if build.index <= #build.ids then
 		C_Timer.After(0, function()

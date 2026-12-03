@@ -290,16 +290,6 @@ function SearchBar.Create()
 	layout()
 end
 
--- Builds the providers' part of the index while the map opens, so the
--- first letter typed doesn't pay for it.
-local function warmIndex()
-	for _, record in ipairs(ns.Registry.List()) do
-		if record.enabled then
-			ns.Index.Items(record.id)
-		end
-	end
-end
-
 -- Something changed in what can be found (a provider turned on or off, new
 -- entries, also when a provider finishes building, a category turned on or
 -- off): the search typed in the bar runs again, after the same short pause,
@@ -317,7 +307,7 @@ ns.Map.Listen(function(what)
 	if what == "attached" then
 		SearchBar.Create()
 	elseif what == "shown" then
-		C_Timer.After(0, warmIndex)
+		ns.Index.Warm() -- in steps, so the first letter typed doesn't pay for it
 		C_Timer.After(0, layout) -- after the map has placed its zone path
 	elseif what == "mapChanged" then
 		if SearchBar.box then
@@ -329,6 +319,7 @@ ns.Map.Listen(function(what)
 			SearchBar.Search()
 		end
 	elseif what == "hidden" then
+		ns.Index.StopWarming() -- the rest when the map opens again, or at the first search
 		if SearchBar.box then
 			SearchBar.box:ClearFocus()
 		end

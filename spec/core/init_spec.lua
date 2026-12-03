@@ -62,6 +62,20 @@ describe("Core/Init.lua", function()
 			assert.matches("boom", ReportedErrors[1])
 		end)
 
+		it("tells the probe how long each handler took, only while it is set", function()
+			local told = {}
+			ns.RegisterEvent("E", "a", function() end)
+			ns.RegisterEvent("E", "bad", function() error("boom") end)
+			ns.SetEventProbe(function(owner, event, ms)
+				told[#told + 1] = { owner, event, type(ms) }
+			end)
+			frame:Fire("E")
+			assert.are.same({ { "a", "E", "number" }, { "bad", "E", "number" } }, told)
+			ns.SetEventProbe(nil)
+			frame:Fire("E")
+			assert.are.equal(2, #told)
+		end)
+
 		it("rejects bad arguments", function()
 			assert.has_error(function() ns.RegisterEvent(nil, "a", function() end) end)
 			assert.has_error(function() ns.RegisterEvent("E", nil, function() end) end)

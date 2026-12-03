@@ -106,6 +106,23 @@ describe("API/Registry.lua", function()
 			assert.are.equal("entries p nil", events[#events])
 		end)
 
+		it("keeps frozen entries themselves, still without the invalid ones", function()
+			load()
+			local provider = MapScoutAPI:RegisterProvider("p", { name = "P" })
+			local early = { entry(9) }
+			provider:SetEntries(early, { frozen = true }) -- before login: kept for later
+			login()
+			assert.are.equal(early[1], Registry.Get("p").entries[1])
+			local list = { entry(1), { id = 2 }, entry(3) }
+			provider:SetEntries(list, { frozen = true })
+			local stored = Registry.Get("p").entries
+			assert.are.equal(2, #stored)
+			assert.are.equal(list[1], stored[1])
+			assert.are.equal(list[3], stored[2])
+			assert.are_not.equal(list, stored)
+			assert.has_error(function() provider:SetEntries(list, true) end)
+		end)
+
 		it("skips invalid entries and reports them once", function()
 			load()
 			login()

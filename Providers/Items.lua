@@ -254,7 +254,7 @@ local function push(force)
 	local key = keyOf(wanted)
 	if force or key ~= wantedKey then
 		wantedKey = key
-		provider:SetEntries(Items.Entries(data, locale, wanted))
+		provider:SetEntries(Items.Entries(data, locale, wanted), { frozen = true })
 	end
 end
 

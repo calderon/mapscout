@@ -4,13 +4,17 @@
 --
 -- Each typed word must match a word of the entry's name or keywords:
 --   exact word > word starts with it > word contains it   (name beats keywords)
+-- A typed word of 1 or 2 letters only matches words that start with it ("v"
+-- finds "Ventormenta", not "Cueva"): almost everything contains a letter, and
+-- the best results start with it anyway.
 -- plus bonuses when the whole name is the text or starts with it, and the
 -- entry's weight. A text that is one of the player's aliases puts its result first.
 -- Typos: only when the normal match finds few results, words of 4+ letters
 -- may have a missing, extra or swapped letter (from 8 letters, up to two, also
 -- a wrong one); the first letter must always be right.
 -- Narrowing: when the text only grows ("ven" -> "vent") and nothing changed in
--- the index, only the previous matches are checked again.
+-- the index, only the previous matches are checked again; the matches of the
+-- last few texts are kept, so deleting letters ("vent" -> "ven") narrows too.
 -- Ties keep a stable order: shorter name, then alphabetical, then key.
 
 local _, ns = ...
@@ -21,6 +25,7 @@ ns.Engine = Engine
 
 Engine.DEFAULT_MAX = 50
 Engine.FUZZY_WHEN_FEWER_THAN = 5 -- typo pass only when the normal one finds fewer
+Engine.SHORT_WORD = 2 -- typed words this long or shorter: only words starting with them
 
 local LEVEL = { exact = 40, prefix = 30, contains = 15 }
 local KEYWORD_PENALTY = 5
@@ -86,7 +91,7 @@ end
 local EXACT, PREFIX, CONTAINS = LEVEL.exact, LEVEL.prefix, LEVEL.contains
 local find = string.find
 
-local function wordLevel(word, words)
+local function wordLevel(word, words, prefixOnly)
 	local best = 0
 	for i = 1, #words do
 		local candidate = words[i]
@@ -97,7 +102,7 @@ local function wordLevel(word, words)
 			local at = find(candidate, word, 1, true)
 			if at == 1 then
 				best = PREFIX
-			elseif at then
+			elseif at and not prefixOnly then
 				best = CONTAINS
 			end
 		end
@@ -152,11 +157,13 @@ local function score(item, query, fuzzy)
 	local total = 0
 	local words = query.words
 	local keywordWords = item.keywordWords
+	local short = Engine.SHORT_WORD
 	for w = 1, #words do
 		local word = words[w]
-		local level = wordLevel(word, item.nameWords)
+		local prefixOnly = #word <= short
+		local level = wordLevel(word, item.nameWords, prefixOnly)
 		if level < EXACT and #keywordWords > 0 then
-			local keywordLevel = wordLevel(word, keywordWords) - KEYWORD_PENALTY
+			local keywordLevel = wordLevel(word, keywordWords, prefixOnly) - KEYWORD_PENALTY
 			if keywordLevel > level then
 				level = keywordLevel
 			end
@@ -184,7 +191,13 @@ end
 
 -- Items of the enabled providers, limited by the query's @ filters, without
 -- the categories the player turned off.
-local function candidates(query)
+-- The list is kept for the next search with the same @ filters until the index
+-- changes (Index.version also goes up when categories are turned on or off):
+-- typing never builds it again, and builds no garbage. Callers must not change it.
+local candidatesCache = {} -- filtersKey -> list (for one Index.version)
+local candidatesVersion
+
+local function buildCandidates(query)
 	local Registry = ns.Registry
 	local wanted -- providerID -> true (whole provider) or { categoryID = true }
 	if #query.filters > 0 then
@@ -214,11 +227,56 @@ local function candidates(query)
 	return items
 end
 
+local filtersKey
+
+local function candidates(query)
+	if candidatesVersion ~= ns.Index.version then
+		candidatesCache, candidatesVersion = {}, ns.Index.version
+	end
+	local key = filtersKey(query)
+	local items = candidatesCache[key]
+	if not items then
+		items = buildCandidates(query)
+		candidatesCache[key] = items
+	end
+	return items
+end
+
 -- Search ---------------------------------------------------------------------
 
-local last -- { text, filters, version, matched } of the previous search
+-- The matches of the last searches with text, newest last:
+-- { text, filters, version, matched }
+local recent = {}
+Engine.RECENT = 20
 
-local function filtersKey(query)
+-- The kept search whose text the new one starts with (the longest), if any.
+-- One with short words (only words starting with them) is used only for the
+-- same text: "ven" may match words that "ve" didn't ("Aventura").
+local function narrowFrom(text, key)
+	local best
+	for i = #recent, 1, -1 do
+		local done = recent[i]
+		if done.version == ns.Index.version and done.filters == key and find(text, done.text, 1, true) == 1
+			and (not done.short or done.text == text) and (not best or #done.text > #best.text) then
+			best = done
+		end
+	end
+	return best
+end
+
+local function remember(text, key, matched, short)
+	for i = #recent, 1, -1 do
+		if recent[i].text == text and recent[i].filters == key then
+			table.remove(recent, i)
+		end
+	end
+	recent[#recent + 1] = { text = text, filters = key, version = ns.Index.version, matched = matched, short = short }
+	if #recent > Engine.RECENT then
+		table.remove(recent, 1)
+	end
+end
+
+function filtersKey(query)
 	local parts = {}
 	for _, filter in ipairs(query.filters) do
 		parts[#parts + 1] = filter.provider .. "." .. tostring(filter.category)
@@ -357,21 +415,21 @@ function Engine.Search(query, opts)
 		if allOff then
 			stats.disabledByText = matches
 			stats.results = 0
-			last = nil
 			return {}, stats
 		end
 	end
 
 	local zoneTop, otherTop = newTop(max), newTop(max)
-	local inZone = {} -- item -> true/false, worked out once per search
+	local inZone = {} -- mapID -> true/false, worked out once per search (few maps, many items)
 	local function topFor(item)
-		if not zoneMapID then
+		local mapID = item.entry.mapID
+		if not (zoneMapID and mapID) then
 			return otherTop
 		end
-		local inside = inZone[item]
+		local inside = inZone[mapID]
 		if inside == nil then
-			inside = ns.IsMapInside(item.entry.mapID, zoneMapID)
-			inZone[item] = inside
+			inside = ns.IsMapInside(mapID, zoneMapID)
+			inZone[mapID] = inside
 		end
 		return inside and zoneTop or otherTop
 	end
@@ -393,31 +451,53 @@ function Engine.Search(query, opts)
 			end
 			stats.candidates = #pool
 		end
-		last = nil
 	else
 		local key = filtersKey(query)
 		local pool
-		if last and last.version == ns.Index.version and last.filters == key
-			and find(query.text, last.text, 1, true) == 1 then
-			pool = last.matched
+		local from = narrowFrom(query.text, key)
+		if from then
+			pool = from.matched
 			stats.narrowed = true
 		else
 			pool = candidates(query)
 		end
 		stats.candidates = #pool
 
+		-- what to look for in each item's haystack: a short word only at a
+		-- word's start (after the space that begins every word there)
+		local needles, short = {}, false
+		for w, word in ipairs(query.words) do
+			if #word <= Engine.SHORT_WORD then
+				needles[w], short = " " .. word, true
+			else
+				needles[w] = word
+			end
+		end
+		local nwords = #needles
 		local matched = {}
 		for i = 1, #pool do
 			local item = pool[i]
-			local points = score(item, query, false)
+			local haystack, inside = item.haystack, true
+			for w = 1, nwords do
+				if not find(haystack, needles[w], 1, true) then
+					inside = false
+					break
+				end
+			end
+			local points = inside and score(item, query, false)
 			if points then
 				matched[#matched + 1] = item
 				top:add(item, points)
 			end
 		end
-		last = { text = query.text, filters = key, version = ns.Index.version, matched = matched }
+		remember(query.text, key, matched, short)
 
-		if #matched < Engine.FUZZY_WHEN_FEWER_THAN then
+		-- typos only in words of 4+ letters: with none, the pass would find nothing
+		local typos = false
+		for _, word in ipairs(query.words) do
+			typos = typos or allowedTypos(word) > 0
+		end
+		if #matched < Engine.FUZZY_WHEN_FEWER_THAN and typos then
 			stats.fuzzy = true
 			closeCache = {}
 			local already = {}
@@ -501,10 +581,19 @@ function Engine.Search(query, opts)
 	return results, stats
 end
 
--- Forgets the previous search (no narrowing on the next one)
+-- Forgets the previous searches (no narrowing on the next one)
 function Engine.Reset()
-	last = nil
+	recent = {}
+	candidatesCache, candidatesVersion = {}, nil
 end
+
+-- Whatever changes the index also lets go of the kept lists at once, so they
+-- never hold entries a provider has dropped (memory) until the next search
+ns.Registry.Listen(function(what)
+	if what == "entries" or what == "toggled" or what == "removed" or what == "categories" then
+		Engine.Reset()
+	end
+end)
 
 -- /ms debug search and bench ----------------------------------------------------
 

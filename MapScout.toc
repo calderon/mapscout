@@ -66,4 +66,5 @@ Options/Categories.lua
 #@do-not-package@
 Debug/Sample.lua
 Debug/Harvest.lua
+Debug/Perf.lua
 #@end-do-not-package@
