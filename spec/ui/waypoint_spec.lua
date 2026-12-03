@@ -36,7 +36,7 @@ describe("UI/Waypoint.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "API/MapScoutAPI.lua", "API/Registry.lua",
-			"Search/Query.lua", "Search/Index.lua", "Search/Engine.lua", "UI/Map.lua", "UI/SearchBar.lua", "UI/Preview.lua",
+			"Search/Query.lua", "Search/Suggest.lua", "Search/Index.lua", "Search/Engine.lua", "UI/Map.lua", "UI/SearchBar.lua", "UI/Preview.lua",
 			"UI/Results.lua", "UI/Waypoint.lua" }) do
 			LoadAddonFile(file, ns)
 		end
