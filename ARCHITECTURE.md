@@ -228,6 +228,12 @@ Measured on Daniel's Mac in Forever (2026-12-03, #86) with every provider on, Qu
 - The search box never closes the map by accident (Esc clears, then loses focus) and keys typed in it never move the character.
 - Destination: `C_Map.SetUserWaypoint` + `C_SuperTrack`, falling back to the parent zone when the map does not allow user waypoints; optional TomTom waypoint.
 - Must work in combat and inside instances with no taint warnings (checked with `/console taintLog 1`).
+- **Taint audit** (#87, 2026-12-03). Code review of every use of Blizzard frames and functions, plus weeks of play by Daniel in Forever with MapScout on (searching and clicking results, then questing, fighting and looting) and other map addons loaded (QuestieDB, GatherMate2, Bridge, DungeonJournal): no action blocked by MapScout since the combat log was dropped (#241). What MapScout does to Blizzard's side:
+  - reads only: `WorldMapFrame:GetMapID`, its canvas, scale, nav bar and the title row's buttons (to place the bar); nothing is written to their fields;
+  - hooks: `HookScript` on the map's `OnShow`/`OnHide`, `hooksecurefunc` on `WorldMapFrame.OnMapChanged`, `SetItemRef` (chat links, where there is no EventRegistry) and `C_GossipInfo.SelectOption`/`SelectOptionByIndex` (the recorder);
+  - calls: `WorldMapFrame:SetMapID` when a result in another map is clicked (the one place where MapScout changes Blizzard's state; it is what any map addon does), `C_Map.SetUserWaypoint`/`C_SuperTrack`, `GameTooltip` on its own frames, `MenuUtil` menus, the Settings panel (only out of combat: `Options/Panel.lua` waits for `PLAYER_REGEN_ENABLED`);
+  - never: secure templates, protected functions, `SetScript` on Blizzard frames, map pins (`AcquirePin`), `COMBAT_LOG_EVENT_UNFILTERED` (Forever blocks it).
+  If a blocked action ever shows up, `/ms bug` lists it (`ADDON_ACTION_BLOCKED`/`FORBIDDEN` for MapScout, from `Core/Errors.lua`); the first suspect is `SetMapID`, and the fix would be not changing the map in combat (setting only the waypoint).
 
 ## Localization
 
