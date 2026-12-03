@@ -229,6 +229,41 @@ describe("UI/Results.lua", function()
 		assert.is_true(ns.Results.frame:IsShown())
 	end)
 
+	it("only gives rows to the lines in view, and reuses them while scrolling", function()
+		local many = {}
+		for i = 1, 200 do
+			many[i] = { id = i, name = "Posada " .. i, mapID = 1455, x = 0.5, y = 0.5 }
+		end
+		MapScoutAPI:RegisterProvider("inns", { name = "Inns" }):SetEntries(many)
+		search("posada")
+		local lines = #ns.Results.lines
+		assert.is_true(lines > 40)
+		local created = ns.Results.RowCount()
+		assert.is_true(created <= ns.Results.MAX_VISIBLE_ROWS + 2, "rows: " .. created)
+		local function shown()
+			local list = {}
+			for _, f in ipairs(FakeFrames) do
+				if f.type == "Button" and f.index and f:IsShown() and rawget(f, "line") then
+					list[#list + 1] = f.line
+				end
+			end
+			return list
+		end
+		assert.are.equal(ns.Results.lines[1], shown()[1]) -- the top: "In Forjaz"
+		-- scrolled to the bottom: the last line has a row, no new frames
+		ns.Results.scroll:Run("OnVerticalScroll", 10000)
+		local last, found = ns.Results.lines[lines], false
+		for _, line in ipairs(shown()) do
+			found = found or line == last
+		end
+		assert.is_true(found)
+		for i = 1, 100 do
+			search(i % 2 == 0 and "posada" or "posada 1")
+			ns.Results.scroll:Run("OnVerticalScroll", i * 37)
+		end
+		assert.are.equal(created, ns.Results.RowCount())
+	end)
+
 	it("shows the scroll bar only when the list doesn't fit", function()
 		local bar = CreateFrame("Slider")
 		ns.Results.scroll.ScrollBar = bar
