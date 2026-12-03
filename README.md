@@ -8,7 +8,7 @@
 
 Any other addon can add its own results and actions to the search through the public API, `MapScoutAPI`.
 
-> MapScout is in development. Bugs and ideas: [GitHub Issues](https://github.com/calderon/mapscout/issues).
+> MapScout is in development. Ideas: [GitHub Issues](https://github.com/calderon/mapscout/issues). Problems: `/ms bug` in the game (see *Reporting a problem*).
 
 ### Works better with
 
@@ -42,6 +42,12 @@ The form is a Google Form: you don't need an account or to sign in, and it asks 
 
 While it is on, the chat says when you log in how many new entries you have, with a link to share them, and says each time something new is saved. To hide those and keep contributing: `/ms contribute messages off`, or the checkbox under it in the options.
 
+### Reporting a problem
+
+Something doesn't work as it should? Type `/ms bug` in the game, or press *Report a problem* in MapScout's options. A window shows a report: copy it, open the page the window shows ([new bug report](https://github.com/calderon/mapscout/issues/new?template=bug.yml), it needs a GitHub account) in your browser, say what you were doing and what you expected, and paste the report there.
+
+The report has MapScout's version and its data's, the game's version and language, the map you are on, the options you changed and the last MapScout errors of this session (also when the game doesn't show Lua errors). It has no names of your character, guild or realm.
+
 ### For developers
 
 Any addon can add its own results and actions to MapScout through `MapScoutAPI`. How MapScout is built: [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -60,7 +66,7 @@ Any addon can add its own results and actions to MapScout through `MapScoutAPI`.
 
 Cualquier otro addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`.
 
-> MapScout está en desarrollo. Errores e ideas: [GitHub Issues](https://github.com/calderon/mapscout/issues).
+> MapScout está en desarrollo. Ideas: [GitHub Issues](https://github.com/calderon/mapscout/issues). Problemas: `/ms bug` en el juego (ver *Informar de un problema*).
 
 ### Funciona mejor con
 
@@ -93,6 +99,12 @@ Para enviar lo guardado: `/ms contribute`, el botón *Compartir lo guardado* de 
 El formulario es de Google Forms: no necesitas cuenta ni iniciar sesión, y solo te pide ese texto. Lo que envías va a una hoja de cálculo que solo ve el autor de MapScout; nada llega a los datos de MapScout hasta que varios jugadores coinciden y se ha revisado.
 
 Mientras está encendido, el chat te dice al entrar en el juego cuántos datos nuevos tienes, con un enlace para compartirlos, y avisa cada vez que se guarda algo nuevo. Para no ver esos avisos y seguir contribuyendo: `/ms contribute messages off`, o la casilla de debajo en las opciones.
+
+### Informar de un problema
+
+¿Algo no funciona como debería? Escribe `/ms bug` en el juego, o pulsa *Informar de un problema* en las opciones de MapScout. Una ventana te enseña un informe: cópialo, abre en tu navegador la página que indica la ventana ([nuevo informe de error](https://github.com/calderon/mapscout/issues/new?template=bug.yml), hace falta una cuenta de GitHub), cuenta qué estabas haciendo y qué esperabas, y pega allí el informe.
+
+El informe lleva la versión de MapScout y la de sus datos, la versión y el idioma del juego, el mapa donde estás, las opciones que has cambiado y los últimos errores de MapScout de esta sesión (también si el juego no enseña los errores de Lua). No lleva el nombre de tu personaje, hermandad ni reino.
 
 ### Para desarrolladores
 

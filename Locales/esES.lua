@@ -313,6 +313,13 @@ L.CONTRIBUTE_KIND_drops_ONE = "1 sitio donde cae un objeto"
 L.CONTRIBUTE_KIND_drops = "%d sitios donde caen objetos"
 L.OPTIONS_CONTRIBUTE_SHARE = "Compartir lo guardado"
 L.COPY_CLOSE = "Cerrar"
+
+-- Informe de problemas (Core/Report.lua)
+L.HELP_BUG = "informar de un problema: un texto para pegar en la página de incidencias de MapScout"
+L.REPORT_TITLE = "Informar de un problema"
+L.REPORT_STEPS = "¿Algo no funciona como debería? Cuéntanoslo y lo arreglamos.\n1. Copia el texto de abajo: haz clic en él y pulsa %s+C. No lleva el nombre de tu personaje, hermandad ni reino.\n2. Abre la página de abajo en tu navegador (hace falta una cuenta de GitHub), cuenta qué estabas haciendo y qué esperabas, y pega el texto en «MapScout report»."
+L.REPORT_ADDRESS = "Página para avisar (cópiala en tu navegador):"
+L.OPTIONS_REPORT = "Informar de un problema"
 L.CONTRIBUTE_SAVED = "guardado: %s (%s)."
 L.CONTRIBUTE_SAVED_PLAIN = "guardado: %s."
 L.CONTRIBUTE_GRAVEYARD = "Cementerio"

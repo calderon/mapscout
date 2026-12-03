@@ -15,6 +15,7 @@
 Locales/enUS.lua
 Locales/esES.lua
 Core/Init.lua
+Core/Errors.lua
 Core/Caps.lua
 Core/Util.lua
 Core/DB.lua
@@ -27,6 +28,7 @@ Core/PackCheck.lua
 Core/Contribute.lua
 Core/ContributeExport.lua
 Core/ContributeAsk.lua
+Core/Report.lua
 API/MapScoutAPI.lua
 API/Registry.lua
 Search/Query.lua
