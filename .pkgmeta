@@ -25,6 +25,7 @@ ignore:
   - .release-please-manifest.json
   - commitlint.config.mjs
   - dev
+  - docs
   - node_modules
   - package.json
   - package-lock.json
