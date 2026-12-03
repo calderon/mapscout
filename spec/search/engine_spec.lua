@@ -385,4 +385,143 @@ describe("Search engine with the open map", function()
 		assert.are.equal("Buzón", plain[1].item.entry.name)
 		assert.are.equal(3, #plain)
 	end)
+
+	describe("nearest first", function()
+		-- the player stands at world (0, 0) of continent 0; a map's x, y are
+		-- world yards x * 1000, y * 1000. 1454 is on another continent.
+		before_each(function()
+			StubGlobals({
+				UnitPosition = function() return 0, 0, 0, 0 end,
+				CreateVector2D = function(x, y) return { x = x, y = y, GetXY = function(v) return v.x, v.y end } end,
+			})
+			_G.C_Map.GetWorldPosFromMapPos = function(mapID, pos)
+				if mapID == 9001 then
+					return nil -- a map the game can't place in the world (inside 1455)
+				end
+				return mapID == 1454 and 1 or 0, CreateVector2D(pos.x * 1000, pos.y * 1000)
+			end
+			_G.C_Map.GetBestMapForUnit = function() return 1455 end
+			_G.C_Map.GetPlayerMapPosition = function() return CreateVector2D(0, 0) end
+		end)
+
+		local function keys(text, list, opts)
+			MapScoutAPI:RegisterProvider("p", { name = "P", filter = "things" }):SetEntries(list)
+			local results, stats = ns.Engine.Search(ns.Query.Parse(text), opts or { zoneMapID = 1455 })
+			local out = {}
+			for i, r in ipairs(results) do
+				out[i] = r.item.entry.id
+			end
+			return out, results, stats
+		end
+
+		it("sorts equally good matches in the open map by distance", function()
+			local out, results = keys("buzon", {
+				{ id = "far", name = "Buzón", mapID = 1455, x = 0.5, y = 0.5 },
+				{ id = "near", name = "Buzón del banco", mapID = 1455, x = 0.1, y = 0.1 },
+				{ id = "mid", name = "Buzón de la plaza", mapID = 1455, x = 0.2, y = 0.2 },
+			})
+			-- "Buzón" is the exact name: it still comes first, however far
+			assert.are.same({ "far", "near", "mid" }, out)
+			assert.are.equal(math.sqrt(2) * 100, results[2].yards)
+		end)
+
+		it("keeps the weight before the distance", function()
+			local out = keys("instructor", {
+				{ id = "near", name = "Instructor", mapID = 1455, x = 0.1, y = 0.1 },
+				{ id = "mine", name = "Instructor", mapID = 1455, x = 0.9, y = 0.9, weight = 1 },
+			})
+			assert.are.same({ "mine", "near" }, out)
+		end)
+
+		it("sorts results of @ words alone by distance too", function()
+			local out = keys("@things", {
+				{ id = "far", name = "A", mapID = 1455, x = 0.9, y = 0.9 },
+				{ id = "near", name = "Bbbbbbb", mapID = 1455, x = 0.1, y = 0.1 },
+			})
+			assert.are.same({ "near", "far" }, out)
+		end)
+
+		it("never puts a typo match above a real one, however close", function()
+			-- with this weight the typo would score above the real match
+			local out, results = keys("posada", {
+				{ id = "real", name = "Posada del Lago", mapID = 1455, x = 0.9, y = 0.9 },
+				{ id = "typo", name = "Posdaa", mapID = 1455, x = 0.1, y = 0.1, weight = 10 },
+			})
+			assert.are.same({ "real", "typo" }, out)
+			assert.is_true(results[2].fuzzy)
+			assert.is_true(results[2].score > results[1].score)
+		end)
+
+		it("uses the nearest spot or area point", function()
+			local out = keys("filon", {
+				{ id = "one", name = "Filón", mapID = 1455, x = 0.05, y = 0.05 },
+				{ id = "spots", name = "Filón", mapID = 1455, x = 0.9, y = 0.9,
+					spots = { { mapID = 1455, points = { 0.9, 0.9, 0.01, 0.01 } } } },
+				{ id = "areas", name = "Filón", mapID = 1455, x = 0.9, y = 0.9,
+					areas = { { mapID = 1455, points = { 0.9, 0.9, 0.02, 0.02, 0.8, 0.8 } } } },
+			})
+			assert.are.same({ "spots", "areas", "one" }, out)
+		end)
+
+		it("puts the results without a distance after the rest, in today's order", function()
+			local out, results = keys("buzon", {
+				{ id = "far", name = "Buzón", mapID = 1455, x = 0.9, y = 0.9 },
+				{ id = "map", name = "Buzón", mapID = 1455, x = 0.05, y = 0.05, isMap = true },
+				{ id = "nowhere", name = "Buzón", mapID = 9001, x = 0.05, y = 0.05 },
+				{ id = "near", name = "Buzón", mapID = 1455, x = 0.1, y = 0.1 },
+			})
+			assert.are.same({ "near", "far", "map", "nowhere" }, out)
+			assert.is_nil(results[3].yards)
+		end)
+
+		it("keeps the order when the distance can't be known at all", function()
+			StubGlobals({ UnitPosition = function() return nil end })
+			_G.C_Map.GetBestMapForUnit = function() return nil end
+			local out = keys("buzon", {
+				{ id = "b", name = "Buzón", mapID = 1455, x = 0.9, y = 0.9 },
+				{ id = "a", name = "Buzón", mapID = 1455, x = 0.1, y = 0.1 },
+			})
+			assert.are.same({ "a", "b" }, out) -- the key, as before
+		end)
+
+		it("keeps the nearest of a tie bigger than the list", function()
+			local list = {}
+			for i = 1, 5 do
+				-- shorter names are farther: the plain cut would keep them
+				list[i] = { id = "t" .. i, name = "Buzón" .. ("x"):rep(i), mapID = 1455, x = 0.1 * (6 - i), y = 0 }
+			end
+			local out = keys("buzon", list, { zoneMapID = 1455, max = 2 })
+			assert.are.same({ "t5", "t4" }, out)
+		end)
+
+		it("never measures more than NEAREST_TIES tied results past the cut", function()
+			local was = ns.Engine.NEAREST_TIES
+			ns.Engine.NEAREST_TIES = 1
+			local list = {}
+			for i = 1, 5 do
+				list[i] = { id = "t" .. i, name = "Buzón" .. ("x"):rep(i), mapID = 1455, x = 0.1 * (6 - i), y = 0 }
+			end
+			local out = keys("buzon", list, { zoneMapID = 1455, max = 2 })
+			ns.Engine.NEAREST_TIES = was
+			assert.are.same({ "t3", "t2" }, out)
+		end)
+
+		it("cuts a typo match first when the list is full", function()
+			local out = keys("posada", {
+				{ id = "real", name = "Posada del Lago", mapID = 1455, x = 0.9, y = 0.9 },
+				{ id = "typo", name = "Posdaa", mapID = 1455, x = 0.1, y = 0.1, weight = 10 },
+			}, { zoneMapID = 1455, max = 1 })
+			assert.are.same({ "real" }, out)
+		end)
+
+		it("leaves Elsewhere as it was", function()
+			local out = keys("buzon", {
+				{ id = "here", name = "Buzón", mapID = 1455, x = 0.5, y = 0.5 },
+				{ id = "zfar", name = "Buzón", mapID = 1453, x = 0.9, y = 0.9 },
+				{ id = "anear", name = "Buzón", mapID = 1453, x = 0.1, y = 0.1 },
+				{ id = "long", name = "Buzón de Ventormenta", mapID = 1453, x = 0.0, y = 0.0 },
+			})
+			assert.are.same({ "here", "anear", "zfar", "long" }, out)
+		end)
+	end)
 end)
