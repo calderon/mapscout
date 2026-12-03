@@ -58,6 +58,10 @@ describe("Options/Categories.lua", function()
 		end
 	end
 
+	local function L_ALSO(words)
+		return ns.L.OPTIONS_WORDS_ALSO:format(words)
+	end
+
 	local function found(text)
 		return #(ns.Engine.Search(ns.Query.Parse(text)))
 	end
@@ -190,6 +194,34 @@ describe("Options/Categories.lua", function()
 			row("Tu clase"):Run("OnClick")
 			assert.is_false(ns.Registry.IsCategoryEnabled("trainers", "class"))
 		end)
+	end)
+
+	it("shows each provider's and category's main @ word in the player's language, the others in its tooltip", function()
+		local spanish = { BANK = { "banco", "banquero", "bancos" }, SERVICES = { "servicio", "servicios" } }
+		local main, others = ns.OptionsCategories.Words(
+			{ filter = "bank", filterAliases = { "banks", "banker", "banco", "banquero", "bancos" } }, spanish)
+		assert.are.equal("banco", main)
+		assert.are.same({ "banquero", "bancos", "bank", "banks", "banker" }, others) -- the player's language first
+		-- in English (or another addon's provider): its filter
+		main, others = ns.OptionsCategories.Words({ filter = "bank", filterAliases = { "banks", "Banker" } }, {})
+		assert.are.equal("bank", main)
+		assert.are.same({ "banks", "banker" }, others)
+		-- without @ words: nothing
+		assert.is_nil((ns.OptionsCategories.Words({}, spanish)))
+	end)
+
+	it("draws the @ word beside the name, and nothing for rows without one", function()
+		MapScoutAPI:RegisterProvider("shops", {
+			name = "Tiendas",
+			filter = "shop",
+			filterAliases = { "shops" },
+			categories = { { id = "armor", name = "Armaduras" } },
+		})
+		assert.are.equal("@shop", row("Tiendas").Word:GetText())
+		assert.are.equal(L_ALSO("@shops"), row("Tiendas").also)
+		assert.are.equal("", row("Armaduras").Word:GetText())
+		assert.is_nil(rawget(row("Armaduras"), "also"))
+		assert.are.equal("", row("Vuelos").Word:GetText())
 	end)
 
 	it("adds providers registered later by themselves", function()

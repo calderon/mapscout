@@ -19,7 +19,7 @@ Strongly recommended: MapScout uses them by itself when installed.
 
 ### Helping improve MapScout's data
 
-MapScout can help improve its own data while you play. It is **off** until you turn it on, in the options (*Help improve MapScout's data*) or with `/ms contribute on`.
+MapScout can help improve its own data while you play. It is **off** until you turn it on, in the options (*Share data with MapScout*) or with `/ms contribute on`.
 
 While it is on, MapScout saves on your computer only what its data is still missing, or has in the wrong place:
 
@@ -32,11 +32,11 @@ While it is on, MapScout saves on your computer only what its data is still miss
 
 It never saves your character's, account's, realm's or guild's name, your chat, nor when you played. Inside dungeons, raids and battlegrounds it saves nothing but where you entered. It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
 
-To see exactly what has been saved, as it will be sent: the *See what you saved* button in the options, or the link in `/ms contribute status`, which also says how much of each kind is saved and how much is not sent yet, with a link to share it.
+To see exactly what has been saved, as it will be sent: the *See data* button in the options, or the link in `/ms contribute status`, which also says how much of each kind is saved and how much is not sent yet, with a link to share it.
 
 Nothing leaves your computer unless you send it yourself. To stop: `/ms contribute off` (what was saved is kept). To forget everything saved: `/ms contribute clear`. To see how much is saved: `/ms contribute status` (see above).
 
-To send what you saved: `/ms contribute`, the *Share what you saved* button in the options, or the link in the chat when you log in. A window shows what is new and a text: copy it and paste it in the form the window shows ([in English](https://forms.gle/LZ7aBC4aH2Yb7Kgj8) or [in Spanish](https://forms.gle/SG6tvwH6ovp8QLpD8)), in your browser. Then press *I sent it*, so the same locations are not sent again.
+To send what you saved: `/ms contribute`, the *Send data* button in the options, or the link in the chat when you log in. A window shows what is new and a text: copy it and paste it in the form the window shows ([in English](https://forms.gle/LZ7aBC4aH2Yb7Kgj8) or [in Spanish](https://forms.gle/SG6tvwH6ovp8QLpD8)), in your browser. Then press *I sent it*, so the same locations are not sent again.
 
 The form is a Google Form: you don't need an account or to sign in, and it asks only for that text. What you send goes to a spreadsheet that only MapScout's author can see; nothing reaches MapScout's data until several players agree on it and it has been reviewed.
 
@@ -77,7 +77,7 @@ Muy recomendados: MapScout los usa solo si están instalados.
 
 ### Ayudar a mejorar los datos de MapScout
 
-MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apagado** hasta que lo enciendas, en las opciones (*Ayudar a mejorar los datos de MapScout*) o con `/ms contribute on`.
+MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apagado** hasta que lo enciendas, en las opciones (*Compartir datos con MapScout*) o con `/ms contribute on`.
 
 Mientras está encendido, MapScout guarda en tu ordenador solo lo que a sus datos todavía les falta, o tienen en un sitio equivocado:
 
@@ -90,11 +90,11 @@ Mientras está encendido, MapScout guarda en tu ordenador solo lo que a sus dato
 
 Nunca guarda el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. Dentro de mazmorras, bandas y campos de batalla no guarda nada salvo por dónde entraste. No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
 
-Para ver exactamente qué se ha guardado, tal y como se enviará: el botón *Ver lo guardado* de las opciones o el enlace de `/ms contribute status`, que además dice cuánto hay guardado de cada tipo y cuánto falta por enviar, con un enlace para compartirlo.
+Para ver exactamente qué se ha guardado, tal y como se enviará: el botón *Ver datos* de las opciones o el enlace de `/ms contribute status`, que además dice cuánto hay guardado de cada tipo y cuánto falta por enviar, con un enlace para compartirlo.
 
 Nada sale de tu ordenador si no lo envías tú. Para parar: `/ms contribute off` (lo guardado se conserva). Para olvidar todo lo guardado: `/ms contribute clear`. Para ver cuánto hay guardado: `/ms contribute status` (ver arriba).
 
-Para enviar lo guardado: `/ms contribute`, el botón *Compartir lo guardado* de las opciones o el enlace del chat al entrar en el juego. Una ventana te enseña lo nuevo y un texto: cópialo y pégalo en el formulario que indica la ventana ([en español](https://forms.gle/SG6tvwH6ovp8QLpD8) o [en inglés](https://forms.gle/LZ7aBC4aH2Yb7Kgj8)), en tu navegador. Después pulsa *Ya lo he enviado*, para no enviar dos veces las mismas ubicaciones.
+Para enviar lo guardado: `/ms contribute`, el botón *Enviar datos* de las opciones o el enlace del chat al entrar en el juego. Una ventana te enseña lo nuevo y un texto: cópialo y pégalo en el formulario que indica la ventana ([en español](https://forms.gle/SG6tvwH6ovp8QLpD8) o [en inglés](https://forms.gle/LZ7aBC4aH2Yb7Kgj8)), en tu navegador. Después pulsa *Ya lo he enviado*, para no enviar dos veces las mismas ubicaciones.
 
 El formulario es de Google Forms: no necesitas cuenta ni iniciar sesión, y solo te pide ese texto. Lo que envías va a una hoja de cálculo que solo ve el autor de MapScout; nada llega a los datos de MapScout hasta que varios jugadores coinciden y se ha revisado.
 
