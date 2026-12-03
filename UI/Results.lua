@@ -609,7 +609,9 @@ end
 -- and leave the box (the text stays; clicking the box shows the list again)
 function Results.ClickedSomewhere()
 	local box = ns.SearchBar.box
-	if Results.frame:IsMouseOver() or (box and box:IsMouseOver()) then
+	local suggestions = ns.Suggestions and ns.Suggestions.frame
+	if Results.frame:IsMouseOver() or (box and box:IsMouseOver())
+		or (suggestions and suggestions:IsShown() and suggestions:IsMouseOver()) then
 		return
 	end
 	Results.Hide()
@@ -769,6 +771,10 @@ end)
 -- A quiet search (nobody used the box: something changed in what can be
 -- found) only refreshes a list already open or a box in use; it never opens it.
 ns.SearchBar.Listen(function(results, query, stats)
+	if stats and stats.waiting then
+		Results.Hide() -- only an @ word being typed: its suggestions, no results
+		return
+	end
 	if stats and stats.quiet and not Results.IsShown() then
 		local box = ns.SearchBar.box
 		if not (box and box:HasFocus()) then

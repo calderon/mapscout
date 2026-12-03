@@ -32,49 +32,9 @@ Categories.WORD_SHADE_OFF = 0.5 -- and on greyed rows, as the game's disabled te
 
 local content, rows = nil, {}
 
--- The @ words of a provider or category: the main one to show and the others.
--- The main one is the first that heads a list of the player's language
--- (ns.W: singular, no accents); in English, or for another addon's
--- provider, its filter. The others: the player's language first, then English.
--- (words: the player's language lists, ns.W by default)
-local localMain, localWord, madeFrom -- sets of those words, made once
+-- The @ words of a provider or category: the main one and the others (see Registry.Words)
 function Categories.Words(spec, words)
-	words = words or ns.W
-	if madeFrom ~= words then
-		localMain, localWord, madeFrom = {}, {}, words
-		for _, list in pairs(words) do
-			for i, word in ipairs(list) do
-				localWord[word:lower()] = true
-				if i == 1 then
-					localMain[word:lower()] = true
-				end
-			end
-		end
-	end
-	local all, seen = {}, {}
-	for _, word in ipairs({ spec.filter or false, unpack(spec.filterAliases or {}) }) do
-		word = type(word) == "string" and word:lower() or ""
-		if word ~= "" and not seen[word] then
-			seen[word] = true
-			all[#all + 1] = word
-		end
-	end
-	local main = all[1]
-	for _, word in ipairs(all) do
-		if localMain[word] then
-			main = word
-			break
-		end
-	end
-	local others = {}
-	for pass = 1, 2 do -- the player's language first
-		for _, word in ipairs(all) do
-			if word ~= main and (localWord[word] == true) == (pass == 1) then
-				others[#others + 1] = word
-			end
-		end
-	end
-	return main, others
+	return ns.Registry.Words(spec, words)
 end
 
 -- "@banco" and "@bancos, @banquero, @bank..." (nil without @ words)

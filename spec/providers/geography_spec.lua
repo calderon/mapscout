@@ -37,7 +37,7 @@ describe("Providers/Geography.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "API/MapScoutAPI.lua", "API/Registry.lua",
-			"Search/Query.lua", "Search/Index.lua", "Search/Engine.lua", "Providers/Geography.lua", "UI/Map.lua",
+			"Search/Query.lua", "Search/Suggest.lua", "Search/Index.lua", "Search/Engine.lua", "Providers/Geography.lua", "UI/Map.lua",
 			"UI/SearchBar.lua", "UI/Preview.lua", "UI/Results.lua", "UI/Waypoint.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -114,9 +114,9 @@ describe("Providers/Geography.lua", function()
 
 	it("groups whole maps under the map above them", function()
 		-- cities under their continent, one group each, not one per city
-		assert.are.same({ "Reinos del Este", "Kalimdor" }, groupsOf("@ciudades"))
+		assert.are.same({ "Reinos del Este", "Kalimdor" }, groupsOf("@ciudades "))
 		-- continents under the world
-		assert.are.same({ "Azeroth" }, groupsOf("@continentes"))
+		assert.are.same({ "Azeroth" }, groupsOf("@continentes "))
 	end)
 
 	it("searches all places when the chosen kind finds nothing, and says so", function()

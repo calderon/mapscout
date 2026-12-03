@@ -42,6 +42,7 @@ MapScout/
     Report.lua                 # report a problem (/ms bug): a text without names to paste in a GitHub issue
   Search/
     Query.lua                  # splits the text into @filters, handler matches and free text
+    Suggest.lua                # @ words that fit what is typed (enabled providers and categories only)
     Index.lua                  # static entries, normalized once, per-provider buckets
     Engine.lua                 # matching (exact/prefix/substring/fuzzy), scoring, result cap
     Merge.lua                  # one row for the same place coming from several providers
@@ -59,6 +60,7 @@ MapScout/
     Map.lua                    # MapScout's layer over the map area, map hooks, open/close/change events
     SearchBar.lua              # edit box + gear button anchored to WorldMapFrame
     Results.lua                # pooled rows, groups "In this zone" / "Elsewhere"
+    Suggestions.lua            # the @ word list over the results: Up/Down choose, Tab/Enter complete, Esc closes
     Preview.lua                # hover and clicked-result marks on the map canvas (own frames)
     Menu.lua                   # right-click menu (MenuUtil) and row action buttons
     Waypoint.lua               # C_Map.SetUserWaypoint + super-track, optional TomTom

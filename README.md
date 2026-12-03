@@ -79,6 +79,8 @@ Start with `@` and a word to search only one kind of thing. You can add more tex
 | Quests | `@quest`, `@available` |
 | Others | `@spirithealer`, `@creature`, `@item`, `@ore`, `@herb` |
 
+Typing `@` shows the words you can use, with what each one searches: keep typing to narrow the list, **Up/Down** to choose and **Tab** or **Enter** to complete the word. **Esc** closes the list. Results show up once the word is chosen or you type something after it. Only what is turned on in the options is suggested.
+
 The options page shows the main word for each kind, in your language, and the other words that work in its tooltip.
 
 ![Trainers in Stormwind with @trainer](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/instructor.jpg)
@@ -274,7 +276,9 @@ Empieza con `@` y una palabra para buscar solo un tipo de cosa. Puedes seguir es
 | Misiones | `@mision`, `@disponible` |
 | Otros | `@angel`, `@criatura`, `@objeto`, `@mena`, `@hierba` |
 
-No hace falta poner tildes. La página de opciones enseña la palabra principal de cada tipo y, en su tooltip, las demás que funcionan.
+No hace falta poner tildes. Al escribir `@` salen las palabras que puedes usar y qué busca cada una: sigue escribiendo para acotar la lista, **Arriba/Abajo** para elegir y **Tab** o **Intro** para completar la palabra. **Esc** cierra la lista. Los resultados salen cuando eliges la palabra o escribes algo detrás. Solo se sugiere lo que está activado en las opciones.
+
+La página de opciones enseña la palabra principal de cada tipo y, en su tooltip, las demás que funcionan.
 
 ![Instructores de Ventormenta con @instructor](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/instructor.jpg)
 

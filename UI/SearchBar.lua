@@ -12,7 +12,8 @@
 -- never closes the map by accident (the box has the keyboard while focused).
 -- The keyboard also walks the results (#56): Up/Down select one, Tab the
 -- first of the next group (Shift+Tab back), Alt+1-9 goes to the Nth one,
--- Enter to the selected one (or the first). While the box has the focus no
+-- Enter to the selected one (or the first). While the @ suggestions are
+-- open (UI/Suggestions.lua), Up/Down, Tab, Enter and Esc are theirs. While the box has the focus no
 -- key reaches the game.
 -- Other modules (the results list) hear every search with ns.SearchBar.Listen.
 
@@ -51,7 +52,13 @@ function SearchBar.Search(quiet)
 	local text = box and box:GetText() or ""
 	local query = ns.Query.Parse(text)
 	local start = debugprofilestop()
-	local results, stats = ns.Engine.Search(query, { zoneMapID = ns.Map.GetMapID() })
+	local results, stats
+	if ns.Suggest.OnlyWord(text) then
+		-- "@mi": wait for the word to be chosen or for more text (stats.waiting)
+		results, stats = {}, { waiting = true }
+	else
+		results, stats = ns.Engine.Search(query, { zoneMapID = ns.Map.GetMapID() })
+	end
 	stats.ms = debugprofilestop() - start
 	stats.quiet = quiet == true or nil
 	SearchBar.last = { text = text, query = query, results = results, stats = stats }
@@ -79,6 +86,17 @@ end
 local function flush()
 	if timer then
 		SearchBar.Search(timerQuiet)
+	end
+end
+
+-- The @ suggestions (UI/Suggestions.lua): open, and follow the cursor
+local function suggesting()
+	return ns.Suggestions ~= nil and ns.Suggestions.IsShown()
+end
+
+local function suggest()
+	if ns.Suggestions then
+		ns.Suggestions.Update()
 	end
 end
 
@@ -258,11 +276,17 @@ function SearchBar.Create()
 		end
 		if userInput then
 			schedule()
+			suggest()
 		end
 	end)
-	-- Up/Down: select a result; Tab: the next group (Shift+Tab: back)
+	-- Up/Down: select a result; Tab: the next group (Shift+Tab: back).
+	-- While @ suggestions are open, Up/Down choose one and Tab completes it.
 	box:HookScript("OnArrowPressed", function(_, key)
-		if key == "UP" or key == "DOWN" then
+		if (key == "UP" or key == "DOWN") and suggesting() then
+			ns.Suggestions.Move(key == "UP" and -1 or 1)
+		elseif key == "LEFT" or key == "RIGHT" then
+			C_Timer.After(0, suggest) -- once the cursor has moved
+		elseif key == "UP" or key == "DOWN" then
 			flush()
 			if ns.Results then
 				ns.Results.Move(key == "UP" and -1 or 1)
@@ -270,6 +294,10 @@ function SearchBar.Create()
 		end
 	end)
 	box:HookScript("OnTabPressed", function()
+		if suggesting() then
+			ns.Suggestions.Accept()
+			return
+		end
 		flush()
 		if ns.Results then
 			ns.Results.MoveGroup(IsShiftKeyDown())
@@ -297,10 +325,20 @@ function SearchBar.Create()
 	box:HookScript("OnEditFocusGained", function(self)
 		if self:GetText() ~= "" then
 			SearchBar.Search()
+			suggest()
+		end
+	end)
+	box:HookScript("OnEditFocusLost", function()
+		-- a press on the list itself picks a word (UI/Suggestions.lua): keep it
+		local list = ns.Suggestions and ns.Suggestions.frame
+		if list and not (list:IsShown() and list:IsMouseOver()) then
+			ns.Suggestions.Hide()
 		end
 	end)
 	box:SetScript("OnEscapePressed", function(self)
-		if self:GetText() ~= "" then
+		if suggesting() then
+			ns.Suggestions.Hide() -- the first Esc closes the suggestions
+		elseif self:GetText() ~= "" then
 			self:SetText("")
 			ns.Preview.Unpin() -- the clicked result goes with the search
 			SearchBar.Search()
@@ -309,6 +347,10 @@ function SearchBar.Create()
 		end
 	end)
 	box:SetScript("OnEnterPressed", function(self)
+		if suggesting() then
+			ns.Suggestions.Accept()
+			return
+		end
 		if timer or not (ns.Results and ns.Results.IsShown()) then
 			SearchBar.Search() -- what is typed now
 		end

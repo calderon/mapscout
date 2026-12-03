@@ -19,7 +19,7 @@ describe("Options/Categories.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "API/MapScoutAPI.lua", "API/Registry.lua",
-			"Search/Query.lua", "Search/Index.lua", "Search/Engine.lua", "UI/Map.lua", "Options/Panel.lua",
+			"Search/Query.lua", "Search/Suggest.lua", "Search/Index.lua", "Search/Engine.lua", "UI/Map.lua", "Options/Panel.lua",
 			"Options/Categories.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -251,7 +251,7 @@ describe("Options/Categories.lua groups", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		local frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "API/MapScoutAPI.lua", "API/Registry.lua",
-			"Search/Query.lua", "Search/Index.lua", "Search/Engine.lua", "UI/Map.lua", "UI/SearchBar.lua", "UI/Preview.lua",
+			"Search/Query.lua", "Search/Suggest.lua", "Search/Index.lua", "Search/Engine.lua", "UI/Map.lua", "UI/SearchBar.lua", "UI/Preview.lua",
 			"UI/Results.lua", "Options/Panel.lua", "Options/Categories.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -322,7 +322,7 @@ describe("Options/Categories.lua groups", function()
 
 	it("says when the @ words searched are turned off", function()
 		ns.Registry.SetEnabled("available", false)
-		ns.SearchBar.box:SetText("@disponible")
+		ns.SearchBar.box:SetText("@disponible ")
 		ns.SearchBar.Search()
 		assert.are.same({ kind = "empty", text = "Disponibles: turned off in the options (/ms)" }, ns.Results.lines[1])
 	end)

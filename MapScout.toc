@@ -35,6 +35,7 @@ Core/Report.lua
 API/MapScoutAPI.lua
 API/Registry.lua
 Search/Query.lua
+Search/Suggest.lua
 Search/Index.lua
 Search/Engine.lua
 Search/Coordinates.lua
@@ -58,6 +59,7 @@ UI/Map.lua
 UI/SearchBar.lua
 UI/Preview.lua
 UI/Results.lua
+UI/Suggestions.lua
 UI/Waypoint.lua
 UI/CopyWindow.lua
 UI/ContributeWindow.lua
