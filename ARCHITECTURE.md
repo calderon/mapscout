@@ -58,7 +58,7 @@ MapScout/
     Map.lua                    # MapScout's layer over the map area, map hooks, open/close/change events
     SearchBar.lua              # edit box + gear button anchored to WorldMapFrame
     Results.lua                # pooled rows, groups "In this zone" / "Elsewhere"
-    Preview.lua                # hover marker on the map canvas (own frames)
+    Preview.lua                # hover and clicked-result marks on the map canvas (own frames)
     Menu.lua                   # right-click menu (MenuUtil) and row action buttons
     Waypoint.lua               # C_Map.SetUserWaypoint + super-track, optional TomTom
     CopyWindow.lua             # generic window: a text to copy and the address of a page to paste it in
@@ -223,8 +223,8 @@ Measured on Daniel's Mac in Forever (2026-12-03, #86) with every provider on, Qu
 ## Integration with the world map
 
 - MapScout's frames are parented to `WorldMapFrame` (or its border frame) and anchored; they adapt to the maximized and minimized map.
-- Hooks: `OnShow`/`OnHide` of the map and `hooksecurefunc` on map changes. No `SetScript` on Blizzard frames (it would also wipe other addons' hooks).
-- The hover marker and highlights are MapScout's own frames over the map canvas, not map pins. A route is MapScout's own frame of lines (`CreateLine`) on the canvas, scaled like the marker so the lines keep their thickness on screen.
+- Hooks: `OnShow`/`OnHide` of the map and `hooksecurefunc` on map changes and on zoom (`OnCanvasScaleChanged`, `OnCanvasSizeChanged`). No `SetScript` on Blizzard frames (it would also wipe other addons' hooks).
+- The hover marker and highlights are MapScout's own frames over the map canvas, not map pins. A route is MapScout's own frame of lines (`CreateLine`) on the canvas, scaled like the marker so the lines keep their thickness on screen. Two layers: the clicked result stays drawn (pulsing for a few seconds, then still) until another result is clicked or the search is cleared, and is drawn again on each map or zoom; the hovered result is drawn over it and goes with the mouse.
 - The search box never closes the map by accident (Esc clears, then loses focus) and keys typed in it never move the character.
 - Destination: `C_Map.SetUserWaypoint` + `C_SuperTrack`, falling back to the parent zone when the map does not allow user waypoints; optional TomTom waypoint.
 - Must work in combat and inside instances with no taint warnings (checked with `/console taintLog 1`).

@@ -116,7 +116,7 @@ describe("UI/Waypoint.lua", function()
 		assert.is_table(find("SetUserWaypoint"))
 	end)
 
-	it("closes the list, leaves the box and keeps the halo until the map changes", function()
+	it("closes the list, leaves the box and keeps the place drawn until another click", function()
 		ns.SearchBar.box:SetFocus()
 		ns.SearchBar.box:SetText("buzon")
 		ns.SearchBar.Search()
@@ -126,9 +126,20 @@ describe("UI/Waypoint.lua", function()
 		assert.is_false(ns.SearchBar.box:HasFocus())
 		assert.is_table(ns.Preview.shown)
 		RunTimers()
-		assert.is_table(ns.Preview.shown) -- no timer: it stays
+		assert.is_table(ns.Preview.shown) -- the pulse stops, the place stays
 		map:OnMapChanged()
-		assert.is_nil(ns.Preview.shown)
+		assert.is_table(ns.Preview.shown) -- drawn again on the map
+		ns.Preview.Show({ mapID = 1453, x = 0.9, y = 0.9 }) -- hovering another row
+		ns.Preview.Hide() -- and leaving it
+		assert.is_table(ns.Preview.shown)
+		assert.is_table(ns.Preview.pinned)
+	end)
+
+	it("a whole map (a zone) forgets the pinned place", function()
+		ns.Waypoint.Go(result("buzon de forjaz"))
+		assert.is_table(ns.Preview.pinned)
+		ns.Waypoint.Go({ item = { key = "zone", entry = { name = "Dun Morogh", mapID = 1426, x = 0.5, y = 0.5, isMap = true } } })
+		assert.is_nil(ns.Preview.pinned)
 	end)
 
 	it("remembers how often and what was chosen, newest first, without repeats", function()

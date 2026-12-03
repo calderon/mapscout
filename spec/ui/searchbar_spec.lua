@@ -1,6 +1,6 @@
 -- UI/SearchBar.lua: the search box in the world map
 describe("UI/SearchBar.lua", function()
-	local ns, frame, map, box, searches
+	local ns, frame, map, box, searches, unpins
 
 	local function fakeWorldMap()
 		local m = CreateFrame("Frame", "WorldMapFrame")
@@ -36,6 +36,8 @@ describe("UI/SearchBar.lua", function()
 			{ id = 2, name = "Buzón de Forjaz", mapID = 1455, x = 0.4, y = 0.6 },
 		})
 		box = ns.SearchBar.box
+		unpins = 0
+		ns.Preview = { Unpin = function() unpins = unpins + 1 end }
 		searches = {}
 		ns.SearchBar.Listen(function(results, query)
 			searches[#searches + 1] = { text = query.raw, count = #results }
@@ -205,8 +207,10 @@ describe("UI/SearchBar.lua", function()
 		assert.are.equal("", box:GetText())
 		assert.is_true(box:HasFocus())
 		assert.are.same({ text = "", count = 0 }, searches[#searches])
+		assert.are.equal(1, unpins) -- the clicked result goes with the search
 		box:Run("OnEscapePressed")
 		assert.is_false(box:HasFocus())
+		assert.are.equal(1, unpins)
 	end)
 
 	it("shows the results again when the box gets the focus back with text", function()

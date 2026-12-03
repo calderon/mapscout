@@ -252,6 +252,17 @@ end
 function Frame:CreateAnimation()
 	return newFrame("Animation", nil, self)
 end
+-- An animation group remembers whether it is playing (the pulse)
+function Frame:Play()
+	self.playing = true
+	self.plays = (rawget(self, "plays") or 0) + 1
+end
+function Frame:Stop()
+	self.playing = false
+end
+function Frame:IsPlaying()
+	return rawget(self, "playing") == true
+end
 function Frame:SetParent(parent)
 	self.parent = parent
 end
