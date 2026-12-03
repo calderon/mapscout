@@ -186,10 +186,21 @@ def main(argv=None):
     print("harvest/item_drops.csv: %d areas, %d single points" % (
         sum(1 for a in found_areas if a["kind"] == "area"), sum(1 for a in found_areas if a["kind"] == "point")))
     quest_rows = list(questitems.read(HARVEST).values())
+    item_names = items.names(drops.loot_points(HARVEST))
+    vendor_sources, vendor_names, unplaced = vendors.sources(HARVEST)
+    for npc in unplaced:
+        print("vendors: NPC %d has no place in harvest/npcs.csv: what it sells is left out" % npc)
+    sold_only = [item for item in vendor_sources if item not in item_names]
+    sold_names = items.client_names({locale: tables.rows("ItemSparse", locale) for locale in LOCALES},
+                                    sold_only) if sold_only else {}
+    found_names = items.source_names(quest_rows, creature_names)
+    for npc, by_locale in vendor_names.items():
+        found_names["npc"][npc] = dict(by_locale, **found_names["npc"].get(npc, {}))
     count = items.write_pack(os.path.join(OUT, "Items.lua"), args.build, date,
-                             items.pack(found_areas, items.names(drops.loot_points(HARVEST)), items.quests(quest_rows)),
-                             items.source_names(quest_rows, creature_names))
-    print("Items.lua: %d items" % count)
+                             items.pack(found_areas, item_names, items.quests(quest_rows), vendor_sources, sold_names),
+                             found_names)
+    print("Items.lua: %d items (%d sold by %d vendors)" % (
+        count, len(vendor_sources), len({s["id"] for found in vendor_sources.values() for s in found})))
 
     known_quests = list(quests.read(HARVEST).values())
     found_sources = questsources.sources(known_quests, questsources.asked(

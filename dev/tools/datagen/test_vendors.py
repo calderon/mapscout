@@ -40,6 +40,17 @@ class Vendors(unittest.TestCase):
         self.assertEqual((0, 0), vendors.import_saved(self.folder, {
             1: "junk", 2: {"npc": 2}, 3: {"npc": 3, "items": {"x": {"price": 1}, 7: "junk"}}}))
 
+    def test_sources_place_each_vendor_where_it_stands(self):
+        vendors.import_saved(self.folder, stock(295, {159: {"price": 20, "quantity": 5, "limited": True}}))
+        vendors.import_saved(self.folder, stock(7, {159: {"price": 25, "quantity": 1}}))
+        npc_rows = {295: {"uiMap": "1429", "x": "0.4362", "y": "0.6599", "faction": "Neutral", "name": "Farley",
+                          "locale": "esES"}}
+        found, names, missing = vendors.sources(self.folder, npc_rows)
+        self.assertEqual([{"kind": "vendor", "id": 295, "points": [[1429, 4362, 6599]], "price": 20, "quantity": 5,
+                           "limited": True, "extended": False, "faction": None}], found[159])
+        self.assertEqual({295: {"esES": "Farley"}}, names)
+        self.assertEqual([7], missing)  # no place in npcs.csv
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -78,6 +78,28 @@ class Items(unittest.TestCase):
         self.assertNotIn("Otro", text)
         self.assertNotIn("quests", text.split("items = {")[1].split("npcs")[0])
 
+    def test_vendors_are_sources_and_name_items_only_sold(self):
+        vendor = {"kind": "vendor", "id": 1214, "points": [[1453, 6489, 6608]], "price": 1012, "quantity": 1,
+                  "limited": False, "extended": False, "faction": "Alliance"}
+        found = items.pack([area(2589, "npc", 40, "point", "0.9:0.9")], {2589: {"esES": "Paño de lino"}}, None,
+                           {2589: [vendor], 837: [vendor], 999: [vendor]}, {837: {"enUS": "Heavy Weave Armor"}})
+        self.assertEqual([837, 2589], sorted(found))  # 999: no name anywhere
+        self.assertEqual(["npc", "vendor"], [source["kind"] for source in found[2589]["sources"]])
+        self.assertEqual({"enUS": "Heavy Weave Armor"}, found[837]["names"])
+        path = os.path.join(tempfile.mkdtemp(), "Items.lua")
+        items.write_pack(path, "1.60.1.71139", "2026-11-25", found,
+                         {"npc": {1214: {"esES": "Aldren Córdono"}}, "object": {}})
+        with open(path, encoding="utf-8") as source:
+            text = source.read()
+        self.assertIn('{ "vendor", 1214, points = { { 1453, 6489, 6608 } }, price = 1012, faction = "Alliance" },', text)
+        self.assertIn('[1214] = { esES = "Aldren Córdono" },', text)
+
+    def test_client_names_of_the_items_asked(self):
+        rows = {"enUS": [{"ID": "837", "Display_lang": "Heavy Weave Armor"}, {"ID": "1", "Display_lang": "X"}],
+                "esES": [{"ID": "837", "Display_lang": "Armadura de tejido pesado"}]}
+        self.assertEqual({837: {"enUS": "Heavy Weave Armor", "esES": "Armadura de tejido pesado"}},
+                         items.client_names(rows, [837]))
+
     def test_drops_take_in_the_quest_items_points(self):
         folder = tempfile.mkdtemp()
         drops.import_saved(folder, {"2589:npc:40:1429:500:500": {
