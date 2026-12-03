@@ -143,6 +143,9 @@ describe("UI/Preview.lua", function()
 		-- (in this fake world every map lies on Forjaz's, and Forjaz's points are off every other map)
 		assert.are.same({ { 0.1, 0.2 }, { 0.3, 0.4 }, { 0.25, 0.25 }, { 0.7, 0.7 } }, ns.Preview.SpotPositions(spots, 1455))
 		assert.are.same({ { 0.7, 0.7 } }, ns.Preview.SpotPositions(spots, 1453))
+		-- a spot with an icon of its own (an item's vendor) keeps it
+		assert.are.same({ { 0.5, 0.25, "coin" } },
+			ns.Preview.SpotPositions({ { mapID = 1455, points = { 0.5, 0.25 }, icon = "coin" } }, 1455))
 	end)
 
 	it("draws every spot of a result that has them, without the pin", function()

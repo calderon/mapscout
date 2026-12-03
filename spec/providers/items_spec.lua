@@ -188,15 +188,16 @@ describe("Providers/Items.lua", function()
 				ns.Items.SOURCE_ICONS.vendor }, { aldren.id, aldren.name, aldren.subtitle, aldren.mapID, aldren.x, aldren.y,
 				aldren.icon })
 			assert.is_nil(aldren.areas) -- a point, drawn with the pin
-			assert.are.same({ mapID = 1455, points = { 0.3, 0.4 } }, thread.areas[1]) -- the item shows it with the others
+			-- the item shows it with the others, with the vendor's coin (not a small star)
+			assert.are.same({ mapID = 1455, points = { 0.3, 0.4 }, icon = ns.Items.SOURCE_ICONS.vendor }, thread.areas[1])
 			assert.are.same({ ns.L.ITEMS_SOURCE_VENDOR, "Dun Morogh · 5 por 20" .. SILVER .. " · existencias limitadas" },
 				{ thread.sources[2].name, thread.sources[2].subtitle })
 			assert.are.equal("Forjaz, Dun Morogh", thread.subtitle)
 			local badge = ns.Items.Entry(DATA, 29434, DATA.items[29434], "esES", nil, "Alliance")
 			assert.are.equal("Forjaz · se paga con fichas o marcas", badge.sources[1].subtitle)
-			-- sold by one vendor only: the item is that vendor's point, drawn with the pin
+			-- sold by one vendor only: still its coin, never the pin (the vendor's own line has it)
+			assert.are.same({ { mapID = 1455, points = { 0.3, 0.4 }, icon = ns.Items.SOURCE_ICONS.vendor } }, badge.areas)
 			assert.are.same({ 1455, 0.3, 0.4 }, { badge.mapID, badge.x, badge.y })
-			assert.is_nil(badge.areas)
 		end)
 
 		it("leave an item out when only the other faction sells it; neutral ones stay", function()
@@ -204,6 +205,95 @@ describe("Providers/Items.lua", function()
 			assert.is_nil(ns.Items.Entry(DATA, 29434, DATA.items[29434], "esES", nil, "Horde"))
 			local thread = ns.Items.Entry(DATA, 2321, DATA.items[2321], "esES", nil, "Horde")
 			assert.are.same({ 3364, 3500 }, { thread.sources[1].id:match(":(%d+)$") + 0, thread.sources[2].id:match(":(%d+)$") + 0 })
+		end)
+	end)
+
+	describe("vendors from another source", function()
+		local function vendor(_itemID, npcID, name, mapID)
+			return ns.Items.VendorSource(npcID, name, mapID, 0.5, 0.25)
+		end
+
+		it("are sources with their point and zone, without a price", function()
+			start()
+			local source = vendor(2321, 1214, "Aldren Córdono", 1455)
+			assert.are.same({ "vendor:1214", "Aldren Córdono", "Forjaz", 1455, 0.5, 0.25, ns.Items.SOURCE_ICONS.vendor },
+				{ source.id, source.name, source.subtitle, source.mapID, source.x, source.y, source.icon })
+			assert.is_nil(source.areas) -- a point, drawn with the pin
+		end)
+
+		it("join the pack's sources; the pack wins for a vendor whose stock it knows", function()
+			start()
+			local PACKED = {
+				items = {
+					[2589] = PACK.items[2589],
+					[2321] = { names = { esES = "Hilo refinado" }, sources = {
+						{ "vendor", 1214, points = { { 1455, 3000, 4000 } }, price = 1012 },
+					} },
+				},
+				npcs = PACK.npcs,
+			}
+			-- 1214's stock is in the pack (it doesn't sell linen there): left out
+			local list = ns.Items.Entries(PACKED, "esES", {}, "Alliance", { test = {
+				[2589] = { names = { esES = "Paño de lino" }, sources = { vendor(2589, 1214, "Aldren", 1455),
+					vendor(2589, 66, "Tharynn", 1426) } },
+				[2321] = { names = { esES = "Hilo refinado" }, sources = { vendor(2321, 1214, "Aldren", 1455) } },
+			} })
+			local byID = {}
+			for _, each in ipairs(list) do
+				byID[each.id] = each
+			end
+			local linen = byID[2589].sources
+			assert.are.equal(4, #linen) -- the pack's three, and Tharynn
+			assert.are.equal("vendor:66", linen[4].id)
+			local thread = byID[2321].sources
+			assert.are.equal(1, #thread) -- only the pack's, with its price
+			assert.is_truthy(thread[1].subtitle:find("10", 1, true))
+		end)
+
+		it("name at most three zones in the item's subtitle; every zone still finds it", function()
+			start()
+			assert.are.equal("A, B, C", ns.Items.ZonesText({ "A", "B", "C" }))
+			assert.are.equal("A, B, C … y 2 más", ns.Items.ZonesText({ "A", "B", "C", "D", "E" }))
+			assert.is_nil(ns.Items.ZonesText({}))
+		end)
+
+		it("don't make their zones search words of the item (a city's name finds the city)", function()
+			start()
+			ns.Items.SetExtra("test", {
+				[8343] = { names = { esES = "Hilo grueso" }, sources = { vendor(8343, 66, "Tharynn", 1426) } },
+			})
+			assert.are.equal("Dun Morogh", entry(8343).subtitle) -- named, but not a search word
+			assert.are.equal(0, #search("@objeto dun morogh hilo"))
+			assert.are.equal(2589, search("@objeto lino dun morogh")[1].id) -- where it drops still is
+		end)
+
+		it("make a result of an item only they know, found by its names", function()
+			start()
+			ns.Items.SetExtra("test", {
+				[8343] = { names = { esES = "Hilo grueso", enUS = "Heavy Thread" },
+					sources = { vendor(8343, 66, "Tharynn", 1426) } },
+			})
+			local thread = entry(8343)
+			assert.are.equal("Hilo grueso", thread.name)
+			assert.are.equal("Dun Morogh", thread.subtitle)
+			assert.are.same({ 1426, 0.5, 0.25 }, { thread.mapID, thread.x, thread.y }) -- one vendor: its point
+			assert.are.equal(1, #thread.areas) -- drawn with its coin
+			assert.are.equal(8343, search("heavy thread")[1].id)
+			assert.are.equal(8343, search("@objeto hilo grueso")[1].id)
+			ns.Items.SetExtra("test", nil)
+			assert.is_nil(entry(8343))
+		end)
+
+		it("come first when a quest of the log asks for the item", function()
+			start()
+			ns.Items.SetExtra("test", {
+				[8343] = { names = { esES = "Hilo grueso" }, sources = { vendor(8343, 66, "Tharynn", 1426) } },
+			})
+			log = { { id = 9, title = "Hilos", objectives = { { type = "item", text = "Hilo grueso: 0/2" } } } }
+			frame:Fire("QUEST_LOG_UPDATE")
+			RunTimers()
+			assert.are.equal(ns.Items.QUEST_WEIGHT, entry(8343).weight)
+			assert.are.equal("Para: Hilos", entry(8343).subtitle)
 		end)
 	end)
 

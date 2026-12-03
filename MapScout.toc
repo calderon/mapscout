@@ -51,6 +51,7 @@ Providers/Items.lua
 Providers/Quests.lua
 Adapters/QuestieDB.lua
 Adapters/QuestieDBServices.lua
+Adapters/QuestieDBVendors.lua
 Adapters/QuestieDBSpiritHealers.lua
 Adapters/GatherMate2.lua
 UI/Map.lua

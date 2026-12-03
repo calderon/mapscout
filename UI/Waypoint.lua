@@ -107,6 +107,21 @@ function Waypoint.Remember(result, text)
 	end
 end
 
+-- The map to open for a result. One at many places (spots, areas: an item's
+-- vendors, a creature) stays on the open map when some of them are on it,
+-- else opens the map of the one nearest to the player (its first place when
+-- that can't be known), never just the first of the list.
+function Waypoint.MapFor(entry, openMapID)
+	local spots = entry.spots or entry.areas
+	if not spots then
+		return entry.mapID
+	end
+	if openMapID and #ns.Preview.SpotPositions(spots, openMapID) > 0 then
+		return openMapID
+	end
+	return Waypoint.SpotFor(entry).mapID
+end
+
 -- Goes to a result. text: what the player had typed (for the history).
 function Waypoint.Go(result, text)
 	local entry = result.item.entry
@@ -114,8 +129,9 @@ function Waypoint.Go(result, text)
 		return false
 	end
 	GameTooltip:Hide()
-	if WorldMapFrame and WorldMapFrame:GetMapID() ~= entry.mapID then
-		WorldMapFrame:SetMapID(entry.mapID) -- the list searches again for the new map...
+	local goTo = WorldMapFrame and Waypoint.MapFor(entry, WorldMapFrame:GetMapID())
+	if goTo and WorldMapFrame:GetMapID() ~= goTo then
+		WorldMapFrame:SetMapID(goTo) -- the list searches again for the new map...
 	end
 	ns.Results.Hide() -- ...and is closed after that
 	if ns.SearchBar.box then
