@@ -1,9 +1,8 @@
 name: Package
 
-# Builds MapScout-vX.Y.Z.zip for a release tag and attaches it to the GitHub release.
-# It also uploads it to CurseForge once the project exists: the packager only uploads
-# when MapScout.toc has "## X-Curse-Project-ID" and the CF_API_KEY secret is set
-# (both added with the 1.0, #89); until then that step is skipped without failing.
+# Builds MapScout-vX.Y.Z.zip for a release tag, uploads it to CurseForge and attaches
+# it to the GitHub release. The packager uploads because MapScout.toc has
+# "## X-Curse-Project-ID" and the CF_API_KEY secret is set (both since 1.0, #89).
 # - Called by the release workflow when release-please creates a release (#15).
 # - Can be run by hand from the Actions tab ("Run workflow") to publish or retry a tag.
 on:

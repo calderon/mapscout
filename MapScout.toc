@@ -9,6 +9,7 @@
 # x-release-please-end
 ## Category: Map
 ## IconTexture: Interface\AddOns\MapScout\Media\icon
+## X-Curse-Project-ID: 1848623
 ## OptionalDeps: Bridge, TomTom, QuestieDB, GatherMate2
 ## SavedVariables: MapScoutDB
 ## SavedVariablesPerCharacter: MapScoutCharDB
