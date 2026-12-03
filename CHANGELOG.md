@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/calderon/mapscout/compare/v0.1.0...v1.0.0) (2026-12-03)
+
+
+### Miscellaneous
+
+* upload releases to the MapScout project on CurseForge ([3e7a535](https://github.com/calderon/mapscout/commit/3e7a53549c495646f830b30ba5f50d277b97069f)), closes [#89](https://github.com/calderon/mapscout/issues/89)
+
 ## 0.1.0 (2026-12-03)
 
 
