@@ -200,7 +200,9 @@ cost). What a vendor shows depends on faction, reputation and the window's
 filter, so it is what was seen, never a full list. `datagen.py harvest` brings
 it into `harvest/vendor_items.csv`, one row per NPC and item, adding up every
 import and keeping the highest price seen (a reputation discount lowers it);
-the vendor's name and place are in `npcs.csv`. Nothing in the pack uses it yet.
+the vendor's name and place are in `npcs.csv`. The pack's `Items.lua` takes each
+row as a vendor source of its item (see `items.py`), placed and named from
+`npcs.csv`; an item only sold is named from the client's `ItemSparse` table.
 
 ## Outputs
 

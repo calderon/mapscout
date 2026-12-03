@@ -8,6 +8,10 @@
 -- itself); the list puts the nearest first. Choosing the item
 -- shows every place it drops on the map; choosing a source, only that
 -- source's (the creature's area, the object's point).
+-- Vendors are sources too (#262): the NPC's point, its zone and the price
+-- ("Aldren Córdono · Stormwind · 10s 12c"), "limited" when it has only some
+-- in stock, and the tokens it asks for instead of a price. An item only sold
+-- is found the same way. Vendors of the other faction are left out.
 -- Items a quest of the player's log asks for come first, with the quest's
 -- name: the pack knows the quests some items were looted for, and an item
 -- objective names its item (Recorder.QuestsAsking, as the recorder links
@@ -27,6 +31,12 @@ Items.SOURCE_ICONS = {
 	npc = "Interface\\Icons\\Ability_Hunter_Pet_Wolf",
 	object = "Interface\\Icons\\INV_Box_01",
 	item = "Interface\\Icons\\INV_Misc_Bag_08",
+	vendor = "Interface\\Icons\\INV_Misc_Coin_01",
+}
+Items.COINS = { -- copper in each coin, and its icon
+	{ 10000, "Interface\\MoneyFrame\\UI-GoldIcon" },
+	{ 100, "Interface\\MoneyFrame\\UI-SilverIcon" },
+	{ 1, "Interface\\MoneyFrame\\UI-CopperIcon" },
 }
 Items.WEIGHT = 0.5
 Items.QUEST_WEIGHT = 0.8 -- a quest of the log asks for it
@@ -75,11 +85,43 @@ local function clientItem(field, itemID)
 	return ok and value or nil
 end
 
+-- A price in copper as the game writes it: "1[gold] 5[copper]" with the
+-- coins' icons (nothing for 0)
+function Items.Money(copper)
+	local parts = {}
+	copper = math.floor(tonumber(copper) or 0)
+	for _, coin in ipairs(Items.COINS) do
+		local n = math.floor(copper / coin[1])
+		copper = copper - n * coin[1]
+		if n > 0 then
+			parts[#parts + 1] = ("%d|T%s:0:0:2:0|t"):format(n, coin[2])
+		end
+	end
+	return table.concat(parts, " ")
+end
+
+-- What a vendor asks for an item: its price ("5 for 1[gold]" when one purchase
+-- gives several), the tokens instead of it, and whether it has only some
+function Items.VendorText(row)
+	local parts = {}
+	if row.extended then
+		parts[1] = L.ITEMS_TOKENS
+	elseif (row.price or 0) > 0 then
+		local price = Items.Money(row.price)
+		parts[1] = (row.quantity or 1) > 1 and L.ITEMS_PER:format(row.quantity, price) or price
+	end
+	if row.limited then
+		parts[#parts + 1] = L.ITEMS_LIMITED
+	end
+	return #parts > 0 and table.concat(parts, " · ") or nil
+end
+
 -- The name of a source: its creature's or object's name in the pack, a
 -- container's item name, or what it is
 function Items.SourceName(data, kind, id, locale)
-	if kind == "npc" then
-		return ns.LocalName(data.npcs and data.npcs[id], locale) or L.ITEMS_SOURCE_NPC
+	if kind == "npc" or kind == "vendor" then
+		return ns.LocalName(data.npcs and data.npcs[id], locale)
+			or (kind == "vendor" and L.ITEMS_SOURCE_VENDOR or L.ITEMS_SOURCE_NPC)
 	elseif kind == "object" then
 		return ns.LocalName(data.objects and data.objects[id], locale) or L.ITEMS_SOURCE_OBJECT
 	end
@@ -133,28 +175,46 @@ function Items.Source(data, itemID, row, locale)
 		if #zones > 0 then
 			parts[#parts + 1] = table.concat(zones, ", ")
 		end
-		source.areas = areas
 		source.mapID = areas[1].mapID
 		source.x, source.y = middle(areas[1].points)
+		-- a vendor stands on its point: the map shows it with the pin, as an NPC
+		-- of a service; the others are found around their areas
+		source.areas = kind ~= "vendor" and areas or nil
+	end
+	if kind == "vendor" then
+		parts[#parts + 1] = Items.VendorText(row)
 	end
 	source.subtitle = #parts > 0 and table.concat(parts, " · ") or nil
 	return source
 end
 
+-- Whether a source of the pack is for the player: a vendor of the other
+-- faction is not (faction: the player's, "Alliance" or "Horde")
+function Items.ForPlayer(row, faction)
+	return not (row[1] == "vendor" and row.faction and faction and row.faction ~= faction)
+end
+
 -- One result for an item of the pack. quest: the name of a quest of the log
--- that asks for it, if any.
-function Items.Entry(data, itemID, item, locale, quest)
+-- that asks for it, if any; faction: the player's (vendors of the other one
+-- are left out; an item none of whose sources is left has no result).
+function Items.Entry(data, itemID, item, locale, quest, faction)
 	local name = ns.LocalName(item.names, locale)
-	if not name or #(item.sources or {}) == 0 then
+	if not name then
 		return nil
 	end
 	local sources, areas, words = {}, {}, {}
-	for _, row in ipairs(item.sources) do
-		local source = Items.Source(data, itemID, row, locale)
-		sources[#sources + 1] = source
-		for _, each in ipairs(source.areas or {}) do
-			areas[#areas + 1] = each
+	for _, row in ipairs(item.sources or {}) do
+		if Items.ForPlayer(row, faction) then
+			local source = Items.Source(data, itemID, row, locale)
+			sources[#sources + 1] = source
+			local places = source.areas or (source.mapID and { { mapID = source.mapID, points = { source.x, source.y } } })
+			for _, each in ipairs(places or {}) do
+				areas[#areas + 1] = each
+			end
 		end
+	end
+	if #sources == 0 then
+		return nil
 	end
 	for _, other in pairs(item.names) do
 		if other ~= name then
@@ -175,7 +235,11 @@ function Items.Entry(data, itemID, item, locale, quest)
 		weight = quest and Items.QUEST_WEIGHT or Items.WEIGHT,
 		sources = sources,
 	}
-	if #areas > 0 then
+	if #sources == 1 and not sources[1].areas and sources[1].mapID then
+		-- only one vendor sells it, and it never dropped: that vendor's point,
+		-- drawn with the pin, as the vendor's own line
+		entry.mapID, entry.x, entry.y = sources[1].mapID, sources[1].x, sources[1].y
+	elseif #areas > 0 then
 		entry.areas = areas
 		entry.mapID = areas[1].mapID
 		entry.x, entry.y = middle(areas[1].points)
@@ -222,10 +286,10 @@ local function logQuests()
 	return list
 end
 
-function Items.Entries(data, locale, wanted)
+function Items.Entries(data, locale, wanted, faction)
 	local entries = {}
 	for itemID, item in pairs(data and data.items or {}) do
-		entries[#entries + 1] = Items.Entry(data, itemID, item, locale, wanted and wanted[itemID])
+		entries[#entries + 1] = Items.Entry(data, itemID, item, locale, wanted and wanted[itemID], faction)
 	end
 	table.sort(entries, function(a, b) return a.id < b.id end)
 	return entries
@@ -254,7 +318,7 @@ local function push(force)
 	local key = keyOf(wanted)
 	if force or key ~= wantedKey then
 		wantedKey = key
-		provider:SetEntries(Items.Entries(data, locale, wanted), { frozen = true })
+		provider:SetEntries(Items.Entries(data, locale, wanted, (UnitFactionGroup("player"))), { frozen = true })
 	end
 end
 

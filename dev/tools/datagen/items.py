@@ -11,13 +11,19 @@ their kills, creature_kills.csv, with the typos of manual/creature_names.csv
 fixed, else the name a quest item's loot told) and of the objects (the name
 a quest item's loot told), so a source can be named; a container is named
 by its own item names when the pack has them.
+
+Vendors (#262, from harvest/vendor_items.csv, see vendors.py) are sources
+too ("vendor": the NPC's ID, its point, price, quantity, marks and faction),
+named with the other NPCs. An item only sold, never looted, takes its names
+from the client's ItemSparse table, as nothing names it in the harvest.
 """
 
 import lua
 import questitems
 from geo import to_int
 
-KINDS = ("npc", "object", "item")
+KINDS = ("npc", "object", "item", "vendor")
+VENDOR_FIELDS = ("price", "quantity", "limited", "extended", "faction")
 
 
 def _most_common(counts):
@@ -64,10 +70,23 @@ def source_names(quest_rows, creature_names):
     return found
 
 
-def pack(area_rows, item_names, item_quests=None):
+def client_names(rows_by_locale, items):
+    """{item: {locale: name}} of the client's ItemSparse rows ({locale: rows})
+    for those items."""
+    wanted = {str(item) for item in items}
+    out = {}
+    for locale, rows in rows_by_locale.items():
+        for row in rows:
+            if row.get("ID") in wanted and row.get("Display_lang"):
+                out.setdefault(int(row["ID"]), {})[locale] = row["Display_lang"]
+    return out
+
+
+def pack(area_rows, item_names, item_quests=None, vendor_sources=None, sold_names=None):
     """{item: {"names", "quests", "sources": [{"kind", "id", "areas",
-    "points"}]}} for the pack, from the rows of item_drops.csv; items with no
-    name are left out. Sources in the order of the rows (kind, ID)."""
+    "points"}]}} for the pack, from the rows of item_drops.csv and the
+    vendors (vendors.sources); items with no name are left out (an item only
+    sold is named by sold_names, the client's). Sources sorted by kind and ID."""
     out = {}
     for row in area_rows:
         item = int(row["item"])
@@ -89,8 +108,16 @@ def pack(area_rows, item_names, item_quests=None):
             coords += [to_int(float(x)), to_int(float(y))]
         target = source["areas"] if row["kind"] == "area" else source["points"]
         target.append([int(row["uiMap"])] + coords)
+    for item, found in (vendor_sources or {}).items():
+        names = item_names.get(item) or (sold_names or {}).get(item)
+        if not names:
+            continue
+        entry = out.setdefault(item, {"names": names, "quests": list((item_quests or {}).get(item, [])),
+                                      "sources": [], "_by": {}})
+        for source in found:
+            entry["sources"].append(dict(source, areas=[], points=list(source["points"])))
     for entry in out.values():
-        del entry["_by"]
+        entry.pop("_by", None)
         entry["sources"].sort(key=lambda s: (KINDS.index(s["kind"]), s["id"]))
         for source in entry["sources"]:
             source["areas"].sort()
@@ -103,9 +130,10 @@ def used_names(items, found_names):
     used = {"npc": {}, "object": {}}
     for entry in items.values():
         for source in entry["sources"]:
-            name = found_names.get(source["kind"], {}).get(source["id"])
-            if source["kind"] in used and name:
-                used[source["kind"]][source["id"]] = name
+            kind = "npc" if source["kind"] == "vendor" else source["kind"]  # vendors are NPCs
+            name = found_names.get(kind, {}).get(source["id"])
+            if kind in used and name:
+                used[kind][source["id"]] = name
     return used
 
 
@@ -118,7 +146,8 @@ def write_pack(path, version, date, items, found_names):
     used = used_names(items, found_names)
     out = [lua.header("items", version, date, [
         "harvest/item_drops.csv, harvest/item_drop_points.csv and harvest/quest_item_drops.csv (where items "
-        "drop): recorded in the game with the harvest mode",
+        "drop) and harvest/vendor_items.csv (what vendors sell): recorded in the game with the harvest mode",
+        "names of items only sold: the client's ItemSparse table",
     ])]
     out.append("local _, pack = ...\n")
     out.append("-- Built only when MapScout asks for it (see Pack.lua)")
@@ -128,6 +157,8 @@ def write_pack(path, version, date, items, found_names):
     out.append("\t\t-- [itemID] = { names = { [locale] = name }, quests = { questID, ... },")
     out.append('\t\t--   sources = { { "npc"|"object"|"item", id, areas = { { uiMapID, x1, y1, ... } } (outlines),')
     out.append("\t\t--     points = { { uiMapID, x, y } } } } } (\"item\": a container from the bags, no place)")
+    out.append('\t\t-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),')
+    out.append('\t\t--   limited, extended (paid with tokens) and faction ("Alliance"/"Horde"; none: neutral)')
     out.append("\t\t-- x, y 0-10000 on the map")
     out.append("\t\titems = {")
     for item in sorted(items):
@@ -142,6 +173,9 @@ def write_pack(path, version, date, items, found_names):
             for field in ("areas", "points"):
                 if source[field]:
                     parts.append("%s = { %s }" % (field, ", ".join(lua.row(r) for r in source[field])))
+            if source["kind"] == "vendor":
+                parts += ["%s = %s" % (field, lua.value(source[field])) for field in VENDOR_FIELDS
+                          if source.get(field) and not (field == "quantity" and source[field] == 1)]
             out.append("\t\t\t\t\t{ %s }," % ", ".join(parts))
         out.append("\t\t\t\t},")
         out.append("\t\t\t},")

@@ -16,10 +16,16 @@ vendor_items.csv: one row per NPC and item.
   limited     1 when the vendor has only some in stock
   extended    1 when it is paid with something else than money (tokens,
               marks), without what that cost is
+
+For the pack (items.py), sources() turns each row into a "vendor" source of
+its item, placed where the NPC was talked to (npcs.csv), with its price and
+marks and the NPC's faction; a vendor npcs.csv doesn't place is left out.
 """
 
 import csv
 import os
+
+from geo import to_int
 
 COLUMNS = ["npc", "item", "price", "quantity", "limited", "extended"]
 
@@ -102,3 +108,37 @@ def import_saved(folder, saved):
         rows[key] = merged
     write(folder, rows)
     return added, updated
+
+
+def npcs(folder):
+    """{npc: row} of harvest/npcs.csv (where each NPC was talked to)."""
+    path = os.path.join(folder, "npcs.csv")
+    if not os.path.exists(path):
+        return {}
+    with open(path, newline="", encoding="utf-8") as source:
+        return {int(row["npc"]): row for row in csv.DictReader(source)}
+
+
+def sources(folder, npc_rows=None):
+    """({item: [source]}, {npc: {locale: name}}, [npc not placed]): each
+    vendor of an item as a pack source {"kind": "vendor", "id", "points":
+    [[uiMap, x, y]], "price", "quantity", "limited", "extended", "faction"}
+    (faction None when neutral), the vendors' names, and the vendors left out
+    because npcs.csv has no place for them."""
+    npc_rows = npcs(folder) if npc_rows is None else npc_rows
+    out, names, missing = {}, {}, set()
+    for (npc, item), row in sorted(read(folder).items()):
+        place = npc_rows.get(npc)
+        if not place or not place.get("uiMap") or place.get("x") in (None, ""):
+            missing.add(npc)
+            continue
+        faction = place.get("faction") or ""
+        out.setdefault(item, []).append({
+            "kind": "vendor", "id": npc,
+            "points": [[int(place["uiMap"]), to_int(float(place["x"])), to_int(float(place["y"]))]],
+            "price": _int(row.get("price")), "quantity": max(_int(row.get("quantity"), 1), 1),
+            "limited": bool(row.get("limited")), "extended": bool(row.get("extended")),
+            "faction": faction if faction in ("Alliance", "Horde") else None})
+        if place.get("name"):
+            names.setdefault(npc, {})[place.get("locale") or "esES"] = place["name"]
+    return out, names, sorted(missing)

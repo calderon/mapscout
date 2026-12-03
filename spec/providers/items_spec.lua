@@ -37,6 +37,7 @@ describe("Providers/Items.lua", function()
 		StubGlobals({
 			WOW_PROJECT_ID = 18,
 			GetLocale = function() return locale end,
+			UnitFactionGroup = function() return "Alliance" end,
 			C_Map = {
 				GetMapInfo = function(id)
 					return MAPS[id] or { mapID = id, name = "?", mapType = 3, parentMapID = 1415 }
@@ -152,6 +153,58 @@ describe("Providers/Items.lua", function()
 		local c = ns.Items.Entry(data, 3, data.items[3], "esES")
 		assert.is_nil(c.mapID)
 		assert.are.equal(ns.L.ITEMS_FROM_BAGS, c.sources[1].subtitle)
+	end)
+
+	describe("vendors", function()
+		local GOLD, SILVER, COPPER = "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t",
+			"|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t", "|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
+		local DATA = {
+			items = {
+				[2321] = { names = { esES = "Hilo refinado", enUS = "Fine Thread" }, sources = {
+					{ "vendor", 1214, points = { { 1455, 3000, 4000 } }, price = 1012, faction = "Alliance" },
+					{ "vendor", 3364, points = { { 1426, 1000, 1000 } }, price = 2000, quantity = 5, limited = true },
+					{ "vendor", 3500, points = { { 1454, 5000, 5000 } }, price = 1012, faction = "Horde" },
+				} },
+				[29434] = { names = { esES = "Insignia de justicia" }, sources = {
+					{ "vendor", 1214, points = { { 1455, 3000, 4000 } }, extended = true, faction = "Alliance" },
+				} },
+			},
+			npcs = { [1214] = { esES = "Aldren Córdono" } },
+		}
+
+		it("writes a price with the coins' icons", function()
+			start()
+			assert.are.equal("10" .. SILVER .. " 12" .. COPPER, ns.Items.Money(1012))
+			assert.are.equal("1" .. GOLD .. " 5" .. COPPER, ns.Items.Money(10005))
+			assert.are.equal("", ns.Items.Money(0))
+		end)
+
+		it("are sources with their point, zone and price; limited, several per purchase or tokens", function()
+			start()
+			local thread = ns.Items.Entry(DATA, 2321, DATA.items[2321], "esES", nil, "Alliance")
+			assert.are.equal(2, #thread.sources) -- the Horde's vendor is left out
+			local aldren = thread.sources[1]
+			assert.are.same({ "2321:vendor:1214", "Aldren Córdono", "Forjaz · 10" .. SILVER .. " 12" .. COPPER, 1455, 0.3, 0.4,
+				ns.Items.SOURCE_ICONS.vendor }, { aldren.id, aldren.name, aldren.subtitle, aldren.mapID, aldren.x, aldren.y,
+				aldren.icon })
+			assert.is_nil(aldren.areas) -- a point, drawn with the pin
+			assert.are.same({ mapID = 1455, points = { 0.3, 0.4 } }, thread.areas[1]) -- the item shows it with the others
+			assert.are.same({ ns.L.ITEMS_SOURCE_VENDOR, "Dun Morogh · 5 por 20" .. SILVER .. " · existencias limitadas" },
+				{ thread.sources[2].name, thread.sources[2].subtitle })
+			assert.are.equal("Forjaz, Dun Morogh", thread.subtitle)
+			local badge = ns.Items.Entry(DATA, 29434, DATA.items[29434], "esES", nil, "Alliance")
+			assert.are.equal("Forjaz · se paga con fichas o marcas", badge.sources[1].subtitle)
+			-- sold by one vendor only: the item is that vendor's point, drawn with the pin
+			assert.are.same({ 1455, 0.3, 0.4 }, { badge.mapID, badge.x, badge.y })
+			assert.is_nil(badge.areas)
+		end)
+
+		it("leave an item out when only the other faction sells it; neutral ones stay", function()
+			start()
+			assert.is_nil(ns.Items.Entry(DATA, 29434, DATA.items[29434], "esES", nil, "Horde"))
+			local thread = ns.Items.Entry(DATA, 2321, DATA.items[2321], "esES", nil, "Horde")
+			assert.are.same({ 3364, 3500 }, { thread.sources[1].id:match(":(%d+)$") + 0, thread.sources[2].id:match(":(%d+)$") + 0 })
+		end)
 	end)
 
 	it("is found by its name in any language and its zones, and with @ words", function()
