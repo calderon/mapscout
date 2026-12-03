@@ -44,7 +44,7 @@ read_globals = {
 	-- Lua extensions of the game
 	"strsplit", "strjoin", "strtrim", "strlower", "strupper", "strsub", "strfind", "strmatch",
 	"format", "tinsert", "tremove", "wipe", "max", "min", "floor", "ceil", "abs",
-	"date", "time", "debugprofilestop", "GetBuildInfo", "geterrorhandler", "hooksecurefunc", "securecallfunction",
+	"date", "time", "debugprofilestop", "GetBuildInfo", "geterrorhandler", "seterrorhandler", "debugstack", "hooksecurefunc", "securecallfunction",
 	-- Namespaces
 	"C_AddOns", "C_AreaPoiInfo", "C_Calendar", "C_DateAndTime", "C_EventUtils", "C_XMLUtil", "C_Texture", "C_EncounterJournal", "C_Map", "C_QuestLog", "C_SuperTrack",
 	"C_TaskQuest", "C_TaxiMap", "C_Timer", "C_TooltipInfo", "C_VignetteInfo", "Enum", "C_EncodingUtil",

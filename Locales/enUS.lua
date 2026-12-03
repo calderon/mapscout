@@ -256,6 +256,13 @@ local EN = {
 	-- Copy window (UI/CopyWindow.lua)
 	COPY_CLOSE = "Close",
 
+	-- Problem report (Core/Report.lua)
+	HELP_BUG = "report a problem: a text to paste on MapScout's issues page",
+	REPORT_TITLE = "Report a problem",
+	REPORT_STEPS = "Something doesn't work as it should? Tell us and we'll fix it.\n1. Copy the text below: click it and press %s+C. It has no names of your character, guild or realm.\n2. Open the page below in your browser (you need a GitHub account), say what you were doing and what you expected, and paste the text in «MapScout report».",
+	REPORT_ADDRESS = "Page to report it (copy it into your browser):",
+	OPTIONS_REPORT = "Report a problem",
+
 	-- Options page
 	OPTIONS_ABOUT = "A search bar in the world map. Type a place, a service, a quest or coordinates; @ chooses what to search (@zona, @banco, @mision...).",
 	OPTIONS_AFTER_COMBAT = "the options will open when combat ends.",

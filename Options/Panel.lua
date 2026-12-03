@@ -1,5 +1,6 @@
 -- MapScout: its page in the game's options (Options > AddOns > MapScout).
 -- Opened with /ms (or /mapscout) alone and with the gear of the search bar.
+-- Beside the version, a button opens the problem report (Core/Report.lua).
 -- The page is registered at login but filled the first time it is shown.
 -- In combat the game may block opening the options: then it opens as soon
 -- as combat ends, with a note in chat.
@@ -32,6 +33,15 @@ local function build()
 	local version = frame:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
 	version:SetPoint("LEFT", title, "RIGHT", 8, 0)
 	version:SetText(L.VERSION:format(ns.VERSION))
+	-- beside the version (the game's «Defaults» button is at the top right):
+	-- a window with a report to paste on GitHub
+	local report = CreateFrame("Button", "MapScoutOptionsReport", frame, "UIPanelButtonTemplate")
+	report:SetText(L.OPTIONS_REPORT)
+	report:SetSize(170, 22)
+	report:SetPoint("LEFT", version, "RIGHT", 16, 0)
+	report:SetScript("OnClick", function()
+		ns.Report.Open()
+	end)
 	local about = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
 	about:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -14)
 	about:SetPoint("RIGHT", frame, "RIGHT", -16, 0)
