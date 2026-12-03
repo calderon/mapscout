@@ -96,6 +96,18 @@ describe("UI/Waypoint.lua", function()
 		assert.is_nil(find("SetMapID"))
 	end)
 
+	it("for a result at many places, stays on the open map if one is on it, else goes to the nearest", function()
+		local many = { id = 9, name = "Hilo", mapID = 1453, x = 0.5, y = 0.5, areas = {
+			{ mapID = 1453, points = { 0.5, 0.5 } }, { mapID = 1455, points = { 0.3, 0.6 } } } }
+		assert.are.equal(1455, ns.Waypoint.MapFor(many, 1455)) -- not its first place (1453)
+		assert.are.equal(1453, ns.Waypoint.MapFor(many, 1453))
+		-- no open map known, nor the player's place: its first place
+		assert.are.equal(1453, ns.Waypoint.MapFor(many, nil))
+		assert.are.equal(1455, ns.Waypoint.MapFor({ mapID = 1455, x = 0.1, y = 0.1 }, 1453))
+		assert.is_true(ns.Preview.OnSeveralMaps(many.areas))
+		assert.is_false(ns.Preview.OnSeveralMaps({ { mapID = 1453, points = { 0.1, 0.1 } } }))
+	end)
+
 	it("adds a TomTom waypoint only when the player turned it on", function()
 		local tomtom = { AddWaypoint = function(_, ...) table.insert(calls, { "TomTom", ... }) end }
 		StubGlobals({ TomTom = tomtom })

@@ -12,6 +12,9 @@
 -- ("Aldren Córdono · Stormwind · 10s 12c"), "limited" when it has only some
 -- in stock, and the tokens it asks for instead of a price. An item only sold
 -- is found the same way. Vendors of the other faction are left out.
+-- Other sources (an adapter, Items.SetExtra: QuestieDB's, #263) add vendors
+-- without a price; a vendor whose stock the pack knows comes only from the
+-- pack, and an item only they know is a result too.
 -- Items a quest of the player's log asks for come first, with the quest's
 -- name: the pack knows the quests some items were looted for, and an item
 -- objective names its item (Recorder.QuestsAsking, as the recorder links
@@ -39,6 +42,7 @@ Items.COINS = { -- copper in each coin, and its icon
 	{ 1, "Interface\\MoneyFrame\\UI-CopperIcon" },
 }
 Items.WEIGHT = 0.5
+Items.MAX_ZONES = 3 -- zones named in an item's subtitle, then "... and N more"
 Items.QUEST_WEIGHT = 0.8 -- a quest of the log asks for it
 Items.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
 
@@ -83,6 +87,23 @@ local function clientItem(field, itemID)
 	end
 	local ok, value = pcall(fn, itemID)
 	return ok and value or nil
+end
+
+-- An item's zones for its subtitle: the first MAX_ZONES, then "... and N
+-- more" (an item sold everywhere would fill the screen); nil for none
+function Items.ZonesText(zones)
+	if #zones == 0 then
+		return nil
+	end
+	local shown = {}
+	for i = 1, math.min(#zones, Items.MAX_ZONES) do
+		shown[i] = zones[i]
+	end
+	local text = table.concat(shown, ", ")
+	if #zones > Items.MAX_ZONES then
+		text = text .. " " .. L.RESULTS_MORE_SOURCES:format(#zones - Items.MAX_ZONES)
+	end
+	return text
 end
 
 -- A price in copper as the game writes it: "1[gold] 5[copper]" with the
@@ -194,52 +215,103 @@ function Items.ForPlayer(row, faction)
 	return not (row[1] == "vendor" and row.faction and faction and row.faction ~= faction)
 end
 
--- One result for an item of the pack. quest: the name of a quest of the log
--- that asks for it, if any; faction: the player's (vendors of the other one
--- are left out; an item none of whose sources is left has no result).
-function Items.Entry(data, itemID, item, locale, quest, faction)
-	local name = ns.LocalName(item.names, locale)
+-- A vendor from another source (Items.SetExtra): its point, its name and its
+-- zone, without a price (only our pack knows prices). It is the same for
+-- every item it sells, so one table is shared by all of them (spot: its point
+-- as an area of the item, shared too). npcID: so that a vendor whose stock the
+-- pack knows is left out (Items.PackVendors).
+function Items.VendorSource(npcID, name, mapID, x, y)
+	local place = ns.MapPlace(mapID)
+	return {
+		id = "vendor:" .. npcID,
+		name = name,
+		subtitle = place and place.name or nil,
+		icon = Items.SOURCE_ICONS.vendor,
+		mapID = mapID,
+		x = x,
+		y = y,
+		npcID = npcID,
+		spot = { mapID = mapID, points = { x, y }, icon = Items.SOURCE_ICONS.vendor },
+	}
+end
+
+-- The vendors whose stock the pack knows: { [npcID] = true }. For those NPCs,
+-- the pack wins over any other source (all factions: it is what they sell).
+function Items.PackVendors(data)
+	local known = {}
+	for _, item in pairs(data and data.items or {}) do
+		for _, row in ipairs(item.sources or {}) do
+			if row[1] == "vendor" then
+				known[row[2]] = true
+			end
+		end
+	end
+	return known
+end
+
+-- One result for an item. item: the pack's (or nil); more: what another
+-- source knows of it (Items.SetExtra: { names, sources }, or nil), its vendors
+-- added to the pack's unless the pack knows that vendor's stock (known:
+-- Items.PackVendors). quest: the name of a quest of the log that asks for it,
+-- if any; faction: the player's (vendors of the other one are left out; an
+-- item none of whose sources is left has no result).
+function Items.Entry(data, itemID, item, locale, quest, faction, more, known)
+	local names = item and item.names or more and more.names
+	local name = ns.LocalName(names, locale)
 	if not name then
 		return nil
 	end
 	local sources, areas, words = {}, {}, {}
-	for _, row in ipairs(item.sources or {}) do
-		if Items.ForPlayer(row, faction) then
-			local source = Items.Source(data, itemID, row, locale)
-			sources[#sources + 1] = source
-			local places = source.areas or (source.mapID and { { mapID = source.mapID, points = { source.x, source.y } } })
-			for _, each in ipairs(places or {}) do
+	local looted = {} -- the areas of what it drops from: their zones are search words
+	local function add(source)
+		sources[#sources + 1] = source
+		if source.areas then
+			for _, each in ipairs(source.areas) do
 				areas[#areas + 1] = each
+				looted[#looted + 1] = each
 			end
+		elseif source.spot or source.mapID then
+			-- a vendor: drawn on the item's map with its coin, not a small star
+			areas[#areas + 1] = source.spot or { mapID = source.mapID, points = { source.x, source.y }, icon = source.icon }
+		end
+	end
+	for _, row in ipairs(item and item.sources or {}) do
+		if Items.ForPlayer(row, faction) then
+			add(Items.Source(data, itemID, row, locale))
+		end
+	end
+	for _, source in ipairs(more and more.sources or {}) do
+		if not (known and known[source.npcID]) then
+			add(source)
 		end
 	end
 	if #sources == 0 then
 		return nil
 	end
-	for _, other in pairs(item.names) do
+	for _, other in pairs(names) do
 		if other ~= name then
 			words[#words + 1] = other:lower() -- found in every language the pack has
 		end
 	end
 	table.sort(words)
-	local zones = zonesOf(areas)
-	for _, zone in ipairs(zones) do
-		words[#words + 1] = zone:lower() -- "lino elwynn"
+	-- "lino elwynn": the zones it drops in, not its vendors' (an item sold in
+	-- every city would turn up for any city's name, over the city itself)
+	for _, zone in ipairs(zonesOf(looted)) do
+		words[#words + 1] = zone:lower()
 	end
+	local zones = zonesOf(areas)
 	local entry = {
 		id = itemID,
 		name = name,
-		subtitle = quest and L.ITEMS_FOR_QUEST:format(quest) or (#zones > 0 and table.concat(zones, ", ")) or nil,
+		subtitle = quest and L.ITEMS_FOR_QUEST:format(quest) or Items.ZonesText(zones),
 		keywords = words,
 		icon = clientItem("GetItemIconByID", itemID) or Items.ICON,
 		weight = quest and Items.QUEST_WEIGHT or Items.WEIGHT,
 		sources = sources,
 	}
-	if #sources == 1 and not sources[1].areas and sources[1].mapID then
-		-- only one vendor sells it, and it never dropped: that vendor's point,
-		-- drawn with the pin, as the vendor's own line
-		entry.mapID, entry.x, entry.y = sources[1].mapID, sources[1].x, sources[1].y
-	elseif #areas > 0 then
+	-- every place on the map, a vendor with its coin, never the pin: the item
+	-- is at many places (even sold by one vendor; its own line has the pin)
+	if #areas > 0 then
 		entry.areas = areas
 		entry.mapID = areas[1].mapID
 		entry.x, entry.y = middle(areas[1].points)
@@ -257,19 +329,30 @@ local function inLog(list, log)
 	return nil
 end
 
+-- The quest of the log that asks for an item by its ID or one of its names
+local function asking(itemID, names, log, asked)
+	local quest
+	for _, name in pairs(asked and names or {}) do
+		if not quest and (asked.names[name] or asked.ids[itemID]) then
+			quest = inLog(ns.Recorder.QuestsAsking(asked, itemID, name), log)
+		end
+	end
+	return quest
+end
+
 -- The items a quest of the log asks for: { [itemID] = quest name }. log: the
 -- log's quests { [questID] = name }; asked: Recorder.QuestItemsWanted() (item
--- objectives by name, items progress windows asked for by ID), or nil.
-function Items.Wanted(data, log, asked)
+-- objectives by name, items progress windows asked for by ID), or nil;
+-- extra: the items of other sources (Items.SetExtra), or nil.
+function Items.Wanted(data, log, asked, extra)
 	local wanted = {}
 	for itemID, item in pairs(data and data.items or {}) do
-		local quest = inLog(item.quests, log)
-		if not quest and asked then
-			for _, name in pairs(item.names or {}) do
-				quest = quest or inLog(ns.Recorder.QuestsAsking(asked, itemID, name), log)
-			end
+		wanted[itemID] = inLog(item.quests, log) or asking(itemID, item.names, log, asked)
+	end
+	for _, items in pairs(extra or {}) do
+		for itemID, more in pairs(items) do
+			wanted[itemID] = wanted[itemID] or asking(itemID, more.names, log, asked)
 		end
-		wanted[itemID] = quest
 	end
 	return wanted
 end
@@ -286,10 +369,46 @@ local function logQuests()
 	return list
 end
 
-function Items.Entries(data, locale, wanted, faction)
+-- What other sources know of each item, joined: { [itemID] = { names,
+-- sources } } (the first source's names; every source's vendors)
+local function joined(extra)
+	local list = {}
+	for _, items in pairs(extra or {}) do
+		for itemID, more in pairs(items) do
+			local seen = list[itemID]
+			if not seen then
+				list[itemID] = more
+			else
+				local sources = {}
+				for _, each in ipairs(seen.sources or {}) do
+					sources[#sources + 1] = each
+				end
+				for _, each in ipairs(more.sources or {}) do
+					sources[#sources + 1] = each
+				end
+				list[itemID] = { names = seen.names, sources = sources }
+			end
+		end
+	end
+	return list
+end
+
+-- Every result: the pack's items, with the vendors other sources know
+-- (extra: { [source] = { [itemID] = { names, sources } } }, or nil), and the
+-- items only those sources know
+function Items.Entries(data, locale, wanted, faction, extra)
 	local entries = {}
-	for itemID, item in pairs(data and data.items or {}) do
-		entries[#entries + 1] = Items.Entry(data, itemID, item, locale, wanted and wanted[itemID], faction)
+	local more = joined(extra)
+	local known = next(more) and Items.PackVendors(data) or nil
+	local items = data and data.items or {}
+	for itemID, item in pairs(items) do
+		entries[#entries + 1] = Items.Entry(data, itemID, item, locale, wanted and wanted[itemID], faction, more[itemID],
+			known)
+	end
+	for itemID, each in pairs(more) do
+		if not items[itemID] then
+			entries[#entries + 1] = Items.Entry(data, itemID, nil, locale, wanted and wanted[itemID], faction, each, known)
+		end
 	end
 	table.sort(entries, function(a, b) return a.id < b.id end)
 	return entries
@@ -298,6 +417,7 @@ end
 local provider
 local data, wantedKey -- the pack's items while on, and which ones a quest wants
 local waiting -- a look at the quest log is due
+local extra = {} -- source -> its items (Items.SetExtra)
 
 local function keyOf(wanted)
 	local list = {}
@@ -314,12 +434,21 @@ local function push(force)
 		return
 	end
 	local locale = GetLocale()
-	local wanted = Items.Wanted(data, logQuests(), ns.Recorder.QuestItemsWanted())
+	local wanted = Items.Wanted(data, logQuests(), ns.Recorder.QuestItemsWanted(), extra)
 	local key = keyOf(wanted)
 	if force or key ~= wantedKey then
 		wantedKey = key
-		provider:SetEntries(Items.Entries(data, locale, wanted, (UnitFactionGroup("player"))), { frozen = true })
+		provider:SetEntries(Items.Entries(data, locale, wanted, (UnitFactionGroup("player")), extra), { frozen = true })
 	end
+end
+
+-- What another source knows of items (nil drops it): { [itemID] = { names =
+-- { [locale] = name }, sources = { Items.VendorSource(...), ... } } }. Its
+-- vendors join the pack's sources, except those whose stock the pack knows;
+-- its items the pack lacks are results too.
+function Items.SetExtra(source, items)
+	extra[source] = items
+	push(true)
 end
 
 -- /ms debug items: how many, and the pack's state

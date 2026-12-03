@@ -10,7 +10,8 @@
 -- all of them drawn as small pulsing dots (its own icon when it has one,
 -- spotIcon), without the pin.
 -- Something found over areas (a creature) has each area's outline drawn as a
--- closed golden line, and its single points as dots, without the pin.
+-- closed golden line, and its single points as dots, without the pin (a
+-- point with an icon of its own, an item's vendor, drawn with that icon).
 -- Two layers, each with its own frames: the clicked result (pinned) stays on
 -- the map until another one is clicked or the search is cleared, redrawn on
 -- each map it falls in; it pulses for a few seconds, then stays still. The
@@ -37,6 +38,11 @@ Preview.ROUTE_THICKNESS = 3 -- route lines, on screen
 Preview.SPOT_SIZE = 16 -- the dots of a result with spots, on screen
 Preview.SPOT_TEXTURE = "Interface\\Cooldown\\star4"
 Preview.SPOT_ICON_SIZE = 14 -- a spot drawn with the result's own icon (spotIcon)
+-- The glow around a spot with an icon of its own (a vendor's coin): the
+-- game's highlighted action button border, hugging the icon (in a button it
+-- is ~1.7 times the icon's size)
+Preview.SPOT_MARK_TEXTURE = "Interface\\Buttons\\UI-ActionButton-Border"
+Preview.SPOT_MARK_SIZE = 24
 Preview.PIN_PULSE = 3 -- seconds a clicked result pulses before it stays still
 
 -- The two layers: frames made when first needed (marker, route, spots,
@@ -258,8 +264,8 @@ function Preview.SplitAreas(areas)
 	return outlines, points
 end
 
--- Where the spots of a result are on the open map: { x, y } (0-1) per spot
--- that falls inside it
+-- Where the spots of a result are on the open map: { x, y, icon } (0-1) per
+-- spot that falls inside it; icon: the spot's own (a vendor's coin), if any
 function Preview.SpotPositions(spots, openMapID)
 	local list = {}
 	for _, spot in ipairs(spots or {}) do
@@ -267,7 +273,7 @@ function Preview.SpotPositions(spots, openMapID)
 		for i = 1, #points - 1, 2 do
 			local x, y = ns.PositionOnMap(spot.mapID, points[i], points[i + 1], openMapID)
 			if x and x >= 0 and x <= 1 and y >= 0 and y <= 1 then
-				list[#list + 1] = { x, y }
+				list[#list + 1] = { x, y, spot.icon }
 			end
 		end
 	end
@@ -275,8 +281,10 @@ function Preview.SpotPositions(spots, openMapID)
 end
 
 -- Dot i of a spots frame, made once, drawn as the result's own icon or,
--- without one, a golden star
-local function spotDot(frame, i, icon)
+-- without one, a golden star. marked: a spot with an icon of its own (an
+-- item's vendor), with a golden glow around it so it stands out among the
+-- map's other icons. Returns the textures to show.
+local function spotDot(frame, i, icon, marked)
 	local dot = frame.dots[i]
 	if not dot then
 		dot = { frame:CreateTexture(nil, "ARTWORK") }
@@ -294,7 +302,19 @@ local function spotDot(frame, i, icon)
 		texture:SetVertexColor(1, 0.82, 0)
 		texture:SetSize(Preview.SPOT_SIZE, Preview.SPOT_SIZE)
 	end
-	return dot
+	if not marked then
+		if dot[2] then
+			dot[2]:Hide()
+		end
+		return { texture }
+	end
+	if not dot[2] then
+		dot[2] = frame:CreateTexture(nil, "OVERLAY")
+		dot[2]:SetTexture(Preview.SPOT_MARK_TEXTURE)
+		dot[2]:SetBlendMode("ADD")
+		dot[2]:SetSize(Preview.SPOT_MARK_SIZE, Preview.SPOT_MARK_SIZE)
+	end
+	return { dot[2], texture }
 end
 
 -- Draws every spot on the canvas. Returns true if some are on the open map.
@@ -306,7 +326,7 @@ local function showSpots(layer, target, spots, openMapID, icon)
 	local frame = layerFrame(layer, "spots", target)
 	local width, height = coverCanvas(layer, frame, target)
 	for i, position in ipairs(positions) do
-		for _, texture in ipairs(spotDot(frame, i, icon)) do
+		for _, texture in ipairs(spotDot(frame, i, position[3] or icon, position[3] ~= nil)) do
 			texture:ClearAllPoints()
 			texture:SetPoint("CENTER", frame, "TOPLEFT", position[1] * width, -position[2] * height)
 			texture:Show()
@@ -468,6 +488,18 @@ function Preview.Redraw()
 	update()
 end
 
+-- Whether a list of spots or areas is on more than one map
+function Preview.OnSeveralMaps(spots)
+	local first
+	for _, spot in ipairs(spots or {}) do
+		first = first or spot.mapID
+		if spot.mapID ~= first then
+			return true
+		end
+	end
+	return false
+end
+
 -- The tooltip of a result: name, subtitle, place and coordinates, distance.
 function Preview.FillTooltip(tooltip, result, subtitle, distance)
 	local entry = result.item.entry
@@ -475,7 +507,9 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 	if subtitle and subtitle ~= "" then
 		tooltip:AddLine(subtitle, 0.8, 0.8, 0.8)
 	end
-	local place = ns.MapPlace(entry.mapID)
+	-- the zone of its point; not for one at places on several maps (an item
+	-- sold all over: its subtitle names them, its first one means nothing)
+	local place = not ns.Preview.OnSeveralMaps(entry.spots or entry.areas) and ns.MapPlace(entry.mapID) or nil
 	if place then
 		local where = place.continentName and (place.zoneName .. " › " .. place.continentName) or place.zoneName
 		if place.name ~= place.zoneName then

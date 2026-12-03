@@ -366,10 +366,16 @@ function Perf.Memory()
 			finishMemory(result, on)
 			return
 		end
+		-- what its results and its part of the search index hold (rough, see
+		-- Perf.Size), to tell which of the two weighs
+		local record = ns.Registry.Get(id)
+		local entriesKB = record and Perf.Size(record.entries or {}) or nil
+		local indexKB = Perf.Size(ns.Index.Items(id))
 		ns.Registry.SetEnabled(id, false)
 		C_Timer.After(Perf.MEMORY_WAIT, function()
 			local now, packNow = used()
-			result.providers[#result.providers + 1] = { id = id, kb = before - now, pack = pack - packNow }
+			result.providers[#result.providers + 1] = { id = id, kb = before - now, pack = pack - packNow,
+				entries = entriesKB, index = indexKB }
 			before, pack = now, packNow
 			nextOne()
 		end)
