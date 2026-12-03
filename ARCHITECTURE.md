@@ -2,7 +2,7 @@
 
 How MapScout is built and why. Every issue that adds code should fit this document; when a decision changes, this document changes in the same pull request.
 
-MapScout is a light search bar built into the world map (`WorldMapFrame`) of World of Warcraft. It targets **WoW Forever** first (`## Interface: 16001`); Retail and Classic come later (milestone 4.0).
+MapScout is a light search bar built into the world map (`WorldMapFrame`) of World of Warcraft. It targets **WoW Forever** first (`## Interface: 16001`); Retail and Classic come later (milestone 3.0).
 
 ## Principles
 
@@ -251,7 +251,7 @@ Measured on Daniel's Mac in Forever (2026-12-03, #86) with every provider on, Qu
 
 ## Forever client API
 
-Audited in game (#20) on **WoW Forever 1.60.1 (build 71139)**, `toc=16001`, `WOW_PROJECT_ID=18`, esES client, from Ironforge, plus every zone of Kalimdor and the Eastern Kingdoms asked by mapID. The audit commands are kept in `dev/audit/` to repeat it on other clients (Retail, Classic: milestone 4.0).
+Audited in game (#20) on **WoW Forever 1.60.1 (build 71139)**, `toc=16001`, `WOW_PROJECT_ID=18`, esES client, from Ironforge, plus every zone of Kalimdor and the Eastern Kingdoms asked by mapID. The audit commands are kept in `dev/audit/` to repeat it on other clients (Retail, Classic: milestone 3.0).
 
 **Summary:** the client is modern (Settings, MenuUtil, ScrollBox, user waypoints and super-track, `C_XMLUtil`, `C_AddOns`); only pre-Dragonflight globals are missing. But several live APIs exist and **return nothing** in Forever: dungeon entrances, area POI events, map links and world quests. That content needs static data.
 
@@ -284,4 +284,4 @@ Audited in game (#20) on **WoW Forever 1.60.1 (build 71139)**, `toc=16001`, `WOW
 
 ### Services in Forever
 
-According to Daniel (from playing it; not yet checked against data), Forever has all the services in the plan (confirmed again by Daniel for #47), so the static data packs cover them all: banks, auction houses, mailboxes, innkeepers, repair vendors, stable masters, class/profession/riding/weapon trainers, **barbers**, **transmogrifiers**, **crafting stations** (anvils, forges and others), **faction/reputation quartermasters** and **guild banks**. Barbers, transmogrifiers (only three: Stormwind, Orgrimmar and Dalaran), guild masters, battlemasters, anvils and forges are in `Services.lua` (#47). Forever has **no training dummies** in its cities (they came with Wrath of the Lich King; none found in Ironforge or Stormwind, 27/11/2026), so they are not offered. Guild banks are recorded by the harvest mode when met, with no trips on purpose; quartermasters come from QuestieDB's NPC titles at runtime. Retail-only services (Catalyst, crafting orders) are still left to 4.0. Forever-only services, if any, are added when found (harvest mode, #40).
+According to Daniel (from playing it; not yet checked against data), Forever has all the services in the plan (confirmed again by Daniel for #47), so the static data packs cover them all: banks, auction houses, mailboxes, innkeepers, repair vendors, stable masters, class/profession/riding/weapon trainers, **barbers**, **transmogrifiers**, **crafting stations** (anvils, forges and others), **faction/reputation quartermasters** and **guild banks**. Barbers, transmogrifiers (only three: Stormwind, Orgrimmar and Dalaran), guild masters, battlemasters, anvils and forges are in `Services.lua` (#47). Forever has **no training dummies** in its cities (they came with Wrath of the Lich King; none found in Ironforge or Stormwind, 27/11/2026), so they are not offered. Guild banks are recorded by the harvest mode when met, with no trips on purpose; quartermasters come from QuestieDB's NPC titles at runtime. Retail-only services (Catalyst, crafting orders) are still left to 3.0. Forever-only services, if any, are added when found (harvest mode, #40).
