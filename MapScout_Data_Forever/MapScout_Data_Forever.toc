@@ -8,6 +8,7 @@
 ## Version: 0.0.0
 # x-release-please-end
 ## Category: Map
+## IconTexture: Interface\AddOns\MapScout\Media\icon
 ## LoadOnDemand: 1
 ## Dependencies: MapScout
 
