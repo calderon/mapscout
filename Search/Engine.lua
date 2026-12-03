@@ -656,14 +656,220 @@ function Engine.Search(query, opts)
 		results[max + 1] = nil
 		stats.coordinates = true
 	end
+	if #results == 0 and query.text ~= "" and not query.coords and not opts.noSuggest then
+		stats.didYouMean = Engine.DidYouMean(query, opts)
+	end
 	stats.results = #results
 	return results, stats
+end
+
+-- "Did you mean…?" ----------------------------------------------------------------
+-- Only when a search finds nothing. More tolerant than the typo pass: the
+-- first letter may be wrong and a letter changed counts as one (up to one
+-- difference in words of 3 or 4 letters, two from 5). The words come from
+-- what can be searched with the same @ filters (names and keywords), gathered
+-- once per index change. A typed word found inside some word is kept; each
+-- other one is swapped for a close word, and only a text that finds something
+-- is suggested.
+
+Engine.DID_YOU_MEAN_PER_WORD = 3 -- close words tried for each unknown word
+Engine.DID_YOU_MEAN_WORDS = 3 -- more unknown words than this: no suggestion
+Engine.DID_YOU_MEAN_TRIES = 6 -- texts searched at most to check a suggestion
+
+local DidYouMean = { words = {}, texts = {} } -- filtersKey -> words; text -> suggestion
+
+-- The words of what can be searched with these @ filters:
+-- { list = { word, ... }, count = { word = items }, text = " word word" }
+local function vocabulary(query)
+	if DidYouMean.version ~= ns.Index.version then
+		DidYouMean.words, DidYouMean.texts, DidYouMean.version = {}, {}, ns.Index.version
+	end
+	local key = filtersKey(query)
+	local vocab = DidYouMean.words[key]
+	if vocab then
+		return vocab
+	end
+	local list, count = {}, {}
+	local pool = candidates(query)
+	for i = 1, #pool do
+		local item = pool[i]
+		for _, words in ipairs({ item.nameWords, item.keywordWords }) do
+			for w = 1, #words do
+				local word = words[w]
+				local n = count[word]
+				if not n then
+					list[#list + 1] = word
+					n = 0
+				end
+				count[word] = n + 1
+			end
+		end
+	end
+	vocab = { list = list, count = count, text = " " .. table.concat(list, " ") }
+	DidYouMean.words[key] = vocab
+	return vocab
+end
+
+-- Is a typed word inside some word, as the search would find it?
+local function known(vocab, word)
+	if #word <= Engine.SHORT_WORD then
+		return find(vocab.text, " " .. word, 1, true) ~= nil
+	end
+	return find(vocab.text, word, 1, true) ~= nil
+end
+
+-- The closest words to an unknown one, best first (fewer differences, then
+-- the word more things have), or nil when there is none
+local function closeWords(vocab, word)
+	local max = #word >= 5 and 2 or 1
+	local found = {}
+	for _, candidate in ipairs(vocab.list) do
+		if math.abs(#candidate - #word) <= max and not candidate:find("^%d+$") then
+			local d = Engine.Distance(word, candidate, max)
+			if d <= max then
+				found[#found + 1] = { word = candidate, d = d, n = vocab.count[candidate] }
+			end
+		end
+	end
+	if #found == 0 then
+		return nil
+	end
+	table.sort(found, function(a, b)
+		if a.d ~= b.d then
+			return a.d < b.d
+		end
+		if a.n ~= b.n then
+			return a.n > b.n
+		end
+		return a.word < b.word
+	end)
+	for i = #found, Engine.DID_YOU_MEAN_PER_WORD + 1, -1 do
+		found[i] = nil
+	end
+	return found
+end
+
+-- How a word is written in a name that has it ("buzon" -> "buzón"), lowercase
+local function written(query, word)
+	for _, item in ipairs(candidates(query)) do
+		for _, w in ipairs(item.nameWords) do
+			if w == word then
+				for token in item.entry.name:gmatch("[^%s%p]+") do
+					if ns.Normalize(token) == word then
+						return token:lower()
+					end
+				end
+			end
+		end
+	end
+	return word
+end
+
+-- The box's text with the unknown words swapped ("@banco ventormneta" ->
+-- "@banco ventormenta"); a word not found as it was typed goes at the end
+local function swapWords(raw, swaps)
+	local done = {}
+	local text = raw:gsub("[^%s]+", function(token)
+		if token:sub(1, 1) == "@" then
+			return nil
+		end
+		local word = ns.Normalize(token)
+		if swaps[word] and not done[word] then
+			done[word] = true
+			return swaps[word]
+		end
+	end)
+	for word, swap in pairs(swaps) do
+		if not done[word] then
+			text = text .. " " .. swap
+		end
+	end
+	return text
+end
+
+-- What to suggest for a search that found nothing: { text, words } (text for
+-- the box, words: the swapped words as written), or nil
+function Engine.DidYouMean(query, opts)
+	local vocab = vocabulary(query)
+	local cacheKey = filtersKey(query) .. "|" .. query.text
+	local cached = DidYouMean.texts[cacheKey]
+	if cached ~= nil then
+		return cached or nil
+	end
+	local unknown, options = {}, {}
+	for _, word in ipairs(query.words) do
+		if not known(vocab, word) then
+			if #word < 3 or word:find("^%d+$") or #unknown >= Engine.DID_YOU_MEAN_WORDS then
+				DidYouMean.texts[cacheKey] = false
+				return nil
+			end
+			local close = closeWords(vocab, word)
+			if not close then
+				DidYouMean.texts[cacheKey] = false
+				return nil
+			end
+			unknown[#unknown + 1] = word
+			options[#options + 1] = close
+		end
+	end
+	-- every pick of one close word per unknown word, fewest differences first
+	local picks = { { d = 0, rank = 0 } }
+	for u, close in ipairs(options) do
+		local more = {}
+		for _, pick in ipairs(picks) do
+			for rank, option in ipairs(close) do
+				local nextPick = { d = pick.d + option.d, rank = pick.rank + rank }
+				for k = 1, u - 1 do
+					nextPick[k] = pick[k]
+				end
+				nextPick[u] = option.word
+				more[#more + 1] = nextPick
+			end
+		end
+		picks = more
+	end
+	table.sort(picks, function(a, b)
+		if a.d ~= b.d then
+			return a.d < b.d
+		end
+		return a.rank < b.rank
+	end)
+	local suggestion = false
+	for t = 1, math.min(#picks, Engine.DID_YOU_MEAN_TRIES) do
+		local pick = picks[t]
+		local swapped = {}
+		for k, word in ipairs(unknown) do
+			swapped[word] = pick[k]
+		end
+		local tryQuery = {}
+		for k, v in pairs(query) do
+			tryQuery[k] = v
+		end
+		tryQuery.words = {}
+		for w, word in ipairs(query.words) do
+			tryQuery.words[w] = swapped[word] or word
+		end
+		tryQuery.text = table.concat(tryQuery.words, " ")
+		local found = Engine.Search(tryQuery, { max = 1, zoneMapID = opts.zoneMapID, noSuggest = true })
+		if #found > 0 then
+			local swaps, words = {}, {}
+			for k, word in ipairs(unknown) do
+				swaps[word] = written(query, pick[k])
+				words[k] = swaps[word]
+			end
+			suggestion = { text = swapWords(query.raw, swaps), words = words }
+			break
+		end
+	end
+	DidYouMean.texts[cacheKey] = suggestion
+	return suggestion or nil
 end
 
 -- Forgets the previous searches (no narrowing on the next one)
 function Engine.Reset()
 	recent = {}
 	candidatesCache, candidatesVersion = {}, nil
+	DidYouMean.words, DidYouMean.texts, DidYouMean.version = {}, {}, nil
 end
 
 -- Whatever changes the index also lets go of the kept lists at once, so they

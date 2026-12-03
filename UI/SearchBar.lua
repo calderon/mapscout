@@ -359,6 +359,8 @@ function SearchBar.Create()
 		local chosen = ns.Results and ns.Results.Chosen()
 		if chosen then
 			ns.Waypoint.Go(chosen, self:GetText()) -- Enter: the selected result, or the first
+		elseif ns.Results and ns.Results.Suggestion() then
+			ns.Results.UseSuggestion(ns.Results.Suggestion()) -- nothing found: "Did you mean…?"
 		end
 	end)
 	if type(box.clearButton) == "table" then

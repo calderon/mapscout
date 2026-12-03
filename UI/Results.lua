@@ -35,7 +35,7 @@ Results.SOURCE_INDENT = 16
 
 local rows = {} -- the pool of row frames, as many as fit in view
 local tops, heights = {}, {} -- where each line starts in the list, and how tall it is
-Results.lines = {} -- what is shown: { kind = "zone"|"elsewhere"|"group"|"result"|"empty"|"hint", ... }
+Results.lines = {} -- what is shown: { kind = "zone"|"elsewhere"|"group"|"result"|"empty"|"hint"|"didyoumean", ... }
 
 -- Building the lines ------------------------------------------------------------
 
@@ -154,7 +154,12 @@ function Results.Build(results, query, stats)
 			lines[1] = { kind = "empty", text = L.RESULTS_DISABLED:format(table.concat(off, ", ")) }
 		elseif query and (query.text ~= "" or #query.filters > 0) then
 			lines[1] = { kind = "empty", text = L.RESULTS_NONE }
-			lines[2] = { kind = "hint", text = L.RESULTS_HINT }
+			local suggestion = stats and stats.didYouMean
+			if suggestion then -- "Did you mean «ventormenta»?": clicking it searches that
+				lines[2] = { kind = "didyoumean", suggestion = suggestion,
+					text = L.RESULTS_DID_YOU_MEAN:format(strtrim(suggestion.text)) }
+			end
+			lines[#lines + 1] = { kind = "hint", text = L.RESULTS_HINT }
 		end
 		return lines
 	end
@@ -226,6 +231,7 @@ end
 
 local HEADER_COLOR = { 1, 0.82, 0 } -- the game's gold
 local GROUP_COLOR = { 0.6, 0.6, 0.6 }
+local SUGGESTION_COLOR = { 0.4, 0.78, 1 } -- a link: it can be clicked
 
 local function iconOf(item)
 	local record = ns.Registry.Get(item.provider)
@@ -289,6 +295,8 @@ local function createRow(parent, index)
 		local line = self.line
 		if line and line.kind == "result" then
 			ns.Waypoint.Go(line.result, ns.SearchBar.box:GetText())
+		elseif line and line.kind == "didyoumean" then
+			Results.UseSuggestion(line.suggestion)
 		end
 	end)
 	return row
@@ -299,7 +307,7 @@ local function fillRow(row, line, height)
 	row.line = line
 	local isResult = line.kind == "result"
 	row.Selected:SetShown(isResult and Results.lines[Results.selected or 0] == line)
-	row:EnableMouse(isResult)
+	row:EnableMouse(isResult or line.kind == "didyoumean")
 	row.Icon:SetShown(isResult)
 	row.Sub:SetShown(isResult)
 	row.Distance:SetShown(isResult and line.distance ~= nil)
@@ -321,6 +329,10 @@ local function fillRow(row, line, height)
 		row.Name:SetPoint("TOPLEFT", 4, -3)
 		row.Name:SetPoint("RIGHT", row, "RIGHT", -4, 0)
 		row.Name:SetTextColor(HEADER_COLOR[1], HEADER_COLOR[2], HEADER_COLOR[3])
+	elseif line.kind == "didyoumean" then
+		row.Name:SetPoint("LEFT", 4, 0)
+		row.Name:SetPoint("RIGHT", row, "RIGHT", -4, 0)
+		row.Name:SetTextColor(SUGGESTION_COLOR[1], SUGGESTION_COLOR[2], SUGGESTION_COLOR[3])
 	else
 		row.Name:SetPoint("LEFT", (line.kind == "group" and 12) or (line.kind == "more" and 24 + Results.SOURCE_INDENT) or 4, 0)
 		local color = (line.kind == "group" or line.kind == "more") and GROUP_COLOR or HEADER_COLOR
@@ -744,6 +756,27 @@ function Results.NthResult(n)
 	for _, line in ipairs(Results.lines) do
 		if line.number == n then
 			return line.result
+		end
+	end
+end
+
+-- "Did you mean…?" (#157): the suggested text goes in the box and is searched
+function Results.UseSuggestion(suggestion)
+	local box = ns.SearchBar.box
+	if not (box and suggestion) then
+		return
+	end
+	box:SetText(suggestion.text)
+	box:SetFocus()
+	box:SetCursorPosition(#suggestion.text)
+	ns.SearchBar.Search()
+end
+
+-- The "Did you mean…?" shown, or nil
+function Results.Suggestion()
+	for _, line in ipairs(Results.lines) do
+		if line.kind == "didyoumean" then
+			return line.suggestion
 		end
 	end
 end
