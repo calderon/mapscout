@@ -1,5 +1,6 @@
 -- MapScout: the list of results under the search bar.
---   In <open map>          results in the open map (or inside it), with distance
+--   In <open map>          results in the open map (or inside it), with distance;
+--                          equally good matches nearest first (Engine.NearestFirst)
 --   Elsewhere
 --     Continent › Zone     the rest, grouped, groups in the order of their best result
 -- Each row: icon, name, subtitle (category · place) and, in this zone, distance.
@@ -191,7 +192,10 @@ function Results.Build(results, query, stats)
 		local entry = result.item.entry
 		local line = { kind = "result", result = result, text = entry.name, subtitle = subtitle(result) }
 		if result.inZone and not entry.isMap then
-			local yards = ns.EntryDistance(entry)
+			local yards = result.yards -- worked out by the engine, to sort them
+			if yards == nil then
+				yards = ns.EntryDistance(entry)
+			end
 			line.distance = yards and ns.FormatDistance(yards)
 		end
 		lines[#lines + 1] = line
