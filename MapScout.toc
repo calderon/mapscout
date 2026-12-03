@@ -68,6 +68,7 @@ UI/ContributeAsk.lua
 Options/Panel.lua
 Options/Contribute.lua
 Options/Categories.lua
+Options/History.lua
 
 #@do-not-package@
 Debug/Sample.lua

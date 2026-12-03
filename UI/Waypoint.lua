@@ -7,7 +7,8 @@
 --      marker), and a TomTom waypoint (with Bridge loaded and no TomTom,
 --      Bridge's TomTom turns it into a stop)
 --   4. closes the list and leaves the box, so the map is free to use
---   5. remembers the choice: how often (ranking, #58) and recent (history, #59)
+--   5. remembers the choice: how often (ranking) and recent (the history the
+--      empty box shows, UI/Suggestions.lua)
 
 local _, ns = ...
 local L = ns.L
@@ -105,6 +106,38 @@ function Waypoint.Remember(result, text)
 			history[i] = nil
 		end
 	end
+end
+
+-- The character's recent choices, newest first ({ key, text, name, time })
+function Waypoint.History()
+	return ns.charDB and ns.charDB.history or {}
+end
+
+function Waypoint.ClearHistory()
+	if ns.charDB then
+		ns.charDB.history = {}
+	end
+end
+
+-- Goes to a choice of the history. When it can't be found any more (its
+-- kind of search turned off, gone from the data) or has no place, what was
+-- typed then is searched again instead. Returns true when it went there.
+function Waypoint.GoBack(choice)
+	local box = ns.SearchBar.box
+	local text = choice.text ~= "" and choice.text or choice.name or ""
+	if box then
+		box:SetText(text) -- as if it had been typed: back in the box, its results
+	end
+	local item = ns.Index.Find(choice.key)
+	if item and Waypoint.Go({ item = item }, text) then
+		return true
+	end
+	if box then
+		box:SetFocus()
+		box:SetCursorPosition(#text)
+	end
+	ns.SearchBar.Search()
+	return false
 end
 
 -- The map to open for a result. One at many places (spots, areas: an item's

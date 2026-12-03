@@ -13,8 +13,9 @@
 -- The keyboard also walks the results (#56): Up/Down select one, Tab the
 -- first of the next group (Shift+Tab back), Alt+1-9 goes to the Nth one,
 -- Enter to the selected one (or the first). While the @ suggestions are
--- open (UI/Suggestions.lua), Up/Down, Tab, Enter and Esc are theirs. While the box has the focus no
--- key reaches the game.
+-- open (UI/Suggestions.lua), Up/Down, Tab, Enter and Esc are theirs. The
+-- same list shows the recent searches in an empty box (#58). While the box
+-- has the focus no key reaches the game.
 -- Other modules (the results list) hear every search with ns.SearchBar.Listen.
 
 local _, ns = ...
@@ -295,7 +296,7 @@ function SearchBar.Create()
 	end)
 	box:HookScript("OnTabPressed", function()
 		if suggesting() then
-			ns.Suggestions.Accept()
+			ns.Suggestions.Accept(true) -- a recent search: back in the box, not there yet
 			return
 		end
 		flush()
@@ -321,12 +322,13 @@ function SearchBar.Create()
 		end)
 		ns.Waypoint.Go(result, text)
 	end)
-	-- Back to a box that still has text: show its results again
+	-- Back to a box that still has text: show its results again. Empty: the
+	-- recent searches (UI/Suggestions.lua)
 	box:HookScript("OnEditFocusGained", function(self)
 		if self:GetText() ~= "" then
 			SearchBar.Search()
-			suggest()
 		end
+		suggest()
 	end)
 	box:HookScript("OnEditFocusLost", function()
 		-- a press on the list itself picks a word (UI/Suggestions.lua): keep it
