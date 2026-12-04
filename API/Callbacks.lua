@@ -1,0 +1,91 @@
+-- MapScout: events other addons can follow.
+--   MapScoutAPI:RegisterCallback(owner, event, fn) -> true/false
+--   MapScoutAPI:UnregisterCallback(owner [, event])
+-- One function per owner and event (registering again replaces it), as in
+-- Bridge's API. fn(event, ...) runs through API.SafeCall: an error in another
+-- addon is reported and never breaks MapScout or the other listeners.
+-- Tables handed to listeners are copies: changing them changes nothing here.
+--
+-- Events:
+--   RESULT_HOVER (result)  the mouse (or the keyboard's selection) is on a
+--                          result of the list; result is a copy of its entry
+--                          plus provider and key
+--   RESULT_LEAVE (result)  it left that result (another one, the list closed)
+
+local _, ns = ...
+local API = ns.API
+
+local Callbacks = {}
+ns.Callbacks = Callbacks
+
+Callbacks.EVENTS = {
+	RESULT_HOVER = true,
+	RESULT_LEAVE = true,
+}
+
+local listeners = {} -- event -> list of { owner, fn }, in the order they came
+
+local function find(list, owner)
+	for i, listener in ipairs(list) do
+		if listener.owner == owner then
+			return i
+		end
+	end
+end
+
+function Callbacks.Register(owner, event, fn)
+	if owner == nil or not Callbacks.EVENTS[event] or type(fn) ~= "function" then
+		return false
+	end
+	local list = listeners[event] or {}
+	listeners[event] = list
+	local i = find(list, owner)
+	if i then
+		list[i].fn = fn
+	else
+		list[#list + 1] = { owner = owner, fn = fn }
+	end
+	return true
+end
+
+function Callbacks.Unregister(owner, event)
+	for name, list in pairs(listeners) do
+		if event == nil or event == name then
+			local i = find(list, owner)
+			if i then
+				table.remove(list, i)
+			end
+		end
+	end
+end
+
+-- Is anyone listening? (so nothing is copied for nobody)
+function Callbacks.Has(event)
+	local list = listeners[event]
+	return list ~= nil and #list > 0
+end
+
+-- Tells every listener of event; tables in the arguments are copied for each
+function Callbacks.Fire(event, ...)
+	local list = listeners[event]
+	if not list or #list == 0 then
+		return
+	end
+	local n = select("#", ...)
+	local args = { ... }
+	-- A listener that unregisters while being told doesn't skip the next one
+	local copy = {}
+	for i, listener in ipairs(list) do
+		copy[i] = listener
+	end
+	for _, listener in ipairs(copy) do
+		local given = {}
+		for i = 1, n do
+			given[i] = type(args[i]) == "table" and ns.CopyTable(args[i]) or args[i]
+		end
+		API.SafeCall(listener.fn, event, unpack(given, 1, n))
+	end
+end
+
+API.Define("RegisterCallback", Callbacks.Register)
+API.Define("UnregisterCallback", Callbacks.Unregister)

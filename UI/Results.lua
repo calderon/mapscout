@@ -36,6 +36,41 @@ Results.SOURCE_INDENT = 16
 local rows = {} -- the pool of row frames, as many as fit in view
 local tops, heights = {}, {} -- where each line starts in the list, and how tall it is
 Results.lines = {} -- what is shown: { kind = "zone"|"elsewhere"|"group"|"result"|"empty"|"hint"|"didyoumean", ... }
+local highlighted -- the line another addon lit (MapScoutAPI:HighlightPlace)
+local hovered -- the result under the mouse (or selected), as told to other addons
+
+-- Other addons follow the hovered result (API/Callbacks.lua): RESULT_LEAVE for
+-- the one before, RESULT_HOVER for the new one, each told once (rows filled
+-- again under a still mouse don't repeat it). They get its entry with the
+-- provider and key, copied.
+local function public(result)
+	local item = result.item
+	local copy = {}
+	for k, v in pairs(item.entry) do
+		copy[k] = v
+	end
+	copy.provider, copy.key = item.provider, item.key
+	return copy
+end
+
+local function tellHover(result)
+	local entry = result and result.item.entry
+	if entry == (hovered and hovered.item.entry) then
+		return
+	end
+	local before = hovered
+	hovered = result
+	local Callbacks = ns.Callbacks
+	if not Callbacks then
+		return
+	end
+	if before and Callbacks.Has("RESULT_LEAVE") then
+		Callbacks.Fire("RESULT_LEAVE", public(before))
+	end
+	if result and Callbacks.Has("RESULT_HOVER") then
+		Callbacks.Fire("RESULT_HOVER", public(result))
+	end
+end
 
 -- Building the lines ------------------------------------------------------------
 
@@ -278,6 +313,7 @@ local function createRow(parent, index)
 			return
 		end
 		ns.Preview.Show(line.result.item.entry)
+		tellHover(line.result)
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 		ns.Preview.FillTooltip(GameTooltip, line.result, line.subtitle, line.distance)
 		if line.number and line.number <= 9 then -- its key from the box (Option on Mac)
@@ -289,6 +325,7 @@ local function createRow(parent, index)
 	row:SetScript("OnLeave", function()
 		ns.Preview.Hide()
 		GameTooltip:Hide()
+		tellHover(nil)
 	end)
 	-- Click: go there; right click: the result's menu (UI/Menu.lua)
 	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
@@ -310,6 +347,11 @@ local function fillRow(row, line, height)
 	row.line = line
 	local isResult = line.kind == "result"
 	row.Selected:SetShown(isResult and Results.lines[Results.selected or 0] == line)
+	if isResult and line == highlighted then -- lit by another addon, as a hover
+		row:LockHighlight()
+	else
+		row:UnlockHighlight()
+	end
 	row:EnableMouse(isResult or line.kind == "didyoumean")
 	row.Icon:SetShown(isResult)
 	row.Sub:SetShown(isResult)
@@ -553,6 +595,7 @@ end
 -- Shows these lines (or hides the list when there are none).
 function Results.Show(lines)
 	Results.lines = lines
+	highlighted = nil -- that line is gone
 	Results.selected = nil -- a new list: nothing selected (Enter: the first)
 	local number = 0
 	for _, line in ipairs(lines) do
@@ -611,10 +654,12 @@ function Results.Hide()
 		ns.Menu.Close() -- its result is gone with the list
 	end
 	Results.selected = nil
+	highlighted = nil
 	if Results.frame then
 		Results.frame:Hide()
 	end
 	ns.Preview.Hide()
+	tellHover(nil)
 end
 
 function Results.IsShown()
@@ -826,3 +871,30 @@ ns.SearchBar.Listen(function(results, query, stats)
 	end
 	Results.Show(Results.Build(results, query, stats))
 end)
+
+-- Another addon lights line i (API/Highlight.lua): its row as if hovered,
+-- its place on the map. Only one at a time.
+function Results.Highlight(i)
+	local line = Results.lines[i]
+	if not (line and line.kind == "result") then
+		return
+	end
+	highlighted = line
+	Results.Render(Results.offset)
+	ns.Preview.Show(line.result.item.entry)
+end
+
+-- The lit line goes dark; its place leaves the map unless the mouse is on
+-- another result (that one's preview stays)
+function Results.ClearHighlight()
+	if not highlighted then
+		return
+	end
+	local entry = highlighted.result.item.entry
+	highlighted = nil
+	Results.Render(Results.offset)
+	local mouseOnIt = hovered and hovered.item.entry == entry
+	if not mouseOnIt and ns.Preview.HoverPlace() == entry then
+		ns.Preview.Hide()
+	end
+end
