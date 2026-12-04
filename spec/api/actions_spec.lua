@@ -38,7 +38,6 @@ describe("API/Actions.lua", function()
 			"UI/Menu.lua", "API/Actions.lua" }) do
 			LoadAddonFile(file, ns)
 		end
-		ns.Menu.Remove("go")
 	end)
 
 	local function texts(list)

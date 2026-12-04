@@ -61,7 +61,6 @@ local EN = {
 	RESULTS_DID_YOU_MEAN = "Did you mean «%s»?",
 	RESULTS_KEY = "%s+%d: go here from the search box",
 	RESULTS_RIGHT_CLICK = "Right-click: more options",
-	MENU_GO = "Go there",
 	RESULTS_WIDENED = "Nothing in %s; showing all of %s",
 	RESULTS_DISABLED = "%s: turned off in the options (/ms)",
 	RESULTS_ROAMS = "Walks a route · approximate position",
