@@ -70,6 +70,9 @@ local EN = {
 	PREVIEW_SPOTS = "It can appear at any of these points, and moves between them: it may not be there now.",
 	RESULTS_SPOTS = "%d spots",
 	RESULTS_SPOT = "1 spot",
+	RESULTS_AREAS = "%d areas",
+	RESULTS_UNFOLD = "Click: list every point",
+	RESULTS_FOLD = "Click: hide the points",
 	PREVIEW_AREAS = "Found around these areas.",
 	PREVIEW_DISTANCE = "%s away",
 

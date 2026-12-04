@@ -32,6 +32,8 @@ Results.MIN_WIDTH = 300 -- never narrower, even when the box is
 Results.DEFAULT_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 Results.MAX_SOURCES = 5 -- source rows under a result
 Results.SOURCE_INDENT = 16
+Results.FOLD_SIZE = 14 -- the + / - of a result with many points
+Results.unfolded = {} -- item key -> true: its points are listed (until the text changes)
 
 local rows = {} -- the pool of row frames, as many as fit in view
 local tops, heights = {}, {} -- where each line starts in the list, and how tall it is
@@ -89,6 +91,8 @@ local function subtitle(result)
 			count = count + #list.points / 2
 		end
 		parts[#parts + 1] = count == 1 and L.RESULTS_SPOT or L.RESULTS_SPOTS:format(count) -- may be at any of them
+	elseif entry.areas and #entry.areas > 1 then
+		parts[#parts + 1] = L.RESULTS_AREAS:format(#entry.areas)
 	end
 	local place = ns.MapPlace(entry.mapID)
 	if place and result.inZone and place.mapID ~= ns.Map.GetMapID() then
@@ -171,9 +175,72 @@ function Results.AddSources(lines, result)
 	end
 end
 
+-- The places of a result found at many points (#323): each of its spots (a
+-- vein, an herb), or the middle of each of its areas (a creature). Fewer than
+-- two: it is a single place, as any result.
+function Results.PointsOf(entry)
+	local list = {}
+	if type(entry.spots) == "table" then
+		for _, spot in ipairs(entry.spots) do
+			local p = spot.points or {}
+			for i = 1, #p - 1, 2 do
+				list[#list + 1] = { mapID = spot.mapID, x = p[i], y = p[i + 1] }
+			end
+		end
+	elseif type(entry.areas) == "table" then
+		for _, area in ipairs(entry.areas) do
+			local p, sx, sy, n = area.points or {}, 0, 0, 0
+			for i = 1, #p - 1, 2 do
+				sx, sy, n = sx + p[i], sy + p[i + 1], n + 1
+			end
+			if n > 0 then
+				list[#list + 1] = { mapID = area.mapID, x = sx / n, y = sy / n }
+			end
+		end
+	end
+	return list
+end
+
+-- The rows of an unfolded result's points, the nearest first (those whose
+-- distance can't be known last, in their order). Each one is a place of its
+-- own (click, preview, menu), its parent the result (what the history keeps).
+function Results.AddPoints(lines, result, groupLine)
+	local entry, list = result.item.entry, {}
+	for i, point in ipairs(Results.PointsOf(entry)) do
+		list[i] = { point = point, order = i, yards = ns.DistanceToPlayer(point.mapID, point.x, point.y) }
+	end
+	table.sort(list, function(a, b)
+		if (a.yards ~= nil) ~= (b.yards ~= nil) then
+			return a.yards ~= nil
+		end
+		if a.yards and a.yards ~= b.yards then
+			return a.yards < b.yards
+		end
+		return a.order < b.order
+	end)
+	for _, each in ipairs(list) do
+		local point = each.point
+		local place = ns.MapPlace(point.mapID)
+		local placeEntry = { name = entry.name, mapID = point.mapID, x = point.x, y = point.y,
+			icon = entry.spotIcon or entry.icon, subtitle = place and place.name }
+		local item = { provider = result.item.provider, category = result.item.category, key = result.item.key,
+			entry = placeEntry }
+		lines[#lines + 1] = {
+			kind = "result", source = true, groupLine = groupLine, text = entry.name, subtitle = placeEntry.subtitle,
+			distance = each.yards and ns.FormatDistance(each.yards) or nil,
+			result = { item = item, inZone = result.inZone, parent = result },
+		}
+	end
+end
+
 -- Turns the engine's results into the lines of the list.
 function Results.Build(results, query, stats)
 	local lines = {}
+	-- A new search: every result with many points starts folded again
+	local text = query and query.text or ""
+	if text ~= Results.foldText then
+		Results.unfolded, Results.foldText = {}, text
+	end
 	if #results == 0 then
 		local off = disabledFilters(stats and stats.disabledByText or (query and query.filters))
 		if #off > 0 then
@@ -222,6 +289,15 @@ function Results.Build(results, query, stats)
 	local function addResult(result)
 		local entry = result.item.entry
 		local line = { kind = "result", result = result, text = entry.name, subtitle = subtitle(result) }
+		if #Results.PointsOf(entry) > 1 then
+			-- Many points: a group row, without distance, that unfolds them
+			line.group = true
+			lines[#lines + 1] = line
+			if Results.unfolded[result.item.key] then
+				Results.AddPoints(lines, result, line)
+			end
+			return
+		end
 		if result.inZone and not entry.isMap then
 			local yards = result.yards -- worked out by the engine, to sort them
 			if yards == nil then
@@ -297,6 +373,10 @@ local function createRow(parent, index)
 	row.Selected:SetAllPoints()
 	row.Selected:SetColorTexture(1, 0.82, 0, 0.18) -- the game's gold, faint
 	row.Selected:Hide()
+	row.Fold = row:CreateTexture(nil, "ARTWORK")
+	row.Fold:SetSize(Results.FOLD_SIZE, Results.FOLD_SIZE)
+	row.Fold:SetPoint("RIGHT", -4, 0)
+	row.Fold:Hide()
 	-- Hover: preview on the map and tooltip (MapScout's own rows)
 	row:SetScript("OnEnter", function(self)
 		local line = self.line
@@ -307,7 +387,9 @@ local function createRow(parent, index)
 		tellHover(line.result)
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 		ns.Preview.FillTooltip(GameTooltip, line.result, line.subtitle, line.distance)
-		if line.number and line.number <= 9 then -- its key from the box (Option on Mac)
+		if line.group then
+			GameTooltip:AddLine(Results.unfolded[line.result.item.key] and L.RESULTS_FOLD or L.RESULTS_UNFOLD, 0.5, 0.5, 0.5)
+		elseif line.number and line.number <= 9 then -- its key from the box (Option on Mac)
 			GameTooltip:AddLine(L.RESULTS_KEY:format(ns.KeyName("ALT"), line.number), 0.5, 0.5, 0.5)
 		end
 		if ns.Menu and #ns.Menu.For(line.result) > 0 then -- only when its menu has something
@@ -326,6 +408,8 @@ local function createRow(parent, index)
 		local line = self.line
 		if line and line.kind == "result" and button == "RightButton" then
 			ns.Menu.Open(self, line.result)
+		elseif line and line.group then
+			Results.ToggleGroup(line)
 		elseif line and line.kind == "result" then
 			ns.Waypoint.Go(line.result, ns.SearchBar.box:GetText())
 		elseif line and line.kind == "didyoumean" then
@@ -349,6 +433,11 @@ local function fillRow(row, line, height)
 	row.Icon:SetShown(isResult)
 	row.Sub:SetShown(isResult)
 	row.Distance:SetShown(isResult and line.distance ~= nil)
+	row.Fold:SetShown(isResult and line.group == true)
+	if line.group then
+		row.Fold:SetTexture(Results.unfolded[line.result.item.key] and "Interface\\Buttons\\UI-MinusButton-Up"
+			or "Interface\\Buttons\\UI-PlusButton-Up")
+	end
 	row.Name:ClearAllPoints()
 	row.Icon:ClearAllPoints()
 	row.Icon:SetPoint("LEFT", line.source and 4 + Results.SOURCE_INDENT or 4, 0)
@@ -586,13 +675,16 @@ function Results.IsFollowingDistances()
 end
 
 -- Shows these lines (or hides the list when there are none).
-function Results.Show(lines)
+-- keepScroll: the same list changed (a group folded or unfolded): it stays
+-- where it was scrolled to
+function Results.Show(lines, keepScroll)
+	local offset = keepScroll and Results.offset or 0
 	Results.lines = lines
 	highlighted = nil -- that line is gone
 	Results.selected = nil -- a new list: nothing selected (Enter: the first)
 	local number = 0
 	for _, line in ipairs(lines) do
-		if line.kind == "result" then
+		if line.kind == "result" and not line.group then -- a group row is not a place to go
 			number = number + 1
 			line.number = number -- Alt+number picks it
 		end
@@ -634,8 +726,8 @@ function Results.Show(lines)
 	scroll:SetPoint("BOTTOMRIGHT", -4 - (Results.overflows and SCROLL_BAR_SPACE or 0), 4)
 	content:SetSize(inner, y)
 	frame:SetSize(width, Results.viewHeight + 8)
-	scroll:SetVerticalScroll(0)
-	Results.Render(0) -- also when the scroll was already at the top
+	scroll:SetVerticalScroll(offset)
+	Results.Render(offset) -- also when the scroll was already there
 	Results.UpdateScrollBar()
 	frame:Show()
 	startDistances(lines)
@@ -683,7 +775,7 @@ end
 -- The first result shown (what Enter goes to), or nil
 function Results.FirstResult()
 	for _, line in ipairs(Results.lines) do
-		if line.kind == "result" then
+		if line.kind == "result" and not line.group then
 			return line.result
 		end
 	end
@@ -703,7 +795,7 @@ local function nextResult(lines, i, step)
 		elseif i < 1 then
 			i = n
 		end
-		if lines[i].kind == "result" then
+		if lines[i].kind == "result" and not lines[i].group then
 			return i
 		end
 	end
@@ -890,4 +982,33 @@ function Results.ClearHighlight()
 	if not mouseOnIt and ns.Preview.HoverPlace() == entry then
 		ns.Preview.Hide()
 	end
+end
+
+-- A click on a group row: its points listed under it, or taken away
+function Results.ToggleGroup(line)
+	local lines, at = Results.lines, nil
+	for i, each in ipairs(lines) do
+		if each == line then
+			at = i
+			break
+		end
+	end
+	if not at then
+		return
+	end
+	local key = line.result.item.key
+	if Results.unfolded[key] then
+		Results.unfolded[key] = nil
+		while lines[at + 1] and lines[at + 1].groupLine == line do
+			table.remove(lines, at + 1)
+		end
+	else
+		Results.unfolded[key] = true
+		local added = {}
+		Results.AddPoints(added, line.result, line)
+		for i, each in ipairs(added) do
+			table.insert(lines, at + i, each)
+		end
+	end
+	Results.Show(lines, true)
 end
