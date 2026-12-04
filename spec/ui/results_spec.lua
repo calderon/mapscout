@@ -230,6 +230,59 @@ describe("UI/Results.lua", function()
 		assert.are.equal(ns.Results.lines[2].result, ns.Results.FirstResult())
 	end)
 
+	it("folds a result with many points into a group row that lists them, the nearest first", function()
+		StubGlobals({
+			UnitPosition = function() return 0, 0, 0, 0 end,
+			CreateVector2D = function(x, y) return { x = x, y = y } end,
+		})
+		_G.C_Map.GetWorldPosFromMapPos = function(_, pos)
+			return 0, { GetXY = function() return pos.x * 100, 0 end }
+		end
+		MapScoutAPI:RegisterProvider("gathering", { name = "Recolección" }):SetEntries({
+			{ id = "copper", name = "Filón de cobre", mapID = 1455, x = 0.9, y = 0.5,
+				spots = { { mapID = 1455, points = { 0.9, 0.5, 0.1, 0.5, 0.4, 0.5 } } } },
+		})
+		assert.are.same({ "zone: In Forjaz", "result: Filón de cobre | Recolección · 3 spots" }, search("cobre"))
+		local group = ns.Results.lines[2]
+		assert.is_true(group.group)
+		assert.is_nil(group.distance)
+		assert.is_nil(group.number) -- not a place to go: no Alt+number
+		assert.is_nil(ns.Results.FirstResult()) -- nor Enter
+
+		ns.Results.ToggleGroup(group)
+		assert.are.equal(5, #ns.Results.lines)
+		local near = ns.Results.lines[3]
+		assert.are.equal("10 yd", near.distance)
+		assert.are.equal("40 yd", ns.Results.lines[4].distance)
+		assert.are.equal("90 yd", ns.Results.lines[5].distance)
+		assert.is_true(near.source)
+		assert.are.equal(0.1, near.result.item.entry.x)
+		assert.is_nil(near.result.item.entry.spots) -- each point is a single place
+		assert.are.equal(group.result, near.result.parent)
+		assert.are.equal(1, near.number)
+		assert.are.equal(near.result, ns.Results.FirstResult())
+
+		search("cobre") -- the same search again (the map moved): still unfolded
+		assert.are.equal(5, #ns.Results.lines)
+		ns.Results.ToggleGroup(ns.Results.lines[2])
+		assert.are.equal(2, #ns.Results.lines)
+		ns.Results.ToggleGroup(ns.Results.lines[2])
+		search("filon de cobre") -- a new search: folded again
+		assert.are.equal(2, #ns.Results.lines)
+	end)
+
+	it("lists the middle of each area of a creature", function()
+		local points = ns.Results.PointsOf({ areas = {
+			{ mapID = 1, points = { 0.1, 0.1, 0.3, 0.1, 0.2, 0.4 } },
+			{ mapID = 2, points = { 0.5, 0.5 } },
+		} })
+		assert.are.equal(2, #points)
+		assert.is_true(math.abs(points[1].x - 0.2) < 1e-9)
+		assert.is_true(math.abs(points[1].y - 0.2) < 1e-9)
+		assert.are.same({ mapID = 2, x = 0.5, y = 0.5 }, points[2])
+		assert.are.same({}, ns.Results.PointsOf({ mapID = 1, x = 0.5, y = 0.5 }))
+	end)
+
 	describe("a click outside", function()
 		local box
 
