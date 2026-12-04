@@ -310,7 +310,9 @@ local function createRow(parent, index)
 		if line.number and line.number <= 9 then -- its key from the box (Option on Mac)
 			GameTooltip:AddLine(L.RESULTS_KEY:format(ns.KeyName("ALT"), line.number), 0.5, 0.5, 0.5)
 		end
-		GameTooltip:AddLine(L.RESULTS_RIGHT_CLICK, 0.5, 0.5, 0.5)
+		if ns.Menu and #ns.Menu.For(line.result) > 0 then -- only when its menu has something
+			GameTooltip:AddLine(L.RESULTS_RIGHT_CLICK, 0.5, 0.5, 0.5)
+		end
 		GameTooltip:Show()
 	end)
 	row:SetScript("OnLeave", function()

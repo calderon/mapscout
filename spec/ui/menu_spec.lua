@@ -37,7 +37,6 @@ describe("UI/Menu.lua", function()
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "API/MapScoutAPI.lua", "UI/Menu.lua" }) do
 			LoadAddonFile(file, ns)
 		end
-		ns.Menu.Remove("go") -- each test sets its own actions
 	end)
 
 	local function ids(list)
@@ -106,11 +105,5 @@ describe("UI/Menu.lua", function()
 		ns.Menu.Add({ id = "no", text = "No", OnClick = noop, IsAvailable = function() return false end })
 		assert.is_false(ns.Menu.Open(CreateFrame("Button"), entry()))
 		assert.is_nil(opened)
-	end)
-
-	it("has Go there for a result with a place only", function()
-		LoadAddonFile("UI/Menu.lua", ns) -- the built-in actions again
-		assert.same({ "go" }, ids(ns.Menu.For(entry())))
-		assert.same({}, ids(ns.Menu.For(entry({ x = false }))))
 	end)
 end)

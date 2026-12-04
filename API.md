@@ -51,7 +51,7 @@ Lighting up a result does not fire `RESULT_HOVER`: only the player's own hover d
 | `Run` | `function(result)`: what choosing it does. |
 | `Submenu` | `function(result)` returning `{ { text = "...", Run = function(result) end }, ... }`: a submenu instead of `Run`. Hidden when it returns no entry. |
 | `IsAvailable` | `function(result)`: return `true` to show it. Shown for every result when missing. |
-| `order` | Lower first. MapScout's "Go there" is 10; 100 by default. |
+| `order` | Lower first; 100 by default. |
 | `provider` | A provider's id: the action is hidden while that provider is turned off. |
 
 Each function gets its own copy of the result, as in the events, and runs safely. A row of an item's source (a vendor, a drop) gives `source = true` and `parent`, the item's result.

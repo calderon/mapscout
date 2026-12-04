@@ -6,14 +6,13 @@
 --     provider (hidden while that provider is off), and OnClick(result) or
 --     Submenu(result), which returns its entries: { { text, OnClick() }, ... }
 --     (an action with an empty submenu is hidden). An action that fails is
---     left out, never the menu.
+--     left out, never the menu. Choosing one closes the results list.
 --   * The menu is the game's modern one (MenuUtil), or the old drop-down
 --     where it is missing, and opens right under the row, not at the cursor.
 --   * result is the row's: { item = { entry, provider, ... } }; a source row
 --     (an item's vendor or drop) also has result.parent, the item's.
 
 local _, ns = ...
-local L = ns.L
 
 local Menu = {}
 ns.Menu = Menu
@@ -123,12 +122,26 @@ function Menu.Close()
 	open = nil
 end
 
+-- After an action the results list closes, as after choosing a result: the
+-- player did what they came for (a route set, a stop added)
+local function closeList()
+	if ns.Results and ns.Results.IsShown() then
+		ns.Results.Hide()
+		local box = ns.SearchBar and ns.SearchBar.box
+		if box then
+			box:ClearFocus()
+		end
+	end
+end
+
 local function run(item, result)
 	ns.API.SafeCall(item.action.OnClick, result)
+	closeList()
 end
 
 local function runChild(child)
 	ns.API.SafeCall(child.OnClick)
+	closeList()
 end
 
 -- Where the cursor is along the row, in the row's units (the menu opens there)
@@ -223,19 +236,3 @@ function Menu.Open(row, result)
 	end
 	return true
 end
-
--- MapScout's own actions ---------------------------------------------------------
-
--- Go there: what a left click does (for a result with a place)
-Menu.Add({
-	id = "go",
-	order = 10,
-	text = L.MENU_GO,
-	IsAvailable = function(result)
-		local entry = result.item.entry
-		return entry.mapID ~= nil and entry.x ~= nil and entry.y ~= nil
-	end,
-	OnClick = function(result)
-		ns.Waypoint.Go(result, ns.SearchBar.box and ns.SearchBar.box:GetText() or "")
-	end,
-})
