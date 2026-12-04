@@ -2,7 +2,7 @@
 
 Other addons talk to MapScout through the global `MapScoutAPI`. Functions work with `:` or `.` (`MapScoutAPI:Foo(x)` is the same as `MapScoutAPI.Foo(x)`). The API is read-only and versioned: `MapScoutAPI.version` only goes up with incompatible changes. Check that `MapScoutAPI` exists before using it: MapScout is always optional.
 
-This page covers following and driving the results list. The full reference (providers, result fields, actions) comes with MapScout 2.0.
+This page covers following and driving the results list, and adding actions to its results. The full reference (providers, result fields, actions) comes with MapScout 2.0.
 
 ## Events
 
@@ -36,6 +36,26 @@ This page covers following and driving the results list. The full reference (pro
 
 Lighting up a result does not fire `RESULT_HOVER`: only the player's own hover does, so two addons following each other never loop.
 
+## Actions on results
+
+| Function | Returns | What it does |
+|---|---|---|
+| `MapScoutAPI:RegisterResultAction(id, spec)` | `true` | Adds an entry to the right-click menu of every result it applies to. Registering the same `id` again replaces it. A bad `spec` raises an error. |
+| `MapScoutAPI:UnregisterResultAction(id)` | — | Removes it. |
+
+`spec`:
+
+| Field | What it does |
+|---|---|
+| `text` | The entry's text: a string, or `function(result)` returning one (nil or `""` hides it for that result). Required. |
+| `Run` | `function(result)`: what choosing it does. |
+| `Submenu` | `function(result)` returning `{ { text = "...", Run = function(result) end }, ... }`: a submenu instead of `Run`. Hidden when it returns no entry. |
+| `IsAvailable` | `function(result)`: return `true` to show it. Shown for every result when missing. |
+| `order` | Lower first. MapScout's "Go there" is 10; 100 by default. |
+| `provider` | A provider's id: the action is hidden while that provider is turned off. |
+
+Each function gets its own copy of the result, as in the events, and runs safely. A row of an item's source (a vendor, a drop) gives `source = true` and `parent`, the item's result.
+
 ## Example: Bridge
 
 ```lua
@@ -48,6 +68,19 @@ if MapScoutAPI then
         LightStopNear(nil)
     end)
 end
+
+-- "Add to route ▸" in every result's menu, one entry per saved route
+MapScoutAPI:RegisterResultAction("bridge-add-to-route", {
+    text = "Add to route",
+    IsAvailable = function(result) return result.mapID ~= nil and result.provider ~= "bridge" end,
+    Submenu = function(result)
+        local entries = {}
+        for _, route in ipairs(SavedRoutes()) do
+            entries[#entries + 1] = { text = route.name, Run = function(r) AddStop(route, r.mapID, r.x, r.y, r.name) end }
+        end
+        return entries
+    end,
+})
 
 -- The player hovers one of our stops: light up its result in MapScout
 stopPin:HookScript("OnEnter", function(self)
