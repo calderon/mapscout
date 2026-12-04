@@ -283,17 +283,20 @@ local function createRow(parent, index)
 		if line.number and line.number <= 9 then -- its key from the box (Option on Mac)
 			GameTooltip:AddLine(L.RESULTS_KEY:format(ns.KeyName("ALT"), line.number), 0.5, 0.5, 0.5)
 		end
+		GameTooltip:AddLine(L.RESULTS_RIGHT_CLICK, 0.5, 0.5, 0.5)
 		GameTooltip:Show()
 	end)
 	row:SetScript("OnLeave", function()
 		ns.Preview.Hide()
 		GameTooltip:Hide()
 	end)
-	-- Click: go there (the right button is for the menu, #61)
-	row:RegisterForClicks("LeftButtonUp")
-	row:SetScript("OnClick", function(self)
+	-- Click: go there; right click: the result's menu (UI/Menu.lua)
+	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+	row:SetScript("OnClick", function(self, button)
 		local line = self.line
-		if line and line.kind == "result" then
+		if line and line.kind == "result" and button == "RightButton" then
+			ns.Menu.Open(self, line.result)
+		elseif line and line.kind == "result" then
 			ns.Waypoint.Go(line.result, ns.SearchBar.box:GetText())
 		elseif line and line.kind == "didyoumean" then
 			Results.UseSuggestion(line.suggestion)
@@ -604,6 +607,9 @@ end
 
 function Results.Hide()
 	stopDistances()
+	if ns.Menu then
+		ns.Menu.Close() -- its result is gone with the list
+	end
 	Results.selected = nil
 	if Results.frame then
 		Results.frame:Hide()
@@ -626,7 +632,7 @@ end
 function Results.ClickedSomewhere()
 	local box = ns.SearchBar.box
 	local suggestions = ns.Suggestions and ns.Suggestions.frame
-	if Results.frame:IsMouseOver() or (box and box:IsMouseOver())
+	if Results.frame:IsMouseOver() or (box and box:IsMouseOver()) or (ns.Menu and ns.Menu.IsOpen())
 		or (suggestions and suggestions:IsShown() and suggestions:IsMouseOver()) then
 		return
 	end

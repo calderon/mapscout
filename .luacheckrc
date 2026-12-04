@@ -69,4 +69,7 @@ read_globals = {
 	-- Frames and UI
 	"UIParent", "WorldFrame", "WorldMapFrame", "GameTooltip", "MenuUtil", "Settings", "UiMapPoint",
 	"ChatFrame_OpenChat", "DEFAULT_CHAT_FRAME", "EventRegistry", "TomTom", "UISpecialFrames",
+	-- the old drop-down menu, where MenuUtil is missing (UI/Menu.lua)
+	"UIDropDownMenu_Initialize", "UIDropDownMenu_CreateInfo", "UIDropDownMenu_AddButton", "ToggleDropDownMenu",
+	"CloseDropDownMenus", "DropDownList1", "GetCursorPosition",
 }
