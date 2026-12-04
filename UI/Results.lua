@@ -42,16 +42,7 @@ local hovered -- the result under the mouse (or selected), as told to other addo
 -- Other addons follow the hovered result (API/Callbacks.lua): RESULT_LEAVE for
 -- the one before, RESULT_HOVER for the new one, each told once (rows filled
 -- again under a still mouse don't repeat it). They get its entry with the
--- provider and key, copied.
-local function public(result)
-	local item = result.item
-	local copy = {}
-	for k, v in pairs(item.entry) do
-		copy[k] = v
-	end
-	copy.provider, copy.key = item.provider, item.key
-	return copy
-end
+-- provider and key, copied (ns.PublicResult).
 
 local function tellHover(result)
 	local entry = result and result.item.entry
@@ -65,10 +56,10 @@ local function tellHover(result)
 		return
 	end
 	if before and Callbacks.Has("RESULT_LEAVE") then
-		Callbacks.Fire("RESULT_LEAVE", public(before))
+		Callbacks.Fire("RESULT_LEAVE", ns.PublicResult(before))
 	end
 	if result and Callbacks.Has("RESULT_HOVER") then
-		Callbacks.Fire("RESULT_HOVER", public(result))
+		Callbacks.Fire("RESULT_HOVER", ns.PublicResult(result))
 	end
 end
 

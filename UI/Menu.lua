@@ -1,9 +1,12 @@
 -- MapScout: the right-click menu of a result.
---   * Actions come from a list: MapScout's own (Menu.Add) and, later, other
---     addons' (RegisterResultAction, 2.0) go through the same one.
+--   * Actions come from a list: MapScout's own (Menu.Add) and other addons'
+--     (MapScoutAPI:RegisterResultAction, API/Actions.lua) go through the same one.
 --   * Each action: id, text (a string or function(result)), order (lower
 --     first, 100 by default), IsAvailable(result) (hidden when false),
---     OnClick(result). An action that fails is left out, never the menu.
+--     provider (hidden while that provider is off), and OnClick(result) or
+--     Submenu(result), which returns its entries: { { text, OnClick() }, ... }
+--     (an action with an empty submenu is hidden). An action that fails is
+--     left out, never the menu.
 --   * The menu is the game's modern one (MenuUtil), or the old drop-down
 --     where it is missing, and opens right under the row, not at the cursor.
 --   * result is the row's: { item = { entry, provider, ... } }; a source row
@@ -22,7 +25,8 @@ local actions = {} -- id -> action
 -- Adds an action (or replaces the one with the same id)
 function Menu.Add(action)
 	assert(type(action) == "table" and type(action.id) == "string", "an action needs an id")
-	assert(type(action.OnClick) == "function", "an action needs OnClick")
+	assert(type(action.OnClick) == "function" or type(action.Submenu) == "function",
+		"an action needs OnClick or Submenu")
 	assert(type(action.text) == "string" or type(action.text) == "function", "an action needs a text")
 	actions[action.id] = action
 end
@@ -39,20 +43,51 @@ local function ask(fn, result)
 	end
 end
 
--- The actions that apply to a result, in order: { { action, text }, ... }
+-- A submenu's entries that can be shown: { { text, OnClick }, ... }, or nil
+local function submenu(action, result)
+	local given = ask(action.Submenu, result)
+	if type(given) ~= "table" then
+		return nil
+	end
+	local list = {}
+	for _, each in ipairs(given) do
+		if type(each) == "table" and type(each.text) == "string" and each.text ~= ""
+			and type(each.OnClick) == "function" then
+			list[#list + 1] = { text = each.text, OnClick = each.OnClick }
+		end
+	end
+	return #list > 0 and list or nil
+end
+
+-- Is the action's provider (if it names one) on?
+local function providerOn(action)
+	if action.provider == nil then
+		return true
+	end
+	local record = ns.Registry and ns.Registry.Get(action.provider)
+	return record ~= nil and record.enabled == true
+end
+
+-- The actions that apply to a result, in order: { { action, text, children }, ... }
 function Menu.For(result)
 	local list = {}
 	for _, action in pairs(actions) do
-		local available = true
-		if action.IsAvailable then
+		local available = providerOn(action)
+		if available and action.IsAvailable then
 			available = ask(action.IsAvailable, result) == true
 		end
 		local text = action.text
 		if available and type(text) == "function" then
 			text = ask(text, result)
 		end
+		local children
+		if available and action.Submenu then
+			children = submenu(action, result)
+			available = children ~= nil
+		end
 		if available and type(text) == "string" and text ~= "" then
-			list[#list + 1] = { action = action, text = text, order = tonumber(action.order) or Menu.DEFAULT_ORDER }
+			list[#list + 1] = { action = action, text = text, children = children,
+				order = tonumber(action.order) or Menu.DEFAULT_ORDER }
 		end
 	end
 	table.sort(list, function(a, b)
@@ -92,6 +127,10 @@ local function run(item, result)
 	ns.API.SafeCall(item.action.OnClick, result)
 end
 
+local function runChild(child)
+	ns.API.SafeCall(child.OnClick)
+end
+
 -- Where the cursor is along the row, in the row's units (the menu opens there)
 local function cursorX(row)
 	local x = GetCursorPosition and GetCursorPosition()
@@ -106,9 +145,18 @@ local function openModern(row, result, items)
 	local menu = MenuUtil.CreateContextMenu(row, function(_, root)
 		root:CreateTitle(result.item.entry.name)
 		for _, item in ipairs(items) do
-			root:CreateButton(item.text, function()
-				run(item, result)
-			end)
+			if item.children then
+				local sub = root:CreateButton(item.text)
+				for _, child in ipairs(item.children) do
+					sub:CreateButton(child.text, function()
+						runChild(child)
+					end)
+				end
+			else
+				root:CreateButton(item.text, function()
+					run(item, result)
+				end)
+			end
 		end
 	end)
 	-- it opens at the cursor: under the row instead, where the click was
@@ -124,15 +172,31 @@ end
 
 local function openOld(row, result, items)
 	dropdown = dropdown or CreateFrame("Frame", "MapScoutResultMenu", UIParent, "UIDropDownMenuTemplate")
-	UIDropDownMenu_Initialize(dropdown, function(_, level)
+	UIDropDownMenu_Initialize(dropdown, function(_, level, menuList)
+		if level == 2 and menuList then -- a submenu's entries
+			for _, child in ipairs(menuList) do
+				local info = UIDropDownMenu_CreateInfo()
+				info.text, info.notCheckable = child.text, true
+				info.func = function()
+					runChild(child)
+					CloseDropDownMenus()
+				end
+				UIDropDownMenu_AddButton(info, level)
+			end
+			return
+		end
 		local title = UIDropDownMenu_CreateInfo()
 		title.text, title.isTitle, title.notCheckable = result.item.entry.name, true, true
 		UIDropDownMenu_AddButton(title, level)
 		for _, item in ipairs(items) do
 			local info = UIDropDownMenu_CreateInfo()
 			info.text, info.notCheckable = item.text, true
-			info.func = function()
-				run(item, result)
+			if item.children then
+				info.hasArrow, info.menuList, info.keepShownOnClick = true, item.children, true
+			else
+				info.func = function()
+					run(item, result)
+				end
 			end
 			UIDropDownMenu_AddButton(info, level)
 		end

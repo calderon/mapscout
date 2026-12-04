@@ -25,6 +25,24 @@ Callbacks.EVENTS = {
 
 local listeners = {} -- event -> list of { owner, fn }, in the order they came
 
+-- What other addons get of a result of the list (events, actions): its
+-- entry's fields plus provider and key; a source row (an item's vendor or
+-- drop) also says source = true and has parent, the item's. Shallow: what is
+-- handed out is copied again (Callbacks.Fire, API/Actions.lua).
+function ns.PublicResult(result)
+	local item = result.item
+	local copy = {}
+	for k, v in pairs(item.entry) do
+		copy[k] = v
+	end
+	copy.provider, copy.key = item.provider, item.key
+	if result.parent then
+		copy.source = true
+		copy.parent = ns.PublicResult(result.parent)
+	end
+	return copy
+end
+
 local function find(list, owner)
 	for i, listener in ipairs(list) do
 		if listener.owner == owner then
