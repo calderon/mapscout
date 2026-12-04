@@ -440,6 +440,11 @@ function Preview.Show(place)
 	return layers.hover.shown ~= nil
 end
 
+-- The hovered place shown now, or nil
+function Preview.HoverPlace()
+	return layers.hover.place
+end
+
 -- Hides the hovered place; the pinned one stays
 function Preview.Hide()
 	layers.hover.place = nil
