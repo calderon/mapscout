@@ -216,7 +216,8 @@ function Perf.Stop()
 		session.search = nil
 	end
 	local built, items = ns.Index.Stats()
-	session.index = { built = built, items = items }
+	local words, letters = ns.Index.WordStats()
+	session.index = { built = built, items = items, words = words, letters = letters }
 	session.adapters = {}
 	for _, name in ipairs({ "QuestieAdapter", "QuestieServices", "QuestieSpiritHealers", "GatherMateAdapter" }) do
 		local module = ns[name]
@@ -276,8 +277,11 @@ local function pow2(n)
 	return n > 0 and p or 0
 end
 
-function Perf.Size(root)
+function Perf.Size(root, skip)
 	local seen, bytes = {}, 0
+	for _, t in ipairs(skip or {}) do -- counted apart (a provider's words point at its items)
+		seen[t] = true
+	end
 	local stack = { root }
 	while #stack > 0 do
 		local t = table.remove(stack)
@@ -337,7 +341,8 @@ local function finishMemory(result, on)
 	table.sort(sorted, function(a, b) return a.kb > b.kb end)
 	ns.Print(("perf: memoria %.0f KB; sin proveedores %.0f KB. Los que más:"):format(result.total, result.core))
 	for i = 1, math.min(5, #sorted) do
-		DEFAULT_CHAT_FRAME:AddMessage(("  %s: %.0f KB"):format(sorted[i].id, sorted[i].kb))
+		DEFAULT_CHAT_FRAME:AddMessage(("  %s: %.0f KB (palabras del índice: %s KB)"):format(sorted[i].id, sorted[i].kb,
+			sorted[i].words and ("%.0f"):format(sorted[i].words) or "?"))
 	end
 	ns.Print("perf: guardado. Haz /reload para escribirlo en el archivo.")
 end
@@ -371,11 +376,12 @@ function Perf.Memory()
 		local record = ns.Registry.Get(id)
 		local entriesKB = record and Perf.Size(record.entries or {}) or nil
 		local indexKB = Perf.Size(ns.Index.Items(id))
+		local wordsKB = ns.Index.WordsOf(id) and Perf.Size(ns.Index.WordsOf(id), ns.Index.Items(id)) or nil
 		ns.Registry.SetEnabled(id, false)
 		C_Timer.After(Perf.MEMORY_WAIT, function()
 			local now, packNow = used()
 			result.providers[#result.providers + 1] = { id = id, kb = before - now, pack = pack - packNow,
-				entries = entriesKB, index = indexKB }
+				entries = entriesKB, index = indexKB, words = wordsKB }
 			before, pack = now, packNow
 			nextOne()
 		end)
