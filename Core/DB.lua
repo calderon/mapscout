@@ -17,14 +17,13 @@ local DB = {}
 ns.DB = DB
 
 -- Raise SCHEMA and add DB.migrations.account[n] / .char[n] when the layout changes.
-DB.SCHEMA = 2
+DB.SCHEMA = 3
 
 DB.ACCOUNT_DEFAULTS = {
 	options = {
 		providers = {}, -- providerID -> false when the player turned it off
 		categories = {}, -- "providerID.categoryID" -> false when turned off
 		settings = {}, -- "providerID.settingID" -> value when not the default
-		waypoint = { native = false, superTrack = false, tomtom = false }, -- going to a result only shows it
 		bar = { position = "TOPLEFT", x = 0, y = 0, scale = 1 },
 		maxResults = 50,
 	},
@@ -56,6 +55,14 @@ DB.migrations.account[2] = function(db)
 	local waypoint = db.options and db.options.waypoint
 	if type(waypoint) == "table" then
 		waypoint.native, waypoint.superTrack = false, false
+	end
+end
+
+-- 2 -> 3: going to a result never sets a pin of its own any more (#339: the
+-- game's pin, tracking it and TomTom are gone), so their settings go too.
+DB.migrations.account[3] = function(db)
+	if type(db.options) == "table" then
+		db.options.waypoint = nil
 	end
 end
 

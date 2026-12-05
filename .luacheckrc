@@ -46,7 +46,7 @@ read_globals = {
 	"format", "tinsert", "tremove", "wipe", "max", "min", "floor", "ceil", "abs",
 	"date", "time", "debugprofilestop", "GetBuildInfo", "geterrorhandler", "seterrorhandler", "debugstack", "hooksecurefunc", "securecallfunction",
 	-- Namespaces
-	"C_AddOns", "C_AreaPoiInfo", "C_Calendar", "C_DateAndTime", "C_EventUtils", "C_XMLUtil", "C_Texture", "C_EncounterJournal", "C_Map", "C_QuestLog", "C_SuperTrack",
+	"C_AddOns", "C_AreaPoiInfo", "C_Calendar", "C_DateAndTime", "C_EventUtils", "C_XMLUtil", "C_Texture", "C_EncounterJournal", "C_Map", "C_QuestLog",
 	"C_TaskQuest", "C_TaxiMap", "C_Timer", "C_AddOnProfiler", "C_TooltipInfo", "C_VignetteInfo", "Enum", "C_EncodingUtil",
 	-- Functions
 	"CreateFrame", "CreateFramePool", "GetTaxiMapID", "bit", "UnitLevel", "UnitRace", "UnitClass", "GetNumTrainerServices", "GetTrainerServiceSkillLine", "UnitQuestTrivialLevelRange", "NumTaxiNodes", "TaxiNodeName", "TaxiNodeGetType", "CreateVector2D", "UnitPosition", "GetLocale", "GetTime", "InCombatLockdown", "IsMacClient",
@@ -69,7 +69,7 @@ read_globals = {
 	-- Frames and UI
 	"UIParent", "WorldFrame", "WorldMapFrame", "GameTooltip", "MenuUtil", "Settings", "UiMapPoint",
 	"ChatFrame_OpenChat", "OpenWorldMap", "ToggleWorldMap", "SendChatMessage", "IsInGroup", "IsInRaid", "IsInGuild", "IsInInstance",
-	"GetUnitName", "Ambiguate", "DEFAULT_CHAT_FRAME", "EventRegistry", "TomTom", "UISpecialFrames",
+	"GetUnitName", "Ambiguate", "DEFAULT_CHAT_FRAME", "EventRegistry", "UISpecialFrames",
 	-- the old drop-down menu, where MenuUtil is missing (UI/Menu.lua)
 	"UIDropDownMenu_Initialize", "UIDropDownMenu_CreateInfo", "UIDropDownMenu_AddButton", "ToggleDropDownMenu",
 	"CloseDropDownMenus", "DropDownList1", "GetCursorPosition",

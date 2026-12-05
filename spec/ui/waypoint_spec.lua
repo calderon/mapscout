@@ -62,32 +62,13 @@ describe("UI/Waypoint.lua", function()
 		end
 	end
 
-	local function pinsOn()
-		MapScoutDB.options.waypoint.native = true
-		MapScoutDB.options.waypoint.superTrack = true
-	end
-
-	it("by default opens the place's map and shows the halo, without the game's pin", function()
+	it("opens the place's map and shows the halo, never a pin of its own", function()
 		assert.is_true(ns.Waypoint.Go(result("buzon de forjaz"), "buzon de forjaz"))
 		assert.are.same({ "SetMapID", 1455 }, find("SetMapID"))
 		assert.is_nil(find("SetUserWaypoint"))
 		assert.is_nil(find("SuperTrack"))
 		assert.is_table(ns.Preview.shown)
-		assert.are.equal(0, #ChatLog) -- no "can't set a pin" message: none was wanted
-	end)
-
-	it("sets and tracks the game's pin when the player turns them on", function()
-		pinsOn()
-		assert.is_true(ns.Waypoint.Go(result("buzon de forjaz"), "buzon de forjaz"))
-		assert.are.same({ "SetMapID", 1455 }, find("SetMapID"))
-		assert.are.same({ "SetUserWaypoint", { mapID = 1455, x = 0.3, y = 0.6 } }, find("SetUserWaypoint"))
-		assert.are.same({ "SuperTrack", true }, find("SuperTrack"))
-	end)
-
-	it("puts the pin on the zone when the place's own map doesn't allow it", function()
-		pinsOn()
-		ns.Waypoint.Go(result("museo"))
-		assert.are.same({ "SetUserWaypoint", { mapID = 1455, x = 0.25, y = 0.25 } }, find("SetUserWaypoint"))
+		assert.are.equal(0, #ChatLog)
 	end)
 
 	it("doesn't change the map when it is already open", function()
@@ -106,26 +87,6 @@ describe("UI/Waypoint.lua", function()
 		assert.are.equal(1455, ns.Waypoint.MapFor({ mapID = 1455, x = 0.1, y = 0.1 }, 1453))
 		assert.is_true(ns.Preview.OnSeveralMaps(many.areas))
 		assert.is_false(ns.Preview.OnSeveralMaps({ { mapID = 1453, points = { 0.1, 0.1 } } }))
-	end)
-
-	it("adds a TomTom waypoint only when the player turned it on", function()
-		local tomtom = { AddWaypoint = function(_, ...) table.insert(calls, { "TomTom", ... }) end }
-		StubGlobals({ TomTom = tomtom })
-		ns.Waypoint.Go(result("buzon de forjaz"))
-		assert.is_nil(find("TomTom"))
-		MapScoutDB.options.waypoint.tomtom = true
-		ns.Waypoint.Go(result("buzon de forjaz"))
-		local call = find("TomTom")
-		assert.are.same({ 1455, 0.3, 0.6 }, { call[2], call[3], call[4] })
-		assert.are.equal("Buzón de Forjaz", call[5].title)
-	end)
-
-	it("can set the game's pin without tracking it", function()
-		pinsOn()
-		MapScoutDB.options.waypoint.superTrack = false
-		ns.Waypoint.Go(result("buzon de forjaz"))
-		assert.is_nil(find("SuperTrack"))
-		assert.is_table(find("SetUserWaypoint"))
 	end)
 
 	it("closes the list, leaves the box and keeps the place drawn until another click", function()
@@ -190,13 +151,6 @@ describe("UI/Waypoint.lua", function()
 	it("does nothing for a result without a place", function()
 		assert.is_false(ns.Waypoint.Go(result("sin sitio")))
 		assert.is_nil(find("SetUserWaypoint"))
-	end)
-
-	it("says so when the player wants the pin and the game allows none there", function()
-		pinsOn()
-		_G.C_Map.CanSetUserWaypointOnMap = function() return false end
-		ns.Waypoint.Go(result("buzon de forjaz"))
-		assert.matches("doesn't allow a map pin for Buzón de Forjaz", ChatLog[#ChatLog], 1, true)
 	end)
 
 	it("goes to the Nth result with Alt+number, without typing its letter", function()

@@ -117,7 +117,7 @@ describe("Core/DB.lua", function()
 			assert.are.equal(ns.db, MapScoutDB)
 			assert.are.equal(ns.charDB, MapScoutCharDB)
 			assert.are.equal(DB.SCHEMA, MapScoutDB.schema)
-			assert.is_table(MapScoutDB.options.waypoint)
+			assert.is_nil(MapScoutDB.options.waypoint)
 			assert.is_table(MapScoutDB.aliases)
 			assert.is_table(MapScoutDB.blacklist)
 			assert.is_table(MapScoutDB.favorites)
@@ -128,12 +128,12 @@ describe("Core/DB.lua", function()
 
 		it("keeps the player's saved values", function()
 			load()
-			_G.MapScoutDB = { schema = 2, aliases = { ah = "key" }, options = { maxResults = 20, waypoint = { tomtom = true } } }
+			_G.MapScoutDB = { schema = 3, aliases = { ah = "key" }, options = { maxResults = 20, bar = { scale = 1.2 } } }
 			addonLoaded()
 			assert.are.equal("key", MapScoutDB.aliases.ah)
 			assert.are.equal(20, MapScoutDB.options.maxResults)
-			assert.is_true(MapScoutDB.options.waypoint.tomtom) -- kept
-			assert.is_false(MapScoutDB.options.waypoint.native) -- completed from the defaults
+			assert.are.equal(1.2, MapScoutDB.options.bar.scale) -- kept
+			assert.are.equal("TOPLEFT", MapScoutDB.options.bar.position) -- completed from the defaults
 		end)
 
 		it("ignores other addons and listens only once", function()
@@ -163,39 +163,56 @@ describe("Core/DB.lua", function()
 		addonLoaded()
 		assert.is_nil(MapScoutDB.audit)
 		assert.is_nil(MapScoutDB.audit2)
-		assert.are.equal(2, MapScoutDB.schema)
+		assert.are.equal(ns.DB.SCHEMA, MapScoutDB.schema)
 		assert.are.equal("upgraded", ns.DB.state.account)
 	end)
 
 	it("turns the game's map pin and its tracking off when upgrading to schema 2", function()
+		local db = { options = { waypoint = { native = true, superTrack = true, tomtom = true } } }
 		load()
-		_G.MapScoutDB = { schema = 1, options = { waypoint = { native = true, superTrack = true, tomtom = true } } }
+		ns.DB.migrations.account[2](db)
+		assert.are.same({ native = false, superTrack = false, tomtom = true }, db.options.waypoint)
+	end)
+
+	it("drops the waypoint settings when upgrading to schema 3", function()
+		load()
+		_G.MapScoutDB = { schema = 2, options = { maxResults = 20, waypoint = { native = false, tomtom = true } } }
 		addonLoaded()
-		assert.are.same({ native = false, superTrack = false, tomtom = true }, MapScoutDB.options.waypoint)
-		assert.are.equal(2, MapScoutDB.schema)
+		assert.is_nil(rawget(MapScoutDB.options, "waypoint"))
+		assert.are.equal(20, MapScoutDB.options.maxResults)
+		assert.are.equal(3, MapScoutDB.schema)
+	end)
+
+	it("drops them from schema 1 too, through every step", function()
+		load()
+		_G.MapScoutDB = { schema = 1, options = { waypoint = { native = true } } }
+		addonLoaded()
+		assert.is_nil(rawget(MapScoutDB.options, "waypoint"))
+		assert.are.equal(3, MapScoutDB.schema)
 	end)
 
 	it("saves only what the player changed, also after an older version saved all", function()
 		load()
-		_G.MapScoutDB = { schema = 2, options = { maxResults = 50, waypoint = { native = false, tomtom = true } } }
+		_G.MapScoutDB = { schema = 3, options = { maxResults = 50, bar = { scale = 1, x = 40 } } }
 		addonLoaded()
 		assert.is_nil(rawget(MapScoutDB.options, "maxResults")) -- equal to the default: removed on load
-		assert.is_true(rawget(MapScoutDB.options.waypoint, "tomtom")) -- changed: kept
+		assert.is_nil(rawget(MapScoutDB.options.bar, "scale")) -- the same
+		assert.are.equal(40, rawget(MapScoutDB.options.bar, "x")) -- changed: kept
 		assert.are.equal(50, MapScoutDB.options.maxResults) -- still read through
 		MapScoutDB.options.maxResults = 20
-		MapScoutDB.options.waypoint.tomtom = false -- back to the default
+		MapScoutDB.options.bar.x = 0 -- back to the default
 		frame:Fire("PLAYER_LOGOUT")
 		assert.are.equal(20, rawget(MapScoutDB.options, "maxResults"))
-		assert.is_nil(rawget(MapScoutDB.options.waypoint, "tomtom"))
+		assert.is_nil(rawget(MapScoutDB.options.bar, "x"))
 	end)
 
 	it("/ms debug db shows the state and sizes", function()
 		load()
-		_G.MapScoutCharDB = { schema = 2, history = { "bank", "mail" } }
+		_G.MapScoutCharDB = { schema = 3, history = { "bank", "mail" } }
 		addonLoaded()
 		SlashCmdList.MAPSCOUT("debug db")
 		local out = table.concat(ChatLog, "\n")
-		assert.matches("schema 2 (current 2), account new, character current", out, 1, true)
+		assert.matches("schema 3 (current 3), account new, character current", out, 1, true)
 		assert.matches("2 recent searches", out, 1, true)
 	end)
 

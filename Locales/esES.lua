@@ -79,7 +79,6 @@ L.PREVIEW_AREAS = "Se encuentra por estas zonas."
 L.PREVIEW_DISTANCE = "a %s"
 
 -- Ir a un resultado
-L.WAYPOINT_NOT_POSSIBLE = "el juego no permite poner un punto de destino para %s aquí; el mapa te enseña dónde está."
 
 -- Lugares (proveedor de geografía)
 L.GEOGRAPHY_NAME = "Lugares"
