@@ -6,7 +6,9 @@
 --     provider (hidden while that provider is off), and OnClick(result) or
 --     Submenu(result), which returns its entries: { { text, OnClick() }, ... }
 --     (an action with an empty submenu is hidden). An action that fails is
---     left out, never the menu. Choosing one closes the results list.
+--     left out, never the menu. Choosing one closes the results list, unless
+--     the action has keepOpen: then the list is searched again, to show
+--     what it changed (a favorite's star).
 --   * The menu is the game's modern one (MenuUtil), or the old drop-down
 --     where it is missing, and opens right under the row, not at the cursor.
 --   * result is the row's: { item = { entry, provider, ... } }; a source row
@@ -136,7 +138,11 @@ end
 
 local function run(item, result)
 	ns.API.SafeCall(item.action.OnClick, result)
-	closeList()
+	if item.action.keepOpen and ns.SearchBar and ns.SearchBar.Search then
+		ns.SearchBar.Search(true) -- the list is open: refreshed, not closed
+	else
+		closeList()
+	end
 end
 
 local function runChild(child)

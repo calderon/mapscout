@@ -5,10 +5,12 @@
 -- box ("@service ") and the search runs. Esc closes the list. It sits over
 -- the top of the results list and goes away when the word is complete, the
 -- cursor leaves it or the box loses the focus.
--- The same list shows the recent searches (the history) when the box is
--- empty and has the focus: the place chosen and, greyed, what was typed.
--- Enter (or a click) goes there again, Tab puts what was typed back in the
--- box, and a last row clears the history.
+-- The same list shows the player's favorites (UI/Favorites.lua, with a star)
+-- and then the recent searches (the history) when the box is empty and has
+-- the focus: the place chosen and, greyed, what was typed (a favorite already
+-- listed isn't repeated as a recent search). Enter (or a click) goes there
+-- again, Tab puts what was typed (a favorite: its name) back in the box, and
+-- a last row clears the history.
 
 local _, ns = ...
 local L = ns.L
@@ -94,18 +96,28 @@ function Suggestions.Hide()
 	end
 end
 
--- The recent searches, for an empty box: { choice } each (with what was
--- typed when it differs from the name), and a last row to clear them
+-- The favorites and the recent searches, for an empty box: { choice } each
+-- (with what was typed when it differs from the name), and a last row to
+-- clear the recent searches
 local function historyList()
-	local list = {}
-	for _, choice in ipairs(ns.Waypoint and ns.Waypoint.History() or {}) do
-		local typed = choice.text
-		if typed and ns.Normalize(typed) == ns.Normalize(choice.name or "") then
-			typed = nil
-		end
-		list[#list + 1] = { choice = choice, label = choice.name or choice.text or "?", name = typed }
+	local list, favorite = {}, {}
+	for _, each in ipairs(ns.Favorites and ns.Favorites.List() or {}) do
+		favorite[each.key] = true
+		list[#list + 1] = { choice = { key = each.key, text = each.name, name = each.name },
+			label = ns.Favorites.STAR .. " " .. each.name }
 	end
-	if #list > 0 then
+	local recent = 0
+	for _, choice in ipairs(ns.Waypoint and ns.Waypoint.History() or {}) do
+		if not favorite[choice.key] then
+			local typed = choice.text
+			if typed and ns.Normalize(typed) == ns.Normalize(choice.name or "") then
+				typed = nil
+			end
+			list[#list + 1] = { choice = choice, label = choice.name or choice.text or "?", name = typed }
+			recent = recent + 1
+		end
+	end
+	if recent > 0 then
 		list[#list + 1] = { clear = true, label = L.HISTORY_CLEAR }
 	end
 	return list

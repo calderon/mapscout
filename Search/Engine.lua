@@ -8,7 +8,9 @@
 -- finds "Ventormenta", not "Cueva"): almost everything contains a letter, and
 -- the best results start with it anyway.
 -- plus bonuses when the whole name is the text or starts with it, and the
--- entry's weight. A text that is one of the player's aliases puts its result first.
+-- entry's weight. A text that is one of the player's aliases puts its result first,
+-- and the player's favorites go before everything else that matches (not a typo
+-- match, though: a favorite must match the text for real).
 -- Typos: only when the normal match finds few results, words of 4+ letters
 -- may have a missing, extra or swapped letter (from 8 letters, up to two, also
 -- a wrong one); the first letter must always be right.
@@ -36,6 +38,8 @@ local FUZZY_LEVEL = 8
 local BONUS_SAME_NAME, BONUS_NAME_PREFIX, BONUS_NAME_CONTAINS = 200, 100, 30
 local WEIGHT_POINTS = 20
 local ALIAS_SCORE = 100000
+local FAVORITE_SCORE = 1000000 -- above an alias (favorites > aliases > text)
+Engine.FAVORITE_SCORE = FAVORITE_SCORE
 
 -- Typo distance ----------------------------------------------------------------
 
@@ -511,8 +515,12 @@ function Engine.Search(query, opts)
 		end
 		return inside and zoneTop or otherTop
 	end
+	local favorites = ns.db and ns.db.favorites
 	local top = {
 		add = function(_, item, points, fuzzy)
+			if not fuzzy and favorites and favorites[item.key] then
+				points = points + FAVORITE_SCORE
+			end
 			topFor(item):add(item, points, fuzzy)
 		end,
 		boost = function(_, item, points)
