@@ -74,6 +74,17 @@ describe("Providers/Quests.lua", function()
 		return byID
 	end
 
+	it("tints the \"?\" of a quest still to do by its difficulty, not a ready one", function()
+		StubGlobals({ UnitLevel = function() return 12 end, UnitQuestTrivialLevelRange = function() return 1 end })
+		local byID = {}
+		for _, entry in ipairs(ns.Quests.Entries()) do
+			byID[entry.id] = entry
+		end
+		assert.are.equal(ns.QUEST_DIFFICULTY_COLORS.verydifficult, byID[101].iconColor) -- 15 for a 12
+		assert.is_nil(byID[102].iconColor) -- ready: the game's yellow "?"
+		assert.are.equal(ns.QUEST_DIFFICULTY_COLORS.difficult, byID[103].iconColor)
+	end)
+
 	it("lists the quests of the log, not headers nor hidden ones", function()
 		local byID = entries()
 		assert.is_table(byID[101])
