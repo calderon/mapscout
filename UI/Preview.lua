@@ -425,10 +425,17 @@ local function update()
 end
 
 -- The same place? (the same entry, or one built again with the same data,
--- as coordinates are on each search)
+-- as coordinates are on each search). A result with areas or spots is not
+-- the same place as one of its points unfolded, though they share the name
+-- and the first point (#301: hovering the result drew nothing while that
+-- point was pinned).
+local function shapeOf(place)
+	return (place.areas and "areas") or (place.spots and "spots") or (place.points and "points") or "point"
+end
+
 function Preview.SamePlace(a, b)
 	return a ~= nil and b ~= nil and (a == b or (a.name == b.name and a.mapID == b.mapID
-		and a.x == b.x and a.y == b.y))
+		and a.x == b.x and a.y == b.y and shapeOf(a) == shapeOf(b)))
 end
 
 -- Shows a hovered place over the pinned one, pulsing; the pinned place itself
