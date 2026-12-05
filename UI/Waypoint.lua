@@ -163,7 +163,10 @@ local function tellChosen(result)
 end
 
 -- Goes to a result. text: what the player had typed (for the history).
-function Waypoint.Go(result, text)
+-- opts.quiet: another addon asked (MapScoutAPI:ShowResult), not the player:
+-- not remembered (history, frequency) and RESULT_CHOSEN isn't told.
+function Waypoint.Go(result, text, opts)
+	local quiet = opts and opts.quiet
 	local entry = result.item.entry
 	if not (entry.mapID and entry.x and entry.y) then
 		return false
@@ -179,8 +182,10 @@ function Waypoint.Go(result, text)
 	end
 	if entry.isMap then -- a whole map (a zone, a continent): opening it is all
 		ns.Preview.Unpin()
-		Waypoint.Remember(result.parent or result, text)
-		tellChosen(result)
+		if not quiet then
+			Waypoint.Remember(result.parent or result, text)
+			tellChosen(result)
+		end
 		return true
 	end
 	local options = ns.db and ns.db.options.waypoint or {}
@@ -188,7 +193,9 @@ function Waypoint.Go(result, text)
 		ns.Print(L.WAYPOINT_NOT_POSSIBLE:format(entry.name))
 	end
 	ns.Preview.Pin(entry) -- stays until another result is clicked
-	Waypoint.Remember(result.parent or result, text) -- a source row: its item
-	tellChosen(result)
+	if not quiet then
+		Waypoint.Remember(result.parent or result, text) -- a source row: its item
+		tellChosen(result)
+	end
 	return true
 end

@@ -2,7 +2,7 @@
 
 Other addons talk to MapScout through the global `MapScoutAPI`. Functions work with `:` or `.` (`MapScoutAPI:Foo(x)` is the same as `MapScoutAPI.Foo(x)`). The API is read-only and versioned: `MapScoutAPI.version` only goes up with incompatible changes. Check that `MapScoutAPI` exists before using it: MapScout is always optional.
 
-This page covers following and driving the results list, and adding actions to its results. The full reference (providers, result fields, actions) comes with MapScout 2.0.
+This page covers following and driving the results list, searching and showing results, and adding actions to its results. The full reference (providers, result fields, actions) comes with MapScout 2.0.
 
 ## Events
 
@@ -19,8 +19,20 @@ This page covers following and driving the results list, and adding actions to i
 | `RESULT_LEAVE` | `result` | It left that result: it moved to another one, or the list closed. |
 | `RESULT_CHOSEN` | `result` | The player picked a result (click, Enter, Alt+number or a recent search) and MapScout went there. Not told for a result without a place. |
 | `RESULT_SHARED` | `result`, `place`, `channel`, `target` | The player shared a result with "Share with" in its menu and the chat message went out. `place` is what was sent, `{ name, mapID, x, y }` (for a result at many places, the one nearest to the player); `channel` is `SendChatMessage`'s (`"PARTY"`, `"RAID"`, `"INSTANCE_CHAT"`, `"GUILD"`, `"WHISPER"`); `target` is the player whispered, else `nil`. Use it to send your own data along. New in MapScout 1.2: older versions return `false` when you register it. |
+| `PROVIDER_TOGGLED` | `id`, `enabled` | A provider was turned on or off (by the player in the options, or off after failing). Only after `READY`: the ones turned on at login aren't told one by one. New in 1.2. |
+| `READY` | — | MapScout is ready: saved data loaded and the calls made before login done. Told once per session, at login. If you register later, `MapScoutAPI:IsReady()` already says `true`. New in 1.2. |
 
 `result` is the result's entry (`id`, `name`, `mapID`, `x`, `y` and the other fields its provider gave, such as `spots`) plus `provider` (the provider's id) and `key`.
+
+## Searching and showing results
+
+New in MapScout 1.2. Before `READY` they do nothing (`Search` gives an empty list).
+
+| Function | Returns | What it does |
+|---|---|---|
+| `MapScoutAPI:Search(text [, opts])` | list of results | The same search as the bar: the player's kinds turned on or off, `@` words, typos and typed coordinates. Each result is a copy, like the events' (`provider`, `key` and the entry's fields). `opts.mapID`: results in that map (or inside it) come first and have `inZone = true`, as the bar does with the open map. `opts.max`: how many (by default, the player's option). |
+| `MapScoutAPI:ShowResult(result)` | `true`/`false` | Goes to a result as a click does: opens the world map on its map and shows the place (and the pins the player turned on). It isn't the player's choice: it isn't remembered and `RESULT_CHOSEN` isn't told. `result` is one from `Search` or an event (found again by its `key`), or any table with `mapID`, `x`, `y` (and `name`). `false` without a place, or in combat with the map closed (the game doesn't let addons open it then). |
+| `MapScoutAPI:Open([text])` | `true`/`false` | Opens the world map with the search box focused; with `text`, it is put in the box and searched. `false` in combat with the map closed. |
 
 ## Lighting up a result
 

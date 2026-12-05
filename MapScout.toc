@@ -37,6 +37,7 @@ API/Registry.lua
 API/Callbacks.lua
 API/Highlight.lua
 API/Actions.lua
+API/Utilities.lua
 Search/Query.lua
 Search/Suggest.lua
 Search/Index.lua

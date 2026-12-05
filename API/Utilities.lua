@@ -1,0 +1,121 @@
+-- MapScout: what other addons can ask MapScout to do (#69).
+--   MapScoutAPI:Search(text [, opts]) -> results
+--     The same search as the bar (the player's kinds turned on or off, the
+--     @ words, typos, typed coordinates), as copies: each result's entry
+--     plus provider and key, as the events give them. opts.mapID: results
+--     in that map (or inside it) come first and say inZone = true, as the
+--     bar does with the open map; opts.max: how many (default: the player's
+--     option). Before MapScout is ready: an empty list.
+--   MapScoutAPI:ShowResult(result) -> true/false
+--     Goes to a result as a click does (opens the world map on its map,
+--     shows the place, the pins the player wants), but it isn't the
+--     player's choice: not remembered and RESULT_CHOSEN isn't told. result:
+--     one from Search or an event (found again by its key), or any table
+--     with mapID, x, y (and name). false without a place, or in combat
+--     with the map closed (the game doesn't let an addon open it then).
+--   MapScoutAPI:Open([text]) -> true/false
+--     Opens the world map with the search box focused; with text, it is
+--     put in the box and searched. false in combat with the map closed.
+
+local _, ns = ...
+local API = ns.API
+
+local Utilities = {}
+ns.Utilities = Utilities
+
+-- Opens the world map, if it isn't open. false when it can't be (in combat)
+function Utilities.OpenMap(mapID)
+	if ns.Map.IsShown() then
+		return true
+	end
+	if InCombatLockdown() then
+		return false
+	end
+	if OpenWorldMap then
+		OpenWorldMap(mapID)
+	elseif ToggleWorldMap then
+		ToggleWorldMap()
+	end
+	return ns.Map.IsShown()
+end
+
+function Utilities.Search(text, opts)
+	if not API.IsReady() or type(text) ~= "string" then
+		return {}
+	end
+	opts = type(opts) == "table" and opts or {}
+	local results = ns.Engine.Search(ns.Query.Parse(text), {
+		zoneMapID = tonumber(opts.mapID),
+		max = tonumber(opts.max),
+	})
+	local list = {}
+	for i, result in ipairs(results) do
+		local copy = ns.PublicResult(result)
+		copy.inZone = result.inZone or nil
+		list[i] = copy
+	end
+	return list
+end
+
+-- The result to go to for what another addon handed: its item, found again
+-- by key (a source or point row, and anything else with a place: as it is)
+function Utilities.ResultFor(given)
+	if type(given) ~= "table" then
+		return nil
+	end
+	if not given.source and type(given.key) == "string" then
+		local item = ns.Index.Find(given.key)
+		if item then
+			return { item = item }
+		end
+	end
+	if tonumber(given.mapID) and tonumber(given.x) and tonumber(given.y) then
+		local entry = ns.CopyTable(given)
+		entry.mapID, entry.x, entry.y = tonumber(given.mapID), tonumber(given.x), tonumber(given.y)
+		entry.name = type(given.name) == "string" and given.name or "?"
+		entry.parent, entry.source = nil, nil
+		return { item = { entry = entry, provider = given.provider, key = given.key }, noRemember = true }
+	end
+	return nil
+end
+
+function Utilities.ShowResult(given)
+	if not API.IsReady() then
+		return false
+	end
+	local result = Utilities.ResultFor(given)
+	if not result then
+		return false
+	end
+	local entry = result.item.entry
+	if not (entry.mapID and entry.x and entry.y) then
+		return false
+	end
+	if not Utilities.OpenMap(entry.mapID) then
+		return false
+	end
+	return ns.Waypoint.Go(result, "", { quiet = true }) == true
+end
+
+function Utilities.Open(text)
+	if not API.IsReady() or not Utilities.OpenMap() then
+		return false
+	end
+	local box = ns.SearchBar.box
+	if not box then
+		return false
+	end
+	if type(text) == "string" then
+		box:SetText(text)
+		box:SetCursorPosition(#text)
+	end
+	box:SetFocus()
+	if box:GetText() ~= "" then
+		ns.SearchBar.Search()
+	end
+	return true
+end
+
+API.Define("Search", Utilities.Search)
+API.Define("ShowResult", Utilities.ShowResult)
+API.Define("Open", Utilities.Open)
