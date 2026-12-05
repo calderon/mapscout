@@ -95,6 +95,11 @@ local function suggesting()
 	return ns.Suggestions ~= nil and ns.Suggestions.IsShown()
 end
 
+-- A result's menu opened from the keyboard (UI/MenuKeys.lua): it has the keys
+local function menuKeys()
+	return ns.MenuKeys ~= nil and ns.MenuKeys.IsOpen()
+end
+
 local function suggest()
 	if ns.Suggestions then
 		ns.Suggestions.Update()
@@ -267,6 +272,9 @@ function SearchBar.Create()
 	-- MapScout's own box: the template's OnTextChanged (clear button, placeholder)
 	-- is kept with HookScript; OnEscapePressed is ours.
 	box:HookScript("OnTextChanged", function(self, userInput)
+		if userInput and menuKeys() then
+			ns.MenuKeys.Close() -- typing: back to searching
+		end
 		if userInput and altPick then
 			-- the letter Alt+number writes (Option+1 is "¡" on a Mac) is not typed
 			local text, cursor = altPick.text, altPick.cursor
@@ -283,6 +291,17 @@ function SearchBar.Create()
 	-- Up/Down: select a result; Tab: the next group (Shift+Tab: back).
 	-- While @ suggestions are open, Up/Down choose one and Tab completes it.
 	box:HookScript("OnArrowPressed", function(_, key)
+		if menuKeys() then -- a result's menu from the keyboard (UI/MenuKeys.lua)
+			local Keys = ns.MenuKeys
+			if key == "UP" or key == "DOWN" then
+				Keys.Move(key == "UP" and -1 or 1)
+			elseif key == "RIGHT" then
+				Keys.Right()
+			elseif key == "LEFT" then
+				Keys.Left()
+			end
+			return
+		end
 		if (key == "UP" or key == "DOWN") and suggesting() then
 			ns.Suggestions.Move(key == "UP" and -1 or 1)
 		elseif key == "LEFT" or key == "RIGHT" then
@@ -295,6 +314,10 @@ function SearchBar.Create()
 		end
 	end)
 	box:HookScript("OnTabPressed", function()
+		if menuKeys() then
+			ns.MenuKeys.Close()
+			return
+		end
 		if suggesting() then
 			ns.Suggestions.Accept(true) -- a recent search: back in the box, not there yet
 			return
@@ -338,7 +361,9 @@ function SearchBar.Create()
 		end
 	end)
 	box:SetScript("OnEscapePressed", function(self)
-		if suggesting() then
+		if menuKeys() then
+			ns.MenuKeys.Close() -- back to the box, as it was
+		elseif suggesting() then
 			ns.Suggestions.Hide() -- the first Esc closes the suggestions
 		elseif self:GetText() ~= "" then
 			self:SetText("")
@@ -349,6 +374,22 @@ function SearchBar.Create()
 		end
 	end)
 	box:SetScript("OnEnterPressed", function(self)
+		if menuKeys() then
+			ns.MenuKeys.Enter()
+			return
+		end
+		if IsShiftKeyDown and IsShiftKeyDown() and not suggesting() then
+			-- Shift+Enter: the selected result's menu (nothing when none is selected)
+			flush()
+			local row, result
+			if ns.Results then
+				row, result = ns.Results.SelectedRow()
+			end
+			if row and ns.MenuKeys then
+				ns.MenuKeys.Open(row, result)
+			end
+			return
+		end
 		if suggesting() then
 			ns.Suggestions.Accept()
 			return
