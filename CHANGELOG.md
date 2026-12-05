@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0](https://github.com/calderon/mapscout/compare/v1.1.0...v1.2.0) (2026-12-05)
+
+
+### Features
+
+* **ui:** pin favorite results ([b13e210](https://github.com/calderon/mapscout/commit/b13e210d3b771f365576225c33688a72876e5ff5)), closes [#61](https://github.com/calderon/mapscout/issues/61)
+
+
+### Bug Fixes
+
+* keep long names inside the suggestions list ([bde2665](https://github.com/calderon/mapscout/commit/bde26656c17c5e87294c76ec4baf6d78f3ef6a5a)), closes [#330](https://github.com/calderon/mapscout/issues/330)
+
 ## [1.1.0](https://github.com/calderon/mapscout/compare/v1.0.0...v1.1.0) (2026-12-05)
 
 
