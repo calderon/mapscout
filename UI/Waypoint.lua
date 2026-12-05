@@ -155,6 +155,13 @@ function Waypoint.MapFor(entry, openMapID)
 	return Waypoint.SpotFor(entry).mapID
 end
 
+-- Tells other addons which result was picked (API/Callbacks.lua)
+local function tellChosen(result)
+	if ns.Callbacks and ns.Callbacks.Has("RESULT_CHOSEN") then
+		ns.Callbacks.Fire("RESULT_CHOSEN", ns.PublicResult(result))
+	end
+end
+
 -- Goes to a result. text: what the player had typed (for the history).
 function Waypoint.Go(result, text)
 	local entry = result.item.entry
@@ -173,6 +180,7 @@ function Waypoint.Go(result, text)
 	if entry.isMap then -- a whole map (a zone, a continent): opening it is all
 		ns.Preview.Unpin()
 		Waypoint.Remember(result.parent or result, text)
+		tellChosen(result)
 		return true
 	end
 	local options = ns.db and ns.db.options.waypoint or {}
@@ -181,5 +189,6 @@ function Waypoint.Go(result, text)
 	end
 	ns.Preview.Pin(entry) -- stays until another result is clicked
 	Waypoint.Remember(result.parent or result, text) -- a source row: its item
+	tellChosen(result)
 	return true
 end

@@ -35,7 +35,7 @@ describe("UI/Waypoint.lua", function()
 		local before = #FakeFrames
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[before + 1]
-		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "API/MapScoutAPI.lua", "API/Registry.lua",
+		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "API/MapScoutAPI.lua", "API/Registry.lua", "API/Callbacks.lua",
 			"Search/Query.lua", "Search/Suggest.lua", "Search/Index.lua", "Search/Engine.lua", "UI/Map.lua", "UI/SearchBar.lua", "UI/Preview.lua",
 			"UI/Results.lua", "UI/Waypoint.lua" }) do
 			LoadAddonFile(file, ns)
@@ -167,6 +167,24 @@ describe("UI/Waypoint.lua", function()
 			ns.Waypoint.Remember({ item = { key = "k" .. i, entry = { name = "x" } } }, "x")
 		end
 		assert.are.equal(10, #MapScoutCharDB.history)
+	end)
+
+	it("tells other addons the result that was picked, once, as a copy", function()
+		local got = {}
+		MapScoutAPI:RegisterCallback("Bridge", "RESULT_CHOSEN", function(event, picked)
+			got[#got + 1] = { event, picked }
+		end)
+		local chosen = result("buzon de forjaz")
+		ns.Waypoint.Go(chosen, "forjaz")
+		assert.are.equal(1, #got)
+		assert.are.equal("RESULT_CHOSEN", got[1][1])
+		assert.are.equal("Buzón de Forjaz", got[1][2].name)
+		assert.are.equal("p", got[1][2].provider)
+		assert.are.equal(chosen.item.key, got[1][2].key)
+		got[1][2].name = "changed"
+		assert.are.equal("Buzón de Forjaz", chosen.item.entry.name)
+		ns.Waypoint.Go(result("sin sitio")) -- nowhere to go: not told
+		assert.are.equal(1, #got)
 	end)
 
 	it("does nothing for a result without a place", function()
