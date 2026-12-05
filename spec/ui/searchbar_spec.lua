@@ -131,6 +131,14 @@ describe("UI/SearchBar.lua", function()
 			assert.are.equal(260, box:GetWidth())
 		end)
 
+		it("ignores the zone path while it is hidden (another addon draws its own)", function()
+			withZonePath(800) -- would leave 84 of room
+			map.NavBar.IsVisible = function() return false end
+			ns.SearchBar.Layout()
+			assert.are.equal("title", ns.SearchBar.placement)
+			assert.are.equal(260, box:GetWidth())
+		end)
+
 		it("is placed again when the map changes", function()
 			withZonePath(600)
 			map.NavBar.navList[1].GetRight = function() return 800 end

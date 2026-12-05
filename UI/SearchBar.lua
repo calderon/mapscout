@@ -122,6 +122,9 @@ local function lastCrumbRight()
 	if type(list) ~= "table" then
 		return nil
 	end
+	if nav.IsVisible and not nav:IsVisible() then
+		return nil -- hidden (another addon draws its own, shorter path): its steps keep a stale size
+	end
 	local right
 	for _, button in ipairs(list) do
 		if type(button) == "table" and button:IsShown() then
