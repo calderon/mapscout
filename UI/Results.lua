@@ -3,7 +3,8 @@
 --                          equally good matches nearest first (Engine.NearestFirst)
 --   Elsewhere
 --     Continent › Zone     the rest, grouped, groups in the order of their best result
--- Each row: icon, name, subtitle (category · place) and, in this zone, distance.
+-- Each row: icon, name (a star before it for a favorite, UI/Favorites.lua),
+-- subtitle (category · place) and, in this zone, distance.
 -- A result with sources (an item: what it drops from) has a row for each one
 -- under it, indented, the nearest first (up to MAX_SOURCES, then "... and N
 -- more"); hovering or clicking one shows that source alone.
@@ -440,6 +441,15 @@ local function createRow(parent, index)
 	return row
 end
 
+-- The text of a line's row: a favorite's name has a star before it (only on
+-- the result's own row, not on its source or point rows)
+function Results.RowText(line)
+	if line.kind == "result" and not line.source and ns.Favorites and ns.Favorites.Is(line.result) then
+		return ns.Favorites.STAR .. " " .. line.text
+	end
+	return line.text
+end
+
 -- Fills a row with a line; its height was worked out before (lineHeight)
 local function fillRow(row, line, height)
 	row.line = line
@@ -488,7 +498,7 @@ local function fillRow(row, line, height)
 	end
 	local wraps = line.kind == "empty" or line.kind == "hint"
 	row.Name:SetWordWrap(wraps)
-	row.Name:SetText(line.text)
+	row.Name:SetText(Results.RowText(line))
 	row:SetHeight(height)
 	row:Show()
 end
