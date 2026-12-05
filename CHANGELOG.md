@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.2.0](https://github.com/calderon/mapscout/compare/v1.1.0...v1.2.0) (2026-12-05)
+
+
+### Features
+
+* **api:** let other addons search, show results and open the map ([7c6b12a](https://github.com/calderon/mapscout/commit/7c6b12a0e20970f4fb89aa33a763cfd2a9fde0db)), closes [#69](https://github.com/calderon/mapscout/issues/69)
+* **api:** tell other addons when a result is shared ([f65ba11](https://github.com/calderon/mapscout/commit/f65ba113f75663ca3592c9d304c39fd8e50f4320)), closes [#335](https://github.com/calderon/mapscout/issues/335)
+* **ui:** pin favorite results ([b13e210](https://github.com/calderon/mapscout/commit/b13e210d3b771f365576225c33688a72876e5ff5)), closes [#61](https://github.com/calderon/mapscout/issues/61)
+* **ui:** share a result's place with your party, guild or target ([fd34c11](https://github.com/calderon/mapscout/commit/fd34c11393bbbd679882183f61ba990937822f4d)), closes [#64](https://github.com/calderon/mapscout/issues/64)
+
+
+### Bug Fixes
+
+* keep long names inside the suggestions list ([bde2665](https://github.com/calderon/mapscout/commit/bde26656c17c5e87294c76ec4baf6d78f3ef6a5a)), closes [#330](https://github.com/calderon/mapscout/issues/330)
+
 ## [1.1.0](https://github.com/calderon/mapscout/compare/v1.0.0...v1.1.0) (2026-12-05)
 
 
