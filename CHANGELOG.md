@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.0](https://github.com/calderon/mapscout/compare/v1.2.0...v1.3.0) (2026-12-05)
+
+
+### Features
+
+* **ui:** color quest icons by difficulty ([5efeddd](https://github.com/calderon/mapscout/commit/5efeddd046533b38f048ba14fb9cebeab0509c21)), closes [#183](https://github.com/calderon/mapscout/issues/183)
+* **ui:** open a result's menu from the keyboard ([df80845](https://github.com/calderon/mapscout/commit/df8084518b37848ce9d5e133a6d7e1237369616c)), closes [#337](https://github.com/calderon/mapscout/issues/337)
+
+
+### Bug Fixes
+
+* **ui:** cut long result names before the distance ([e3898ad](https://github.com/calderon/mapscout/commit/e3898ad81815b5254f437f68715ce520c5d99040)), closes [#343](https://github.com/calderon/mapscout/issues/343)
+
 ## [1.2.0](https://github.com/calderon/mapscout/compare/v1.1.0...v1.2.0) (2026-12-05)
 
 
