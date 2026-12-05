@@ -3,6 +3,13 @@
 -- normalized, so that searching never normalizes an entry again.
 -- A provider's part (bucket) is built the first time a search needs it and
 -- thrown away when its entries change, when it is turned off or removed.
+-- Each part also has its words (#347): every different word of its names and
+-- keywords with the items that have it, and all of them in one text
+-- (" banco de forjaz ..."), where the game finds the typed letters at C
+-- speed: " v" finds the words starting with "v", "ven" those containing it.
+-- A search from scratch only checks the items of the words that can match
+-- (Index.Lookup), not all of them. Words repeat a lot (zone names, "de"), so
+-- this costs far less memory than anything kept per item.
 
 local _, ns = ...
 
@@ -10,6 +17,9 @@ local Index = {}
 ns.Index = Index
 
 local buckets = {} -- providerID -> list of items (nil: not built yet)
+-- providerID -> { text = " word word ", first = { word -> item }, more = { word -> { item, ... } } }
+-- (most words belong to one item: it is kept as is, without a list)
+local vocabs = {}
 Index.version = 0 -- goes up on every change: cached searches compare it
 
 -- An indexed entry. The entry itself is the provider's copy kept by the
@@ -26,6 +36,7 @@ local function makeItem(providerID, entry)
 		keywords = {}, -- normalized keywords
 		keywordWords = {},
 		weight = type(entry.weight) == "number" and entry.weight or 0.5,
+		seen = 0, -- the last Index.Lookup that took it (made here: no table grows later)
 	}
 	if type(entry.keywords) == "table" then
 		for _, keyword in ipairs(entry.keywords) do
@@ -45,12 +56,50 @@ local function makeItem(providerID, entry)
 	return item
 end
 
-local function build(record)
-	local items = {}
-	for _, entry in ipairs(record.entries) do
-		items[#items + 1] = makeItem(record.id, entry)
+-- Adds an item's words to its part's words. Items come one after another, so
+-- an item already in a word's list is its last one.
+local function addWords(vocab, item, words)
+	local first, more, list = vocab.first, vocab.more, vocab.list
+	for i = 1, #words do
+		local word = words[i]
+		local owner = first[word]
+		if not owner then
+			first[word] = item
+			list[#list + 1] = word
+		elseif owner ~= item then
+			local others = more[word]
+			if not others then
+				more[word] = { item }
+			elseif others[#others] ~= item then
+				others[#others + 1] = item
+			end
+		end
 	end
-	buckets[record.id] = items
+end
+
+local function newVocab()
+	return { first = {}, more = {}, list = {} }
+end
+
+local function addItem(items, vocab, item)
+	items[#items + 1] = item
+	addWords(vocab, item, item.nameWords)
+	addWords(vocab, item, item.keywordWords)
+end
+
+-- All the words in one text, each between spaces; the list isn't needed after
+local function finish(vocab)
+	vocab.text = " " .. table.concat(vocab.list, " ") .. " "
+	vocab.list = nil
+	return vocab
+end
+
+local function build(record)
+	local items, vocab = {}, newVocab()
+	for _, entry in ipairs(record.entries) do
+		addItem(items, vocab, makeItem(record.id, entry))
+	end
+	buckets[record.id], vocabs[record.id] = items, finish(vocab)
 	return items
 end
 
@@ -61,6 +110,57 @@ function Index.Items(providerID)
 		return {}
 	end
 	return buckets[providerID] or build(record)
+end
+
+-- Each item of these providers with a word that can match the typed word
+-- (starts with it when short, else contains it), once each, for keep(item)
+-- to take or leave. Their parts are built now if needed. Items of other
+-- words still need checking against the rest of the text.
+-- An item seen in this lookup is marked with its number (item.seen): no
+-- table of seen items is made (and thrown away) on each search.
+local lookups = 0
+function Index.Lookup(word, short, providerIDs, keep)
+	lookups = lookups + 1
+	local mark = lookups
+	local find, byte, sub = string.find, string.byte, string.sub
+	local SPACE = 32
+	local needle = short and " " .. word or word
+	for _, id in ipairs(providerIDs) do
+		Index.Items(id)
+		local vocab = vocabs[id]
+		if vocab then
+			local text, first, more = vocab.text, vocab.first, vocab.more
+			local at = 1
+			while true do
+				local from, to = find(text, needle, at, true)
+				if not from then
+					break
+				end
+				local start = from -- back to the space before the word
+				while byte(text, start) ~= SPACE do
+					start = start - 1
+				end
+				local stop = find(text, " ", to + 1, true) -- the space after it
+				local found = sub(text, start + 1, stop - 1)
+				local item = first[found]
+				if item.seen ~= mark then
+					item.seen = mark
+					keep(item)
+				end
+				local others = more[found]
+				if others then
+					for j = 1, #others do
+						item = others[j]
+						if item.seen ~= mark then
+							item.seen = mark
+							keep(item)
+						end
+					end
+				end
+				at = stop -- the next word (its space starts a " v" too)
+			end
+		end
+	end
 end
 
 -- The item with this key ("provider:id", as the history keeps it), or nil
@@ -105,19 +205,19 @@ warmStep = function(job)
 				end
 				record = ns.Registry.Get(id)
 				if record and record.enabled and not buckets[id] then
-					job.record, job.entries, job.items, job.at = record, record.entries, {}, 1
+					job.record, job.entries, job.items, job.vocab, job.at = record, record.entries, {}, newVocab(), 1
 				end
 			elseif buckets[record.id] or not record.enabled or record.entries ~= job.entries then
 				job.record = nil -- built by a search, turned off or changed: the listener queues it again
 			else
-				local entries, items = job.entries, job.items
+				local entries, items, vocab = job.entries, job.items, job.vocab
 				local stop = math.min(job.at + Index.WARM_STEP - 1, #entries)
 				for i = job.at, stop do
-					items[#items + 1] = makeItem(record.id, entries[i])
+					addItem(items, vocab, makeItem(record.id, entries[i]))
 				end
 				job.at = stop + 1
 				if job.at > #entries then
-					buckets[record.id] = items
+					buckets[record.id], vocabs[record.id] = items, finish(vocab)
 					job.record = nil
 				end
 			end
@@ -172,9 +272,27 @@ function Index.Stats()
 	return built, items
 end
 
+-- Number of different words in the built parts, and of the letters of their
+-- texts (what their memory grows with)
+function Index.WordStats()
+	local words, letters = 0, 0
+	for _, vocab in pairs(vocabs) do
+		for _ in pairs(vocab.first) do
+			words = words + 1
+		end
+		letters = letters + #vocab.text
+	end
+	return words, letters
+end
+
+-- A provider's words (for /ms debug perf memory), or nil
+function Index.WordsOf(providerID)
+	return vocabs[providerID]
+end
+
 ns.Registry.Listen(function(what, providerID)
 	if what == "entries" or what == "toggled" or what == "removed" then
-		buckets[providerID] = nil -- rebuilt on the next search (or gone if off)
+		buckets[providerID], vocabs[providerID] = nil, nil -- rebuilt on the next search (or gone if off)
 		Index.version = Index.version + 1
 		if ns.Map and ns.Map.IsShown() then
 			Index.Warm() -- the map is open: a search may come soon

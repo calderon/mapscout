@@ -14,6 +14,8 @@
 -- Typos: only when the normal match finds few results, words of 4+ letters
 -- may have a missing, extra or swapped letter (from 8 letters, up to two, also
 -- a wrong one); the first letter must always be right.
+-- A search from scratch only checks the items with a word that can match its
+-- longest typed word (Index.Lookup), not every item (#347).
 -- Narrowing: when the text only grows ("ven" -> "vent") and nothing changed in
 -- the index, only the previous matches are checked again; the matches of the
 -- last few texts are kept, so deleting letters ("vent" -> "ven") narrows too.
@@ -31,6 +33,7 @@ Engine.DEFAULT_MAX = 50
 Engine.FUZZY_WHEN_FEWER_THAN = 5 -- typo pass only when the normal one finds fewer
 Engine.SHORT_WORD = 2 -- typed words this long or shorter: only words starting with them
 Engine.NEAREST_TIES = 500 -- open map: how many more tied results are measured to keep the nearest
+Engine.FULL_SCAN = false -- true: as before #347, every item checked and scored (tests compare both ways)
 
 local LEVEL = { exact = 40, prefix = 30, contains = 15 }
 local KEYWORD_PENALTY = 5
@@ -96,25 +99,46 @@ end
 -- Best level of one typed word against a list of words (0: no match).
 -- Hot path: plain loops and one find per word, no new strings.
 local EXACT, PREFIX, CONTAINS = LEVEL.exact, LEVEL.prefix, LEVEL.contains
-local find = string.find
+local find, byte = string.find, string.byte
 
 local function wordLevel(word, words, prefixOnly)
 	local best = 0
+	-- a word of 1 or 2 letters that must start a word: compared letter by
+	-- letter, without looking through the whole word (#347)
+	local short = prefixOnly and #word <= 2
+	local b1, b2 = byte(word, 1, 2)
 	for i = 1, #words do
 		local candidate = words[i]
 		if candidate == word then
 			return EXACT
 		end
 		if best < PREFIX then
-			local at = find(candidate, word, 1, true)
-			if at == 1 then
-				best = PREFIX
-			elseif at and not prefixOnly then
-				best = CONTAINS
+			if short then
+				local c1, c2 = byte(candidate, 1, 2)
+				if c1 == b1 and (b2 == nil or c2 == b2) then
+					best = PREFIX
+				end
+			else
+				local at = find(candidate, word, 1, true)
+				if at == 1 then
+					best = PREFIX
+				elseif at and not prefixOnly then
+					best = CONTAINS
+				end
 			end
 		end
 	end
 	return best
+end
+
+-- Whether a list of words has this very word
+local function hasWord(words, word)
+	for i = 1, #words do
+		if words[i] == word then
+			return true
+		end
+	end
+	return false
 end
 
 -- Words repeat a lot across entries ("de", "banco"...): during one search,
@@ -169,7 +193,12 @@ local function score(item, query, fuzzy)
 		local word = words[w]
 		local prefixOnly = #word <= short
 		local level = wordLevel(word, item.nameWords, prefixOnly)
-		if level < EXACT and #keywordWords > 0 then
+		if level >= PREFIX and level < EXACT and #keywordWords > 0 then
+			-- the name starts with it: only an exact keyword is better (#347)
+			if hasWord(keywordWords, word) then
+				level = EXACT - KEYWORD_PENALTY
+			end
+		elseif level < EXACT and #keywordWords > 0 then
 			local keywordLevel = wordLevel(word, keywordWords, prefixOnly) - KEYWORD_PENALTY
 			if keywordLevel > level then
 				level = keywordLevel
@@ -196,6 +225,8 @@ end
 
 -- Candidates -----------------------------------------------------------------
 
+local candidates -- below
+
 -- Items of the enabled providers, limited by the query's @ filters, without
 -- the categories the player turned off.
 -- The list is kept for the next search with the same @ filters until the index
@@ -204,9 +235,10 @@ end
 local candidatesCache = {} -- filtersKey -> list (for one Index.version)
 local candidatesVersion
 
-local function buildCandidates(query)
-	local Registry = ns.Registry
-	local wanted -- providerID -> true (whole provider) or { categoryID = true }
+-- What the query's @ filters ask for: nil (everything), or providerID -> true
+-- (whole provider) or { categoryID = true }
+local function wantedBy(query)
+	local wanted
 	if #query.filters > 0 then
 		wanted = {}
 		for _, filter in ipairs(query.filters) do
@@ -218,14 +250,25 @@ local function buildCandidates(query)
 			end
 		end
 	end
+	return wanted
+end
+
+-- Whether an item of a provider the filters want (want) is a candidate: in a
+-- wanted category, and not in one the player turned off
+local function allowed(item, want)
+	local category = item.category
+	return (want == true or category and want[category])
+		and (not category or ns.Registry.IsCategoryEnabled(item.provider, category)) and true or false
+end
+
+local function buildCandidates(query)
+	local wanted = wantedBy(query)
 	local items = {}
-	for _, record in ipairs(Registry.List()) do
+	for _, record in ipairs(ns.Registry.List()) do
 		local want = not wanted or wanted[record.id]
 		if want and record.enabled then
 			for _, item in ipairs(ns.Index.Items(record.id)) do
-				local category = item.category
-				if (want == true or category and want[category])
-					and (not category or Registry.IsCategoryEnabled(record.id, category)) then
+				if allowed(item, want) then
 					items[#items + 1] = item
 				end
 			end
@@ -234,9 +277,51 @@ local function buildCandidates(query)
 	return items
 end
 
+-- The candidates of a search from scratch: only those with a word that can
+-- match the longest typed word (the fewest items), from the index's words.
+-- The same items as candidates(query) whose text has that word, in another
+-- order (the results don't depend on it: ties have a fixed order).
+local function lookedUp(query)
+	local word
+	for _, each in ipairs(query.words) do
+		if not word or #each > #word then
+			word = each
+		end
+	end
+	if not word or Engine.FULL_SCAN then
+		return candidates(query)
+	end
+	local wanted, ids, wants = wantedBy(query), {}, {}
+	for _, record in ipairs(ns.Registry.List()) do
+		local want = not wanted or wanted[record.id]
+		if want and record.enabled then
+			ids[#ids + 1] = record.id
+			wants[record.id] = want
+		end
+	end
+	local items, checked = {}, {} -- checked: provider -> category -> allowed, once per search
+	ns.Index.Lookup(word, #word <= Engine.SHORT_WORD, ids, function(item)
+		local provider, category = item.provider, item.category or false
+		local known = checked[provider]
+		if not known then
+			known = {}
+			checked[provider] = known
+		end
+		local ok = known[category]
+		if ok == nil then
+			ok = allowed(item, wants[provider])
+			known[category] = ok
+		end
+		if ok then
+			items[#items + 1] = item
+		end
+	end)
+	return items
+end
+
 local filtersKey
 
-local function candidates(query)
+function candidates(query)
 	if candidatesVersion ~= ns.Index.version then
 		candidatesCache, candidatesVersion = {}, ns.Index.version
 	end
@@ -481,6 +566,17 @@ function Engine.Search(query, opts)
 	local max = opts.max or (ns.db and ns.db.options.maxResults) or Engine.DEFAULT_MAX
 	local stats = { candidates = 0, narrowed = false, fuzzy = false, inZone = 0 }
 	local zoneMapID = opts.zoneMapID
+	-- opts.timing (/ms debug bench): how long each step took, in stats.steps
+	local clock = opts.timing and debugprofilestop
+	local mark = clock and clock()
+	local function step(name)
+		if clock then
+			local now = clock()
+			stats.steps = stats.steps or {}
+			stats.steps[#stats.steps + 1] = { name, now - mark }
+			mark = now
+		end
+	end
 
 	-- Typing exactly a kind that is turned off ("posada" with Inn off) is
 	-- searching that kind: no results, and stats.disabledByText says which
@@ -545,9 +641,10 @@ function Engine.Search(query, opts)
 			pool = from.matched
 			stats.narrowed = true
 		else
-			pool = candidates(query)
+			pool = lookedUp(query)
 		end
 		stats.candidates = #pool
+		step("pool")
 
 		-- what to look for in each item's haystack: a short word only at a
 		-- word's start (after the space that begins every word there)
@@ -561,6 +658,16 @@ function Engine.Search(query, opts)
 		end
 		local nwords = #needles
 		local matched = {}
+		-- The most an item can score (#347): every word exact, the name's
+		-- bonus only if it starts with the text's first letter, and its
+		-- weight. Once the best `max` are kept, an item whose most is below
+		-- the worst of them is left out without working out its score: with
+		-- 1 or 2 letters, most items only have the letters in another word.
+		local wordsMost = EXACT * nwords
+		local otherBonus = nwords > 1 and BONUS_NAME_CONTAINS or 0
+		local firstByte = byte(query.text, 1)
+		local anyFavorite = favorites and next(favorites) ~= nil
+		local otherScores = otherTop.scores
 		for i = 1, #pool do
 			local item = pool[i]
 			local haystack, inside = item.haystack, true
@@ -570,13 +677,25 @@ function Engine.Search(query, opts)
 					break
 				end
 			end
-			local points = inside and score(item, query, false)
-			if points then
+			if inside then
 				matched[#matched + 1] = item
-				top:add(item, points)
+				local skip = false
+				if not Engine.FULL_SCAN and otherTop.n >= otherTop.max and not (anyFavorite and favorites[item.key])
+					and topFor(item) == otherTop then
+					local most = wordsMost + item.weight * WEIGHT_POINTS
+						+ (byte(item.name, 1) == firstByte and BONUS_SAME_NAME or otherBonus)
+					skip = most < otherScores[1]
+				end
+				if not skip then
+					local points = score(item, query, false)
+					if points then
+						top:add(item, points)
+					end
+				end
 			end
 		end
 		remember(query.text, key, matched, short)
+		step("score")
 
 		-- typos only in words of 4+ letters: with none, the pass would find nothing
 		local typos = false
@@ -590,7 +709,7 @@ function Engine.Search(query, opts)
 			for i = 1, #matched do
 				already[matched[i]] = true
 			end
-			local all = stats.narrowed and candidates(query) or pool
+			local all = candidates(query) -- every item: a typo isn't in the looked-up words
 			for i = 1, #all do
 				local item = all[i]
 				if not already[item] then
@@ -619,6 +738,7 @@ function Engine.Search(query, opts)
 		end
 	end
 
+	step("rest")
 	local results = zoneTop:results()
 	-- Nothing in the chosen categories ("@zone eastern kingdoms", a continent):
 	-- search their whole providers instead, and say so (stats.widened)
@@ -647,6 +767,7 @@ function Engine.Search(query, opts)
 		end
 	end
 	Engine.NearestFirst(results, max)
+	step("nearest")
 	for _, result in ipairs(results) do
 		result.inZone = true
 	end
@@ -667,6 +788,7 @@ function Engine.Search(query, opts)
 	if #results == 0 and query.text ~= "" and not query.coords and not opts.noSuggest then
 		stats.didYouMean = Engine.DidYouMean(query, opts)
 	end
+	step("end")
 	stats.results = #results
 	return results, stats
 end
@@ -908,12 +1030,25 @@ ns.RegisterDebug("bench", function(text)
 		ns.Index.Items(record.id)
 	end
 	local build = debugprofilestop() - start
-	Engine.Reset()
+	-- before each measure, the garbage of the one before is collected: it
+	-- measures the search, not the collector catching up
+	local function clean()
+		Engine.Reset()
+		collectgarbage("collect")
+	end
+	clean()
 	start = debugprofilestop()
-	local results, stats = Engine.Search(query)
+	local results, stats = Engine.Search(query, { timing = true })
 	local full = debugprofilestop() - start
+	-- the same search checking every item, as before the index's words (#347)
+	clean()
+	Engine.FULL_SCAN = true
+	start = debugprofilestop()
+	Engine.Search(query)
+	local scan = debugprofilestop() - start
+	Engine.FULL_SCAN = false
 	-- the same text again, one letter at a time, as when typing
-	Engine.Reset()
+	clean()
 	local typing, slowest = 0, 0
 	for i = 1, #query.raw do
 		local partial = ns.Query.Parse(query.raw:sub(1, i))
@@ -926,6 +1061,12 @@ ns.RegisterDebug("bench", function(text)
 		end
 	end
 	local built, items = ns.Index.Stats()
-	ns.Print(L.DEBUG_BENCH_RESULT:format(text, full, stats.candidates, #results, stats.fuzzy and L.YES or L.NO,
-		#query.raw, typing, slowest, built, items, build))
+	local words = ns.Index.WordStats()
+	local steps = {}
+	for _, each in ipairs(stats.steps or {}) do
+		steps[#steps + 1] = ("%s %.2f"):format(each[1], each[2])
+	end
+	DEFAULT_CHAT_FRAME:AddMessage("ms: " .. table.concat(steps, " · "))
+	ns.Print(L.DEBUG_BENCH_RESULT:format(text, full, scan, stats.candidates, #results, stats.fuzzy and L.YES or L.NO,
+		#query.raw, typing, slowest, built, items, words, build))
 end, L.DEBUG_BENCH)

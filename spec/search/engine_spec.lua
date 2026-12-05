@@ -221,13 +221,81 @@ describe("Search engine", function()
 			provider("p", list)
 			local _, first = search("ven")
 			assert.is_false(first.narrowed)
-			assert.are.equal(30, first.candidates)
+			assert.are.equal(15, first.candidates) -- only the items with a word that has "ven"
 			local names, second = search("venta")
 			assert.is_true(second.narrowed)
 			assert.are.equal(15, second.candidates)
 			assert.are.equal(15, #names)
 			local _, other = search("pue")
 			assert.is_false(other.narrowed) -- not an extension
+		end)
+
+		it("checks from scratch only the items with a word that can match", function()
+			local list = {}
+			for i = 1, 40 do
+				list[i] = entry(i, (i <= 4 and "Murloc " or "Lobo ") .. i, { keywords = { i == 5 and "Kamur" or "Elwynn" } })
+			end
+			provider("p", list)
+			local names, stats = search("mur")
+			assert.are.equal(5, stats.candidates) -- four names and one keyword ("Kamur" contains it)
+			assert.are.equal(5, #names)
+			Engine.Reset()
+			local _, short = search("m") -- one letter: only words starting with it
+			assert.are.equal(4, short.candidates)
+			Engine.Reset()
+			local _, two = search("lobo elw") -- the longest word is looked up
+			assert.are.equal(36, two.candidates)
+			Engine.Reset()
+			local _, none = search("zzz")
+			assert.are.equal(0, none.candidates)
+		end)
+
+		it("finds the same, in the same order, as checking every item", function()
+			provider("places", {
+				entry(1, "Banco de Forjaz", { category = "bank", keywords = { "Ironforge" } }),
+				entry(2, "Buzón de Forjaz", { category = "mail" }),
+				entry(3, "Forjaz"), entry(4, "Bosque de Elwynn", { keywords = { "elwynn forest" } }),
+				entry(5, "Contrabanco"), entry(6, "Banana"), entry(7, "Anana anana"),
+				entry(8, "Ventormenta", { keywords = { "Stormwind" } }), entry(9, "Aventura"),
+				entry(10, "Lobo malsano"), entry(11, "Lobo sarnoso"), entry(12, "Murloc"),
+				entry(13, "Ah'Kahet"), entry(14, "A"), entry(15, "Ab"),
+				entry(16, "Forjazero", { keywords = { "forjaz" } }), entry(17, "Lobezno", { keywords = { "lo", "lobo" } }),
+			}, { filter = "places", categories = { { id = "bank", name = "Banks", filter = "bank" },
+				{ id = "mail", name = "Mail", filter = "mailbox" } } })
+			provider("other", { entry(1, "Banco de Ventormenta"), entry(2, "Lobo invernal") }, { filter = "other" })
+			MapScoutDB.options.categories["places.mail"] = false
+			local texts = { "b", "ba", "ban", "banco", "anco", "nan", "ana", "a", "ab", "for", "forjaz banco",
+				"ban for", "elw", "forest", "storm", "ven", "vent", "ventormenta", "lobo", "lo sar", "mur",
+				"ah", "kah", "@bank for", "@places ban", "@other lobo", "lobo @places", "zzz", "ventormneta",
+				"o", "de", "forjaz", "forjaze", "lo", "lob", "l" }
+			MapScoutDB.favorites["places:11"] = true -- a favorite is never left out
+			for _, text in ipairs(texts) do
+				for _, opts in ipairs({ {}, { max = 1 }, { max = 3 }, { max = 3, zoneMapID = 1455 } }) do
+					Engine.Reset()
+					Engine.FULL_SCAN = true
+					local all = search(text, opts)
+					Engine.Reset()
+					Engine.FULL_SCAN = false
+					local looked = search(text, opts)
+					assert.are.same(all, looked, text)
+				end
+			end
+			for _, opts in ipairs({ { zoneMapID = 1455 }, { max = 3 } }) do
+				Engine.Reset()
+				Engine.FULL_SCAN = true
+				local all = search("o", opts)
+				Engine.Reset()
+				Engine.FULL_SCAN = false
+				assert.are.same(all, search("o", opts))
+			end
+		end)
+
+		it("counts the index's words", function()
+			provider("p", { entry(1, "Lobo de Elwynn"), entry(2, "Lobo de Elwynn"), entry(3, "Oso") })
+			search("lobo")
+			local words, letters = ns.Index.WordStats()
+			assert.are.equal(4, words) -- lobo, de, elwynn, oso
+			assert.are.equal(#" lobo de elwynn oso ", letters)
 		end)
 
 		it("doesn't narrow after the index changed", function()
@@ -343,7 +411,7 @@ describe("Search engine", function()
 		assert.matches('"vent": 2 results', ChatLog[#ChatLog - 2], 1, true)
 		assert.matches("1. Ventana (p)", ChatLog[#ChatLog - 1], 1, true)
 		SlashCmdList.MAPSCOUT("debug bench vent")
-		assert.matches('"vent": [%d.]+ ms, 2 candidates, 2 results, typos: yes · typed letter by letter %(4 searches%): [%d.]+ ms, slowest [%d.]+ ms · index: 1 providers, 2 entries, built in',
+		assert.matches('"vent": [%d.]+ ms %(checking everything: [%d.]+ ms%), 2 candidates, 2 results, typos: yes · typed letter by letter %(4 searches%): [%d.]+ ms, slowest [%d.]+ ms · index: 1 providers, 2 entries, 2 words, built in',
 			ChatLog[#ChatLog])
 	end)
 
