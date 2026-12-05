@@ -84,6 +84,9 @@ function API.Start()
 	for _, call in ipairs(pending) do
 		API.SafeCall(call.fn, unpack(call.args, call.first, call.n))
 	end
+	if ns.Callbacks then
+		ns.Callbacks.Ready() -- READY, once what was queued is in place
+	end
 end
 
 ns.RegisterEvent("PLAYER_LOGIN", "API", function()

@@ -20,6 +20,13 @@
 --                          nearest to the player); channel as SendChatMessage's
 --                          ("PARTY", "GUILD", "WHISPER"...), target the player
 --                          whispered (nil otherwise)
+--   PROVIDER_TOGGLED (id, enabled) a provider was turned on or off (by the
+--                          player, or off after failing), after READY: the
+--                          ones turned on at login aren't told one by one
+--   READY ()               MapScout is ready (saved data loaded, the calls
+--                          queued before login done), once per session at
+--                          login; registered later, MapScoutAPI:IsReady()
+--                          already says true
 
 local _, ns = ...
 local API = ns.API
@@ -32,7 +39,11 @@ Callbacks.EVENTS = {
 	RESULT_LEAVE = true,
 	RESULT_CHOSEN = true,
 	RESULT_SHARED = true,
+	PROVIDER_TOGGLED = true,
+	READY = true,
 }
+
+local started = false -- READY told: from then on, providers turned on/off are told
 
 local listeners = {} -- event -> list of { owner, fn }, in the order they came
 
@@ -114,6 +125,23 @@ function Callbacks.Fire(event, ...)
 		end
 		API.SafeCall(listener.fn, event, unpack(given, 1, n))
 	end
+end
+
+-- MapScout is ready (API.Start): READY, and from then on PROVIDER_TOGGLED
+function Callbacks.Ready()
+	if started then
+		return
+	end
+	started = true
+	Callbacks.Fire("READY")
+end
+
+if ns.Registry then
+	ns.Registry.Listen(function(what, id, enabled)
+		if what == "toggled" and started then
+			Callbacks.Fire("PROVIDER_TOGGLED", id, enabled == true)
+		end
+	end)
 end
 
 API.Define("RegisterCallback", Callbacks.Register)
