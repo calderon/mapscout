@@ -49,6 +49,14 @@ describe("UI/Results.lua", function()
 		return lines
 	end
 
+	it("cuts a long name before the distance, hiding the subtitle first", function()
+		local fit = ns.Results.FitName
+		assert.are.same({ nil, true }, { fit(300, 100) }) -- room for the subtitle too
+		assert.are.same({ nil, false }, { fit(300, 280) }) -- the name fits, the subtitle doesn't
+		assert.are.same({ 300, false }, { fit(300, 340) }) -- cut with "..."
+		assert.are.same({ 1, false }, { fit(-5, 40) }) -- never a negative width
+	end)
+
 	it("groups results: this map first, then the rest by continent and zone", function()
 		-- same score for all: shorter names first, and groups in the order of their best result
 		assert.are.same({
