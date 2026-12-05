@@ -2,16 +2,14 @@
 --   1. opens its map, if it isn't the open one (for a whole map, isMap, that's all)
 --   2. keeps the place drawn on the map (Preview.Pin), until another result
 --      is clicked or the search is cleared
---   3. only if the player turns them on (off by default, so nothing clashes
---      with Bridge's own pins): the game's map pin, tracking it (the on-screen
---      marker), and a TomTom waypoint (with Bridge loaded and no TomTom,
---      Bridge's TomTom turns it into a stop)
---   4. closes the list and leaves the box, so the map is free to use
---   5. remembers the choice: how often (ranking) and recent (the history the
+--   3. closes the list and leaves the box, so the map is free to use
+--   4. remembers the choice: how often (ranking) and recent (the history the
 --      empty box shows, UI/Suggestions.lua)
+-- It sets no pin of its own: guiding the player is Bridge's job (its compass,
+-- "Set route" in the result's menu); the game's Ctrl+click on the map's mark
+-- sets the game's pin (#54, #339).
 
 local _, ns = ...
-local L = ns.L
 
 local Waypoint = {}
 ns.Waypoint = Waypoint
@@ -19,7 +17,8 @@ ns.Waypoint = Waypoint
 Waypoint.HISTORY_SIZE = 10
 
 -- The map where the game allows a pin for this point: the point's own map or
--- the nearest map above it, with the point's position on that map.
+-- the nearest map above it, with the point's position on that map ("Share
+-- with" reads a pin link there, UI/Share.lua).
 function Waypoint.PinMap(mapID, x, y)
 	if not (C_Map and C_Map.CanSetUserWaypointOnMap) then
 		return nil
@@ -54,31 +53,6 @@ function Waypoint.SpotFor(entry)
 		spotMap, sx, sy = ns.NearestSpot(entry.spots or entry.areas, mapID, x, y)
 	end
 	return { name = entry.name, mapID = spotMap or entry.mapID, x = sx or entry.x, y = sy or entry.y }
-end
-
--- Sets the pins the player wants for a place. Returns the map of the game's
--- pin, or nil when it couldn't be set.
-function Waypoint.Set(entry)
-	local options = ns.db and ns.db.options.waypoint or {}
-	if entry.spots or entry.areas then
-		entry = Waypoint.SpotFor(entry)
-	end
-	local pinMap
-	if options.native and UiMapPoint and C_Map.SetUserWaypoint then
-		local mapID, x, y = Waypoint.PinMap(entry.mapID, entry.x, entry.y)
-		if mapID then
-			C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(mapID, x, y))
-			if options.superTrack and C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
-				C_SuperTrack.SetSuperTrackedUserWaypoint(true)
-			end
-			pinMap = mapID
-		end
-	end
-	if options.tomtom and TomTom and TomTom.AddWaypoint then
-		ns.API.SafeCall(TomTom.AddWaypoint, TomTom, entry.mapID, entry.x, entry.y,
-			{ title = entry.name, from = "MapScout", persistent = false })
-	end
-	return pinMap
 end
 
 -- Remembers that the player chose this result (account: how often and when;
@@ -187,10 +161,6 @@ function Waypoint.Go(result, text, opts)
 			tellChosen(result)
 		end
 		return true
-	end
-	local options = ns.db and ns.db.options.waypoint or {}
-	if not Waypoint.Set(entry) and options.native then
-		ns.Print(L.WAYPOINT_NOT_POSSIBLE:format(entry.name))
 	end
 	ns.Preview.Pin(entry) -- stays until another result is clicked
 	if not quiet then

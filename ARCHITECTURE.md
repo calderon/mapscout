@@ -66,7 +66,7 @@ MapScout/
     Menu.lua                   # right-click menu (MenuUtil) and row action buttons
     Favorites.lua              # the player's favorites: menu action, star, first in results and in the empty box
     Share.lua                  # "Share with": sends the map pin link, name and place to a channel, as Bridge
-    Waypoint.lua               # C_Map.SetUserWaypoint + super-track, optional TomTom
+    Waypoint.lua               # going to a result: its map, the place drawn, history (no pin of its own)
     CopyWindow.lua             # generic window: a text to copy and the address of a page to paste it in
     ContributeWindow.lua       # sending contributions: the copy window with the export, the chat link
     ContributeView.lua         # what was saved, readable, by group (sent or not), and its chat link
@@ -234,7 +234,7 @@ Measured on Daniel's Mac in Forever (2026-12-03, #86) with every provider on, Qu
 
 | SavedVariable | Scope | Contents |
 |---|---|---|
-| `MapScoutDB` | Account | `schema`, `options` (providers and categories, waypoint preferences, bar position and scale, result cap), `aliases`, `blacklist`, `favorites`, `frequency` |
+| `MapScoutDB` | Account | `schema`, `options` (providers and categories, bar position and scale, result cap), `aliases`, `blacklist`, `favorites`, `frequency` |
 | `MapScoutCharDB` | Character | `schema`, `history` (recent searches), per-character caches (e.g. known flight paths) |
 
 `Core/DB.lua` merges defaults without overwriting user values and runs ordered migrations `migrations[n](db)` up to the current `SCHEMA` on `ADDON_LOADED`. Data from a newer, unknown schema is left untouched (read-only) with one warning.
@@ -246,14 +246,14 @@ Measured on Daniel's Mac in Forever (2026-12-03, #86) with every provider on, Qu
 - The hover marker and highlights are MapScout's own frames over the map canvas, not map pins. A route is MapScout's own frame of lines (`CreateLine`) on the canvas, scaled like the marker so the lines keep their thickness on screen. Two layers: the clicked result stays drawn (pulsing for a few seconds, then still) until another result is clicked or the search is cleared, and is drawn again on each map or zoom; the hovered result is drawn over it and goes with the mouse.
 - The search box never closes the map by accident (Esc clears, then loses focus) and keys typed in it never move the character.
 - The keyboard walks the results from the box (#56): Up/Down select a result (going round, over the headers), Tab the first of the next group (Shift+Tab back), Enter goes to the selected one or the first, Alt+1-9 to the Nth one (its key in the row's tooltip, `ns.KeyName`: Option on Mac; the letter Option+number writes on a Mac is taken out of the box). The selected row is lit, scrolled into view with its headers, and previewed like a hovered one. A new list selects nothing; a search still in its pause runs first.
-- Destination: `C_Map.SetUserWaypoint` + `C_SuperTrack`, falling back to the parent zone when the map does not allow user waypoints; optional TomTom waypoint.
+- Destination: choosing a result opens its map and draws the place (`Preview.Pin`); MapScout sets no pin of its own. The game's pin, tracking it and a TomTom waypoint were optional settings, always off since schema 2 and removed in schema 3 (#54 dropped, #339): guiding the player is Bridge's job (its compass, "Set route" in the result's menu), and the game's own Ctrl+click on the drawn place sets the game's pin.
 - Must work in combat and inside instances with no taint warnings (checked with `/console taintLog 1`).
 - **Taint audit** (#87, 2026-12-03). Code review of every use of Blizzard frames and functions, plus weeks of play by Daniel in Forever with MapScout on (searching and clicking results, then questing, fighting and looting) and other map addons loaded (QuestieDB, GatherMate2, Bridge, DungeonJournal): no action blocked by MapScout since the combat log was dropped (#241). What MapScout does to Blizzard's side:
   - reads only: `WorldMapFrame:GetMapID`, its canvas, scale, nav bar and the title row's buttons (to place the bar); nothing is written to their fields;
   - hooks: `HookScript` on the map's `OnShow`/`OnHide`, `hooksecurefunc` on `WorldMapFrame.OnMapChanged`, `SetItemRef` (chat links, where there is no EventRegistry) and `C_GossipInfo.SelectOption`/`SelectOptionByIndex` (the recorder);
-  - calls: `OpenWorldMap`/`ToggleWorldMap` when another addon asks for a result or the box (`MapScoutAPI:ShowResult`, `Open`; never in combat), `WorldMapFrame:SetMapID` when a result in another map is clicked (the one place where MapScout changes Blizzard's state; it is what any map addon does), `C_Map.SetUserWaypoint`/`C_SuperTrack` (also for a moment to read a pin link, "Share with"), `SendChatMessage` to the channel the player picks, `GameTooltip` on its own frames, `MenuUtil` menus, the Settings panel (only out of combat: `Options/Panel.lua` waits for `PLAYER_REGEN_ENABLED`);
+  - calls: `OpenWorldMap`/`ToggleWorldMap` when another addon asks for a result or the box (`MapScoutAPI:ShowResult`, `Open`; never in combat), `WorldMapFrame:SetMapID` when a result in another map is clicked (the one place where MapScout changes Blizzard's state; it is what any map addon does), `C_Map.SetUserWaypoint` only for a moment, to read a pin link for "Share with" (the player's own pin is put back), `SendChatMessage` to the channel the player picks, `GameTooltip` on its own frames, `MenuUtil` menus, the Settings panel (only out of combat: `Options/Panel.lua` waits for `PLAYER_REGEN_ENABLED`);
   - never: secure templates, protected functions, `SetScript` on Blizzard frames, map pins (`AcquirePin`), `COMBAT_LOG_EVENT_UNFILTERED` (Forever blocks it).
-  If a blocked action ever shows up, `/ms bug` lists it (`ADDON_ACTION_BLOCKED`/`FORBIDDEN` for MapScout, from `Core/Errors.lua`); the first suspect is `SetMapID`, and the fix would be not changing the map in combat (setting only the waypoint).
+  If a blocked action ever shows up, `/ms bug` lists it (`ADDON_ACTION_BLOCKED`/`FORBIDDEN` for MapScout, from `Core/Errors.lua`); the first suspect is `SetMapID`, and the fix would be not changing the map in combat (only drawing the place).
 
 ## Localization
 
@@ -284,7 +284,7 @@ Audited in game (#20) on **WoW Forever 1.60.1 (build 71139)**, `toc=16001`, `WOW
 | Templates: `SearchBoxTemplate`, `InputBoxTemplate`, `UIPanelButtonTemplate`, `UICheckButtonTemplate`, `SettingsCheckboxControlTemplate`, `WowScrollBoxList`, `MinimalScrollBar`, `BackdropTemplate`, `TooltipBackdropTemplate` | ✅ | `searchBox` (only `SearchBoxTemplate`) | Checked with `C_XMLUtil.GetTemplateInfo` |
 | `CreateFramePool`, `CreateObjectPool`, `CreateScrollBoxListLinearView`, `EventRegistry` | ✅ | — | |
 | `C_Map` (`GetMapInfo`, `GetMapChildrenInfo`, `GetAreaInfo`, `GetMapGroupMembersInfo`, `GetMapInfoAtPosition`, world/map position conversion) | ✅ | — | Map tree: Azeroth (947) → Kalimdor, Eastern Kingdoms, Zephras Isle. Includes Forever-only zones (Mount Hyjal 2482, Shen'dralas 2652, Riverglen 2548, Blackspear Islands 2524) |
-| `C_Map.SetUserWaypoint`, `CanSetUserWaypointOnMap`, `GetUserWaypointHyperlink`, `C_SuperTrack.SetSuperTrackedUserWaypoint` | ✅ | `userWaypoint`, `superTrack` | Waypoints allowed on zone, continent and world maps; chat link `\|Hworldmap:1455:5000:5000\|h` works |
+| `C_Map.SetUserWaypoint`, `CanSetUserWaypointOnMap`, `GetUserWaypointHyperlink`, `C_SuperTrack.SetSuperTrackedUserWaypoint` | ✅ | `userWaypoint` | Waypoints allowed on zone, continent and world maps (MapScout only reads a pin link with them, "Share with"; super-track isn't used since #339); chat link `\|Hworldmap:1455:5000:5000\|h` works |
 | `C_Navigation.GetDistance` | ✅ | — | |
 | `C_TaxiMap.GetTaxiNodesForMap` | ⚠️ partial | `taxi` | Works outside the flight window, but returns **all nodes of the continent** for a zone map (Kalimdor 38, Eastern Kingdoms 36), with positions relative to the asked map, and `state = nil` (known/unknown not available). Nodes must be assigned to their zone by position (cities overlap their zone, so a bounds check is not enough). Known nodes: cache on `TAXIMAP_OPENED` (#43) |
 | `C_TaxiMap.GetAllTaxiNodes` | ⚠️ | — | Returns 0 outside the flight window |
@@ -300,7 +300,7 @@ Audited in game (#20) on **WoW Forever 1.60.1 (build 71139)**, `toc=16001`, `WOW
 | `C_Timer.NewTimer`, `debugprofilestop`, `GetAddOnMemoryUsage`, `UpdateAddOnMemoryUsage` | ✅ | — | Debounce and cost measurement |
 | `C_AddOnProfiler` (`GetAddOnMetric`, `GetOverallMetric`, `GetApplicationMetric`, `Enum.AddOnProfilerMetric`) | ✅ | — | Development only: CPU per frame of MapScout and of the game (`Debug/Perf.lua`) |
 | `WorldMapFrame` (`ScrollContainer`, `BorderFrame`, `BorderFrame.MaximizeMinimizeFrame`, `SidePanelToggle`, `SetMapID`, `GetMapID`, `pinPools`) | ✅ | — | |
-| `TomTom` | ⚠️ | — | Present as a table when **Bridge** is loaded: Bridge defines a fake `TomTom` (`TomTom.isBridge`) when the real one is missing. Treat both the same (its `AddWaypoint` turns into a Bridge stop) |
+| `TomTom` | ⚠️ | — | Present as a table when **Bridge** is loaded: Bridge defines a fake `TomTom` (`TomTom.isBridge`) when the real one is missing. Its `AddWaypoint` turns into a Bridge stop. MapScout doesn't use TomTom since #339 |
 
 ### Services in Forever
 

@@ -13,7 +13,6 @@ local CHECKS = {
 	{ "settings", { "Settings.RegisterCanvasLayoutCategory", "Settings.RegisterAddOnCategory", "Settings.OpenToCategory" } },
 	{ "menuUtil", { "MenuUtil.CreateContextMenu" } },
 	{ "userWaypoint", { "C_Map.SetUserWaypoint", "C_Map.CanSetUserWaypointOnMap", "UiMapPoint.CreateFromCoordinates" } },
-	{ "superTrack", { "C_SuperTrack.SetSuperTrackedUserWaypoint" } },
 	{ "taxi", { "C_TaxiMap.GetTaxiNodesForMap" } },
 	{ "dungeonEntrances", { "C_EncounterJournal.GetDungeonEntrancesForMap" } },
 	{ "areaPOI", { "C_AreaPoiInfo.GetAreaPOIForMap", "C_AreaPoiInfo.GetAreaPOIInfo" } },

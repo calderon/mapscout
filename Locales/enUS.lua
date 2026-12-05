@@ -77,7 +77,6 @@ local EN = {
 	PREVIEW_DISTANCE = "%s away",
 
 	-- Going to a result
-	WAYPOINT_NOT_POSSIBLE = "the game doesn't allow a map pin for %s here; the map shows where it is.",
 
 	-- Places (geography provider)
 	GEOGRAPHY_NAME = "Places",
