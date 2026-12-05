@@ -18,6 +18,17 @@ ns.Suggestions = Suggestions
 
 Suggestions.ROW_HEIGHT = 18
 Suggestions.MIN_WIDTH = 180
+-- A long place name widens the list up to here; past it, it's cut with "…"
+Suggestions.MAX_WIDTH = 380
+-- the row's insets in the list (4 + 4), the text's in the row (4 + 4) and
+-- the gap between the place and what was typed (8)
+local ROW_PADDING, GAP = 16, 8
+
+-- The text's full width (also once it's been cut to fit)
+local function textWidth(text)
+	local measure = text.GetUnboundedStringWidth or text.GetStringWidth
+	return measure and measure(text) or 0
+end
 
 local rows = {}
 Suggestions.rows = rows -- for the tests
@@ -37,6 +48,8 @@ local function createRow(parent, index)
 	row:SetPoint("RIGHT", -4, 0)
 	row.Word = row:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
 	row.Word:SetPoint("LEFT", 4, 0)
+	row.Word:SetJustifyH("LEFT")
+	row.Word:SetWordWrap(false)
 	row.Name = row:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
 	row.Name:SetPoint("LEFT", row.Word, "RIGHT", 8, 0)
 	row.Name:SetPoint("RIGHT", -4, 0)
@@ -132,18 +145,34 @@ function Suggestions.Update()
 		return
 	end
 	Suggestions.list = list
+	-- as wide as the longest row needs, between the box's width and MAX_WIDTH
+	local width = math.max(box:GetWidth(), Suggestions.MIN_WIDTH)
 	for i, item in ipairs(list) do
 		local row = rows[i] or createRow(frame, i)
 		rows[i] = row
 		-- @ words in gold; a place in white; the row that clears, greyed
 		row.Word:SetFontObject(item.clear and "GameFontDisableSmall" or item.label and "GameFontHighlightSmall"
 			or "GameFontNormalSmall")
+		row.Word:SetWidth(0) -- its own width again, to measure it
 		row.Word:SetText(item.label or "@" .. item.word)
 		row.Name:SetText(item.name or "")
+		row.wordWidth, row.nameWidth = textWidth(row.Word), item.name and textWidth(row.Name) or 0
+		width = math.max(width, row.wordWidth + ROW_PADDING + (item.name and GAP + row.nameWidth or 0))
 		row:Show()
 	end
 	for i = #list + 1, #rows do
 		rows[i]:Hide()
+	end
+	width = math.min(width, Suggestions.MAX_WIDTH)
+	-- a row still too long: the place keeps at least 2/3 of the row and is
+	-- cut with "…"; what was typed (greyed) gets the rest, also cut
+	local inner = width - ROW_PADDING
+	for i = 1, #list do
+		local row = rows[i]
+		local room = row.nameWidth > 0 and math.max(inner - GAP - row.nameWidth, inner * 2 / 3) or inner
+		if row.wordWidth > room then
+			row.Word:SetWidth(room)
+		end
 	end
 	frame:ClearAllPoints()
 	if ns.SearchBar.placement == "title" then
@@ -151,7 +180,7 @@ function Suggestions.Update()
 	else
 		frame:SetPoint("TOPLEFT", box, "BOTTOMLEFT", -6, -2)
 	end
-	frame:SetSize(math.max(box:GetWidth(), Suggestions.MIN_WIDTH), #list * Suggestions.ROW_HEIGHT + 8)
+	frame:SetSize(width, #list * Suggestions.ROW_HEIGHT + 8)
 	choose(1)
 	frame:Show()
 end
