@@ -333,6 +333,27 @@ function ns.Yards(mapA, xa, ya, mapB, xb, yb)
 	return math.sqrt(dx * dx + dy * dy)
 end
 
+-- A result's named points (points = { { name, mapID, x, y }, ... }: the stops
+-- of a route) as a list of spots, one per map in the order they first come, so
+-- that what draws and measures spots works with them too. nil without points.
+function ns.PointsAsSpots(points)
+	if type(points) ~= "table" or #points == 0 then
+		return nil
+	end
+	local spots, byMap = {}, {}
+	for _, point in ipairs(points) do
+		local list = byMap[point.mapID]
+		if not list then
+			list = { mapID = point.mapID, points = {} }
+			byMap[point.mapID] = list
+			spots[#spots + 1] = list
+		end
+		list.points[#list.points + 1] = point.x
+		list.points[#list.points + 1] = point.y
+	end
+	return spots
+end
+
 -- The spot of a list of spots ({ { mapID, points = { x1, y1... } } }) nearest
 -- to a point: its map, x, y and the yards to it. Spots whose distance can't be
 -- known (another continent) are skipped; with none, nil.
@@ -388,7 +409,7 @@ end
 -- (a mining vein: any of them) or areas (a creature: the points of their
 -- outlines) the nearest one. nil when it can't be known.
 function ns.EntryDistance(entry)
-	local spots = entry.spots or entry.areas
+	local spots = entry.spots or entry.areas or ns.PointsAsSpots(entry.points)
 	if not spots then
 		return ns.DistanceToPlayer(entry.mapID, entry.x, entry.y)
 	end

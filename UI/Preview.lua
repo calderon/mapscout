@@ -399,6 +399,10 @@ local function draw(layer, place)
 		-- none on this map: no pin on one of them, as if it were there
 		shown = showSpots(layer, target, place.spots, openMapID, place.spotIcon)
 			and { mapID = place.mapID, x = place.x, y = place.y, spots = true } or nil
+	elseif place.points then
+		-- a route's stops (#327): each one as a spot, none on this map: no pin
+		shown = showSpots(layer, target, ns.PointsAsSpots(place.points), openMapID, place.spotIcon)
+			and { mapID = place.mapID, x = place.x, y = place.y, spots = true } or nil
 	elseif place.route and showRoute(layer, target, place.route, openMapID) then
 		shown = { mapID = place.mapID, x = place.x, y = place.y, route = true }
 	else
@@ -516,7 +520,8 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 	end
 	-- the zone of its point; not for one at places on several maps (an item
 	-- sold all over: its subtitle names them, its first one means nothing)
-	local place = not ns.Preview.OnSeveralMaps(entry.spots or entry.areas) and ns.MapPlace(entry.mapID) or nil
+	local place = not ns.Preview.OnSeveralMaps(entry.spots or entry.areas or ns.PointsAsSpots(entry.points))
+		and ns.MapPlace(entry.mapID) or nil
 	if place then
 		local where = place.continentName and (place.zoneName .. " › " .. place.continentName) or place.zoneName
 		if place.name ~= place.zoneName then
@@ -528,7 +533,7 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 		tooltip:AddLine(L.PREVIEW_SPOTS, 0.7, 0.7, 0.7, true) -- any of them, not that it is there now
 	elseif entry.areas then
 		tooltip:AddLine(L.PREVIEW_AREAS, 0.7, 0.7, 0.7, true) -- found around there, not at a point
-	elseif entry.x and entry.y then
+	elseif entry.x and entry.y and not entry.points then -- a route's stops: its subtitle says it
 		tooltip:AddLine(L.PREVIEW_COORDS:format(entry.x * 100, entry.y * 100), 0.7, 0.7, 0.7)
 	end
 	if distance then
