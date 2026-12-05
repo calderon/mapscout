@@ -146,6 +146,33 @@ local function spotsProblem(spots, field)
 end
 Registry.SpotsProblem = spotsProblem
 
+-- What is wrong with named points, or nil: places that belong to a result (the
+-- stops of a route), a list of { id, name, subtitle, icon, mapID, x, y },
+-- each with a name and a place (the id, optional, is the provider's own: other
+-- addons get it with the point's row). Shown folded under the result, in this
+-- order, or unfolded when the entry says unfolded = true.
+local function pointsProblem(points)
+	if type(points) ~= "table" or #points == 0 then
+		return "points must be a list of named places"
+	end
+	for i, point in ipairs(points) do
+		if type(point) ~= "table" or type(point.name) ~= "string" or point.name == "" then
+			return ("points[%d] needs a name"):format(i)
+		end
+		if type(point.mapID) ~= "number" or not (isCoord(point.x) and isCoord(point.y)) then
+			return ("points[%d]: mapID must be a number, x and y from 0 to 1"):format(i)
+		end
+		if point.id ~= nil and type(point.id) ~= "string" and type(point.id) ~= "number" then
+			return ("points[%d]: id must be a string or a number"):format(i)
+		end
+		if point.subtitle ~= nil and type(point.subtitle) ~= "string" then
+			return ("points[%d]: subtitle must be a string"):format(i)
+		end
+	end
+	return nil
+end
+Registry.PointsProblem = pointsProblem
+
 -- What is wrong with sources, or nil: where to get something (an item: what
 -- it drops from), a list of { name, subtitle, icon, mapID, x, y, areas }, a
 -- name each; the place and areas as an entry's, and optional (a container
@@ -211,6 +238,15 @@ local function entryProblem(record, entry)
 	end
 	if entry.areas ~= nil then
 		local problem = spotsProblem(entry.areas, "areas")
+		if problem then
+			return problem
+		end
+	end
+	if entry.unfolded ~= nil and type(entry.unfolded) ~= "boolean" then
+		return "unfolded must be true or false"
+	end
+	if entry.points ~= nil then
+		local problem = pointsProblem(entry.points)
 		if problem then
 			return problem
 		end

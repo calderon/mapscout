@@ -23,8 +23,9 @@ local function yardsTo(entry, mapID, x, y)
 	if entry.mapID and entry.x and entry.y then
 		best = ns.Yards(mapID, x, y, entry.mapID, entry.x, entry.y)
 	end
-	if entry.spots then
-		local _, _, _, yards = ns.NearestSpot(entry.spots, mapID, x, y)
+	local spots = entry.spots or ns.PointsAsSpots(entry.points)
+	if spots then
+		local _, _, _, yards = ns.NearestSpot(spots, mapID, x, y)
 		if yards and (not best or yards < best) then
 			best = yards
 		end

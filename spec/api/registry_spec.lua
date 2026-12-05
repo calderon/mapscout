@@ -230,6 +230,28 @@ describe("API/Registry.lua", function()
 				Registry.SourcesProblem({ { name = "A", areas = { { points = { 0.1, 0.1 } } } } }), 1, true)
 		end)
 
+		it("checks the named points of an entry: a name and a place each", function()
+			load()
+			login()
+			local provider = MapScoutAPI:RegisterProvider("p", { name = "P" })
+			local points = {
+				{ name = "Buzón", subtitle = "Mi ruta · 1/2", mapID = 1429, x = 0.5, y = 0.5 },
+				{ name = "Herrero", mapID = 1455, x = 0.2, y = 0.3 },
+			}
+			provider:SetEntries({
+				entry(1, { points = points }),
+				entry(2, { points = {} }), -- none
+				entry(3, { points = { { mapID = 1429, x = 0.5, y = 0.5 } } }), -- no name
+				entry(4, { points = { { name = "A", mapID = 1429, x = 2, y = 0.5 } } }), -- off the map
+				entry(5, { points = { { name = "A", subtitle = 3, mapID = 1429, x = 0.5, y = 0.5 } } }),
+			})
+			local stored = Registry.Get("p").entries
+			assert.are.equal(1, #stored)
+			assert.are.same(points, stored[1].points)
+			assert.are.equal(4, Registry.Get("p").skipped)
+			assert.matches("points[1] needs a name", Registry.PointsProblem({ { mapID = 1, x = 0, y = 0 } }), 1, true)
+		end)
+
 		it("forwards Invalidate to the listeners", function()
 			load()
 			login()

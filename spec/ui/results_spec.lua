@@ -271,6 +271,64 @@ describe("UI/Results.lua", function()
 		assert.are.equal(2, #ns.Results.lines)
 	end)
 
+	it("folds a result with named points and unfolds them by name, in their order", function()
+		StubGlobals({
+			UnitPosition = function() return 0, 0, 0, 0 end,
+			CreateVector2D = function(x, y) return { x = x, y = y } end,
+		})
+		_G.C_Map.GetWorldPosFromMapPos = function(_, pos)
+			return 0, { GetXY = function() return pos.x * 100, 0 end }
+		end
+		MapScoutAPI:RegisterProvider("bridge", { name = "Bridge" }):SetEntries({
+			{ id = "r1", name = "Ruta de Forjaz", subtitle = "3 paradas", mapID = 1455, x = 0.9, y = 0.5,
+				points = {
+					{ name = "Banco", subtitle = "Ruta de Forjaz · 1/3", mapID = 1455, x = 0.9, y = 0.5 },
+					{ name = "Buzón", subtitle = "Ruta de Forjaz · 2/3", mapID = 1455, x = 0.1, y = 0.5 },
+					{ name = "Herrero", subtitle = "Ruta de Forjaz · 3/3", mapID = 1455, x = 0.4, y = 0.5 },
+				} },
+		})
+		search("ruta de forjaz")
+		local group = ns.Results.lines[2]
+		assert.are.equal("Ruta de Forjaz", group.text)
+		assert.are.equal("3 paradas", group.subtitle) -- no "3 spots": not places it may be at
+		assert.is_true(group.group)
+
+		ns.Results.ToggleGroup(group)
+		assert.are.equal(5, #ns.Results.lines)
+		local names, subtitles = {}, {}
+		for i = 3, 5 do
+			names[#names + 1] = ns.Results.lines[i].text
+			subtitles[#subtitles + 1] = ns.Results.lines[i].subtitle
+		end
+		assert.are.same({ "Banco", "Buzón", "Herrero" }, names) -- the route's order, not the nearest first
+		assert.are.same({ "Ruta de Forjaz · 1/3", "Ruta de Forjaz · 2/3", "Ruta de Forjaz · 3/3" }, subtitles)
+		local stop = ns.Results.lines[4]
+		assert.are.equal("10 yd", stop.distance)
+		assert.are.equal("Buzón", stop.result.item.entry.name)
+		assert.is_nil(stop.result.item.entry.points) -- each one is a single place
+		assert.are.equal(group.result, stop.result.parent)
+	end)
+
+	it("starts a group unfolded when its entry asks, and folds it when the player does", function()
+		MapScoutAPI:RegisterProvider("bridge", { name = "Bridge" }):SetEntries({
+			{ id = "r1", name = "Ruta de Forjaz", mapID = 1455, x = 0.9, y = 0.5, unfolded = true,
+				points = {
+					{ id = "s1:7", name = "Banco", mapID = 1455, x = 0.9, y = 0.5 },
+					{ name = "Buzón", mapID = 1455, x = 0.1, y = 0.5 },
+				} },
+		})
+		search("ruta de forjaz")
+		assert.are.equal(4, #ns.Results.lines) -- the group and its two stops
+		assert.are.equal("Banco", ns.Results.lines[3].text)
+		assert.are.equal("s1:7", ns.Results.lines[3].result.item.entry.id) -- the provider's own id
+		ns.Results.ToggleGroup(ns.Results.lines[2])
+		assert.are.equal(2, #ns.Results.lines)
+		search("ruta de forjaz") -- the same search again (the map moved): still folded
+		assert.are.equal(2, #ns.Results.lines)
+		search("ruta de forja") -- a new search: unfolded again
+		assert.are.equal(4, #ns.Results.lines)
+	end)
+
 	it("lists the middle of each area of a creature", function()
 		local points = ns.Results.PointsOf({ areas = {
 			{ mapID = 1, points = { 0.1, 0.1, 0.3, 0.1, 0.2, 0.4 } },

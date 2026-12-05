@@ -33,7 +33,18 @@ Results.DEFAULT_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 Results.MAX_SOURCES = 5 -- source rows under a result
 Results.SOURCE_INDENT = 16
 Results.FOLD_SIZE = 14 -- the + / - of a result with many points
-Results.unfolded = {} -- item key -> true: its points are listed (until the text changes)
+Results.unfolded = {} -- item key -> true/false: its points are listed or not (until the text changes)
+
+-- Whether a group row's points are listed: as the player left it with this
+-- text, else folded, unless its entry asks to start unfolded (unfolded = true:
+-- the stops of the route the player follows, #327)
+function Results.IsUnfolded(result)
+	local state = Results.unfolded[result.item.key]
+	if state == nil then
+		return result.item.entry.unfolded == true
+	end
+	return state
+end
 
 local rows = {} -- the pool of row frames, as many as fit in view
 local tops, heights = {}, {} -- where each line starts in the list, and how tall it is
@@ -176,11 +187,17 @@ function Results.AddSources(lines, result)
 end
 
 -- The places of a result found at many points (#323): each of its spots (a
--- vein, an herb), or the middle of each of its areas (a creature). Fewer than
--- two: it is a single place, as any result.
+-- vein, an herb), or the middle of each of its areas (a creature), or its
+-- named points (the stops of a route: with their own name, subtitle and icon,
+-- #327). Fewer than two: it is a single place, as any result.
 function Results.PointsOf(entry)
 	local list = {}
-	if type(entry.spots) == "table" then
+	if type(entry.points) == "table" then
+		for _, point in ipairs(entry.points) do
+			list[#list + 1] = { mapID = point.mapID, x = point.x, y = point.y,
+				name = point.name, subtitle = point.subtitle, icon = point.icon, id = point.id }
+		end
+	elseif type(entry.spots) == "table" then
 		for _, spot in ipairs(entry.spots) do
 			local p = spot.points or {}
 			for i = 1, #p - 1, 2 do
@@ -202,14 +219,18 @@ function Results.PointsOf(entry)
 end
 
 -- The rows of an unfolded result's points, the nearest first (those whose
--- distance can't be known last, in their order). Each one is a place of its
--- own (click, preview, menu), its parent the result (what the history keeps).
+-- distance can't be known last, in their order); named points keep the order
+-- they came in (a route's stops). Each one is a place of its own (click,
+-- preview, menu), its parent the result (what the history keeps).
 function Results.AddPoints(lines, result, groupLine)
 	local entry, list = result.item.entry, {}
 	for i, point in ipairs(Results.PointsOf(entry)) do
 		list[i] = { point = point, order = i, yards = ns.DistanceToPlayer(point.mapID, point.x, point.y) }
 	end
 	table.sort(list, function(a, b)
+		if entry.points then
+			return a.order < b.order
+		end
 		if (a.yards ~= nil) ~= (b.yards ~= nil) then
 			return a.yards ~= nil
 		end
@@ -221,12 +242,12 @@ function Results.AddPoints(lines, result, groupLine)
 	for _, each in ipairs(list) do
 		local point = each.point
 		local place = ns.MapPlace(point.mapID)
-		local placeEntry = { name = entry.name, mapID = point.mapID, x = point.x, y = point.y,
-			icon = entry.spotIcon or entry.icon, subtitle = place and place.name }
+		local placeEntry = { id = point.id, name = point.name or entry.name, mapID = point.mapID, x = point.x, y = point.y,
+			icon = point.icon or entry.spotIcon or entry.icon, subtitle = point.subtitle or (place and place.name) }
 		local item = { provider = result.item.provider, category = result.item.category, key = result.item.key,
 			entry = placeEntry }
 		lines[#lines + 1] = {
-			kind = "result", source = true, groupLine = groupLine, text = entry.name, subtitle = placeEntry.subtitle,
+			kind = "result", source = true, groupLine = groupLine, text = placeEntry.name, subtitle = placeEntry.subtitle,
 			distance = each.yards and ns.FormatDistance(each.yards) or nil,
 			result = { item = item, inZone = result.inZone, parent = result },
 		}
@@ -293,7 +314,7 @@ function Results.Build(results, query, stats)
 			-- Many points: a group row, without distance, that unfolds them
 			line.group = true
 			lines[#lines + 1] = line
-			if Results.unfolded[result.item.key] then
+			if Results.IsUnfolded(result) then
 				Results.AddPoints(lines, result, line)
 			end
 			return
@@ -388,7 +409,7 @@ local function createRow(parent, index)
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 		ns.Preview.FillTooltip(GameTooltip, line.result, line.subtitle, line.distance)
 		if line.group then
-			GameTooltip:AddLine(Results.unfolded[line.result.item.key] and L.RESULTS_FOLD or L.RESULTS_UNFOLD, 0.5, 0.5, 0.5)
+			GameTooltip:AddLine(Results.IsUnfolded(line.result) and L.RESULTS_FOLD or L.RESULTS_UNFOLD, 0.5, 0.5, 0.5)
 		elseif line.number and line.number <= 9 then -- its key from the box (Option on Mac)
 			GameTooltip:AddLine(L.RESULTS_KEY:format(ns.KeyName("ALT"), line.number), 0.5, 0.5, 0.5)
 		end
@@ -435,7 +456,7 @@ local function fillRow(row, line, height)
 	row.Distance:SetShown(isResult and line.distance ~= nil)
 	row.Fold:SetShown(isResult and line.group == true)
 	if line.group then
-		row.Fold:SetTexture(Results.unfolded[line.result.item.key] and "Interface\\Buttons\\UI-MinusButton-Up"
+		row.Fold:SetTexture(Results.IsUnfolded(line.result) and "Interface\\Buttons\\UI-MinusButton-Up"
 			or "Interface\\Buttons\\UI-PlusButton-Up")
 	end
 	row.Name:ClearAllPoints()
@@ -997,8 +1018,8 @@ function Results.ToggleGroup(line)
 		return
 	end
 	local key = line.result.item.key
-	if Results.unfolded[key] then
-		Results.unfolded[key] = nil
+	if Results.IsUnfolded(line.result) then
+		Results.unfolded[key] = false
 		while lines[at + 1] and lines[at + 1].groupLine == line do
 			table.remove(lines, at + 1)
 		end
