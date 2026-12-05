@@ -17,6 +17,7 @@ This page covers following and driving the results list, and adding actions to i
 |---|---|---|
 | `RESULT_HOVER` | `result` | The mouse, or the keyboard's selection, is on a result of the list. Told once per result. |
 | `RESULT_LEAVE` | `result` | It left that result: it moved to another one, or the list closed. |
+| `RESULT_CHOSEN` | `result` | The player picked a result (click, Enter, Alt+number or a recent search) and MapScout went there. Not told for a result without a place. |
 
 `result` is the result's entry (`id`, `name`, `mapID`, `x`, `y` and the other fields its provider gave, such as `spots`) plus `provider` (the provider's id) and `key`.
 

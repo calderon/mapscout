@@ -11,6 +11,8 @@
 --                          result of the list; result is a copy of its entry
 --                          plus provider and key
 --   RESULT_LEAVE (result)  it left that result (another one, the list closed)
+--   RESULT_CHOSEN (result) the player picked a result (click, Enter, Alt+number,
+--                          a recent search) and MapScout went there
 
 local _, ns = ...
 local API = ns.API
@@ -21,6 +23,7 @@ ns.Callbacks = Callbacks
 Callbacks.EVENTS = {
 	RESULT_HOVER = true,
 	RESULT_LEAVE = true,
+	RESULT_CHOSEN = true,
 }
 
 local listeners = {} -- event -> list of { owner, fn }, in the order they came
