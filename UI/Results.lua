@@ -34,6 +34,7 @@ Results.DEFAULT_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 Results.MAX_SOURCES = 5 -- source rows under a result
 Results.SOURCE_INDENT = 16
 Results.FOLD_SIZE = 14 -- the + / - of a result with many points
+Results.MIN_SUBTITLE = 24 -- less room than this for the subtitle: hidden
 Results.unfolded = {} -- item key -> true/false: its points are listed or not (until the text changes)
 
 -- Whether a group row's points are listed: as the player left it with this
@@ -450,6 +451,39 @@ function Results.RowText(line)
 	return line.text
 end
 
+-- The text's full width (also once it's been cut to fit)
+local function textWidth(text)
+	local measure = text.GetUnboundedStringWidth or text.GetStringWidth
+	return measure and measure(text) or 0
+end
+
+-- How a result's name fits in its row: the width to give the name (nil: its
+-- own, it fits) and whether the subtitle still has room after it. "room" is
+-- the space between the icon and what is at the right (the distance, the + / -).
+function Results.FitName(room, nameWidth)
+	if nameWidth >= room then
+		return math.max(1, room), false -- cut with "..."
+	end
+	return nil, room - nameWidth - 6 >= Results.MIN_SUBTITLE -- 6: the gap before the subtitle
+end
+
+-- Cuts a result's name before the distance (or the + / -) when it doesn't fit
+local function fitName(row, line)
+	row.Name:SetWidth(0) -- its own width, to measure it
+	local left = (line.source and 4 + Results.SOURCE_INDENT or 4) + 16 + 4 -- the icon and its gaps
+	local right = 4
+	if row.Distance:IsShown() then
+		right = right + textWidth(row.Distance) + 4
+	elseif row.Fold:IsShown() then
+		right = right + Results.FOLD_SIZE + 4
+	end
+	local width, withSubtitle = Results.FitName((row:GetWidth() or 0) - left - right, textWidth(row.Name))
+	if width then
+		row.Name:SetWidth(width)
+	end
+	row.Sub:SetShown(withSubtitle)
+end
+
 -- Fills a row with a line; its height was worked out before (lineHeight)
 local function fillRow(row, line, height)
 	row.line = line
@@ -508,6 +542,11 @@ local function fillRow(row, line, height)
 	local wraps = line.kind == "empty" or line.kind == "hint"
 	row.Name:SetWordWrap(wraps)
 	row.Name:SetText(Results.RowText(line))
+	if isResult then
+		fitName(row, line)
+	else
+		row.Name:SetWidth(0)
+	end
 	row:SetHeight(height)
 	row:Show()
 end
