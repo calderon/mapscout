@@ -266,19 +266,30 @@ describe("UI/Preview.lua", function()
 		assert.are.equal(1455, ns.Preview.pinned.mapID)
 	end)
 
-	it("draws a hovered place over the pinned one; leaving it shows the pinned one", function()
+	it("hides the pinned place while another one is hovered; leaving it shows the pinned one", function()
 		ns.Preview.Pin({ mapID = 1455, x = 0.3, y = 0.6 })
 		ns.Preview.Show({ mapID = 1455, x = 0.5, y = 0.5 })
 		local pinned, hovered = named("MapScoutPinnedMarker"), marker()
 		assert.are_not.equal(pinned, hovered)
-		assert.is_true(pinned:IsShown())
+		assert.is_false(pinned:IsShown()) -- less noise: only the hovered one
 		assert.is_true(hovered:IsShown())
-		assert.is_true(hovered.level > pinned.level)
-		assert.are.equal(0.5, ns.Preview.shown.x) -- the hovered one is on top
+		assert.are.equal(0.5, ns.Preview.shown.x)
+		assert.are.equal(0.3, ns.Preview.pinned.x) -- still pinned
+		map:OnCanvasScaleChanged() -- a redraw doesn't bring it back while hovering
+		assert.is_false(pinned:IsShown())
 		ns.Preview.Hide()
 		assert.is_false(hovered:IsShown())
 		assert.is_true(pinned:IsShown())
 		assert.are.equal(0.3, ns.Preview.shown.x)
+	end)
+
+	it("hides the pinned place also when the hovered one isn't on the open map", function()
+		map.mapID = 1453
+		ns.Preview.Pin({ mapID = 1453, x = 0.3, y = 0.6 })
+		assert.is_false(ns.Preview.Show({ mapID = 9001, x = 0.5, y = 0.5 }))
+		assert.is_false(named("MapScoutPinnedMarker"):IsShown())
+		ns.Preview.Hide()
+		assert.is_true(named("MapScoutPinnedMarker"):IsShown())
 	end)
 
 	it("doesn't start the pulse over when the map zooms many times in a row", function()

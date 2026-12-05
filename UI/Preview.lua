@@ -15,7 +15,9 @@
 -- Two layers, each with its own frames: the clicked result (pinned) stays on
 -- the map until another one is clicked or the search is cleared, redrawn on
 -- each map it falls in; it pulses for a few seconds, then stays still. The
--- hovered result is drawn over it, pulsing, and goes away with the mouse.
+-- hovered result is drawn instead of it, pulsing (the pinned one hides while
+-- another result is hovered, even one off the open map, to cut the noise),
+-- and goes away with the mouse.
 -- The marker is MapScout's own frame hung on the map's canvas (as Bridge's
 -- pins), so it follows zoom and panning, and keeps its size on screen.
 -- ns.Preview.Show(place) / Hide() (hover) and Pin(place) / Unpin() (click)
@@ -418,10 +420,20 @@ local function draw(layer, place)
 	return shown
 end
 
--- What is drawn on top: the hovered place, else the pinned one
+-- What is drawn: the hovered place, else the pinned one
 local function update()
 	Preview.shown = layers.hover.shown or layers.pin.shown
 	Preview.pinned = layers.pin.place
+end
+
+-- The pinned place hides while another one is hovered, and comes back after
+local function syncPin()
+	local pin = layers.pin
+	if layers.hover.place then
+		clear(pin) -- keeps its place
+	elseif pin.place then
+		draw(pin, pin.place)
+	end
 end
 
 -- The same place? (the same entry, or one built again with the same data,
@@ -438,8 +450,8 @@ function Preview.SamePlace(a, b)
 		and a.x == b.x and a.y == b.y and shapeOf(a) == shapeOf(b)))
 end
 
--- Shows a hovered place over the pinned one, pulsing; the pinned place itself
--- isn't drawn twice. Returns true when something is shown.
+-- Shows a hovered place instead of the pinned one, pulsing; the pinned place
+-- itself isn't drawn twice. Returns true when something is shown.
 function Preview.Show(place)
 	if Preview.SamePlace(place, layers.pin.place) then
 		Preview.Hide()
@@ -447,6 +459,7 @@ function Preview.Show(place)
 	end
 	layers.hover.place = place
 	draw(layers.hover, place)
+	syncPin()
 	update()
 	return layers.hover.shown ~= nil
 end
@@ -456,10 +469,14 @@ function Preview.HoverPlace()
 	return layers.hover.place
 end
 
--- Hides the hovered place; the pinned one stays
+-- Hides the hovered place; the pinned one comes back
 function Preview.Hide()
+	local hovering = layers.hover.place
 	layers.hover.place = nil
 	clear(layers.hover)
+	if hovering then
+		syncPin()
+	end
 	update()
 end
 
@@ -482,8 +499,10 @@ function Preview.Pin(place)
 		end
 	end)
 	draw(layer, place)
+	local shown = layer.shown ~= nil
+	syncPin()
 	update()
-	return layer.shown ~= nil
+	return shown
 end
 
 -- Forgets the clicked place
@@ -496,12 +515,16 @@ end
 
 -- Draws both layers again for the open map (another map, another zoom)
 function Preview.Redraw()
-	for _, layer in pairs(layers) do
-		if layer.place then
-			draw(layer, layer.place)
-		else
-			clear(layer)
-		end
+	local hover = layers.hover
+	if hover.place then
+		draw(hover, hover.place)
+	else
+		clear(hover)
+	end
+	if layers.pin.place then
+		syncPin()
+	else
+		clear(layers.pin)
 	end
 	update()
 end
