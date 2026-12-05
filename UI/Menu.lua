@@ -11,6 +11,7 @@
 --     what it changed (a favorite's star).
 --   * The menu is the game's modern one (MenuUtil), or the old drop-down
 --     where it is missing, and opens right under the row, not at the cursor.
+--     From the keyboard (Shift+Enter) it is MapScout's own: UI/MenuKeys.lua.
 --   * result is the row's: { item = { entry, provider, ... } }; a source row
 --     (an item's vendor or drop) also has result.parent, the item's.
 
@@ -105,12 +106,16 @@ end
 local open -- the menu frame on screen, if any
 local dropdown -- the old drop-down's frame, made the first time
 
--- Is the menu on screen? (a click on it must not close the results list)
+-- Is the menu on screen (the right-click one or the keyboard's)? A click
+-- on it must not close the results list
 function Menu.IsOpen()
-	return open ~= nil and open:IsShown() == true
+	return (open ~= nil and open:IsShown() == true) or (ns.MenuKeys ~= nil and ns.MenuKeys.IsOpen())
 end
 
 function Menu.Close()
+	if ns.MenuKeys then
+		ns.MenuKeys.Close()
+	end
 	if Menu.IsOpen() then
 		if open.Close then
 			pcall(open.Close, open)
@@ -136,7 +141,7 @@ local function closeList()
 	end
 end
 
-local function run(item, result)
+function Menu.Run(item, result)
 	ns.API.SafeCall(item.action.OnClick, result)
 	if item.action.keepOpen and ns.SearchBar and ns.SearchBar.Search then
 		ns.SearchBar.Search(true) -- the list is open: refreshed, not closed
@@ -145,7 +150,7 @@ local function run(item, result)
 	end
 end
 
-local function runChild(child)
+function Menu.RunChild(child)
 	ns.API.SafeCall(child.OnClick)
 	closeList()
 end
@@ -168,12 +173,12 @@ local function openModern(row, result, items)
 				local sub = root:CreateButton(item.text)
 				for _, child in ipairs(item.children) do
 					sub:CreateButton(child.text, function()
-						runChild(child)
+						Menu.RunChild(child)
 					end)
 				end
 			else
 				root:CreateButton(item.text, function()
-					run(item, result)
+					Menu.Run(item, result)
 				end)
 			end
 		end
@@ -197,7 +202,7 @@ local function openOld(row, result, items)
 				local info = UIDropDownMenu_CreateInfo()
 				info.text, info.notCheckable = child.text, true
 				info.func = function()
-					runChild(child)
+					Menu.RunChild(child)
 					CloseDropDownMenus()
 				end
 				UIDropDownMenu_AddButton(info, level)
@@ -214,7 +219,7 @@ local function openOld(row, result, items)
 				info.hasArrow, info.menuList, info.keepShownOnClick = true, item.children, true
 			else
 				info.func = function()
-					run(item, result)
+					Menu.Run(item, result)
 				end
 			end
 			UIDropDownMenu_AddButton(info, level)

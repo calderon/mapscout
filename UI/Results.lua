@@ -996,6 +996,20 @@ function Results.Suggestion()
 	end
 end
 
+-- The selected result's row on screen and its result (Shift+Enter opens its
+-- menu under it), or nil
+function Results.SelectedRow()
+	local line = Results.IsShown() and Results.lines[Results.selected or 0]
+	if not (line and line.kind == "result") then
+		return nil
+	end
+	for _, row in ipairs(rows) do
+		if row.line == line and row:IsShown() then
+			return row, line.result
+		end
+	end
+end
+
 -- What Enter goes to: the selected result, or the first one
 function Results.Chosen()
 	local line = Results.lines[Results.selected or 0]
