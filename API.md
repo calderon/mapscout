@@ -18,6 +18,7 @@ This page covers following and driving the results list, and adding actions to i
 | `RESULT_HOVER` | `result` | The mouse, or the keyboard's selection, is on a result of the list. Told once per result. |
 | `RESULT_LEAVE` | `result` | It left that result: it moved to another one, or the list closed. |
 | `RESULT_CHOSEN` | `result` | The player picked a result (click, Enter, Alt+number or a recent search) and MapScout went there. Not told for a result without a place. |
+| `RESULT_SHARED` | `result`, `place`, `channel`, `target` | The player shared a result with "Share with" in its menu and the chat message went out. `place` is what was sent, `{ name, mapID, x, y }` (for a result at many places, the one nearest to the player); `channel` is `SendChatMessage`'s (`"PARTY"`, `"RAID"`, `"INSTANCE_CHAT"`, `"GUILD"`, `"WHISPER"`); `target` is the player whispered, else `nil`. Use it to send your own data along. New in MapScout 1.2: older versions return `false` when you register it. |
 
 `result` is the result's entry (`id`, `name`, `mapID`, `x`, `y` and the other fields its provider gave, such as `spots`) plus `provider` (the provider's id) and `key`.
 

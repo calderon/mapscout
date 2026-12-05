@@ -10,6 +10,9 @@
 -- the same). Where the game can't give one, the text goes without it. A
 -- result at many places (spots, areas) shares the one nearest to the player;
 -- a source or point row, its own place.
+-- Other addons are told (RESULT_SHARED, API/Callbacks.lua) with the result,
+-- the place sent, the channel and the target: so they can send their own
+-- data along (Bridge: the place as a stop for whoever has Bridge).
 
 local _, ns = ...
 local L = ns.L
@@ -54,12 +57,8 @@ function Share.Link(mapID, x, y)
 	return link
 end
 
--- The message: link (when there is one), name and where it is
-function Share.Text(result)
-	local place = Share.PlaceOf(result)
-	if not place then
-		return nil
-	end
+-- The message for a place: link (when there is one), name and where it is
+function Share.TextFor(place)
 	local map = ns.MapPlace(place.mapID)
 	local where = L.SHARE_WHERE:format(map and (map.zoneName or map.name) or "?", place.x * 100, place.y * 100)
 	local text = (place.name or "?") .. " " .. where
@@ -67,16 +66,28 @@ function Share.Text(result)
 	return link and (link .. " " .. text) or text
 end
 
+-- The message for a result, or nil when it has no place
+function Share.Text(result)
+	local place = Share.PlaceOf(result)
+	return place and Share.TextFor(place) or nil
+end
+
 -- Sends a result's place to a channel (target: who, for a whisper)
 function Share.Send(result, channel, target)
-	local text = Share.Text(result)
-	if not (text and SendChatMessage) then
+	local place = Share.PlaceOf(result)
+	if not (place and SendChatMessage) then
 		return false
 	end
+	local text = Share.TextFor(place)
 	if not pcall(SendChatMessage, text, channel, nil, target) and channel == "INSTANCE_CHAT" then
-		pcall(SendChatMessage, text, "BATTLEGROUND") -- older clients
+		channel = "BATTLEGROUND" -- older clients
+		pcall(SendChatMessage, text, channel)
 	end
-	ns.Print(L.SHARE_SENT:format(Share.PlaceOf(result).name or "?"))
+	ns.Print(L.SHARE_SENT:format(place.name or "?"))
+	if ns.Callbacks and ns.Callbacks.Has("RESULT_SHARED") then
+		ns.Callbacks.Fire("RESULT_SHARED", ns.PublicResult(result),
+			{ name = place.name, mapID = place.mapID, x = place.x, y = place.y }, channel, target)
+	end
 	return true
 end
 

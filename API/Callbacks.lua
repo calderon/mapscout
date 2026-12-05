@@ -13,6 +13,13 @@
 --   RESULT_LEAVE (result)  it left that result (another one, the list closed)
 --   RESULT_CHOSEN (result) the player picked a result (click, Enter, Alt+number,
 --                          a recent search) and MapScout went there
+--   RESULT_SHARED (result, place, channel, target) the player shared a result
+--                          with "Share with" (UI/Share.lua) and the chat
+--                          message went out: place = { name, mapID, x, y },
+--                          what was sent (a result at many places: the one
+--                          nearest to the player); channel as SendChatMessage's
+--                          ("PARTY", "GUILD", "WHISPER"...), target the player
+--                          whispered (nil otherwise)
 
 local _, ns = ...
 local API = ns.API
@@ -24,6 +31,7 @@ Callbacks.EVENTS = {
 	RESULT_HOVER = true,
 	RESULT_LEAVE = true,
 	RESULT_CHOSEN = true,
+	RESULT_SHARED = true,
 }
 
 local listeners = {} -- event -> list of { owner, fn }, in the order they came
