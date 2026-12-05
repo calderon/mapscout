@@ -54,6 +54,16 @@ describe("UI/Preview.lua", function()
 		end
 	end
 
+	it("doesn't take a result with areas for one of its points unfolded", function()
+		local same = ns.Preview.SamePlace
+		local result = { name = "Lobo", mapID = 1422, x = 0.5, y = 0.7,
+			areas = { { mapID = 1422, points = { 0.5, 0.7 } }, { mapID = 1422, points = { 0.4, 0.4 } } } }
+		local point = { name = "Lobo", mapID = 1422, x = 0.5, y = 0.7 }
+		assert.is_false(same(result, point))
+		assert.is_true(same(point, { name = "Lobo", mapID = 1422, x = 0.5, y = 0.7 })) -- built again
+		assert.is_true(same(result, { name = "Lobo", mapID = 1422, x = 0.5, y = 0.7, areas = {} }))
+	end)
+
 	it("finds where a point is on the open map, also from a sub-map", function()
 		assert.are.same({ 0.3, 0.6 }, { ns.Preview.PositionOnMap(1455, 0.3, 0.6, 1455) })
 		assert.are.same({ 0.25, 0.25 }, { ns.Preview.PositionOnMap(9001, 0.5, 0.5, 1455) })

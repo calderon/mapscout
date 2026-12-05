@@ -12,6 +12,9 @@
 -- From the static data pack (Core/Packs.lua, category "creatures"), made from
 -- where kills were recorded in the game (#241). The pack is only loaded, and
 -- the quest log only listened to, while this provider is on.
+-- Other sources (an adapter, Creatures.SetExtra: QuestieDB's, #301) add
+-- creatures in the pack's own shape; where the pack has a creature on a map,
+-- theirs is left out there, so each map recorded moves to our data by itself.
 
 local _, ns = ...
 local L = ns.L
@@ -53,6 +56,9 @@ function Creatures.Entry(npc, creature, locale, wanted)
 	end
 	for _, row in ipairs(creature.points or {}) do
 		areas[#areas + 1] = area(row)
+	end
+	for _, each in ipairs(creature.shaped or {}) do
+		areas[#areas + 1] = each -- another source's, already in this shape: shared
 	end
 	if #areas == 0 then
 		return nil
@@ -139,8 +145,77 @@ function Creatures.Entries(data, locale, wanted)
 	return entries
 end
 
+-- The maps a creature of the pack is on: { [uiMapID] = true }
+local function mapsOf(creature)
+	local maps = {}
+	for _, rows in ipairs({ creature.areas or {}, creature.points or {} }) do
+		for _, row in ipairs(rows) do
+			maps[row[1]] = true
+		end
+	end
+	return maps
+end
+
+-- The areas of another source (shaped) that are not on the given maps
+local function areasOff(areas, maps)
+	local list = {}
+	for _, each in ipairs(areas or {}) do
+		if not maps[each.mapID] then
+			list[#list + 1] = each
+		end
+	end
+	return list
+end
+
+-- The pack's creatures joined with other sources' ({ [source] = { [npc] =
+-- { names, shaped } } }, shaped: areas as entries carry them): { creatures =
+-- { [npc] = creature } }. The pack wins: another source's areas on a map
+-- where the pack has that creature are left out. Tables are shared, not
+-- copied.
+function Creatures.Joined(data, extra)
+	local packed = data and data.creatures or {}
+	if not next(extra or {}) then
+		return data
+	end
+	local creatures = {}
+	for npc, creature in pairs(packed) do
+		creatures[npc] = creature
+	end
+	local sources = {}
+	for source in pairs(extra) do
+		sources[#sources + 1] = source
+	end
+	table.sort(sources) -- the same result on every build
+	for _, source in ipairs(sources) do
+		for npc, other in pairs(extra[source]) do
+			local mine = creatures[npc]
+			if not mine then
+				creatures[npc] = other
+			else
+				local shaped = areasOff(other.shaped, mapsOf(mine))
+				for _, each in ipairs(mine.shaped or {}) do -- an earlier source's
+					shaped[#shaped + 1] = each
+				end
+				if #shaped > 0 then
+					local names = {}
+					for locale, name in pairs(other.names or {}) do
+						names[locale] = name
+					end
+					for locale, name in pairs(mine.names or {}) do
+						names[locale] = name -- the pack's names first
+					end
+					creatures[npc] = { names = names, quests = mine.quests, also = mine.also,
+						areas = mine.areas, points = mine.points, shaped = shaped }
+				end
+			end
+		end
+	end
+	return { creatures = creatures }
+end
+
 local provider
-local data, wantedKey -- the pack's creatures while on, and which ones a quest wants
+local extra = {} -- source -> its creatures (Creatures.SetExtra)
+local data, wantedKey -- the pack's creatures (joined with extra) while on, and which ones a quest wants
 local waiting -- a look at the quest log is due
 
 local function keyOf(wanted)
@@ -165,6 +240,18 @@ local function push(force)
 	end
 end
 
+-- Another source's creatures ({ [npc] = { names = { [locale] = name },
+-- shaped = { { mapID, points = { x1, y1, ... } } } } }: areas as result
+-- entries carry them, 0-1, shared with the entries), or nil to drop them.
+-- Shown with this provider's option and @ words.
+function Creatures.SetExtra(source, creatures)
+	extra[source] = creatures
+	if provider and provider:IsEnabled() then
+		data = Creatures.Joined(ns.Packs.Get("creatures"), extra)
+		push(true)
+	end
+end
+
 -- /ms debug creatures: how many, and the pack's state
 ns.RegisterDebug("creatures", function()
 	local found, reason = ns.Packs.Get("creatures")
@@ -183,7 +270,7 @@ provider = MapScoutAPI:RegisterProvider("creatures", {
 	filter = table.remove(aliases, 1), -- the main @ word (English, singular)
 	filterAliases = aliases,
 	OnEnable = function()
-		data = ns.Packs.Get("creatures")
+		data = Creatures.Joined(ns.Packs.Get("creatures"), extra)
 		wantedKey = nil
 		push(true)
 		ns.RegisterEvent("QUEST_LOG_UPDATE", "Creatures", function()
