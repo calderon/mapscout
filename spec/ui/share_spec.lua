@@ -36,7 +36,7 @@ describe("UI/Share.lua", function()
 			Ambiguate = function(name) return (name:gsub("%-.*", "")) end,
 		})
 		ns = LoadAddonFile("Core/Init.lua")
-		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "API/MapScoutAPI.lua", "UI/Waypoint.lua",
+		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "API/MapScoutAPI.lua", "API/Callbacks.lua", "UI/Waypoint.lua",
 			"UI/Menu.lua", "UI/Share.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -125,5 +125,22 @@ describe("UI/Share.lua", function()
 		assert.are.equal("Thrall-Forever", sent[2].target)
 		assert.are.equal("|Hworldmap:1455:3000:6000|h[Pin]|h Banco de Forjaz (Forjaz 30.0, 60.0)", sent[1].text)
 		assert.truthy(ChatLog[#ChatLog]:find("shared: Banco de Forjaz", 1, true))
+	end)
+
+	it("tells other addons what was shared, where and to whom", function()
+		local got = {}
+		assert.is_true(MapScoutAPI:RegisterCallback("Bridge", "RESULT_SHARED", function(...)
+			got[#got + 1] = { ... }
+		end))
+		ns.PlayerMapPosition = function() return 1455, 0.9, 0.9 end
+		local r = result({ spots = { { mapID = 1455, points = { 0.1, 0.1, 0.8, 0.8 } } } })
+		ns.Share.Send(r, "WHISPER", "Thrall-Forever")
+		assert.are.equal(1, #got)
+		local event, shared, place, channel, target = unpack(got[1])
+		assert.are.equal("RESULT_SHARED", event)
+		assert.are.equal("p:1", shared.key)
+		assert.same({ name = "Banco de Forjaz", mapID = 1455, x = 0.8, y = 0.8 }, place)
+		assert.are.equal("WHISPER", channel)
+		assert.are.equal("Thrall-Forever", target)
 	end)
 end)
