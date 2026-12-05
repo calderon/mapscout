@@ -19,6 +19,8 @@
 -- draws the route instead of one exact point.
 -- Built in small steps so the game never freezes, and rebuilt after a pause
 -- when the quest log or the level changes, while the map is open or when it opens.
+-- Each one's "!" has the game's quest difficulty color for the character's
+-- level, as in the quest log; repeatable quests keep the blue "!".
 
 local _, ns = ...
 local L = ns.L
@@ -31,8 +33,8 @@ QuestieAdapter.STEP = 200 -- most quests checked per frame while building
 QuestieAdapter.THROTTLE = 1 -- seconds after a change before rebuilding
 QuestieAdapter.ICON = "Interface\\GossipFrame\\AvailableQuestIcon"
 QuestieAdapter.HIGH_LEVEL_GAP = 10 -- more levels above the player than this: hidden
-QuestieAdapter.TRIVIAL_GAP = 8 -- gray quests, when the game doesn't say its own range
 QuestieAdapter.REPEATABLE_FLAG = 1 -- QuestieDB's special flag for repeatable quests
+QuestieAdapter.REPEATABLE_ICON = "Interface\\GossipFrame\\DailyQuestIcon" -- the blue one
 
 -- QuestieDB's sorts (zoneOrSort) of holiday quests -> holiday. SEASONAL is a
 -- holiday quest of no known holiday: never shown.
@@ -216,11 +218,10 @@ function QuestieAdapter.Player()
 	local _, _, raceID = UnitRace("player")
 	local _, _, classID = UnitClass("player")
 	local faction = UnitFactionGroup("player")
-	local trivial = UnitQuestTrivialLevelRange and UnitQuestTrivialLevelRange("player")
 	local show = QuestieAdapter.Shown()
 	return {
 		level = UnitLevel("player") or 1,
-		trivialGap = trivial or QuestieAdapter.TRIVIAL_GAP,
+		trivialGap = ns.QuestTrivialGap(),
 		raceMask = DB.Enum and DB.Enum.raceMaskById and DB.Enum.raceMaskById[raceID] or 0,
 		classMask = classID and 2 ^ (classID - 1) or 0,
 		faction = faction == "Alliance" and "A" or faction == "Horde" and "H" or nil,
@@ -255,6 +256,11 @@ local function allowed(mask, playerMask)
 	return not mask or mask == 0 or not band or band(mask, playerMask) ~= 0
 end
 
+local function isRepeatable(questID)
+	local special = DB.Quest.specialFlags(questID)
+	return special and band and band(special, QuestieAdapter.REPEATABLE_FLAG) ~= 0 or false
+end
+
 -- Can the character take this quest now?
 function QuestieAdapter.IsAvailable(questID, who, inLog)
 	local Q = DB.Quest
@@ -269,8 +275,7 @@ function QuestieAdapter.IsAvailable(questID, who, inLog)
 	if holiday and (holiday == "SEASONAL" or not (show.seasonal and who.holidays and who.holidays[holiday])) then
 		return false -- holiday quests: only while their holiday is on
 	end
-	local special = Q.specialFlags(questID)
-	if not show.repeatable and special and band and band(special, QuestieAdapter.REPEATABLE_FLAG) ~= 0 then
+	if not show.repeatable and isRepeatable(questID) then
 		return false -- repeatable turn-ins (war effort, reputation...)
 	end
 	local questLevel = Q.questLevel(questID)
@@ -406,6 +411,7 @@ local function entryFor(questID, who)
 	if required > who.level then
 		details[#details + 1] = L.AVAILABLE_REQUIRES:format(required)
 	end
+	local repeatable = isRepeatable(questID)
 	local keywords = ns.Words("AVAILABLE")
 	keywords[#keywords + 1] = giver
 	keywords[#keywords + 1] = handIn
@@ -415,7 +421,8 @@ local function entryFor(questID, who)
 		subtitle = L.AVAILABLE_SUBTITLE:format(level, giver or "?"),
 		keywords = keywords,
 		details = details,
-		icon = QuestieAdapter.ICON,
+		icon = repeatable and QuestieAdapter.REPEATABLE_ICON or QuestieAdapter.ICON,
+		iconColor = not repeatable and ns.QuestDifficultyColor(ns.QuestDifficulty(level, required, who.level, who.trivialGap)) or nil,
 		category = handIn and "books" or nil, -- the rest have no category: always shown
 		mapID = mapID,
 		x = x,

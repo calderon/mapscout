@@ -1,6 +1,8 @@
 -- MapScout: the quests in the player's log (built-in provider, through MapScoutAPI).
 -- Searchable by title (@quest, @mision), with their level and, as subtitle,
--- the first objective still to do, or "Ready to turn in".
+-- the first objective still to do, or "Ready to turn in". The "?" of a quest
+-- still to do has the game's quest difficulty color for the player's level;
+-- a ready one keeps the game's yellow "?".
 -- Where: the game places each quest on the continent map (its objective area,
 -- or its turn-in when it is complete); each one is then placed in the most
 -- precise map there (a zone, a city). A quest without a place is still found,
@@ -68,6 +70,7 @@ function Quests.Entries()
 		return entries
 	end
 	local where = places()
+	local level, gap = UnitLevel and UnitLevel("player") or 1, ns.QuestTrivialGap()
 	for i = 1, C_QuestLog.GetNumQuestLogEntries() do
 		local info = C_QuestLog.GetInfo(i)
 		if info and not info.isHeader and not info.isHidden and info.questID and info.title then
@@ -83,6 +86,8 @@ function Quests.Entries()
 				keywords = ns.Words("QUEST"),
 				details = lines,
 				icon = ready and Quests.ICON_READY or Quests.ICON_ONGOING,
+				iconColor = not ready and info.level and info.level > 0
+					and ns.QuestDifficultyColor(ns.QuestDifficulty(info.level, 0, level, gap)) or nil,
 				weight = ready and 0.7 or 0.5,
 				questID = questID,
 			}

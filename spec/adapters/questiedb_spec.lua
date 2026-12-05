@@ -230,6 +230,26 @@ describe("Adapters/QuestieDB.lua", function()
 		end
 	end)
 
+	it("tints each quest's icon by its difficulty, and keeps repeatable ones blue", function()
+		load(fakeDB(4))
+		ns.Registry.SetSetting("questiedb", "highLevel", true)
+		ns.Registry.SetSetting("questiedb", "lowLevel", true)
+		ns.Registry.SetSetting("questiedb", "repeatable", true)
+		build()
+		local byName = {}
+		for _, entry in ipairs(ns.Registry.Get("questiedb").entries) do
+			byName[entry.name] = entry
+		end
+		local C = ns.QUEST_DIFFICULTY_COLORS
+		assert.are.equal(C.standard, byName["Lista"].iconColor) -- level 5 for a level 10
+		assert.are.equal(C.trivial, byName["Gris"].iconColor)
+		assert.are.equal(C.impossible, byName["Demasiado alta"].iconColor)
+		assert.is_nil(byName["Lista"].color) -- the name keeps its color
+		assert.are.equal(ns.QuestieAdapter.REPEATABLE_ICON, byName["Repetible"].icon)
+		assert.is_nil(byName["Repetible"].iconColor)
+		assert.are.equal(ns.QuestieAdapter.ICON, byName["Lista"].icon)
+	end)
+
 	it("places each quest where its giver is, on the matching zone", function()
 		load(fakeDB(4))
 		build()

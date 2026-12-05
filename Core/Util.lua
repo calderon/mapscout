@@ -459,3 +459,51 @@ end
 function ns.SpendFrameBudget(ms)
 	budgetUsed = budgetUsed + ms
 end
+
+-- Quest difficulty ----------------------------------------------------------------
+
+-- The game's quest difficulty colors (its QuestDifficultyColors), for when
+-- the game doesn't have them
+ns.QUEST_DIFFICULTY_COLORS = {
+	impossible = { r = 1, g = 0.1, b = 0.1 }, -- red: far above, or not takeable yet
+	verydifficult = { r = 1, g = 0.5, b = 0.25 }, -- orange
+	difficult = { r = 1, g = 1, b = 0 }, -- yellow
+	standard = { r = 0.25, g = 0.75, b = 0.25 }, -- green
+	trivial = { r = 0.5, g = 0.5, b = 0.5 }, -- gray
+}
+ns.QUEST_TRIVIAL_GAP = 8 -- gray quests, when the game doesn't say its own range
+
+-- How many levels below the player a quest still gives experience
+function ns.QuestTrivialGap()
+	local gap = UnitQuestTrivialLevelRange and UnitQuestTrivialLevelRange("player")
+	return gap or ns.QUEST_TRIVIAL_GAP
+end
+
+-- How hard a quest is for a player, as the quest log says it: a key of the
+-- game's QuestDifficultyColors
+function ns.QuestDifficulty(questLevel, requiredLevel, playerLevel, trivialGap)
+	if (requiredLevel or 0) > playerLevel then
+		return "impossible" -- not takeable yet
+	end
+	local above = questLevel - playerLevel
+	if above >= 5 then
+		return "impossible"
+	elseif above >= 3 then
+		return "verydifficult"
+	elseif above >= -2 then
+		return "difficult"
+	elseif -above <= trivialGap then
+		return "standard"
+	end
+	return "trivial"
+end
+
+-- The color of a difficulty: the game's own, if it has them
+function ns.QuestDifficultyColor(difficulty)
+	local colors = rawget(_G, "QuestDifficultyColors")
+	local color = type(colors) == "table" and colors[difficulty]
+	if type(color) == "table" and color.r then
+		return color
+	end
+	return ns.QUEST_DIFFICULTY_COLORS[difficulty]
+end

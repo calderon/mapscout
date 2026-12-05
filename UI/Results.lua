@@ -474,8 +474,17 @@ local function fillRow(row, line, height)
 	row.Icon:SetPoint("LEFT", line.source and 4 + Results.SOURCE_INDENT or 4, 0)
 	if isResult then
 		setIcon(row.Icon, iconOf(line.result.item))
+		local entry = line.result.item.entry
+		local tint = entry.iconColor -- e.g. a quest's difficulty
+		if type(tint) == "table" and tint.r then
+			row.Icon:SetDesaturated(true)
+			row.Icon:SetVertexColor(tint.r, tint.g, tint.b)
+		else
+			row.Icon:SetDesaturated(false)
+			row.Icon:SetVertexColor(1, 1, 1)
+		end
 		row.Name:SetPoint("LEFT", row.Icon, "RIGHT", 4, 0)
-		if line.result.item.entry.dimmed then -- e.g. a flight master not known yet
+		if entry.dimmed then -- e.g. a flight master not known yet
 			row.Name:SetTextColor(0.6, 0.6, 0.6)
 		else
 			row.Name:SetTextColor(1, 1, 1)
