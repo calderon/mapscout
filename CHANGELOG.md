@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.1.0](https://github.com/calderon/mapscout/compare/v1.0.0...v1.1.0) (2026-12-05)
+
+
+### Features
+
+* **api:** let other addons add actions to any result ([82977a7](https://github.com/calderon/mapscout/commit/82977a773b39f8518b8da7123866b422b38fdce8)), closes [#68](https://github.com/calderon/mapscout/issues/68)
+* **api:** share the hovered result with other addons ([2cc8c89](https://github.com/calderon/mapscout/commit/2cc8c89144d48514945b94a4cdaa3e044dd0a38a)), closes [#136](https://github.com/calderon/mapscout/issues/136)
+* **api:** tell other addons which result the player picked ([7664036](https://github.com/calderon/mapscout/commit/7664036382f60fb471df898c9b6e84f42e0060fe)), closes [#326](https://github.com/calderon/mapscout/issues/326)
+* **contribute:** record what vendors sell ([bf6ad8d](https://github.com/calderon/mapscout/commit/bf6ad8d6bfbeb0b2a0ea9902f4b65ba71f719954)), closes [#261](https://github.com/calderon/mapscout/issues/261)
+* find more creatures, services and graveyards ([2db97ca](https://github.com/calderon/mapscout/commit/2db97ca4df733bfa837556703ced54f499ae33f6)), closes [#262](https://github.com/calderon/mapscout/issues/262)
+* **items:** find where to buy an item ([941bd97](https://github.com/calderon/mapscout/commit/941bd979261da7841f178f295ef4a3902d2990db)), closes [#262](https://github.com/calderon/mapscout/issues/262)
+* **items:** give item vendors a golden glow behind the coin ([b6ddec3](https://github.com/calderon/mapscout/commit/b6ddec3290135f2321170b54af9a06dce39c2372)), closes [#263](https://github.com/calderon/mapscout/issues/263)
+* **items:** show where to buy an item from QuestieDB's vendors ([27eb3bc](https://github.com/calderon/mapscout/commit/27eb3bc74cda73048087e13bca20395b3c5ab8d6)), closes [#263](https://github.com/calderon/mapscout/issues/263)
+* **search:** navigate results with the keyboard ([2a1d10b](https://github.com/calderon/mapscout/commit/2a1d10b6d7bfad512dcdab6d1a9ccaf5d8becbed)), closes [#56](https://github.com/calderon/mapscout/issues/56)
+* **search:** show recent searches in the empty search box ([51db784](https://github.com/calderon/mapscout/commit/51db784764b9ba8c402650a56b9bb89b4188b337)), closes [#58](https://github.com/calderon/mapscout/issues/58)
+* **search:** show the nearest result first in the open zone ([cda2b81](https://github.com/calderon/mapscout/commit/cda2b8101c86a11be88f7a6c6d8bdefdaad7d41b)), closes [#314](https://github.com/calderon/mapscout/issues/314)
+* **search:** suggest "Did you mean…?" when nothing is found ([6660f22](https://github.com/calderon/mapscout/commit/6660f2233db85cc98d78c1a6861a2a71c6c64b12)), closes [#157](https://github.com/calderon/mapscout/issues/157)
+* **search:** suggest @ words while typing ([a769199](https://github.com/calderon/mapscout/commit/a76919948af15431331f87bdd16c5351293a00d7)), closes [#57](https://github.com/calderon/mapscout/issues/57)
+* **ui:** drop "Go there" from the result menu ([c0daf95](https://github.com/calderon/mapscout/commit/c0daf95d4aab922b86e4bb7cf141b62a1ec16ea8)), closes [#322](https://github.com/calderon/mapscout/issues/322)
+* **ui:** list a result's named points under it, in their order ([d081b3e](https://github.com/calderon/mapscout/commit/d081b3e7b13eeacc37af42f4d2944fc3d62e83d0)), closes [#327](https://github.com/calderon/mapscout/issues/327)
+* **ui:** unfold every point of a result with many points ([e0e51b9](https://github.com/calderon/mapscout/commit/e0e51b995ad85311a28c2f93b1a8397a27fa9845)), closes [#323](https://github.com/calderon/mapscout/issues/323)
+
 ## [1.0.0](https://github.com/calderon/mapscout/compare/v0.1.0...v1.0.0) (2026-12-03)
 
 
