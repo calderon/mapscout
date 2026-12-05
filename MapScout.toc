@@ -66,6 +66,7 @@ UI/Suggestions.lua
 UI/Waypoint.lua
 UI/Menu.lua
 UI/Favorites.lua
+UI/Share.lua
 UI/CopyWindow.lua
 UI/ContributeWindow.lua
 UI/ContributeView.lua

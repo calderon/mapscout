@@ -1,0 +1,129 @@
+-- UI/Share.lua: "Share with" in a result's menu
+describe("UI/Share.lua", function()
+	local ns, pin, sent, group
+	local MAPS = dofile("spec/fixtures/maps.lua")
+
+	before_each(function()
+		ResetWoW()
+		pin, sent = nil, {}
+		group = { party = false, raid = false, guild = false, pvp = false, target = nil }
+		StubGlobals({
+			C_Map = {
+				GetMapInfo = function(id) return MAPS[id] end,
+				-- the museum (9001) doesn't allow pins; its zone (Forjaz) does
+				CanSetUserWaypointOnMap = function(id) return id ~= 9001 end,
+				SetUserWaypoint = function(point) pin = point end,
+				HasUserWaypoint = function() return pin ~= nil end,
+				GetUserWaypoint = function() return pin end,
+				ClearUserWaypoint = function() pin = nil end,
+				GetUserWaypointHyperlink = function()
+					return pin and ("|Hworldmap:%d:%d:%d|h[Pin]|h"):format(pin.mapID, pin.x * 10000, pin.y * 10000)
+				end,
+				GetWorldPosFromMapPos = function(_, pos) return 0, { GetXY = function() return pos.x / 2, pos.y / 2 end } end,
+				GetMapPosFromWorldPos = function(_, world) local x, y = world:GetXY(); return 0, { GetXY = function() return x, y end } end,
+			},
+			CreateVector2D = function(x, y) return { x = x, y = y } end,
+			UiMapPoint = { CreateFromCoordinates = function(id, x, y) return { mapID = id, x = x, y = y } end },
+			SendChatMessage = function(text, channel, _, target)
+				sent[#sent + 1] = { text = text, channel = channel, target = target }
+			end,
+			IsInGroup = function() return group.party or group.raid end,
+			IsInRaid = function() return group.raid end,
+			IsInGuild = function() return group.guild end,
+			IsInInstance = function() return group.pvp, group.pvp and "pvp" or "none" end,
+			UnitIsPlayer = function(unit) return unit == "target" and group.target ~= nil end,
+			GetUnitName = function() return group.target end,
+			Ambiguate = function(name) return (name:gsub("%-.*", "")) end,
+		})
+		ns = LoadAddonFile("Core/Init.lua")
+		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "API/MapScoutAPI.lua", "UI/Waypoint.lua",
+			"UI/Menu.lua", "UI/Share.lua" }) do
+			LoadAddonFile(file, ns)
+		end
+	end)
+
+	local function result(fields)
+		local entry = { name = "Banco de Forjaz", mapID = 1455, x = 0.3, y = 0.6 }
+		for k, v in pairs(fields or {}) do
+			entry[k] = v ~= false and v or nil
+		end
+		return { item = { entry = entry, provider = "p", key = "p:1" } }
+	end
+
+	local function menuTexts(r)
+		local list = {}
+		for i, each in ipairs(ns.Menu.For(r)) do
+			list[i] = each.text
+		end
+		return list
+	end
+
+	local function channels(r)
+		local list = {}
+		for _, each in ipairs(ns.Menu.For(r)) do
+			for i, child in ipairs(each.children or {}) do
+				list[i] = child.text
+			end
+		end
+		return list
+	end
+
+	it("is in the menu of a result with a place, with the channels the player can use", function()
+		group.guild, group.party = true, true
+		assert.same({ "Share with" }, menuTexts(result()))
+		assert.same({ "Party", "Guild" }, channels(result()))
+		assert.same({}, menuTexts(result({ mapID = false })))
+	end)
+
+	it("offers raid instead of party in a raid, the battleground in one, and a whisper to the target", function()
+		group.raid, group.pvp, group.target = true, true, "Thrall-Forever"
+		assert.same({ "Raid", "Battleground", "Whisper to Thrall" }, channels(result()))
+	end)
+
+	it("isn't shown when there's no channel to use", function()
+		assert.same({}, menuTexts(result()))
+	end)
+
+	it("the text has the map pin link, the name and where it is", function()
+		assert.are.equal("|Hworldmap:1455:3000:6000|h[Pin]|h Banco de Forjaz (Forjaz 30.0, 60.0)", ns.Share.Text(result()))
+	end)
+
+	it("puts the player's own pin back, or none if there was none", function()
+		ns.Share.Text(result())
+		assert.is_nil(pin)
+		local mine = { mapID = 1453, x = 0.1, y = 0.2 }
+		pin = mine
+		ns.Share.Text(result())
+		assert.are.equal(mine, pin)
+	end)
+
+	it("a place on a map without pins uses the map above it for the link", function()
+		local text = ns.Share.Text(result({ mapID = 9001, x = 0.5, y = 0.5, name = "Museo" }))
+		assert.truthy(text:find("^|Hworldmap:1455:"))
+		assert.truthy(text:find("Museo (Forjaz 50.0, 50.0)", 1, true))
+	end)
+
+	it("without a link from the game, the text goes without it", function()
+		local map = _G.C_Map
+		map.GetUserWaypointHyperlink = nil
+		assert.are.equal("Banco de Forjaz (Forjaz 30.0, 60.0)", ns.Share.Text(result()))
+	end)
+
+	it("a result at many spots shares the one nearest to the player", function()
+		ns.PlayerMapPosition = function() return 1455, 0.9, 0.9 end
+		local r = result({ spots = { { mapID = 1455, points = { 0.1, 0.1, 0.8, 0.8 } } } })
+		assert.truthy(ns.Share.Text(r):find("(Forjaz 80.0, 80.0)", 1, true))
+	end)
+
+	it("sends the text to the chosen channel and says so", function()
+		group.guild, group.target = true, "Thrall-Forever"
+		local items = ns.Menu.For(result())[1].children
+		items[1].OnClick()
+		items[2].OnClick()
+		assert.are.equal(2, #sent)
+		assert.same({ "GUILD", "WHISPER" }, { sent[1].channel, sent[2].channel })
+		assert.are.equal("Thrall-Forever", sent[2].target)
+		assert.are.equal("|Hworldmap:1455:3000:6000|h[Pin]|h Banco de Forjaz (Forjaz 30.0, 60.0)", sent[1].text)
+		assert.truthy(ChatLog[#ChatLog]:find("shared: Banco de Forjaz", 1, true))
+	end)
+end)
