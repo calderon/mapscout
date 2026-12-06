@@ -26,6 +26,10 @@ Creatures.ICON = "Interface\\Icons\\Ability_Hunter_Pet_Wolf"
 Creatures.WEIGHT = 0.5
 Creatures.QUEST_WEIGHT = 0.8 -- a quest of the log asks to kill it
 Creatures.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
+-- The colour of its areas on the map (#302), as its nameplate: red if it
+-- attacks on sight, yellow if it only fights back or isn't known (recorded
+-- before reactions were, or from another source)
+Creatures.COLORS = { hostile = { 1, 0.2, 0.15 }, neutral = { 1, 0.9, 0.1 } }
 
 Creatures.Name = ns.LocalName
 
@@ -98,6 +102,7 @@ function Creatures.Entry(npc, creature, locale, wanted)
 		x = x,
 		y = y,
 		areas = areas,
+		areaColor = Creatures.COLORS[creature.reaction] or Creatures.COLORS.neutral,
 	}
 end
 

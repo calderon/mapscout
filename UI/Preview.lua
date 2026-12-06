@@ -12,6 +12,9 @@
 -- Something found over areas (a creature) has each area's outline drawn as a
 -- closed golden line, and its single points as dots, without the pin (a
 -- point with an icon of its own, an item's vendor, drawn with that icon).
+-- A result with areaColor (a creature: red if it attacks on sight, yellow if
+-- it only fights back, #302) has its outlines in that colour and its single
+-- points as round dots of it.
 -- Two layers, each with its own frames: the clicked result (pinned) stays on
 -- the map until another one is clicked or the search is cleared, redrawn on
 -- each map it falls in; it pulses for a few seconds, then stays still. The
@@ -47,6 +50,12 @@ Preview.SPOT_MARK_TEXTURE = "Interface\\Buttons\\UI-ActionButton-Border"
 Preview.SPOT_MARK_SIZE = 28
 Preview.SPOT_MARK_COLOR = { 1, 0.75, 0.1 }
 Preview.PIN_PULSE = 3 -- seconds a clicked result pulses before it stays still
+Preview.LINE_COLOR = { 1, 0.82, 0 } -- the game's gold
+-- The round dot of a result with areaColor: a white disc tinted, over a
+-- darker one a bit bigger, so it shows on any ground
+Preview.DOT_TEXTURE = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
+Preview.DOT_SIZE = 10
+Preview.DOT_BORDER = 3
 
 -- The two layers: frames made when first needed (marker, route, spots,
 -- areas), the frame names, whether they pulse, and the place drawn.
@@ -217,14 +226,18 @@ local function coverCanvas(layer, frame, target)
 	return width, height
 end
 
--- Draws segments (Preview.RouteSegments) in a frame of lines on the canvas
-local function drawLines(layer, frame, target, segments)
+-- Draws segments (Preview.RouteSegments) in a frame of lines on the canvas,
+-- golden or in color ({ r, g, b })
+local function drawLines(layer, frame, target, segments, color)
 	local width, height = coverCanvas(layer, frame, target)
+	local r, g, b = unpack(color or Preview.LINE_COLOR)
 	for i, segment in ipairs(segments) do
-		for _, line in ipairs(frameLine(frame, i)) do
-			line:SetStartPoint("TOPLEFT", frame, segment[1] * width, -segment[2] * height)
-			line:SetEndPoint("TOPLEFT", frame, segment[3] * width, -segment[4] * height)
-			line:Show()
+		local line = frameLine(frame, i)
+		line[2]:SetColorTexture(r, g, b, 1)
+		for _, each in ipairs(line) do
+			each:SetStartPoint("TOPLEFT", frame, segment[1] * width, -segment[2] * height)
+			each:SetEndPoint("TOPLEFT", frame, segment[3] * width, -segment[4] * height)
+			each:Show()
 		end
 	end
 	for i = #segments + 1, #frame.lines do
@@ -235,14 +248,14 @@ local function drawLines(layer, frame, target, segments)
 	showFrame(layer, frame)
 end
 
--- Draws a route (or outlines, kind "areas") on the canvas. Returns true if
--- some of it is on the open map.
-local function showRoute(layer, target, route, openMapID, kind)
+-- Draws a route (or outlines, kind "areas") on the canvas, golden or in
+-- color. Returns true if some of it is on the open map.
+local function showRoute(layer, target, route, openMapID, kind, color)
 	local segments = Preview.RouteSegments(route, openMapID)
 	if #segments == 0 then
 		return false
 	end
-	drawLines(layer, layerFrame(layer, kind or "route", target), target, segments)
+	drawLines(layer, layerFrame(layer, kind or "route", target), target, segments, color)
 	return true
 end
 
@@ -284,16 +297,35 @@ function Preview.SpotPositions(spots, openMapID)
 end
 
 -- Dot i of a spots frame, made once, drawn as the result's own icon or,
--- without one, a golden star. marked: a spot with an icon of its own (an
--- item's vendor), with a golden glow around it so it stands out among the
--- map's other icons. Returns the textures to show.
-local function spotDot(frame, i, icon, marked)
+-- without one, a round dot of color or a golden star. marked: a spot with an
+-- icon of its own (an item's vendor), with a golden glow around it so it
+-- stands out among the map's other icons. Returns the textures to show.
+local function spotDot(frame, i, icon, marked, color)
 	local dot = frame.dots[i]
 	if not dot then
 		dot = { frame:CreateTexture(nil, "ARTWORK") }
 		frame.dots[i] = dot
 	end
 	local texture = dot[1]
+	if color and not icon then
+		texture:SetTexture(Preview.DOT_TEXTURE)
+		texture:SetBlendMode("BLEND")
+		texture:SetVertexColor(unpack(color))
+		texture:SetSize(Preview.DOT_SIZE, Preview.DOT_SIZE)
+		if not dot[3] then
+			dot[3] = frame:CreateTexture(nil, "BORDER")
+			dot[3]:SetTexture(Preview.DOT_TEXTURE)
+			dot[3]:SetVertexColor(0, 0, 0, 0.7)
+			dot[3]:SetSize(Preview.DOT_SIZE + Preview.DOT_BORDER, Preview.DOT_SIZE + Preview.DOT_BORDER)
+		end
+		if dot[2] then
+			dot[2]:Hide()
+		end
+		return { dot[3], texture }
+	end
+	if dot[3] then
+		dot[3]:Hide()
+	end
 	if icon then
 		texture:SetTexture(icon)
 		texture:SetBlendMode("BLEND")
@@ -321,8 +353,9 @@ local function spotDot(frame, i, icon, marked)
 	return { dot[2], texture }
 end
 
--- Draws every spot on the canvas. Returns true if some are on the open map.
-local function showSpots(layer, target, spots, openMapID, icon)
+-- Draws every spot on the canvas (color: round dots of it, for the spots
+-- without an icon). Returns true if some are on the open map.
+local function showSpots(layer, target, spots, openMapID, icon, color)
 	local positions = Preview.SpotPositions(spots, openMapID)
 	if #positions == 0 then
 		return false
@@ -330,14 +363,14 @@ local function showSpots(layer, target, spots, openMapID, icon)
 	local frame = layerFrame(layer, "spots", target)
 	local width, height = coverCanvas(layer, frame, target)
 	for i, position in ipairs(positions) do
-		for _, texture in ipairs(spotDot(frame, i, position[3] or icon, position[3] ~= nil)) do
+		for _, texture in ipairs(spotDot(frame, i, position[3] or icon, position[3] ~= nil, color)) do
 			texture:ClearAllPoints()
 			texture:SetPoint("CENTER", frame, "TOPLEFT", position[1] * width, -position[2] * height)
 			texture:Show()
 		end
 	end
 	for i = #positions + 1, #frame.dots do
-		for _, texture in ipairs(frame.dots[i]) do
+		for _, texture in pairs(frame.dots[i]) do -- [2] may be missing while [3] is there
 			texture:Hide()
 		end
 	end
@@ -393,8 +426,8 @@ local function draw(layer, place)
 	local shown
 	if place.areas then
 		local outlines, points = Preview.SplitAreas(place.areas)
-		local drawn = showRoute(layer, target, outlines, openMapID, "areas")
-		drawn = (#points > 0 and showSpots(layer, target, points, openMapID, place.spotIcon)) or drawn
+		local drawn = showRoute(layer, target, outlines, openMapID, "areas", place.areaColor)
+		drawn = (#points > 0 and showSpots(layer, target, points, openMapID, place.spotIcon, place.areaColor)) or drawn
 		-- none on this map: no pin, as if it were only there
 		shown = drawn and { mapID = place.mapID, x = place.x, y = place.y, areas = true } or nil
 	elseif place.spots then

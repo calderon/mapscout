@@ -76,6 +76,7 @@ describe("Core/RecorderKills.lua", function()
 			UnitIsPlayer = function(unit) local u = shown(unit) return u and u.player or false end,
 			UnitPlayerControlled = function(unit) local u = shown(unit) return u and u.controlled or false end,
 			UnitCanAttack = function(_, unit) local u = shown(unit) return u and u.canAttack or false end,
+			UnitReaction = function(unit) local u = shown(unit) return u and u.reaction end,
 			UnitIsGhost = function() return false end,
 			InCombatLockdown = function() return combat end,
 			IsInInstance = function() return inside end,
@@ -122,6 +123,18 @@ describe("Core/RecorderKills.lua", function()
 				assert.are_not.equal(ME, value)
 			end
 			assert.is_nil(r.attacker)
+		end)
+
+		it("tells whether the creature attacks on sight, when the game says so", function()
+			units.nameplate2.reaction = 2
+			frame:Fire("PARTY_KILL", ME, THUG)
+			assert.are.equal("hostile", told()[1].reaction)
+			units.nameplate2.reaction = 4
+			frame:Fire("PARTY_KILL", ME, THUG)
+			assert.are.equal("neutral", told()[2].reaction)
+			units.nameplate2.reaction = nil
+			frame:Fire("PARTY_KILL", ME, THUG)
+			assert.is_nil(told()[3].reaction)
 		end)
 
 		it("tells a group mate's kill the same way", function()
@@ -206,6 +219,18 @@ describe("Core/RecorderKills.lua", function()
 		end)
 	end)
 
+	describe("Reaction", function()
+		it("is hostile for 1-3, neutral for 4, nothing for friendly or unknown", function()
+			assert.are.equal("hostile", Recorder.Reaction(1))
+			assert.are.equal("hostile", Recorder.Reaction(3))
+			assert.are.equal("neutral", Recorder.Reaction(4))
+			assert.is_nil(Recorder.Reaction(5))
+			assert.is_nil(Recorder.Reaction(nil))
+			secret[2] = true
+			assert.is_nil(Recorder.Reaction(2))
+		end)
+	end)
+
 	describe("ObjectiveNames", function()
 		it("matches the name alone or followed by one word", function()
 			assert.is_true(Recorder.ObjectiveNames("Gromug", "Gromug"))
@@ -238,6 +263,20 @@ describe("Core/RecorderKills.lua", function()
 			other.npc = 118
 			local _, _, newCreature = Recorder.AddKill(kills, other, 10)
 			assert.is_true(newCreature)
+		end)
+
+		it("gives a kept record the reaction it lacked, and says it learnt something", function()
+			local kills = {}
+			local entry = Recorder.AddKill(kills, kill(0.5), 10)
+			local hostile = kill(0.5)
+			hostile.reaction = "hostile"
+			local _, _, _, learnt = Recorder.AddKill(kills, hostile, 10)
+			assert.is_true(learnt)
+			assert.are.equal("hostile", entry.reaction)
+			hostile.reaction = "neutral" -- the first one told stays
+			_, _, _, learnt = Recorder.AddKill(kills, hostile, 10)
+			assert.is_false(learnt)
+			assert.are.equal("hostile", entry.reaction)
 		end)
 	end)
 end)
