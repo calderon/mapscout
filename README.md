@@ -20,6 +20,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 * **Forgives typos**: *"stormwnd"* still finds Stormwind.
 * **Your quests**: the quests in your log, where to do them or where to turn them in.
 * **Things that move**: an NPC who walks a route shows that route; a vein or an herb that can appear in several spots shows all of them; a creature shows the areas where it is found.
+* **Creatures**: where they are found, in **red** if they attack on sight and in **yellow** if they only fight back. Rares and world bosses players have seen have their own words, `@rare` and `@boss`.
 * **Items**: where an item drops and what drops it, and which vendors sell it and for how much, the nearest source first.
 * **Light**: untick a whole group in the options and MapScout stops loading it.
 * **Helps improve itself**: if you want, it notes down what you discover while playing so you can send it (off by default, see below).
@@ -63,6 +64,7 @@ Open the world map (**M** key). The search bar is at the top of the map, next to
 
 * **In <zone>**: results in the map you have open, with how far they are.
 * **Elsewhere**: the rest of the world, grouped by continent and zone.
+* Something found both here and in other zones (an item many vendors sell, a creature) shows twice: under **In <zone>** with only its places there, and under **Elsewhere** with the rest.
 * Each result has an icon, its name and, below, what it is and where.
 * Going to a result opens its map and leaves a golden halo on the spot until you close the map or change it.
 
@@ -220,6 +222,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 * **Perdona las erratas**: *«ventormneta»* encuentra Ventormenta.
 * **Tus misiones**: las misiones de tu registro, dónde hacerlas o dónde entregarlas.
 * **Lo que se mueve**: un PNJ que recorre un camino enseña ese camino; una mena o una hierba que puede salir en varios sitios los enseña todos; una criatura enseña las zonas donde se encuentra.
+* **Criaturas**: dónde se encuentran, en **rojo** si te atacan al verte y en **amarillo** si solo se defienden. Los raros y jefes del mundo que han visto los jugadores tienen sus propias palabras, `@raro` y `@jefe`.
 * **Objetos**: dónde cae un objeto y qué lo suelta, y qué vendedores lo venden y a qué precio, lo más cercano primero.
 * **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo.
 * **Ayuda a mejorarse**: si quieres, apunta lo que descubres jugando para que lo envíes (apagado por defecto, ver más abajo).
@@ -263,6 +266,7 @@ Abre el mapa del mundo (tecla **M**). La barra de búsqueda está arriba del map
 
 * **En <zona>**: resultados del mapa que tienes abierto, con la distancia a la que están.
 * **En el resto del mundo**: lo demás, agrupado por continente y zona.
+* Lo que está aquí y también en otras zonas (un objeto que venden muchos vendedores, una criatura) sale dos veces: en **En <zona>** solo con sus sitios de aquí, y en **En el resto del mundo** con los demás.
 * Cada resultado lleva un icono, su nombre y, debajo, qué es y dónde está.
 * Al ir a un resultado se abre su mapa y queda un halo dorado en el sitio hasta que cierras el mapa o lo cambias.
 
