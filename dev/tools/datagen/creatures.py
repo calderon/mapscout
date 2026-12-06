@@ -17,6 +17,11 @@ new rows and, to a known one, the quests and names it lacked.
   reaction    hostile (attacks on sight) or neutral (only fights back), when
               the game told it (empty for kills recorded before #302)
 
+creature_sightings.csv (#78): where rares and world bosses were seen
+(Core/RecorderSightings.lua, kept as "sightings"), one row per creature and
+place, as kills, plus rank (rare, rareelite or worldboss); no quests. x, y
+are where the player stood: a nameplate shows up to ~40 yards away.
+
 creature_areas.csv: for each creature and map, the points closer than
 questitems.AREA_YARDS to each other (also through others) make a group; a
 group of at least questitems.MIN_POINTS is an area, its outline the convex hull
@@ -27,7 +32,8 @@ smaller group stays as points, one row each.
 
 The pack's Creatures.lua (#246): for each creature of creature_areas.csv, its
 names (in each language some kill was recorded in, the most common spelling),
-the quests that ask to kill it, its reaction (hostile when most of its kills
+the quests that ask to kill it, its rank (rare, rareelite or worldboss: what
+most of its sightings say), its reaction (hostile when most of its kills
 with one say so, else neutral; none when no kill told it), and its areas
 (outlines) and single points.
 A typo in the game's own name is fixed by hand in manual/creature_names.csv
@@ -46,6 +52,8 @@ from questitems import AREA_YARDS, MIN_POINTS, groups, outline
 
 KILLS = ["key", "npc", "locale", "name", "level", "quests", "uiMap", "x", "y", "reaction"]
 REACTIONS = ("hostile", "neutral")
+SIGHTINGS = ["key", "npc", "locale", "name", "level", "rank", "reaction", "uiMap", "x", "y"]
+RANKS = ("rare", "rareelite", "worldboss")  # in this order, a tie takes the last
 AREAS = ["npc", "uiMap", "kind", "quests", "points", "outline"]
 
 _num = questitems._num
@@ -131,13 +139,84 @@ def import_saved(folder, saved):
     return added, updated
 
 
+def sightings_from_saved(saved):
+    """{key: row} of the harvest's "sightings" table."""
+    out = {}
+    for key, d in (saved or {}).items():
+        if not isinstance(d, dict) or not d.get("npc") or d.get("map") is None or d.get("x") is None \
+                or d.get("y") is None or d.get("rank") not in RANKS:
+            continue
+        out[str(key)] = {
+            "key": str(key), "npc": int(d["npc"]), "locale": d.get("locale") or "", "name": d.get("name") or "",
+            "level": int(d["level"]) if d.get("level") else "", "rank": d["rank"],
+            "reaction": d.get("reaction") if d.get("reaction") in REACTIONS else "",
+            "uiMap": int(d["map"]), "x": _num(d["x"]), "y": _num(d["y"])}
+    return out
+
+
+def read_sightings(folder):
+    path = os.path.join(folder, "creature_sightings.csv")
+    if not os.path.exists(path):
+        return {}
+    with open(path, newline="", encoding="utf-8") as source:
+        return {row["key"]: row for row in csv.DictReader(source)}
+
+
+def write_sightings(folder, rows):
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "creature_sightings.csv"), "w", newline="", encoding="utf-8") as out:
+        writer = csv.DictWriter(out, fieldnames=SIGHTINGS, lineterminator="\n")
+        writer.writeheader()
+        for row in sorted(rows.values(), key=lambda r: (int(r["npc"]), int(r["uiMap"]), r["key"])):
+            writer.writerow({c: row.get(c, "") for c in SIGHTINGS})
+
+
+def import_sightings(folder, saved):
+    """Adds the harvest's sightings to harvest/creature_sightings.csv:
+    (added, updated). A known row only gets what it lacked."""
+    rows = read_sightings(folder)
+    added = updated = 0
+    for key, row in sightings_from_saved(saved).items():
+        old = rows.get(key)
+        if old is None:
+            rows[key] = row
+            added += 1
+            continue
+        merged = dict(old)
+        for field in ("locale", "name", "level", "rank", "reaction"):
+            if not merged.get(field) and row.get(field):
+                merged[field] = row[field]
+        if {k: str(v) for k, v in merged.items()} != {k: str(v) for k, v in old.items()}:
+            updated += 1
+        rows[key] = merged
+    write_sightings(folder, rows)
+    return added, updated
+
+
+def _all_rows(folder):
+    """Kills and sightings: both say a creature was there."""
+    return list(read(folder).values()) + list(read_sightings(folder).values())
+
+
+def ranks(folder):
+    """{npc: rank}: what most of its sightings say (a tie: the highest of
+    RANKS); creatures never seen as rares are left out."""
+    counts = {}
+    for row in read_sightings(folder).values():
+        if row.get("rank") in RANKS:
+            by = counts.setdefault(int(row["npc"]), {})
+            by[row["rank"]] = by.get(row["rank"], 0) + 1
+    return {npc: max(by, key=lambda r: (by[r], RANKS.index(r))) for npc, by in counts.items()}
+
+
 def areas(folder, maps):
-    """The rows of creature_areas.csv from creature_kills.csv. Maps whose size
-    is not known are left out (and listed: the second value)."""
+    """The rows of creature_areas.csv from creature_kills.csv and
+    creature_sightings.csv. Maps whose size is not known are left out (and
+    listed: the second value)."""
     by_place = {}
-    for row in read(folder).values():
+    for row in _all_rows(folder):
         by_place.setdefault((int(row["npc"]), int(row["uiMap"])), []).append(
-            (float(row["x"]), float(row["y"]), _quests(row["quests"])))
+            (float(row["x"]), float(row["y"]), _quests(row.get("quests"))))
     out, unknown = [], set()
     for (npc, ui_map), points in sorted(by_place.items()):
         width, height = maps.yards(ui_map, 0, 0, 1, 0), maps.yards(ui_map, 0, 0, 0, 1)
@@ -171,10 +250,10 @@ def write_areas(folder, rows):
 
 
 def names(folder):
-    """{npc: {locale: name}}: per language, the name most kills were recorded
-    with (ties: the first in alphabetical order)."""
+    """{npc: {locale: name}}: per language, the name most kills and sightings
+    were recorded with (ties: the first in alphabetical order)."""
     counts = {}
-    for row in read(folder).values():
+    for row in _all_rows(folder):
         if row.get("locale") and row.get("name"):
             by_name = counts.setdefault(int(row["npc"]), {}).setdefault(row["locale"], {})
             by_name[row["name"]] = by_name.get(row["name"], 0) + 1
@@ -188,7 +267,7 @@ def reactions(folder):
     reaction say hostile than neutral, else neutral; creatures with none are
     left out."""
     counts = {}
-    for row in read(folder).values():
+    for row in _all_rows(folder):
         if row.get("reaction") in REACTIONS:
             by = counts.setdefault(int(row["npc"]), {"hostile": 0, "neutral": 0})
             by[row["reaction"]] += 1
@@ -225,18 +304,19 @@ def fixed_names(creature_names, typos):
     return names, also
 
 
-def pack(area_rows, creature_names, also=None, reaction=None):
-    """{npc: {"names", "also", "reaction", "quests", "areas", "points"}} for
-    the pack, from the rows of creature_areas.csv; creatures with no name are
-    left out. also: {npc: [other spellings that find it]}; reaction:
-    {npc: "hostile" or "neutral"} (reactions())."""
+def pack(area_rows, creature_names, also=None, reaction=None, rank=None):
+    """{npc: {"names", "also", "rank", "reaction", "quests", "areas",
+    "points"}} for the pack, from the rows of creature_areas.csv; creatures
+    with no name are left out. also: {npc: [other spellings that find it]};
+    reaction: {npc: "hostile" or "neutral"} (reactions()); rank: {npc: rank}
+    (ranks())."""
     out = {}
     for row in area_rows:
         npc = int(row["npc"])
         if not creature_names.get(npc):
             continue
         creature = out.setdefault(npc, {"names": creature_names[npc], "also": sorted((also or {}).get(npc, [])),
-                                        "reaction": (reaction or {}).get(npc),
+                                        "reaction": (reaction or {}).get(npc), "rank": (rank or {}).get(npc),
                                         "quests": set(), "areas": [], "points": []})
         creature["quests"].update(_objective_key(q)[0] for q in _quests(row["quests"]))
         coords = []
@@ -255,7 +335,8 @@ def pack(area_rows, creature_names, also=None, reaction=None):
 def write_pack(path, version, date, creatures):
     """Writes Creatures.lua; returns how many creatures."""
     out = [lua.header("creatures", version, date, [
-        "harvest/creature_areas.csv and harvest/creature_kills.csv (where creatures were killed): "
+        "harvest/creature_areas.csv, harvest/creature_kills.csv (where creatures were killed) and "
+        "harvest/creature_sightings.csv (where rares were seen): "
         "recorded in the game with the harvest mode",
     ])]
     out.append("local _, pack = ...\n")
@@ -265,6 +346,7 @@ def write_pack(path, version, date, creatures):
     out.append("\t\tbuild = %s," % lua.string(version))
     out.append("\t\t-- [npcID] = { names = { [locale] = name }, also = { the game's misspelt names, searchable },")
     out.append("\t\t--   reaction = \"hostile\" or \"neutral\" (none: not known),")
+    out.append("\t\t--   rank = \"rare\", \"rareelite\" or \"worldboss\" (none: an ordinary one),")
     out.append("\t\t--   quests = { questID, ... },")
     out.append("\t\t--   areas = { { uiMapID, x1, y1, x2, y2, ... } } (outlines), points = { { uiMapID, x, y } } }")
     out.append("\t\t-- x, y 0-10000 on the map")
@@ -276,6 +358,8 @@ def write_pack(path, version, date, creatures):
             "%s = %s" % (locale, lua.string(name)) for locale, name in sorted(creature["names"].items())))
         if creature.get("also"):
             out.append("\t\t\t\talso = { %s }," % ", ".join(lua.string(n) for n in creature["also"]))
+        if creature.get("rank"):
+            out.append("\t\t\t\trank = %s," % lua.string(creature["rank"]))
         if creature.get("reaction"):
             out.append("\t\t\t\treaction = %s," % lua.string(creature["reaction"]))
         if creature["quests"]:

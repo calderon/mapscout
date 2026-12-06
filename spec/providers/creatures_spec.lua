@@ -17,6 +17,16 @@ describe("Providers/Creatures.lua", function()
 				quests = { 91723 },
 				areas = { { 1426, 1000, 1000, 2000, 1000, 2000, 2000 } },
 			},
+			[79] = {
+				names = { esES = "Narg el Capataz" },
+				rank = "rare",
+				points = { { 1426, 4100, 7900 } },
+			},
+			[6109] = {
+				names = { esES = "Azuregos" },
+				rank = "worldboss",
+				points = { { 1426, 5000, 5000 } },
+			},
 			[1922] = {
 				names = { esMX = "Lobo gris del bosque" },
 				points = { { 1426, 6408, 6534 }, { 1426, 6708, 6818 } },
@@ -102,7 +112,7 @@ describe("Providers/Creatures.lua", function()
 	it("gives one result per creature, with every area and point and the zone of each", function()
 		start()
 		assert.are.equal(1, loads)
-		assert.are.equal(3, #entries())
+		assert.are.equal(5, #entries())
 		local miner = entry(40)
 		assert.are.equal("Minero kóbold", miner.name)
 		assert.are.equal("Dun Morogh, Forjaz", miner.subtitle)
@@ -113,6 +123,36 @@ describe("Providers/Creatures.lua", function()
 		-- its own point: the middle of its first area
 		assert.are.same({ 1426, 0.5, 0.5 }, { miner.mapID, miner.x, miner.y })
 		assert.are.same({}, ReportedErrors)
+	end)
+
+	it("puts rares and world bosses in their own categories, saying so in the subtitle", function()
+		start()
+		local narg, boss = entry(79), entry(6109)
+		assert.are.equal("rares", narg.category)
+		assert.are.equal("Raro · Dun Morogh", narg.subtitle)
+		assert.are.equal("worldbosses", boss.category)
+		assert.are.equal("Jefe del mundo · Dun Morogh", boss.subtitle)
+		assert.is_nil(entry(40).category)
+		local function names(text)
+			local list = {}
+			for _, found in ipairs(search(text)) do
+				list[#list + 1] = found.name
+			end
+			table.sort(list)
+			return list
+		end
+		assert.are.same({ "Narg el Capataz" }, names("@raro"))
+		assert.are.same({ "Narg el Capataz" }, names("@rare"))
+		assert.are.same({ "Azuregos" }, names("@jefe"))
+		assert.are.same({ "Azuregos" }, names("@boss"))
+	end)
+
+	it("keeps the rank and reaction of a creature joined with another source's", function()
+		local joined = ns.Creatures.Joined({ creatures = { [79] = { names = { esES = "Narg" }, rank = "rare",
+			reaction = "hostile", points = { { 1426, 1000, 1000 } } } } },
+			{ other = { [79] = { names = { enUS = "Narg" }, shaped = { { mapID = 1429, points = { 0.1, 0.1 } } } } } })
+		assert.are.equal("rare", joined.creatures[79].rank)
+		assert.are.equal("hostile", joined.creatures[79].reaction)
 	end)
 
 	it("colours a creature's areas red when it attacks on sight, else yellow", function()
@@ -138,8 +178,8 @@ describe("Providers/Creatures.lua", function()
 		assert.are.equal(40, search("klbold")[1].id) -- the game's typo still finds it
 		assert.are.equal(1922, search("@enemigo lobo")[1].id)
 		assert.are.equal(1922, search("@enemy lobo")[1].id)
-		assert.are.equal(3, #search("@criatura"))
-		assert.are.equal(3, #search("@creature"))
+		assert.are.equal(5, #search("@criatura")) -- rares and world bosses too
+		assert.are.equal(5, #search("@creature"))
 	end)
 
 	it("puts first the creatures a quest of the log asks to kill", function()

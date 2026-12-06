@@ -82,7 +82,8 @@ class Creatures(unittest.TestCase):
                 {"npc": "118", "uiMap": "1429", "kind": "point", "quests": "", "points": "1", "outline": "0.5:0.5"}]
         found = creatures.pack(rows, {116: {"esES": "Bandido Defias"}})
         self.assertEqual([116], list(found))  # no name: left out
-        self.assertEqual({"names": {"esES": "Bandido Defias"}, "also": [], "reaction": None, "quests": [7, 83],
+        self.assertEqual({"names": {"esES": "Bandido Defias"}, "also": [], "reaction": None, "rank": None,
+                          "quests": [7, 83],
                           "areas": [[1429, 5000, 5000, 5200, 5000, 5200, 5300]], "points": [[1429, 9000, 9000]]},
                          found[116])
 
@@ -118,9 +119,31 @@ class Creatures(unittest.TestCase):
         rows = [{"npc": "116", "uiMap": "1429", "kind": "point", "quests": "", "points": "1", "outline": "0.5:0.5"}]
         self.assertEqual("hostile", creatures.pack(rows, {116: {"esES": "X"}}, None, {116: "hostile"})[116]["reaction"])
 
+    def sight(self, *records):
+        return creatures.import_sightings(self.folder, {key(r["npc"], r["x"], r["y"]): r for r in records})
+
+    def test_sightings_are_imported_and_give_points_names_and_rank(self):
+        narg = dict(kill(79, 0.41, 0.79, name="Narg el Capataz", level=10), rank="rare", reaction="hostile")
+        self.assertEqual((1, 0), self.sight(narg, dict(kill(80, 0.1, 0.1), rank="elite")))  # not a rare: left out
+        self.assertEqual((0, 0), self.sight(narg))
+        row = creatures.read_sightings(self.folder)[key(79, 0.41, 0.79)]
+        self.assertEqual(("79", "Narg el Capataz", "rare", "hostile"), (row["npc"], row["name"], row["rank"], row["reaction"]))
+        found, _ = creatures.areas(self.folder, self.maps)
+        self.assertEqual([(79, "point", "0.41:0.79")], [(a["npc"], a["kind"], a["outline"]) for a in found])
+        self.assertEqual({79: {"esES": "Narg el Capataz"}}, creatures.names(self.folder))
+        self.assertEqual({79: "hostile"}, creatures.reactions(self.folder))
+        self.assertEqual({79: "rare"}, creatures.ranks(self.folder))
+
+    def test_rank_is_what_most_sightings_say_a_tie_the_highest(self):
+        self.sight(dict(kill(79, 0.1, 0.1), rank="rare"), dict(kill(79, 0.5, 0.5), rank="rare"),
+                   dict(kill(79, 0.9, 0.9), rank="rareelite"),
+                   dict(kill(81, 0.1, 0.1), rank="rare"), dict(kill(81, 0.5, 0.5), rank="worldboss"))
+        self.assertEqual({79: "rare", 81: "worldboss"}, creatures.ranks(self.folder))
+
     def test_write_pack(self):
         path = os.path.join(self.folder, "Creatures.lua")
         found = {116: {"names": {"esES": "Bandido Defias"}, "also": ["Bandido Defías"], "reaction": "hostile",
+                       "rank": "rare",
                        "quests": [7], "areas": [],
                        "points": [[1429, 9000, 9000]]}}
         self.assertEqual(1, creatures.write_pack(path, "1.60.1.71139", "2026-11-25", found))
@@ -129,6 +152,7 @@ class Creatures(unittest.TestCase):
         self.assertIn('names = { esES = "Bandido Defias" },', text)
         self.assertIn("quests = { 7 },", text)
         self.assertIn('reaction = "hostile",', text)
+        self.assertIn('rank = "rare",', text)
         self.assertIn('also = { "Bandido Defías" },', text)
         self.assertIn("{ 1429, 9000, 9000 },", text)
         self.assertNotIn("areas", text.split("creatures = {")[1])

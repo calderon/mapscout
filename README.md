@@ -78,7 +78,7 @@ Start with `@` and a word to search only one kind of thing. You can add more tex
 | Services | `@service`, `@bank`, `@auction`, `@inn`, `@mailbox`, `@repair`, `@stable`, `@vendor`, `@barber`… |
 | Trainers | `@trainer`, `@class`, `@profession`, `@riding`, `@weapon`, `@mage`, `@alchemy`… |
 | Quests | `@quest`, `@available` |
-| Others | `@spirithealer`, `@meetingstone`, `@creature`, `@item`, `@ore`, `@herb`, `@chest` |
+| Others | `@spirithealer`, `@meetingstone`, `@creature`, `@rare`, `@boss`, `@item`, `@ore`, `@herb`, `@chest` |
 
 Typing `@` shows the words you can use, with what each one searches: keep typing to narrow the list, **Up/Down** to choose and **Tab** or **Enter** to complete the word. **Esc** closes the list. Results show up once the word is chosen or you type something after it. Only what is turned on in the options is suggested.
 
@@ -277,7 +277,7 @@ Empieza con `@` y una palabra para buscar solo un tipo de cosa. Puedes seguir es
 | Servicios | `@servicio`, `@banco`, `@subasta`, `@posada`, `@buzon`, `@reparar`, `@establo`, `@vendedor`, `@peluqueria`… |
 | Instructores | `@instructor`, `@clase`, `@profesion`, `@equitacion`, `@arma`, `@mago`, `@alquimia`… |
 | Misiones | `@mision`, `@disponible` |
-| Otros | `@angel`, `@roca`, `@criatura`, `@objeto`, `@mena`, `@hierba`, `@cofre` |
+| Otros | `@angel`, `@roca`, `@criatura`, `@raro`, `@jefe`, `@objeto`, `@mena`, `@hierba`, `@cofre` |
 
 No hace falta poner tildes. Al escribir `@` salen las palabras que puedes usar y qué busca cada una: sigue escribiendo para acotar la lista, **Arriba/Abajo** para elegir y **Tab** o **Intro** para completar la palabra. **Esc** cierra la lista. Los resultados salen cuando eliges la palabra o escribes algo detrás. Solo se sugiere lo que está activado en las opciones.
 

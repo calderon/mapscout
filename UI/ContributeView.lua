@@ -10,6 +10,7 @@
 --   quests     quests, with who gives and who takes them
 --   questitems where items that quests ask for drop, and from what
 --   kills      where creatures are killed
+--   sightings  where rares and world bosses were seen
 --   drops      where items drop, and from what
 --   stock      what vendors sell (how many items)
 -- Each group says how many it has and how many are not sent yet, and one line
@@ -28,7 +29,7 @@ local LINK_COLOR = "ff71d5ff" -- as the game's links
 local View = {}
 Contribute.View = View
 
-View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "drops", "stock" }
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "drops", "stock" }
 
 -- Which group a kept record is in (kind as in Contribute.KINDS)
 local function groupOf(kind, entry)
@@ -191,6 +192,14 @@ end
 
 function LINE.kills(e)
 	return ("%s · %s · %s"):format(e.name or "?", Contribute.KillText(e), where(e.map, e.x, e.y))
+end
+
+function LINE.sightings(e)
+	local what = L["CONTRIBUTE_RANK_" .. tostring(e.rank)] or L.CONTRIBUTE_RANK_rare
+	if e.level then
+		what = L.CONTRIBUTE_RANK_LEVEL:format(what, e.level)
+	end
+	return ("%s · %s · %s"):format(e.name or "?", what, where(e.map, e.x, e.y))
 end
 
 -- Every group with what it has: { group, total, new, lines }, in GROUPS'

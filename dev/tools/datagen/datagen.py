@@ -59,6 +59,7 @@ def import_harvest(path):
     counts["quests"] = quests.import_saved(HARVEST, saved.get("quests"))
     counts["quest_item_drops"] = questitems.import_saved(HARVEST, saved.get("questitems"))
     counts["creature_kills"] = creatures.import_saved(HARVEST, saved.get("kills"))
+    counts["creature_sightings"] = creatures.import_sightings(HARVEST, saved.get("sightings"))
     counts["item_drop_points"] = drops.import_saved(HARVEST, saved.get("drops"))
     counts["vendor_items"] = vendors.import_saved(HARVEST, saved.get("stock"))
     for name, (added, updated) in counts.items():
@@ -189,7 +190,8 @@ def main(argv=None):
     creature_names, also = creatures.fixed_names(
         creatures.names(HARVEST), creatures.fixes(os.path.join(MANUAL, "creature_names.csv")))
     count = creatures.write_pack(os.path.join(OUT, "Creatures.lua"), args.build, date,
-                                 creatures.pack(found_areas, creature_names, also, creatures.reactions(HARVEST)))
+                                 creatures.pack(found_areas, creature_names, also, creatures.reactions(HARVEST),
+                                                 creatures.ranks(HARVEST)))
     print("Creatures.lua: %d creatures" % count)
 
     found_areas, unknown = drops.areas(HARVEST, maps)
