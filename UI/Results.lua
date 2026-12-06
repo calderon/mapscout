@@ -91,6 +91,7 @@ local function categoryName(item)
 	end
 	return record and record.spec.name
 end
+Results.CategoryName = categoryName -- the map's icons say it too
 
 local function subtitle(result)
 	local entry, parts = result.item.entry, {}

@@ -68,6 +68,7 @@ UI/Preview.lua
 UI/Results.lua
 UI/Suggestions.lua
 UI/Waypoint.lua
+UI/MapIcons.lua
 UI/Menu.lua
 UI/MenuKeys.lua
 UI/Favorites.lua
