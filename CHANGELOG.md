@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.5.0](https://github.com/calderon/mapscout/compare/v1.4.0...v1.5.0) (2026-12-06)
+
+
+### Features
+
+* find more creatures, items, quests and services ([cef6aa9](https://github.com/calderon/mapscout/commit/cef6aa958a9153e2bbed804e830c1a8017c14964)), closes [#302](https://github.com/calderon/mapscout/issues/302)
+* find more creatures, items, vendors and quests ([fd759f9](https://github.com/calderon/mapscout/commit/fd759f95550bfd961791fa67d049a775cb54f9e9)), closes [#9](https://github.com/calderon/mapscout/issues/9)
+* **map:** draw hostile creatures in red and the rest in yellow ([891473b](https://github.com/calderon/mapscout/commit/891473bffb581c5e508f1f18c319b04bdf5b8b74)), closes [#302](https://github.com/calderon/mapscout/issues/302)
+* mark where a creature stands by reaching it as the focus ([9785eb8](https://github.com/calderon/mapscout/commit/9785eb828b961fb203db283bee95106d6437ebd0)), closes [#265](https://github.com/calderon/mapscout/issues/265)
+* record and find rare creatures and world bosses ([c99f18b](https://github.com/calderon/mapscout/commit/c99f18bf4e4231c7bbdfed24335a310216f77e86)), closes [#78](https://github.com/calderon/mapscout/issues/78)
+* **search:** find treasure chests ([d4e7e98](https://github.com/calderon/mapscout/commit/d4e7e988986dae3f165e97d62f2862936619fa0a)), closes [#257](https://github.com/calderon/mapscout/issues/257)
+
+
+### Bug Fixes
+
+* **search:** leave out QuestieDB's placeholder creatures ([3bda81c](https://github.com/calderon/mapscout/commit/3bda81c84e9d996e2db4a66ae9074d43ef22f4ce)), closes [#380](https://github.com/calderon/mapscout/issues/380)
+* **ui:** name at most three zones in a creature's subtitle ([1d62ebc](https://github.com/calderon/mapscout/commit/1d62ebc987320762b2fa66c3fe791441729eb171)), closes [#377](https://github.com/calderon/mapscout/issues/377)
+* **ui:** show a result's places here apart from the ones elsewhere ([7f14964](https://github.com/calderon/mapscout/commit/7f149645fc5c81fcb9db4db4da0d098d9f63f0af)), closes [#376](https://github.com/calderon/mapscout/issues/376)
+
 ## [1.4.0](https://github.com/calderon/mapscout/compare/v1.3.0...v1.4.0) (2026-12-06)
 
 
