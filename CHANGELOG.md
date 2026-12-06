@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.4.0](https://github.com/calderon/mapscout/compare/v1.3.0...v1.4.0) (2026-12-06)
+
+
+### Features
+
+* **data:** find creatures all over the world with QuestieDB ([45c200f](https://github.com/calderon/mapscout/commit/45c200feffd882e39211bb86ec147a1d0e6f13c7)), closes [#301](https://github.com/calderon/mapscout/issues/301)
+* **data:** record meeting stones while playing ([297da57](https://github.com/calderon/mapscout/commit/297da5726e6c5b964c89ee7c290b0e6a765bb494)), closes [#315](https://github.com/calderon/mapscout/issues/315)
+* find more items, creatures, services and graveyards ([0c37c1e](https://github.com/calderon/mapscout/commit/0c37c1e2cd8c9014fdc4c477d5a70d0ec6308e70)), closes [#291](https://github.com/calderon/mapscout/issues/291)
+* **search:** find lifts ([5618d04](https://github.com/calderon/mapscout/commit/5618d044899c3d49347c7432bb3356740ba21ea6)), closes [#81](https://github.com/calderon/mapscout/issues/81)
+* **search:** find meeting stones and the dungeons they serve ([9f7a87f](https://github.com/calderon/mapscout/commit/9f7a87f80122dcb8dd5acdf3508dc47f4e0ca408)), closes [#316](https://github.com/calderon/mapscout/issues/316)
+* **ui:** hide the pinned result while hovering another one ([9d669b8](https://github.com/calderon/mapscout/commit/9d669b894b6fe05eca9362e84bbc87b543b3694e)), closes [#351](https://github.com/calderon/mapscout/issues/351)
+
+
+### Bug Fixes
+
+* **contribute:** name meeting stones in what was saved ([576f96d](https://github.com/calderon/mapscout/commit/576f96d8fb40188f56a066ebbc7062428b31f0a8)), closes [#315](https://github.com/calderon/mapscout/issues/315)
+* **ui:** group a result at many places by its nearest place ([a02a35e](https://github.com/calderon/mapscout/commit/a02a35e088d279567fad0f55e7a86dba4c06ec5d)), closes [#361](https://github.com/calderon/mapscout/issues/361)
+* **ui:** keep the search bar in the title when the zone path is hidden ([d753fbb](https://github.com/calderon/mapscout/commit/d753fbb51d755a63a905fe8c3804d05ffee81a2b)), closes [#349](https://github.com/calderon/mapscout/issues/349)
+
 ## [1.3.0](https://github.com/calderon/mapscout/compare/v1.2.0...v1.3.0) (2026-12-05)
 
 
