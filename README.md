@@ -12,7 +12,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 
 ### ✨ Features
 
-* **One bar for everything**: places, dungeons and raids, flight masters, boats, zeppelins and trams, city services, trainers, spirit healers, meeting stones, quests, creatures, items, mining veins and herbs.
+* **One bar for everything**: places, dungeons and raids, flight masters, boats, zeppelins, trams and lifts, city services, trainers, spirit healers, meeting stones, quests, creatures, items, mining veins and herbs.
 * **Results near you first**: what is in the zone you are looking at comes first, with its distance; the rest of the world below, grouped by continent and zone.
 * **Preview on the map**: hover a result and a marker pulses on the spot, without changing the map. Click it and MapScout opens its map and keeps it highlighted.
 * **Choose what to search with @**: `@bank`, `@zone`, `@quest`, `@trainer`… narrow the search to one kind of thing.
@@ -74,7 +74,7 @@ Start with `@` and a word to search only one kind of thing. You can add more tex
 |---|---|
 | Places | `@place`, `@zone`, `@city`, `@town`, `@subzone`, `@continent` |
 | Dungeons and raids | `@instance`, `@dungeon`, `@raid` |
-| Travel | `@flight`, `@transport`, `@boat`, `@zeppelin`, `@tram` |
+| Travel | `@flight`, `@transport`, `@boat`, `@zeppelin`, `@tram`, `@lift` |
 | Services | `@service`, `@bank`, `@auction`, `@inn`, `@mailbox`, `@repair`, `@stable`, `@vendor`, `@barber`… |
 | Trainers | `@trainer`, `@class`, `@profession`, `@riding`, `@weapon`, `@mage`, `@alchemy`… |
 | Quests | `@quest`, `@available` |
@@ -210,7 +210,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 
 ### ✨ Funciones
 
-* **Una barra para todo**: lugares, mazmorras y bandas, maestros de vuelo, barcos, zepelines y tranvías, servicios de las ciudades, instructores, ángeles de la resurrección, rocas de encuentro, misiones, criaturas, objetos, menas y hierbas.
+* **Una barra para todo**: lugares, mazmorras y bandas, maestros de vuelo, barcos, zepelines, tranvías y ascensores, servicios de las ciudades, instructores, ángeles de la resurrección, rocas de encuentro, misiones, criaturas, objetos, menas y hierbas.
 * **Primero lo que tienes cerca**: lo que está en la zona que miras sale primero, con su distancia; el resto del mundo debajo, agrupado por continente y zona.
 * **Vista previa en el mapa**: pasa el ratón por un resultado y una marca parpadea en el sitio, sin cambiar el mapa. Pulsa y MapScout abre su mapa y lo deja marcado.
 * **Elige qué buscar con @**: `@banco`, `@zona`, `@mision`, `@instructor`… limitan la búsqueda a un tipo de cosa.
@@ -272,7 +272,7 @@ Empieza con `@` y una palabra para buscar solo un tipo de cosa. Puedes seguir es
 |---|---|
 | Lugares | `@lugar`, `@zona`, `@ciudad`, `@pueblo`, `@subzona`, `@continente` |
 | Mazmorras y bandas | `@instancia`, `@mazmorra`, `@banda` |
-| Viajes | `@vuelo`, `@transporte`, `@barco`, `@zepelin`, `@tranvia` |
+| Viajes | `@vuelo`, `@transporte`, `@barco`, `@zepelin`, `@tranvia`, `@ascensor` |
 | Servicios | `@servicio`, `@banco`, `@subasta`, `@posada`, `@buzon`, `@reparar`, `@establo`, `@vendedor`, `@peluqueria`… |
 | Instructores | `@instructor`, `@clase`, `@profesion`, `@equitacion`, `@arma`, `@mago`, `@alquimia`… |
 | Misiones | `@mision`, `@disponible` |

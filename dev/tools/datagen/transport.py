@@ -18,6 +18,12 @@ Each stop is named after the town or capital next to it (AreaPOI, the names
 the world map writes, in every language); a stop with none is named in the
 game after its map. Stops of the same kind at the same place (two lines from
 one pier) become one dock with every destination.
+
+Lifts (#81): The Great Lift and Thunder Bluff's elevators are in the client's
+GameObjects table, with their place in the world and their name in every
+language. Each one is a place of its own (which end goes with which can't be
+told); those of one name closer than SAME_DOCK are one. Copies on other maps
+(not on a continent with a world map) are left out.
 """
 
 import csv
@@ -164,16 +170,53 @@ def docks(maps, listed, stops, triggers, pois):
     return out
 
 
+LIFT_WORDS = ("lift", "elevator")  # in GameObjects' English name, as whole words
+
+
+def _is_lift(name):
+    words = (name or "").lower().replace("'", " ").split()
+    return any(word in words for word in LIFT_WORDS) and "lever" not in words
+
+
+def lifts(maps, objects):
+    """[(objectID, uiMapID, x, y)] of the lifts in the GameObjects rows (English),
+    sorted; objects of one name within SAME_DOCK yards are one (the first ID)."""
+    found = []  # (id, name, continent, x, y)
+    for row in sorted(objects, key=lambda r: int(r["ID"])):
+        if not _is_lift(row["Name_lang"]):
+            continue
+        continent, x, y = int(row["OwnerID"]), float(row["Pos_0"]), float(row["Pos_1"])
+        if any(n == row["Name_lang"] and c == continent and math.hypot(px - x, py - y) <= SAME_DOCK
+               for _, n, c, px, py in found):
+            continue
+        found.append((int(row["ID"]), row["Name_lang"], continent, x, y))
+    out = []
+    for object_id, _, continent, x, y in found:
+        place = maps.place(continent, x, y)
+        if place:
+            ui_map, px, py = place
+            out.append((object_id, ui_map, to_int(px), to_int(py)))
+    return sorted(out)
+
+
+def lift_names(rows_by_locale, found):
+    """{locale: {objectID: name}} of the lifts found."""
+    wanted = {f[0] for f in found}
+    return {locale: {int(r["ID"]): r["Name_lang"] for r in rows if int(r["ID"]) in wanted and r["Name_lang"]}
+            for locale, rows in rows_by_locale.items()}
+
+
 def names(rows_by_locale, ids):
     wanted = set(i for i in ids if i)
     return {locale: {int(r["ID"]): r["Name_lang"] for r in rows if int(r["ID"]) in wanted and r["Name_lang"]}
             for locale, rows in rows_by_locale.items()}
 
 
-def write(path, version, date, found, names_by_locale):
-    lines_out = [lua.header("boats, zeppelins, skyships and trams", version, date, [
+def write(path, version, date, found, names_by_locale, found_lifts=(), lift_names_by_locale=None):
+    lift_names_by_locale = lift_names_by_locale or {}
+    lines_out = [lua.header("boats, zeppelins, skyships, trams and lifts", version, date, [
         "the client's TaxiPath and TaxiPathNode (the stops of each route), AreaTrigger (the tram's entrances), "
-        "AreaPOI (town names), UiMapAssignment and UiMap tables, through wago.tools",
+        "AreaPOI (town names), GameObjects (lifts), UiMapAssignment and UiMap tables, through wago.tools",
         "manual/transport.csv (which routes players ride, their kind and faction)",
     ])]
     lines_out.append("local _, pack = ...\n")
@@ -195,6 +238,19 @@ def write(path, version, date, found, names_by_locale):
         lines_out.append("\t\t\t%s = {" % locale)
         for poi in sorted(names_by_locale[locale]):
             lines_out.append("\t\t\t\t[%d] = %s," % (poi, lua.string(names_by_locale[locale][poi])))
+        lines_out.append("\t\t\t},")
+    lines_out.append("\t\t},")
+    lines_out.append("\t\t-- [object] = { uiMapID, x, y }: a lift (GameObjects), x, y 0-10000 on the map")
+    lines_out.append("\t\tlifts = {")
+    for object_id, ui_map, x, y in found_lifts:
+        lines_out.append("\t\t\t[%d] = %s," % (object_id, lua.row([ui_map, x, y])))
+    lines_out.append("\t\t},")
+    lines_out.append("\t\t-- The lifts' names in MapScout's languages; any other uses enUS")
+    lines_out.append("\t\tliftNames = {")
+    for locale in sorted(lift_names_by_locale):
+        lines_out.append("\t\t\t%s = {" % locale)
+        for object_id in sorted(lift_names_by_locale[locale]):
+            lines_out.append("\t\t\t\t[%d] = %s," % (object_id, lua.string(lift_names_by_locale[locale][object_id])))
         lines_out.append("\t\t\t},")
     lines_out.append("\t\t},")
     lines_out.append("\t}")

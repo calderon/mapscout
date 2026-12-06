@@ -98,8 +98,11 @@ describe("Providers/Transport.lua", function()
 	end)
 
 	it("lists both ends of every line, and every destination of a shared pier", function()
-		local entries = ns.Registry.Get("transport").entries
-		assert.are.equal(27, #entries)
+		local docks = 0
+		for _, e in ipairs(ns.Registry.Get("transport").entries) do
+			docks = docks + (e.category ~= "lifts" and 1 or 0)
+		end
+		assert.are.equal(27, docks)
 		assert.are.equal("Zepelín a Orgrimmar", entry(2851).name)
 		assert.are.equal("Zepelín a Campamento Grom'Gol", entry(2852).name)
 		local menethil = entry(2951)
@@ -142,7 +145,21 @@ describe("Providers/Transport.lua", function()
 		assert.is_true(has(zeppelins, 2851))
 		assert.is_true(has(zeppelins, 114571)) -- skyships too
 		assert.are.equal(2, #search("@tranvia"))
-		assert.are.equal(27, #search("@transporte"))
+		assert.are.equal(35, #search("@transporte")) -- 27 docks and 8 lifts
+	end)
+
+	it("lists the lifts, each place on its own, named as the game names them", function()
+		local lifts = search("@ascensor")
+		assert.are.equal(8, #lifts)
+		for _, e in ipairs(lifts) do
+			assert.are.equal("lifts", e.category)
+		end
+		local great = entry("lift:19844")
+		assert.are.equal("El Gran Elevador", great.name)
+		assert.is_true(has(search("gran elevador"), "lift:19851")) -- its other end
+		assert.is_true(has(search("great lift"), "lift:19844")) -- the English name too
+		assert.is_true(has(search("elevador mulgore"), "lift:50496"))
+		assert.are.equal(8, #search("@lift"))
 	end)
 
 	local function asFaction(side)

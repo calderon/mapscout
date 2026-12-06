@@ -139,9 +139,12 @@ def main(argv=None):
     found_docks = transport.docks(maps, listed, stops, tables.rows("AreaTrigger"), pois)
     dock_names = transport.names({locale: tables.rows("AreaPOI", locale) for locale in LOCALES},
                                  [d[5] for d in found_docks])
-    transport.write(os.path.join(OUT, "Transport.lua"), args.build, date, found_docks, dock_names)
-    print("Transport.lua: %d docks of %d lines" % (
-        len(found_docks), sum(1 for e in listed if e["kind"] in transport.KINDS)))
+    found_lifts = transport.lifts(maps, tables.rows("GameObjects"))
+    lift_names = transport.lift_names({locale: tables.rows("GameObjects", locale) for locale in LOCALES}, found_lifts)
+    transport.write(os.path.join(OUT, "Transport.lua"), args.build, date, found_docks, dock_names, found_lifts,
+                    lift_names)
+    print("Transport.lua: %d docks of %d lines, %d lifts" % (
+        len(found_docks), sum(1 for e in listed if e["kind"] in transport.KINDS), len(found_lifts)))
 
     roaming = roams.npcs(HARVEST, maps, os.path.join(MANUAL, "roams.csv"))
     print("NPCs who walk a route: %d" % len(roaming))

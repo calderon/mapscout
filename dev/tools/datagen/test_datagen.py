@@ -409,6 +409,34 @@ class TransportTest(unittest.TestCase):
         })
         self.assertEqual(transport.pending([line(5, "boat", 5, faction="pending"), line(6, "none", 6)]), [5])
 
+    def test_lifts_from_game_objects(self):
+        import transport
+
+        def obj(id_, name, owner, x, y):
+            return {"ID": str(id_), "Name_lang": name, "OwnerID": str(owner), "Pos_0": str(x), "Pos_1": str(y)}
+
+        objects = [
+            obj(19844, "The Great Lift", 0, 760, 600),
+            obj(19851, "The Great Lift", 0, 900, 900),  # its other end
+            obj(50496, "Elevator to Mulgore", 0, 100, 900),
+            obj(50528, "Elevator to Mulgore", 0, 110, 905),  # within SAME_DOCK yards: the same one
+            obj(628141, "The Great Lift", 3050, 760, 600),  # a copy on a map with no world map
+            obj(7, "Lift Lever", 0, 500, 500),  # not a lift
+            obj(8, "Liftoff Mailbox", 0, 500, 500),  # the word is not alone
+        ]
+        found = transport.lifts(MAPS, objects)
+        self.assertEqual([f[0] for f in found], [19844, 19851, 50496])
+        names = transport.lift_names({"esES": [{"ID": "19844", "Name_lang": "El Gran Elevador"},
+                                               {"ID": "7", "Name_lang": "Palanca"}]}, found)
+        self.assertEqual(names, {"esES": {19844: "El Gran Elevador"}})
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "Transport.lua")
+            transport.write(path, "1.0", "2026-01-01", [], {}, found, names)
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
+        self.assertIn("lifts = {", text)
+        self.assertIn('[19844] = "El Gran Elevador",', text)
+
     def test_lines_file(self):
         import transport
         with tempfile.TemporaryDirectory() as folder:
