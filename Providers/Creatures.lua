@@ -28,6 +28,7 @@ Creatures.ICON = "Interface\\Icons\\Ability_Hunter_Pet_Wolf"
 Creatures.WEIGHT = 0.5
 Creatures.QUEST_WEIGHT = 0.8 -- a quest of the log asks to kill it
 Creatures.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
+Creatures.MAX_ZONES = 3 -- zones named in the subtitle, then "... and N more" (all of them are search words)
 -- The colour of its areas on the map (#302), as its nameplate: red if it
 -- attacks on sight, yellow if it only fights back or isn't known (recorded
 -- before reactions were, or from another source)
@@ -100,7 +101,7 @@ function Creatures.Entry(npc, creature, locale, wanted)
 	end
 	local x, y = middle(areas[1].points)
 	local rank = Creatures.RANKS[creature.rank]
-	local subtitle = #zones > 0 and table.concat(zones, ", ") or nil
+	local subtitle = ns.ZonesText(zones, Creatures.MAX_ZONES)
 	if rank then
 		subtitle = subtitle and (L[rank.text] .. " · " .. subtitle) or L[rank.text] -- "Rare elite · Elwynn Forest"
 	end

@@ -8,6 +8,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		[727] = { name = "Montaraz de Forjaz", raw = "Ironforge Mountaineer", friendly = "A", spawns = { [1] = { { 30, 30 } } } },
 		[3100] = { name = "Grunt", raw = "Grunt", friendly = "H", spawns = { [1] = { { 60, 60 } } } },
 		[500] = { name = "Perdido", raw = "Lost", spawns = { [9999] = { { 10, 10 } } } },
+		[501] = { name = "Unknown", raw = "Unknown", spawns = { [1] = { { 20, 20 } } } },
 	}
 	local PACK = {
 		creatures = {
@@ -90,6 +91,18 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		return list
 	end
 
+	it("tells a real name from QuestieDB's placeholders", function()
+		load(true)
+		local real = ns.QuestieAdapter.RealName
+		assert.is_true(real("Lobo joven"))
+		assert.is_false(real("Unknown"))
+		assert.is_false(real(""))
+		assert.is_false(real(nil))
+		rawset(_G, "UNKNOWN", "Desconocido")
+		assert.is_false(real("Desconocido"))
+		rawset(_G, "UNKNOWN", nil)
+	end)
+
 	it("does nothing without QuestieDB", function()
 		load(false)
 		assert.is_nil(ns.QuestieCreatures)
@@ -104,6 +117,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		assert.is_nil(found[727]) -- friendly to the Alliance
 		assert.is_table(found[3100]) -- Horde: can be fought
 		assert.is_nil(found[500]) -- no known map
+		assert.is_nil(found[501]) -- no real name
 		assert.equal(1, #found[299].areas) -- the spawn off the map is left out
 	end)
 

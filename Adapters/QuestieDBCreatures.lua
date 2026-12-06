@@ -248,6 +248,20 @@ local function spawnsByMap(spawns)
 	return byMap, maps
 end
 
+-- Names QuestieDB gives an NPC it has no name for ("Unknown", or the game's
+-- own word for it in the player's language): not a creature anyone searches
+Adapter.NO_NAMES = { unknown = true }
+
+-- Whether a name is a real one
+function Adapter.RealName(name)
+	if type(name) ~= "string" or name == "" then
+		return false
+	end
+	local lower = name:lower()
+	local unknown = rawget(_G, "UNKNOWN")
+	return not (Adapter.NO_NAMES[lower] or (type(unknown) == "string" and lower == unknown:lower()))
+end
+
 -- What QuestieDB knows of one NPC as a creature ({ names, shaped }: its areas
 -- already as result entries carry them, shared with the entry, not copied),
 -- or nil when it is friendly to the player (who: Adapter.Player()) or has no
@@ -262,8 +276,8 @@ function QCreatures.Creature(npcID, who)
 		return nil
 	end
 	local name = DB.Npc.name(npcID)
-	if type(name) ~= "string" or name == "" then
-		return nil
+	if not Adapter.RealName(name) then
+		return nil -- no name, or QuestieDB's placeholder for one it doesn't know
 	end
 	local byMap, maps = spawnsByMap(spawns)
 	if #maps == 0 then
