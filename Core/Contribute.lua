@@ -160,7 +160,7 @@ local SERVICE_TEXT = {
 	bank = "SERVICE_bank", auction = "SERVICE_auction", vendor = "SERVICE_vendor", trainer = "SERVICE_trainer",
 	stable = "SERVICE_stable", guild = "SERVICE_guild", tabard = "SERVICE_guild", battlemaster = "SERVICE_battle",
 	innkeeper = "SERVICE_inn", transmog = "SERVICE_transmog", barber = "SERVICE_barber",
-	guildbank = "CONTRIBUTE_GUILD_BANK", mailbox = "SERVICE_mailbox",
+	guildbank = "CONTRIBUTE_GUILD_BANK", mailbox = "SERVICE_mailbox", meetingstone = "CONTRIBUTE_MEETING_STONE",
 }
 
 local function serviceText(service)
@@ -197,6 +197,7 @@ end
 function keep.object(object)
 	if put("objects", Recorder.PlaceKey(object.service, object.map, object.x, object.y), {
 		service = object.service, objectID = object.id, map = object.map, x = object.x, y = object.y,
+		activities = object.activities, -- a meeting stone's group finder activities
 	}) then
 		return serviceText(object.service) or object.service, zoneName(object.map)
 	end

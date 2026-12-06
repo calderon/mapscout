@@ -196,7 +196,7 @@ describe("Core/Contribute.lua", function()
 					.. "|cff71d5ff|Haddon:MapScout:contribute|hShare them now!|h|r",
 				"  · Services: 1 in all, 1 not sent",
 				"  · Trainers: 1 in all, 1 not sent",
-				"  · Mailboxes, anvils and forges: 1 in all, 1 not sent",
+				"  · Mailboxes, anvils, forges and meeting stones: 1 in all, 1 not sent",
 				"  · Guards' directions: 1 in all, 1 not sent",
 				"  · Dungeon entrances: 1 in all, 0 not sent",
 				"  · Graveyards: 1 in all, 1 not sent",
@@ -233,7 +233,7 @@ describe("Core/Contribute.lua", function()
 				"Trainers",
 				"· Bink (Mage Trainer): Trainer: Fire · 25.0, 10.0",
 				"",
-				"Mailboxes, anvils and forges",
+				"Mailboxes, anvils, forges and meeting stones",
 				"· Mailbox · 35.6, 60.4",
 				"",
 				"Guards' directions",
@@ -653,6 +653,19 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal(1, kept("objects"))
 		end)
 
+		it("a meeting stone, unless the pack has one there", function()
+			withPack()
+			here = { 0.5, 0.5 }
+			frame:Fire("LFG_LIST_SHOW_SEARCH", { 1981 }, true)
+			assert.are.equal(1, kept("objects")) -- no meeting stones in the pack yet
+			pack.categories.meetingstones = { maps = { [1455] = { { "meetingstone", 5000, 5000, { 1981 } } } } }
+			session(_G.MapScoutDB)
+			ns.Contribute.SetOn(true)
+			_G.MapScoutDB.contribution.objects = {}
+			frame:Fire("LFG_LIST_SHOW_SEARCH", { 1981 }, true)
+			assert.are.equal(0, kept("objects"))
+		end)
+
 		it("not a guard's answer the pack has, by its name in that language", function()
 			withPack()
 			local answer = { map = 1455, x = 0.3561, y = 0.6043, name = "Las Arcas", locale = "esES", asked = "Banco" }
@@ -1026,6 +1039,21 @@ describe("Core/Contribute.lua", function()
 			text, n = ns.Contribute.Export.Text()
 			assert.are.equal(4, n)
 			assert.is_nil(text:find("npc\t", 1, true))
+		end)
+
+		it("follows a meeting stone's line with its group finder activities", function()
+			pack = { version = "0.2.0", categories = {} }
+			session(nil)
+			ns.Contribute.SetOn(true)
+			frame:Fire("LFG_LIST_SHOW_SEARCH", { 1982, 1981 }, true)
+			local text, n = ns.Contribute.Export.Text()
+			assert.are.equal(1, n)
+			local id = _G.MapScoutDB.contribution.id
+			assert.are.same({
+				"contribution\t1\t" .. id .. "\tenUS\t0.2.0\t1.60.1.71139",
+				"object\tmeetingstone\t\t1455\t0.3561\t0.6043",
+				"objectactivities\t1981 1982",
+			}, { strsplitStub("\n", text) })
 		end)
 
 		it("goes in parts when the copy would not fit in the limit", function()

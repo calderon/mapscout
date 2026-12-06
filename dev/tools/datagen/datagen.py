@@ -23,6 +23,7 @@ import dungeons  # noqa: E402
 import graveyards  # noqa: E402
 import harvest  # noqa: E402
 import items  # noqa: E402
+import meetingstones  # noqa: E402
 import places  # noqa: E402
 import quests  # noqa: E402
 import questitems  # noqa: E402
@@ -159,6 +160,10 @@ def main(argv=None):
 
     count = graveyards.write(os.path.join(OUT, "SpiritHealers.lua"), args.build, date, graveyards.points(HARVEST))
     print("SpiritHealers.lua: %d graveyards" % count)
+
+    count = meetingstones.write(os.path.join(OUT, "MeetingStones.lua"), args.build, date,
+                                meetingstones.points(HARVEST))
+    print("MeetingStones.lua: %d meeting stones" % count)
 
     found_areas, unknown = questitems.areas(HARVEST, maps)
     for ui_map in unknown:

@@ -105,6 +105,11 @@ function lacks.npcs(entry)
 end
 
 function lacks.objects(entry)
+	if entry.service == "meetingstone" then -- #315: a category of its own (none yet: every one lacking)
+		local data = category("meetingstones")
+		return not rowNear(data and data.maps and data.maps[entry.map], "meetingstone", entry.map, entry.x, entry.y,
+			PackCheck.YARDS.objects)
+	end
 	local kind = PackCheck.OBJECT_KINDS[entry.service]
 	if not kind then
 		return false

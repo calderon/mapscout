@@ -15,6 +15,10 @@
 --     talked to, space-separated, each "uiMap:x:y:spawn" (spawn: the last
 --     part of its GUID, tells apart NPCs that share an ID)
 --   object     service  object  uiMap  x  y
+--     a meeting stone (service meetingstone, no object) is followed by:
+--   objectactivities  activities
+--     the group finder activities it opens, space-separated IDs (came after
+--     1.0, #315)
 --   entrance   instance  name  kind  uiMap  x  y
 --   direction  locale  asked  name  poi  texture  guard  uiMap  x  y
 --   graveyard  how  npc  uiMap  x  y  continent  cx  cy  died
@@ -178,6 +182,11 @@ local ROWS = {
 	end },
 	{ "objects", "object", function(e)
 		return { e.service, e.objectID, e.map, e.x, e.y }, 5
+	end, function(e)
+		if e.activities and #e.activities > 0 then
+			return { "objectactivities\t" .. table.concat(e.activities, " ") }
+		end
+		return {}
 	end },
 	{ "entrances", "entrance", function(e)
 		return { e.instance, e.name, e.kind, e.map, e.x, e.y }, 6

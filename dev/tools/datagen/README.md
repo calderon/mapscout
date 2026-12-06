@@ -21,7 +21,7 @@ generator changes, and commit what changed.
 |---|---|---|
 | The Forever client's DB2 tables of one exact build (`BUILD`, now 1.60.1.71139) | CSV exports of [wago.tools](https://wago.tools) (`/db2/{table}/csv?version=…`), the build's own client data. Its `robots.txt` and `/llms.txt` allow these downloads. Kept in `.cache/<build>/` (not committed) | Instance entrances, map positions, names, levels |
 | Hand-written entrances (`manual/entrances.csv`) | Single facts from public sources, at least two that agree, cited per row. Never another addon's list | Entrances the client data does not have |
-| Harvest data (`harvest/*.csv`) | Recorded in the game with `/ms harvest on` (Debug/Harvest.lua, development only), brought in with `datagen.py harvest` | Dungeon entrances (they count as checked); city services: the places city guards mark when asked for them (`directions.csv`), service NPCs talked to (`npcs.csv`, trainers with the skill they teach) and mailboxes opened (`objects.csv`); graveyards: where the game sends the ghost on dying, and spirit healers talked to as a ghost (`graveyards.csv`); quests: offered, accepted and handed in, with their texts, rewards, items given on accepting, givers and enders (`quests.csv`, see `quests.py`; which quests give the items others ask for: `quest_item_sources.csv`, see `questsources.py`); where quest items drop (`quest_item_drops.csv`, see `questitems.py`); where creatures are killed (`creature_kills.csv`, see `creatures.py`); where any item drops (`item_drop_points.csv`, see `drops.py`); what vendors sell (`vendor_items.csv`, see `vendors.py`) |
+| Harvest data (`harvest/*.csv`) | Recorded in the game with `/ms harvest on` (Debug/Harvest.lua, development only), brought in with `datagen.py harvest` | Dungeon entrances (they count as checked); city services: the places city guards mark when asked for them (`directions.csv`), service NPCs talked to (`npcs.csv`, trainers with the skill they teach) and mailboxes opened (`objects.csv`); meeting stones clicked, with the group finder activities they open (`objects.csv`, service `meetingstone`, see `meetingstones.py`); graveyards: where the game sends the ghost on dying, and spirit healers talked to as a ghost (`graveyards.csv`); quests: offered, accepted and handed in, with their texts, rewards, items given on accepting, givers and enders (`quests.csv`, see `quests.py`; which quests give the items others ask for: `quest_item_sources.csv`, see `questsources.py`); where quest items drop (`quest_item_drops.csv`, see `questitems.py`); where creatures are killed (`creature_kills.csv`, see `creatures.py`); where any item drops (`item_drop_points.csv`, see `drops.py`); what vendors sell (`vendor_items.csv`, see `vendors.py`) |
 
 Never data from other addons' databases, emulator databases or wiki scraping
 (see ARCHITECTURE.md, "Data sources"). wow-completionist-data (CC BY-SA 4.0)
@@ -44,6 +44,7 @@ Tables per output:
   two public sources that agree, cited in each row).
 - `Trainers.lua`: only the harvest, like `Services.lua`.
 - `SpiritHealers.lua`: only the harvest (the client has no graveyard table).
+- `MeetingStones.lua`: only the harvest (the stones are game objects the server places; clicking one gives no GUID).
 - `Creatures.lua`: only the harvest (the client's `Creature` table has only pets),
   plus `manual/creature_names.csv`: typos in the game's own names, fixed by
   hand with their sources (the game's spelling still finds the creature).
@@ -264,6 +265,7 @@ game (`ns.PlaceOnMap`).
   what they teach (class token or profession), the faction and the place's
   name, as in `Services.lua`. The guard's place wins over the NPC talked to.
 - `SpiritHealers.lua`: one spirit healer per graveyard, per map (`graveyards.py`).
+- `MeetingStones.lua`: one point per meeting stone, per map, with the group finder activities it opens (`meetingstones.py`; clicks within 0.01 of each other are one stone, their average).
   Records on the same map within 0.02 of each other are one graveyard; its
   point is the average of its deaths (`GetDeathReleasePosition`, exact), or of
   the spirit healers talked to when it has none.

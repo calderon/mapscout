@@ -14,7 +14,9 @@
 --     and repair (service "vendor"). Talking to a service NPC (bank, auction,
 --     vendor, trainer, stable, flight master, guild, battlemaster, innkeeper,
 --     transmogrifier, barber) or opening its gossip window
---   "object": { service, id, map, x, y, at }. Opening a mailbox or a guild bank
+--   "object": { service, id, map, x, y, at }. Opening a mailbox or a guild bank;
+--     clicking a meeting stone (service "meetingstone", no id, plus activities:
+--     the group finder activities it opens, sorted)
 --   "entrance": { instance, name, kind, map, x, y, at }. Entering a dungeon or
 --     raid: where the player stood just before the loading screen
 --   "death": { map, x, y, continent, cx, cy, died, at }. Dying: the graveyard
@@ -313,6 +315,41 @@ function Recorder.OnInteraction(interaction)
 	return nil
 end
 
+-- Meeting stones (#315). Clicking one opens the group finder's search on the
+-- activities it serves (LFG_LIST_SHOW_SEARCH, with their IDs and true); the
+-- group finder opened from the menu doesn't fire it. There is no GUID: the
+-- place is the player's. A cheap guard: when the game's tooltip shows
+-- something else than a meeting stone, it isn't kept.
+Recorder.MEETING_STONE_NAMES = { ["meeting stone"] = true, ["roca de encuentro"] = true }
+
+local function tooltipSaysOther()
+	local line = _G.GameTooltipTextLeft1
+	local text = GameTooltip and GameTooltip:IsShown() and line and line:GetText()
+	if type(text) ~= "string" or text == "" then
+		return false -- nothing to say: the event alone tells
+	end
+	return not Recorder.MEETING_STONE_NAMES[strtrim(text):lower()]
+end
+
+function Recorder.RecordMeetingStone(activities)
+	if tooltipSaysOther() then
+		return nil
+	end
+	local mapID, x, y = Recorder.Where()
+	if not mapID then
+		return nil
+	end
+	local list = {}
+	for _, id in pairs(type(activities) == "table" and activities or {}) do
+		if type(id) == "number" then
+			list[#list + 1] = id
+		end
+	end
+	table.sort(list)
+	return tell("object", { service = "meetingstone", activities = list, map = mapID, x = round(x), y = round(y),
+		at = time() })
+end
+
 -- Graveyards. On dying, the game says where the ghost will appear
 -- (C_DeathInfo.GetDeathReleasePosition), but only on the continent's map: on a
 -- city's map the graveyard outside it is off the map. The point is then placed
@@ -518,6 +555,7 @@ end
 
 local OTHERS = {
 	MAIL_SHOW = function() Recorder.RecordNPC("mailbox") end,
+	LFG_LIST_SHOW_SEARCH = function(_, activities) Recorder.RecordMeetingStone(activities) end,
 	PLAYER_INTERACTION_MANAGER_FRAME_SHOW = function(_, interaction) Recorder.OnInteraction(interaction) end,
 	PLAYER_LEAVING_WORLD = function() Recorder.LeavingWorld() end,
 	PLAYER_ENTERING_WORLD = function() Recorder.EnteringWorld() end,
