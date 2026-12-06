@@ -1,4 +1,5 @@
 key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
+182:npc:103:1429:568:487,182,esES,Cabeza de Garrick,6,npc,103,Garrick Piesuaves,1429,0.5683,0.4871
 723:npc:157:1436:479:508,723,esES,Hígado de Dentosangre,22,npc,157,Dentosangre,1436,0.4798,0.5086
 723:npc:454:1436:442:316,723,esES,Hígado de Dentosangre,22,npc,454,Dentosangre joven,1436,0.4427,0.3167
 723:npc:454:1436:446:301,723,esES,Hígado de Dentosangre,22,npc,454,Dentosangre joven,1436,0.4469,0.3014
@@ -67,6 +68,25 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 732:npc:114:1436:461:354,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4613,0.3549
 732:npc:114:1436:462:342,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4622,0.342
 732:npc:114:1436:470:344,732,esES,Okra,38,npc,114,Vigilante de la cosecha,1436,0.4708,0.3446
+750:npc:299:1429:457:428,750,esES,Carne de lobo dura,33,npc,299,Lobo joven,1429,0.4574,0.4289
+750:npc:299:1429:461:424,750,esES,Carne de lobo dura,33,npc,299,Lobo joven,1429,0.4619,0.4244
+750:npc:299:1429:465:417,750,esES,Carne de lobo dura,33,npc,299,Lobo joven,1429,0.4651,0.4176
+750:npc:299:1429:466:381,750,esES,Carne de lobo dura,33,npc,299,Lobo joven,1429,0.4661,0.3817
+750:npc:299:1429:472:378,750,esES,Carne de lobo dura,33,npc,299,Lobo joven,1429,0.4721,0.3786
+750:npc:299:1429:475:378,750,esES,Carne de lobo dura,33,npc,299,Lobo joven,1429,0.4751,0.3785
+750:npc:299:1429:486:378,750,esES,Carne de lobo dura,33,npc,299,Lobo joven,1429,0.4862,0.378
+750:npc:299:1429:490:378,750,esES,Carne de lobo dura,33,npc,299,Lobo joven,1429,0.4906,0.3783
+752:npc:38:1429:514:492,752,esES,Arpillera roja,18,npc,38,Matona Defias,1429,0.5148,0.4928
+752:npc:38:1429:516:470,752,esES,Arpillera roja,18,npc,38,Matona Defias,1429,0.5168,0.4708
+752:npc:38:1429:516:497,752,esES,Arpillera roja,18,npc,38,Matón Defias,1429,0.5162,0.4979
+752:npc:38:1429:519:505,752,esES,Arpillera roja,18,npc,38,Matón Defias,1429,0.5194,0.5052
+752:npc:38:1429:522:509,752,esES,Arpillera roja,18,npc,38,Matona Defias,1429,0.5228,0.5096
+752:npc:38:1429:525:474,752,esES,Arpillera roja,18,npc,38,Matón Defias,1429,0.5254,0.4744
+752:npc:38:1429:527:515,752,esES,Arpillera roja,18,npc,38,Matona Defias,1429,0.5279,0.5154
+752:npc:38:1429:532:506,752,esES,Arpillera roja,18,npc,38,Matona Defias,1429,0.532,0.5068
+752:npc:38:1429:533:498,752,esES,Arpillera roja,18,npc,38,Matón Defias,1429,0.5333,0.4984
+752:npc:38:1429:538:491,752,esES,Arpillera roja,18,npc,38,Matón Defias,1429,0.5385,0.4912
+752:npc:38:1429:549:491,752,esES,Arpillera roja,18,npc,38,Matona Defias,1429,0.5495,0.4915
 780:npc:46:1429:782:575,780,esES,Aletas de múrloc rotas,46,npc,46,Batidor múrloc,1429,0.7823,0.5759
 780:npc:46:1429:792:552,780,esES,Aletas de múrloc rotas,46,npc,46,Batidor múrloc,1429,0.7925,0.5529
 780:npc:46:1429:794:573,780,esES,Aletas de múrloc rotas,46,npc,46,Batidor múrloc,1429,0.794,0.5738
@@ -152,6 +172,12 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 2636:npc:1393:1432:693:631,2636,esES,Ídolo de piedra grabado,297,npc,1393,Trogg rabioso,1432,0.6933,0.631
 2636:npc:1393:1432:695:680,2636,esES,Ídolo de piedra grabado,297,npc,1393,Trogg rabioso,1432,0.6953,0.6809
 2998:object:1166:1436:363:546,2998,esES,Una sencilla brújula,399,object,1166,,1436,0.3632,0.5462
+11119:object:161557:1429:541:474,11119,esES,Cosecha de Milly,3904,object,161557,,1429,0.5416,0.4749
+11119:object:161557:1429:542:497,11119,esES,Cosecha de Milly,3904,object,161557,,1429,0.5425,0.4973
+11119:object:161557:1429:544:493,11119,esES,Cosecha de Milly,3904,object,161557,,1429,0.5444,0.493
+11119:object:161557:1429:545:484,11119,esES,Cosecha de Milly,3904,object,161557,,1429,0.5452,0.4845
+11119:object:161557:1429:546:489,11119,esES,Cosecha de Milly,3904,object,161557,,1429,0.5467,0.4898
+11119:object:161557:1429:550:489,11119,esES,Cosecha de Milly,3904,object,161557,,1429,0.5502,0.4899
 247805:object:561159:1429:666:417,247805,esES,Suministros de encantamiento robados,91725,object,561159,,1429,0.666,0.4171
 247805:object:561159:1429:678:495,247805,esES,Suministros de encantamiento robados,91725,object,561159,,1429,0.6788,0.4957
 247805:object:561159:1429:680:415,247805,esES,Suministros de encantamiento robados,91725,object,561159,,1429,0.6802,0.4152
@@ -161,7 +187,15 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 247816:object:562114:1429:612:500,247816,esES,Herramientas de minería,91732,object,562114,,1429,0.6126,0.5004
 247816:object:562114:1429:614:531,247816,esES,Herramientas de minería,91732,object,562114,,1429,0.6143,0.5315
 247816:object:562114:1429:615:501,247816,esES,Herramientas de minería,91732,object,562114,,1429,0.6158,0.5018
+247839:npc:6:1429:475:359,247839,esES,Libro robado,91743,npc,6,Alimaña kóbold,1429,0.4755,0.3592
+247839:npc:6:1429:490:362,247839,esES,Libro robado,91743,npc,6,Alimaña kóbold,1429,0.49,0.3627
+247839:npc:257:1429:463:322,247839,esES,Libro robado,91743,npc,257,Trabajador kóbold,1429,0.4634,0.3221
+247839:npc:257:1429:468:330,247839,esES,Libro robado,91743,npc,257,Trabajador kóbold,1429,0.4683,0.3303
+247839:npc:257:1429:469:337,247839,esES,Libro robado,91743,npc,257,Trabajador kóbold,1429,0.4695,0.3371
+247839:npc:257:1429:475:359,247839,esES,Libro robado,91743,npc,257,Trabajador kóbold,1429,0.4755,0.3592
+247839:npc:257:1429:487:338,247839,esES,Libro robado,91743,npc,257,Trabajador kóbold,1429,0.4872,0.3386
 247884:item:247883,247884,esES,Residuo luminoso,91753,item,247883,,,,
+247886:npc:248362:1429:490:285,247886,esES,"Saco de libros con ""imágenes""",91752,npc,248362,Buscabrillantes Narf,1429,0.4906,0.2852
 254548:npc:126:1436:433:90,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,126,Correcostas múrloc,1436,0.4339,0.0908
 254548:npc:126:1436:446:77,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,126,Correcostas múrloc,1436,0.4464,0.0775
 254548:npc:126:1436:536:105,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,126,Correcostas múrloc,1436,0.5369,0.1057
@@ -199,3 +233,14 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 278398:object:665282:1432:695:626,278398,esES,Herramientas de excavación,86613,object,665282,,1432,0.6955,0.6266
 278398:object:665282:1432:701:633,278398,esES,Herramientas de excavación,86613,object,665282,,1432,0.7019,0.6337
 278398:object:665282:1432:723:616,278398,esES,Herramientas de excavación,86613,object,665282,,1432,0.7239,0.6168
+286205:object:694772:1429:478:609,286205,esES,Pescado a medio comer,99127,object,694772,,1429,0.4784,0.6091
+286205:object:694772:1429:482:586,286205,esES,Pescado a medio comer,99127,object,694772,,1429,0.4824,0.5867
+286205:object:694772:1429:483:607,286205,esES,Pescado a medio comer,99127,object,694772,,1429,0.4837,0.6076
+286205:object:694772:1429:484:630,286205,esES,Pescado a medio comer,99127,object,694772,,1429,0.4846,0.6304
+286205:object:694772:1429:487:659,286205,esES,Pescado a medio comer,99127,object,694772,,1429,0.4877,0.6593
+286205:object:694772:1429:488:646,286205,esES,Pescado a medio comer,99127,object,694772,,1429,0.4885,0.6468
+286209:object:694785:1429:539:665,286209,esES,Chatarra brillante,99143,object,694785,,1429,0.5397,0.6658
+286209:object:694785:1429:543:668,286209,esES,Chatarra brillante,99143,object,694785,,1429,0.5434,0.6682
+286209:object:694785:1429:546:661,286209,esES,Chatarra brillante,99143,object,694785,,1429,0.5466,0.6616
+286209:object:694785:1429:553:660,286209,esES,Chatarra brillante,99143,object,694785,,1429,0.5532,0.6605
+286209:object:694785:1429:556:665,286209,esES,Chatarra brillante,99143,object,694785,,1429,0.5568,0.6653
