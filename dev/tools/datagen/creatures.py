@@ -17,10 +17,12 @@ new rows and, to a known one, the quests and names it lacked.
   reaction    hostile (attacks on sight) or neutral (only fights back), when
               the game told it (empty for kills recorded before #302)
 
-creature_sightings.csv (#78): where rares and world bosses were seen
-(Core/RecorderSightings.lua, kept as "sightings"), one row per creature and
-place, as kills, plus rank (rare, rareelite or worldboss); no quests. x, y
-are where the player stood: a nameplate shows up to ~40 yards away.
+creature_sightings.csv (#78, #265): where rares and world bosses were seen,
+and creatures the player reached as their focus (Core/RecorderSightings.lua,
+kept as "sightings"), one row per creature and place, as kills, plus rank
+(rare, rareelite or worldboss; empty for any other) and radius (the yards it
+may be off: 10 for the focus, empty for a nameplate, which shows up to ~40
+yards away); no quests. x, y are where the player stood.
 
 creature_areas.csv: for each creature and map, the points closer than
 questitems.AREA_YARDS to each other (also through others) make a group; a
@@ -52,7 +54,7 @@ from questitems import AREA_YARDS, MIN_POINTS, groups, outline
 
 KILLS = ["key", "npc", "locale", "name", "level", "quests", "uiMap", "x", "y", "reaction"]
 REACTIONS = ("hostile", "neutral")
-SIGHTINGS = ["key", "npc", "locale", "name", "level", "rank", "reaction", "uiMap", "x", "y"]
+SIGHTINGS = ["key", "npc", "locale", "name", "level", "rank", "reaction", "uiMap", "x", "y", "radius"]
 RANKS = ("rare", "rareelite", "worldboss")  # in this order, a tie takes the last
 AREAS = ["npc", "uiMap", "kind", "quests", "points", "outline"]
 
@@ -144,13 +146,14 @@ def sightings_from_saved(saved):
     out = {}
     for key, d in (saved or {}).items():
         if not isinstance(d, dict) or not d.get("npc") or d.get("map") is None or d.get("x") is None \
-                or d.get("y") is None or d.get("rank") not in RANKS:
+                or d.get("y") is None or d.get("rank") not in RANKS + (None, ""):
             continue
         out[str(key)] = {
             "key": str(key), "npc": int(d["npc"]), "locale": d.get("locale") or "", "name": d.get("name") or "",
-            "level": int(d["level"]) if d.get("level") else "", "rank": d["rank"],
+            "level": int(d["level"]) if d.get("level") else "", "rank": d.get("rank") or "",
             "reaction": d.get("reaction") if d.get("reaction") in REACTIONS else "",
-            "uiMap": int(d["map"]), "x": _num(d["x"]), "y": _num(d["y"])}
+            "uiMap": int(d["map"]), "x": _num(d["x"]), "y": _num(d["y"]),
+            "radius": int(d["radius"]) if d.get("radius") else ""}
     return out
 
 
@@ -186,6 +189,8 @@ def import_sightings(folder, saved):
         for field in ("locale", "name", "level", "rank", "reaction"):
             if not merged.get(field) and row.get(field):
                 merged[field] = row[field]
+        if row.get("radius") and not (merged.get("radius") and int(merged["radius"]) <= int(row["radius"])):
+            merged["radius"] = row["radius"]
         if {k: str(v) for k, v in merged.items()} != {k: str(v) for k, v in old.items()}:
             updated += 1
         rows[key] = merged
