@@ -169,6 +169,13 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 254548:npc:171:1436:353:198,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,171,Guerrero múrloc,1436,0.3533,0.1983
 254548:npc:171:1436:358:196,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,171,Guerrero múrloc,1436,0.3587,0.1963
 254548:npc:513:1436:375:152,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,513,Redista múrloc,1436,0.3758,0.1522
+254676:object:581777:1415:411:790,254676,esES,Suministros industriales sospechosos,92747,object,581777,,1415,0.4117,0.7906
+254676:object:581777:1415:411:791,254676,esES,Suministros industriales sospechosos,92747,object,581777,,1415,0.4111,0.7911
+254676:object:581777:1415:411:792,254676,esES,Suministros industriales sospechosos,92747,object,581777,,1415,0.4119,0.7921
+254676:object:581777:1415:412:791,254676,esES,Suministros industriales sospechosos,92747,object,581777,,1415,0.4121,0.7913
+254676:object:581777:1415:412:792,254676,esES,Suministros industriales sospechosos,92747,object,581777,,1415,0.4123,0.792
+254676:object:581777:1436:419:696,254676,esES,Suministros industriales sospechosos,92747,object,581777,,1436,0.4198,0.6968
+254676:object:581777:1436:445:709,254676,esES,Suministros industriales sospechosos,92747,object,581777,,1436,0.4459,0.7092
 255007:npc:36:1436:337:470,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3371,0.4709
 255007:npc:36:1436:346:456,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3468,0.4568
 255007:npc:36:1436:350:469,255007,esES,Isomuelle de gólem,92909,npc,36,Gólem de la cosecha,1436,0.3501,0.4693
