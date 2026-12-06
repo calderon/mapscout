@@ -292,6 +292,68 @@ describe("UI/Results.lua", function()
 		assert.are.equal(2, #ns.Results.lines)
 	end)
 
+	it("splits a result at places here and in other zones into two, each unfolding by itself", function()
+		StubGlobals({
+			UnitPosition = function() return 0, 0, 0, 0 end,
+			CreateVector2D = function(x, y) return { x = x, y = y } end,
+		})
+		_G.C_Map.GetWorldPosFromMapPos = function(_, pos)
+			return 0, { GetXY = function() return pos.x * 100, 0 end }
+		end
+		MapScoutAPI:RegisterProvider("items", { name = "Objetos" }):SetEntries({
+			{ id = "boots", name = "Botas de malla", mapID = 1453, x = 0.1, y = 0.5,
+				spots = { { mapID = 1453, points = { 0.1, 0.5, 0.2, 0.5 } }, { mapID = 1455, points = { 0.5, 0.5, 0.9, 0.5 } },
+					{ mapID = 9001, points = { 0.3, 0.3 } } } },
+		})
+		local found = search("botas")
+		assert.are.equal("zone: In Forjaz", found[1])
+		assert.are.equal("elsewhere: " .. ns.L.RESULTS_ELSEWHERE, found[3])
+		local here, others = ns.Results.lines[2], ns.Results.lines[5]
+		assert.are.equal(2, #here.result.item.entry.spots) -- Forjaz and a map inside it
+		assert.are.equal(1, #others.result.item.entry.spots) -- Stormwind
+		assert.are.equal(1455, here.result.item.entry.mapID)
+		assert.are.equal(here.result.item.key, others.result.item.key) -- the same result: favorites, history
+		ns.Results.ToggleGroup(here)
+		local subtitles = {}
+		for i = 3, 5 do
+			subtitles[#subtitles + 1] = ns.Results.lines[i].subtitle
+		end
+		-- inside the open map: its coordinates, not its name again
+		table.sort(subtitles)
+		assert.are.same({ "30.0, 30.0", "50.0, 50.0", "90.0, 50.0" }, subtitles)
+		assert.is_false(ns.Results.IsUnfolded(others.result)) -- the other part stays folded
+		ns.Results.ToggleGroup(others)
+		-- under its own zone's header (Stormwind) too: coordinates
+		assert.matches("^%d+%.%d, %d+%.%d$", ns.Results.lines[#ns.Results.lines].subtitle)
+	end)
+
+	it("splits an item's sources too: its vendors here under this map, the others elsewhere", function()
+		local sold = {
+			{ name = "Posadero", mapID = 1455, x = 0.5, y = 0.5 },
+			{ name = "Tabernero", mapID = 1453, x = 0.2, y = 0.5 },
+			{ name = "Bandido", areas = { { mapID = 9001, points = { 0.3, 0.3, 0.4, 0.3, 0.4, 0.4 } } } },
+			{ name = "Caja de las bolsas" },
+		}
+		local here, others = ns.Results.SplitByMap({ name = "Queso", sources = sold,
+			areas = { { mapID = 1455, points = { 0.5, 0.5 } }, { mapID = 1453, points = { 0.2, 0.5 } } } }, 1455)
+		local function names(entry)
+			local list = {}
+			for _, source in ipairs(entry.sources) do
+				list[#list + 1] = source.name
+			end
+			return list
+		end
+		assert.are.same({ "Posadero", "Bandido" }, names(here))
+		assert.are.same({ "Tabernero", "Caja de las bolsas" }, names(others))
+		assert.is_nil(here.subtitle) -- not marked as zones: left as it was
+		local marked = { name = "Lobo", subtitle = "Raro · Forjaz, Ciudad de Ventormenta", subtitleZones = true,
+			subtitlePrefix = "Raro", areas = { { mapID = 1455, points = { 0.5, 0.5 } },
+				{ mapID = 1453, points = { 0.2, 0.5 } } } }
+		local wolfHere, wolfOthers = ns.Results.SplitByMap(marked, 1455)
+		assert.are.equal("Raro · Forjaz", wolfHere.subtitle)
+		assert.are.equal("Raro · Ciudad de Ventormenta", wolfOthers.subtitle)
+	end)
+
 	it("folds a result with named points and unfolds them by name, in their order", function()
 		StubGlobals({
 			UnitPosition = function() return 0, 0, 0, 0 end,

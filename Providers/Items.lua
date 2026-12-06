@@ -64,19 +64,7 @@ local function area(row)
 	return { mapID = row[1], points = points }
 end
 
--- The names of the zones of some areas, once each, in their order
-local function zonesOf(areas)
-	local zones, seen = {}, {}
-	for _, each in ipairs(areas) do
-		local place = ns.MapPlace(each.mapID)
-		local zone = place and place.name
-		if zone and not seen[zone] then
-			seen[zone] = true
-			zones[#zones + 1] = zone
-		end
-	end
-	return zones
-end
+local zonesOf = ns.ZonesOf -- the names of the zones of some areas, once each
 
 -- What the client knows of an item by its ID (name, icon), when it does
 local function clientItem(field, itemID)
@@ -92,18 +80,7 @@ end
 -- An item's zones for its subtitle: the first MAX_ZONES, then "... and N
 -- more" (an item sold everywhere would fill the screen); nil for none
 function Items.ZonesText(zones)
-	if #zones == 0 then
-		return nil
-	end
-	local shown = {}
-	for i = 1, math.min(#zones, Items.MAX_ZONES) do
-		shown[i] = zones[i]
-	end
-	local text = table.concat(shown, ", ")
-	if #zones > Items.MAX_ZONES then
-		text = text .. " " .. L.RESULTS_MORE_SOURCES:format(#zones - Items.MAX_ZONES)
-	end
-	return text
+	return ns.ZonesText(zones, Items.MAX_ZONES)
 end
 
 -- A price in copper as the game writes it: "1[gold] 5[copper]" with the
@@ -304,6 +281,7 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known)
 		id = itemID,
 		name = name,
 		subtitle = quest and L.ITEMS_FOR_QUEST:format(quest) or Items.ZonesText(zones),
+		subtitleZones = not quest or nil, -- the list names only the zones of part of its places (#376)
 		keywords = words,
 		icon = clientItem("GetItemIconByID", itemID) or Items.ICON,
 		weight = quest and Items.QUEST_WEIGHT or Items.WEIGHT,
