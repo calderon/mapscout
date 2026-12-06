@@ -14,13 +14,13 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 
 * **One bar for everything**: places, dungeons and raids, flight masters, boats, zeppelins, trams and lifts, city services, trainers, spirit healers, meeting stones, quests, creatures, items, mining veins and herbs.
 * **Results near you first**: what is in the zone you are looking at comes first, with its distance; the rest of the world below, grouped by continent and zone.
-* **Preview on the map**: hover a result and a marker pulses on the spot, without changing the map. Click it and MapScout opens its map and keeps it highlighted.
+* **Preview on the map**: hover a result and a marker pulses on the spot, without changing the map. Click it and MapScout opens its map and keeps it highlighted (hidden while you hover another result, so only one shows).
 * **Choose what to search with @**: `@bank`, `@zone`, `@quest`, `@trainer`… narrow the search to one kind of thing.
 * **Coordinates**: type `45 67` (or `Elwynn 42 65`) and go to that point.
 * **Forgives typos**: *"stormwnd"* still finds Stormwind.
 * **Your quests**: the quests in your log, where to do them or where to turn them in.
 * **Things that move**: an NPC who walks a route shows that route; a vein or an herb that can appear in several spots shows all of them; a creature shows the areas where it is found.
-* **Items**: where an item drops and what drops it, the nearest source first.
+* **Items**: where an item drops and what drops it, and which vendors sell it and for how much, the nearest source first.
 * **Light**: untick a whole group in the options and MapScout stops loading it.
 * **Helps improve itself**: if you want, it notes down what you discover while playing so you can send it (off by default, see below).
 
@@ -139,9 +139,10 @@ MapScout can help improve its own data while you play. It is **off** until you t
 
 * where service NPCs are (bank, auction house, innkeeper, stable master, vendors and quartermasters, repairs, barber, guild master, battlemaster, transmogrifier) and trainers, with the skill they teach;
 * the places city guards mark on the map when you ask them for directions;
-* mailboxes, dungeon and raid entrances, and graveyards;
+* mailboxes, meeting stones (with the dungeons they serve), dungeon and raid entrances, and graveyards;
 * the quests you take and hand in: their texts, objectives and rewards, who gives them and who takes them;
 * the items you loot (not money nor poor-quality items), what they came from and where, and where you and your group defeat enemies (which one, its level, and the quest that asks for it);
+* what vendors sell and for how much;
 * your game client's language and a random ID, so the same contribution is not counted twice.
 
 **What it never saves**: your character's, account's, realm's or guild's name, your chat, nor when you played. Inside dungeons, raids and battlegrounds it saves nothing but where you entered. It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
@@ -212,13 +213,13 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 
 * **Una barra para todo**: lugares, mazmorras y bandas, maestros de vuelo, barcos, zepelines, tranvías y ascensores, servicios de las ciudades, instructores, ángeles de la resurrección, rocas de encuentro, misiones, criaturas, objetos, menas y hierbas.
 * **Primero lo que tienes cerca**: lo que está en la zona que miras sale primero, con su distancia; el resto del mundo debajo, agrupado por continente y zona.
-* **Vista previa en el mapa**: pasa el ratón por un resultado y una marca parpadea en el sitio, sin cambiar el mapa. Pulsa y MapScout abre su mapa y lo deja marcado.
+* **Vista previa en el mapa**: pasa el ratón por un resultado y una marca parpadea en el sitio, sin cambiar el mapa. Pulsa y MapScout abre su mapa y lo deja marcado (se esconde mientras pasas el ratón por otro resultado, para que solo se vea uno).
 * **Elige qué buscar con @**: `@banco`, `@zona`, `@mision`, `@instructor`… limitan la búsqueda a un tipo de cosa.
 * **Coordenadas**: escribe `45 67` (o `Elwynn 42 65`) y ve a ese punto.
 * **Perdona las erratas**: *«ventormneta»* encuentra Ventormenta.
 * **Tus misiones**: las misiones de tu registro, dónde hacerlas o dónde entregarlas.
 * **Lo que se mueve**: un PNJ que recorre un camino enseña ese camino; una mena o una hierba que puede salir en varios sitios los enseña todos; una criatura enseña las zonas donde se encuentra.
-* **Objetos**: dónde cae un objeto y qué lo suelta, lo más cercano primero.
+* **Objetos**: dónde cae un objeto y qué lo suelta, y qué vendedores lo venden y a qué precio, lo más cercano primero.
 * **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo.
 * **Ayuda a mejorarse**: si quieres, apunta lo que descubres jugando para que lo envíes (apagado por defecto, ver más abajo).
 
@@ -337,9 +338,10 @@ MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apaga
 
 * dónde están los PNJ de servicio (banco, casa de subastas, tabernero, maestro de establos, vendedores e intendentes, reparaciones, peluquería, maestro de hermandad, maestro de batalla, transfigurador) y los instructores, con la habilidad que enseñan;
 * los sitios que marcan en el mapa los guardias de las ciudades cuando les preguntas por algo;
-* buzones, entradas de mazmorras y bandas, y cementerios;
+* buzones, rocas de encuentro (con las mazmorras a las que llevan), entradas de mazmorras y bandas, y cementerios;
 * las misiones que aceptas y entregas: sus textos, objetivos y recompensas, quién las da y a quién se entregan;
 * los objetos que consigues (no el dinero ni los objetos de calidad pobre), de dónde salen y dónde, y dónde derrotáis a los enemigos tú y tu grupo (cuál, su nivel y la misión que lo pide);
+* lo que venden los vendedores y a qué precio;
 * el idioma de tu juego y un identificador al azar, para no contar dos veces la misma contribución.
 
 **Qué no guarda nunca**: el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. Dentro de mazmorras, bandas y campos de batalla no guarda nada salvo por dónde entraste. No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
