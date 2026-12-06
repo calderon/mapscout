@@ -359,6 +359,9 @@ function ResetWoW()
 	InCombatLockdown = function()
 		return false
 	end
+	UnitExists = function() -- no target, focus nor nameplate unless a test shows one
+		return false
+	end
 	DEFAULT_CHAT_FRAME = {
 		AddMessage = function(_, msg)
 			ChatLog[#ChatLog + 1] = msg

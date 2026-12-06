@@ -161,8 +161,9 @@ function keep.sighting(record)
 	data.sightings = data.sightings or {}
 	local _, _, new = Recorder.AddSeen(data.sightings, record, ns.PackCheck.YARDS.sightings)
 	if new then
-		ns.Print(("harvest: %s «%s» visto (npc %d, nivel %s, %s)"):format(record.rank, tostring(record.name), record.npc,
-			tostring(record.level or "?"), point(record.map, record.x, record.y)))
+		ns.Print(("harvest: %s «%s» visto (npc %d, nivel %s, %s%s)"):format(record.rank or "foco", tostring(record.name),
+			record.npc, tostring(record.level or "?"), point(record.map, record.x, record.y),
+			record.radius and (", radio " .. record.radius) or ""))
 	end
 end
 

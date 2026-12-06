@@ -134,6 +134,19 @@ class Creatures(unittest.TestCase):
         self.assertEqual({79: "hostile"}, creatures.reactions(self.folder))
         self.assertEqual({79: "rare"}, creatures.ranks(self.folder))
 
+    def test_a_creature_reached_as_the_focus_has_no_rank_and_keeps_the_smallest_radius(self):
+        whelp = dict(kill(441, 0.24, 0.63, name="Cría de dragón negro", level=18), radius=10)
+        self.assertEqual((1, 0), self.sight(whelp))
+        row = creatures.read_sightings(self.folder)[key(441, 0.24, 0.63)]
+        self.assertEqual(("", "10"), (row["rank"], row["radius"]))
+        self.assertEqual({}, creatures.ranks(self.folder))
+        found, _ = creatures.areas(self.folder, self.maps)
+        self.assertEqual([441], [a["npc"] for a in found])
+        rare = dict(kill(79, 0.5, 0.5), rank="rare")
+        self.sight(rare)
+        self.assertEqual((0, 1), self.sight(dict(rare, radius=10)))
+        self.assertEqual("10", creatures.read_sightings(self.folder)[key(79, 0.5, 0.5)]["radius"])
+
     def test_rank_is_what_most_sightings_say_a_tie_the_highest(self):
         self.sight(dict(kill(79, 0.1, 0.1), rank="rare"), dict(kill(79, 0.5, 0.5), rank="rare"),
                    dict(kill(79, 0.9, 0.9), rank="rareelite"),

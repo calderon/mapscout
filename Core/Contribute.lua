@@ -38,9 +38,10 @@
 --   kills  where creatures are killed: one record per creature and place
 --        (Recorder.AddKill, within PackCheck.YARDS.kills); sent again when a
 --        quest was added to it
---   sightings  where rares and world bosses were seen: one record per
---        creature and place (Recorder.AddSeen, within
---        PackCheck.YARDS.sightings), with a chat line
+--   sightings  where rares and world bosses were seen, and creatures the
+--        player reached as their focus: one record per creature and place
+--        (Recorder.AddSeen, within PackCheck.YARDS.sightings), with a chat
+--        line
 --   drops  where items drop, whatever quests ask for: one record per item,
 --        source and place (Recorder.AddDrop, within PackCheck.YARDS.drops)
 --   stock  what vendors sell, by NPC ID: every item any look showed
@@ -340,7 +341,8 @@ function keep.kill(record)
 	return nil -- kept without a chat line: one per kill was too much (Daniel, 30/11/2026)
 end
 
--- A rare is worth a chat line, unlike each kill: few are ever seen
+-- A rare is worth a chat line, unlike each kill: few are ever seen; and a
+-- creature reached as the focus was marked on purpose
 function keep.sighting(record)
 	local sightings = store().sightings
 	local entry = timeless(record)
@@ -356,7 +358,7 @@ function keep.sighting(record)
 		return nil
 	end
 	Recorder.AddSeen(sightings, entry, PackCheck.YARDS.sightings)
-	return record.name, L["CONTRIBUTE_RANK_" .. record.rank]
+	return record.name, record.rank and L["CONTRIBUTE_RANK_" .. record.rank] or L.CONTRIBUTE_FOCUSED
 end
 
 function keep.drop(record)

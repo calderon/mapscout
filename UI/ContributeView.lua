@@ -10,7 +10,8 @@
 --   quests     quests, with who gives and who takes them
 --   questitems where items that quests ask for drop, and from what
 --   kills      where creatures are killed
---   sightings  where rares and world bosses were seen
+--   sightings  where rares and world bosses were seen, and creatures
+--              reached as the focus
 --   drops      where items drop, and from what
 --   stock      what vendors sell (how many items)
 -- Each group says how many it has and how many are not sent yet, and one line
@@ -195,7 +196,7 @@ function LINE.kills(e)
 end
 
 function LINE.sightings(e)
-	local what = L["CONTRIBUTE_RANK_" .. tostring(e.rank)] or L.CONTRIBUTE_RANK_rare
+	local what = e.rank and L["CONTRIBUTE_RANK_" .. e.rank] or L.CONTRIBUTE_FOCUSED
 	if e.level then
 		what = L.CONTRIBUTE_RANK_LEVEL:format(what, e.level)
 	end

@@ -23,7 +23,7 @@ files["spec/helpers/"] = {
 	globals = {
 		"LoadAddonFile", "NewNamespace", "ResetWoW", "StubGlobals", "RunTimers", "PendingTimers", "FakeFrames", "ChatLog", "ReportedErrors", "GameTooltip",
 		-- WoW API stubs
-		"GetLocale", "GetBuildInfo", "IsMacClient", "debugprofilestop", "bit", "time", "hooksecurefunc", "InCombatLockdown", "C_Timer", "CreateFrame", "DEFAULT_CHAT_FRAME", "geterrorhandler", "strtrim",
+		"GetLocale", "GetBuildInfo", "IsMacClient", "debugprofilestop", "bit", "time", "hooksecurefunc", "InCombatLockdown", "C_Timer", "CreateFrame", "DEFAULT_CHAT_FRAME", "geterrorhandler", "strtrim", "UnitExists",
 		"xpcall", "jit", "unpack",
 	},
 }
@@ -61,7 +61,7 @@ read_globals = {
 	"GetActiveQuestID", "GetActiveTitle", "GetQuestLogRewardMoney", "GetQuestLogRewardXP", "GetNumQuestLogRewards",
 	"GetQuestLogRewardInfo", "GetNumQuestLogChoices", "GetQuestLogChoiceInfo", "GetItemInfoInstant",
 	-- loot windows (Core/RecorderLoot.lua)
-	"GetNumLootItems", "GetLootSlotInfo", "GetLootSlotLink", "GetLootSourceInfo", "UnitIsDead", "C_Item", "UnitClassification", "UnitExists", "UnitReaction",
+	"GetNumLootItems", "GetLootSlotInfo", "GetLootSlotLink", "GetLootSourceInfo", "UnitIsDead", "C_Item", "UnitClassification", "UnitExists", "UnitReaction", "CheckInteractDistance",
 	-- kills (Core/RecorderKills.lua)
 	"UnitCreatureType", "UnitCanAttack", "UnitIsPlayer", "UnitPlayerControlled", "issecretvalue",
 	-- vendor windows (Core/RecorderStock.lua)

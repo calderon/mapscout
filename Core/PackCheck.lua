@@ -224,12 +224,12 @@ function lacks.kills(entry)
 	return not covered(entry, creature.areas, creature.points, PackCheck.YARDS.kills)
 end
 
--- A rare or world boss the pack knows as one (its rank) and has near that
--- place, as kills
+-- A creature the pack has near that place, as kills; a rare or world boss
+-- also needs the pack to know it as one (its rank)
 function lacks.sightings(entry)
 	local data = category("creatures")
 	local creature = data and data.creatures and data.creatures[entry.npc]
-	if not (creature and creature.rank) then
+	if not creature or (entry.rank and not creature.rank) then
 		return true
 	end
 	return not covered(entry, creature.areas, creature.points, PackCheck.YARDS.sightings)

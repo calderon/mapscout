@@ -1,6 +1,6 @@
 -- Core/RecorderSightings.lua: where rares and world bosses are seen
 describe("Core/RecorderSightings.lua", function()
-	local ns, frame, Recorder, heard, units, inside, secret
+	local ns, frame, Recorder, heard, units, inside, secret, close, combat
 
 	local function strsplitStub(sep, text)
 		local parts = {}
@@ -38,7 +38,7 @@ describe("Core/RecorderSightings.lua", function()
 	before_each(function()
 		ResetWoW()
 		heard = {}
-		inside, secret = false, {}
+		inside, secret, close, combat = false, {}, false, false
 		units = { nameplate3 = creature(NARG, "Narg el Capataz", 10, "rare") }
 		StubGlobals({
 			strsplit = strsplitStub,
@@ -52,6 +52,10 @@ describe("Core/RecorderSightings.lua", function()
 			UnitReaction = function(unit) local u = shown(unit) return u and u.reaction end,
 			UnitIsPlayer = function(unit) local u = shown(unit) return u and u.player or false end,
 			UnitPlayerControlled = function(unit) local u = shown(unit) return u and u.controlled or false end,
+			UnitCanAttack = function(_, unit) local u = shown(unit) return u ~= nil and not u.friendly end,
+			UnitCreatureType = function(unit) local u = shown(unit) return u and "Bestia", u and (u.typeID or 1) end,
+			CheckInteractDistance = function(unit, index) return shown(unit) ~= nil and index == 3 and close end,
+			InCombatLockdown = function() return combat end,
 			UnitIsGhost = function() return false end,
 			IsInInstance = function() return inside end,
 			C_Map = {
@@ -142,6 +146,68 @@ describe("Core/RecorderSightings.lua", function()
 		assert.are.equal(2, #told())
 	end)
 
+	describe("the focus", function()
+		local WHELP = "Creature-0-27440-0-11403054-441-FE81BC58FF"
+
+		local function focus(extra)
+			units = { focus = creature(WHELP, "Cría de dragón negro", 18, "normal", extra) }
+			frame:Fire("PLAYER_FOCUS_CHANGED")
+		end
+
+		it("tells any creature reached as the focus once, with a 10-yard radius", function()
+			focus()
+			RunTimers()
+			assert.are.equal(0, #told()) -- still far
+			close = true
+			RunTimers()
+			RunTimers()
+			local list = told()
+			assert.are.equal(1, #list)
+			assert.are.same({ 441, "Cría de dragón negro", 18, 10, 1429 },
+				{ list[1].npc, list[1].name, list[1].level, list[1].radius, list[1].map })
+			assert.is_nil(list[1].rank) -- not a rare
+			assert.is_false(Recorder.WatchFocus()) -- reached: no more checks
+			RunTimers()
+			assert.are.equal(1, #told())
+		end)
+
+		it("checks nothing without a focus creature, nor once the recorder stops", function()
+			local base = PendingTimers() -- the recorder's own ticker
+			units = { focus = creature("Player-1-ABC", "Iggy", 17, "normal") }
+			frame:Fire("PLAYER_FOCUS_CHANGED")
+			assert.are.equal(base, PendingTimers())
+			focus({ friendly = true })
+			assert.are.equal(base, PendingTimers())
+			focus({ typeID = 8 }) -- a critter
+			assert.are.equal(base, PendingTimers())
+			focus()
+			assert.are.equal(base + 1, PendingTimers())
+			Recorder.Stop("test")
+			RunTimers()
+			assert.are.equal(0, PendingTimers()) -- the recorder's ticker stopped too
+		end)
+
+		it("in combat, waits for the fight to end before telling", function()
+			focus()
+			close, combat = true, true
+			RunTimers()
+			assert.are.equal(0, #told())
+			combat = false
+			frame:Fire("PLAYER_REGEN_ENABLED")
+			assert.are.equal(1, #told())
+		end)
+
+		it("keeps a rare's rank when it is the focus", function()
+			units = { focus = creature(NARG, "Narg el Capataz", 10, "rare") }
+			frame:Fire("PLAYER_FOCUS_CHANGED")
+			close = true
+			RunTimers()
+			local reached = told()
+			assert.are.equal("rare", reached[#reached].rank)
+			assert.are.equal(10, reached[#reached].radius)
+		end)
+	end)
+
 	it("keeps one record per creature and place, filling what a kept one lacks", function()
 		local list = {}
 		local record = { npc = 79, name = "Narg", rank = "rare", map = 1429, x = 0.5, y = 0.5 }
@@ -154,6 +220,10 @@ describe("Core/RecorderSightings.lua", function()
 		assert.is_false(newAgain)
 		assert.is_true(learnt)
 		assert.are.equal(10, entry.level)
+		local _, _, _, closer = Recorder.AddSeen(list,
+			{ npc = 79, rank = "rare", radius = 10, map = 1429, x = 0.5, y = 0.5 }, 10)
+		assert.is_true(closer)
+		assert.are.equal(10, entry.radius)
 		local _, _, far = Recorder.AddSeen(list, { npc = 79, rank = "rare", map = 1429, x = 0.6, y = 0.5 }, 10)
 		assert.is_true(far)
 	end)
