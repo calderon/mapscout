@@ -1273,6 +1273,19 @@ describe("Core/Contribute.lua", function()
 			assert.are.same({ "83:1" }, entry.quests)
 		end)
 
+		it("sends a record again when it learns whether the creature attacks on sight", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("kill", thug(0.5))
+			local _, entry = next(_G.MapScoutDB.contribution.kills)
+			entry.sent = true
+			local hostile = thug(0.5)
+			hostile.reaction = "hostile"
+			ns.Contribute.Keep("kill", hostile)
+			assert.is_nil(entry.sent)
+			assert.are.equal("hostile", entry.reaction)
+		end)
+
 		it("waits for the fight to end", function()
 			session(nil)
 			ns.Contribute.SetOn(true)
@@ -1303,11 +1316,13 @@ describe("Core/Contribute.lua", function()
 		it("sends a line of its own, counts it and shows it", function()
 			session(nil)
 			ns.Contribute.SetOn(true)
-			ns.Contribute.Keep("kill", thug(0.5, { "83:1", "1921:2" }))
+			local record = thug(0.5, { "83:1", "1921:2" })
+			record.reaction = "hostile"
+			ns.Contribute.Keep("kill", record)
 			local text, n, counts = ns.Contribute.Export.Collect()
 			assert.are.equal(1, n)
 			assert.are.equal(1, counts.kills)
-			assert.matches("\nkill\t116\tenUS\tDefias Thug\t8\t1921:2 83:1\t1455\t0.5\t0.5$", text)
+			assert.matches("\nkill\t116\tenUS\tDefias Thug\t8\t1921:2 83:1\t1455\t0.5\t0.5\thostile$", text)
 			local shown
 			for _, group in ipairs(ns.Contribute.View.Groups()) do
 				shown = group.group == "kills" and group or shown

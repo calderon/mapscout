@@ -324,8 +324,9 @@ function keep.kill(record)
 	local entry = timeless(record)
 	local _, found = Recorder.FindKill(kills, entry, PackCheck.YARDS.kills)
 	if found then
-		if Recorder.AddItemQuests(found, entry) then
-			found.sent = nil -- something new about it: not sent yet
+		local _, _, _, learnt = Recorder.AddKill(kills, entry, PackCheck.YARDS.kills)
+		if learnt then
+			found.sent = nil -- something new about it (quests, reaction): not sent yet
 		end
 		return nil
 	end

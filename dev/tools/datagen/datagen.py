@@ -75,10 +75,12 @@ def main(argv=None):
     parser.add_argument("--refresh", action="store_true", help="download the tables again")
     parser.add_argument("--pending", action="store_true",
                         help="also use manual/*.pending.csv (local tests only: never commit that output)")
+    parser.add_argument("--date", help="the build's date (YYYY-MM-DD), when wago.tools can't be reached: "
+                                       "the one in the packs' first line")
     args = parser.parse_args(argv)
 
     tables = Tables(args.build, CACHE, refresh=args.refresh)
-    date = build_date(PRODUCT, args.build)
+    date = args.date or build_date(PRODUCT, args.build)
     if date is None:
         sys.exit("Build %s is not a %s build on wago.tools" % (args.build, PRODUCT))
     maps = Maps(tables.rows("UiMap"), tables.rows("UiMapAssignment"))
@@ -187,7 +189,7 @@ def main(argv=None):
     creature_names, also = creatures.fixed_names(
         creatures.names(HARVEST), creatures.fixes(os.path.join(MANUAL, "creature_names.csv")))
     count = creatures.write_pack(os.path.join(OUT, "Creatures.lua"), args.build, date,
-                                 creatures.pack(found_areas, creature_names, also))
+                                 creatures.pack(found_areas, creature_names, also, creatures.reactions(HARVEST)))
     print("Creatures.lua: %d creatures" % count)
 
     found_areas, unknown = drops.areas(HARVEST, maps)

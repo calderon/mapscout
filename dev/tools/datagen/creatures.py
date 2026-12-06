@@ -14,6 +14,8 @@ new rows and, to a known one, the quests and names it lacked.
   quests      the kill objectives that name it, "quest:objective"
               space-separated ("7:1 83:2")
   uiMap, x, y where the player stood at the kill
+  reaction    hostile (attacks on sight) or neutral (only fights back), when
+              the game told it (empty for kills recorded before #302)
 
 creature_areas.csv: for each creature and map, the points closer than
 questitems.AREA_YARDS to each other (also through others) make a group; a
@@ -25,7 +27,9 @@ smaller group stays as points, one row each.
 
 The pack's Creatures.lua (#246): for each creature of creature_areas.csv, its
 names (in each language some kill was recorded in, the most common spelling),
-the quests that ask to kill it, and its areas (outlines) and single points.
+the quests that ask to kill it, its reaction (hostile when most of its kills
+with one say so, else neutral; none when no kill told it), and its areas
+(outlines) and single points.
 A typo in the game's own name is fixed by hand in manual/creature_names.csv
 (with its sources): the pack shows the fixed name and keeps the game's
 spelling as a search word ("also").
@@ -40,7 +44,8 @@ import questitems
 from geo import to_int
 from questitems import AREA_YARDS, MIN_POINTS, groups, outline
 
-KILLS = ["key", "npc", "locale", "name", "level", "quests", "uiMap", "x", "y"]
+KILLS = ["key", "npc", "locale", "name", "level", "quests", "uiMap", "x", "y", "reaction"]
+REACTIONS = ("hostile", "neutral")
 AREAS = ["npc", "uiMap", "kind", "quests", "points", "outline"]
 
 _num = questitems._num
@@ -76,7 +81,8 @@ def from_saved(saved):
             "key": str(key), "npc": int(d["npc"]), "locale": d.get("locale") or "", "name": d.get("name") or "",
             "level": int(d["level"]) if d.get("level") else "",
             "quests": _quests_text(str(q) for q in _list(d.get("quests"))),
-            "uiMap": int(d["map"]), "x": _num(d["x"]), "y": _num(d["y"])}
+            "uiMap": int(d["map"]), "x": _num(d["x"]), "y": _num(d["y"]),
+            "reaction": d.get("reaction") if d.get("reaction") in REACTIONS else ""}
     return out
 
 
@@ -103,7 +109,7 @@ def merge(old, new):
         return dict(new)
     row = dict(old)
     row["quests"] = _quests_text(_quests(old.get("quests")) + _quests(new.get("quests")))
-    for field in ("locale", "name", "level"):
+    for field in ("locale", "name", "level", "reaction"):
         if not row.get(field) and new.get(field):
             row[field] = new[field]
     return row
@@ -177,6 +183,18 @@ def names(folder):
             for npc, by_locale in counts.items()}
 
 
+def reactions(folder):
+    """{npc: "hostile" or "neutral"}: hostile when more of its kills with a
+    reaction say hostile than neutral, else neutral; creatures with none are
+    left out."""
+    counts = {}
+    for row in read(folder).values():
+        if row.get("reaction") in REACTIONS:
+            by = counts.setdefault(int(row["npc"]), {"hostile": 0, "neutral": 0})
+            by[row["reaction"]] += 1
+    return {npc: "hostile" if by["hostile"] > by["neutral"] else "neutral" for npc, by in counts.items()}
+
+
 def fixes(path):
     """{(npc, locale): (game's name, fixed name)} of manual/creature_names.csv;
     each row needs its sources."""
@@ -207,16 +225,18 @@ def fixed_names(creature_names, typos):
     return names, also
 
 
-def pack(area_rows, creature_names, also=None):
-    """{npc: {"names", "also", "quests", "areas", "points"}} for the pack, from
-    the rows of creature_areas.csv; creatures with no name are left out. also:
-    {npc: [other spellings that find it]}."""
+def pack(area_rows, creature_names, also=None, reaction=None):
+    """{npc: {"names", "also", "reaction", "quests", "areas", "points"}} for
+    the pack, from the rows of creature_areas.csv; creatures with no name are
+    left out. also: {npc: [other spellings that find it]}; reaction:
+    {npc: "hostile" or "neutral"} (reactions())."""
     out = {}
     for row in area_rows:
         npc = int(row["npc"])
         if not creature_names.get(npc):
             continue
         creature = out.setdefault(npc, {"names": creature_names[npc], "also": sorted((also or {}).get(npc, [])),
+                                        "reaction": (reaction or {}).get(npc),
                                         "quests": set(), "areas": [], "points": []})
         creature["quests"].update(_objective_key(q)[0] for q in _quests(row["quests"]))
         coords = []
@@ -244,6 +264,7 @@ def write_pack(path, version, date, creatures):
     out.append("\treturn {")
     out.append("\t\tbuild = %s," % lua.string(version))
     out.append("\t\t-- [npcID] = { names = { [locale] = name }, also = { the game's misspelt names, searchable },")
+    out.append("\t\t--   reaction = \"hostile\" or \"neutral\" (none: not known),")
     out.append("\t\t--   quests = { questID, ... },")
     out.append("\t\t--   areas = { { uiMapID, x1, y1, x2, y2, ... } } (outlines), points = { { uiMapID, x, y } } }")
     out.append("\t\t-- x, y 0-10000 on the map")
@@ -255,6 +276,8 @@ def write_pack(path, version, date, creatures):
             "%s = %s" % (locale, lua.string(name)) for locale, name in sorted(creature["names"].items())))
         if creature.get("also"):
             out.append("\t\t\t\talso = { %s }," % ", ".join(lua.string(n) for n in creature["also"]))
+        if creature.get("reaction"):
+            out.append("\t\t\t\treaction = %s," % lua.string(creature["reaction"]))
         if creature["quests"]:
             out.append("\t\t\t\tquests = %s," % lua.row(creature["quests"]))
         for field in ("areas", "points"):
