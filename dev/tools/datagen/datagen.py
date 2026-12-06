@@ -161,8 +161,11 @@ def main(argv=None):
     count = graveyards.write(os.path.join(OUT, "SpiritHealers.lua"), args.build, date, graveyards.points(HARVEST))
     print("SpiritHealers.lua: %d graveyards" % count)
 
-    count = meetingstones.write(os.path.join(OUT, "MeetingStones.lua"), args.build, date,
-                                meetingstones.points(HARVEST))
+    found_stones = meetingstones.points(HARVEST)
+    count = meetingstones.write(os.path.join(OUT, "MeetingStones.lua"), args.build, date, found_stones,
+                                meetingstones.activity_names(
+                                    {locale: tables.rows("GroupFinderActivity", locale) for locale in LOCALES},
+                                    found_stones))
     print("MeetingStones.lua: %d meeting stones" % count)
 
     found_areas, unknown = questitems.areas(HARVEST, maps)

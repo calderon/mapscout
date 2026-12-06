@@ -54,6 +54,19 @@ class MeetingStonesTest(unittest.TestCase):
         self.assertIn('[1436] = {\n\t\t\t\t{ "meetingstone", 4225, 7203, { 1981, 1982 } },\n\t\t\t},', text)
         self.assertIn('{ "meetingstone", 3800, 4700, {} },', text)
 
+    def test_names_the_activities_in_every_language(self):
+        found = meetingstones.points(self.dir.name)
+        names = meetingstones.activity_names({
+            "enUS": [{"ID": "1981", "FullName_lang": "Deadmines"}, {"ID": "5", "FullName_lang": "Other"}],
+            "esES": [{"ID": "1981", "FullName_lang": "Minas de la Muerte"}, {"ID": "1982", "FullName_lang": ""}],
+        }, found)
+        self.assertEqual(names, {1981: {"enUS": "Deadmines", "esES": "Minas de la Muerte"}})
+        path = os.path.join(self.dir.name, "MeetingStones.lua")
+        meetingstones.write(path, "1.60.1.71139", "2026-12-06", found, names)
+        with open(path, encoding="utf-8") as source:
+            text = source.read()
+        self.assertIn('[1981] = { enUS = "Deadmines", esES = "Minas de la Muerte" },', text)
+
     def test_imports_them_from_the_saved_variables(self):
         text = """MapScoutDB = { ["harvest"] = { ["objects"] = {
             ["meetingstone:1436:421:719"] = { ["service"] = "meetingstone", ["map"] = 1436, ["x"] = 0.4215,
