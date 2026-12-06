@@ -108,6 +108,8 @@ function Creatures.Entry(npc, creature, locale, wanted)
 		id = npc,
 		name = name,
 		subtitle = subtitle,
+		subtitleZones = true, -- the list names only the zones of part of its places (#376)
+		subtitlePrefix = rank and L[rank.text] or nil,
 		category = rank and rank.category or nil,
 		keywords = words,
 		icon = Creatures.ICON,

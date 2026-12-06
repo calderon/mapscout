@@ -34,14 +34,21 @@ Results.DEFAULT_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 Results.MAX_SOURCES = 5 -- source rows under a result
 Results.SOURCE_INDENT = 16
 Results.FOLD_SIZE = 14 -- the + / - of a result with many points
+Results.MAX_ZONES = 3 -- zones named in the subtitle of part of a split result (#376)
 Results.MIN_SUBTITLE = 24 -- less room than this for the subtitle: hidden
-Results.unfolded = {} -- item key -> true/false: its points are listed or not (until the text changes)
+Results.unfolded = {} -- unfold key -> true/false: its points are listed or not (until the text changes)
 
 -- Whether a group row's points are listed: as the player left it with this
 -- text, else folded, unless its entry asks to start unfolded (unfolded = true:
 -- the stops of the route the player follows, #327)
+-- A result split in two (#376: its places here and elsewhere) has an unfold
+-- key for each part, so each one unfolds by itself.
+local function unfoldKey(result)
+	return result.unfoldKey or result.item.key
+end
+
 function Results.IsUnfolded(result)
-	local state = Results.unfolded[result.item.key]
+	local state = Results.unfolded[unfoldKey(result)]
 	if state == nil then
 		return result.item.entry.unfolded == true
 	end
@@ -234,11 +241,61 @@ function Results.PointsOf(entry)
 	return list
 end
 
+-- A result at many places (spots, areas) split by the open map (#376): its
+-- places inside that map and the others, each as an entry of its own (a
+-- shallow copy, its own point the first of its places); nil when they are
+-- not on both sides. Named points (a route's stops) are never split. An
+-- item's sources (its vendors, what it drops from) are split the same way: a
+-- source here when its point or one of its areas is (one with no place, a
+-- container from the bags, goes with the others).
+function Results.SplitByMap(entry, mapID)
+	local field = entry.spots and "spots" or (entry.areas and "areas") or nil
+	if not (field and mapID) or entry.points or entry.isMap then
+		return nil
+	end
+	local here, others = {}, {}
+	for _, list in ipairs(entry[field]) do
+		table.insert(list.mapID and ns.IsMapInside(list.mapID, mapID) and here or others, list)
+	end
+	if #here == 0 or #others == 0 then
+		return nil
+	end
+	local sourcesHere, sourcesOthers = {}, {}
+	for _, source in ipairs(type(entry.sources) == "table" and entry.sources or {}) do
+		local inside = source.mapID ~= nil and ns.IsMapInside(source.mapID, mapID)
+		for _, area in ipairs(source.areas or {}) do
+			inside = inside or (area.mapID ~= nil and ns.IsMapInside(area.mapID, mapID))
+		end
+		table.insert(inside and sourcesHere or sourcesOthers, source)
+	end
+	local function part(lists, sources)
+		local copy = {}
+		for key, value in pairs(entry) do
+			copy[key] = value
+		end
+		copy[field] = lists
+		if entry.sources then
+			copy.sources = sources
+		end
+		if entry.subtitleZones then -- its subtitle is the zones of its places: only this part's
+			local zones = ns.ZonesText(ns.ZonesOf(lists), Results.MAX_ZONES)
+			local prefix = entry.subtitlePrefix
+			copy.subtitle = prefix and zones and (prefix .. " · " .. zones) or prefix or zones
+		end
+		local first = Results.PointsOf({ [field] = { lists[1] } })[1]
+		copy.mapID, copy.x, copy.y = lists[1].mapID, first and first.x or entry.x, first and first.y or entry.y
+		return copy
+	end
+	return part(here, sourcesHere), part(others, sourcesOthers)
+end
+
 -- The rows of an unfolded result's points, the nearest first (those whose
 -- distance can't be known last, in their order); named points keep the order
 -- they came in (a route's stops). Each one is a place of its own (click,
 -- preview, menu), its parent the result (what the history keeps).
-function Results.AddPoints(lines, result, groupLine)
+-- zoneMapID: the map its header names; a point inside it says its
+-- coordinates instead of repeating that name (#376).
+function Results.AddPoints(lines, result, groupLine, zoneMapID)
 	local entry, list = result.item.entry, {}
 	for i, point in ipairs(Results.PointsOf(entry)) do
 		list[i] = { point = point, order = i, yards = ns.DistanceToPlayer(point.mapID, point.x, point.y) }
@@ -258,8 +315,12 @@ function Results.AddPoints(lines, result, groupLine)
 	for _, each in ipairs(list) do
 		local point = each.point
 		local place = ns.MapPlace(point.mapID)
+		local where = place and place.name
+		if zoneMapID and ns.IsMapInside(point.mapID, zoneMapID) and point.x and point.y then
+			where = L.PREVIEW_COORDS:format(point.x * 100, point.y * 100) -- the header already names the map
+		end
 		local placeEntry = { id = point.id, name = point.name or entry.name, mapID = point.mapID, x = point.x, y = point.y,
-			icon = point.icon or entry.spotIcon or entry.icon, subtitle = point.subtitle or (place and place.name) }
+			icon = point.icon or entry.spotIcon or entry.icon, subtitle = point.subtitle or where }
 		local item = { provider = result.item.provider, category = result.item.category, key = result.item.key,
 			entry = placeEntry }
 		lines[#lines + 1] = {
@@ -298,12 +359,42 @@ function Results.Build(results, query, stats)
 		lines[#lines + 1] = { kind = "hint", text = widenedNote(stats.widened) }
 	end
 
-	local openPlace = ns.MapPlace(ns.Map.GetMapID())
-	local zone, groups, order = {}, {}, {}
+	local openMapID = ns.Map.GetMapID()
+	local openPlace = ns.MapPlace(openMapID)
+	local zone, groups, order, headerMaps = {}, {}, {}, {}
 	local hereMap, hereX, hereY = ns.PlayerMapPosition()
+	-- A result here at many places that are also in other zones (#376): its
+	-- places here under this map, the rest elsewhere, as two results
+	local list = {}
 	for _, result in ipairs(results) do
+		local here, others = nil, nil
+		if result.inZone then
+			here, others = Results.SplitByMap(result.item.entry, openMapID)
+		end
+		if here then
+			local function part(entry, inZone, suffix)
+				local item = {}
+				for key, value in pairs(result.item) do
+					item[key] = value
+				end
+				item.entry = entry
+				local copy = {}
+				for key, value in pairs(result) do
+					copy[key] = value
+				end
+				copy.item, copy.inZone, copy.unfoldKey = item, inZone, result.item.key .. suffix
+				return copy
+			end
+			list[#list + 1] = part(here, true, "@here")
+			list[#list + 1] = part(others, false, "@others")
+		else
+			list[#list + 1] = result
+		end
+	end
+	for _, result in ipairs(list) do
 		if result.inZone then
 			zone[#zone + 1] = result
+			headerMaps[result] = openMapID
 		else
 			local place = ns.MapPlace(Results.GroupMap(result.item.entry, hereMap, hereX, hereY))
 			local key
@@ -315,6 +406,7 @@ function Results.Build(results, query, stats)
 				key = parent and parent.name or place.name
 			else
 				key = (place.continentName or "?") .. " › " .. place.zoneName
+				headerMaps[result] = place.zoneID
 			end
 			if not groups[key] then
 				groups[key] = {}
@@ -331,8 +423,9 @@ function Results.Build(results, query, stats)
 			-- Many points: a group row, without distance, that unfolds them
 			line.group = true
 			lines[#lines + 1] = line
+			line.zoneMapID = headerMaps[result] -- to unfold it later (Results.ToggleGroup)
 			if Results.IsUnfolded(result) then
-				Results.AddPoints(lines, result, line)
+				Results.AddPoints(lines, result, line, line.zoneMapID)
 			end
 			return
 		end
@@ -1104,7 +1197,7 @@ function Results.ToggleGroup(line)
 	if not at then
 		return
 	end
-	local key = line.result.item.key
+	local key = unfoldKey(line.result)
 	if Results.IsUnfolded(line.result) then
 		Results.unfolded[key] = false
 		while lines[at + 1] and lines[at + 1].groupLine == line do
@@ -1113,7 +1206,7 @@ function Results.ToggleGroup(line)
 	else
 		Results.unfolded[key] = true
 		local added = {}
-		Results.AddPoints(added, line.result, line)
+		Results.AddPoints(added, line.result, line, line.zoneMapID)
 		for i, each in ipairs(added) do
 			table.insert(lines, at + i, each)
 		end

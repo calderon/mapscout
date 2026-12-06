@@ -191,6 +191,37 @@ function ns.MapPlace(mapID)
 	return place
 end
 
+-- The names of the zones of some places ({ mapID, ... } each: areas, spots),
+-- once each, in their order
+function ns.ZonesOf(list)
+	local zones, seen = {}, {}
+	for _, each in ipairs(list or {}) do
+		local place = ns.MapPlace(each.mapID)
+		local zone = place and place.name
+		if zone and not seen[zone] then
+			seen[zone] = true
+			zones[#zones + 1] = zone
+		end
+	end
+	return zones
+end
+
+-- Zones for a subtitle: the first max, then "... and N more"; nil for none
+function ns.ZonesText(zones, max)
+	if #zones == 0 then
+		return nil
+	end
+	local shown = {}
+	for i = 1, math.min(#zones, max) do
+		shown[i] = zones[i]
+	end
+	local text = table.concat(shown, ", ")
+	if #zones > max then
+		text = text .. " " .. ns.L.RESULTS_MORE_SOURCES:format(#zones - max)
+	end
+	return text
+end
+
 -- Is this map the other one, or inside it (a city in its zone, a zone in its continent)?
 function ns.IsMapInside(mapID, outerID)
 	if not (mapID and outerID) then
