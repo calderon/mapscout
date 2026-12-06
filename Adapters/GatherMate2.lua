@@ -1,4 +1,4 @@
--- MapScout adapter: mining veins and herbs from GatherMate2.
+-- MapScout adapter: mining veins, herbs and treasure chests from GatherMate2.
 -- A stopgap until our own data (harvested in the game, #252) covers the
 -- world: the nodes GatherMate2 has (imported from its data addon or gathered
 -- by the player), read at runtime through its own functions (nothing copied,
@@ -7,8 +7,10 @@
 -- One result per kind of node and map, with all its points.
 -- Where our pack has a kind of node on a map, GatherMate2's are left out there.
 -- Without GatherMate2 it does nothing. Built in small steps while Gathering is
--- on; built again (a little later) when GatherMate2 adds, removes or imports
--- nodes.
+-- on, only for its categories that are on; built again (a little later) when
+-- GatherMate2 adds, removes or imports nodes, or a category is turned on or
+-- off. Treasure chests are the ones GatherMate2 noted when the player opened
+-- them: its data addon has none for Forever.
 
 local _, ns = ...
 local L = ns.L
@@ -23,7 +25,8 @@ ns.GatherMateAdapter = Adapter
 
 Adapter.STEP = 4 -- most maps read per frame
 Adapter.REBUILD_DELAY = 3 -- seconds after GatherMate2 changes, to join many changes in one build
-Adapter.TYPES = { { kind = "ore", db = "Mining" }, { kind = "herb", db = "Herb Gathering" } }
+Adapter.TYPES = { { kind = "ore", db = "Mining" }, { kind = "herb", db = "Herb Gathering" },
+	{ kind = "treasure", db = "Treasure" } }
 Adapter.MESSAGES = { "GatherMate2NodeAdded", "GatherMate2NodeDeleted", "GatherMate2Cleanup", "GatherMateData2Import",
 	"GatherMate2DataImport" }
 
@@ -179,7 +182,8 @@ function Adapter.Build()
 	local data = ns.Packs.Get("gathering")
 	local jobs = {}
 	for _, kind in ipairs(Adapter.TYPES) do
-		for _, mapID in ipairs(Adapter.Maps(gm, kind.db)) do
+		local maps = ns.Registry.IsCategoryEnabled("gathering", kind.kind) and Adapter.Maps(gm, kind.db) or {}
+		for _, mapID in ipairs(maps) do
 			if not Own.Covers(data, kind.kind, mapID) then
 				jobs[#jobs + 1] = { kind = kind.kind, db = kind.db, mapID = mapID }
 			end
@@ -223,10 +227,12 @@ local function listen(on)
 	end
 end
 
--- Gathering turned on or off: build, or let go of what was built
+-- Gathering or one of its categories turned on or off (all of them back to
+-- their defaults: no id): build, or let go of what was built
 local pending = false
 ns.Registry.Listen(function(what, id)
-	if what == "toggled" and id == "gathering" and not pending then
+	if (what == "toggled" or what == "categories") and (id == "gathering" or (what == "categories" and id == nil))
+		and not pending then
 		pending = true
 		C_Timer.After(0, function()
 			pending = false
