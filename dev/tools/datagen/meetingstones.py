@@ -8,6 +8,8 @@ finder activities it opened (GroupFinderActivity IDs, space-separated).
 
 Clicks of one stone are joined: on the same map and within NEAR of each
 other. A stone's point is their average, and its activities all of theirs.
+Each activity is named from the client's GroupFinderActivity table (its full
+name, in every language of MapScout): the dungeon the stone serves.
 """
 
 import math
@@ -42,14 +44,29 @@ def points(folder):
     return sorted(out)
 
 
-def write(path, version, date, found):
+def activity_names(rows_by_locale, found):
+    """{activity: {locale: name}} of the stones' activities, from the
+    GroupFinderActivity rows of each language."""
+    wanted = {a for stone in found for a in stone[3]}
+    out = {}
+    for locale, rows in rows_by_locale.items():
+        for row in rows:
+            activity = int(row["ID"])
+            if activity in wanted and row.get("FullName_lang"):
+                out.setdefault(activity, {})[locale] = row["FullName_lang"]
+    return out
+
+
+def write(path, version, date, found, names=None):
     """Writes MeetingStones.lua; returns how many stones."""
+    names = names or {}
     rows = {}
     for ui_map, x, y, activities, _ in found:
         rows.setdefault(ui_map, []).append((to_int(x), to_int(y), activities))
     out = [lua.header("meeting stones", version, date, [
         "harvest/objects.csv (meeting stones clicked, with the group finder activities they opened): "
         "recorded in the game with the harvest mode",
+        "GroupFinderActivity (the activities' names)",
     ])]
     out.append("local _, pack = ...\n")
     out.append("-- Built only when MapScout asks for it (see Pack.lua)")
@@ -65,6 +82,12 @@ def write(path, version, date, found):
             listed = "{ %s }" % ", ".join(str(a) for a in activities) if activities else "{}"
             out.append("\t\t\t\t{ %s, %d, %d, %s }," % (lua.string(SERVICE), x, y, listed))
         out.append("\t\t\t},")
+    out.append("\t\t},")
+    out.append("\t\t-- [activity] = { [locale] = name }: the dungeon an activity is for")
+    out.append("\t\tactivities = {")
+    for activity in sorted(names):
+        listed = ", ".join("%s = %s" % (locale, lua.string(names[activity][locale])) for locale in sorted(names[activity]))
+        out.append("\t\t\t[%d] = { %s }," % (activity, listed))
     out.append("\t\t},")
     out.append("\t}")
     out.append("end")

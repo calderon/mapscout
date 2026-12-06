@@ -50,6 +50,7 @@ Providers/Transport.lua
 Providers/Services.lua
 Providers/Trainers.lua
 Providers/SpiritHealers.lua
+Providers/MeetingStones.lua
 Providers/Gathering.lua
 Providers/Creatures.lua
 Providers/Items.lua
@@ -59,6 +60,7 @@ Adapters/QuestieDBServices.lua
 Adapters/QuestieDBVendors.lua
 Adapters/QuestieDBCreatures.lua
 Adapters/QuestieDBSpiritHealers.lua
+Adapters/QuestieDBMeetingStones.lua
 Adapters/GatherMate2.lua
 UI/Map.lua
 UI/SearchBar.lua
