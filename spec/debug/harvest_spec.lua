@@ -160,6 +160,15 @@ describe("Debug/Harvest.lua", function()
 		assert.are.equal(1455, object.map)
 	end)
 
+	it("records meeting stones as objects, with their group finder activities", function()
+		SlashCmdList.MAPSCOUT("harvest on")
+		frame:Fire("LFG_LIST_SHOW_SEARCH", { 1981 }, true)
+		local key, object = next(ns.db.harvest.objects)
+		assert.are.equal("meetingstone", object.service)
+		assert.are.same({ 1981 }, object.activities)
+		assert.are.equal("meetingstone:", key:sub(1, 13))
+	end)
+
 	-- the last entrance recorded for an instance (one record per entry)
 	local function entrance(id)
 		local found

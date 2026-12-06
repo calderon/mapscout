@@ -114,6 +114,36 @@ describe("Core/Recorder.lua", function()
 		assert.are.equal(1, #heard)
 	end)
 
+	it("tells a meeting stone clicked, with the group finder activities it opens", function()
+		Recorder.Start("A", listener("A"))
+		npc.guid = nil
+		frame:Fire("LFG_LIST_SHOW_SEARCH", { 1982, 1981 }, true)
+		assert.are.equal("object", heard[1].kind)
+		local r = heard[1].record
+		assert.are.same({ "meetingstone", nil, { 1981, 1982 }, 1455, 0.3561, 0.6043 },
+			{ r.service, r.id, r.activities, r.map, r.x, r.y })
+	end)
+
+	it("doesn't tell a meeting stone when the tooltip shows something else", function()
+		Recorder.Start("A", listener("A"))
+		local line = { text = "Roca de encuentro" }
+		function line:GetText() return self.text end
+		_G.GameTooltipTextLeft1 = line
+		GameTooltip:Show()
+		frame:Fire("LFG_LIST_SHOW_SEARCH", { 1981 }, true)
+		assert.are.equal(1, #heard) -- its name, in Spanish: kept
+		line.text = "Meeting Stone"
+		frame:Fire("LFG_LIST_SHOW_SEARCH", { 1981 }, true)
+		assert.are.equal(2, #heard)
+		line.text = "Buzón"
+		frame:Fire("LFG_LIST_SHOW_SEARCH", { 1981 }, true)
+		assert.are.equal(2, #heard)
+		GameTooltip:Hide() -- no tooltip: the event alone tells
+		frame:Fire("LFG_LIST_SHOW_SEARCH", { 1981 }, true)
+		assert.are.equal(3, #heard)
+		_G.GameTooltipTextLeft1 = nil
+	end)
+
 	it("tells nothing when the game gives no position", function()
 		Recorder.Start("A", listener("A"))
 		position = { map = nil }

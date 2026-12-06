@@ -28,7 +28,7 @@ FILES = {
     "entrances": ["key", "instance", "name", "kind", "uiMap", "x", "y", "at", "wing"],
     "npcs": ["npc", "locale", "name", "faction", "title", "services", "skill", "uiMap", "x", "y", "gossip", "at",
              "seen"],
-    "objects": ["key", "service", "object", "uiMap", "x", "y", "at"],
+    "objects": ["key", "service", "object", "uiMap", "x", "y", "at", "activities"],
     "directions": ["key", "locale", "asked", "name", "poi", "texture", "guard", "uiMap", "x", "y", "at"],
     "graveyards": ["key", "how", "npc", "uiMap", "x", "y", "continent", "cx", "cy", "died", "at"],
 }
@@ -63,7 +63,8 @@ def rows_from_saved(text):
     for key, o in (data.get("objects") or {}).items():
         out["objects"][key] = {
             "key": key, "service": o.get("service", ""), "object": o.get("objectID") or "",
-            "uiMap": o["map"], "x": o["x"], "y": o["y"], "at": o.get("at", 0)}
+            "uiMap": o["map"], "x": o["x"], "y": o["y"], "at": o.get("at", 0),
+            "activities": " ".join(str(a) for a in _values(o.get("activities")))}
     for key, d in (data.get("directions") or {}).items():
         out["directions"][key] = {
             "key": key, "locale": d.get("locale") or "esES", "asked": d.get("asked", ""), "name": d.get("name", ""), "poi": d.get("poi") or "", "texture": d.get("texture", ""),
@@ -74,6 +75,13 @@ def rows_from_saved(text):
             "continent": g.get("continent") or "", "cx": g.get("cx", ""), "cy": g.get("cy", ""),
             "died": g.get("died") or "", "at": g.get("at", 0)}
     return out
+
+
+def _values(value):
+    """The values of a saved list (read as a list or a dict), in order."""
+    if isinstance(value, dict):
+        return [value[k] for k in sorted(value)]
+    return list(value or [])
 
 
 def _spot(value):

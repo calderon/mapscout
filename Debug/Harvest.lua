@@ -65,6 +65,7 @@ end
 function keep.object(object)
 	store().objects[Recorder.PlaceKey(object.service, object.map, object.x, object.y)] = {
 		service = object.service, objectID = object.id, map = object.map, x = object.x, y = object.y, at = object.at,
+		activities = object.activities, -- a meeting stone's group finder activities
 	}
 end
 
