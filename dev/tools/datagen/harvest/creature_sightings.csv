@@ -1,2 +1,2 @@
-key,npc,locale,name,level,rank,reaction,uiMap,x,y
-79:1429:413:794,79,esES,Narg el Capataz,10,rare,hostile,1429,0.4131,0.7943
+key,npc,locale,name,level,rank,reaction,uiMap,x,y,radius
+79:1429:413:794,79,esES,Narg el Capataz,10,rare,hostile,1429,0.4131,0.7943,

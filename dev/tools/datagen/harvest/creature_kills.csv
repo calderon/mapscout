@@ -7,6 +7,8 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 6:1429:488:362,6,esES,Alimaña kóbold,2,7:1,1429,0.488,0.3629,
 6:1429:492:360,6,esES,Alimaña kóbold,2,7:1,1429,0.492,0.3603,
 6:1429:495:358,6,esES,Alimaña kóbold,1,7:1,1429,0.4958,0.358,
+30:1429:398:773,30,esES,Araña del bosque,5,,1429,0.3982,0.7733,hostile
+30:1429:436:703,30,esES,Araña del bosque,5,,1429,0.436,0.7032,hostile
 36:1436:337:470,36,esES,Gólem de la cosecha,12,,1436,0.3371,0.4709,
 36:1436:342:460,36,esES,Gólem de la cosecha,11,,1436,0.3427,0.4602,
 36:1436:346:456,36,esES,Gólem de la cosecha,12,,1436,0.3468,0.4568,
@@ -35,7 +37,15 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 38:1429:548:485,38,esES,Matona Defias,3,,1429,0.5481,0.4859,
 38:1429:550:490,38,esES,Matón Defias,3,,1429,0.5502,0.4908,
 38:1429:568:487,38,esES,Matona Defias,3,,1429,0.5683,0.4871,hostile
+40:1429:403:782,40,esES,Minero klbold,7,,1429,0.4034,0.7827,hostile
+40:1429:406:812,40,esES,Minero klbold,6,,1429,0.4066,0.8129,hostile
+40:1429:409:806,40,esES,Minero klbold,6,,1429,0.4095,0.8065,hostile
+40:1429:415:800,40,esES,Minero klbold,6,,1429,0.4156,0.8003,hostile
+40:1429:599:492,40,esES,Minero klbold,6,,1429,0.5999,0.4922,hostile
+40:1429:605:507,40,esES,Minero klbold,6,,1429,0.6056,0.5077,hostile
+40:1429:611:498,40,esES,Minero klbold,7,,1429,0.6115,0.4984,hostile
 40:1429:611:512,40,esES,Minero klbold,7,,1429,0.6116,0.5125,
+40:1429:614:504,40,esES,Minero klbold,6,,1429,0.6141,0.5048,hostile
 40:1429:617:537,40,esES,Minero klbold,6,,1429,0.617,0.5379,
 40:1429:620:543,40,esES,Minero klbold,7,,1429,0.6202,0.5434,
 40:1429:625:566,40,esES,Minero klbold,7,,1429,0.6258,0.5662,
@@ -49,8 +59,8 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 40:1429:648:589,40,esES,Minero klbold,7,,1429,0.648,0.5891,
 40:1429:649:579,40,esES,Minero klbold,6,,1429,0.6492,0.5793,
 43:1429:599:491,43,esES,Araña minera,7,,1429,0.5999,0.4911,
-43:1429:603:473,43,esES,Araña minera,7,,1429,0.6039,0.473,
-43:1429:612:472,43,esES,Araña minera,7,,1429,0.6124,0.4726,
+43:1429:603:473,43,esES,Araña minera,7,,1429,0.6039,0.473,hostile
+43:1429:612:472,43,esES,Araña minera,7,,1429,0.6124,0.4726,hostile
 46:1429:764:591,46,esES,Batidor múrloc,9,,1429,0.7648,0.5916,
 46:1429:769:590,46,esES,Batidor múrloc,9,,1429,0.769,0.5905,
 46:1429:775:590,46,esES,Batidor múrloc,9,,1429,0.775,0.59,
@@ -112,9 +122,23 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 97:1429:254:884,97,esES,Jabato Zarparrío,8,,1429,0.2548,0.8844,
 97:1429:274:866,97,esES,Jabato Zarparrío,9,,1429,0.2743,0.866,
 97:1429:283:880,97,esES,Jabato Zarparrío,8,,1429,0.2838,0.8802,
+97:1429:316:881,97,esES,Jabato Zarparrío,8,,1429,0.316,0.8812,hostile
 97:1429:682:456,97,esES,Jabato Zarparrío,8,,1429,0.6826,0.4563,
 97:1429:691:462,97,esES,Jabato Zarparrío,9,,1429,0.6916,0.4622,
 103:1429:568:487,103,esES,Garrick Piesuaves,5,,1429,0.5683,0.4871,hostile
+113:1429:320:869,113,esES,Jabalí colmillopétreo,6,,1429,0.3206,0.8692,neutral
+113:1429:321:857,113,esES,Jabalí colmillopétreo,5,,1429,0.3212,0.8575,neutral
+113:1429:337:889,113,esES,Jabalí colmillopétreo,6,,1429,0.3372,0.8893,neutral
+113:1429:341:885,113,esES,Jabalí colmillopétreo,6,,1429,0.341,0.8858,neutral
+113:1429:368:903,113,esES,Jabalí colmillopétreo,5,,1429,0.3686,0.9037,neutral
+113:1429:375:901,113,esES,Jabalí colmillopétreo,5,,1429,0.3756,0.9014,neutral
+113:1429:384:757,113,esES,Jabalí colmillopétreo,5,,1429,0.3843,0.7577,neutral
+113:1429:387:907,113,esES,Jabalí colmillopétreo,5,,1429,0.3876,0.9075,neutral
+113:1429:401:915,113,esES,Jabalí colmillopétreo,6,,1429,0.4016,0.9158,neutral
+113:1429:405:774,113,esES,Jabalí colmillopétreo,6,,1429,0.4056,0.7742,neutral
+113:1429:407:919,113,esES,Jabalí colmillopétreo,6,,1429,0.407,0.9197,neutral
+113:1429:412:851,113,esES,Jabalí colmillopétreo,6,,1429,0.4123,0.8518,neutral
+113:1429:423:762,113,esES,Jabalí colmillopétreo,5,,1429,0.4239,0.7627,neutral
 114:1436:357:504,114,esES,Vigilante de la cosecha,14,9:1,1436,0.357,0.5046,
 114:1436:364:498,114,esES,Vigilante de la cosecha,14,9:1,1436,0.3647,0.4982,
 114:1436:372:515,114,esES,Vigilante de la cosecha,15,9:1,1436,0.3729,0.5153,
@@ -151,6 +175,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 114:1436:527:224,114,esES,Vigilante de la cosecha,14,9:1,1436,0.5275,0.2248,
 116:1429:317:664,116,esES,Bandida Defias,8,,1429,0.3171,0.664,
 116:1429:453:749,116,esES,Bandido Defias,9,,1429,0.4539,0.749,
+116:1429:460:760,116,esES,Bandido Defias,8,,1429,0.4605,0.76,hostile
 116:1429:473:740,116,esES,Bandido Defias,8,,1429,0.4739,0.7409,
 117:1436:431:158,117,esES,Gnoll Zarparrío,12,,1436,0.4319,0.1581,
 117:1436:432:166,117,esES,Gnoll Zarparrío,11,,1436,0.4322,0.1667,
@@ -255,6 +280,8 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 299:1429:482:374,299,esES,Lobo joven,1,,1429,0.482,0.3749,
 299:1429:488:378,299,esES,Lobo joven,1,,1429,0.4887,0.3788,
 299:1429:492:374,299,esES,Lobo joven,1,,1429,0.4926,0.374,
+327:1429:414:781,327,esES,Dentdoro,8,,1429,0.4147,0.7815,hostile
+442:1433:133:671,442,esES,Tarántula,16,,1433,0.1337,0.6719,hostile
 448:1429:272:862,448,esES,Hogger,11,,1429,0.2723,0.8626,
 454:1436:436:326,454,esES,Dentosangre joven,12,,1436,0.4369,0.3265,
 454:1436:442:316,454,esES,Dentosangre joven,12,,1436,0.4427,0.3167,
@@ -293,7 +320,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 456:1436:472:93,456,esES,Oráculo menor múrloc,14,,1436,0.4729,0.093,
 458:1436:294:334,458,esES,Cazador múrloc,16,,1436,0.2942,0.3341,
 458:1436:302:281,458,esES,Cazador múrloc,16,,1436,0.3028,0.2813,
-471:1429:613:473,471,esES,Madre Colmillo,7,,1429,0.6132,0.4731,
+471:1429:613:473,471,esES,Madre Colmillo,7,,1429,0.6132,0.4731,hostile
 473:1429:710:806,473,esES,Morgan el Coleccionista,10,,1429,0.7109,0.8065,
 474:1429:724:550,474,esES,Zahorí bribón Defias,10,91724:1,1429,0.7246,0.5509,
 474:1429:725:567,474,esES,Zahorí bribón Defias,10,91724:1,1429,0.7251,0.5672,
@@ -309,8 +336,14 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 474:1429:775:512,474,esES,Zahorí bribón Defias,9,91724:1,1429,0.7758,0.5125,
 475:1429:364:808,475,esES,Tunelador kóbold,6,,1429,0.3642,0.8081,
 475:1429:376:790,475,esES,Tunelador kóbold,6,,1429,0.3768,0.7902,
+475:1429:396:828,475,esES,Tunelador kóbold,5,,1429,0.3967,0.8284,hostile
+475:1429:397:823,475,esES,Tunelador kóbold,6,,1429,0.3977,0.8238,hostile
+475:1429:403:824,475,esES,Tunelador kóbold,5,,1429,0.4033,0.8246,hostile
 475:1429:405:804,475,esES,Tunelador kóbold,5,,1429,0.4055,0.8043,
+475:1429:405:820,475,esES,Tunelador kóbold,5,,1429,0.4056,0.8205,hostile
+475:1429:406:812,475,esES,Tunelador kóbold,6,,1429,0.4066,0.8129,hostile
 475:1429:407:792,475,esES,Tunelador kóbold,5,,1429,0.4078,0.7925,
+475:1429:412:792,475,esES,Tunelador kóbold,6,,1429,0.4129,0.7927,hostile
 475:1429:418:798,475,esES,Tunelador kóbold,6,,1429,0.4184,0.7984,
 476:1429:625:566,476,esES,Geomántico kóbold,7,91723:1,1429,0.6258,0.5662,
 476:1429:645:555,476,esES,Geomántico kóbold,8,91723:1,1429,0.645,0.5555,
@@ -398,6 +431,9 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 515:1436:471:89,515,esES,Asaltante múrloc,12,,1436,0.4717,0.0892,
 515:1436:537:105,515,esES,Asaltante múrloc,11,,1436,0.537,0.1051,
 515:1436:538:117,515,esES,Asaltante múrloc,11,,1436,0.5383,0.1173,
+524:1429:429:768,524,esES,Jabalí Ocultorroca,8,,1429,0.4298,0.7684,neutral
+524:1429:432:804,524,esES,Jabalí Ocultorroca,7,,1429,0.4322,0.8045,neutral
+524:1429:436:807,524,esES,Jabalí Ocultorroca,7,,1429,0.4369,0.8073,neutral
 525:1429:240:769,525,esES,Lobo sarnoso,6,,1429,0.2407,0.7695,
 525:1429:318:675,525,esES,Lobo sarnoso,6,,1429,0.3188,0.6753,
 525:1429:376:648,525,esES,Lobo sarnoso,5,,1429,0.376,0.6484,
@@ -406,6 +442,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 525:1429:457:581,525,esES,Lobo sarnoso,6,,1429,0.4579,0.581,hostile
 525:1429:510:714,525,esES,Lobo sarnoso,5,,1429,0.5107,0.7142,
 525:1429:517:635,525,esES,Lobo sarnoso,5,,1429,0.5172,0.6356,
+547:1433:262:678,547,esES,Gran dentosangre,16,,1433,0.2628,0.6787,neutral
 550:1436:353:433,550,esES,Mensajero Defias,14,,1436,0.3537,0.4335,
 589:1436:288:495,589,esES,Saqueador Defias,15,13:1,1436,0.2882,0.4958,
 589:1436:297:464,589,esES,Saqueador Defias,14,13:1,1436,0.2972,0.4645,
@@ -451,8 +488,15 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 732:1429:799:567,732,esES,Rondador múrloc,9,,1429,0.7997,0.5677,
 732:1429:800:543,732,esES,Rondador múrloc,10,,1429,0.8004,0.5431,
 735:1429:509:620,735,esES,Correcorrientes múrloc,6,99128:2,1429,0.5096,0.62,
+735:1429:573:643,735,esES,Correcorrientes múrloc,7,99128:2,1429,0.5732,0.6435,hostile
+735:1429:577:660,735,esES,Correcorrientes múrloc,7,99128:2,1429,0.5777,0.6604,hostile
+735:1429:583:657,735,esES,Correcorrientes múrloc,6,99128:2,1429,0.5832,0.6571,hostile
+822:1429:433:808,822,esES,Oso del bosque joven,9,,1429,0.4331,0.8088,hostile
 822:1429:435:792,822,esES,Oso del bosque joven,9,,1429,0.4352,0.7925,
+822:1429:440:795,822,esES,Oso del bosque joven,8,,1429,0.4409,0.7956,hostile
+822:1429:442:790,822,esES,Oso del bosque joven,9,,1429,0.4424,0.7909,hostile
 822:1429:453:754,822,esES,Oso del bosque joven,9,,1429,0.4538,0.7548,
+822:1429:475:772,822,esES,Oso del bosque joven,9,,1429,0.4752,0.7723,hostile
 822:1429:540:736,822,esES,Oso del bosque joven,8,,1429,0.5404,0.7365,
 822:1429:644:662,822,esES,Oso del bosque joven,8,,1429,0.6445,0.6621,
 824:1415:411:791,824,esES,Cavador Defias,15,,1415,0.4114,0.7917,
@@ -540,5 +584,9 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 6250:1436:313:276,6250,esES,Reptador,12,,1436,0.3131,0.2764,
 248362:1429:490:284,248362,esES,Buscabrillantes Narf,3,,1429,0.4903,0.2848,
 248362:1429:491:278,248362,esES,Buscabrillantes Narf,3,,1429,0.491,0.2786,
+248463:1429:415:800,248463,esES,Estruendor,6,,1429,0.4156,0.8003,hostile
+248463:1429:606:496,248463,esES,Estruendor,7,,1429,0.6064,0.4965,hostile
 248463:1429:613:489,248463,esES,Estruendor,7,,1429,0.6135,0.4898,
+248464:1429:415:800,248464,esES,Nimsy,6,,1429,0.4156,0.8003,hostile
+248474:1429:606:496,248474,esES,Geoescultora Yip,7,,1429,0.6064,0.4965,hostile
 248474:1429:614:487,248474,esES,Geoescultora Yip,7,,1429,0.6145,0.4876,

@@ -80,6 +80,8 @@ def from_saved(saved):
     """{quest: row} of the quests in the harvest's SavedVariables table."""
     out = {}
     for quest_id, q in (saved or {}).items():
+        if not isinstance(q, dict):
+            continue  # a gap: quests with small IDs make the table look like a list to the reader
         row = {"quest": int(quest_id)}
         for field in SCALARS:
             value = q.get(field)

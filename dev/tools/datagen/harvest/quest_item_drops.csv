@@ -196,6 +196,14 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 247839:npc:257:1429:487:338,247839,esES,Libro robado,91743,npc,257,Trabajador kóbold,1429,0.4872,0.3386
 247884:item:247883,247884,esES,Residuo luminoso,91753,item,247883,,,,
 247886:npc:248362:1429:490:285,247886,esES,"Saco de libros con ""imágenes""",91752,npc,248362,Buscabrillantes Narf,1429,0.4906,0.2852
+248001:npc:40:1429:403:782,248001,esES,Libro perdido,91775,npc,40,Minero klbold,1429,0.4034,0.7827
+248001:npc:40:1429:406:812,248001,esES,Libro perdido,91775,npc,40,Minero klbold,1429,0.4066,0.8129
+248001:npc:475:1429:403:824,248001,esES,Libro perdido,91775,npc,475,Tunelador kóbold,1429,0.4033,0.8246
+248001:npc:475:1429:406:813,248001,esES,Libro perdido,91775,npc,475,Tunelador kóbold,1429,0.4062,0.8139
+248001:npc:475:1429:412:792,248001,esES,Libro perdido,91775,npc,475,Tunelador kóbold,1429,0.4129,0.7927
+248002:npc:248464:1429:415:800,248002,esES,Álbum de fotos: diversión con elementales,91775,npc,248464,Nimsy,1429,0.4156,0.8003
+248003:npc:248474:1429:606:496,248003,esES,Geomancia para zahoríes curiosos y jóvenes,91777,npc,248474,Geoescultora Yip,1429,0.6064,0.4965
+248004:npc:471:1429:611:472,248004,esES,Explicación Arcana: la magia en pocas palabras,91777,npc,471,Madre Colmillo,1429,0.6116,0.4725
 254548:npc:126:1436:433:90,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,126,Correcostas múrloc,1436,0.4339,0.0908
 254548:npc:126:1436:446:77,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,126,Correcostas múrloc,1436,0.4464,0.0775
 254548:npc:126:1436:536:105,254548,esES,Branquia de múrloc de Playa Larga,92744,npc,126,Correcostas múrloc,1436,0.5369,0.1057
@@ -244,3 +252,17 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 286209:object:694785:1429:546:661,286209,esES,Chatarra brillante,99143,object,694785,,1429,0.5466,0.6616
 286209:object:694785:1429:553:660,286209,esES,Chatarra brillante,99143,object,694785,,1429,0.5532,0.6605
 286209:object:694785:1429:556:665,286209,esES,Chatarra brillante,99143,object,694785,,1429,0.5568,0.6653
+286214:object:694855:1429:319:855,286214,esES,Pétalo de floraocaso,99130,object,694855,,1429,0.3195,0.8554
+286214:object:694855:1429:319:863,286214,esES,Pétalo de floraocaso,99130,object,694855,,1429,0.3195,0.8631
+286214:object:694855:1429:326:852,286214,esES,Pétalo de floraocaso,99130,object,694855,,1429,0.3267,0.8528
+286214:object:694855:1429:326:861,286214,esES,Pétalo de floraocaso,99130,object,694855,,1429,0.3264,0.861
+286214:object:694855:1429:328:840,286214,esES,Pétalo de floraocaso,99130,object,694855,,1429,0.3286,0.8409
+286214:object:694855:1429:329:849,286214,esES,Pétalo de floraocaso,99130,object,694855,,1429,0.3293,0.849
+286214:object:694855:1429:331:867,286214,esES,Pétalo de floraocaso,99130,object,694855,,1429,0.3312,0.8672
+286214:object:694855:1429:333:855,286214,esES,Pétalo de floraocaso,99130,object,694855,,1429,0.333,0.8551
+286215:npc:113:1429:321:857,286215,esES,Vial de sangre animal,99130,npc,113,Jabalí colmillopétreo,1429,0.3212,0.8575
+286215:npc:113:1429:337:894,286215,esES,Vial de sangre animal,99130,npc,113,Jabalí colmillopétreo,1429,0.337,0.8941
+286215:npc:113:1429:381:905,286215,esES,Vial de sangre animal,99130,npc,113,Jabalí colmillopétreo,1429,0.3812,0.9051
+286215:npc:113:1429:387:907,286215,esES,Vial de sangre animal,99130,npc,113,Jabalí colmillopétreo,1429,0.3876,0.9075
+286215:npc:113:1429:426:764,286215,esES,Vial de sangre animal,99130,npc,113,Jabalí colmillopétreo,1429,0.4263,0.7648
+286215:npc:822:1429:433:808,286215,esES,Vial de sangre animal,99130,npc,822,Oso del bosque joven,1429,0.4331,0.8088

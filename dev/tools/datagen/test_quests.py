@@ -24,6 +24,10 @@ SAVED = {
 
 
 class Quests(unittest.TestCase):
+    def test_gaps_in_the_saved_table_are_skipped(self):
+        # quests with small IDs make the reader see a list: missing ones come as None
+        self.assertEqual({}, quests.from_saved({1: None, 2: None}))
+
     def test_objective_text_leaves_out_the_progress(self):
         self.assertEqual("Trozo de carne de jabalí", quests.objective_text("Trozo de carne de jabalí: 3/4"))
         self.assertEqual("Boar Meat", quests.objective_text("3/4 Boar Meat"))
