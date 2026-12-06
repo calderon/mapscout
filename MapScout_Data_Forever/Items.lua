@@ -21,6 +21,7 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 478, points = { { 1429, 2548, 8844 }, { 1429, 6788, 4925 } } },
 					{ "object", 106318, points = { { 1429, 5240, 5893 } } },
+					{ "vendor", 3089, points = { { 1433, 2167, 4333 } }, price = 23, quantity = 5, faction = "Alliance" },
 				},
 			},
 			[118] = {
@@ -51,8 +52,11 @@ pack.categories.items = function()
 					{ "vendor", 465, points = { { 1429, 4393, 6573 } }, price = 23, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 25, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 23, quantity = 5, faction = "Alliance" },
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 23, quantity = 5, faction = "Alliance" },
 					{ "vendor", 3937, points = { { 1429, 4325, 6768 } }, price = 25, quantity = 5, faction = "Alliance" },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 23, quantity = 5, faction = "Alliance" },
 					{ "vendor", 6737, points = { { 1439, 3699, 4412 } }, price = 25, quantity = 5, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 25, quantity = 5, faction = "Alliance" },
 				},
 			},
 			[182] = {
@@ -60,6 +64,24 @@ pack.categories.items = function()
 				quests = { 6 },
 				sources = {
 					{ "npc", 103, points = { { 1429, 5683, 4871 } } },
+				},
+			},
+			[285] = {
+				names = { enUS = "Scalemail Vest", esES = "Jubón de malla de escamas", esMX = "Jubón de malla de escamas" },
+				sources = {
+					{ "vendor", 956, points = { { 1433, 2556, 4656 } }, price = 3200, faction = "Alliance" },
+				},
+			},
+			[286] = {
+				names = { enUS = "Scalemail Pants", esES = "Pantalones de malla de escamas", esMX = "Pantalones de malla de escamas" },
+				sources = {
+					{ "vendor", 956, points = { { 1433, 2556, 4656 } }, price = 2907, faction = "Alliance" },
+				},
+			},
+			[287] = {
+				names = { enUS = "Scalemail Boots", esES = "Botas de malla de escamas", esMX = "Botas de malla de escamas" },
+				sources = {
+					{ "vendor", 956, points = { { 1433, 2556, 4656 } }, price = 2197, faction = "Alliance" },
 				},
 			},
 			[414] = {
@@ -75,12 +97,19 @@ pack.categories.items = function()
 					{ "vendor", 465, points = { { 1429, 4393, 6573 } }, price = 450, quantity = 5, faction = "Alliance" },
 				},
 			},
+			[718] = {
+				names = { enUS = "Scalemail Gloves", esES = "Guantes de malla de escamas", esMX = "Guantes de malla de escamas" },
+				sources = {
+					{ "vendor", 956, points = { { 1433, 2556, 4656 } }, price = 1453, faction = "Alliance" },
+				},
+			},
 			[723] = {
 				names = { esES = "Hígado de Dentosangre" },
 				quests = { 22 },
 				sources = {
 					{ "npc", 157, points = { { 1436, 4798, 5086 } } },
 					{ "npc", 454, points = { { 1436, 4427, 3167 }, { 1436, 4469, 3014 }, { 1436, 4704, 1893 }, { 1436, 4836, 4300 }, { 1436, 4856, 1839 }, { 1436, 5232, 1688 }, { 1436, 5267, 1695 } } },
+					{ "npc", 547, points = { { 1433, 2628, 6787 } } },
 				},
 			},
 			[725] = {
@@ -143,8 +172,11 @@ pack.categories.items = function()
 			[769] = {
 				names = { esES = "Trozo de carne de jabalí" },
 				sources = {
+					{ "npc", 113, points = { { 1429, 3219, 8651 }, { 1429, 3370, 8941 }, { 1429, 3726, 9000 }, { 1429, 4016, 9158 }, { 1429, 4056, 7742 }, { 1429, 4123, 8518 }, { 1429, 4263, 7648 } } },
 					{ "npc", 157, points = { { 1436, 3915, 4155 }, { 1436, 4129, 4553 }, { 1436, 4749, 4799 }, { 1436, 4753, 4926 } } },
 					{ "npc", 454, points = { { 1436, 4369, 3265 }, { 1436, 4427, 3167 }, { 1436, 4674, 4129 }, { 1436, 4704, 1893 }, { 1436, 4812, 4131 }, { 1436, 4856, 1839 }, { 1436, 4967, 3624 }, { 1436, 5267, 1695 }, { 1436, 5566, 4283 }, { 1436, 5577, 4326 } } },
+					{ "npc", 524, points = { { 1429, 4298, 7684 }, { 1429, 4369, 8073 } } },
+					{ "npc", 547, points = { { 1433, 2628, 6787 } } },
 					{ "npc", 1190, points = { { 1432, 3727, 3660 } } },
 					{ "npc", 1191, points = { { 1432, 6164, 5892 }, { 1432, 6288, 6233 }, { 1432, 6394, 6470 } } },
 				},
@@ -169,6 +201,7 @@ pack.categories.items = function()
 			[781] = {
 				names = { esES = "Martillo gnoll de piedra" },
 				sources = {
+					{ "npc", 97, points = { { 1429, 3160, 8812 } } },
 					{ "npc", 478, points = { { 1429, 2737, 8686 }, { 1429, 6832, 4570 } } },
 				},
 			},
@@ -288,6 +321,7 @@ pack.categories.items = function()
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 125, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 113, quantity = 5, faction = "Alliance" },
 					{ "vendor", 3937, points = { { 1429, 4325, 6768 } }, price = 125, quantity = 5, faction = "Alliance" },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 113, quantity = 5, faction = "Alliance" },
 					{ "vendor", 6737, points = { { 1439, 3699, 4412 } }, price = 125, quantity = 5, faction = "Alliance" },
 				},
 			},
@@ -317,6 +351,7 @@ pack.categories.items = function()
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 500, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 450, quantity = 5, faction = "Alliance" },
 					{ "vendor", 3937, points = { { 1429, 4325, 6768 } }, price = 500, quantity = 5, faction = "Alliance" },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 450, quantity = 5, faction = "Alliance" },
 					{ "vendor", 6737, points = { { 1439, 3699, 4412 } }, price = 500, quantity = 5, faction = "Alliance" },
 				},
 			},
@@ -352,6 +387,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 465, points = { { 1429, 4393, 6573 } }, price = 1800, quantity = 5, faction = "Alliance" },
 					{ "vendor", 3937, points = { { 1429, 4325, 6768 } }, price = 2000, quantity = 5, faction = "Alliance" },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 1800, quantity = 5, faction = "Alliance" },
 					{ "vendor", 6737, points = { { 1439, 3699, 4412 } }, price = 2000, quantity = 5, faction = "Alliance" },
 				},
 			},
@@ -366,7 +402,20 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 465, points = { { 1429, 4393, 6573 } }, price = 900, quantity = 5, faction = "Alliance" },
 					{ "vendor", 3937, points = { { 1429, 4325, 6768 } }, price = 1000, quantity = 5, faction = "Alliance" },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 900, quantity = 5, faction = "Alliance" },
 					{ "vendor", 6737, points = { { 1439, 3699, 4412 } }, price = 1000, quantity = 5, faction = "Alliance" },
+				},
+			},
+			[1852] = {
+				names = { enUS = "Scalemail Bracers", esES = "Brazales de malla de escamas", esMX = "Brazales de malla de escamas" },
+				sources = {
+					{ "vendor", 956, points = { { 1433, 2556, 4656 } }, price = 1516, faction = "Alliance" },
+				},
+			},
+			[1853] = {
+				names = { enUS = "Scalemail Belt", esES = "Cinturón de malla de escamas", esMX = "Cinturón de malla de escamas" },
+				sources = {
+					{ "vendor", 956, points = { { 1433, 2556, 4656 } }, price = 1521, faction = "Alliance" },
 				},
 			},
 			[1939] = {
@@ -440,20 +489,25 @@ pack.categories.items = function()
 					{ "npc", 117, points = { { 1436, 5231, 1583 } } },
 					{ "npc", 1165, points = { { 1432, 6983, 5882 }, { 1432, 7070, 6693 } } },
 					{ "npc", 1426, points = { { 1436, 2896, 4892 } } },
+					{ "vendor", 3089, points = { { 1433, 2167, 4333 } }, price = 113, quantity = 5, faction = "Alliance" },
 				},
 			},
 			[2320] = {
 				names = { enUS = "Coarse Thread", esES = "Hilo burdo", esMX = "Hilo burdo" },
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 10, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 9, faction = "Alliance" },
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 9, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 9, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 10, faction = "Alliance" },
 				},
 			},
 			[2321] = {
 				names = { enUS = "Fine Thread", esES = "Hilo refinado", esMX = "Hilo refinado" },
 				sources = {
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 90, faction = "Alliance" },
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 90, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 90, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 100, faction = "Alliance" },
 				},
 			},
@@ -461,7 +515,9 @@ pack.categories.items = function()
 				names = { enUS = "Bleach", esES = "Lejía", esMX = "Lejía" },
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 25, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 23, faction = "Alliance" },
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 23, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 23, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 25, faction = "Alliance" },
 				},
 			},
@@ -469,6 +525,7 @@ pack.categories.items = function()
 				names = { enUS = "Black Dye", esES = "Tinte negro", esMX = "Tinte negro" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 900, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 900, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 1000, faction = "Alliance" },
 				},
 			},
@@ -506,6 +563,12 @@ pack.categories.items = function()
 				names = { enUS = "Tarnished Chain Gloves", esES = "Guantes de anillas deslustradas", esMX = "Guantes de anillas deslustradas" },
 				sources = {
 					{ "vendor", 1213, points = { { 1429, 4772, 4156 } }, price = 37, faction = "Alliance" },
+				},
+			},
+			[2445] = {
+				names = { enUS = "Large Metal Shield", esES = "Escudo de metal grande", esMX = "Escudo de metal grande" },
+				sources = {
+					{ "vendor", 793, points = { { 1433, 2556, 4656 } }, price = 3090, faction = "Alliance" },
 				},
 			},
 			[2455] = {
@@ -549,6 +612,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 151, points = { { 1429, 4387, 6589 } }, price = 9, quantity = 200, faction = "Alliance" },
 					{ "vendor", 152, points = { { 1429, 4743, 4154 } }, price = 10, quantity = 200, faction = "Alliance" },
+					{ "vendor", 789, points = { { 1433, 2192, 4553 } }, price = 9, quantity = 200, faction = "Alliance" },
 					{ "vendor", 1459, points = { { 1437, 1123, 5851 } }, price = 10, quantity = 200, faction = "Alliance" },
 					{ "vendor", 1462, points = { { 1437, 1110, 5833 } }, price = 10, quantity = 200, faction = "Alliance" },
 				},
@@ -556,6 +620,7 @@ pack.categories.items = function()
 			[2515] = {
 				names = { enUS = "Sharp Arrow", esES = "Flecha afilada", esMX = "Flecha afilada" },
 				sources = {
+					{ "vendor", 789, points = { { 1433, 2192, 4553 } }, price = 45, quantity = 200, faction = "Alliance" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 50, quantity = 200, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 45, quantity = 200, faction = "Alliance" },
 					{ "vendor", 1459, points = { { 1437, 1123, 5851 } }, price = 50, quantity = 200, faction = "Alliance" },
@@ -582,15 +647,16 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 6, points = { { 1429, 4750, 3625 } } },
 					{ "npc", 38, points = { { 1429, 5168, 4708 }, { 1429, 5254, 4744 }, { 1429, 5320, 5068 }, { 1429, 5385, 4912 } } },
-					{ "npc", 40, areas = { { 1429, 6427, 5658, 6431, 5643, 6441, 5636, 6451, 5643, 6546, 5891, 6550, 5906, 6546, 5921, 6459, 6227, 6449, 6234, 6439, 6227, 6435, 6212 } }, points = { { 1429, 6082, 5101 }, { 1429, 6141, 4810 }, { 1429, 6145, 4876 }, { 1429, 6170, 5379 }, { 1429, 6258, 5662 } } },
+					{ "npc", 40, areas = { { 1429, 6068, 5101, 6127, 4810, 6131, 4795, 6141, 4788, 6151, 4795, 6155, 4810, 6159, 4876, 6155, 4891, 6125, 4999, 6092, 5116, 6082, 5123, 6072, 5116 }, { 1429, 6427, 5658, 6431, 5643, 6441, 5636, 6451, 5643, 6546, 5891, 6550, 5906, 6546, 5921, 6459, 6227, 6449, 6234, 6439, 6227, 6435, 6212 } }, points = { { 1429, 4034, 7827 }, { 1429, 4069, 8119 }, { 1429, 6170, 5379 }, { 1429, 6258, 5662 } } },
 					{ "npc", 80, points = { { 1429, 4991, 2559 }, { 1429, 5035, 2676 } } },
 					{ "npc", 94, points = { { 1429, 3101, 6778 } } },
 					{ "npc", 95, areas = { { 1436, 4562, 3802, 4566, 3787, 4663, 3665, 4673, 3659, 4727, 3685, 4737, 3691, 4741, 3706, 4737, 3721, 4586, 3817, 4576, 3823, 4566, 3817 } }, points = { { 1436, 4637, 3999 }, { 1436, 5004, 1949 } } },
-					{ "npc", 97, points = { { 1429, 2539, 8836 }, { 1429, 2834, 8802 }, { 1429, 6817, 4570 } } },
+					{ "npc", 97, points = { { 1429, 2539, 8836 }, { 1429, 2834, 8802 }, { 1429, 3160, 8812 }, { 1429, 6817, 4570 } } },
 					{ "npc", 116, areas = { { 1429, 6807, 7716, 6811, 7701, 6821, 7694, 6920, 7723, 6930, 7730, 7028, 7827, 7032, 7842, 7028, 7857, 7018, 7864, 6821, 7738, 6811, 7731 } }, points = { { 1429, 3171, 6640 }, { 1429, 4542, 7476 } } },
 					{ "npc", 117, points = { { 1436, 4405, 1443 }, { 1436, 4537, 1312 }, { 1436, 4568, 1284 }, { 1436, 4613, 1536 }, { 1436, 5204, 1769 }, { 1436, 5292, 1385 }, { 1436, 5292, 1482 } } },
 					{ "npc", 257, areas = { { 1429, 4620, 3221, 4624, 3206, 4634, 3199, 4802, 3278, 4812, 3285, 4816, 3300, 4812, 3315, 4802, 3322, 4680, 3310, 4670, 3303, 4624, 3236 } }, points = { { 1429, 4788, 3591 }, { 1429, 4827, 3614 } } },
 					{ "npc", 474, points = { { 1429, 7397, 5562 }, { 1429, 7448, 5390 }, { 1429, 7732, 5163 } } },
+					{ "npc", 475, points = { { 1429, 4056, 8205 }, { 1429, 4062, 8139 } } },
 					{ "npc", 478, areas = { { 1429, 2733, 8649, 2737, 8634, 2747, 8627, 2822, 8644, 2832, 8651, 2836, 8666, 2848, 8781, 2844, 8796, 2834, 8803, 2824, 8796, 2737, 8664 }, { 1429, 6793, 4516, 6797, 4501, 6807, 4494, 6817, 4501, 6919, 4586, 6923, 4601, 6919, 4616, 6909, 4623, 6848, 4591, 6838, 4584, 6797, 4531 } }, points = { { 1429, 2461, 9332 }, { 1429, 2515, 9306 }, { 1429, 2548, 8844 } } },
 					{ "npc", 481, points = { { 1436, 5687, 1883 } } },
 					{ "npc", 500, points = { { 1436, 5082, 1468 }, { 1436, 5260, 1267 }, { 1436, 5286, 1590 } } },
@@ -644,6 +710,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 50, faction = "Alliance" },
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 45, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 45, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 50, faction = "Alliance" },
 				},
 			},
@@ -651,6 +718,7 @@ pack.categories.items = function()
 				names = { enUS = "Green Dye", esES = "Tinte verde", esMX = "Tinte verde" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 90, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 90, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 100, faction = "Alliance" },
 				},
 			},
@@ -697,13 +765,19 @@ pack.categories.items = function()
 				names = { enUS = "Mild Spices", esES = "Especias suaves", esMX = "Especias suaves" },
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 10, quantity = 5, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 9, quantity = 5, faction = "Alliance" },
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 9, quantity = 5, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 10, quantity = 5, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 10, quantity = 5, faction = "Alliance" },
 				},
 			},
 			[2692] = {
 				names = { enUS = "Hot Spices", esES = "Especias picantes", esMX = "Especias picantes" },
 				sources = {
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 36, faction = "Alliance" },
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 36, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 40, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 40, faction = "Alliance" },
 				},
 			},
 			[2698] = {
@@ -722,13 +796,14 @@ pack.categories.items = function()
 			[2770] = {
 				names = { esES = "Mineral de cobre" },
 				sources = {
+					{ "npc", 248464, points = { { 1429, 4156, 8003 } } },
 					{ "object", 106318, points = { { 1429, 6836, 4480 } } },
 				},
 			},
 			[2835] = {
 				names = { esES = "Piedra basta" },
 				sources = {
-					{ "npc", 248474, points = { { 1429, 6145, 4876 } } },
+					{ "npc", 248474, points = { { 1429, 6064, 4965 }, { 1429, 6145, 4876 } } },
 					{ "object", 106318, points = { { 1429, 5240, 5893 }, { 1429, 7825, 5745 } } },
 					{ "object", 106319, points = { { 1436, 4605, 3853 } } },
 				},
@@ -737,6 +812,8 @@ pack.categories.items = function()
 				names = { enUS = "Weak Flux", esES = "Flujo débil", esMX = "Flujo débil" },
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 100, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 90, faction = "Alliance" },
+					{ "vendor", 790, points = { { 1433, 2493, 4736 } }, price = 90, faction = "Alliance" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 6298, points = { { 1439, 3821, 4117 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 100, faction = "Alliance" },
@@ -748,6 +825,8 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 10, faction = "Alliance" },
 					{ "vendor", 152, points = { { 1429, 4743, 4154 } }, price = 10, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 9, faction = "Alliance" },
+					{ "vendor", 790, points = { { 1433, 2493, 4736 } }, price = 9, faction = "Alliance" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 10, faction = "Alliance" },
 					{ "vendor", 6298, points = { { 1439, 3821, 4117 } }, price = 10, faction = "Alliance" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 10, faction = "Alliance" },
@@ -757,6 +836,7 @@ pack.categories.items = function()
 			[2928] = {
 				names = { enUS = "Dust of Decay", esES = "Polvo de Decadencia", esMX = "Polvo de Decadencia" },
 				sources = {
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 18, faction = "Alliance" },
 					{ "vendor", 1325, points = { { 1453, 8023, 7027 } }, price = 20, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 20, faction = "Alliance" },
 				},
@@ -820,6 +900,7 @@ pack.categories.items = function()
 			[3030] = {
 				names = { enUS = "Razor Arrow", esES = "Flecha cuchilla", esMX = "Flecha navaja" },
 				sources = {
+					{ "vendor", 789, points = { { 1433, 2192, 4553 } }, price = 270, quantity = 200, faction = "Alliance" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 300, quantity = 200, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 270, quantity = 200, faction = "Alliance" },
 					{ "vendor", 1462, points = { { 1437, 1110, 5833 } }, price = 300, quantity = 200, faction = "Alliance" },
@@ -894,6 +975,12 @@ pack.categories.items = function()
 					{ "npc", 1195, points = { { 1432, 3378, 3600 } } },
 				},
 			},
+			[3190] = {
+				names = { esES = "Palo para golpear" },
+				sources = {
+					{ "npc", 471, points = { { 1429, 6116, 4725 } } },
+				},
+			},
 			[3213] = {
 				names = { esES = "Brazales de veterano" },
 				sources = {
@@ -904,6 +991,7 @@ pack.categories.items = function()
 				names = { enUS = "Empty Vial", esES = "Vial vacío", esMX = "Vial vacío" },
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 20, quantity = 5, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 18, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1325, points = { { 1453, 8023, 7027 } }, price = 20, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1453, points = { { 1437, 796, 5629 } }, price = 18, quantity = 5, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 20, quantity = 5, faction = "Alliance" },
@@ -912,6 +1000,7 @@ pack.categories.items = function()
 			[3372] = {
 				names = { enUS = "Leaded Vial", esES = "Vial con plomo", esMX = "Vial emplomado" },
 				sources = {
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 180, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1325, points = { { 1453, 8023, 7027 } }, price = 200, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1453, points = { { 1437, 796, 5629 } }, price = 180, quantity = 5, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 200, quantity = 5, faction = "Alliance" },
@@ -926,6 +1015,7 @@ pack.categories.items = function()
 			[3466] = {
 				names = { enUS = "Strong Flux", esES = "Flujo fuerte", esMX = "Flujo concentrado" },
 				sources = {
+					{ "vendor", 790, points = { { 1433, 2493, 4736 } }, price = 1800, faction = "Alliance" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 2000, faction = "Alliance" },
 					{ "vendor", 6298, points = { { 1439, 3821, 4117 } }, price = 2000, faction = "Alliance" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 2000, faction = "Alliance" },
@@ -947,12 +1037,27 @@ pack.categories.items = function()
 			[3713] = {
 				names = { enUS = "Soothing Spices", esES = "Especias calmantes", esMX = "Especias calmantes" },
 				sources = {
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 144, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 160, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 160, faction = "Alliance" },
+				},
+			},
+			[3770] = {
+				names = { enUS = "Mutton Chop", esES = "Pata de cordero", esMX = "Pata de cordero" },
+				sources = {
+					{ "vendor", 3089, points = { { 1433, 2167, 4333 } }, price = 450, quantity = 5, faction = "Alliance" },
+				},
+			},
+			[3771] = {
+				names = { enUS = "Wild Hog Shank", esES = "Pata de cero salvaje", esMX = "Pata de marrano salvaje" },
+				sources = {
+					{ "vendor", 3089, points = { { 1433, 2167, 4333 } }, price = 900, quantity = 5, faction = "Alliance" },
 				},
 			},
 			[3857] = {
 				names = { enUS = "Coal", esES = "Carbón", esMX = "Carbón" },
 				sources = {
+					{ "vendor", 790, points = { { 1433, 2493, 4736 } }, price = 450, faction = "Alliance" },
 					{ "vendor", 6298, points = { { 1439, 3821, 4117 } }, price = 500, faction = "Alliance" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 500, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 500, faction = "Alliance" },
@@ -968,6 +1073,7 @@ pack.categories.items = function()
 				names = { enUS = "Salt", esES = "Sal", esMX = "Sal" },
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 50, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 45, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 50, faction = "Alliance" },
 				},
 			},
@@ -975,6 +1081,7 @@ pack.categories.items = function()
 				names = { enUS = "Silken Thread", esES = "Hilo de seda", esMX = "Hilo de seda" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 450, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 450, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 500, faction = "Alliance" },
 				},
 			},
@@ -982,6 +1089,7 @@ pack.categories.items = function()
 				names = { enUS = "Gray Dye", esES = "Tinte gris", esMX = "Tinte gris" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 315, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 315, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 350, faction = "Alliance" },
 				},
 			},
@@ -989,6 +1097,7 @@ pack.categories.items = function()
 				names = { enUS = "Yellow Dye", esES = "Tinte amarillo", esMX = "Tinte amarillo" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 450, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 450, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 500, faction = "Alliance" },
 				},
 			},
@@ -996,6 +1105,7 @@ pack.categories.items = function()
 				names = { enUS = "Purple Dye", esES = "Tinte morado", esMX = "Tinte morado" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 2250, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 2250, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 2500, faction = "Alliance" },
 				},
 			},
@@ -1044,6 +1154,8 @@ pack.categories.items = function()
 					{ "vendor", 151, points = { { 1429, 4387, 6589 } }, price = 35, faction = "Alliance" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 38, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 35, faction = "Alliance" },
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 35, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 38, faction = "Alliance" },
 				},
 			},
 			[4471] = {
@@ -1052,6 +1164,8 @@ pack.categories.items = function()
 					{ "vendor", 151, points = { { 1429, 4387, 6589 } }, price = 122, faction = "Alliance" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 135, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 122, faction = "Alliance" },
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 122, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 135, faction = "Alliance" },
 				},
 			},
 			[4496] = {
@@ -1082,9 +1196,30 @@ pack.categories.items = function()
 					{ "npc", 6, points = { { 1429, 4871, 3625 }, { 1429, 4958, 3580 } } },
 					{ "npc", 80, points = { { 1429, 4843, 2919 }, { 1429, 4898, 2904 } } },
 					{ "npc", 257, points = { { 1429, 4788, 3591 }, { 1429, 4802, 3300 }, { 1429, 4846, 3367 } } },
-					{ "npc", 475, points = { { 1429, 3642, 8081 } } },
+					{ "npc", 475, points = { { 1429, 3642, 8081 }, { 1429, 3967, 8284 } } },
 					{ "npc", 476, points = { { 1429, 6110, 4926 } } },
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 25, quantity = 5, faction = "Alliance" },
+					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 23, quantity = 5, faction = "Alliance" },
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 23, quantity = 5, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 25, quantity = 5, faction = "Alliance" },
+				},
+			},
+			[4537] = {
+				names = { enUS = "Tel'Abim Banana", esES = "Banana Tel'Abim", esMX = "Banana Tel'Abim" },
+				sources = {
+					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 113, quantity = 5, faction = "Alliance" },
+				},
+			},
+			[4538] = {
+				names = { enUS = "Snapvine Watermelon", esES = "Sandía Vidrota", esMX = "Sandía Viñarrota" },
+				sources = {
+					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 450, quantity = 5, faction = "Alliance" },
+				},
+			},
+			[4539] = {
+				names = { enUS = "Goldenbark Apple", esES = "Manzana de Corteza de oro", esMX = "Manzana de Corteza de oro" },
+				sources = {
+					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 900, quantity = 5, faction = "Alliance" },
 				},
 			},
 			[4540] = {
@@ -1141,6 +1276,12 @@ pack.categories.items = function()
 					{ "object", 3662, points = { { 1432, 6860, 5939 } } },
 				},
 			},
+			[4599] = {
+				names = { enUS = "Cured Ham Steak", esES = "Filete de jamón curado", esMX = "Filete de jamón curado" },
+				sources = {
+					{ "vendor", 3089, points = { { 1433, 2167, 4333 } }, price = 1800, quantity = 5, faction = "Alliance" },
+				},
+			},
 			[4601] = {
 				names = { enUS = "Soft Banana Bread", esES = "Pan de plátano tierno", esMX = "Pan de plátano tierno" },
 				sources = {
@@ -1149,10 +1290,17 @@ pack.categories.items = function()
 					{ "vendor", 6737, points = { { 1439, 3699, 4412 } }, price = 2000, quantity = 5, faction = "Alliance" },
 				},
 			},
+			[4602] = {
+				names = { enUS = "Moon Harvest Pumpkin", esES = "Calabaza de cosecha lunar", esMX = "Calabaza de cosecha lunar" },
+				sources = {
+					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 1800, quantity = 5, faction = "Alliance" },
+				},
+			},
 			[4603] = {
 				names = { enUS = "Raw Spotted Yellowtail", esES = "Serviola moteada cruda", esMX = "Serviola moteada cruda" },
 				sources = {
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 80, limited = true, faction = "Alliance" },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 72, limited = true, faction = "Alliance" },
 				},
 			},
 			[4656] = {
@@ -1177,6 +1325,12 @@ pack.categories.items = function()
 				names = { enUS = "Ironwood Maul", esES = "Gran maza Maderaférrea", esMX = "Gran maza de maderaférrea" },
 				sources = {
 					{ "vendor", 222, points = { { 1432, 4283, 992 } }, price = 6336, limited = true, faction = "Alliance" },
+				},
+			},
+			[4786] = {
+				names = { enUS = "Wise Man's Belt", esES = "Cinturón de hombre sabio", esMX = "Cinturón de hombre sabio" },
+				sources = {
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 1254, limited = true, faction = "Alliance" },
 				},
 			},
 			[4790] = {
@@ -1230,6 +1384,7 @@ pack.categories.items = function()
 			[5439] = {
 				names = { enUS = "Small Quiver", esES = "Carcaj pequeño", esMX = "Carcaj pequeño" },
 				sources = {
+					{ "vendor", 789, points = { { 1433, 2192, 4553 } }, price = 90, faction = "Alliance" },
 					{ "vendor", 1459, points = { { 1437, 1123, 5851 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 1462, points = { { 1437, 1110, 5833 } }, price = 100, faction = "Alliance" },
 				},
@@ -1237,7 +1392,8 @@ pack.categories.items = function()
 			[5465] = {
 				names = { esES = "Pata de araña pequeña" },
 				sources = {
-					{ "npc", 43, points = { { 1429, 6173, 4758 } } },
+					{ "npc", 30, points = { { 1429, 3973, 7727 } } },
+					{ "npc", 43, points = { { 1429, 6045, 4706 }, { 1429, 6173, 4758 } } },
 					{ "npc", 471, points = { { 1429, 6143, 4737 } } },
 					{ "npc", 1184, points = { { 1432, 6334, 6438 }, { 1432, 6416, 6483 } } },
 				},
@@ -1279,6 +1435,7 @@ pack.categories.items = function()
 			[5772] = {
 				names = { enUS = "Pattern: Red Woolen Bag", esES = "Patrón: bolsa de lana roja", esMX = "Patrón: bolsa de lana roja" },
 				sources = {
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 450, faction = "Alliance" },
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 450, faction = "Alliance" },
 				},
 			},
@@ -1286,6 +1443,8 @@ pack.categories.items = function()
 				names = { enUS = "Blacksmith Hammer", esES = "Martillo de herrero", esMX = "Martillo de herrero" },
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 18, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 17, faction = "Alliance" },
+					{ "vendor", 790, points = { { 1433, 2493, 4736 } }, price = 17, faction = "Alliance" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 18, faction = "Alliance" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 18, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 18, faction = "Alliance" },
@@ -1301,6 +1460,7 @@ pack.categories.items = function()
 				names = { enUS = "Copper Rod", esES = "Vara de cobre", esMX = "Vara de cobre" },
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 124, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 112, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 124, faction = "Alliance" },
 				},
 			},
@@ -1308,6 +1468,7 @@ pack.categories.items = function()
 				names = { enUS = "Fishing Pole", esES = "Caña de pescar", esMX = "Caña de pescar" },
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 23, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 21, faction = "Alliance" },
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 23, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 23, faction = "Alliance" },
 				},
@@ -1317,6 +1478,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 50, faction = "Alliance" },
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 45, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 45, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 50, faction = "Alliance" },
 				},
 			},
@@ -1324,6 +1486,7 @@ pack.categories.items = function()
 				names = { enUS = "Orange Dye", esES = "Tinte naranja", esMX = "Tinte naranja" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 900, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 900, faction = "Alliance" },
 				},
 			},
 			[6268] = {
@@ -1356,6 +1519,7 @@ pack.categories.items = function()
 					{ "npc", 456, points = { { 1436, 3762, 1512 } } },
 					{ "npc", 513, points = { { 1436, 3255, 2741 }, { 1436, 3611, 1966 } } },
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 20, limited = true, faction = "Alliance" },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 18, limited = true, faction = "Alliance" },
 				},
 			},
 			[6303] = {
@@ -1363,12 +1527,14 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 46, points = { { 1429, 7996, 5560 } } },
 					{ "npc", 732, points = { { 1429, 7998, 5436 } } },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 18, limited = true, faction = "Alliance" },
 				},
 			},
 			[6308] = {
 				names = { enUS = "Raw Bristle Whisker Catfish", esES = "Siluro mostacherizo crudo", esMX = "Siluro mostacherizo crudo" },
 				sources = {
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 40, limited = true, faction = "Alliance" },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 36, limited = true, faction = "Alliance" },
 				},
 			},
 			[6325] = {
@@ -1411,6 +1577,7 @@ pack.categories.items = function()
 				names = { enUS = "Shiny Bauble", esES = "Adorno lustroso", esMX = "Adorno lustroso" },
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 50, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 45, faction = "Alliance" },
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 50, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 50, faction = "Alliance" },
 				},
@@ -1418,6 +1585,7 @@ pack.categories.items = function()
 			[6530] = {
 				names = { enUS = "Nightcrawlers", esES = "Reptadores nocturnos", esMX = "Reptadores nocturnos" },
 				sources = {
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 90, faction = "Alliance" },
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 100, faction = "Alliance" },
 				},
@@ -1441,6 +1609,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 10, faction = "Alliance" },
 					{ "vendor", 152, points = { { 1429, 4743, 4154 } }, price = 10, faction = "Alliance" },
+					{ "vendor", 777, points = { { 1433, 2389, 4748 } }, price = 9, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 10, faction = "Alliance" },
 				},
 			},
@@ -1461,6 +1630,7 @@ pack.categories.items = function()
 				names = { enUS = "Heavy Silken Thread", esES = "Hilo de seda pesada", esMX = "Hilo de seda grueso" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 1800, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 1800, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 2000, faction = "Alliance" },
 				},
 			},
@@ -1469,6 +1639,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 465, points = { { 1429, 4393, 6573 } }, price = 3600, quantity = 5, faction = "Alliance" },
 					{ "vendor", 3937, points = { { 1429, 4325, 6768 } }, price = 4000, quantity = 5, faction = "Alliance" },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 3600, quantity = 5, faction = "Alliance" },
 					{ "vendor", 6737, points = { { 1439, 3699, 4412 } }, price = 4000, quantity = 5, faction = "Alliance" },
 				},
 			},
@@ -1505,10 +1676,23 @@ pack.categories.items = function()
 					{ "vendor", 6737, points = { { 1439, 3699, 4412 } }, price = 4000, quantity = 5, faction = "Alliance" },
 				},
 			},
+			[8952] = {
+				names = { enUS = "Roasted Quail", esES = "Codorniz asada", esMX = "Codorniz asada" },
+				sources = {
+					{ "vendor", 3089, points = { { 1433, 2167, 4333 } }, price = 3600, quantity = 5, faction = "Alliance" },
+				},
+			},
+			[8953] = {
+				names = { enUS = "Deep Fried Plantains", esES = "Plátano frito", esMX = "Plátano frito" },
+				sources = {
+					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 3600, quantity = 5, faction = "Alliance" },
+				},
+			},
 			[8959] = {
 				names = { enUS = "Raw Spinefin Halibut", esES = "Mero espinoso crudo", esMX = "Mero espinoso crudo" },
 				sources = {
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 3200, limited = true, faction = "Alliance" },
+					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 2880, limited = true, faction = "Alliance" },
 				},
 			},
 			[9743] = {
@@ -1536,10 +1720,18 @@ pack.categories.items = function()
 					{ "npc", 590, points = { { 1436, 3186, 4500 } } },
 				},
 			},
+			[10284] = {
+				names = { enUS = "Simple Flour", esES = "Harina estándar", esMX = "Harina simple" },
+				sources = {
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 180, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 200, faction = "Alliance" },
+				},
+			},
 			[10290] = {
 				names = { enUS = "Pink Dye", esES = "Tinte rosa", esMX = "Tinte rosa" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 2250, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 2250, faction = "Alliance" },
 				},
 			},
 			[10647] = {
@@ -1559,6 +1751,7 @@ pack.categories.items = function()
 				sources = {
 					{ "item", 1561 },
 					{ "item", 4566 },
+					{ "item", 248008 },
 				},
 			},
 			[10939] = {
@@ -1593,11 +1786,14 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 4500, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 4050, faction = "Alliance" },
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 4050, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 4500, faction = "Alliance" },
 				},
 			},
 			[11362] = {
 				names = { enUS = "Medium Quiver", esES = "Carcaj fino", esMX = "Carcaj medio" },
 				sources = {
+					{ "vendor", 789, points = { { 1433, 2192, 4553 } }, price = 900, faction = "Alliance" },
 					{ "vendor", 1459, points = { { 1437, 1123, 5851 } }, price = 1000, faction = "Alliance" },
 					{ "vendor", 1462, points = { { 1437, 1110, 5833 } }, price = 1000, faction = "Alliance" },
 				},
@@ -1606,6 +1802,7 @@ pack.categories.items = function()
 				names = { enUS = "Rune Thread", esES = "Hilo rúnico", esMX = "Hilo rúnico" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 4500, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 4500, faction = "Alliance" },
 				},
 			},
 			[16059] = {
@@ -1639,6 +1836,12 @@ pack.categories.items = function()
 					{ "vendor", 1213, points = { { 1429, 4772, 4156 } }, price = 34, faction = "Alliance" },
 				},
 			},
+			[17188] = {
+				names = { enUS = "Ringed Buckler", esES = "Rodela ensortijada", esMX = "Rodela ensortijada" },
+				sources = {
+					{ "vendor", 793, points = { { 1433, 2556, 4656 } }, price = 2039, faction = "Alliance" },
+				},
+			},
 			[18256] = {
 				names = { enUS = "Imbued Vial", esES = "Vial imbuida", esMX = "Vial imbuido" },
 				sources = {
@@ -1648,7 +1851,22 @@ pack.categories.items = function()
 			[18567] = {
 				names = { enUS = "Elemental Flux", esES = "Flujo elemental", esMX = "Flujo elemental" },
 				sources = {
+					{ "vendor", 790, points = { { 1433, 2493, 4736 } }, price = 135000, faction = "Alliance" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 150000, faction = "Alliance" },
+				},
+			},
+			[21099] = {
+				names = { enUS = "Recipe: Smoked Sagefish", esES = "Receta: sabiola ahumada", esMX = "Receta: sabiola ahumada" },
+				sources = {
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 450, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 500, faction = "Alliance" },
+				},
+			},
+			[21219] = {
+				names = { enUS = "Recipe: Sagefish Delight", esES = "Receta: delicia de sabiolas", esMX = "Receta: delicia de sabiola" },
+				sources = {
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 4500, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 5000, faction = "Alliance" },
 				},
 			},
 			[211780] = {
@@ -1668,6 +1886,7 @@ pack.categories.items = function()
 			[211785] = {
 				names = { esES = "Pergamino: CWAL" },
 				sources = {
+					{ "npc", 116, points = { { 1429, 4605, 7600 } } },
 					{ "npc", 474, points = { { 1429, 7607, 5399 } } },
 					{ "npc", 504, points = { { 1436, 4465, 2710 } } },
 					{ "npc", 1188, points = { { 1432, 4344, 6230 } } },
@@ -1750,16 +1969,1343 @@ pack.categories.items = function()
 					{ "npc", 248362, points = { { 1429, 4906, 2852 } } },
 				},
 			},
+			[248001] = {
+				names = { esES = "Libro perdido" },
+				quests = { 91775 },
+				sources = {
+					{ "npc", 40, points = { { 1429, 4034, 7827 }, { 1429, 4066, 8129 } } },
+					{ "npc", 475, points = { { 1429, 4033, 8246 }, { 1429, 4062, 8139 }, { 1429, 4129, 7927 } } },
+				},
+			},
+			[248002] = {
+				names = { esES = "Álbum de fotos: diversión con elementales" },
+				quests = { 91775 },
+				sources = {
+					{ "npc", 248464, points = { { 1429, 4156, 8003 } } },
+				},
+			},
+			[248003] = {
+				names = { esES = "Geomancia para zahoríes curiosos y jóvenes" },
+				quests = { 91777 },
+				sources = {
+					{ "npc", 248474, points = { { 1429, 6064, 4965 } } },
+				},
+			},
+			[248004] = {
+				names = { esES = "Explicación Arcana: la magia en pocas palabras" },
+				quests = { 91777 },
+				sources = {
+					{ "npc", 471, points = { { 1429, 6116, 4725 } } },
+				},
+			},
+			[249476] = {
+				names = { enUS = "Formula: Mystic Mushroom", esES = "Fórmula: champiñón místico", esMX = "Fórmula: champiñón místico" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249477] = {
+				names = { enUS = "Formula: Tenets of the Silver Hand", esES = "Fórmula: principios de la Mano de Plata", esMX = "Fórmula: doctrina de la Mano de Plata" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249478] = {
+				names = { enUS = "Formula: Polished Driftwood Icon", esES = "Fórmula: icono de madera a la deriva pulido", esMX = "Fórmula: ícono de madera a la deriva tallada" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249479] = {
+				names = { enUS = "Formula: Enchant Weapon - Insight", esES = "Fórmula: Encantar arma: perspicacia", esMX = "Fórmula: encantar arma: Perspicacia" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249480] = {
+				names = { enUS = "Formula: Enchant Weapon - Recovery", esES = "Fórmula: Encantar arma: recuperación", esMX = "Fórmula: encantar arma: Recuperación" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249481] = {
+				names = { enUS = "Formula: Enchant Weapon - Revelation", esES = "Fórmula: Encantar arma: revelación", esMX = "Fórmula: encantar arma: Revelación" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249482] = {
+				names = { enUS = "Formula: Glimmering Staff", esES = "Fórmula: bastón de luz trémula", esMX = "Fórmula: bastón resplandeciente" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249483] = {
+				names = { enUS = "Formula: Soulstaff", esES = "Fórmula: bastón de las almas", esMX = "Fórmula: bastón de almas" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249484] = {
+				names = { enUS = "Formula: Orb of Mystic Insight", esES = "Fórmula: orbe de perspicacia mística", esMX = "Fórmula: orbe de perspicacia mística" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249485] = {
+				names = { enUS = "Formula: Orb of Souls", esES = "Fórmula: orbe de almas", esMX = "Fórmula: orbe de almas" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249493] = {
+				names = { enUS = "Formula: Talons of Wrath", esES = "Fórmula: garfas de Cólera", esMX = "Fórmula: garfas de cólera" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249494] = {
+				names = { enUS = "Formula: Libram of Invocation", esES = "Fórmula: tratado sobre invocación", esMX = "Fórmula: tratado de invocación" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249495] = {
+				names = { enUS = "Formula: Totem of Ancestral Protection", esES = "Fórmula: Tótem de protección ancestral", esMX = "Fórmula: tótem de protección ancestral" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249496] = {
+				names = { enUS = "Formula: Enchant Necklace - Strength", esES = "Fórmula: Encantar collar: fuerza", esMX = "Fórmula: encantar collar: Fuerza" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249502] = {
+				names = { enUS = "Formula: Enchant Necklace - Spell Power", esES = "Fórmula: Encantar collar: poder con hechizos", esMX = "Fórmula: encantar collar: Poder con hechizos" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249503] = {
+				names = { enUS = "Formula: Enchant Necklace - Healing Power", esES = "Fórmula: Encantar collar: poder de sanación", esMX = "Fórmula: encantar collar: Poder de sanación" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249504] = {
+				names = { enUS = "Formula: Enchant Necklace - Agility", esES = "Fórmula: Encantar collar: agilidad", esMX = "Fórmula: encantar collar: Agilidad" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249505] = {
+				names = { enUS = "Formula: Enchant Necklace - Deflection", esES = "Fórmula: Encantar collar: desvío", esMX = "Fórmula: encantar collar: Desvío" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249506] = {
+				names = { enUS = "Formula: Radiant Staff", esES = "Fórmula: bastón radiante", esMX = "Fórmula: bastón radiante" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249507] = {
+				names = { enUS = "Formula: Dreamstaff", esES = "Fórmula: bastonsueño", esMX = "Fórmula: bastón onírico" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249508] = {
+				names = { enUS = "Formula: Truesilver Conduit", esES = "Fórmula: conducto de veraplata", esMX = "Fórmula: conducto de veraplata" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249509] = {
+				names = { enUS = "Formula: Twisting Essence Jar", esES = "Fórmula: tarro de esencia sinuosa", esMX = "Fórmula: tarro de esencia retorcida" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249510] = {
+				names = { enUS = "Formula: Enchant Chest - Absorption", esES = "Fórmula: Encantar torso: absorción", esMX = "Fórmula: encantar pechera: Absorción" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249525] = {
+				names = { enUS = "Formula: Enchant 2H Weapon - Mighty Spell Power", esES = "Formula: Enchant 2H Weapon - Mighty Spell Power", esMX = "Formula: Enchant 2H Weapon - Mighty Spell Power" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249526] = {
+				names = { enUS = "Formula: Enchant 2H Weapon - Mighty Healing Power", esES = "Formula: Enchant 2H Weapon - Mighty Healing Power", esMX = "Formula: Enchant 2H Weapon - Mighty Healing Power" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249529] = {
+				names = { enUS = "Formula: Idol of the Dream", esES = "Fórmula: ídolo del Sueño", esMX = "Fórmula: ídolo del sueño" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249530] = {
+				names = { enUS = "Formula: Libram of Holy Alacrity", esES = "Fórmula: tratado sobre prontitud sagrada", esMX = "Fórmula: tratado de prontitud sagrada" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249532] = {
+				names = { enUS = "Formula: Totem of Thunder", esES = "Fórmula: tótem de trueno", esMX = "Fórmula: tótem de trueno" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249534] = {
+				names = { enUS = "Formula: Enchant Gloves - Arcane Power", esES = "Fórmula: Encantar guantes: poder Arcano", esMX = "Fórmula: encantar guantes: Poder arcano" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249535] = {
+				names = { enUS = "Formula: Enchant Gloves - Natural Power", esES = "Fórmula: Encantar guantes: poder de la Naturaleza", esMX = "Fórmula: encantar guantes: Poder natural" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249536] = {
+				names = { enUS = "Formula: Enchant Gloves - Holy Power", esES = "Fórmula: Encantar guantes: poder Sagrado", esMX = "Fórmula: encantar guantes: Poder sagrado" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249537] = {
+				names = { enUS = "Formula: Brilliant Wand", esES = "Fórmula: varita brillante", esMX = "Fórmula: varita brillante" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249538] = {
+				names = { enUS = "Formula: Enchant Bracer - Superior Intellect", esES = "Fórmula: Encantar brazales: intelecto excelente", esMX = "Fórmula: encantar brazales: Intelecto excelente" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249539] = {
+				names = { enUS = "Formula: Enchant Bracer - Superior Deflection", esES = "Fórmula: Encantar brazal: desvío excelente", esMX = "Fórmula: encantar brazales: Desvío superior" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249885] = {
+				names = { enUS = "Recipe: Venomous Smoothie", esES = "Receta: batido venenoso", esMX = "Receta: batido venenoso" },
+				sources = {
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249886] = {
+				names = { enUS = "Recipe: Slimy Smoothie", esES = "Receta: batido baboso", esMX = "Receta: batido baboso" },
+				sources = {
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249887] = {
+				names = { enUS = "Recipe: Mrrggl Smrrthle", esES = "Receta: mrrgltido", esMX = "Receta: bartrrldro mrrggl" },
+				sources = {
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249888] = {
+				names = { enUS = "Recipe: Calcified Smoothie", esES = "Receta: batido calcificado", esMX = "Receta: batido calcificado" },
+				sources = {
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249889] = {
+				names = { enUS = "Recipe: Spicy Smoothie", esES = "Receta: batido picante", esMX = "Receta: batido agrio" },
+				sources = {
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[249890] = {
+				names = { enUS = "Recipe: Wicked Smoothie", esES = "Receta: batido perverso", esMX = "Receta: batido maligno" },
+				sources = {
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250364] = {
+				names = { enUS = "Recipe: Elixir of Cunning", esES = "Receta: elixir de astucia", esMX = "Receta: elixir de astucia" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250365] = {
+				names = { enUS = "Recipe: Elixir of the Phalanx", esES = "Receta: elixir de la falange", esMX = "Receta: elixir de la falange" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250367] = {
+				names = { enUS = "Recipe: Lesser Cleric's Elixir", esES = "Receta: elixir de clérigo inferior", esMX = "Receta: elixir de clérigo inferior" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250369] = {
+				names = { enUS = "Recipe: Greater Cleric's Elixir", esES = "Receta: elixir de clérigo superior", esMX = "Receta: elixir de clérigo superior" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250371] = {
+				names = { enUS = "Recipe: Elixir of Greater Fortitude", esES = "Receta: elixir de entereza superior", esMX = "Receta: elixir de entereza superior" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250372] = {
+				names = { enUS = "Recipe: Elixir of Wicked Regeneration", esES = "Receta: elixir de regeneración perversa", esMX = "Receta: elixir de regeneración endiablada" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250373] = {
+				names = { enUS = "Recipe: Elixir of the Owl", esES = "Receta: elixir del búho", esMX = "Receta: elixir del búho" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250374] = {
+				names = { enUS = "Recipe: Elixir of Sages", esES = "Receta: elixir de los sabios", esMX = "Receta: elixir de los sabios" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250376] = {
+				names = { enUS = "Recipe: Lesser Mageblood Elixir", esES = "Receta: elixir de sangre de mago inferior", esMX = "Receta: elixir de sangre de mago inferior" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250377] = {
+				names = { enUS = "Recipe: Greater Mageblood Elixir", esES = "Receta: elixir de sangre de mago superior", esMX = "Receta: elixir de sangre de mago superior" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250378] = {
+				names = { enUS = "Recipe: Lesser Arcane Elixir", esES = "Receta: elixir Arcano inferior", esMX = "Receta: elixir arcano inferior" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250379] = {
+				names = { enUS = "Recipe: Elixir of Nature Power", esES = "Receta: elixir de poder de la Naturaleza", esMX = "Receta: elixir de poder de la naturaleza" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250381] = {
+				names = { enUS = "Recipe: Elixir of Lesser Spirit", esES = "Receta: elixir de espíritu inferior", esMX = "Receta: elixir de espíritu inferior" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250383] = {
+				names = { enUS = "Recipe: Elixir of Greater Spirit", esES = "Receta: elixir de espíritu superior", esMX = "Receta: elixir de espíritu superior" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250384] = {
+				names = { enUS = "Recipe: Elixir of the Whale", esES = "Receta: elixir de la ballena", esMX = "Receta: elixir de la ballena" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250386] = {
+				names = { enUS = "Recipe: Elixir of Ferocity", esES = "Receta: elixir de ferocidad", esMX = "Receta: elixir de ferocidad" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250387] = {
+				names = { enUS = "Recipe: Elixir of the Grizzly", esES = "Receta: elixir de los pardos", esMX = "Receta: elixir del oso pardo" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250388] = {
+				names = { enUS = "Recipe: Elixir of Lesser Intellect", esES = "Receta: elixir de intelecto inferior", esMX = "Receta: elixir de intelecto inferior" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250978] = {
+				names = { enUS = "Recipe: Spellblasting Potion", esES = "Receta: poción de explosión de hechizos", esMX = "Receta: poción de hechicería explosiva" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250981] = {
+				names = { enUS = "Recipe: Major Spellblasting Potion", esES = "Receta: poción de explosión de hechizos sublime", esMX = "Receta: poción de hechicería explosiva sublime" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250984] = {
+				names = { enUS = "Recipe: Frenzy Potion", esES = "Receta: poción de frenesí", esMX = "Receta: poción frenética" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250987] = {
+				names = { enUS = "Recipe: Major Frenzy Potion", esES = "Receta: poción de frenesí sublime", esMX = "Receta: poción frenética sublime" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250990] = {
+				names = { enUS = "Recipe: Mender's Potion", esES = "Receta: poción de ensalmador", esMX = "Receta: poción de ensalmador" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250993] = {
+				names = { enUS = "Recipe: Major Mender's Potion", esES = "Receta: poción de ensalmador sublime", esMX = "Receta: poción de ensalmador sublime" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250994] = {
+				names = { enUS = "Recipe: Potion of Venomous Blood", esES = "Receta: poción de sangre venenosa", esMX = "Receta: poción de sangre venenosa" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250995] = {
+				names = { enUS = "Recipe: Caustic Smog Potion", esES = "Receta: poción de humo cáustico", esMX = "Receta: poción de esmog cáustico" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250997] = {
+				names = { enUS = "Recipe: Dragonfire Potion", esES = "Receta: poción de fuego de dragón", esMX = "Receta: poción de fuego de dragón" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250998] = {
+				names = { enUS = "Recipe: Potion of Elemental Purging", esES = "Receta: poción de purga elemental", esMX = "Receta: poción de purificación elemental" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252765] = {
+				names = { enUS = "Pattern: Brawler's Leather Belt", esES = "Patrón: cinturón de cuero de camorrista", esMX = "Patrón: cinturón de cuero de camorrista" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252766] = {
+				names = { enUS = "Pattern: Trapper's Leather Belt", esES = "Patrón: cinturón de cuero de trampero", esMX = "Patrón: cinturón de cuero de trampero" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252767] = {
+				names = { enUS = "Pattern: Defender's Leather Belt", esES = "Patrón: cinturón de cuero de defensor", esMX = "Patrón: cinturón de cuero de defensor" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252768] = {
+				names = { enUS = "Pattern: Totemic Leather Belt", esES = "Patrón: cinturón de cuero totémico", esMX = "Patrón: cinturón de cuero totémico" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252769] = {
+				names = { enUS = "Pattern: Stormrider's Leather Belt", esES = "Patrón: cinturón de cuero de jinete de la tormenta", esMX = "Patrón: cinturón de cuero de jinete de la tormenta" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252770] = {
+				names = { enUS = "Pattern: Wisdom's Leather Belt", esES = "Patrón: cinturón de cuero de la sabiduría", esMX = "Patrón: cinturón de cuero de sabiduría" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252777] = {
+				names = { enUS = "Pattern: Brawler's Leather Gloves", esES = "Patrón: guantes de cuero de camorrista", esMX = "Patrón: guantes de cuero de camorrista" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252778] = {
+				names = { enUS = "Pattern: Trapper's Leather Gloves", esES = "Patrón: guantes de cuero de trampero", esMX = "Patrón: guantes de cuero de trampero" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252779] = {
+				names = { enUS = "Pattern: Defender's Leather Gloves", esES = "Patrón: guantes de cuero de defensor", esMX = "Patrón: guantes de cuero de defensor" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252780] = {
+				names = { enUS = "Pattern: Totemic Leather Gloves", esES = "Patrón: guantes de cuero totémicos", esMX = "Patrón: guantes de cuero totémicos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252781] = {
+				names = { enUS = "Pattern: Stormrider's Leather Gloves", esES = "Patrón: guantes de cuero de jinete de la tormenta", esMX = "Patrón: guantes de cuero de jinete de la tormenta" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252782] = {
+				names = { enUS = "Pattern: Wisdom's Leather Gloves", esES = "Patrón: guantes de cuero de la sabiduría", esMX = "Patrón: guantes de cuero de sabiduría" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252786] = {
+				names = { enUS = "Pattern: Brawler's Leather Boots", esES = "Patrón: botas de cuero de camorrista", esMX = "Patrón: botas de cuero de camorrista" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252787] = {
+				names = { enUS = "Pattern: Trapper's Leather Boots", esES = "Patrón: botas de cuero de trampero", esMX = "Patrón: botas de cuero de trampero" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252788] = {
+				names = { enUS = "Pattern: Defender's Leather Boots", esES = "Patrón: botas de cuero de defensor", esMX = "Patrón: botas de cuero de defensor" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252789] = {
+				names = { enUS = "Pattern: Totemic Leather Boots", esES = "Patrón: botas de cuero totémicas", esMX = "Patrón: botas de cuero totémicas" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252790] = {
+				names = { enUS = "Pattern: Stormrider's Leather Boots", esES = "Patrón: botas de cuero de jinete de la tormenta", esMX = "Patrón: botas de cuero de jinete de la tormenta" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252791] = {
+				names = { enUS = "Pattern: Wisdom's Leather Boots", esES = "Patrón: botas de cuero de la sabiduría", esMX = "Patrón: botas de cuero de sabiduría" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252798] = {
+				names = { enUS = "Pattern: Brawler's Leather Hood", esES = "Patrón: caperuza de cuero de camorrista", esMX = "Patrón: caperuza de cuero de camorrista" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252799] = {
+				names = { enUS = "Pattern: Trapper's Leather Hood", esES = "Patrón: caperuza de cuero de trampero", esMX = "Patrón: caperuza de cuero de trampero" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252800] = {
+				names = { enUS = "Pattern: Defender's Leather Hood", esES = "Patrón: caperuza de cuero de defensor", esMX = "Patrón: caperuza de cuero de defensor" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252801] = {
+				names = { enUS = "Pattern: Totemic Leather Hood", esES = "Patrón: caperuza de cuero totémica", esMX = "Patrón: caperuza de cuero totémica" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252802] = {
+				names = { enUS = "Pattern: Stormrider's Leather Hood", esES = "Patrón: caperuza de cuero de jinete de la tormenta", esMX = "Patrón: caperuza de cuero de jinete de la tormenta" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252803] = {
+				names = { enUS = "Pattern: Wisdom's Leather Hood", esES = "Patrón: caperuza de cuero de la sabiduría", esMX = "Patrón: caperuza de cuero de sabiduría" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252805] = {
+				names = { enUS = "Pattern: Brawler's Leather Tunic", esES = "Patrón: guerrera de cuero de camorrista", esMX = "Patrón: túnica de cuero de camorrista" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252806] = {
+				names = { enUS = "Pattern: Trapper's Leather Tunic", esES = "Patrón: guerrera de cuero de trampero", esMX = "Patrón: túnica de cuero de trampero" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252807] = {
+				names = { enUS = "Pattern: Defender's Leather Tunic", esES = "Patrón: guerrera de cuero de defensor", esMX = "Patrón: túnica de cuero de defensor" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252808] = {
+				names = { enUS = "Pattern: Totemic Leather Tunic", esES = "Patrón: guerrera de cuero de totémica", esMX = "Patrón: túnica de cuero totémica" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252809] = {
+				names = { enUS = "Pattern: Stormrider's Leather Tunic", esES = "Patrón: guerrera de cuero de jinete de la tormenta", esMX = "Patrón: túnica de cuero de jinete de la tormenta" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252810] = {
+				names = { enUS = "Pattern: Wisdom's Leather Tunic", esES = "Patrón: guerrera de cuero de la sabiduría", esMX = "Patrón: túnica de cuero de sabiduría" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252820] = {
+				names = { enUS = "Pattern: Brawler's Leather Legguards", esES = "Patrón: musleras de cuero de camorrista", esMX = "Patrón: musleras de cuero de camorrista" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252821] = {
+				names = { enUS = "Pattern: Trapper's Leather Legguards", esES = "Patrón: musleras de cuero de trampero", esMX = "Patrón: musleras de cuero de trampero" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252822] = {
+				names = { enUS = "Pattern: Defender's Leather Kilt", esES = "Patrón: falda de cuero de defensor", esMX = "Patrón: falda de cuero de defensor" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252823] = {
+				names = { enUS = "Pattern: Totemic Leather Leggings", esES = "Patrón: leotardos de cuero totémicos", esMX = "Patrón: leotardos de cuero totémicos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252824] = {
+				names = { enUS = "Pattern: Stormrider's Leather Kilt", esES = "Patrón: falda de cuero de jinete de la tormenta", esMX = "Patrón: falda de cuero de jinete de la tormenta" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252825] = {
+				names = { enUS = "Pattern: Wisdom's Leather Leggings", esES = "Patrón: leotardos de cuero de la sabiduría", esMX = "Patrón: leotardos de cuero de sabiduría" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252834] = {
+				names = { enUS = "Pattern: Forceful Thick Armor Kit", esES = "Patrón: complemento grueso para armadura fuerte", esMX = "Patrón: refuerzo para armadura grueso contundente" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252836] = {
+				names = { enUS = "Pattern: Prowler's Leather Gloves", esES = "Patrón: guantes de cuero de merodeador", esMX = "Patrón: guantes de cuero de merodeador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252837] = {
+				names = { enUS = "Pattern: Skulker's Leather Gloves", esES = "Patrón: guantes de cuero de vagador", esMX = "Patrón: guantes de cuero de vagador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252838] = {
+				names = { enUS = "Pattern: Stalker's Leather Gloves", esES = "Patrón: guantes de cuero de acechador", esMX = "Patrón: guantes de cuero de acechador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252839] = {
+				names = { enUS = "Pattern: Warden's Leather Gloves", esES = "Patrón: guantes de cuero de celador", esMX = "Patrón: guantes de cuero de celador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252840] = {
+				names = { enUS = "Pattern: Skirmisher's Leather Gloves", esES = "Patrón: guantes de cuero de hostigador", esMX = "Patrón: guantes de cuero de hostigador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252841] = {
+				names = { enUS = "Pattern: Skycaller's Leather Gloves", esES = "Patrón: guantes de cuero de clamacielos", esMX = "Patrón: guantes de cuero de clamacielos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252842] = {
+				names = { enUS = "Pattern: Mender's Leather Gloves", esES = "Patrón: guantes de cuero de ensalmador", esMX = "Patrón: guantes de cuero de ensalmador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252848] = {
+				names = { enUS = "Pattern: Prowler's Leather Shoulders", esES = "Patrón: hombreras de cuero de merodeador", esMX = "Patrón: sobrehombros de cuero de merodeador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252849] = {
+				names = { enUS = "Pattern: Skulker's Leather Shoulder", esES = "Patrón: hombreras de cuero de vagador", esMX = "Patrón: sobrehombros de cuero de vagador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252850] = {
+				names = { enUS = "Pattern: Warden's Leather Shoulders", esES = "Patrón: hombreras de cuero de alcaide", esMX = "Patrón: sobrehombros de cuero de celador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252851] = {
+				names = { enUS = "Pattern: Skycaller's Leather Shoulders", esES = "Patrón: hombreras de cuero de Llamacielo", esMX = "Patrón: sobrehombros de cuero de clamacielos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252852] = {
+				names = { enUS = "Pattern: Mender's Leather Shoulders", esES = "Patrón: hombreras de cuero de ensalmador", esMX = "Patrón: sobrehombros de cuero de ensalmador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252853] = {
+				names = { enUS = "Pattern: Prowler's Leather Bracers", esES = "Patrón: brazales de cuero de merodeador", esMX = "Patrón: brazales de cuero de merodeador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252854] = {
+				names = { enUS = "Pattern: Skulker's Leather Bracers", esES = "Patrón: brazales de cuero de vagador", esMX = "Patrón: brazales de cuero de vagador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252855] = {
+				names = { enUS = "Pattern: Warden's Leather Bracers", esES = "Patrón: brazales de cuero de celador", esMX = "Patrón: brazales de cuero de celador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252856] = {
+				names = { enUS = "Pattern: Skycaller's Leather Bracers", esES = "Patrón: brazales de cuero de clamacielos", esMX = "Patrón: brazales de cuero de clamacielos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252857] = {
+				names = { enUS = "Pattern: Mender's Leather Bracers", esES = "Patrón: brazales de cuero de ensalmador", esMX = "Patrón: brazales de cuero de ensalmador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252860] = {
+				names = { enUS = "Pattern: Prowler's Leather Boots", esES = "Patrón: botas de cuero de merodeador", esMX = "Patrón: botas de cuero de merodeador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252861] = {
+				names = { enUS = "Pattern: Skulker's Leather Boots", esES = "Patrón: botas de cuero de vagador", esMX = "Patrón: botas de cuero de vagador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252862] = {
+				names = { enUS = "Pattern: Warden's Leather Boots", esES = "Patrón: botas de cuero de celador", esMX = "Patrón: botas de cuero de celador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252863] = {
+				names = { enUS = "Pattern: Skycaller's Leather Boots", esES = "Patrón: botas de cuero de clamacielos", esMX = "Patrón: botas de cuero de clamacielos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252864] = {
+				names = { enUS = "Pattern: Mender's Leather Boots", esES = "Patrón: botas de cuero de ensalmador", esMX = "Patrón: botas de cuero de ensalmador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252872] = {
+				names = { enUS = "Pattern: Prowler's Leather Waistguard", esES = "Patrón: guardarrenes de cuero de merodeador", esMX = "Patrón: guardarrenes de cuero de merodeador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252873] = {
+				names = { enUS = "Pattern: Skulker's Leather Waistguard", esES = "Patrón: guardarrenes de cuero de vagador", esMX = "Patrón: guardarrenes de cuero de vagador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252874] = {
+				names = { enUS = "Pattern: Warden's Leather Waistguard", esES = "Patrón: guardarrenes de cuero de celador", esMX = "Patrón: guardarrenes de cuero de celador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252875] = {
+				names = { enUS = "Pattern: Skycaller's Leather Waistguard", esES = "Patrón: guardarrenes de cuero de clamacielos", esMX = "Patrón: guardarrenes de cuero de clamacielos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252876] = {
+				names = { enUS = "Pattern: Mender's Leather Waistguard", esES = "Patrón: guardarrenes de cuero de ensalmador", esMX = "Patrón: guardarrenes de cuero de ensalmador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252900] = {
+				names = { enUS = "Pattern: Stalker's Mail Shoulders", esES = "Patrón: hombreras de malla de acechador", esMX = "Patrón: sobrehombros de malla de acechador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252901] = {
+				names = { enUS = "Pattern: Skycaller's Mail Shoulders", esES = "Patrón: hombreras de malla de Llamacielo", esMX = "Patrón: sobrehombros de malla de clamacielos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252902] = {
+				names = { enUS = "Pattern: Skirmisher's Mail Shoulders", esES = "Patrón: hombreras de malla de tramador", esMX = "Patrón: sobrehombros de malla de hostigador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252903] = {
+				names = { enUS = "Pattern: Mender's Mail Shoulders", esES = "Patrón: hombreras de malla de ensalmador", esMX = "Patrón: sobrehombros de malla de ensalmador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252904] = {
+				names = { enUS = "Pattern: Stalker's Mail Bracers", esES = "Patrón: brazales de malla de acechador", esMX = "Patrón: brazales de malla de acechador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252905] = {
+				names = { enUS = "Pattern: Skycaller's Mail Bracers", esES = "Patrón: brazales de malla de clamacielos", esMX = "Patrón: brazales de malla de clamacielos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252906] = {
+				names = { enUS = "Pattern: Skirmisher's Mail Bracers", esES = "Patrón: brazales de malla de hostigador", esMX = "Patrón: brazales de malla de hostigador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252907] = {
+				names = { enUS = "Pattern: Mender's Mail Bracers", esES = "Patrón: brazales de malla de ensalmador", esMX = "Patrón: brazales de malla de ensalmador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252910] = {
+				names = { enUS = "Pattern: Stalker's Mail Sabatons", esES = "Patrón: escarpes de malla de acechador", esMX = "Patrón: escarpes de malla de acechador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252911] = {
+				names = { enUS = "Pattern: Skycaller's Mail Sabatons", esES = "Patrón: escarpes de malla de clamacielos", esMX = "Patrón: escarpes de malla de clamacielos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252912] = {
+				names = { enUS = "Pattern: Skirmisher's Mail Sabatons", esES = "Patrón: escarpes de malla de hostigador", esMX = "Patrón: escarpes de malla de hostigador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252913] = {
+				names = { enUS = "Pattern: Mender's Mail Sabatons", esES = "Patrón: escarpes de malla de ensalmador", esMX = "Patrón: escarpes de malla de ensalmador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252922] = {
+				names = { enUS = "Pattern: Stalker's Mail Belt", esES = "Patrón: cinturón de malla de acechador", esMX = "Patrón: cinturón de malla de acechador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252923] = {
+				names = { enUS = "Pattern: Skycaller's Mail Belt", esES = "Patrón: cinturón de malla de clamacielos", esMX = "Patrón: cinturón de malla de clamacielos" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252924] = {
+				names = { enUS = "Pattern: Skirmisher's Mail Belt", esES = "Patrón: cinturón de malla de hostigador", esMX = "Patrón: cinturón de malla de hostigador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252925] = {
+				names = { enUS = "Pattern: Mender's Mail Belt", esES = "Patrón: cinturón de malla de ensalmador", esMX = "Patrón: cinturón de malla de ensalmador" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[252941] = {
+				names = { enUS = "Pattern: Mystic Rugged Armor Kit", esES = "Patrón: complemento basto para armadura místico", esMX = "Patrón: refuerzo para armadura basto místico" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
 			[253665] = {
 				names = { enUS = "Pattern: Linen Reagent Bag", esES = "Patrón: bolsa de componentes de lino", esMX = "Patrón: bolsa de componentes de lino" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 135, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 135, faction = "Alliance" },
 				},
 			},
 			[253668] = {
 				names = { enUS = "Pattern: Woolen Reagent Bag", esES = "Patrón: bolsa de componentes de lana", esMX = "Patrón: bolsa de componentes de lana" },
 				sources = {
 					{ "vendor", 1454, points = { { 1437, 813, 5588 } }, price = 225, faction = "Alliance" },
+					{ "vendor", 3091, points = { { 1433, 2201, 4539 } }, price = 225, faction = "Alliance" },
+				},
+			},
+			[253890] = {
+				names = { enUS = "Pattern: Pristine Boots", esES = "Patrón: botas prístinas", esMX = "Patrón: botas prístinas" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253892] = {
+				names = { enUS = "Pattern: Silky Boots", esES = "Patrón: botas sedosas", esMX = "Patrón: botas sedosas" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253894] = {
+				names = { enUS = "Pattern: Flame Boots", esES = "Patrón: botas de llamas", esMX = "Patrón: botas llameantes" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253896] = {
+				names = { enUS = "Pattern: Shadow Boots", esES = "Patrón: botas de las Sombras", esMX = "Patrón: botas sombrías" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253898] = {
+				names = { enUS = "Pattern: Pearly Boots", esES = "Patrón: botas nacaradas", esMX = "Patrón: botas perladas" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253900] = {
+				names = { enUS = "Pattern: Shining Boots", esES = "Patrón: botas brillantes", esMX = "Patrón: botas relucientes" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253914] = {
+				names = { enUS = "Pattern: Pristine Gloves", esES = "Patrón: guantes prístinos", esMX = "Patrón: guantes prístinos" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253916] = {
+				names = { enUS = "Pattern: Silky Gloves", esES = "Patrón: guantes sedosos", esMX = "Patrón: guantes sedosos" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253918] = {
+				names = { enUS = "Pattern: Flame Gloves", esES = "Patrón: guantes de llamas", esMX = "Patrón: guantes llameantes" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253920] = {
+				names = { enUS = "Pattern: Shadow Gloves", esES = "Patrón: guantes de las Sombras", esMX = "Patrón: guantes sombríos" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253922] = {
+				names = { enUS = "Pattern: Pearly Gloves", esES = "Patrón: guantes nacarados", esMX = "Patrón: guantes perlados" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253924] = {
+				names = { enUS = "Pattern: Shining Gloves", esES = "Patrón: guantes brillantes", esMX = "Patrón: guantes relucientes" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253926] = {
+				names = { enUS = "Pattern: Pristine Sash", esES = "Patrón: fajín prístino", esMX = "Patrón: fajín prístino" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253928] = {
+				names = { enUS = "Pattern: Silky Sash", esES = "Patrón: fajín sedoso", esMX = "Patrón: fajín sedoso" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253930] = {
+				names = { enUS = "Pattern: Flame Sash", esES = "Patrón: fajín de llamas", esMX = "Patrón: fajín llameante" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253932] = {
+				names = { enUS = "Pattern: Shadow Sash", esES = "Patrón: fajín de las Sombras", esMX = "Patrón: fajín sombrío" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253934] = {
+				names = { enUS = "Pattern: Pearly Sash", esES = "Patrón: fajín nacarado", esMX = "Patrón: fajín perlado" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253936] = {
+				names = { enUS = "Pattern: Shining Sash", esES = "Patrón: fajín brillante", esMX = "Patrón: fajín reluciente" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253950] = {
+				names = { enUS = "Pattern: Pristine Circlet", esES = "Patrón: diadema prístina", esMX = "Patrón: aro prístino" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253952] = {
+				names = { enUS = "Pattern: Silky Circlet", esES = "Patrón: diadema sedosa", esMX = "Patrón: aro sedoso" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253954] = {
+				names = { enUS = "Pattern: Flame Circlet", esES = "Patrón: diadema de llamas", esMX = "Patrón: aro llameante" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253956] = {
+				names = { enUS = "Pattern: Shadow Circlet", esES = "Patrón: diadema de las Sombras", esMX = "Patrón: aro sombrío" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253958] = {
+				names = { enUS = "Pattern: Pearly Circlet", esES = "Patrón: diadema nacarada", esMX = "Patrón: aro perlado" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253960] = {
+				names = { enUS = "Pattern: Shining Circlet", esES = "Patrón: diadema brillante", esMX = "Patrón: aro reluciente" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253962] = {
+				names = { enUS = "Pattern: Pristine Gown", esES = "Patrón: gonela prístina", esMX = "Patrón: vestido prístino" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253964] = {
+				names = { enUS = "Pattern: Silky Gown", esES = "Patrón: gonela sedosa", esMX = "Patrón: vestido sedoso" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253966] = {
+				names = { enUS = "Pattern: Flame Gown", esES = "Patrón: gonela de llamas", esMX = "Patrón: vestido llameante" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253968] = {
+				names = { enUS = "Pattern: Shadow Gown", esES = "Patrón: gonela de las Sombras", esMX = "Patrón: vestido sombrío" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253970] = {
+				names = { enUS = "Pattern: Pearly Gown", esES = "Patrón: gonela nacarada", esMX = "Patrón: vestido perlado" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253972] = {
+				names = { enUS = "Pattern: Shining Gown", esES = "Patrón: gonela brillante", esMX = "Patrón: vestido reluciente" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253988] = {
+				names = { enUS = "Pattern: Pristine Leggings", esES = "Patrón: leotardos prístinos", esMX = "Patrón: leotardos prístinos" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253990] = {
+				names = { enUS = "Pattern: Silky Leggings", esES = "Patrón: leotardos sedosos", esMX = "Patrón: leotardos sedosos" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253992] = {
+				names = { enUS = "Pattern: Flame Leggings", esES = "Patrón: leotardos de llamas", esMX = "Patrón: leotardos llameantes" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253994] = {
+				names = { enUS = "Pattern: Shadow Leggings", esES = "Patrón: leotardos de las Sombras", esMX = "Patrón: leotardos sombríos" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253996] = {
+				names = { enUS = "Pattern: Pearly Leggings", esES = "Patrón: leotardos nacarados", esMX = "Patrón: leotardos perlados" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[253998] = {
+				names = { enUS = "Pattern: Shining Leggings", esES = "Patrón: leotardos brillantes", esMX = "Patrón: leotardos relucientes" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254024] = {
+				names = { enUS = "Pattern: Frothing Handwraps", esES = "Patrón: manijas rabiosas", esMX = "Patrón: manijas rabiosas" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254026] = {
+				names = { enUS = "Pattern: Fiery Handwraps", esES = "Patrón: manijas ígneas", esMX = "Patrón: manijas ardientes" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254028] = {
+				names = { enUS = "Pattern: Black Handwraps", esES = "Patrón: manijas negras", esMX = "Patrón: manijas negras" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254030] = {
+				names = { enUS = "Pattern: Golden Handwraps", esES = "Patrón: manijas doradas", esMX = "Patrón: manijas doradas" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254032] = {
+				names = { enUS = "Pattern: Radiant Handwraps", esES = "Patrón: manijas radiantes", esMX = "Patrón: manijas radiantes" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254036] = {
+				names = { enUS = "Pattern: Mageweave Reagent Bag", esES = "Patrón: bolsa de componentes de tejido mágico", esMX = "Patrón: bolsa de componentes de tejido mágico" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254050] = {
+				names = { enUS = "Pattern: Nethergeld Shoulders", esES = "Patrón: hombreras de diezmo abisal", esMX = "Patrón: sobrehombros tajoabisales" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254052] = {
+				names = { enUS = "Pattern: Netherfroth Shoulders", esES = "Patrón: hombreras de rabia abisal", esMX = "Patrón: sobrehombros abisarrábicos" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254054] = {
+				names = { enUS = "Pattern: Netherflame Shoulders", esES = "Patrón: hombreras de llama abisal", esMX = "Patrón: sobrehombros de llama abisal" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254056] = {
+				names = { enUS = "Pattern: Netherpearl Shoulders", esES = "Patrón: hombreras de perla abisal", esMX = "Patrón: sobrehombros perlabisales" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254058] = {
+				names = { enUS = "Pattern: Nethershine Shoulders", esES = "Patrón: hombreras de brillo abisal", esMX = "Patrón: sobrehombros brilloabisales" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254060] = {
+				names = { enUS = "Pattern: Netherlight Shoulders", esES = "Patrón: hombreras de Luz Abisal", esMX = "Patrón: sobrehombros de luz abisal" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254062] = {
+				names = { enUS = "Pattern: Nethergeld Cuffs", esES = "Patrón: puños de diezmo abisal", esMX = "Patrón: puños tajoabisales" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254064] = {
+				names = { enUS = "Pattern: Netherfroth Cuffs", esES = "Patrón: puños de rabia abisal", esMX = "Patrón: puños abisarrábicos" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254066] = {
+				names = { enUS = "Pattern: Netherflame Cuffs", esES = "Patrón: puños de llama abisal", esMX = "Patrón: puños de llama abisal" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254068] = {
+				names = { enUS = "Pattern: Netherpearl Cuffs", esES = "Patrón: puños de perla abisal", esMX = "Patrón: puños perlabisales" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254070] = {
+				names = { enUS = "Pattern: Nethershine Cuffs", esES = "Patrón: puños de brillo abisal", esMX = "Patrón: puños brilloabisales" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254072] = {
+				names = { enUS = "Pattern: Netherlight Cuffs", esES = "Patrón: puños de Luz Abisal", esMX = "Patrón: puños de luz abisal" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254080] = {
+				names = { enUS = "Pattern: Runecloth Reagent Bag", esES = "Patrón: bolsa de componentes de paño rúnico", esMX = "Patrón: bolsa de componentes de paño rúnico" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254082] = {
+				names = { enUS = "Pattern: Gilded Waistcord", esES = "Patrón: ceñidor áureo", esMX = "Patrón: correa áurea" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254084] = {
+				names = { enUS = "Pattern: Frothing Waistcord", esES = "Patrón: ceñidor rabioso", esMX = "Patrón: correa rabiosa" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254086] = {
+				names = { enUS = "Pattern: Fiery Waistcord", esES = "Patrón: ceñidor ígneo", esMX = "Patrón: correa ardiente" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254088] = {
+				names = { enUS = "Pattern: Black Waistcord", esES = "Patrón: ceñidor negro", esMX = "Patrón: correa negra" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254090] = {
+				names = { enUS = "Pattern: Golden Waistcord", esES = "Patrón: ceñidor dorado", esMX = "Patrón: correa dorada" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254092] = {
+				names = { enUS = "Pattern: Radiant Waistcord", esES = "Patrón: ceñidor radiante", esMX = "Patrón: correa radiante" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254108] = {
+				names = { enUS = "Pattern: Gilded Sandals", esES = "Patrón: sandalias áureas", esMX = "Patrón: sandalias áureas" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254110] = {
+				names = { enUS = "Pattern: Frothing Sandals", esES = "Patrón: sandalias rabiosas", esMX = "Patrón: sandalias rabiosas" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254112] = {
+				names = { enUS = "Pattern: Fiery Sandals", esES = "Patrón: sandalias ígneas", esMX = "Patrón: sandalias ardientes" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254114] = {
+				names = { enUS = "Pattern: Black Sandals", esES = "Patrón: sandalias negras", esMX = "Patrón: sandalias negras" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254116] = {
+				names = { enUS = "Pattern: Golden Sandals", esES = "Patrón: sandalias doradas", esMX = "Patrón: sandalias doradas" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[254118] = {
+				names = { enUS = "Pattern: Radiant Sandals", esES = "Patrón: sandalias radiantes", esMX = "Patrón: sandalias radiantes" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254548] = {
@@ -1794,10 +3340,77 @@ pack.categories.items = function()
 					{ "npc", 114, points = { { 1436, 3729, 5153 }, { 1436, 4051, 5398 }, { 1436, 4352, 3529 }, { 1436, 4478, 3692 }, { 1436, 4622, 3420 } } },
 				},
 			},
+			[262766] = {
+				names = { enUS = "Reins of the Pack Kodo", esES = "Riendas del kodo de carga", esMX = "Riendas del kodo de carga" },
+				sources = {
+					{ "vendor", 256736, points = { { 1433, 843, 7224 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[271621] = {
+				names = { enUS = "Alchemy Certification", esES = "Certificado de alquimia", esMX = "Certificado de alquimia" },
+				sources = {
+					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[271624] = {
+				names = { enUS = "Enchanting Certification", esES = "Certificado de encantamiento", esMX = "Certificado de encantamiento" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[271626] = {
+				names = { enUS = "Leatherworking Certification", esES = "Certificado de peletería", esMX = "Certificado de peletería" },
+				sources = {
+					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[271627] = {
+				names = { enUS = "Tailoring Certification", esES = "Certificado de sastrería", esMX = "Certificado de sastrería" },
+				sources = {
+					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[272941] = {
+				names = { enUS = "Thick Logs", esES = "Troncos gruesos", esMX = "Troncos gruesos" },
+				sources = {
+					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 180000, faction = "Alliance" },
+					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 200000, faction = "Alliance" },
+				},
+			},
 			[273636] = {
 				names = { enUS = "Chef's Knife", esES = "Cuchillo de chef", esMX = "Cuchillo de chef" },
 				sources = {
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 300, faction = "Alliance" },
+				},
+			},
+			[274393] = {
+				names = { enUS = "Formula: Enchant Off Hand - Wisdom", esES = "Fórmula: Encantar mano secundaria - Sabiduría", esMX = "Fórmula: encantar mano izq.: sabiduría" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[274394] = {
+				names = { enUS = "Formula: Enchant 2H Weapon - Spellblasting", esES = "Formula: Enchant 2H Weapon - Spellblasting", esMX = "Formula: Enchant 2H Weapon - Spellblasting" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[274398] = {
+				names = { enUS = "Formula: Enchant Gloves - Superior Strength", esES = "Fórmula: Encantar guantes: fuerza excelente", esMX = "Fórmula: encantar guantes: fuerza excelente" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[274399] = {
+				names = { enUS = "Formula: Enchant Cloak - Agility", esES = "Fórmula: Encantar capa: agilidad", esMX = "Fórmula: encantar capa: agilidad" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[274401] = {
+				names = { enUS = "Formula: Enchant Bracer - Greater Spellpower", esES = "Fórmula: Encantar brazales: poder con hechizos superior", esMX = "Fórmula: encantar brazales: poder con hechizos superior" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[277113] = {
@@ -1848,10 +3461,32 @@ pack.categories.items = function()
 					{ "object", 694785, areas = { { 1429, 5383, 6658, 5387, 6643, 5397, 6636, 5466, 6594, 5532, 6583, 5542, 6590, 5578, 6638, 5582, 6653, 5578, 6668, 5568, 6675, 5434, 6704, 5397, 6680, 5387, 6673 } } },
 				},
 			},
+			[286214] = {
+				names = { esES = "Pétalo de floraocaso" },
+				quests = { 99130 },
+				sources = {
+					{ "object", 694855, areas = { { 1429, 3181, 8554, 3185, 8539, 3276, 8394, 3286, 8387, 3296, 8394, 3340, 8536, 3344, 8551, 3326, 8672, 3322, 8687, 3312, 8694, 3195, 8653, 3185, 8646, 3181, 8631 } } },
+				},
+			},
+			[286215] = {
+				names = { esES = "Vial de sangre animal" },
+				quests = { 99130 },
+				sources = {
+					{ "npc", 113, points = { { 1429, 3212, 8575 }, { 1429, 3370, 8941 }, { 1429, 3812, 9051 }, { 1429, 3876, 9075 }, { 1429, 4263, 7648 } } },
+					{ "npc", 822, points = { { 1429, 4331, 8088 } } },
+				},
+			},
+			[289560] = {
+				names = { enUS = "Formula: Enchant Boots - Speed", esES = "Fórmula: encantar botas: velocidad", esMX = "Fórmula: encantar botas: velocidad" },
+				sources = {
+					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
+				},
+			},
 		},
 		-- [npcID] = { [locale] = name }: the sources' names
 		npcs = {
 			[6] = { esES = "Alimaña kóbold" },
+			[30] = { esES = "Araña del bosque" },
 			[36] = { esES = "Gólem de la cosecha" },
 			[38] = { esES = "Matona Defias" },
 			[40] = { esES = "Minero kóbold" },
@@ -1864,6 +3499,7 @@ pack.categories.items = function()
 			[95] = { esES = "Contrabandista Defias" },
 			[97] = { esES = "Jabato Zarparrío" },
 			[103] = { esES = "Garrick Piesuaves" },
+			[113] = { esES = "Jabalí colmillopétreo" },
 			[114] = { esES = "Vigilante de la cosecha" },
 			[116] = { esES = "Bandido Defias" },
 			[117] = { esES = "Gnoll Zarparrío" },
@@ -1896,14 +3532,23 @@ pack.categories.items = function()
 			[504] = { esES = "Trampera Defias" },
 			[513] = { esES = "Redista múrloc" },
 			[515] = { esES = "Asaltante múrloc" },
+			[524] = { esES = "Jabalí Ocultorroca" },
 			[525] = { esES = "Lobo sarnoso" },
+			[547] = { esES = "Gran dentosangre" },
 			[550] = { esES = "Mensajero Defias" },
 			[589] = { esES = "Saqueador Defias" },
 			[590] = { esES = "Despojadora Defias" },
 			[732] = { esES = "Rondador múrloc" },
+			[777] = { esES = "Amy Davenport" },
+			[789] = { esES = "Kimberly Hiett" },
+			[790] = { esES = "Karen Taylor" },
+			[793] = { esES = "Kara Adams" },
+			[822] = { esES = "Oso del bosque joven" },
 			[824] = { esES = "Cavador Defias" },
 			[833] = { esES = "Coyote líder" },
 			[834] = { esES = "Coyote" },
+			[894] = { esES = "Homer Pedregosa" },
+			[956] = { esES = "Dorin Filosón" },
 			[1109] = { esES = "Desgarrador" },
 			[1165] = { esES = "Geomántico Rompecantos" },
 			[1167] = { esES = "Cavador Rompecantos" },
@@ -1926,15 +3571,26 @@ pack.categories.items = function()
 			[1459] = { esES = "Naela Trance" },
 			[1462] = { esES = "Edwina Monzor" },
 			[1922] = { esES = "Lobo gris del bosque" },
+			[3085] = { esES = "Gloria Femmel" },
+			[3089] = { esES = "Sherman Femmel" },
+			[3091] = { esES = "Franklin Hamar" },
 			[3178] = { esES = "Stuart Fleming" },
 			[3291] = { esES = "Greishan Calefacero" },
 			[3937] = { esES = "Kira Cántico" },
 			[6298] = { esES = "Thelgrum Rocamartillo" },
 			[6300] = { esES = "Elisa Mano de Acero" },
 			[6301] = { esES = "Gorbold Mano de Acero" },
+			[6727] = { esES = "Tabernero Brianna" },
 			[6737] = { esES = "Tabernero Shaussiy" },
 			[248362] = { esES = "Buscabrillantes Narf" },
+			[248464] = { esES = "Nimsy" },
 			[248474] = { esES = "Geoescultora Yip" },
+			[256729] = { esES = "Nina Fuegocierto" },
+			[256731] = { esES = "Kalsey Sanden" },
+			[256732] = { esES = "Alynsia" },
+			[256734] = { esES = "Daniel Cantopuntada" },
+			[256735] = { esES = "Mivin Tejesombra" },
+			[256736] = { esES = "Huey Clarosol" },
 		},
 		-- [objectID] = { [locale] = name }: the sources' names
 		objects = {
