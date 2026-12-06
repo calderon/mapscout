@@ -247,6 +247,17 @@ describe("Core/Contribute.lua", function()
 			}, { strsplit("\n", opened.text) })
 		end)
 
+		it("names a meeting stone as such, not by its service's code", function()
+			pack = { version = "0.2.0", categories = {} }
+			session(nil)
+			ns.Contribute.SetOn(true)
+			frame:Fire("LFG_LIST_SHOW_SEARCH", { 799 }, true)
+			opened = nil
+			ns.CopyWindow = { Open = function(spec) opened = spec end }
+			ns.Contribute.ShowSaved()
+			assert.matches("· Meeting stone · 35.6, 60.4", opened.text, 1, true)
+		end)
+
 		it("names the zone when the game knows it, and a quest's givers", function()
 			keepSome()
 			StubGlobals({ C_Map = setmetatable({ GetMapInfo = function(id)
