@@ -19,6 +19,9 @@ pack.categories.spirithealers = function()
 			[1436] = {
 				{ 5198, 4915 },
 			},
+			[1437] = {
+				{ 4948, 4140 },
+			},
 		},
 	}
 end
