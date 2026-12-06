@@ -9,6 +9,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		[3100] = { name = "Grunt", raw = "Grunt", friendly = "H", spawns = { [1] = { { 60, 60 } } } },
 		[500] = { name = "Perdido", raw = "Lost", spawns = { [9999] = { { 10, 10 } } } },
 		[501] = { name = "Unknown", raw = "Unknown", spawns = { [1] = { { 20, 20 } } } },
+		[165189] = { name = "Carrion Bird", raw = "Cat", spawns = { [1] = { { 25, 25 } } } },
 	}
 	local PACK = {
 		creatures = {
@@ -118,6 +119,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		assert.is_table(found[3100]) -- Horde: can be fought
 		assert.is_nil(found[500]) -- no known map
 		assert.is_nil(found[501]) -- no real name
+		assert.is_nil(found[165189]) -- a placeholder left out by hand
 		assert.equal(1, #found[299].areas) -- the spawn off the map is left out
 	end)
 
