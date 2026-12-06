@@ -1,11 +1,20 @@
 key,item,locale,name,source,sourceID,uiMap,x,y
 117:npc:478:1429:254:884,117,esES,Cecina dura,npc,478,1429,0.2548,0.8844
 117:npc:478:1429:678:492,117,esES,Cecina dura,npc,478,1429,0.6788,0.4925
+117:object:106318:1429:524:589,117,esES,Cecina dura,object,106318,1429,0.524,0.5893
 118:npc:46:1429:799:555,118,esES,Poción de curación menor,npc,46,1429,0.7991,0.5553
 118:npc:97:1429:274:866,118,esES,Poción de curación menor,npc,97,1429,0.2743,0.866
 118:npc:732:1429:782:572,118,esES,Poción de curación menor,npc,732,1429,0.7823,0.5721
+118:object:106318:1429:524:589,118,esES,Poción de curación menor,object,106318,1429,0.524,0.5893
 118:object:106319:1436:460:385,118,esES,Poción de curación menor,object,106319,1436,0.4605,0.3853
+159:npc:6:1429:475:359,159,esES,Agua de manantial refrescante,npc,6,1429,0.4755,0.3592
+159:npc:6:1429:490:363,159,esES,Agua de manantial refrescante,npc,6,1429,0.4902,0.363
+159:npc:38:1429:516:470,159,esES,Agua de manantial refrescante,npc,38,1429,0.5168,0.4708
+159:npc:38:1429:537:467,159,esES,Agua de manantial refrescante,npc,38,1429,0.537,0.4678
 159:npc:46:1429:799:588,159,esES,Agua de manantial refrescante,npc,46,1429,0.7998,0.588
+159:npc:80:1429:502:266,159,esES,Agua de manantial refrescante,npc,80,1429,0.5024,0.2665
+159:npc:257:1429:469:337,159,esES,Agua de manantial refrescante,npc,257,1429,0.4695,0.3371
+159:npc:285:1429:539:656,159,esES,Agua de manantial refrescante,npc,285,1429,0.5394,0.6567
 159:npc:478:1429:246:933,159,esES,Agua de manantial refrescante,npc,478,1429,0.2461,0.9332
 159:npc:478:1429:273:868,159,esES,Agua de manantial refrescante,npc,478,1429,0.2737,0.8686
 159:npc:478:1429:283:880,159,esES,Agua de manantial refrescante,npc,478,1429,0.2834,0.8802
@@ -14,6 +23,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 159:npc:732:1429:791:578,159,esES,Agua de manantial refrescante,npc,732,1429,0.7911,0.5789
 159:object:3658:1429:249:891,159,esES,Agua de manantial refrescante,object,3658,1429,0.2492,0.8913
 159:object:106318:1429:683:448,159,esES,Agua de manantial refrescante,object,106318,1429,0.6836,0.448
+182:npc:103:1429:568:487,182,esES,Cabeza de Garrick,npc,103,1429,0.5683,0.4871
 414:npc:504:1436:482:474,414,esES,Pincho Dalaran,npc,504,1436,0.4826,0.4742
 723:npc:157:1436:479:508,723,esES,Hígado de Dentosangre,npc,157,1436,0.4798,0.5086
 723:npc:454:1436:442:316,723,esES,Hígado de Dentosangre,npc,454,1436,0.4427,0.3167
@@ -94,6 +104,25 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 732:npc:114:1436:461:354,732,esES,Okra,npc,114,1436,0.4613,0.3549
 732:npc:114:1436:462:342,732,esES,Okra,npc,114,1436,0.4622,0.342
 732:npc:114:1436:470:344,732,esES,Okra,npc,114,1436,0.4708,0.3446
+750:npc:299:1429:457:428,750,esES,Carne de lobo dura,npc,299,1429,0.4574,0.4289
+750:npc:299:1429:461:424,750,esES,Carne de lobo dura,npc,299,1429,0.4619,0.4244
+750:npc:299:1429:465:417,750,esES,Carne de lobo dura,npc,299,1429,0.4651,0.4176
+750:npc:299:1429:466:381,750,esES,Carne de lobo dura,npc,299,1429,0.4661,0.3817
+750:npc:299:1429:472:378,750,esES,Carne de lobo dura,npc,299,1429,0.4721,0.3786
+750:npc:299:1429:475:378,750,esES,Carne de lobo dura,npc,299,1429,0.4751,0.3785
+750:npc:299:1429:486:378,750,esES,Carne de lobo dura,npc,299,1429,0.4862,0.378
+750:npc:299:1429:490:378,750,esES,Carne de lobo dura,npc,299,1429,0.4906,0.3783
+752:npc:38:1429:514:492,752,esES,Arpillera roja,npc,38,1429,0.5148,0.4928
+752:npc:38:1429:516:470,752,esES,Arpillera roja,npc,38,1429,0.5168,0.4708
+752:npc:38:1429:516:497,752,esES,Arpillera roja,npc,38,1429,0.5162,0.4979
+752:npc:38:1429:519:505,752,esES,Arpillera roja,npc,38,1429,0.5194,0.5052
+752:npc:38:1429:522:509,752,esES,Arpillera roja,npc,38,1429,0.5228,0.5096
+752:npc:38:1429:525:474,752,esES,Arpillera roja,npc,38,1429,0.5254,0.4744
+752:npc:38:1429:527:515,752,esES,Arpillera roja,npc,38,1429,0.5279,0.5154
+752:npc:38:1429:532:506,752,esES,Arpillera roja,npc,38,1429,0.532,0.5068
+752:npc:38:1429:533:498,752,esES,Arpillera roja,npc,38,1429,0.5333,0.4984
+752:npc:38:1429:538:491,752,esES,Arpillera roja,npc,38,1429,0.5385,0.4912
+752:npc:38:1429:549:491,752,esES,Arpillera roja,npc,38,1429,0.5495,0.4915
 769:npc:157:1436:391:415,769,esES,Trozo de carne de jabalí,npc,157,1436,0.3915,0.4155
 769:npc:157:1436:412:455,769,esES,Trozo de carne de jabalí,npc,157,1436,0.4129,0.4553
 769:npc:157:1436:474:479,769,esES,Trozo de carne de jabalí,npc,157,1436,0.4749,0.4799
@@ -114,6 +143,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 769:npc:1191:1432:639:647,769,esES,Trozo de carne de jabalí,npc,1191,1432,0.6394,0.647
 774:npc:46:1429:798:556,774,esES,Malaquita,npc,46,1429,0.7983,0.5567
 774:npc:97:1429:691:462,774,esES,Malaquita,npc,97,1429,0.6916,0.4622
+774:npc:285:1429:552:660,774,esES,Malaquita,npc,285,1429,0.5528,0.6607
 774:npc:732:1429:792:579,774,esES,Malaquita,npc,732,1429,0.7925,0.5799
 780:npc:46:1429:782:575,780,esES,Aletas de múrloc rotas,npc,46,1429,0.7823,0.5759
 780:npc:46:1429:792:552,780,esES,Aletas de múrloc rotas,npc,46,1429,0.7925,0.5529
@@ -133,6 +163,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 782:npc:478:1429:277:812,782,esES,Banda gnoll pintada,npc,478,1429,0.2778,0.8123
 782:npc:478:1429:283:880,782,esES,Banda gnoll pintada,npc,478,1429,0.2834,0.8802
 782:npc:478:1429:284:875,782,esES,Banda gnoll pintada,npc,478,1429,0.2845,0.8759
+805:npc:38:1429:539:495,805,esES,Faltriquera roja pequeña,npc,38,1429,0.5399,0.4954
 814:npc:36:1436:350:469,814,esES,Botella de aceite,npc,36,1436,0.3501,0.4693
 814:npc:36:1436:360:462,814,esES,Botella de aceite,npc,36,1436,0.36,0.4623
 814:npc:36:1436:363:475,814,esES,Botella de aceite,npc,36,1436,0.3637,0.4755
@@ -210,6 +241,11 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 1528:object:2724:1436:515:319,1528,esES,Un puñado de copos,object,2724,1436,0.5153,0.3191
 1528:object:2724:1436:517:143,1528,esES,Un puñado de copos,object,2724,1436,0.5177,0.1432
 1972:npc:474:1429:773:516,1972,esES,Escritura de Páramos de Poniente,npc,474,1429,0.7732,0.5163
+2070:npc:38:1429:527:515,2070,esES,Queso azul de Darnassus,npc,38,1429,0.5279,0.5154
+2070:npc:38:1429:538:491,2070,esES,Queso azul de Darnassus,npc,38,1429,0.5385,0.4912
+2070:npc:38:1429:540:476,2070,esES,Queso azul de Darnassus,npc,38,1429,0.5401,0.4768
+2070:npc:38:1429:549:491,2070,esES,Queso azul de Darnassus,npc,38,1429,0.5495,0.4915
+2070:npc:103:1429:568:487,2070,esES,Queso azul de Darnassus,npc,103,1429,0.5683,0.4871
 2070:npc:474:1429:724:550,2070,esES,Queso azul de Darnassus,npc,474,1429,0.7246,0.5509
 2070:object:106318:1429:683:448,2070,esES,Queso azul de Darnassus,object,106318,1429,0.6836,0.448
 2239:npc:473:1429:710:806,2239,esES,El anillo del coleccionista,npc,473,1429,0.7109,0.8065
@@ -218,6 +254,11 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 2287:npc:1165:1432:707:669,2287,esES,Anca de carne,npc,1165,1432,0.707,0.6693
 2287:npc:1426:1436:289:489,2287,esES,Anca de carne,npc,1426,1436,0.2896,0.4892
 2455:object:106319:1436:426:122,2455,esES,Poción de maná menor,object,106319,1436,0.4263,0.122
+2589:npc:6:1429:475:362,2589,esES,Paño de lino,npc,6,1429,0.475,0.3625
+2589:npc:38:1429:516:470,2589,esES,Paño de lino,npc,38,1429,0.5168,0.4708
+2589:npc:38:1429:525:474,2589,esES,Paño de lino,npc,38,1429,0.5254,0.4744
+2589:npc:38:1429:532:506,2589,esES,Paño de lino,npc,38,1429,0.532,0.5068
+2589:npc:38:1429:538:491,2589,esES,Paño de lino,npc,38,1429,0.5385,0.4912
 2589:npc:40:1429:608:510,2589,esES,Paño de lino,npc,40,1429,0.6082,0.5101
 2589:npc:40:1429:614:481,2589,esES,Paño de lino,npc,40,1429,0.6141,0.481
 2589:npc:40:1429:614:487,2589,esES,Paño de lino,npc,40,1429,0.6145,0.4876
@@ -225,6 +266,9 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 2589:npc:40:1429:625:566,2589,esES,Paño de lino,npc,40,1429,0.6258,0.5662
 2589:npc:40:1429:644:565,2589,esES,Paño de lino,npc,40,1429,0.6441,0.5658
 2589:npc:40:1429:648:589,2589,esES,Paño de lino,npc,40,1429,0.648,0.5891
+2589:npc:80:1429:499:255,2589,esES,Paño de lino,npc,80,1429,0.4991,0.2559
+2589:npc:80:1429:503:267,2589,esES,Paño de lino,npc,80,1429,0.5035,0.2676
+2589:npc:94:1429:310:677,2589,esES,Paño de lino,npc,94,1429,0.3101,0.6778
 2589:npc:95:1436:457:380,2589,esES,Paño de lino,npc,95,1436,0.4576,0.3802
 2589:npc:95:1436:463:399,2589,esES,Paño de lino,npc,95,1436,0.4637,0.3999
 2589:npc:95:1436:467:368,2589,esES,Paño de lino,npc,95,1436,0.4673,0.368
@@ -233,6 +277,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 2589:npc:97:1429:253:883,2589,esES,Paño de lino,npc,97,1429,0.2539,0.8836
 2589:npc:97:1429:283:880,2589,esES,Paño de lino,npc,97,1429,0.2834,0.8802
 2589:npc:97:1429:681:457,2589,esES,Paño de lino,npc,97,1429,0.6817,0.457
+2589:npc:116:1429:317:664,2589,esES,Paño de lino,npc,116,1429,0.3171,0.664
 2589:npc:116:1429:454:747,2589,esES,Paño de lino,npc,116,1429,0.4542,0.7476
 2589:npc:117:1436:440:144,2589,esES,Paño de lino,npc,117,1436,0.4405,0.1443
 2589:npc:117:1436:453:131,2589,esES,Paño de lino,npc,117,1436,0.4537,0.1312
@@ -241,6 +286,11 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 2589:npc:117:1436:520:176,2589,esES,Paño de lino,npc,117,1436,0.5204,0.1769
 2589:npc:117:1436:529:138,2589,esES,Paño de lino,npc,117,1436,0.5292,0.1385
 2589:npc:117:1436:529:148,2589,esES,Paño de lino,npc,117,1436,0.5292,0.1482
+2589:npc:257:1429:463:322,2589,esES,Paño de lino,npc,257,1429,0.4634,0.3221
+2589:npc:257:1429:468:328,2589,esES,Paño de lino,npc,257,1429,0.468,0.3288
+2589:npc:257:1429:478:359,2589,esES,Paño de lino,npc,257,1429,0.4788,0.3591
+2589:npc:257:1429:480:330,2589,esES,Paño de lino,npc,257,1429,0.4802,0.33
+2589:npc:257:1429:482:361,2589,esES,Paño de lino,npc,257,1429,0.4827,0.3614
 2589:npc:474:1429:739:556,2589,esES,Paño de lino,npc,474,1429,0.7397,0.5562
 2589:npc:474:1429:744:539,2589,esES,Paño de lino,npc,474,1429,0.7448,0.539
 2589:npc:474:1429:773:516,2589,esES,Paño de lino,npc,474,1429,0.7732,0.5163
@@ -303,7 +353,13 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 2636:npc:1393:1432:693:631,2636,esES,Ídolo de piedra grabado,npc,1393,1432,0.6933,0.631
 2636:npc:1393:1432:695:680,2636,esES,Ídolo de piedra grabado,npc,1393,1432,0.6953,0.6809
 2672:npc:118:1429:791:626,2672,esES,Carne fibrosa de lobo,npc,118,1429,0.7918,0.6268
+2672:npc:299:1429:460:433,2672,esES,Carne fibrosa de lobo,npc,299,1429,0.4602,0.4338
+2672:npc:299:1429:461:451,2672,esES,Carne fibrosa de lobo,npc,299,1429,0.4618,0.4517
+2672:npc:299:1429:466:381,2672,esES,Carne fibrosa de lobo,npc,299,1429,0.4661,0.3817
+2672:npc:299:1429:466:437,2672,esES,Carne fibrosa de lobo,npc,299,1429,0.4665,0.4377
 2672:npc:525:1429:240:769,2672,esES,Carne fibrosa de lobo,npc,525,1429,0.2407,0.7695
+2672:npc:525:1429:319:676,2672,esES,Carne fibrosa de lobo,npc,525,1429,0.3198,0.676
+2672:npc:525:1429:446:597,2672,esES,Carne fibrosa de lobo,npc,525,1429,0.4466,0.5977
 2672:npc:1922:1429:725:626,2672,esES,Carne fibrosa de lobo,npc,1922,1429,0.7255,0.6268
 2672:npc:1922:1429:736:654,2672,esES,Carne fibrosa de lobo,npc,1922,1429,0.7364,0.6544
 2672:npc:1922:1429:743:670,2672,esES,Carne fibrosa de lobo,npc,1922,1429,0.7439,0.6709
@@ -324,6 +380,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 2698:npc:513:1436:363:200,2698,esES,Receta: pinza de cangrejo cocida,npc,513,1436,0.3634,0.2001
 2770:object:106318:1429:683:448,2770,esES,Mineral de cobre,object,106318,1429,0.6836,0.448
 2835:npc:248474:1429:614:487,2835,esES,Piedra basta,npc,248474,1429,0.6145,0.4876
+2835:object:106318:1429:524:589,2835,esES,Piedra basta,object,106318,1429,0.524,0.5893
 2835:object:106318:1429:782:574,2835,esES,Piedra basta,object,106318,1429,0.7825,0.5745
 2835:object:106319:1436:460:385,2835,esES,Piedra basta,object,106319,1436,0.4605,0.3853
 2958:npc:480:1436:589:191,2958,esES,Pantalones de oficial,npc,480,1436,0.5897,0.1911
@@ -353,8 +410,17 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 4361:npc:114:1436:385:545,4361,esES,Tubo de cobre,npc,114,1436,0.3853,0.5457
 4361:npc:114:1436:433:352,4361,esES,Tubo de cobre,npc,114,1436,0.4336,0.3526
 4361:npc:114:1436:460:342,4361,esES,Tubo de cobre,npc,114,1436,0.4601,0.342
+4496:npc:38:1429:550:489,4496,esES,Faltriquera marrón pequeña,npc,38,1429,0.5502,0.4899
+4536:npc:6:1429:487:362,4536,esES,Manzana roja lustrosa,npc,6,1429,0.4871,0.3625
+4536:npc:6:1429:495:358,4536,esES,Manzana roja lustrosa,npc,6,1429,0.4958,0.358
+4536:npc:80:1429:484:291,4536,esES,Manzana roja lustrosa,npc,80,1429,0.4843,0.2919
+4536:npc:80:1429:489:290,4536,esES,Manzana roja lustrosa,npc,80,1429,0.4898,0.2904
+4536:npc:257:1429:478:359,4536,esES,Manzana roja lustrosa,npc,257,1429,0.4788,0.3591
+4536:npc:257:1429:480:330,4536,esES,Manzana roja lustrosa,npc,257,1429,0.4802,0.33
+4536:npc:257:1429:484:336,4536,esES,Manzana roja lustrosa,npc,257,1429,0.4846,0.3367
 4536:npc:475:1429:364:808,4536,esES,Manzana roja lustrosa,npc,475,1429,0.3642,0.8081
 4536:npc:476:1429:611:492,4536,esES,Manzana roja lustrosa,npc,476,1429,0.611,0.4926
+4540:object:2843:1429:529:475,4540,esES,Mendrugo de pan duro,object,2843,1429,0.5296,0.4757
 4542:object:3695:1437:76:570,4542,esES,Pan de maíz húmedo,object,3695,1437,0.0767,0.5701
 4561:npc:1186:1432:340:356,4561,esES,Tomahawk arrancabelleras del jabalí,npc,1186,1432,0.3402,0.356
 4566:npc:478:1429:283:878,4566,esES,Bastón de guerra robusto del bandido,npc,478,1429,0.2834,0.8781
@@ -433,6 +499,12 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 10940:item:6528,10940,esES,Polvo extraño,item,6528,,,
 10940:item:9747,10940,esES,Polvo extraño,item,9747,,,
 10940:item:10549,10940,esES,Polvo extraño,item,10549,,,
+11119:object:161557:1429:541:474,11119,esES,Cosecha de Milly,object,161557,1429,0.5416,0.4749
+11119:object:161557:1429:542:497,11119,esES,Cosecha de Milly,object,161557,1429,0.5425,0.4973
+11119:object:161557:1429:544:493,11119,esES,Cosecha de Milly,object,161557,1429,0.5444,0.493
+11119:object:161557:1429:545:484,11119,esES,Cosecha de Milly,object,161557,1429,0.5452,0.4845
+11119:object:161557:1429:546:489,11119,esES,Cosecha de Milly,object,161557,1429,0.5467,0.4898
+11119:object:161557:1429:550:489,11119,esES,Cosecha de Milly,object,161557,1429,0.5502,0.4899
 17056:npc:199:1436:484:398,17056,esES,Pluma ligera,npc,199,1436,0.4848,0.3982
 17056:npc:199:1436:485:177,17056,esES,Pluma ligera,npc,199,1436,0.4857,0.1772
 17056:npc:199:1436:503:155,17056,esES,Pluma ligera,npc,199,1436,0.5037,0.1553
@@ -469,9 +541,18 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 247816:object:562114:1429:612:500,247816,esES,Herramientas de minería,object,562114,1429,0.6126,0.5004
 247816:object:562114:1429:614:531,247816,esES,Herramientas de minería,object,562114,1429,0.6143,0.5315
 247816:object:562114:1429:615:501,247816,esES,Herramientas de minería,object,562114,1429,0.6158,0.5018
+247834:npc:6:1429:475:362,247834,esES,Libro mordisqueado,npc,6,1429,0.475,0.3625
+247839:npc:6:1429:475:359,247839,esES,Libro robado,npc,6,1429,0.4755,0.3592
+247839:npc:6:1429:490:362,247839,esES,Libro robado,npc,6,1429,0.49,0.3627
+247839:npc:257:1429:463:322,247839,esES,Libro robado,npc,257,1429,0.4634,0.3221
+247839:npc:257:1429:468:330,247839,esES,Libro robado,npc,257,1429,0.4683,0.3303
+247839:npc:257:1429:469:337,247839,esES,Libro robado,npc,257,1429,0.4695,0.3371
+247839:npc:257:1429:475:359,247839,esES,Libro robado,npc,257,1429,0.4755,0.3592
+247839:npc:257:1429:487:338,247839,esES,Libro robado,npc,257,1429,0.4872,0.3386
 247883:npc:476:1429:644:565,247883,esES,Efigie de cera rudimentaria,npc,476,1429,0.6441,0.5658
 247883:npc:476:1429:649:582,247883,esES,Efigie de cera rudimentaria,npc,476,1429,0.6499,0.5823
 247884:item:247883,247884,esES,Residuo luminoso,item,247883,,,
+247886:npc:248362:1429:490:285,247886,esES,"Saco de libros con ""imágenes""",npc,248362,1429,0.4906,0.2852
 254548:npc:126:1436:433:90,254548,esES,Branquia de múrloc de Playa Larga,npc,126,1436,0.4339,0.0908
 254548:npc:126:1436:446:77,254548,esES,Branquia de múrloc de Playa Larga,npc,126,1436,0.4464,0.0775
 254548:npc:126:1436:536:105,254548,esES,Branquia de múrloc de Playa Larga,npc,126,1436,0.5369,0.1057
@@ -513,3 +594,14 @@ key,item,locale,name,source,sourceID,uiMap,x,y
 278398:object:665282:1432:695:626,278398,esES,Herramientas de excavación,object,665282,1432,0.6955,0.6266
 278398:object:665282:1432:701:633,278398,esES,Herramientas de excavación,object,665282,1432,0.7019,0.6337
 278398:object:665282:1432:723:616,278398,esES,Herramientas de excavación,object,665282,1432,0.7239,0.6168
+286205:object:694772:1429:478:609,286205,esES,Pescado a medio comer,object,694772,1429,0.4784,0.6091
+286205:object:694772:1429:482:586,286205,esES,Pescado a medio comer,object,694772,1429,0.4824,0.5867
+286205:object:694772:1429:483:607,286205,esES,Pescado a medio comer,object,694772,1429,0.4837,0.6076
+286205:object:694772:1429:484:630,286205,esES,Pescado a medio comer,object,694772,1429,0.4846,0.6304
+286205:object:694772:1429:487:659,286205,esES,Pescado a medio comer,object,694772,1429,0.4877,0.6593
+286205:object:694772:1429:488:646,286205,esES,Pescado a medio comer,object,694772,1429,0.4885,0.6468
+286209:object:694785:1429:539:665,286209,esES,Chatarra brillante,object,694785,1429,0.5397,0.6658
+286209:object:694785:1429:543:668,286209,esES,Chatarra brillante,object,694785,1429,0.5434,0.6682
+286209:object:694785:1429:546:661,286209,esES,Chatarra brillante,object,694785,1429,0.5466,0.6616
+286209:object:694785:1429:553:660,286209,esES,Chatarra brillante,object,694785,1429,0.5532,0.6605
+286209:object:694785:1429:556:665,286209,esES,Chatarra brillante,object,694785,1429,0.5568,0.6653

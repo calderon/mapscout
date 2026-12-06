@@ -61,7 +61,7 @@ read_globals = {
 	"GetActiveQuestID", "GetActiveTitle", "GetQuestLogRewardMoney", "GetQuestLogRewardXP", "GetNumQuestLogRewards",
 	"GetQuestLogRewardInfo", "GetNumQuestLogChoices", "GetQuestLogChoiceInfo", "GetItemInfoInstant",
 	-- loot windows (Core/RecorderLoot.lua)
-	"GetNumLootItems", "GetLootSlotInfo", "GetLootSlotLink", "GetLootSourceInfo", "UnitIsDead", "C_Item",
+	"GetNumLootItems", "GetLootSlotInfo", "GetLootSlotLink", "GetLootSourceInfo", "UnitIsDead", "C_Item", "UnitReaction",
 	-- kills (Core/RecorderKills.lua)
 	"UnitCreatureType", "UnitCanAttack", "UnitIsPlayer", "UnitPlayerControlled", "issecretvalue",
 	-- vendor windows (Core/RecorderStock.lua)

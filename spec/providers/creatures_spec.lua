@@ -13,6 +13,7 @@ describe("Providers/Creatures.lua", function()
 			},
 			[476] = {
 				names = { esES = "Geomántico kóbold" },
+				reaction = "hostile",
 				quests = { 91723 },
 				areas = { { 1426, 1000, 1000, 2000, 1000, 2000, 2000 } },
 			},
@@ -112,6 +113,12 @@ describe("Providers/Creatures.lua", function()
 		-- its own point: the middle of its first area
 		assert.are.same({ 1426, 0.5, 0.5 }, { miner.mapID, miner.x, miner.y })
 		assert.are.same({}, ReportedErrors)
+	end)
+
+	it("colours a creature's areas red when it attacks on sight, else yellow", function()
+		start()
+		assert.are.same(ns.Creatures.COLORS.hostile, entry(476).areaColor)
+		assert.are.same(ns.Creatures.COLORS.neutral, entry(40).areaColor) -- not known
 	end)
 
 	it("names a creature in the player's language, a close one, English or any", function()

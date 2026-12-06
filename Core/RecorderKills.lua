@@ -2,10 +2,12 @@
 -- their pet or their group, and tells it as a "kill" moment (see
 -- Core/Recorder.lua). It stores nothing, like the rest of the recorder.
 -- What fn gets, once per kill:
---   { npc, name, level, locale, quests, map, x, y, at }
+--   { npc, name, level, reaction, locale, quests, map, x, y, at }
 --   npc        the creature's NPC ID (from its GUID)
 --   name       its name, as the game wrote it (the client's language)
 --   level      its level, when the game tells it (not for a "??" one)
+--   reaction   "hostile" (it attacks on sight: a red nameplate) or "neutral"
+--              (it only fights back: yellow), when the game tells it
 --   quests     the kill objectives of the player's log that name it, as
 --              "quest:objective" ("83:1"), sorted; nil when none
 --   map, x, y  where the player stood at the kill
@@ -58,8 +60,21 @@ local function unitOf(guid)
 	return nil
 end
 
+-- A creature's reaction to the player, from UnitReaction's value: 1-3 hostile
+-- (red), 4 neutral (yellow); nil for a friendly one or when the game doesn't
+-- tell (a secret value)
+function Recorder.Reaction(value)
+	if not readable(value) or type(value) ~= "number" then
+		return nil
+	end
+	if value <= 3 then
+		return "hostile"
+	end
+	return value == 4 and "neutral" or nil
+end
+
 -- What a killed creature is, from the unit that shows it: { npc, name, level,
--- locale, map, x, y, at }, or nil when it is not one to keep (not a creature,
+-- reaction, locale, map, x, y, at }, or nil when it is not one to keep (not a creature,
 -- not shown, a player's or someone's pet, one that can't be attacked, a
 -- critter, a totem) or the game gives no place
 function Recorder.DescribeKill(guid)
@@ -85,7 +100,8 @@ function Recorder.DescribeKill(guid)
 		return nil
 	end
 	return {
-		npc = npcID, name = name, level = readable(level) and level > 0 and level or nil, locale = GetLocale(),
+		npc = npcID, name = name, level = readable(level) and level > 0 and level or nil,
+		reaction = Recorder.Reaction(UnitReaction(unit, "player")), locale = GetLocale(),
 		map = mapID, x = round(x), y = round(y), at = time(),
 	}
 end
@@ -193,13 +209,18 @@ end
 
 -- Adds a "kill" record to kills: a new one when no record of the same
 -- creature is within yards of it (a creature killed in many spots leaves a
--- spread of points); otherwise only the quests it did not have. Returns the
--- record kept, its key, and whether it is a new place.
+-- spread of points); otherwise only the quests and the reaction it did not
+-- have. Returns the record kept, its key, whether it is a new place, and
+-- whether a kept record learnt something.
 function Recorder.AddKill(kills, record, yards)
 	local key, entry = Recorder.FindKill(kills, record, yards)
 	if entry then
-		Recorder.AddItemQuests(entry, record)
-		return entry, key, false
+		local learnt = Recorder.AddItemQuests(entry, record)
+		if record.reaction and not entry.reaction then
+			entry.reaction = record.reaction -- recorded before reactions were
+			learnt = true
+		end
+		return entry, key, false, learnt
 	end
 	entry = {}
 	for field, value in pairs(record) do

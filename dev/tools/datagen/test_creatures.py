@@ -82,7 +82,7 @@ class Creatures(unittest.TestCase):
                 {"npc": "118", "uiMap": "1429", "kind": "point", "quests": "", "points": "1", "outline": "0.5:0.5"}]
         found = creatures.pack(rows, {116: {"esES": "Bandido Defias"}})
         self.assertEqual([116], list(found))  # no name: left out
-        self.assertEqual({"names": {"esES": "Bandido Defias"}, "also": [], "quests": [7, 83],
+        self.assertEqual({"names": {"esES": "Bandido Defias"}, "also": [], "reaction": None, "quests": [7, 83],
                           "areas": [[1429, 5000, 5000, 5200, 5000, 5200, 5300]], "points": [[1429, 9000, 9000]]},
                          found[116])
 
@@ -101,15 +101,34 @@ class Creatures(unittest.TestCase):
         with self.assertRaises(ValueError):
             creatures.fixes(path)
 
+    def test_reaction_is_imported_and_filled_in_later(self):
+        self.save(kill(116, 0.5, 0.5))
+        self.assertEqual("", creatures.read(self.folder)[key(116, 0.5, 0.5)]["reaction"])
+        self.assertEqual((0, 1), self.save(dict(kill(116, 0.5, 0.5), reaction="hostile")))
+        self.assertEqual("hostile", creatures.read(self.folder)[key(116, 0.5, 0.5)]["reaction"])
+        self.save(dict(kill(118, 0.1, 0.1), reaction="friendly"))  # not one we know: left empty
+        self.assertEqual("", creatures.read(self.folder)[key(118, 0.1, 0.1)]["reaction"])
+
+    def test_reaction_of_a_creature_is_what_most_kills_say(self):
+        self.save(dict(kill(116, 0.1, 0.1), reaction="hostile"), dict(kill(116, 0.3, 0.3), reaction="hostile"),
+                  dict(kill(116, 0.5, 0.5), reaction="neutral"), kill(116, 0.7, 0.7),
+                  dict(kill(118, 0.1, 0.1), reaction="hostile"), dict(kill(118, 0.3, 0.3), reaction="neutral"),
+                  kill(120, 0.1, 0.1))
+        self.assertEqual({116: "hostile", 118: "neutral"}, creatures.reactions(self.folder))
+        rows = [{"npc": "116", "uiMap": "1429", "kind": "point", "quests": "", "points": "1", "outline": "0.5:0.5"}]
+        self.assertEqual("hostile", creatures.pack(rows, {116: {"esES": "X"}}, None, {116: "hostile"})[116]["reaction"])
+
     def test_write_pack(self):
         path = os.path.join(self.folder, "Creatures.lua")
-        found = {116: {"names": {"esES": "Bandido Defias"}, "also": ["Bandido Defías"], "quests": [7], "areas": [],
+        found = {116: {"names": {"esES": "Bandido Defias"}, "also": ["Bandido Defías"], "reaction": "hostile",
+                       "quests": [7], "areas": [],
                        "points": [[1429, 9000, 9000]]}}
         self.assertEqual(1, creatures.write_pack(path, "1.60.1.71139", "2026-11-25", found))
         with open(path, encoding="utf-8") as source:
             text = source.read()
         self.assertIn('names = { esES = "Bandido Defias" },', text)
         self.assertIn("quests = { 7 },", text)
+        self.assertIn('reaction = "hostile",', text)
         self.assertIn('also = { "Bandido Defías" },', text)
         self.assertIn("{ 1429, 9000, 9000 },", text)
         self.assertNotIn("areas", text.split("creatures = {")[1])
