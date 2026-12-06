@@ -6,7 +6,10 @@
 -- both find the Booty Bay dock. Docks of the other faction (the zeppelins for the
 -- Alliance, the tram for the Horde) are left out, and so are they as
 -- destinations.
---   @transport (all)  @boat  @zeppelin (skyships too)  @tram
+--   @transport (all)  @boat  @zeppelin (skyships too)  @tram  @lift
+-- Lifts (#81): each one is a place of its own (The Great Lift's two ends,
+-- Thunder Bluff's elevators), named as the game names it, with its zone as
+-- subtitle.
 -- From the static data pack (Core/Packs.lua, category "transport"): the game
 -- does not tell where its transports stop. The pack is only loaded when this
 -- provider is on, and its table is let go when it is turned off.
@@ -22,6 +25,7 @@ Transport.ICONS = {
 	zeppelin = "Interface\\Icons\\INV_ZeppelinMount",
 	skyship = "Interface\\Icons\\INV_AirshipMountGoblin",
 	tram = "Interface\\Icons\\Ability_Foundryraid_TrainDeath",
+	lift = "Interface\\Icons\\INV_Misc_EngGizmos_20",
 }
 local CATEGORY = { boat = "boats", zeppelin = "zeppelins", skyship = "zeppelins", tram = "trams" }
 local SUBTITLE = {
@@ -95,8 +99,42 @@ function Transport.Entries(data)
 			}
 		end
 	end
-	table.sort(entries, function(a, b) return a.id < b.id end)
+	Transport.AddLifts(entries, data)
+	table.sort(entries, function(a, b) return tostring(a.id) < tostring(b.id) end)
 	return entries
+end
+
+-- The lifts (data.lifts, named in data.liftNames) added to entries
+function Transport.AddLifts(entries, data)
+	local all = data.liftNames or {}
+	local names, english = all[GetLocale()] or all.enUS or {}, all.enUS or {}
+	for id, row in pairs(data.lifts or {}) do
+		local name = names[id] or english[id]
+		local mapID, x, y = ns.PlaceOutdoors(row[1], row[2] / 10000, row[3] / 10000)
+		local map = ns.MapPlace(mapID)
+		if name and mapID then
+			local keywords = ns.Words("LIFT")
+			keywords[#keywords + 1] = name:lower()
+			if english[id] and english[id] ~= name then
+				keywords[#keywords + 1] = english[id]:lower()
+			end
+			if map and map.name then
+				keywords[#keywords + 1] = map.name:lower()
+			end
+			entries[#entries + 1] = {
+				id = "lift:" .. id,
+				name = name,
+				subtitle = map and map.name or nil,
+				category = "lifts",
+				keywords = keywords,
+				mapID = mapID,
+				x = x,
+				y = y,
+				icon = Transport.ICONS.lift,
+				weight = 0.6,
+			}
+		end
+	end
 end
 
 -- /ms debug transport: every dock and where it ended up
@@ -123,6 +161,7 @@ provider = MapScoutAPI:RegisterProvider("transport", {
 		{ id = "boats", name = L.TRANSPORT_BOATS, filter = "boat", filterAliases = ns.Words("BOATS") },
 		{ id = "zeppelins", name = L.TRANSPORT_ZEPPELINS, filter = "zeppelin", filterAliases = ns.Words("ZEPPELINS") },
 		{ id = "trams", name = L.TRANSPORT_TRAMS, filter = "tram", filterAliases = ns.Words("TRAMS") },
+		{ id = "lifts", name = L.TRANSPORT_LIFTS, filter = "lift", filterAliases = ns.Words("LIFTS") },
 	},
 	OnEnable = function()
 		provider:SetEntries(Transport.Entries((ns.Packs.Get("transport"))))
