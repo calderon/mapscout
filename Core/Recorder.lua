@@ -31,6 +31,8 @@
 --     from and where (Core/RecorderLoot.lua)
 --   "kill": a creature killed by the player, their pet or their group, and
 --     where (Core/RecorderKills.lua)
+--   "sighting": a rare creature or a world boss the game showed, and where
+--     the player stood (Core/RecorderSightings.lua)
 --   "drop": any item looted worth noting, what it came from and where
 --     (Core/RecorderLoot.lua)
 --   "stock": what a vendor sells, when its window opens

@@ -1,6 +1,8 @@
 -- MapScout: creatures, where they are found (built-in provider, through
 -- MapScoutAPI).
---   @creature, @enemy (@criatura, @enemigo)
+--   @creature, @enemy (@criatura, @enemigo); categories @rare (@raro) and
+--   @boss (@jefe) for the rares and world bosses players have seen (#78; the
+--   pack's rank), each with its own toggle; the others have no category
 -- One result per creature ("Kobold Miner", subtitle the zones of its areas),
 -- searchable by its name in every language the pack has (and, for a name the
 -- pack fixes, by the game's misspelling too). Choosing it shows
@@ -30,6 +32,12 @@ Creatures.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
 -- attacks on sight, yellow if it only fights back or isn't known (recorded
 -- before reactions were, or from another source)
 Creatures.COLORS = { hostile = { 1, 0.2, 0.15 }, neutral = { 1, 0.9, 0.1 } }
+-- A rank of the pack -> its category and the words its subtitle starts with
+Creatures.RANKS = {
+	rare = { category = "rares", text = "CREATURES_RANK_RARE" },
+	rareelite = { category = "rares", text = "CREATURES_RANK_RAREELITE" },
+	worldboss = { category = "worldbosses", text = "CREATURES_RANK_WORLDBOSS" },
+}
 
 Creatures.Name = ns.LocalName
 
@@ -91,10 +99,16 @@ function Creatures.Entry(npc, creature, locale, wanted)
 		end
 	end
 	local x, y = middle(areas[1].points)
+	local rank = Creatures.RANKS[creature.rank]
+	local subtitle = #zones > 0 and table.concat(zones, ", ") or nil
+	if rank then
+		subtitle = subtitle and (L[rank.text] .. " · " .. subtitle) or L[rank.text] -- "Rare elite · Elwynn Forest"
+	end
 	return {
 		id = npc,
 		name = name,
-		subtitle = #zones > 0 and table.concat(zones, ", ") or nil,
+		subtitle = subtitle,
+		category = rank and rank.category or nil,
 		keywords = words,
 		icon = Creatures.ICON,
 		weight = wanted and Creatures.QUEST_WEIGHT or Creatures.WEIGHT,
@@ -209,8 +223,8 @@ function Creatures.Joined(data, extra)
 					for locale, name in pairs(mine.names or {}) do
 						names[locale] = name -- the pack's names first
 					end
-					creatures[npc] = { names = names, quests = mine.quests, also = mine.also,
-						areas = mine.areas, points = mine.points, shaped = shaped }
+					creatures[npc] = { names = names, quests = mine.quests, also = mine.also, rank = mine.rank,
+						reaction = mine.reaction, areas = mine.areas, points = mine.points, shaped = shaped }
 				end
 			end
 		end
@@ -267,6 +281,11 @@ ns.RegisterDebug("creatures", function()
 	ns.Print(L.DEBUG_CREATURES_RESULT:format(count, tostring(reason or "ok")))
 end, L.DEBUG_CREATURES)
 
+local function category(id, name, words)
+	local list = ns.Words(words)
+	return { id = id, name = name, filter = table.remove(list, 1), filterAliases = list }
+end
+
 local aliases = ns.Words("CREATURES")
 provider = MapScoutAPI:RegisterProvider("creatures", {
 	name = L.CREATURES_NAME,
@@ -274,6 +293,8 @@ provider = MapScoutAPI:RegisterProvider("creatures", {
 	icon = Creatures.ICON,
 	filter = table.remove(aliases, 1), -- the main @ word (English, singular)
 	filterAliases = aliases,
+	categories = { category("rares", L.CREATURES_RARES, "CREATURES_RARES"),
+		category("worldbosses", L.CREATURES_WORLDBOSSES, "CREATURES_WORLDBOSSES") },
 	OnEnable = function()
 		data = Creatures.Joined(ns.Packs.Get("creatures"), extra)
 		wantedKey = nil

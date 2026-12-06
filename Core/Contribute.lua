@@ -38,6 +38,9 @@
 --   kills  where creatures are killed: one record per creature and place
 --        (Recorder.AddKill, within PackCheck.YARDS.kills); sent again when a
 --        quest was added to it
+--   sightings  where rares and world bosses were seen: one record per
+--        creature and place (Recorder.AddSeen, within
+--        PackCheck.YARDS.sightings), with a chat line
 --   drops  where items drop, whatever quests ask for: one record per item,
 --        source and place (Recorder.AddDrop, within PackCheck.YARDS.drops)
 --   stock  what vendors sell, by NPC ID: every item any look showed
@@ -66,10 +69,10 @@ local PackCheck = ns.PackCheck
 local Contribute = {}
 ns.Contribute = Contribute
 
-Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills", "drops",
-	"stock" }
+Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills",
+	"sightings", "drops", "stock" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
-	quests = 150, questitems = 150, kills = 150, drops = 200, stock = 100 }
+	quests = 150, questitems = 150, kills = 150, sightings = 100, drops = 200, stock = 100 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -335,6 +338,25 @@ function keep.kill(record)
 	end
 	Recorder.AddKill(kills, entry, PackCheck.YARDS.kills)
 	return nil -- kept without a chat line: one per kill was too much (Daniel, 30/11/2026)
+end
+
+-- A rare is worth a chat line, unlike each kill: few are ever seen
+function keep.sighting(record)
+	local sightings = store().sightings
+	local entry = timeless(record)
+	local _, found = Recorder.FindKill(sightings, entry, PackCheck.YARDS.sightings)
+	if found then
+		local _, _, _, learnt = Recorder.AddSeen(sightings, entry, PackCheck.YARDS.sightings)
+		if learnt then
+			found.sent = nil -- something new about it: not sent yet
+		end
+		return nil
+	end
+	if not (PackCheck.Lacks("sightings", entry) and fits("sightings", false)) then
+		return nil
+	end
+	Recorder.AddSeen(sightings, entry, PackCheck.YARDS.sightings)
+	return record.name, L["CONTRIBUTE_RANK_" .. record.rank]
 end
 
 function keep.drop(record)

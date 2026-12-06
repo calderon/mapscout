@@ -47,6 +47,9 @@
 --     a creature killed there: quests space-separated "quest:objective" of the
 --     kill objectives that name it; reaction hostile or neutral (empty when
 --     not known; added at the end, so older readers skip it)
+--   sighting  npc  locale  name  level  rank  reaction  uiMap  x  y
+--     a rare (rank rare or rareelite) or a world boss (worldboss) seen there:
+--     where the player stood; reaction as in kill
 --   drop  item  locale  name  source  sourceID  uiMap  x  y
 --     an item looted there, whatever quests ask for: source as in questitem
 --   stock  npc  locale  name  items
@@ -210,6 +213,9 @@ local ROWS = {
 	end },
 	{ "kills", "kill", function(e)
 		return { e.npc, e.locale, e.name, e.level, table.concat(e.quests or {}, " "), e.map, e.x, e.y, e.reaction }, 9
+	end },
+	{ "sightings", "sighting", function(e)
+		return { e.npc, e.locale, e.name, e.level, e.rank, e.reaction, e.map, e.x, e.y }, 9
 	end },
 	{ "drops", "drop", function(e)
 		return { e.item, e.locale, e.name, e.source, e.sourceID, e.map, e.x, e.y }, 8

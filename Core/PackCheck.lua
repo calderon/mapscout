@@ -16,7 +16,7 @@ ns.PackCheck = PackCheck
 -- has it. A player talks to an NPC within a few steps; an entrance's point is
 -- where the player stood up to 3 s before the loading screen.
 PackCheck.YARDS = { npcs = 10, objects = 10, directions = 10, entrances = 20, graveyards = 20, questitems = 10,
-	kills = 10, drops = 10 }
+	kills = 10, drops = 10, sightings = 10 }
 
 -- A service NPC's service as kept -> the pack's service kind. Vendors (with
 -- their title, which tells quartermasters apart) are not in the pack yet: so
@@ -224,6 +224,17 @@ function lacks.kills(entry)
 	return not covered(entry, creature.areas, creature.points, PackCheck.YARDS.kills)
 end
 
+-- A rare or world boss the pack knows as one (its rank) and has near that
+-- place, as kills
+function lacks.sightings(entry)
+	local data = category("creatures")
+	local creature = data and data.creatures and data.creatures[entry.npc]
+	if not (creature and creature.rank) then
+		return true
+	end
+	return not covered(entry, creature.areas, creature.points, PackCheck.YARDS.sightings)
+end
+
 -- The same item from the same source: inside one of that source's areas or
 -- near one of its points, as kills; a container from the bags (no place)
 -- only needs the source. A quest item also needs the pack to know every
@@ -270,7 +281,7 @@ PackCheck.NOT_IN_PACK = { quests = true, stock = true }
 
 -- Whether an entry has something the pack lacks (kind: "npcs", "objects",
 -- "entrances", "directions", "graveyards", "quests", "questitems", "kills",
--- "drops" or "stock")
+-- "sightings", "drops" or "stock")
 function PackCheck.Lacks(kind, entry)
 	if PackCheck.NOT_IN_PACK[kind] then
 		return entry ~= nil

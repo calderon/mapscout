@@ -26,6 +26,7 @@ Core/Recorder.lua
 Core/RecorderQuests.lua
 Core/RecorderLoot.lua
 Core/RecorderKills.lua
+Core/RecorderSightings.lua
 Core/RecorderStock.lua
 Core/PackCheck.lua
 Core/Contribute.lua
