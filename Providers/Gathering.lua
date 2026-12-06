@@ -1,6 +1,9 @@
--- MapScout: gathering nodes, mining veins and herbs (built-in provider,
--- through MapScoutAPI). Also for players without Mining or Herbalism.
---   @gathering (@recoleccion), categories @ore (@mena) and @herb (@hierba)
+-- MapScout: gathering nodes, mining veins, herbs and treasure chests
+-- (built-in provider, through MapScoutAPI). Also for players without Mining
+-- or Herbalism.
+--   @gathering (@recoleccion), categories @ore (@mena), @herb (@hierba) and
+--   @chest/@treasure (@cofre/@tesoro: where chests may appear, #257; the live
+--   ones the game shows will be #78's, with the same words)
 -- One result per kind of node and map ("Copper Vein", subtitle "Elwynn
 -- Forest"), with every point where it may be (spots): a node appears at one
 -- of them, and moves, so choosing the result shows all of them, not a pin.
@@ -21,6 +24,7 @@ Gathering.ICON = "Interface\\Icons\\Trade_Herbalism"
 Gathering.KINDS = {
 	ore = { icon = "Interface\\Icons\\INV_Ore_Copper_01", words = "GATHERING_ORE" },
 	herb = { icon = "Interface\\Icons\\INV_Misc_Herb_07", words = "GATHERING_HERB" },
+	treasure = { icon = "Interface\\Icons\\INV_Box_01", words = "GATHERING_TREASURE" },
 }
 
 -- Whether our pack has nodes of this kind on this map: there, other sources
@@ -85,12 +89,18 @@ local provider
 local extra = {} -- source -> its entries (Gathering.SetExtra)
 local description = L.GATHERING_DESCRIPTION
 
--- With no nodes at all, the help in the options says where they come from
-local function updateHelp(count)
+-- With no nodes at all, the help in the options says where they come from;
+-- with no treasure chests (GatherMate2's data has none for Forever), where
+-- those come from
+local function updateHelp(count, chests)
 	if provider then
 		local record = ns.Registry.Get("gathering")
 		if record then
-			record.spec.description = count > 0 and description or (description .. "\n\n" .. L.GATHERING_HELP_IMPORT)
+			local text = count > 0 and description or (description .. "\n\n" .. L.GATHERING_HELP_IMPORT)
+			if chests == 0 and ns.Registry.IsCategoryEnabled("gathering", "treasure") then
+				text = text .. "\n\n" .. L.GATHERING_HELP_TREASURE
+			end
+			record.spec.description = text
 		end
 	end
 end
@@ -99,13 +109,16 @@ local function push()
 	if not (provider and provider:IsEnabled()) then
 		return
 	end
-	local list = {}
+	local list, chests = {}, 0
 	for _, entries in pairs(extra) do
 		for _, entry in ipairs(entries) do
 			list[#list + 1] = entry
+			if entry.category == "treasure" then
+				chests = chests + 1
+			end
 		end
 	end
-	updateHelp(#list)
+	updateHelp(#list, chests)
 	provider:SetEntries(list, { frozen = true })
 end
 
@@ -137,7 +150,8 @@ provider = MapScoutAPI:RegisterProvider("gathering", {
 	icon = Gathering.ICON,
 	filter = table.remove(aliases, 1), -- the main @ word (English, singular)
 	filterAliases = aliases,
-	categories = { category("ore", L.GATHERING_ORE), category("herb", L.GATHERING_HERB) },
+	categories = { category("ore", L.GATHERING_ORE), category("herb", L.GATHERING_HERB),
+		category("treasure", L.GATHERING_TREASURE) },
 	OnEnable = function()
 		push()
 	end,
