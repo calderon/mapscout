@@ -155,6 +155,16 @@ describe("Providers/Creatures.lua", function()
 		assert.are.equal("hostile", joined.creatures[79].reaction)
 	end)
 
+	it("names at most 3 zones in the subtitle, but every zone finds it", function()
+		local many = { names = { esES = "Lobo viajero" }, points = {} }
+		for _, mapID in ipairs({ 1426, 1455, 1453, 1454 }) do
+			many.points[#many.points + 1] = { mapID, 5000, 5000 }
+		end
+		local wolf = ns.Creatures.Entry(9, many, "esES")
+		assert.are.equal("Dun Morogh, Forjaz, Ciudad de Ventormenta … y 1 más", wolf.subtitle)
+		assert.truthy(table.concat(wolf.keywords, " "):find("orgrimmar", 1, true))
+	end)
+
 	it("colours a creature's areas red when it attacks on sight, else yellow", function()
 		start()
 		assert.are.same(ns.Creatures.COLORS.hostile, entry(476).areaColor)

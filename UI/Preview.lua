@@ -579,7 +579,7 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 	local entry = result.item.entry
 	tooltip:SetText(entry.name, 1, 1, 1)
 	if subtitle and subtitle ~= "" then
-		tooltip:AddLine(subtitle, 0.8, 0.8, 0.8)
+		tooltip:AddLine(subtitle, 0.8, 0.8, 0.8, true) -- wraps: a long one must not run off the screen
 	end
 	-- the zone of its point; not for one at places on several maps (an item
 	-- sold all over: its subtitle names them, its first one means nothing)
