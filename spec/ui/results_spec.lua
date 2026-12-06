@@ -49,6 +49,19 @@ describe("UI/Results.lua", function()
 		return lines
 	end
 
+	it("groups a result at many places under the one nearest to the player", function()
+		ns.NearestSpot = function(places, mapID)
+			assert.are.equal(1453, mapID) -- asked from where the player is
+			return places[2].mapID, 0.5, 0.5, 100
+		end
+		local item = { mapID = 1437, areas = { { mapID = 1437, points = { 0.1, 0.1 } }, { mapID = 1453, points = { 0.5, 0.5 } } } }
+		assert.are.equal(1453, ns.Results.GroupMap(item, 1453, 0.4, 0.4))
+		assert.are.equal(1437, ns.Results.GroupMap(item, nil)) -- the player's place unknown: its own
+		assert.are.equal(1455, ns.Results.GroupMap({ mapID = 1455, x = 0.5, y = 0.5 }, 1453, 0.4, 0.4)) -- one place
+		ns.NearestSpot = function() return nil end
+		assert.are.equal(1437, ns.Results.GroupMap(item, 1453, 0.4, 0.4)) -- none measured (another continent)
+	end)
+
 	it("cuts a long name before the distance, hiding the subtitle first", function()
 		local fit = ns.Results.FitName
 		assert.are.same({ nil, true }, { fit(300, 100) }) -- room for the subtitle too

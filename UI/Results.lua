@@ -128,6 +128,20 @@ local function categoryLabel(providerID, categoryID)
 end
 
 -- "Nothing in Zones; showing all of Places"
+-- The map a result is grouped under: a result at many places (spots, areas:
+-- an item's vendors, a creature) under its place nearest to the player, as
+-- its distance and a click use (#361); any other under its own map
+function Results.GroupMap(entry, hereMap, hereX, hereY)
+	local places = entry.spots or entry.areas
+	if places and hereMap then
+		local nearest = ns.NearestSpot(places, hereMap, hereX, hereY)
+		if nearest then
+			return nearest
+		end
+	end
+	return entry.mapID
+end
+
 local function widenedNote(widened)
 	local narrowed, wide, seen = {}, {}, {}
 	for _, filter in ipairs(widened) do
@@ -286,11 +300,12 @@ function Results.Build(results, query, stats)
 
 	local openPlace = ns.MapPlace(ns.Map.GetMapID())
 	local zone, groups, order = {}, {}, {}
+	local hereMap, hereX, hereY = ns.PlayerMapPosition()
 	for _, result in ipairs(results) do
 		if result.inZone then
 			zone[#zone + 1] = result
 		else
-			local place = ns.MapPlace(result.item.entry.mapID)
+			local place = ns.MapPlace(Results.GroupMap(result.item.entry, hereMap, hereX, hereY))
 			local key
 			if not place then
 				key = L.RESULTS_NO_PLACE

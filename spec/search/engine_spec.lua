@@ -492,6 +492,20 @@ describe("Search engine with the open map", function()
 		frame:Fire("PLAYER_LOGIN")
 	end)
 
+	it("counts a result at many places as in the open map when any of them is", function()
+		MapScoutAPI:RegisterProvider("p", { name = "P" }):SetEntries({
+			{ id = "juice", name = "Zumo de melón", mapID = 1426, x = 0.1, y = 0.1,
+				areas = { { mapID = 1426, points = { 0.1, 0.1 } }, { mapID = 1455, points = { 0.5, 0.5 } } } },
+			{ id = "far", name = "Zumo de baya", mapID = 1426, x = 0.1, y = 0.1,
+				areas = { { mapID = 1426, points = { 0.1, 0.1 } }, { mapID = 1453, points = { 0.5, 0.5 } } } },
+		})
+		local results, stats = ns.Engine.Search(ns.Query.Parse("zumo"), { zoneMapID = 1455 })
+		assert.are.equal(1, stats.inZone)
+		assert.are.equal("p:juice", results[1].item.key)
+		assert.is_true(results[1].inZone)
+		assert.is_nil(results[2].inZone)
+	end)
+
 	it("always keeps the results of the open map, first, even past the limit", function()
 		local list = {}
 		for i = 1, 5 do -- better matches, elsewhere

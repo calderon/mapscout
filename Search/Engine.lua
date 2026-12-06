@@ -599,17 +599,31 @@ function Engine.Search(query, opts)
 	-- the open map keeps all its matches: NearestFirst cuts them by distance
 	local zoneTop, otherTop = newTop(math.huge), newTop(max)
 	local inZone = {} -- mapID -> true/false, worked out once per search (few maps, many items)
-	local function topFor(item)
-		local mapID = item.entry.mapID
-		if not (zoneMapID and mapID) then
-			return otherTop
-		end
+	local function isInside(mapID)
 		local inside = inZone[mapID]
 		if inside == nil then
 			inside = ns.IsMapInside(mapID, zoneMapID)
 			inZone[mapID] = inside
 		end
-		return inside and zoneTop or otherTop
+		return inside
+	end
+	-- a result at many places (an item's vendors, a creature) is in the open
+	-- map when any of them is (#361), as a click stays on it then
+	local function topFor(item)
+		local entry = item.entry
+		local mapID = entry.mapID
+		if not (zoneMapID and mapID) then
+			return otherTop
+		end
+		if isInside(mapID) then
+			return zoneTop
+		end
+		for _, list in ipairs(entry.spots or entry.areas or {}) do
+			if list.mapID and isInside(list.mapID) then
+				return zoneTop
+			end
+		end
+		return otherTop
 	end
 	local favorites = ns.db and ns.db.favorites
 	local top = {
