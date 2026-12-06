@@ -196,7 +196,7 @@ describe("Core/Contribute.lua", function()
 					.. "|cff71d5ff|Haddon:MapScout:contribute|hShare them now!|h|r",
 				"  · Services: 1 in all, 1 not sent",
 				"  · Trainers: 1 in all, 1 not sent",
-				"  · Mailboxes, anvils, forges and meeting stones: 1 in all, 1 not sent",
+				"  · Mailboxes, portals and other objects: 1 in all, 1 not sent",
 				"  · Guards' directions: 1 in all, 1 not sent",
 				"  · Dungeon entrances: 1 in all, 0 not sent",
 				"  · Graveyards: 1 in all, 1 not sent",
@@ -233,7 +233,7 @@ describe("Core/Contribute.lua", function()
 				"Trainers",
 				"· Bink (Mage Trainer): Trainer: Fire · 25.0, 10.0",
 				"",
-				"Mailboxes, anvils, forges and meeting stones",
+				"Mailboxes, portals and other objects",
 				"· Mailbox · 35.6, 60.4",
 				"",
 				"Guards' directions",
@@ -666,6 +666,21 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal(0, kept("objects"))
 		end)
 
+		it("a portal, unless the pack has one there that leads to the same map", function()
+			withPack()
+			pack.categories.portals = { maps = { [1455] = { { "portal", 5000, 5000, 1457, 4000, 8160 } } } }
+			session(_G.MapScoutDB)
+			ns.Contribute.SetOn(true)
+			local function portal(toMap)
+				return { service = "portal", name = "Portal", locale = "esES", map = 1455, x = 0.5003, y = 0.5,
+					toMap = toMap, toX = 0.4, toY = 0.8 }
+			end
+			ns.Contribute.Keep("object", portal(1457))
+			assert.are.equal(0, kept("objects"))
+			ns.Contribute.Keep("object", portal(1454)) -- the next portal of the room: elsewhere
+			assert.are.equal(1, kept("objects"))
+		end)
+
 		it("not a guard's answer the pack has, by its name in that language", function()
 			withPack()
 			local answer = { map = 1455, x = 0.3561, y = 0.6043, name = "Las Arcas", locale = "esES", asked = "Banco" }
@@ -1039,6 +1054,18 @@ describe("Core/Contribute.lua", function()
 			text, n = ns.Contribute.Export.Text()
 			assert.are.equal(4, n)
 			assert.is_nil(text:find("npc\t", 1, true))
+		end)
+
+		it("follows a portal's line with its name and where it leads", function()
+			pack = { version = "0.2.0", categories = {} }
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("object", { service = "portal", name = "Portal a Darnassus", locale = "esES", map = 1453,
+				x = 0.4961, y = 0.8724, toMap = 1457, toX = 0.4, toY = 0.816 })
+			local text = ns.Contribute.Export.Text()
+			local lines = { strsplitStub("\n", text) }
+			assert.are.same({ "object\tportal\t\t1453\t0.4961\t0.8724", "objectportal\tesES\tPortal a Darnassus\t1457\t0.4\t0.816" },
+				{ lines[2], lines[3] })
 		end)
 
 		it("follows a meeting stone's line with its group finder activities", function()

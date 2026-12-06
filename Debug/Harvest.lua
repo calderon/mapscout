@@ -66,6 +66,8 @@ function keep.object(object)
 	store().objects[Recorder.PlaceKey(object.service, object.map, object.x, object.y)] = {
 		service = object.service, objectID = object.id, map = object.map, x = object.x, y = object.y, at = object.at,
 		activities = object.activities, -- a meeting stone's group finder activities
+		name = object.name, locale = object.locale, -- a portal's name, as the tooltip showed it
+		toMap = object.toMap, toX = object.toX, toY = object.toY, -- where a portal leads
 	}
 end
 

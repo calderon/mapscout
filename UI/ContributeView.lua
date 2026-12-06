@@ -3,7 +3,7 @@
 -- nor a button). Every record kept, sent or not, by group:
 --   services   NPCs with a service (vendors and quartermasters too)
 --   trainers   NPCs that teach (with the skill)
---   objects    mailboxes, anvils and forges
+--   objects    mailboxes, anvils, forges, meeting stones and portals
 --   directions what city guards marked when asked
 --   entrances  dungeon and raid entrances
 --   graveyards graveyards (on dying, or talking to a spirit healer)
@@ -110,7 +110,13 @@ function LINE.trainers(e)
 end
 
 function LINE.objects(e)
-	return ("%s · %s"):format(serviceName(SERVICE_KEYS[e.service] or e.service or "?"), where(e.map, e.x, e.y))
+	if e.service == "portal" then -- "Portal to Darnassus · Stormwind 49.6, 87.2 → Darnassus 40.0, 81.6"
+		return ("%s · %s → %s"):format(e.name or L.CONTRIBUTE_PORTAL, where(e.map, e.x, e.y),
+			where(e.toMap, e.toX, e.toY))
+	end
+	local what = e.service == "meetingstone" and L.CONTRIBUTE_MEETING_STONE
+		or serviceName(SERVICE_KEYS[e.service] or e.service or "?")
+	return ("%s · %s"):format(what, where(e.map, e.x, e.y))
 end
 
 function LINE.directions(e)

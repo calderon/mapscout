@@ -110,6 +110,18 @@ function lacks.objects(entry)
 		return not rowNear(data and data.maps and data.maps[entry.map], "meetingstone", entry.map, entry.x, entry.y,
 			PackCheck.YARDS.objects)
 	end
+	if entry.service == "portal" then -- #356: a category of its own (none yet: every one lacking)
+		-- rows { "portal", x, y, toMap, toX, toY }: a portal room has several
+		-- close together, so one counts only if it leads to the same map
+		local data = category("portals")
+		for _, row in ipairs(data and data.maps and data.maps[entry.map] or {}) do
+			if row[4] == entry.toMap and near(entry.map, entry.x, entry.y, entry.map, row[2], row[3],
+				PackCheck.YARDS.objects) then
+				return false
+			end
+		end
+		return true
+	end
 	local kind = PackCheck.OBJECT_KINDS[entry.service]
 	if not kind then
 		return false

@@ -18,7 +18,9 @@
 --     a meeting stone (service meetingstone, no object) is followed by:
 --   objectactivities  activities
 --     the group finder activities it opens, space-separated IDs (came after
---     1.0, #315)
+--     1.0, #315); a portal (service portal, no object) is followed by:
+--   objectportal  locale  name  toMap  toX  toY
+--     its name as the tooltip showed it, and where it leads (#356)
 --   entrance   instance  name  kind  uiMap  x  y
 --   direction  locale  asked  name  poi  texture  guard  uiMap  x  y
 --   graveyard  how  npc  uiMap  x  y  continent  cx  cy  died
@@ -185,6 +187,9 @@ local ROWS = {
 	end, function(e)
 		if e.activities and #e.activities > 0 then
 			return { "objectactivities\t" .. table.concat(e.activities, " ") }
+		end
+		if e.service == "portal" then
+			return { "objectportal\t" .. line({ e.locale, e.name, e.toMap, e.toX, e.toY }, 5) }
 		end
 		return {}
 	end },

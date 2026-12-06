@@ -144,6 +144,107 @@ describe("Core/Recorder.lua", function()
 		_G.GameTooltipTextLeft1 = nil
 	end)
 
+	describe("portals", function()
+		local now, tip, owner
+
+		before_each(function()
+			now = 100
+			StubGlobals({ GetTime = function() return now end, UIParent = { name = "UIParent" } })
+			owner = UIParent
+			tip = { text = "Portal a Darnassus" }
+			function tip:GetText() return self.text end
+			_G.GameTooltipTextLeft1 = tip
+			rawset(GameTooltip, "GetOwner", function() return owner end)
+			GameTooltip:Show()
+		end)
+
+		after_each(function()
+			_G.GameTooltipTextLeft1 = nil
+			rawset(GameTooltip, "GetOwner", nil)
+			GameTooltip:Hide()
+		end)
+
+		-- started once the test's tooltip is set: starting notes it
+		local function start()
+			Recorder.Start("A", listener("A"))
+		end
+
+		local function portals()
+			local list = {}
+			for _, h in ipairs(heard) do
+				if h.kind == "object" and h.record.service == "portal" then
+					list[#list + 1] = h.record
+				end
+			end
+			return list
+		end
+
+		it("tells a portal gone through, after a loading screen: where it stands and where it leads", function()
+			start()
+			now = 101
+			frame:Fire("PLAYER_LEAVING_WORLD")
+			GameTooltip:Hide()
+			now = 110 -- the loading screen took a while
+			position = { map = 1426, x = 0.4, y = 0.81 }
+			frame:Fire("PLAYER_ENTERING_WORLD")
+			local r = portals()[1]
+			assert.are.same({ "Portal a Darnassus", "enUS", 1455, 0.3561, 0.6043, 1426, 0.4, 0.81 },
+				{ r.name, r.locale, r.map, r.x, r.y, r.toMap, r.toX, r.toY })
+			assert.is_nil(r.id)
+		end)
+
+		it("tells a portal without a loading screen: a jump in a second", function()
+			start()
+			RunTimers() -- the ticker notes the place (and the tooltip)
+			GameTooltip:Hide()
+			now = 101
+			position = { map = 1426, x = 0.4, y = 0.81 }
+			Recorder.NoteOutside()
+			assert.are.equal(1, #portals())
+			now = 102
+			Recorder.NoteOutside() -- standing there: nothing more
+			assert.are.equal(1, #portals())
+		end)
+
+		it("tells nothing without a portal's tooltip a moment before (a hearthstone, a boat)", function()
+			tip.text = "Buzón"
+			start()
+			frame:Fire("PLAYER_LEAVING_WORLD")
+			position = { map = 1426, x = 0.4, y = 0.81 }
+			frame:Fire("PLAYER_ENTERING_WORLD")
+			assert.are.same({}, portals())
+		end)
+
+		it("tells nothing for a portal seen too long before leaving", function()
+			start()
+			GameTooltip:Hide()
+			now = 110 -- a hearthstone's cast later
+			frame:Fire("PLAYER_LEAVING_WORLD")
+			position = { map = 1426, x = 0.4, y = 0.81 }
+			frame:Fire("PLAYER_ENTERING_WORLD")
+			assert.are.same({}, portals())
+		end)
+
+		it("tells nothing for a spell's or an item's tooltip (not of the world)", function()
+			owner = { name = "SpellButton1" }
+			tip.text = "Portal: Darnassus"
+			start()
+			frame:Fire("PLAYER_LEAVING_WORLD")
+			position = { map = 1426, x = 0.4, y = 0.81 }
+			frame:Fire("PLAYER_ENTERING_WORLD")
+			assert.are.same({}, portals())
+		end)
+
+		it("needs the word portal, not some other word with it inside", function()
+			tip.text = "Portalero Juan"
+			start()
+			frame:Fire("PLAYER_LEAVING_WORLD")
+			position = { map = 1426, x = 0.4, y = 0.81 }
+			frame:Fire("PLAYER_ENTERING_WORLD")
+			assert.are.same({}, portals())
+		end)
+	end)
+
 	it("tells nothing when the game gives no position", function()
 		Recorder.Start("A", listener("A"))
 		position = { map = nil }

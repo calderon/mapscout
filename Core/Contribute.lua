@@ -161,6 +161,7 @@ local SERVICE_TEXT = {
 	stable = "SERVICE_stable", guild = "SERVICE_guild", tabard = "SERVICE_guild", battlemaster = "SERVICE_battle",
 	innkeeper = "SERVICE_inn", transmog = "SERVICE_transmog", barber = "SERVICE_barber",
 	guildbank = "CONTRIBUTE_GUILD_BANK", mailbox = "SERVICE_mailbox", meetingstone = "CONTRIBUTE_MEETING_STONE",
+	portal = "CONTRIBUTE_PORTAL",
 }
 
 local function serviceText(service)
@@ -198,8 +199,10 @@ function keep.object(object)
 	if put("objects", Recorder.PlaceKey(object.service, object.map, object.x, object.y), {
 		service = object.service, objectID = object.id, map = object.map, x = object.x, y = object.y,
 		activities = object.activities, -- a meeting stone's group finder activities
+		name = object.name, locale = object.locale, -- a portal's name, as the tooltip showed it
+		toMap = object.toMap, toX = object.toX, toY = object.toY, -- where a portal leads
 	}) then
-		return serviceText(object.service) or object.service, zoneName(object.map)
+		return object.name or serviceText(object.service) or object.service, zoneName(object.map)
 	end
 	return nil
 end

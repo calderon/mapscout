@@ -16,7 +16,9 @@
 --     transmogrifier, barber) or opening its gossip window
 --   "object": { service, id, map, x, y, at }. Opening a mailbox or a guild bank;
 --     clicking a meeting stone (service "meetingstone", no id, plus activities:
---     the group finder activities it opens, sorted)
+--     the group finder activities it opens, sorted); going through a portal
+--     (service "portal", no id, plus name: the portal's name as the tooltip
+--     showed it, locale, and toMap, toX, toY: where the player arrived)
 --   "entrance": { instance, name, kind, map, x, y, at }. Entering a dungeon or
 --     raid: where the player stood just before the loading screen
 --   "death": { map, x, y, continent, cx, cy, died, at }. Dying: the graveyard
@@ -395,21 +397,84 @@ Recorder.TRACK_EVERY = 1
 Recorder.MAX_AGE = 3 -- seconds between the last place outside and leaving the world
 local outside, ticker, lastInstance, noPosition
 
+-- Portals (#356). Forever's client knows none, and going through one tells
+-- nothing: the game's tooltip names it ("Portal to Darnassus", "Portal a
+-- Darnassus") while the mouse is on it. The last such name is kept a few
+-- seconds; arriving far away soon after (after a loading screen, or a jump
+-- of more than JUMP_YARDS in a second without one) is going through it. A
+-- hearthstone, a spell, a boat or a zeppelin show no portal's tooltip.
+Recorder.PORTAL_WORD = "portal" -- in the tooltip's first line (English and Spanish)
+Recorder.JUMP_YARDS = 100
+local lastPortal -- { name, at }
+
+-- Only a tooltip of something in the world (owned by UIParent): a spell's or
+-- an item's ("Portal: Darnassus" in the spellbook) belongs to its button
+function Recorder.NotePortalTooltip()
+	local line = _G.GameTooltipTextLeft1
+	local text = GameTooltip and GameTooltip:IsShown() and GameTooltip:GetOwner() == UIParent and line
+		and line:GetText()
+	if type(text) == "string" and text:lower():find("%f[%a]" .. Recorder.PORTAL_WORD .. "%f[%A]") then
+		lastPortal = { name = strtrim(text), at = GetTime() }
+	end
+end
+
+-- Whether (mapID, x, y) is far from the place before: over JUMP_YARDS, or,
+-- when yards can't be known, JUMP_MAP map units on the same map, or another
+-- map (another continent)
+Recorder.JUMP_MAP = 0.05
+function Recorder.Far(from, mapID, x, y)
+	local yards = ns.Yards and ns.Yards(from.map, from.x, from.y, mapID, x, y)
+	if yards then
+		return yards >= Recorder.JUMP_YARDS
+	end
+	if from.map == mapID then
+		return math.sqrt((from.x - x) ^ 2 + (from.y - y) ^ 2) >= Recorder.JUMP_MAP
+	end
+	return true
+end
+
+-- Arrived at (mapID, x, y) from the place before (from): a portal, when one
+-- was named a moment before leaving
+local function arrived(from, mapID, x, y)
+	local portal = lastPortal
+	if not (portal and from and mapID) then
+		return nil
+	end
+	local left = from.left or from.at
+	if left - portal.at > Recorder.MAX_AGE or portal.at - from.at > Recorder.MAX_AGE + Recorder.TRACK_EVERY then
+		return nil
+	end
+	if not Recorder.Far(from, mapID, x, y) then
+		return nil -- still here: not through it
+	end
+	lastPortal = nil
+	return tell("object", { service = "portal", name = portal.name, locale = GetLocale(), map = from.map,
+		x = from.x, y = from.y, toMap = mapID, toX = round(x), toY = round(y), at = time() })
+end
+Recorder.ArrivedFrom = arrived
+
 function Recorder.NoteOutside()
 	if IsInInstance() then
 		return
 	end
 	lastInstance = nil
+	Recorder.NotePortalTooltip()
 	local mapID, x, y = Recorder.Where()
 	noPosition = not mapID
 	if mapID then
+		local before = outside
 		outside = { map = mapID, x = round(x), y = round(y), at = GetTime() }
+		-- a jump without a loading screen (a portal on the same continent)
+		if before and not before.left and outside.at - before.at <= Recorder.TRACK_EVERY * 2 then
+			arrived(before, mapID, x, y)
+		end
 	end
 end
 
 -- Just before a loading screen: the age of the place outside counts until now
 -- (a loading screen can take several seconds)
 function Recorder.LeavingWorld()
+	Recorder.NotePortalTooltip()
 	Recorder.NoteOutside()
 	if outside and not outside.left then
 		outside.left = GetTime()
@@ -419,6 +484,12 @@ end
 function Recorder.EnteringWorld()
 	local inside, kind = IsInInstance()
 	if not inside then
+		local from = outside
+		if from and from.left then -- after a loading screen: through a portal?
+			local mapID, x, y = Recorder.Where()
+			outside = nil
+			arrived(from, mapID, x, y)
+		end
 		Recorder.NoteOutside()
 		return nil
 	end
