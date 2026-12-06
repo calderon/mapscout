@@ -262,11 +262,22 @@ function Adapter.RealName(name)
 	return not (Adapter.NO_NAMES[lower] or (type(unknown) == "string" and lower == unknown:lower()))
 end
 
+-- QuestieDB NPCs that are not creatures anyone meets, left out by hand (#380).
+-- Checked in Forever's client on 2026-12-06; a rule by ID or by missing
+-- translation would have left out real Forever creatures (Soboz, Jorul).
+QCreatures.SKIP = {
+	[165189] = "a hunter pet template: the client calls it Generic Hunter Pet; QuestieDB names it Carrion Bird and Cat",
+	[277968] = "Adventurer's Tent: unknown to the client, spawned in 59 zones",
+}
+
 -- What QuestieDB knows of one NPC as a creature ({ names, shaped }: its areas
 -- already as result entries carry them, shared with the entry, not copied),
--- or nil when it is friendly to the player (who: Adapter.Player()) or has no
--- spawn on a known map
+-- or nil when it is friendly to the player (who: Adapter.Player()), has no
+-- spawn on a known map or is in QCreatures.SKIP
 function QCreatures.Creature(npcID, who)
+	if QCreatures.SKIP[npcID] then
+		return nil
+	end
 	local friendly = DB.Npc.friendlyToFaction(npcID)
 	if friendly and who.faction and friendly:find(who.faction, 1, true) then
 		return nil -- can't be fought
