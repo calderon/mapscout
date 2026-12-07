@@ -65,6 +65,7 @@ Adapters/QuestieDBCreatures.lua
 Adapters/QuestieDBSpiritHealers.lua
 Adapters/QuestieDBMeetingStones.lua
 Adapters/GatherMate2.lua
+Adapters/Learned.lua
 UI/Map.lua
 UI/SearchBar.lua
 UI/Preview.lua

@@ -437,6 +437,7 @@ function Contribute.Keep(kind, record, why)
 	afterCombat(function()
 		local name, what = keep[kind](record, why)
 		PackCheck.Done()
+		Contribute.Changed()
 		if name and Contribute.IsOn() and Contribute.Tells() then
 			ns.Print(what and L.CONTRIBUTE_SAVED:format(name, what) or L.CONTRIBUTE_SAVED_PLAIN:format(name))
 		end
@@ -468,6 +469,9 @@ function Contribute.Prune()
 	end
 	PackCheck.Done()
 	data.pack = ns.Packs.Version()
+	if dropped > 0 then
+		Contribute.Changed()
+	end
 	return dropped
 end
 
@@ -615,6 +619,19 @@ function Contribute.Listen(fn)
 	listeners[#listeners + 1] = fn
 end
 
+-- fn() when the records kept may have changed: one kept, the pack's dropped,
+-- everything forgotten (Adapters/Learned.lua shows them in the search, #212)
+local changeListeners = {}
+function Contribute.OnChange(fn)
+	changeListeners[#changeListeners + 1] = fn
+end
+
+function Contribute.Changed()
+	for _, fn in ipairs(changeListeners) do
+		xpcall(fn, geterrorhandler())
+	end
+end
+
 -- Forgets everything kept and the anonymous ID; on or off, whether the chat
 -- tells and reminds, and the answer to the question stay as they were
 function Contribute.Clear()
@@ -622,6 +639,7 @@ function Contribute.Clear()
 	if data then
 		ns.db.contribution = { on = data.on, quiet = data.quiet, noremind = data.noremind, ask = data.ask }
 	end
+	Contribute.Changed()
 end
 
 -- How many records are kept, in all

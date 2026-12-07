@@ -222,6 +222,52 @@ function ns.ZonesText(zones, max)
 	return text
 end
 
+-- A provider's results from its own entries and other sources' ({ [source]
+-- = entries }): its own first, then the player's own records ("learned",
+-- #212), then the rest by name. An entry of another source with the same
+-- category within near (0-1 map units) of one already kept, on the same map,
+-- is left out, also of its own source: the player's record and QuestieDB's
+-- of the same bank are one, and so are the two records of one graveyard
+-- (where the player died and where they talked to its spirit healer).
+ns.SOURCE_ORDER = { learned = 1 }
+function ns.JoinSources(own, extra, near)
+	local list = {}
+	for _, entry in ipairs(own or {}) do
+		list[#list + 1] = entry
+	end
+	local sources = {}
+	for source in pairs(extra or {}) do
+		sources[#sources + 1] = source
+	end
+	table.sort(sources, function(a, b)
+		local pa, pb = ns.SOURCE_ORDER[a] or 9, ns.SOURCE_ORDER[b] or 9
+		if pa ~= pb then
+			return pa < pb
+		end
+		return a < b
+	end)
+	local limit = (near or 0) * (near or 0)
+	for _, source in ipairs(sources) do
+		for _, entry in ipairs(extra[source]) do
+			local taken = false
+			for i = 1, #list do
+				local other = list[i]
+				if other.mapID == entry.mapID and other.category == entry.category and other.x and entry.x then
+					local dx, dy = other.x - entry.x, other.y - entry.y
+					if dx * dx + dy * dy <= limit then
+						taken = true
+						break
+					end
+				end
+			end
+			if not taken then
+				list[#list + 1] = entry
+			end
+		end
+	end
+	return list
+end
+
 -- Is this map the other one, or inside it (a city in its zone, a zone in its continent)?
 function ns.IsMapInside(mapID, outerID)
 	if not (mapID and outerID) then
