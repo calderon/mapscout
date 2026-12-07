@@ -15,13 +15,15 @@ describe("Adapters/GatherMate2.lua", function()
 	local MINE_STORAGE = { [1455] = { [coord(0.60, 0.60)] = 201 } }
 	local HERB = { [1426] = { [coord(0.20, 0.20)] = 401 } }
 	local CHEST = { [1426] = { [coord(0.70, 0.70)] = 502, [coord(0.75, 0.70)] = 502 } }
+	local FISH = { [1426] = { [coord(0.40, 0.90)] = 106 } }
 	local NAMES = {
 		Mining = { [201] = "Filón de cobre", [202] = "Filón de estaño" },
 		["Herb Gathering"] = { [401] = "Flor de paz" },
 		Treasure = { [502] = "Cofre maltrecho" },
+		Fishing = { [106] = "Banco de salvino mayor" },
 	}
 	local ENGLISH = { ["Copper Vein"] = "Filón de cobre", ["Tin Vein"] = "Filón de estaño", Peacebloom = "Flor de paz",
-		["Battered Chest"] = "Cofre maltrecho" }
+		["Battered Chest"] = "Cofre maltrecho", ["Greater Sagefish School"] = "Banco de salvino mayor" }
 
 	local function database(base, storage)
 		local db = setmetatable({ __gm2_base_storage = base, __gm2_storage_map = { Midnight = storage or {} } }, {
@@ -35,7 +37,7 @@ describe("Adapters/GatherMate2.lua", function()
 	local function newAddon()
 		messages = {}
 		local addon = { gmdbs = { Mining = database(MINE, MINE_STORAGE), ["Herb Gathering"] = database(HERB),
-			Treasure = database(CHEST) },
+			Treasure = database(CHEST), Fishing = database(FISH) },
 			nodeTextures = { Mining = { [201] = "Mine\\copper.tga" } } }
 		function addon:GetNodesForZone(zone, nodeType)
 			return pairs(self.gmdbs[nodeType][zone] or {})
@@ -119,8 +121,8 @@ describe("Adapters/GatherMate2.lua", function()
 		return list
 	end
 
-	local ALL = { "Cofre maltrecho · Dun Morogh", "Filón de cobre · Dun Morogh", "Filón de cobre · Forjaz",
-		"Filón de estaño · Dun Morogh", "Flor de paz · Dun Morogh" }
+	local ALL = { "Banco de salvino mayor · Dun Morogh", "Cofre maltrecho · Dun Morogh", "Filón de cobre · Dun Morogh",
+		"Filón de cobre · Forjaz", "Filón de estaño · Dun Morogh", "Flor de paz · Dun Morogh" }
 
 	it("does nothing without GatherMate2, and the help says where nodes come from", function()
 		load(false)
@@ -129,6 +131,7 @@ describe("Adapters/GatherMate2.lua", function()
 		assert.is_true(record.enabled)
 		assert.matches("/gathermate", record.spec.description, 1, true)
 		assert.matches(ns.L.GATHERING_HELP_TREASURE, record.spec.description, 1, true)
+		assert.matches(ns.L.GATHERING_HELP_FISHING, record.spec.description, 1, true)
 	end)
 
 	it("gives one result per kind of node and map, with all its spots", function()
@@ -166,6 +169,14 @@ describe("Adapters/GatherMate2.lua", function()
 		end
 	end)
 
+	it("finds fishing pools by @fishing and @pesca, and by their names; @banco stays the bank's", function()
+		load(true)
+		for _, text in ipairs({ "@pesca", "@peces", "@fishing", "@pool", "salvino", "sagefish" }) do
+			assert.are.same({ "Banco de salvino mayor · Dun Morogh" }, search(text), text)
+		end
+		assert.is_nil(ns.Registry.Get("gathering").spec.description:find(ns.L.GATHERING_HELP_FISHING, 1, true))
+	end)
+
 	it("reads nothing of a category that is off, and builds again when it is turned on", function()
 		load(true)
 		ns.Registry.SetCategoryEnabled("gathering", "treasure", false)
@@ -197,8 +208,8 @@ describe("Adapters/GatherMate2.lua", function()
 
 	it("leaves out a kind of node on a map where our pack has that kind", function()
 		load(true, { maps = { [1426] = { ore = { { 1 } } } } })
-		assert.are.same({ "Cofre maltrecho · Dun Morogh", "Filón de cobre · Forjaz", "Flor de paz · Dun Morogh" },
-			search("@gathering"))
+		assert.are.same({ "Banco de salvino mayor · Dun Morogh", "Cofre maltrecho · Dun Morogh", "Filón de cobre · Forjaz",
+			"Flor de paz · Dun Morogh" }, search("@gathering"))
 		assert.is_true(ns.Gathering.Covers({ maps = { [1426] = { ore = { 1 } } } }, "ore", 1426))
 		assert.is_false(ns.Gathering.Covers({ maps = { [1426] = { ore = {} } } }, "ore", 1426))
 		assert.is_false(ns.Gathering.Covers(nil, "ore", 1426))
