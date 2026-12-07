@@ -42,6 +42,9 @@
 --        player reached as their focus: one record per creature and place
 --        (Recorder.AddSeen, within PackCheck.YARDS.sightings), with a chat
 --        line
+--   opened  world objects opened (chests, books): one record per object and
+--        place (Recorder.AddOpened, within PackCheck.YARDS.opened), with a
+--        chat line
 --   drops  where items drop, whatever quests ask for: one record per item,
 --        source and place (Recorder.AddDrop, within PackCheck.YARDS.drops)
 --   stock  what vendors sell, by NPC ID: every item any look showed
@@ -71,9 +74,9 @@ local Contribute = {}
 ns.Contribute = Contribute
 
 Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills",
-	"sightings", "drops", "stock" }
+	"sightings", "opened", "drops", "stock" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
-	quests = 150, questitems = 150, kills = 150, sightings = 100, drops = 200, stock = 100 }
+	quests = 150, questitems = 150, kills = 150, sightings = 100, opened = 100, drops = 200, stock = 100 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -359,6 +362,24 @@ function keep.sighting(record)
 	end
 	Recorder.AddSeen(sightings, entry, PackCheck.YARDS.sightings)
 	return record.name, record.rank and L["CONTRIBUTE_RANK_" .. record.rank] or L.CONTRIBUTE_FOCUSED
+end
+
+function keep.opened(record)
+	local list = store().opened
+	local entry = timeless(record)
+	local _, found = Recorder.FindOpened(list, entry, PackCheck.YARDS.opened)
+	if found then
+		local _, _, _, learnt = Recorder.AddOpened(list, entry, PackCheck.YARDS.opened)
+		if learnt then
+			found.sent = nil -- something new about it: not sent yet
+		end
+		return nil
+	end
+	if not (PackCheck.Lacks("opened", entry) and fits("opened", false)) then
+		return nil
+	end
+	Recorder.AddOpened(list, entry, PackCheck.YARDS.opened)
+	return record.name or L.CONTRIBUTE_OPENED_PLAIN, L.CONTRIBUTE_OPENED
 end
 
 function keep.drop(record)

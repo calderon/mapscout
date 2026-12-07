@@ -8,11 +8,13 @@
 -- One result per kind of node and map ("Copper Vein", subtitle "Elwynn
 -- Forest"), with every point where it may be (spots): a node appears at one
 -- of them, and moves, so choosing the result shows all of them, not a pin.
--- Our own data will come from the pack (category "gathering", #252: harvested
--- in the game); until then the GatherMate2 adapter fills the gaps
+-- Our own data comes from the pack (category "gathering", #252: recorded in
+-- the game; treasure chests first). The GatherMate2 adapter fills the gaps
 -- (Adapters/GatherMate2.lua, through Gathering.SetExtra), and leaves out a
 -- kind of node on a map where our pack has that kind.
--- Pack format: { maps = { [mapID] = { ore = { ... }, herb = { ... } } } }.
+-- Pack format: { names = { [objectID] = { [locale] = name } },
+--   maps = { [mapID] = { [kind] = { [objectID] = { x1, y1, ... } } } } }
+-- (x, y 0-10000), one result per object and map.
 -- The pack is only loaded while this provider is on.
 
 local _, ns = ...
@@ -110,11 +112,41 @@ local function updateHelp(count, chests, pools)
 	end
 end
 
+-- The pack's results: one per kind of object and map
+function Gathering.PackEntries(data, locale)
+	local list = {}
+	for mapID, kinds in pairs(data and data.maps or {}) do
+		for kind, objects in pairs(kinds) do
+			if Gathering.KINDS[kind] then
+				for objectID, row in pairs(objects) do
+					local names = data.names and data.names[objectID] or {}
+					local name = ns.LocalName(names, locale)
+					if name and #row >= 2 then
+						local points = {}
+						for i, value in ipairs(row) do
+							points[i] = value / 10000
+						end
+						list[#list + 1] = Gathering.Entry(("pack:%s:%d:%d"):format(kind, mapID, objectID), kind, mapID,
+							name, points, names.enUS)
+					end
+				end
+			end
+		end
+	end
+	table.sort(list, function(a, b) return a.id < b.id end)
+	return list
+end
+
 local function push()
 	if not (provider and provider:IsEnabled()) then
 		return
 	end
-	local list, chests, pools = {}, 0, 0
+	local list, chests, pools = Gathering.PackEntries(ns.Packs.Get("gathering"), GetLocale()), 0, 0
+	for _, entry in ipairs(list) do
+		if entry.category == "treasure" then
+			chests = chests + 1
+		end
+	end
 	for _, entries in pairs(extra) do
 		for _, entry in ipairs(entries) do
 			list[#list + 1] = entry

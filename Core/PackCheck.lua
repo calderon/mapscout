@@ -16,7 +16,7 @@ ns.PackCheck = PackCheck
 -- has it. A player talks to an NPC within a few steps; an entrance's point is
 -- where the player stood up to 3 s before the loading screen.
 PackCheck.YARDS = { npcs = 10, objects = 10, directions = 10, entrances = 20, graveyards = 20, questitems = 10,
-	kills = 10, drops = 10, sightings = 10 }
+	kills = 10, drops = 10, sightings = 10, opened = 10 }
 
 -- A service NPC's service as kept -> the pack's service kind. Vendors (with
 -- their title, which tells quartermasters apart) are not in the pack yet: so
@@ -235,6 +235,24 @@ function lacks.sightings(entry)
 	return not covered(entry, creature.areas, creature.points, PackCheck.YARDS.sightings)
 end
 
+-- An object opened: the same object near one of its points in the pack's
+-- gathering data (any kind: what it is comes from a list by hand)
+function lacks.opened(entry)
+	local data = category("gathering")
+	local map = data and data.maps and data.maps[entry.map]
+	for _, objects in pairs(map or {}) do
+		local row = type(objects) == "table" and objects[entry.object]
+		if type(row) == "table" then
+			for i = 1, #row - 1, 2 do
+				if near(entry.map, entry.x, entry.y, entry.map, row[i], row[i + 1], PackCheck.YARDS.opened) then
+					return false
+				end
+			end
+		end
+	end
+	return true
+end
+
 -- The same item from the same source: inside one of that source's areas or
 -- near one of its points, as kills; a container from the bags (no place)
 -- only needs the source. A quest item also needs the pack to know every
@@ -281,7 +299,7 @@ PackCheck.NOT_IN_PACK = { quests = true, stock = true }
 
 -- Whether an entry has something the pack lacks (kind: "npcs", "objects",
 -- "entrances", "directions", "graveyards", "quests", "questitems", "kills",
--- "sightings", "drops" or "stock")
+-- "sightings", "opened", "drops" or "stock")
 function PackCheck.Lacks(kind, entry)
 	if PackCheck.NOT_IN_PACK[kind] then
 		return entry ~= nil

@@ -235,7 +235,14 @@ function Recorder.RecordLoot()
 	return told
 end
 
-Recorder.Listen("LOOT_OPENED", function() Recorder.RecordLoot() end)
+-- One listener per event: the objects opened (Core/RecorderOpened.lua) come
+-- from the same loot window
+Recorder.Listen("LOOT_OPENED", function()
+	Recorder.RecordLoot()
+	if Recorder.RecordOpened then
+		Recorder.RecordOpened()
+	end
+end)
 
 -- Keeping quest items (pure, for whoever stores them) ----------------------
 

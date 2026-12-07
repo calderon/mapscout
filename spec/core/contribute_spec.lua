@@ -79,7 +79,7 @@ describe("Core/Contribute.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "Core/Recorder.lua",
-			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/RecorderSightings.lua", "Core/RecorderStock.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
+			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/RecorderSightings.lua", "Core/RecorderOpened.lua", "Core/RecorderStock.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
 			"UI/ContributeView.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -1328,6 +1328,23 @@ describe("Core/Contribute.lua", function()
 				shown = group.group == "kills" and group or shown
 			end
 			assert.are.same({ "Defias Thug · enemy, level 8 · 50.0, 50.0" }, shown.lines)
+		end)
+
+		it("keeps a chest opened, says it in the chat, sends a line of its own and shows it", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local chest = { object = 106319, name = "Battered Chest", locale = "enUS", map = 1455, x = 0.5, y = 0.5, at = 7 }
+			ns.Contribute.Keep("opened", chest)
+			ns.Contribute.Keep("opened", chest) -- the same place: nothing new
+			assert.are.equal(1, said("Battered Chest"))
+			local text, _, counts = ns.Contribute.Export.Collect()
+			assert.are.equal(1, counts.opened)
+			assert.matches("\nopened\t106319\tenUS\tBattered Chest\t1455\t0.5\t0.5", text)
+			local shown
+			for _, group in ipairs(ns.Contribute.View.Groups()) do
+				shown = group.group == "opened" and group or shown
+			end
+			assert.are.same({ "Battered Chest · 50.0, 50.0" }, shown.lines)
 		end)
 
 		it("keeps a rare seen, says it in the chat, sends a line of its own and shows it", function()

@@ -206,6 +206,22 @@ describe("Adapters/GatherMate2.lua", function()
 		assert.are.same({ "Flor de paz · Dun Morogh" }, search("peacebloom"))
 	end)
 
+	it("shows the pack's chests, and GatherMate2's are left out on that map", function()
+		load(true, { names = { [106319] = { esES = "Cofre maltrecho", enUS = "Battered Chest" } },
+			maps = { [1426] = { treasure = { [106319] = { 7000, 7000, 7500, 7000 } } } } })
+		local found = search("@cofre")
+		assert.are.same({ "Cofre maltrecho · Dun Morogh" }, found)
+		local chest = ns.Registry.Get("gathering").entries
+		local ours
+		for _, entry in ipairs(chest) do
+			if entry.id == "pack:treasure:1426:106319" then
+				ours = entry
+			end
+		end
+		assert.are.same({ { mapID = 1426, points = { 0.7, 0.7, 0.75, 0.7 } } }, ours.spots)
+		assert.are.same({ "Cofre maltrecho · Dun Morogh" }, search("battered chest"))
+	end)
+
 	it("leaves out a kind of node on a map where our pack has that kind", function()
 		load(true, { maps = { [1426] = { ore = { { 1 } } } } })
 		assert.are.same({ "Banco de salvino mayor · Dun Morogh", "Cofre maltrecho · Dun Morogh", "Filón de cobre · Forjaz",

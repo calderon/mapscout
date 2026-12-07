@@ -12,6 +12,7 @@
 --   kills      where creatures are killed
 --   sightings  where rares and world bosses were seen, and creatures
 --              reached as the focus
+--   opened     world objects opened (chests, books)
 --   drops      where items drop, and from what
 --   stock      what vendors sell (how many items)
 -- Each group says how many it has and how many are not sent yet, and one line
@@ -30,7 +31,7 @@ local LINK_COLOR = "ff71d5ff" -- as the game's links
 local View = {}
 Contribute.View = View
 
-View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "drops", "stock" }
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "opened", "drops", "stock" }
 
 -- Which group a kept record is in (kind as in Contribute.KINDS)
 local function groupOf(kind, entry)
@@ -201,6 +202,10 @@ function LINE.sightings(e)
 		what = L.CONTRIBUTE_RANK_LEVEL:format(what, e.level)
 	end
 	return ("%s · %s · %s"):format(e.name or "?", what, where(e.map, e.x, e.y))
+end
+
+function LINE.opened(e)
+	return ("%s · %s"):format(e.name or L.CONTRIBUTE_OPENED_PLAIN, where(e.map, e.x, e.y))
 end
 
 -- Every group with what it has: { group, total, new, lines }, in GROUPS'

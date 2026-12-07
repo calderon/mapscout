@@ -33,6 +33,8 @@
 --     where (Core/RecorderKills.lua)
 --   "sighting": a rare creature or a world boss the game showed, and where
 --     the player stood (Core/RecorderSightings.lua)
+--   "opened": a world object the player opened (a chest, a book), its name
+--     and where (Core/RecorderOpened.lua)
 --   "drop": any item looted worth noting, what it came from and where
 --     (Core/RecorderLoot.lua)
 --   "stock": what a vendor sells, when its window opens
