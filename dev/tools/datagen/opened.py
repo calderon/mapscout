@@ -19,12 +19,18 @@ opened_objects.csv: one row per object and place, as the game keeps them.
   locale, name   its name in the client's language, when the tooltip told it
   uiMap, x, y    where the player stood when looting it
 
+For a book (#390), the items its loot gave (item_drop_points.csv rows of that
+object, with their names) and the quests that start at it (harvest/quests.csv
+givers of kind "object"): the game says whether the player has the item or
+did the quest.
+
 The pack's Gathering.lua: for each chest, its names (each recorded language,
 the most common spelling; the manual name, in English, when none was
 recorded) and its points per map, joined when closer than NEAR.
 """
 
 import csv
+import json
 import math
 import os
 
@@ -144,6 +150,33 @@ def manual(path):
     return found
 
 
+def contents(folder):
+    """{object: {item: {locale: name}}}: what each object's loot gave, from
+    item_drop_points.csv."""
+    out = {}
+    for row in _drop_points(folder):
+        names = out.setdefault(int(row["sourceID"]), {}).setdefault(int(row["item"]), {})
+        if row.get("locale") and row.get("name"):
+            names.setdefault(row["locale"], row["name"])
+    return out
+
+
+def quests_started(folder):
+    """{object: [quest, ...]}: the quests recorded as given by an object
+    (harvest/quests.csv, givers of kind "object")."""
+    path = os.path.join(folder, "quests.csv")
+    if not os.path.exists(path):
+        return {}
+    csv.field_size_limit(10 ** 9)
+    out = {}
+    with open(path, newline="", encoding="utf-8") as source:
+        for row in csv.DictReader(source):
+            for giver in json.loads(row.get("givers") or "[]"):
+                if giver.get("kind") == "object" and giver.get("id"):
+                    out.setdefault(int(giver["id"]), set()).add(int(row["quest"]))
+    return {obj: sorted(quests) for obj, quests in out.items()}
+
+
 def pending(found, kinds, object_names):
     """[(object, places, name)] of the objects looted that manual/objects.csv
     doesn't classify yet, the most looted first."""
@@ -155,10 +188,12 @@ def pending(found, kinds, object_names):
     return sorted(out, key=lambda p: (-p[1], p[0]))
 
 
-def pack(found, kinds, object_names):
+def pack(found, kinds, object_names, loot=None, started=None):
     """{"names": {object: {locale: name}}, "maps": {uiMap: {kind: {object:
-    [x, y, ...]}}}} of the classified objects of a gathering kind."""
-    out = {"names": {}, "maps": {}}
+    [x, y, ...]}}}, "books": {object: {"items": [item, ...], "quests": [quest,
+    ...]}}, "items": {item: {locale: name}}} of the classified objects of a
+    pack kind; loot: contents(), started: quests_started()."""
+    out = {"names": {}, "maps": {}, "books": {}, "items": {}}
     for obj, maps in found.items():
         kind = KINDS.get(kinds.get(obj, ("", "", ""))[0])
         if not kind:
@@ -171,6 +206,13 @@ def pack(found, kinds, object_names):
         if not name:
             continue
         out["names"][obj] = dict(name)
+        if kind == "book":
+            gives = (loot or {}).get(obj, {})
+            quests = (started or {}).get(obj, [])
+            if gives or quests:
+                out["books"][obj] = {"items": sorted(gives), "quests": list(quests)}
+                for item in gives:
+                    out["items"][item] = gives[item]
         for ui_map, spots in maps.items():
             target = out["maps"].setdefault(ui_map, {}).setdefault(kind, {})
             target[obj] = [v for x, y in spots for v in (to_int(x), to_int(y))]
@@ -204,6 +246,19 @@ def write_pack(path, version, date, data):
                 out.append("\t\t\t\t\t[%d] = %s," % (obj, lua.row(data["maps"][ui_map][kind][obj])))
             out.append("\t\t\t\t},")
         out.append("\t\t\t},")
+    out.append("\t\t},")
+    out.append("\t\t-- [objectID] = { items = { itemID, ... }, quests = { questID, ... } }: what a book gives,")
+    out.append("\t\t-- and the quests that start at it (#390)")
+    out.append("\t\tbooks = {")
+    for obj in sorted(data.get("books", {})):
+        book = data["books"][obj]
+        out.append("\t\t\t[%d] = { items = %s, quests = %s }," % (obj, lua.row(book["items"]), lua.row(book["quests"])))
+    out.append("\t\t},")
+    out.append("\t\t-- [itemID] = { [locale] = name }")
+    out.append("\t\titems = {")
+    for item in sorted(data.get("items", {})):
+        names = ", ".join("%s = %s" % (locale, lua.string(n)) for locale, n in sorted(data["items"][item].items()))
+        out.append("\t\t\t[%d] = { %s }," % (item, names))
     out.append("\t\t},")
     out.append("\t}")
     out.append("end")

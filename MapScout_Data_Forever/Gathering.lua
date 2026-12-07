@@ -24,5 +24,14 @@ pack.categories.gathering = function()
 				},
 			},
 		},
+		-- [objectID] = { items = { itemID, ... }, quests = { questID, ... } }: what a book gives,
+		-- and the quests that start at it (#390)
+		books = {
+			[409562] = { items = { 209845 }, quests = {  } },
+		},
+		-- [itemID] = { [locale] = name }
+		items = {
+			[209845] = { esES = "Encantamientos y embelesamientos" },
+		},
 	}
 end
