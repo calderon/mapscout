@@ -66,6 +66,19 @@ class Opened(unittest.TestCase):
         data = opened.pack(opened.points(self.folder), {106318: ("chest", "Cofre maltrecho", "esES")}, {})
         self.assertEqual({106318: {"esES": "Cofre maltrecho"}}, data["names"])  # the row's locale
 
+    def test_a_book_has_what_its_loot_gave_and_the_quests_that_start_at_it(self):
+        self.save(chest(409562, 0.4541, 0.7025, name="Libro de hechizos"))
+        self.drops(("object", 409562, 0.4541, 0.7025))
+        with open(os.path.join(self.folder, "quests.csv"), "w", encoding="utf-8") as out:
+            out.write('quest,givers\n79001,"[{""kind"":""object"",""id"":409562}]"\n12,"[{""kind"":""npc"",""id"":1}]"\n')
+        loot, started = opened.contents(self.folder), opened.quests_started(self.folder)
+        self.assertEqual({409562: {2589: {"esES": "Paño de lino"}}}, loot)
+        self.assertEqual({409562: [79001]}, started)
+        data = opened.pack(opened.points(self.folder), {409562: ("book", "Spell Book", "enUS")},
+                           opened.names(self.folder), loot, started)
+        self.assertEqual({409562: {"items": [2589], "quests": [79001]}}, data["books"])
+        self.assertEqual({2589: {"esES": "Paño de lino"}}, data["items"])
+
     def test_every_manual_row_needs_who_checked_it(self):
         path = os.path.join(self.folder, "objects.csv")
         with open(path, "w", encoding="utf-8") as out:

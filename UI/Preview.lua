@@ -606,6 +606,11 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 	for _, line in ipairs(type(entry.details) == "table" and entry.details or {}) do
 		tooltip:AddLine(line, 0.6, 0.8, 1, true)
 	end
+	-- Lines the provider works out when the tooltip shows (a book: whether the
+	-- player has it, #390)
+	if type(entry.moreTooltip) == "function" then
+		ns.API.SafeCall(entry.moreTooltip, tooltip, entry)
+	end
 end
 
 -- The map closes: nothing is drawn, the pinned place is kept for next time.

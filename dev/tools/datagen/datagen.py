@@ -200,7 +200,8 @@ def main(argv=None):
     object_kinds = opened.manual(os.path.join(MANUAL, "objects.csv"))
     object_names = opened.names(HARVEST)
     count = opened.write_pack(os.path.join(OUT, "Gathering.lua"), args.build, date,
-                              opened.pack(found_opened, object_kinds, object_names))
+                              opened.pack(found_opened, object_kinds, object_names, opened.contents(HARVEST),
+                                          opened.quests_started(HARVEST)))
     print("Gathering.lua: %d chests and books" % count)
     for obj, looted, name in opened.pending(found_opened, object_kinds, object_names):
         print("objects: %d (%s) looted at %d places is not in manual/objects.csv" % (obj, name or "no name", looted))

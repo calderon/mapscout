@@ -1869,6 +1869,12 @@ pack.categories.items = function()
 					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 5000, faction = "Alliance" },
 				},
 			},
+			[209845] = {
+				names = { esES = "Encantamientos y embelesamientos" },
+				sources = {
+					{ "object", 409562, points = { { 1436, 4541, 7025 } } },
+				},
+			},
 			[211780] = {
 				names = { esES = "Pergamino: KWYJIBO" },
 				sources = {

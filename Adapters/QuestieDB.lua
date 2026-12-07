@@ -105,6 +105,29 @@ function QuestieAdapter.FirstSpawn(spawns)
 	return nil
 end
 
+-- Every position of a spawn list on a known map, as result entries carry
+-- places ({ { mapID, points = { x1, y1, ... } }, ... }, 0-1), sorted by map
+function QuestieAdapter.AllSpawns(spawns)
+	local list = {}
+	for areaID, points in pairs(type(spawns) == "table" and spawns or {}) do
+		local mapID = QuestieAdapter.MapOfArea(areaID)
+		if mapID then
+			local flat = {}
+			for _, point in ipairs(points) do
+				if point[1] and point[1] >= 0 and point[2] >= 0 then
+					flat[#flat + 1] = point[1] / 100
+					flat[#flat + 1] = point[2] / 100
+				end
+			end
+			if #flat > 0 then
+				list[#list + 1] = { mapID = mapID, points = flat }
+			end
+		end
+	end
+	table.sort(list, function(a, b) return a.mapID < b.mapID end)
+	return list
+end
+
 -- The route an NPC walks, as result entries carry it ({ { mapID, points =
 -- { x1, y1, ... } }, ... }), or nil when it stands still. QuestieDB groups its
 -- paths ({ [areaID] = { { {x, y}, ... }, ... } }, 0-100) by area; paths on an
@@ -331,7 +354,7 @@ local function objectAt(objectIDs)
 	for _, objectID in ipairs(objectIDs) do
 		local mapID, x, y = QuestieAdapter.FirstSpawn(DB.Object.spawns(objectID))
 		if mapID then
-			return DB.Object.name(objectID), mapID, x, y
+			return DB.Object.name(objectID), mapID, x, y, objectID
 		end
 	end
 	return nil
@@ -340,16 +363,17 @@ end
 -- Where the quest is taken: the first giver NPC friendly to the player, or an
 -- object. A quest that starts at an object and at an NPC who also finishes it
 -- (a book to bring to someone) is placed at the object: the NPC is where it is
--- handed in, and is returned as the fifth value.
+-- handed in, and is returned as the fifth value; the object's ID as the
+-- seventh (the sixth is a giver NPC's ID).
 function QuestieAdapter.Giver(questID, who)
 	local starters = DB.Quest.startedBy(questID) or {}
 	local npcs, objects = starters[1] or {}, starters[2] or {}
 	if #objects > 0 then
 		for _, npcID in ipairs(npcs) do
 			if friendlyNpc(npcID, who) and finishes(questID, npcID) then
-				local name, mapID, x, y = objectAt(objects)
+				local name, mapID, x, y, objectID = objectAt(objects)
 				if mapID then
-					return name, mapID, x, y, DB.Npc.name(npcID)
+					return name, mapID, x, y, DB.Npc.name(npcID), nil, objectID
 				end
 				break
 			end
@@ -363,7 +387,32 @@ function QuestieAdapter.Giver(questID, who)
 			end
 		end
 	end
-	return objectAt(objects)
+	local name, mapID, x, y, objectID = objectAt(objects)
+	return name, mapID, x, y, nil, nil, objectID -- only the object: no NPC to hand it in to
+end
+
+-- A book quest (#390): one that starts at an object and at an NPC who also
+-- finishes it (a book to bring to someone). Its book: { object, name,
+-- places, quest, title }, or nil for any other quest. Books are found as
+-- books (Providers/Books.lua), not as available quests.
+function QuestieAdapter.BookOf(questID, who)
+	local starters = DB.Quest.startedBy(questID) or {}
+	local npcs, objects = starters[1] or {}, starters[2] or {}
+	if #objects == 0 or not DB.Object then
+		return nil
+	end
+	for _, npcID in ipairs(npcs) do
+		if friendlyNpc(npcID, who) and finishes(questID, npcID) then
+			for _, objectID in ipairs(objects) do
+				local places = QuestieAdapter.AllSpawns(DB.Object.spawns(objectID))
+				if #places > 0 then
+					return { object = objectID, name = DB.Object.name(objectID), places = places, quest = questID }
+				end
+			end
+			return nil
+		end
+	end
+	return nil
 end
 
 local function questsInLog()
@@ -423,7 +472,6 @@ local function entryFor(questID, who)
 		details = details,
 		icon = repeatable and QuestieAdapter.REPEATABLE_ICON or QuestieAdapter.ICON,
 		iconColor = not repeatable and ns.QuestDifficultyColor(ns.QuestDifficulty(level, required, who.level, who.trivialGap)) or nil,
-		category = handIn and "books" or nil, -- the rest have no category: always shown
 		mapID = mapID,
 		x = x,
 		y = y,
@@ -460,7 +508,16 @@ step = function(build)
 	local i = build.index
 	while i <= stop do
 		local questID = build.ids[i]
-		if QuestieAdapter.IsAvailable(questID, build.who, build.inLog) then
+		local book = build.books and QuestieAdapter.BookOf(questID, build.who)
+		if book then
+			local known = build.books[book.object]
+			if known then
+				known.quests[#known.quests + 1] = questID
+			else
+				book.quests, book.title = { questID }, QuestieAdapter.Title(questID)
+				build.books[book.object] = book
+			end
+		elseif QuestieAdapter.IsAvailable(questID, build.who, build.inLog) then
 			local entry = entryFor(questID, build.who)
 			if entry then
 				build.entries[#build.entries + 1] = entry
@@ -488,6 +545,9 @@ step = function(build)
 	}
 	if provider and provider:IsEnabled() then
 		provider:SetEntries(build.entries, { frozen = true })
+		if ns.Books then
+			ns.Books.SetExtra("questiedb", build.books)
+		end
 	end
 end
 
@@ -499,6 +559,11 @@ function QuestieAdapter.Build()
 	outOfDate = false
 	local build = {
 		ids = DB.Quest.GetAllIds() or {}, index = 1, entries = {}, unplaced = 0,
+		-- with Books on, book quests are books there, not available quests
+		books = (function()
+			local record = ns.Registry.Get("books")
+			return record and record.enabled and {} or nil
+		end)(),
 		who = QuestieAdapter.Player(), inLog = questsInLog(), start = debugprofilestop(),
 	}
 	building = build
@@ -548,10 +613,6 @@ provider = MapScoutAPI:RegisterProvider("questiedb", {
 	groupName = L.GROUP_QUESTS,
 	filter = "available",
 	filterAliases = aliases,
-	-- Book quests (started at a book, handed in to an NPC): found on their own with @book
-	categories = {
-		{ id = "books", name = L.AVAILABLE_BOOKS, filter = "book", filterAliases = ns.Words("BOOKS") },
-	},
 	OnEnable = function()
 		followMap()
 		QuestieAdapter.Build()
@@ -561,6 +622,9 @@ provider = MapScoutAPI:RegisterProvider("questiedb", {
 	end,
 	OnDisable = function()
 		building = nil
+		if ns.Books then
+			ns.Books.SetExtra("questiedb", nil) -- its books go with it
+		end
 		for _, event in ipairs(EVENTS) do
 			ns.UnregisterEvent(event, "QuestieAdapter")
 		end
@@ -578,9 +642,10 @@ for _, id in ipairs(QuestieAdapter.SETTINGS) do
 end
 ns.Registry.AddSettings("questiedb", settings)
 
--- A setting changed in the options (or all restored): build again
+-- A setting changed in the options (or all restored), or Books turned on or
+-- off (book quests go there or come back here): build again
 ns.Registry.Listen(function(what, id)
-	if what == "setting" and id == "questiedb" and provider:IsEnabled() then
+	if ((what == "setting" and id == "questiedb") or (what == "toggled" and id == "books")) and provider:IsEnabled() then
 		QuestieAdapter.Build()
 	end
 end)

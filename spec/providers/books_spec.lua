@@ -1,11 +1,12 @@
 -- Providers/Books.lua: books out in the world, from the static data pack
 describe("Providers/Books.lua", function()
-	local ns, frame, pack
+	local ns, frame, pack, bags, done
 	local MAPS = dofile("spec/fixtures/maps.lua")
 
 	before_each(function()
 		ResetWoW()
 		rawset(_G, "MapScoutDataForever", nil)
+		bags, done = {}, {}
 		pack = {
 			names = { [409562] = { esES = "Libro de hechizos", enUS = "Spell Book" },
 				[106319] = { esES = "Cofre maltrecho" } },
@@ -17,6 +18,8 @@ describe("Providers/Books.lua", function()
 		StubGlobals({
 			WOW_PROJECT_ID = 18,
 			GetLocale = function() return "esES" end,
+			C_Item = { GetItemCount = function(itemID) return bags[itemID] or 0 end },
+			C_QuestLog = { IsQuestFlaggedCompleted = function(questID) return done[questID] == true end },
 			C_Map = {
 				GetMapInfo = function(id) return MAPS[id] end,
 				GetMapChildrenInfo = function() return {} end,
@@ -74,6 +77,75 @@ describe("Providers/Books.lua", function()
 		local book = ns.Registry.Get("books").entries[1]
 		assert.is_nil(book.points)
 		assert.are.same({ 1426, 0.45, 0.7 }, { book.mapID, book.x, book.y })
+	end)
+
+	local function reload()
+		ns.Registry.SetEnabled("books", false)
+		ns.Registry.SetEnabled("books", true)
+		return ns.Registry.Get("books").entries[1]
+	end
+
+	it("is named after what it gives, with the object's name in its subtitle and as a search word", function()
+		pack.books = { [409562] = { items = { 209845 }, quests = { 79001 } } }
+		pack.items = { [209845] = { esES = "Encantamientos y embelesamientos", enUS = "Bewitchments and Glamours" } }
+		local book = reload()
+		assert.are.equal("Encantamientos y embelesamientos", book.name)
+		assert.are.equal("Libro de hechizos · Dun Morogh, Ciudad de Ventormenta", book.subtitle)
+		for _, text in ipairs({ "libro de hechizos", "bewitchments", "encantamientos" }) do
+			assert.are.equal(409562, search(text)[1].id, text)
+		end
+	end)
+
+	it("says in its tooltip whether the player has its item or handed it in", function()
+		pack.books = { [409562] = { items = { 209845 }, quests = { 79001 } } }
+		local book = reload()
+		local lines = {}
+		local tooltip = { AddLine = function(_, text) lines[#lines + 1] = text end }
+		ns.Books.AddStatus(tooltip, book)
+		assert.are.same({}, lines) -- nothing known
+		bags[209845] = 1
+		ns.Books.AddStatus(tooltip, book)
+		done[79001] = true
+		ns.Books.AddStatus(tooltip, book)
+		assert.are.same({ ns.L.BOOKS_HAVE, ns.L.BOOKS_DONE }, lines)
+	end)
+
+	it("says who to hand it in to, from QuestieDB, until it is handed in", function()
+		pack.books = { [409562] = { items = { 209845 }, quests = { 79001 } } }
+		ns.QuestieAdapter = { db = {
+			Quest = { finishedBy = function() return { { 7 } } end },
+			Npc = { name = function(id) return id == 7 and "Garion Wendell" or nil end },
+			Object = { questStarts = function() return nil end },
+		} }
+		local book = reload()
+		local lines = {}
+		local tooltip = { AddLine = function(_, text) lines[#lines + 1] = text end }
+		ns.Books.AddStatus(tooltip, book)
+		assert.are.same({ ns.L.AVAILABLE_HAND_IN:format("Garion Wendell") }, lines)
+		done[79001] = true
+		lines = {}
+		ns.Books.AddStatus(tooltip, book)
+		assert.are.same({ ns.L.BOOKS_DONE }, lines) -- handed in: no need to say where
+		ns.QuestieAdapter = nil
+	end)
+
+	it("adds another source's books where the pack has none, named after their quest", function()
+		ns.Books.SetExtra("questiedb", {
+			[409562] = { name = "Otro nombre", title = "No cuenta", quests = { 1 },
+				places = { { mapID = 1426, points = { 0.1, 0.1 } } } }, -- the pack's: ours wins
+			[300] = { name = "Libro viejo", title = "Las lecciones", quests = { 20 },
+				places = { { mapID = 1453, points = { 0.3, 0.4 } } } },
+		})
+		local byID = {}
+		for _, entry in ipairs(ns.Registry.Get("books").entries) do
+			byID[entry.id] = entry
+		end
+		assert.are.equal("Libro de hechizos", byID[409562].name)
+		assert.are.equal("Las lecciones", byID[300].name)
+		assert.are.equal("Libro viejo · Ciudad de Ventormenta", byID[300].subtitle)
+		assert.are.same({ 20 }, byID[300].bookQuests)
+		ns.Books.SetExtra("questiedb", nil)
+		assert.are.equal(1, #ns.Registry.Get("books").entries)
 	end)
 
 	it("is found by @libro, @book, its name in every language and its zones", function()
