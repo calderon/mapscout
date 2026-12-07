@@ -195,6 +195,9 @@ provider = MapScoutAPI:RegisterProvider("gathering", {
 		push()
 	end,
 	OnDisable = function()
-		ns.Packs.Release("gathering")
+		local books = ns.Registry.Get("books")
+		if not (books and books.enabled) then
+			ns.Packs.Release("gathering") -- shared with Books: let go only when both are off
+		end
 	end,
 })

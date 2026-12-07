@@ -9,8 +9,8 @@ looting it (a few steps from it):
   * harvest/item_drop_points.csv: the loot of an object (source "object"),
     recorded before #252, without a name.
 Nothing in them says what an object is: manual/objects.csv does, by hand, one
-row per object ID (kind "chest", "book", or "skip" for what is neither), with
-who checked it. Objects not in that list are listed when generating, to be
+row per object ID (kind "chest", "book", or "skip" for what is neither), its
+name (in English, or in the row's locale) and who checked it. Objects not in that list are listed when generating, to be
 classified.
 
 opened_objects.csv: one row per object and place, as the game keeps them.
@@ -32,7 +32,7 @@ import lua
 from geo import to_int
 
 OPENED = ["key", "object", "locale", "name", "uiMap", "x", "y"]
-KINDS = {"chest": "treasure"}  # manual kind -> the pack's gathering kind (books: #387)
+KINDS = {"chest": "treasure", "book": "book"}  # manual kind -> the pack's kind (books: Providers/Books.lua, #387)
 NEAR = 0.003  # map units: points of one object closer than this are one
 
 
@@ -129,8 +129,8 @@ def names(folder):
 
 
 def manual(path):
-    """{object: (kind, English name)} of manual/objects.csv; each row needs
-    who checked it."""
+    """{object: (kind, name, locale)} of manual/objects.csv (locale: enUS
+    unless the row says); each row needs who checked it."""
     if not os.path.exists(path):
         return {}
     with open(path, newline="", encoding="utf-8") as source:
@@ -139,7 +139,8 @@ def manual(path):
     for row in csv.DictReader(lines):
         if not (row.get("checked") or "").strip():
             raise ValueError("%s: object %s needs who checked it" % (path, row["object"]))
-        found[int(row["object"])] = (row["kind"].strip(), row["name"].strip())
+        found[int(row["object"])] = (row["kind"].strip(), row["name"].strip(),
+                                     (row.get("locale") or "").strip() or "enUS")
     return found
 
 
@@ -159,10 +160,14 @@ def pack(found, kinds, object_names):
     [x, y, ...]}}}} of the classified objects of a gathering kind."""
     out = {"names": {}, "maps": {}}
     for obj, maps in found.items():
-        kind = KINDS.get(kinds.get(obj, ("", ""))[0])
+        kind = KINDS.get(kinds.get(obj, ("", "", ""))[0])
         if not kind:
             continue
-        name = object_names.get(obj) or ({"enUS": kinds[obj][1]} if kinds[obj][1] else None)
+        manual_name = kinds[obj][1]
+        manual_locale = kinds[obj][2] if len(kinds[obj]) > 2 else "enUS"
+        name = dict(object_names.get(obj) or {})
+        if manual_name and manual_locale not in name:
+            name[manual_locale] = manual_name
         if not name:
             continue
         out["names"][obj] = dict(name)

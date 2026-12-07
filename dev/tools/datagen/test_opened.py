@@ -54,14 +54,17 @@ class Opened(unittest.TestCase):
         kinds = opened.manual(path)
         found, names = opened.points(self.folder), opened.names(self.folder)
         data = opened.pack(found, kinds, names)
-        self.assertEqual({106319: {"esES": "Cofre maltrecho"}}, data["names"])  # books are #387's
-        self.assertEqual({1436: {"treasure": {106319: [4840, 6084]}}}, data["maps"])
+        self.assertEqual({106319: {"esES": "Cofre maltrecho", "enUS": "Battered Chest"},
+                          409562: {"esES": "Libro de hechizos", "enUS": "Spell Book"}}, data["names"])
+        self.assertEqual({1436: {"treasure": {106319: [4840, 6084]}, "book": {409562: [4500, 7000]}}}, data["maps"])
         self.assertEqual([(2724, 1, "")], opened.pending(found, kinds, names))
 
     def test_the_manual_name_when_none_was_recorded(self):
         self.drops(("object", 106318, 0.2, 0.2))
         data = opened.pack(opened.points(self.folder), {106318: ("chest", "Battered Chest")}, {})
         self.assertEqual({106318: {"enUS": "Battered Chest"}}, data["names"])
+        data = opened.pack(opened.points(self.folder), {106318: ("chest", "Cofre maltrecho", "esES")}, {})
+        self.assertEqual({106318: {"esES": "Cofre maltrecho"}}, data["names"])  # the row's locale
 
     def test_every_manual_row_needs_who_checked_it(self):
         path = os.path.join(self.folder, "objects.csv")
