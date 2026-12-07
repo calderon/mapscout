@@ -1,5 +1,7 @@
 # What each object opened in the world is (#252, #387): one row per object ID.
-# kind: chest (Treasure chests), book (Books, #387) or skip (neither).
-# name: in English; checked: who saw it in the game, and when.
-object,kind,name,checked
-106319,chest,Battered Chest,Daniel 2026-12-07 (Westfall, tooltip Cofre maltrecho)
+# kind: chest (Treasure chests), book (Books) or skip (neither).
+# name: in English, or in locale when the row gives one; checked: who saw it
+# in the game, and when.
+object,kind,name,locale,checked
+106319,chest,Battered Chest,enUS,Daniel 2026-12-07 (Westfall, tooltip Cofre maltrecho)
+409562,book,Libro de hechizos,esES,Daniel 2026-12-07 (Westfall, tooltip Libro de hechizos)

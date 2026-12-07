@@ -10,13 +10,17 @@ pack.categories.gathering = function()
 		build = "1.60.1.71139",
 		-- [objectID] = { [locale] = name }
 		names = {
-			[106319] = { enUS = "Battered Chest" },
+			[106319] = { enUS = "Battered Chest", esES = "Cofre maltrecho" },
+			[409562] = { esES = "Libro de hechizos" },
 		},
 		-- [uiMapID] = { [kind] = { [objectID] = { x1, y1, x2, y2, ... } } }: x, y 0-10000 on the map
 		maps = {
 			[1436] = {
+				book = {
+					[409562] = { 4541, 7025 },
+				},
 				treasure = {
-					[106319] = { 4263, 1220, 4605, 3853 },
+					[106319] = { 4263, 1220, 4605, 3853, 4840, 6084 },
 				},
 			},
 		},

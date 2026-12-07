@@ -53,6 +53,7 @@ Providers/Services.lua
 Providers/Trainers.lua
 Providers/SpiritHealers.lua
 Providers/MeetingStones.lua
+Providers/Books.lua
 Providers/Gathering.lua
 Providers/Creatures.lua
 Providers/Items.lua
