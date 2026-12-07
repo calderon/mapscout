@@ -55,6 +55,7 @@ local EN = {
 	-- Results
 	RESULTS_IN_ZONE = "In %s",
 	RESULTS_ELSEWHERE = "Elsewhere",
+	RESULTS_PLACES = "Places",
 	RESULTS_NO_PLACE = "Unknown place",
 	RESULTS_NONE = "No results",
 	RESULTS_HINT = "Try @ or coordinates (45 67)",

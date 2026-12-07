@@ -49,6 +49,28 @@ describe("UI/Results.lua", function()
 		return lines
 	end
 
+	it("puts first a place the text names, above things found there and the open map's results", function()
+		MapScoutAPI:RegisterProvider("geography", { name = "Lugares" }):SetEntries({
+			{ id = 1426, name = "Dun Morogh", mapID = 1426, x = 0.5, y = 0.5, isMap = true },
+			{ id = 9, name = "Morogh Viejo", mapID = 1453, x = 0.5, y = 0.5 }, -- "dun" isn't in its name
+		})
+		local items = {}
+		for i = 1, 60 do -- more than fit in the list, found by their zone (a search word)
+			items[i] = { id = i, name = "Trozo " .. i, mapID = i % 2 == 0 and 1455 or 1453, x = 0.4, y = 0.4,
+				keywords = { "dun morogh" } }
+		end
+		items[61] = { id = 61, name = "Furtivo de Dun Morogh", mapID = 1455, x = 0.5, y = 0.5 }
+		MapScoutAPI:RegisterProvider("items", { name = "Objetos" }):SetEntries(items)
+		local found = search("dun morog")
+		assert.are.equal("zone: " .. ns.L.RESULTS_PLACES, found[1])
+		assert.matches("^result: Dun Morogh", found[2])
+		-- the items found only by their zone are left out; one with it in its name stays
+		assert.are.same({ "zone: In Forjaz", "result: Furtivo de Dun Morogh | Objetos" }, { found[3], found[4] })
+		assert.are.equal(4, #found)
+		assert.are.same(false, ns.Results.NamesPlace({ item = { provider = "geography", name = "morogh viejo",
+			nameWords = { "morogh", "viejo" } } }, { "dun", "morog" }))
+	end)
+
 	it("groups a result at many places under the one nearest to the player", function()
 		ns.NearestSpot = function(places, mapID)
 			assert.are.equal(1453, mapID) -- asked from where the player is

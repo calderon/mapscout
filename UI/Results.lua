@@ -57,7 +57,7 @@ end
 
 local rows = {} -- the pool of row frames, as many as fit in view
 local tops, heights = {}, {} -- where each line starts in the list, and how tall it is
-Results.lines = {} -- what is shown: { kind = "zone"|"elsewhere"|"group"|"result"|"empty"|"hint"|"didyoumean", ... }
+Results.lines = {} -- what is shown: { kind = "places"|"zone"|"elsewhere"|"group"|"result"|"empty"|"hint"|"didyoumean", ... }
 local highlighted -- the line another addon lit (MapScoutAPI:HighlightPlace)
 local hovered -- the result under the mouse (or selected), as told to other addons
 
@@ -331,6 +331,36 @@ function Results.AddPoints(lines, result, groupLine, zoneMapID)
 	end
 end
 
+-- Whether a result's own name has every typed word (as a word's start:
+-- "montana crestagran" is in "Montañas Crestagrana"), not only its search
+-- words (an item's zones)
+function Results.InName(result, words)
+	if not (words and #words > 0) then
+		return false
+	end
+	local nameWords = result.item.nameWords or ns.SplitWords(result.item.name or "")
+	for _, word in ipairs(words) do
+		local found = false
+		for _, nameWord in ipairs(nameWords) do
+			if nameWord:sub(1, #word) == word then
+				found = true
+				break
+			end
+		end
+		if not found then
+			return false
+		end
+	end
+	return true
+end
+
+-- Whether the typed words name a place (#393): a result of Places with every
+-- word in its own name. Things found there only because their zone is a
+-- search word, or that share one word with it, don't.
+function Results.NamesPlace(result, words)
+	return result.item.provider == "geography" and Results.InName(result, words)
+end
+
 -- Turns the engine's results into the lines of the list.
 function Results.Build(results, query, stats)
 	local lines = {}
@@ -358,6 +388,25 @@ function Results.Build(results, query, stats)
 	if stats and stats.widened then
 		lines[#lines + 1] = { kind = "hint", text = widenedNote(stats.widened) }
 	end
+
+	-- A place the text names goes first, above everything (#393)
+	local words = query and query.words
+	local places, rest = {}, {}
+	for _, result in ipairs(results) do
+		table.insert(Results.NamesPlace(result, words) and places or rest, result)
+	end
+	if #places > 0 then
+		-- the text is a place: what was found only by its zone (an item that
+		-- drops there) is left out; what has the words in its name stays
+		local named = {}
+		for _, result in ipairs(rest) do
+			if Results.InName(result, words) then
+				named[#named + 1] = result
+			end
+		end
+		rest = named
+	end
+	results = rest
 
 	local openMapID = ns.Map.GetMapID()
 	local openPlace = ns.MapPlace(openMapID)
@@ -442,6 +491,12 @@ function Results.Build(results, query, stats)
 		end
 	end
 
+	if #places > 0 then
+		lines[#lines + 1] = { kind = "zone", text = L.RESULTS_PLACES }
+		for _, result in ipairs(places) do
+			addResult(result)
+		end
+	end
 	if #zone > 0 then
 		lines[#lines + 1] = { kind = "zone", text = L.RESULTS_IN_ZONE:format(openPlace and openPlace.name or "?") }
 		for _, result in ipairs(zone) do
