@@ -61,7 +61,19 @@ describe("Providers/Books.lua", function()
 		local book = entries[1]
 		assert.are.equal("Libro de hechizos", book.name)
 		assert.are.equal("Dun Morogh, Ciudad de Ventormenta", book.subtitle)
-		assert.are.same({ { mapID = 1426, points = { 0.45, 0.7 } }, { mapID = 1453, points = { 0.2, 0.3 } } }, book.spots)
+		assert.is_nil(book.spots) -- a book never moves: not "may be at any of them"
+		assert.are.equal(2, #book.points)
+		assert.are.same({ 1426, 0.45, 0.7, "Dun Morogh" },
+			{ book.points[1].mapID, book.points[1].x, book.points[1].y, book.points[1].subtitle })
+	end)
+
+	it("makes a book found once a single point, with no list of places", function()
+		pack.maps[1453] = nil
+		ns.Registry.SetEnabled("books", false)
+		ns.Registry.SetEnabled("books", true)
+		local book = ns.Registry.Get("books").entries[1]
+		assert.is_nil(book.points)
+		assert.are.same({ 1426, 0.45, 0.7 }, { book.mapID, book.x, book.y })
 	end)
 
 	it("is found by @libro, @book, its name in every language and its zones", function()
