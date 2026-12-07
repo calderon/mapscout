@@ -88,6 +88,29 @@ describe("Core/Util.lua", function()
 		assert.matches('"Grom\'gol, Tierras Inhóspitas" is searched as "gromgol tierras inhospitas"', ChatLog[#ChatLog], 1, true)
 	end)
 
+	describe("JoinSources", function()
+		it("keeps its own, then the player's records, then the rest, without the same thing twice", function()
+			local bank = { id = "pack", category = "bank", mapID = 1, x = 0.5, y = 0.5 }
+			local list = ns.JoinSources({ bank }, {
+				questiedb = {
+					{ id = "q-bank", category = "bank", mapID = 1, x = 0.505, y = 0.5 }, -- the pack's bank
+					{ id = "q-inn", category = "inn", mapID = 1, x = 0.2, y = 0.2 }, -- the player's inn
+					{ id = "q-inn-far", category = "inn", mapID = 1, x = 0.8, y = 0.8 },
+				},
+				learned = {
+					{ id = "l-inn", category = "inn", mapID = 1, x = 0.2, y = 0.201 },
+					{ id = "l-inn2", category = "inn", mapID = 1, x = 0.2, y = 0.205 }, -- the same inn again
+					{ id = "l-inn3", category = "inn", mapID = 1, x = 0.4, y = 0.4 }, -- another inn
+				},
+			}, 0.01)
+			local ids = {}
+			for i, entry in ipairs(list) do
+				ids[i] = entry.id
+			end
+			assert.are.same({ "pack", "l-inn", "l-inn3", "q-inn-far" }, ids)
+		end)
+	end)
+
 	describe("frame budget", function()
 		local now
 		before_each(function()

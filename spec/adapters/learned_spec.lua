@@ -1,0 +1,110 @@
+-- Adapters/Learned.lua: what the contribution mode saves, in the player's searches
+describe("Adapters/Learned.lua", function()
+	local ns, given, on, listen, change
+	local MAPS = dofile("spec/fixtures/maps.lua")
+
+	local DATA = {
+		npcs = {
+			[2455] = { id = 2455, services = { bank = true }, faction = "Alliance", map = 1455, x = 0.35, y = 0.6 },
+			[5520] = { id = 5520, services = { vendor = true, repair = true }, faction = "Horde", map = 1455, x = 0.5,
+				y = 0.5 },
+			[1234] = { id = 1234, services = { trainer = true }, map = 1455, x = 0.1, y = 0.1 }, -- not a service
+		},
+		objects = {
+			["mailbox:1455:300:400"] = { service = "mailbox", map = 1455, x = 0.3, y = 0.4 },
+			["meetingstone:1436:500:500"] = { service = "meetingstone", map = 1436, x = 0.5, y = 0.5, activities = { 799 } },
+		},
+		graveyards = { ["death:1429:400:500"] = { map = 1429, x = 0.4, y = 0.5, how = "death" } },
+	}
+
+	before_each(function()
+		ResetWoW()
+		given, on = {}, true
+		StubGlobals({
+			GetLocale = function() return "esES" end,
+			UnitFactionGroup = function() return "Alliance" end,
+			C_Map = { GetMapInfo = function(id) return MAPS[id] end },
+		})
+		ns = LoadAddonFile("Core/Init.lua")
+		ns.db = { contribution = DATA }
+		ns.Contribute = {
+			IsOn = function() return on end,
+			Listen = function(fn) listen = fn end,
+			OnChange = function(fn) change = fn end,
+		}
+		local function sink(name)
+			return function(source, entries) given[name] = { source = source, entries = entries } end
+		end
+		ns.Registry = { Get = function() return nil end, Listen = function() end }
+		ns.Packs = { Get = function() return nil end }
+		LoadAddonFile("Core/Util.lua", ns)
+		LoadAddonFile("Locales/enUS.lua", ns)
+		ns.Services = { SetExtra = sink("services"), Entries = function(data)
+			local list = {}
+			for mapID, rows in pairs(data.maps) do
+				for i, row in ipairs(rows) do
+					list[#list + 1] = { id = ("%s:%d:%d"):format(row[1], mapID, i), side = row[4] }
+				end
+			end
+			table.sort(list, function(a, b) return a.id < b.id end)
+			return list
+		end }
+		ns.SpiritHealers = { SetExtra = sink("healers"), Entries = function(data)
+			local list = {}
+			for mapID, rows in pairs(data.maps) do
+				for i in ipairs(rows) do
+					list[#list + 1] = { id = ("%d:%d"):format(mapID, i) }
+				end
+			end
+			return list
+		end }
+		ns.MeetingStones = { SetExtra = sink("stones"), Entries = function(data)
+			local list = {}
+			for mapID, rows in pairs(data.maps) do
+				for i, row in ipairs(rows) do
+					list[#list + 1] = { id = ("%d:%d"):format(mapID, i), activities = row[4] }
+				end
+			end
+			return list
+		end }
+		LoadAddonFile("Adapters/Learned.lua", ns)
+	end)
+
+	it("turns the kept NPCs and mailboxes into city services, the others left out", function()
+		local data = ns.Learned.ServicesData(DATA)
+		local kinds = {}
+		for _, row in ipairs(data.maps[1455]) do
+			kinds[#kinds + 1] = row[1] .. "/" .. row[4]
+		end
+		table.sort(kinds)
+		assert.are.same({ "bank/Alliance", "mailbox/", "repair/Horde" }, kinds)
+		assert.are.same({ { 4000, 5000 } }, ns.Learned.GraveyardsData(DATA).maps[1429])
+		assert.are.same({ 799 }, ns.Learned.MeetingStonesData(DATA).maps[1436][1][4])
+	end)
+
+	it("hands each provider its results with ids of their own while contributing, and nothing when off", function()
+		listen(true)
+		assert.are.equal("learned", given.services.source)
+		assert.are.equal(3, #given.services.entries)
+		assert.matches("^learned:", given.services.entries[1].id)
+		assert.are.equal(1, #given.healers.entries)
+		assert.are.equal(1, #given.stones.entries)
+		on = false
+		listen(false)
+		assert.is_nil(given.services.entries)
+		assert.is_nil(given.healers.entries)
+	end)
+
+	it("builds again a while after the records change, only when they did", function()
+		listen(true)
+		given = {}
+		change()
+		RunTimers()
+		assert.is_nil(given.services) -- the same records: nothing to do
+		DATA.graveyards["healer:1429:100:100"] = { map = 1429, x = 0.1, y = 0.1 }
+		change()
+		RunTimers()
+		assert.are.equal(2, #given.healers.entries)
+		DATA.graveyards["healer:1429:100:100"] = nil
+	end)
+end)

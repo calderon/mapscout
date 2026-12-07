@@ -80,16 +80,8 @@ local function push()
 	if not (provider and provider:IsEnabled()) then
 		return
 	end
-	local list = {}
-	for _, entry in ipairs(own or {}) do
-		list[#list + 1] = entry
-	end
-	for _, entries in pairs(extra) do
-		for _, entry in ipairs(entries) do
-			list[#list + 1] = entry
-		end
-	end
-	provider:SetEntries(list, { frozen = true })
+	-- the player's own records (#212) win over other sources at the same place
+	provider:SetEntries(ns.JoinSources(own, extra, SpiritHealers.NEAR), { frozen = true })
 end
 
 -- Entries from another source of ours (nil drops them), shown with the pack's
