@@ -1,0 +1,85 @@
+"""Tests for the objects opened in the world (no game, no network)."""
+
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import opened  # noqa: E402
+
+
+def chest(obj, x, y, name="Cofre maltrecho", ui_map=1436):
+    return {"object": obj, "name": name, "locale": "esES", "map": ui_map, "x": x, "y": y}
+
+
+def key(obj, x, y, ui_map=1436):
+    return "%d:%d:%d:%d" % (obj, ui_map, int(x * 1000), int(y * 1000))
+
+
+class Opened(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.mkdtemp()
+
+    def save(self, *records):
+        return opened.import_saved(self.folder, {key(r["object"], r["x"], r["y"]): r for r in records})
+
+    def drops(self, *rows):
+        with open(os.path.join(self.folder, "item_drop_points.csv"), "w", encoding="utf-8") as out:
+            out.write("key,item,locale,name,source,sourceID,uiMap,x,y\n")
+            for i, (source, source_id, x, y) in enumerate(rows):
+                out.write("k%d,2589,esES,Paño de lino,%s,%d,1436,%s,%s\n" % (i, source, source_id, x, y))
+
+    def test_import_keeps_one_row_per_record_and_fills_a_missing_name(self):
+        self.assertEqual((1, 0), self.save(dict(chest(106319, 0.484, 0.6084), name="")))
+        self.assertEqual((0, 1), self.save(chest(106319, 0.484, 0.6084)))
+        row = opened.read(self.folder)[key(106319, 0.484, 0.6084)]
+        self.assertEqual(("106319", "Cofre maltrecho", "1436"), (row["object"], row["name"], row["uiMap"]))
+
+    def test_points_join_the_recorder_and_the_old_object_drops(self):
+        self.save(chest(106319, 0.484, 0.6084))
+        self.drops(("object", 106319, 0.4841, 0.6085), ("object", 106319, 0.30, 0.30), ("npc", 116, 0.1, 0.1))
+        found = opened.points(self.folder)
+        self.assertEqual([106319], list(found))  # the creature's loot is left out
+        self.assertEqual(2, len(found[106319][1436]))  # two looted close together are one
+
+    def test_only_classified_objects_go_in_the_pack_and_the_rest_are_listed(self):
+        self.save(chest(106319, 0.484, 0.6084), chest(409562, 0.45, 0.70, name="Libro de hechizos"))
+        self.drops(("object", 2724, 0.2, 0.2))
+        path = os.path.join(self.folder, "objects.csv")
+        with open(path, "w", encoding="utf-8") as out:
+            out.write("# comment\nobject,kind,name,checked\n106319,chest,Battered Chest,Daniel\n"
+                      "409562,book,Spell Book,Daniel\n")
+        kinds = opened.manual(path)
+        found, names = opened.points(self.folder), opened.names(self.folder)
+        data = opened.pack(found, kinds, names)
+        self.assertEqual({106319: {"esES": "Cofre maltrecho"}}, data["names"])  # books are #387's
+        self.assertEqual({1436: {"treasure": {106319: [4840, 6084]}}}, data["maps"])
+        self.assertEqual([(2724, 1, "")], opened.pending(found, kinds, names))
+
+    def test_the_manual_name_when_none_was_recorded(self):
+        self.drops(("object", 106318, 0.2, 0.2))
+        data = opened.pack(opened.points(self.folder), {106318: ("chest", "Battered Chest")}, {})
+        self.assertEqual({106318: {"enUS": "Battered Chest"}}, data["names"])
+
+    def test_every_manual_row_needs_who_checked_it(self):
+        path = os.path.join(self.folder, "objects.csv")
+        with open(path, "w", encoding="utf-8") as out:
+            out.write("object,kind,name,checked\n106319,chest,Battered Chest,\n")
+        with self.assertRaises(ValueError):
+            opened.manual(path)
+
+    def test_write_pack(self):
+        path = os.path.join(self.folder, "Gathering.lua")
+        data = {"names": {106319: {"esES": "Cofre maltrecho"}}, "maps": {1436: {"treasure": {106319: [4840, 6084]}}}}
+        self.assertEqual(1, opened.write_pack(path, "1.60.1.71139", "2026-11-25", data))
+        with open(path, encoding="utf-8") as source:
+            text = source.read()
+        self.assertIn("pack.categories.gathering = function()", text)
+        self.assertIn('[106319] = { esES = "Cofre maltrecho" },', text)
+        self.assertIn("[106319] = { 4840, 6084 },", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

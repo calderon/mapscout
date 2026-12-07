@@ -52,6 +52,9 @@
 --     or any creature the player reached as their focus (radius: the yards
 --     it may be off; empty for one only seen); where the player stood;
 --     reaction as in kill
+--   opened  object  locale  name  uiMap  x  y
+--     a world object opened there (a chest, a book): its ID and its name
+--     from its tooltip (empty when not known)
 --   drop  item  locale  name  source  sourceID  uiMap  x  y
 --     an item looted there, whatever quests ask for: source as in questitem
 --   stock  npc  locale  name  items
@@ -218,6 +221,9 @@ local ROWS = {
 	end },
 	{ "sightings", "sighting", function(e)
 		return { e.npc, e.locale, e.name, e.level, e.rank, e.reaction, e.map, e.x, e.y, e.radius }, 10
+	end },
+	{ "opened", "opened", function(e)
+		return { e.object, e.locale, e.name, e.map, e.x, e.y }, 6
 	end },
 	{ "drops", "drop", function(e)
 		return { e.item, e.locale, e.name, e.source, e.sourceID, e.map, e.x, e.y }, 8

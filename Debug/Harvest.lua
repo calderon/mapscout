@@ -26,6 +26,7 @@
 --   * kills: where creatures are killed, one record per creature and place
 --   * sightings: where rares and world bosses were seen, one per creature and
 --     place
+--   * opened: world objects opened (chests, books), one per object and place
 --     (Recorder.AddKill)
 --   * drops: where items drop, one record per item, source and place
 --     (Recorder.AddDrop)
@@ -167,6 +168,16 @@ function keep.sighting(record)
 	end
 end
 
+function keep.opened(record)
+	local data = store()
+	data.opened = data.opened or {}
+	local _, _, new = Recorder.AddOpened(data.opened, record, ns.PackCheck.YARDS.opened)
+	if new then
+		ns.Print(("harvest: objeto «%s» abierto (objeto %d, %s)"):format(tostring(record.name or "?"), record.object,
+			point(record.map, record.x, record.y)))
+	end
+end
+
 function keep.drop(record)
 	local data = store()
 	data.drops = data.drops or {}
@@ -250,10 +261,11 @@ ns.RegisterCommand("harvest", function(args)
 		store().on = on
 	end
 	local data = store()
-	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d raros, %d botines, %d vendedores"):format(
+	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d raros, %d objetos abiertos, %d botines, %d vendedores"):format(
 		data.on and "|cff00ff00ON|r" or "OFF", count(data.entrances), count(data.npcs), count(data.objects),
 		count(data.directions or {}), count(data.graveyards), count(data.quests or {}), count(data.questitems or {}),
-		count(data.kills or {}), count(data.sightings or {}), count(data.drops or {}), count(data.stock or {})))
+		count(data.kills or {}), count(data.sightings or {}), count(data.opened or {}), count(data.drops or {}),
+		count(data.stock or {})))
 end)
 
 ns.RegisterEvent("PLAYER_LOGIN", "Harvest", function()
