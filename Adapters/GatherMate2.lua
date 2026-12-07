@@ -1,4 +1,5 @@
--- MapScout adapter: mining veins, herbs and treasure chests from GatherMate2.
+-- MapScout adapter: mining veins, herbs, treasure chests and fishing pools from
+-- GatherMate2.
 -- A stopgap until our own data (harvested in the game, #252) covers the
 -- world: the nodes GatherMate2 has (imported from its data addon or gathered
 -- by the player), read at runtime through its own functions (nothing copied,
@@ -9,8 +10,8 @@
 -- Without GatherMate2 it does nothing. Built in small steps while Gathering is
 -- on, only for its categories that are on; built again (a little later) when
 -- GatherMate2 adds, removes or imports nodes, or a category is turned on or
--- off. Treasure chests are the ones GatherMate2 noted when the player opened
--- them: its data addon has none for Forever.
+-- off. Treasure chests and fishing pools are the ones GatherMate2 noted when
+-- the player opened or fished them: its data addon has none for Forever.
 
 local _, ns = ...
 local L = ns.L
@@ -26,7 +27,7 @@ ns.GatherMateAdapter = Adapter
 Adapter.STEP = 4 -- most maps read per frame
 Adapter.REBUILD_DELAY = 3 -- seconds after GatherMate2 changes, to join many changes in one build
 Adapter.TYPES = { { kind = "ore", db = "Mining" }, { kind = "herb", db = "Herb Gathering" },
-	{ kind = "treasure", db = "Treasure" } }
+	{ kind = "treasure", db = "Treasure" }, { kind = "fishing", db = "Fishing" } }
 Adapter.MESSAGES = { "GatherMate2NodeAdded", "GatherMate2NodeDeleted", "GatherMate2Cleanup", "GatherMateData2Import",
 	"GatherMate2DataImport" }
 

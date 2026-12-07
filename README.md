@@ -12,7 +12,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 
 ### ✨ Features
 
-* **One bar for everything**: places, dungeons and raids, flight masters, boats, zeppelins, trams and lifts, city services, trainers, spirit healers, meeting stones, quests, creatures, items, mining veins, herbs and treasure chests.
+* **One bar for everything**: places, dungeons and raids, flight masters, boats, zeppelins, trams and lifts, city services, trainers, spirit healers, meeting stones, quests, creatures, items, mining veins, herbs, treasure chests and fishing pools.
 * **Results near you first**: what is in the zone you are looking at comes first, with its distance; the rest of the world below, grouped by continent and zone.
 * **Preview on the map**: hover a result and a marker pulses on the spot, without changing the map. Click it and MapScout opens its map and keeps it highlighted (hidden while you hover another result, so only one shows).
 * **Choose what to search with @**: `@bank`, `@zone`, `@quest`, `@trainer`… narrow the search to one kind of thing.
@@ -80,7 +80,7 @@ Start with `@` and a word to search only one kind of thing. You can add more tex
 | Services | `@service`, `@bank`, `@auction`, `@inn`, `@mailbox`, `@repair`, `@stable`, `@vendor`, `@barber`… |
 | Trainers | `@trainer`, `@class`, `@profession`, `@riding`, `@weapon`, `@mage`, `@alchemy`… |
 | Quests | `@quest`, `@available` |
-| Others | `@spirithealer`, `@meetingstone`, `@creature`, `@rare`, `@boss`, `@item`, `@ore`, `@herb`, `@chest` |
+| Others | `@spirithealer`, `@meetingstone`, `@creature`, `@rare`, `@boss`, `@item`, `@ore`, `@herb`, `@chest`, `@fishing` |
 
 Typing `@` shows the words you can use, with what each one searches: keep typing to narrow the list, **Up/Down** to choose and **Tab** or **Enter** to complete the word. **Esc** closes the list. Results show up once the word is chosen or you type something after it. Only what is turned on in the options is suggested.
 
@@ -126,7 +126,7 @@ Almost everything is done from the map. `/mapscout` works the same as `/ms`.
 MapScout works on its own, and it gets better with these addons. When they are installed, MapScout uses them by itself:
 
 * **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: quests you can take now (`@available`), creatures all over the world, vendors, quartermasters, spirit healers, meeting stones and more services.
-* **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (both needed): mining veins and herbs, even if you don't have the profession. Import its data once: `/gathermate` › *Import* › *GatherMate2Data*. It also notes each treasure chest you open, and MapScout finds those too.
+* **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (both needed): mining veins and herbs, even if you don't have the profession. Import its data once: `/gathermate` › *Import* › *GatherMate2Data*. It also notes each treasure chest you open and each fishing pool you fish from, and MapScout finds those too.
 * **[Bridge](https://www.curseforge.com/wow/addons/bridge)** (routes of stops on the map): MapScout finds the place, Bridge takes you there. Search for it, click the result and **Alt + click** (**⌥ Option + click** on Mac) on the golden halo to add it as a stop. MapScout puts no pins of its own on the map, so the two never get in each other's way.
 
 ![Copper veins in Loch Modan](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/mena.jpg)
@@ -195,7 +195,7 @@ English @ words always work, whatever the game's language.
 * **Names, places and maps**: from the WoW Forever game client's own data. World of Warcraft is a trademark of Blizzard Entertainment, Inc.
 * **Dungeon entrances**: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) by **Exehn**, used with permission. Thank you!
 * **Services, quests, creatures and items**: recorded in the game by the players who share their data. Thank you!
-* **Available quests**: when installed, read in the game from [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), by the Questie team. Mining veins, herbs and treasure chests: from [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). MapScout does not copy their data.
+* **Available quests**: when installed, read in the game from [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), by the Questie team. Mining veins, herbs, treasure chests and fishing pools: from [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). MapScout does not copy their data.
 
 <br>
 
@@ -214,7 +214,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 
 ### ✨ Funciones
 
-* **Una barra para todo**: lugares, mazmorras y bandas, maestros de vuelo, barcos, zepelines, tranvías y ascensores, servicios de las ciudades, instructores, ángeles de la resurrección, rocas de encuentro, misiones, criaturas, objetos, menas, hierbas y cofres.
+* **Una barra para todo**: lugares, mazmorras y bandas, maestros de vuelo, barcos, zepelines, tranvías y ascensores, servicios de las ciudades, instructores, ángeles de la resurrección, rocas de encuentro, misiones, criaturas, objetos, menas, hierbas, cofres y bancos de peces.
 * **Primero lo que tienes cerca**: lo que está en la zona que miras sale primero, con su distancia; el resto del mundo debajo, agrupado por continente y zona.
 * **Vista previa en el mapa**: pasa el ratón por un resultado y una marca parpadea en el sitio, sin cambiar el mapa. Pulsa y MapScout abre su mapa y lo deja marcado (se esconde mientras pasas el ratón por otro resultado, para que solo se vea uno).
 * **Elige qué buscar con @**: `@banco`, `@zona`, `@mision`, `@instructor`… limitan la búsqueda a un tipo de cosa.
@@ -282,7 +282,7 @@ Empieza con `@` y una palabra para buscar solo un tipo de cosa. Puedes seguir es
 | Servicios | `@servicio`, `@banco`, `@subasta`, `@posada`, `@buzon`, `@reparar`, `@establo`, `@vendedor`, `@peluqueria`… |
 | Instructores | `@instructor`, `@clase`, `@profesion`, `@equitacion`, `@arma`, `@mago`, `@alquimia`… |
 | Misiones | `@mision`, `@disponible` |
-| Otros | `@angel`, `@roca`, `@criatura`, `@raro`, `@jefe`, `@objeto`, `@mena`, `@hierba`, `@cofre` |
+| Otros | `@angel`, `@roca`, `@criatura`, `@raro`, `@jefe`, `@objeto`, `@mena`, `@hierba`, `@cofre`, `@pesca` |
 
 No hace falta poner tildes. Al escribir `@` salen las palabras que puedes usar y qué busca cada una: sigue escribiendo para acotar la lista, **Arriba/Abajo** para elegir y **Tab** o **Intro** para completar la palabra. **Esc** cierra la lista. Los resultados salen cuando eliges la palabra o escribes algo detrás. Solo se sugiere lo que está activado en las opciones.
 
@@ -328,7 +328,7 @@ Casi todo se hace desde el mapa. `/mapscout` funciona igual que `/ms`.
 MapScout funciona solo, y mejora con estos addons. Si están instalados, MapScout los usa por sí mismo:
 
 * **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: misiones que puedes coger ya (`@disponible`), criaturas de todo el mundo, vendedores, intendentes, ángeles de la resurrección, rocas de encuentro y más servicios.
-* **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (hacen falta los dos): menas y hierbas, aunque no tengas la profesión. Importa sus datos una vez: `/gathermate` › *Importar* › *GatherMate2Data*. También apunta cada cofre que abres, y MapScout los encuentra.
+* **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (hacen falta los dos): menas y hierbas, aunque no tengas la profesión. Importa sus datos una vez: `/gathermate` › *Importar* › *GatherMate2Data*. También apunta cada cofre que abres y cada banco de peces en el que pescas, y MapScout los encuentra.
 * **[Bridge](https://www.curseforge.com/wow/addons/bridge)** (rutas de paradas en el mapa): MapScout encuentra el sitio y Bridge te lleva. Búscalo, pulsa el resultado y haz **Alt + clic** (**⌥ Opción + clic** en Mac) sobre el halo dorado para añadirlo como parada. MapScout no pone chinchetas propias en el mapa, así que no se estorban.
 
 ![Filones de cobre en Loch Modan](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/mena.jpg)
@@ -397,4 +397,4 @@ Las palabras @ en inglés funcionan siempre, esté el juego en el idioma que est
 * **Nombres, lugares y mapas**: de los datos del propio cliente de WoW Forever. World of Warcraft es una marca de Blizzard Entertainment, Inc.
 * **Entradas de las mazmorras**: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal), de **Exehn**, con su permiso. ¡Gracias!
 * **Servicios, misiones, criaturas y objetos**: recogidos en el juego por los jugadores que comparten sus datos. ¡Gracias!
-* **Misiones disponibles**: si está instalado, se leen en el juego de [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), del equipo de Questie. Menas, hierbas y cofres: de [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). MapScout no copia sus datos.
+* **Misiones disponibles**: si está instalado, se leen en el juego de [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), del equipo de Questie. Menas, hierbas, cofres y bancos de peces: de [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). MapScout no copia sus datos.
