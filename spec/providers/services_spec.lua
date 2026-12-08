@@ -85,6 +85,29 @@ describe("Providers/Services.lua", function()
 		return found
 	end
 
+	it("names a place of ours after the NPCs who give that service there, one result each (#392)", function()
+		start()
+		local bank = { id = "bank:1453:1", name = "Banco", subtitle = "Ventormenta", category = "bank", mapID = 1453,
+			x = 0.5, y = 0.5, keywords = { "banco" }, byService = true }
+		local mailbox = { id = "mailbox:1453:2", name = "Buzón", category = "mailbox", mapID = 1453, x = 0.5, y = 0.5 }
+		local out = ns.Services.Expand({ bank, mailbox }, {
+			{ { category = "bank", mapID = 1453, x = 0.505, y = 0.5, name = "Olivia" },
+				{ category = "bank", mapID = 1453, x = 0.8, y = 0.8, name = "Lejos" }, -- another place
+				{ category = "inn", mapID = 1453, x = 0.5, y = 0.5, name = "Posadero" } }, -- another service
+			{ { category = "bank", mapID = 1453, x = 0.5, y = 0.505, name = "Barnum" },
+				{ category = "bank", mapID = 1453, x = 0.5, y = 0.5, name = "Olivia" } }, -- the same NPC again
+		}, 0.015)
+		local names = {}
+		for i, entry in ipairs(out) do
+			names[i] = entry.name .. " | " .. tostring(entry.subtitle)
+		end
+		assert.are.same({ "Barnum | Banco · Ventormenta", "Olivia | Banco · Ventormenta", "Buzón | nil" }, names)
+		assert.truthy(table.concat(out[1].keywords, " "):find("banco", 1, true))
+		assert.are_not.equal(out[1].id, out[2].id)
+		-- with no NPC known there, it keeps the service's name
+		assert.are.equal("Banco", ns.Services.Expand({ bank }, {}, 0.015)[1].name)
+	end)
+
 	it("names each result after its service, with the place the game gave it", function()
 		start()
 		assert.are.equal(1, loads)

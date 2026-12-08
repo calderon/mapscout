@@ -122,7 +122,10 @@ local function has(flags, mask)
 	return mask > 0 and band and band(flags, mask) ~= 0
 end
 
--- The entry of an NPC, or nil if it offers no service we list or isn't usable
+-- The entry of an NPC, or nil if it offers no service we list or isn't usable;
+-- and, second, who it is and where ({ category, mapID, x, y, name }) for any
+-- usable service NPC, also where our own data has that service (#392: our
+-- places are named after these NPCs)
 function Services.EntryFor(npcID, who)
 	local flags = DB.Npc.npcFlags(npcID)
 	if not flags or flags == 0 then
@@ -149,8 +152,10 @@ function Services.EntryFor(npcID, who)
 	if not mapID then
 		return nil
 	end
+	local named = main.id ~= "trainer" and { category = main.id, mapID = mapID, x = x, y = y,
+		name = DB.Npc.name(npcID) } or nil
 	if who.covered and who.covered(mapID, main.id) then
-		return nil -- MapScout's own data has this service here
+		return nil, named -- MapScout's own data has this service here: only its name
 	end
 	local subName = DB.Npc.subName(npcID)
 	if subName and subName ~= "" then
@@ -189,7 +194,7 @@ function Services.EntryFor(npcID, who)
 			end
 		end
 	end
-	return entry
+	return entry, named
 end
 
 local building
@@ -236,9 +241,12 @@ step = function(build)
 	local started = debugprofilestop()
 	local i = build.index
 	while i <= stop do
-		local entry = Services.EntryFor(build.ids[i], build.who)
+		local entry, named = Services.EntryFor(build.ids[i], build.who)
 		if entry then
 			build.entries[#build.entries + 1] = entry
+		end
+		if named and named.name then
+			build.names[#build.names + 1] = named
 		end
 		i = i + 1
 		if debugprofilestop() - started > budget then
@@ -257,6 +265,9 @@ step = function(build)
 	built = build.entries
 	Services.stats = { npcs = #build.ids, services = #build.entries, ms = debugprofilestop() - build.start }
 	share(built)
+	if ns.Services and ns.Services.SetNames then
+		ns.Services.SetNames("questiedb", build.names)
+	end
 end
 
 -- The pack data of one of MapScout's own providers, or nil when it is off
@@ -289,7 +300,7 @@ function Services.Build()
 	local _, class = UnitClass("player")
 	who.class = class
 	local build = {
-		ids = DB.Npc.GetAllIds() or {}, index = 1, entries = {}, who = who, start = debugprofilestop(),
+		ids = DB.Npc.GetAllIds() or {}, index = 1, entries = {}, names = {}, who = who, start = debugprofilestop(),
 	}
 	building = build
 	C_Timer.After(0, function()
@@ -307,6 +318,9 @@ local function rebuild()
 	else
 		building, built = nil, nil
 		share(nil)
+		if ns.Services and ns.Services.SetNames then
+			ns.Services.SetNames("questiedb", nil)
+		end
 	end
 end
 

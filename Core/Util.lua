@@ -225,10 +225,11 @@ end
 -- A provider's results from its own entries and other sources' ({ [source]
 -- = entries }): its own first, then the player's own records ("learned",
 -- #212), then the rest by name. An entry of another source with the same
--- category within near (0-1 map units) of one already kept, on the same map,
--- is left out, also of its own source: the player's record and QuestieDB's
--- of the same bank are one, and so are the two records of one graveyard
--- (where the player died and where they talked to its spirit healer).
+-- name and category within near (0-1 map units) of one already kept, on the
+-- same map, is left out, also of its own source (ns.DropNear): the player's
+-- record and QuestieDB's of the same banker are one, and so are the two
+-- records of one graveyard (where the player died and where they talked to
+-- its spirit healer). Two bankers at one bank are two.
 ns.SOURCE_ORDER = { learned = 1 }
 function ns.JoinSources(own, extra, near)
 	local list = {}
@@ -246,13 +247,27 @@ function ns.JoinSources(own, extra, near)
 		end
 		return a < b
 	end)
-	local limit = (near or 0) * (near or 0)
+	local own_ = #list
 	for _, source in ipairs(sources) do
 		for _, entry in ipairs(extra[source]) do
-			local taken = false
-			for i = 1, #list do
-				local other = list[i]
-				if other.mapID == entry.mapID and other.category == entry.category and other.x and entry.x then
+			list[#list + 1] = entry
+		end
+	end
+	return ns.DropNear(list, near, own_)
+end
+
+-- The list without an entry that has the same name and category as an
+-- earlier one within near (0-1 map units) on the same map; the first keep
+-- entries are never dropped (a provider's own)
+function ns.DropNear(list, near, keep)
+	local limit = (near or 0) * (near or 0)
+	local out = {}
+	for i, entry in ipairs(list) do
+		local taken = false
+		if i > (keep or 0) then
+			for _, other in ipairs(out) do
+				if other.mapID == entry.mapID and other.category == entry.category and other.name == entry.name
+					and other.x and entry.x then
 					local dx, dy = other.x - entry.x, other.y - entry.y
 					if dx * dx + dy * dy <= limit then
 						taken = true
@@ -260,12 +275,12 @@ function ns.JoinSources(own, extra, near)
 					end
 				end
 			end
-			if not taken then
-				list[#list + 1] = entry
-			end
+		end
+		if not taken then
+			out[#out + 1] = entry
 		end
 	end
-	return list
+	return out
 end
 
 -- Is this map the other one, or inside it (a city in its zone, a zone in its continent)?
