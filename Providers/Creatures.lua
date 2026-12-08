@@ -3,7 +3,8 @@
 --   @creature, @enemy (@criatura, @enemigo); categories @rare (@raro) and
 --   @boss (@jefe) for the rares and world bosses players have seen (#78; the
 --   pack's rank), each with its own toggle; the others have no category
--- One result per creature ("Kobold Miner", subtitle the zones of its areas),
+-- One result per creature ("Kobold Miner", subtitle its rank, its level when
+-- known and the zones of its areas),
 -- searchable by its name in every language the pack has (and, for a name the
 -- pack fixes, by the game's misspelling too). Choosing it shows
 -- its areas on the map: an outline each, or a dot for a place with fewer
@@ -41,12 +42,14 @@ Creatures.RANKS = {
 	elite = { text = "CREATURES_RANK_ELITE" }, -- no category: an elite is no rare, but says so (#383)
 }
 
--- Its level in its tooltip, worked out when shown (Preview.FillTooltip)
-function Creatures.AddLevel(tooltip, entry)
-	local text = Creatures.LevelText(entry.levels)
-	if text then
-		tooltip:AddLine(text, 0.8, 0.8, 0.8)
+-- What a creature is, for the start of its subtitle: its rank's words and
+-- its level ("Elite · Level 7–10"), either, or nil
+function Creatures.Prefix(rankText, levels)
+	local level = Creatures.LevelText(levels)
+	if rankText and level then
+		return rankText .. " · " .. level
 	end
+	return rankText or level
 end
 
 -- Its level for the tooltip ("Level 10", "Level 7–10"), from { min, max }
@@ -121,16 +124,18 @@ function Creatures.Entry(npc, creature, locale, wanted)
 	end
 	local x, y = middle(areas[1].points)
 	local rank = Creatures.RANKS[creature.rank]
+	-- what it is before where (#406): "Rare elite · Level 7–10 · Elwynn Forest"
+	local prefix = Creatures.Prefix(rank and L[rank.text], creature.levels)
 	local subtitle = ns.ZonesText(zones, Creatures.MAX_ZONES)
-	if rank then
-		subtitle = subtitle and (L[rank.text] .. " · " .. subtitle) or L[rank.text] -- "Rare elite · Elwynn Forest"
+	if prefix then
+		subtitle = subtitle and (prefix .. " · " .. subtitle) or prefix
 	end
 	return {
 		id = npc,
 		name = name,
 		subtitle = subtitle,
 		subtitleZones = true, -- the list names only the zones of part of its places (#376)
-		subtitlePrefix = rank and L[rank.text] or nil,
+		subtitlePrefix = prefix,
 		category = rank and rank.category or nil,
 		keywords = words,
 		icon = Creatures.ICON,
@@ -140,7 +145,6 @@ function Creatures.Entry(npc, creature, locale, wanted)
 		y = y,
 		areas = areas,
 		levels = creature.levels, -- shared, not copied: thousands of creatures
-		moreTooltip = creature.levels and Creatures.AddLevel or nil,
 		areaColor = Creatures.COLORS[creature.reaction] or Creatures.COLORS.neutral,
 	}
 end
