@@ -62,6 +62,22 @@ function Learned.ServicesData(data)
 	return { maps = maps }
 end
 
+-- Who gives each service, from the kept NPCs: { { category, mapID, x, y,
+-- name }, ... } (Services.SetNames)
+function Learned.ServiceNames(data)
+	local list = {}
+	for _, npc in pairs(data.npcs or {}) do
+		for service in pairs(npc.services or {}) do
+			local kind = Learned.NPC_SERVICES[service]
+			if kind and npc.name and npc.map and npc.x and npc.y then
+				list[#list + 1] = { category = kind, mapID = npc.map, x = npc.x, y = npc.y, name = npc.name }
+			end
+		end
+	end
+	table.sort(list, function(a, b) return a.name < b.name end)
+	return list
+end
+
 -- The meeting stones' pack shape of the kept stones; activities: the pack's
 -- activity names, when loaded
 function Learned.MeetingStonesData(data, activities)
@@ -108,6 +124,9 @@ function Learned.Push(data)
 	local on = data ~= nil
 	if ns.Services then
 		ns.Services.SetExtra(Learned.SOURCE, on and own(ns.Services.Entries(Learned.ServicesData(data))) or nil)
+		if ns.Services.SetNames then -- who gives each service: our places are named after them (#392)
+			ns.Services.SetNames(Learned.SOURCE, on and Learned.ServiceNames(data) or nil)
+		end
 	end
 	if ns.MeetingStones then
 		local stones = on and enabled("meetingstones") and ns.Packs.Get("meetingstones")

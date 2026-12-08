@@ -14,6 +14,12 @@
 -- Other sources of MapScout's own (Adapters/QuestieDBServices.lua, a stopgap)
 -- add their entries to these (Services.SetExtra): the player sees one
 -- Services, and its toggles work for every source.
+-- A service an NPC gives is named after the NPC (#392): "Morg Tuerzarbol",
+-- subtitle "Repairs · Darkshire". Our places (from city guards, which don't
+-- say who) take the names of the NPCs other sources know of that service
+-- there (Services.SetNames: QuestieDB's, the player's own records), one
+-- result each; with none known, it keeps the service's name. Objects
+-- (mailbox, anvil, forge) keep it always.
 
 local _, ns = ...
 local L = ns.L
@@ -39,6 +45,8 @@ Services.KINDS = {
 -- The battlegrounds a battlemaster sends to (row[7]): their name and search
 -- words are BATTLE_<id> and BATTLEGROUND_<ID>
 Services.BATTLEGROUNDS = { alterac = true, arathi = true, warsong = true }
+Services.OBJECTS = { mailbox = true, anvil = true, forge = true } -- not given by an NPC
+Services.WHO_NEAR = 0.015 -- map units: an NPC this close to one of our places gives that service there
 local BY_ID = {}
 for _, kind in ipairs(Services.KINDS) do
 	BY_ID[kind.id] = kind
@@ -78,6 +86,7 @@ function Services.Entries(data)
 					id = ("%s:%d:%d"):format(kind.id, mapID, i),
 					name = battleground and L["BATTLE_" .. battleground] or L["SERVICE_" .. kind.id],
 					subtitle = place or (map and map.name) or nil,
+					byService = not Services.OBJECTS[kind.id] or nil, -- to be named after its NPCs (#392)
 					category = kind.id,
 					keywords = keywords,
 					mapID = mapID,
@@ -131,13 +140,81 @@ end
 local provider
 local own -- our pack's entries, while on
 local extra = {} -- source -> its entries (Services.SetExtra)
+local who = {} -- source -> { { category, mapID, x, y, name }, ... } (Services.SetNames)
+
+-- One entry per NPC of others (who: Services.SetNames' lists) who gives an
+-- entry's service near it (#392); an entry with none, or not named after its
+-- service, as it is. Pure.
+function Services.Expand(entries, lists, near)
+	local limit = near * near
+	local out = {}
+	for _, entry in ipairs(entries) do
+		local named, seen = {}, {}
+		if entry.byService then
+			for _, list in ipairs(lists) do
+				for _, npc in ipairs(list) do
+					if npc.category == entry.category and npc.mapID == entry.mapID and npc.name and not seen[npc.name] then
+						local dx, dy = npc.x - entry.x, npc.y - entry.y
+						if dx * dx + dy * dy <= limit then
+							seen[npc.name] = true
+							named[#named + 1] = npc.name
+						end
+					end
+				end
+			end
+		end
+		if #named == 0 then
+			out[#out + 1] = entry
+		else
+			table.sort(named)
+			for _, name in ipairs(named) do
+				local copy = {}
+				for key, value in pairs(entry) do
+					copy[key] = value
+				end
+				copy.id = tostring(entry.id) .. ":" .. name
+				copy.name = name
+				copy.subtitle = entry.subtitle and (entry.name .. " · " .. entry.subtitle) or entry.name
+				copy.byService = nil
+				local keywords = {}
+				for i, word in ipairs(entry.keywords or {}) do
+					keywords[i] = word
+				end
+				keywords[#keywords + 1] = entry.name:lower() -- "banco" still finds it by its service
+				copy.keywords = keywords
+				out[#out + 1] = copy
+			end
+		end
+	end
+	return out
+end
 
 local function push()
 	if not (provider and provider:IsEnabled()) then
 		return
 	end
-	-- the player's own records (#212) win over other sources at the same place
-	provider:SetEntries(ns.JoinSources(own, extra, 0.01), { frozen = true })
+	-- named after their NPCs, then one per NPC and place: the player's own
+	-- records (#212) win over other sources
+	local lists, sources = {}, {}
+	for source in pairs(who) do
+		sources[#sources + 1] = source
+	end
+	table.sort(sources, function(a, b)
+		return (ns.SOURCE_ORDER[a] or 9) < (ns.SOURCE_ORDER[b] or 9) or (ns.SOURCE_ORDER[a] == ns.SOURCE_ORDER[b] and a < b)
+	end)
+	for _, source in ipairs(sources) do
+		lists[#lists + 1] = who[source]
+	end
+	local joined = ns.JoinSources(own, extra, 0)
+	provider:SetEntries(ns.DropNear(Services.Expand(joined, lists, Services.WHO_NEAR), Services.WHO_NEAR),
+		{ frozen = true })
+end
+
+-- Who gives services where, from another source (nil drops it): our places
+-- are named after them (#392)
+function Services.SetNames(source, list)
+	who[source] = list
+	push()
 end
 
 -- Entries from another source of ours (nil drops them), shown with the pack's
