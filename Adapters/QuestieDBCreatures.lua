@@ -279,7 +279,10 @@ QCreatures.SKIP = {
 -- them; 3 is also the capital cities' leaders, as the game's skull)
 QCreatures.RANKS = { [1] = "elite", [2] = "rareelite", [3] = "worldboss", [4] = "rare" }
 
-function QCreatures.Creature(npcID, who)
+-- Whether an NPC is a creature for the player: not skipped, not friendly
+-- (who: Adapter.Player()), with spawns and a real name. Returns its spawns
+-- and name.
+function QCreatures.Fightable(npcID, who)
 	if QCreatures.SKIP[npcID] then
 		return nil
 	end
@@ -294,6 +297,22 @@ function QCreatures.Creature(npcID, who)
 	local name = DB.Npc.name(npcID)
 	if not Adapter.RealName(name) then
 		return nil -- no name, or QuestieDB's placeholder for one it doesn't know
+	end
+	return spawns, name
+end
+
+-- The maps a creature is found on (Adapter.SpawnMaps), without working out
+-- its areas; nil when it is no creature for the player
+function QCreatures.Zones(npcID, who)
+	local spawns = QCreatures.Fightable(npcID, who)
+	local maps = spawns and Adapter.SpawnMaps(spawns)
+	return maps and #maps > 0 and maps or nil
+end
+
+function QCreatures.Creature(npcID, who)
+	local spawns, name = QCreatures.Fightable(npcID, who)
+	if not spawns then
+		return nil
 	end
 	local byMap, maps = spawnsByMap(spawns)
 	if #maps == 0 then
@@ -314,6 +333,25 @@ function QCreatures.Creature(npcID, who)
 		or nil
 	return { names = names, shaped = areas, rank = QCreatures.RANKS[DB.Npc.rank and DB.Npc.rank(npcID) or 0],
 		levels = levels }
+end
+
+-- One table per NPC, shared by Creatures and Items (#384: where an item drops
+-- is the areas of the creatures that drop it): npcID -> creature, or false
+local shared = {}
+
+-- QCreatures.Creature, worked out once per NPC while Creatures or Items is on
+function QCreatures.Get(npcID, who)
+	local creature = shared[npcID]
+	if creature == nil then
+		creature = QCreatures.Creature(npcID, who) or false
+		shared[npcID] = creature
+	end
+	return creature or nil
+end
+
+-- Lets the shared tables go (Creatures and Items both off)
+function QCreatures.Forget()
+	shared = {}
 end
 
 -- Building in steps ----------------------------------------------------------------
@@ -343,7 +381,7 @@ step = function(build)
 	local i = build.index
 	while i <= stop do
 		local npcID = build.ids[i]
-		local creature = QCreatures.Creature(npcID, build.who)
+		local creature = QCreatures.Get(npcID, build.who)
 		if creature then
 			build.creatures[npcID] = creature
 			build.count = build.count + 1
@@ -400,6 +438,10 @@ ns.Registry.Listen(function(what, id)
 		building = nil
 		if ns.Creatures then
 			ns.Creatures.SetExtra("questiedb", nil)
+		end
+		local items = ns.Registry.Get("items")
+		if not (items and items.enabled) then
+			QCreatures.Forget()
 		end
 	end
 end)

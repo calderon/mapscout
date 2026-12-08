@@ -50,7 +50,7 @@ function Waypoint.SpotFor(entry)
 	local mapID, x, y = ns.PlayerMapPosition()
 	local spotMap, sx, sy
 	if mapID then
-		spotMap, sx, sy = ns.NearestSpot(entry.spots or entry.areas, mapID, x, y)
+		spotMap, sx, sy = ns.NearestSpot(ns.PlacesOf(entry), mapID, x, y)
 	end
 	return { name = entry.name, mapID = spotMap or entry.mapID, x = sx or entry.x, y = sy or entry.y }
 end
@@ -119,7 +119,7 @@ end
 -- else opens the map of the one nearest to the player (its first place when
 -- that can't be known), never just the first of the list.
 function Waypoint.MapFor(entry, openMapID)
-	local spots = entry.spots or entry.areas
+	local spots = ns.PlacesOf(entry) -- an item's: also where its other sources are (#384)
 	if not spots then
 		return entry.mapID
 	end

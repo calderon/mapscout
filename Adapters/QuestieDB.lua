@@ -128,6 +128,27 @@ function QuestieAdapter.AllSpawns(spawns)
 	return list
 end
 
+-- The maps of a spawn list with a position on them, each once, sorted (no
+-- point tables made: what @item keeps of each item at login, #384)
+function QuestieAdapter.SpawnMaps(spawns)
+	local maps, seen = {}, {}
+	for areaID, points in pairs(type(spawns) == "table" and spawns or {}) do
+		local mapID = QuestieAdapter.MapOfArea(areaID)
+		if mapID and not seen[mapID] then
+			for _, point in ipairs(type(points) == "table" and points or {}) do
+				local x, y = type(point) == "table" and point[1], type(point) == "table" and point[2]
+				if type(x) == "number" and type(y) == "number" and x >= 0 and x <= 100 and y >= 0 and y <= 100 then
+					seen[mapID] = true
+					maps[#maps + 1] = mapID
+					break
+				end
+			end
+		end
+	end
+	table.sort(maps)
+	return maps
+end
+
 -- The route an NPC walks, as result entries carry it ({ { mapID, points =
 -- { x1, y1, ... } }, ... }), or nil when it stands still. QuestieDB groups its
 -- paths ({ [areaID] = { { {x, y}, ... }, ... } }, 0-100) by area; paths on an

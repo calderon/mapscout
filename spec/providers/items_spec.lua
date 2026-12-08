@@ -113,15 +113,17 @@ describe("Providers/Items.lua", function()
 		local cloth = entry(2589)
 		assert.are.equal("Paño de lino", cloth.name)
 		assert.are.equal("Dun Morogh, Forjaz", cloth.subtitle)
+		assert.is_nil(cloth.areas) -- its places are its sources' (#384)
 		assert.are.same({
 			{ mapID = 1426, points = { 0.4, 0.4, 0.6, 0.4, 0.6, 0.6, 0.4, 0.6 } },
 			{ mapID = 1455, points = { 0.1, 0.2 } },
 			{ mapID = 1426, points = { 0.1, 0.1 } },
-		}, cloth.areas)
+		}, ns.PlacesOf(cloth))
+		assert.are.same({ 1426, 1455 }, cloth.zones)
 		assert.are.same({ 1426, 0.5, 0.5 }, { cloth.mapID, cloth.x, cloth.y })
 		assert.are.equal(3, #cloth.sources)
 		local miner = cloth.sources[1]
-		assert.are.same({ "2589:npc:40", "Minero kóbold", "Dun Morogh", 1426, 0.5, 0.5 },
+		assert.are.same({ "2589:npc:40", "Minero kóbold", "Criatura", 1426, 0.5, 0.5 },
 			{ miner.id, miner.name, miner.subtitle, miner.mapID, miner.x, miner.y })
 		assert.are.same({ { mapID = 1426, points = { 0.4, 0.4, 0.6, 0.4, 0.6, 0.6, 0.4, 0.6 } } }, miner.areas)
 		assert.are.equal(ns.L.ITEMS_SOURCE_NPC, cloth.sources[2].name) -- a creature the pack can't name
@@ -133,11 +135,10 @@ describe("Providers/Items.lua", function()
 		start()
 		local residue = entry(247884)
 		local source = residue.sources[1]
-		assert.are.same({ "Efigie de cera rudimentaria", ns.L.ITEMS_FROM_BAGS .. " · Dun Morogh" },
-			{ source.name, source.subtitle })
+		assert.are.same({ "Efigie de cera rudimentaria", ns.L.ITEMS_FROM_BAGS }, { source.name, source.subtitle })
 		assert.are.same({ { mapID = 1426, points = { 0.6441, 0.5658 } } }, source.areas)
 		assert.are.same({ 1426, 0.6441, 0.5658 }, { source.mapID, source.x, source.y })
-		assert.are.same(source.areas, residue.areas)
+		assert.are.same(source.areas, ns.PlacesOf(residue))
 		assert.are.equal("Dun Morogh", residue.subtitle)
 	end)
 
@@ -149,7 +150,7 @@ describe("Providers/Items.lua", function()
 			[3] = { names = { esES = "C" }, sources = { { "item", 99 } } },
 		} }
 		local a = ns.Items.Entry(data, 1, data.items[1], "esES")
-		assert.are.same({ { mapID = 1426, points = { 0.1, 0.1 } } }, a.areas)
+		assert.are.same({ { mapID = 1426, points = { 0.1, 0.1 } } }, ns.PlacesOf(a))
 		local c = ns.Items.Entry(data, 3, data.items[3], "esES")
 		assert.is_nil(c.mapID)
 		assert.are.equal(ns.L.ITEMS_FROM_BAGS, c.sources[1].subtitle)
@@ -184,19 +185,20 @@ describe("Providers/Items.lua", function()
 			local thread = ns.Items.Entry(DATA, 2321, DATA.items[2321], "esES", nil, "Alliance")
 			assert.are.equal(2, #thread.sources) -- the Horde's vendor is left out
 			local aldren = thread.sources[1]
-			assert.are.same({ "2321:vendor:1214", "Aldren Córdono", "Forjaz · 10" .. SILVER .. " 12" .. COPPER, 1455, 0.3, 0.4,
+			assert.are.same({ "2321:vendor:1214", "Aldren Córdono", "10" .. SILVER .. " 12" .. COPPER, 1455, 0.3, 0.4,
 				ns.Items.SOURCE_ICONS.vendor }, { aldren.id, aldren.name, aldren.subtitle, aldren.mapID, aldren.x, aldren.y,
 				aldren.icon })
 			assert.is_nil(aldren.areas) -- a point, drawn with the pin
 			-- the item shows it with the others, with the vendor's coin (not a small star)
-			assert.are.same({ mapID = 1455, points = { 0.3, 0.4 }, icon = ns.Items.SOURCE_ICONS.vendor }, thread.areas[1])
-			assert.are.same({ ns.L.ITEMS_SOURCE_VENDOR, "Dun Morogh · 5 por 20" .. SILVER .. " · existencias limitadas" },
+			assert.are.same({ mapID = 1455, points = { 0.3, 0.4 }, icon = ns.Items.SOURCE_ICONS.vendor }, ns.PlacesOf(thread)[1])
+			assert.are.same({ ns.L.ITEMS_SOURCE_VENDOR, "5 por 20" .. SILVER .. " · existencias limitadas" },
 				{ thread.sources[2].name, thread.sources[2].subtitle })
 			assert.are.equal("Forjaz, Dun Morogh", thread.subtitle)
 			local badge = ns.Items.Entry(DATA, 29434, DATA.items[29434], "esES", nil, "Alliance")
-			assert.are.equal("Forjaz · se paga con fichas o marcas", badge.sources[1].subtitle)
+			assert.are.equal("se paga con fichas o marcas", badge.sources[1].subtitle)
 			-- sold by one vendor only: still its coin, never the pin (the vendor's own line has it)
-			assert.are.same({ { mapID = 1455, points = { 0.3, 0.4 }, icon = ns.Items.SOURCE_ICONS.vendor } }, badge.areas)
+			assert.are.same({ { mapID = 1455, points = { 0.3, 0.4 }, icon = ns.Items.SOURCE_ICONS.vendor } },
+				ns.PlacesOf(badge))
 			assert.are.same({ 1455, 0.3, 0.4 }, { badge.mapID, badge.x, badge.y })
 		end)
 
@@ -213,10 +215,10 @@ describe("Providers/Items.lua", function()
 			return ns.Items.VendorSource(npcID, name, mapID, 0.5, 0.25)
 		end
 
-		it("are sources with their point and zone, without a price", function()
+		it("are sources with their point, without a price", function()
 			start()
 			local source = vendor(2321, 1214, "Aldren Córdono", 1455)
-			assert.are.same({ "vendor:1214", "Aldren Córdono", "Forjaz", 1455, 0.5, 0.25, ns.Items.SOURCE_ICONS.vendor },
+			assert.are.same({ "vendor:1214", "Aldren Córdono", "Vendedor", 1455, 0.5, 0.25, ns.Items.SOURCE_ICONS.vendor },
 				{ source.id, source.name, source.subtitle, source.mapID, source.x, source.y, source.icon })
 			assert.is_nil(source.areas) -- a point, drawn with the pin
 		end)
@@ -263,7 +265,11 @@ describe("Providers/Items.lua", function()
 				[8343] = { names = { esES = "Hilo grueso" }, sources = { vendor(8343, 66, "Tharynn", 1426) } },
 			})
 			assert.are.equal("Dun Morogh", entry(8343).subtitle) -- named, but not a search word
-			assert.are.equal(0, #search("@objeto dun morogh hilo"))
+			for _, found in ipairs(search("@objeto dun morogh")) do
+				assert.are_not.equal(8343, found.id)
+			end
+			-- named, the other words name where its sources are (#384)
+			assert.are.equal(8343, search("@objeto hilo dun morogh")[1].id)
 			assert.are.equal(2589, search("@objeto lino dun morogh")[1].id) -- where it drops still is
 		end)
 
@@ -277,11 +283,38 @@ describe("Providers/Items.lua", function()
 			assert.are.equal("Hilo grueso", thread.name)
 			assert.are.equal("Dun Morogh", thread.subtitle)
 			assert.are.same({ 1426, 0.5, 0.25 }, { thread.mapID, thread.x, thread.y }) -- one vendor: its point
-			assert.are.equal(1, #thread.areas) -- drawn with its coin
+			assert.are.equal(1, #ns.PlacesOf(thread)) -- drawn with its coin
 			assert.are.equal(8343, search("heavy thread")[1].id)
 			assert.are.equal(8343, search("@objeto hilo grueso")[1].id)
 			ns.Items.SetExtra("test", nil)
 			assert.is_nil(entry(8343))
+		end)
+
+		it("work out the sources of the items they know later, when a search needs them (#384)", function()
+			start()
+			local asked = 0
+			local wolf = ns.Items.DropSource("npc", 40, "Minero kóbold", { { mapID = 1426, points = { 0.1, 0.1 } } })
+			local boar = ns.Items.DropSource("npc", 99, "Jabalí", { { mapID = 1429, points = { 0.2, 0.2 } } })
+			ns.Items.SetExtra("test", {
+				[2589] = { names = { esES = "Paño de lino" }, zones = { 1426, 1429 } },
+				[8343] = { names = { esES = "Hilo grueso" }, zones = { 1429 } },
+			}, function(itemID)
+				asked = asked + 1
+				return itemID == 2589 and { wolf, boar } or { boar }
+			end)
+			local thread = entry(8343)
+			assert.is_nil(thread.sources) -- nothing kept in the item
+			assert.are.same({ 1429 }, thread.zones)
+			assert.are.same({ 1429, 0.5, 0.5 }, { thread.mapID, thread.x, thread.y })
+			assert.are.equal(0, asked)
+			assert.are.same({ boar }, ns.SourcesOf(thread))
+			assert.are.equal(1, asked)
+			-- the pack's own creature wins: its kobold miner is not added again
+			local linen = ns.SourcesOf(entry(2589))
+			assert.are.same({ "2589:npc:40", "2589:npc:116", "2589:object:55", "npc:99" },
+				{ linen[1].id, linen[2].id, linen[3].id, linen[4].id })
+			assert.are.same({ 1426, 1455, 1429 }, entry(2589).zones)
+			assert.are.equal("Criatura", boar.subtitle)
 		end)
 
 		it("come first when a quest of the log asks for the item", function()
