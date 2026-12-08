@@ -546,11 +546,80 @@ function ns.LocalName(names, locale)
 	return name
 end
 
+-- An item's sources (#384): what it drops from and who sells it. Those of
+-- another source (QuestieDB: hundreds of creatures drop a cloth) are not kept
+-- in the item: entry.loadSources(entry) works them out when a search needs
+-- them, and they are kept until the next search (ns.ClearPlaces), so the
+-- list's distances, clicks and map don't build them again and again. nil
+-- when it has none (not an item).
+local sourcesCache, placesCache = {}, {}
+function ns.ClearPlaces()
+	sourcesCache, placesCache = {}, {}
+end
+
+function ns.SourcesOf(entry)
+	local load = entry.loadSources
+	if type(load) ~= "function" then
+		return type(entry.sources) == "table" and entry.sources or nil
+	end
+	local cached = sourcesCache[entry]
+	if cached == nil then
+		cached = load(entry) or false
+		sourcesCache[entry] = cached
+	end
+	return cached or nil
+end
+
+-- The places of one source of an item: its areas (a creature, the spawns of
+-- a chest), else its point (a vendor: with its coin); none for a container
+-- from the bags
+function ns.SourcePlaces(source)
+	if source.areas then
+		return source.areas
+	end
+	if source.spot then
+		return { source.spot }
+	end
+	if source.mapID and source.x and source.y then
+		return { { mapID = source.mapID, points = { source.x, source.y }, icon = source.icon } }
+	end
+	return {}
+end
+
+-- Every place of a result: its spots or areas, and for an item, the places of
+-- all its sources (worked out when asked, kept until the next search). nil
+-- when it has none.
+function ns.PlacesOf(entry)
+	local own = entry.spots or entry.areas
+	local sources = ns.SourcesOf(entry)
+	if not sources then
+		return own
+	end
+	local cached = placesCache[entry]
+	if cached ~= nil then
+		return cached or nil
+	end
+	local list = {}
+	for _, each in ipairs(own or {}) do
+		list[#list + 1] = each
+	end
+	for _, source in ipairs(sources) do
+		for _, each in ipairs(ns.SourcePlaces(source)) do
+			list[#list + 1] = each
+		end
+	end
+	if #list == 0 then
+		list = false
+	end
+	placesCache[entry] = list
+	return list or nil
+end
+
 -- Yards from the player to a result: its point, or for a result with spots
 -- (a mining vein: any of them) or areas (a creature: the points of their
 -- outlines) the nearest one. nil when it can't be known.
 function ns.EntryDistance(entry)
-	local spots = entry.spots or entry.areas or ns.PointsAsSpots(entry.points)
+	local spots = ns.PlacesOf(entry) or ns.PointsAsSpots(entry.points)
 	if not spots then
 		return ns.DistanceToPlayer(entry.mapID, entry.x, entry.y)
 	end

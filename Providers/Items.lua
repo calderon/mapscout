@@ -15,6 +15,11 @@
 -- Other sources (an adapter, Items.SetExtra: QuestieDB's, #263) add vendors
 -- without a price; a vendor whose stock the pack knows comes only from the
 -- pack, and an item only they know is a result too.
+-- QuestieDB knows where thousands of items drop (#384): of those, the result
+-- keeps only the item's names and the maps of its sources (entry.zones); the
+-- sources are worked out when a search finds it (entry.loadSources, read
+-- through ns.SourcesOf), never kept in the item. The list shows an item once
+-- per zone with every source it has there (UI/Results.lua).
 -- Items a quest of the player's log asks for come first, with the quest's
 -- name: the pack knows the quests some items were looted for, and an item
 -- objective names its item (Recorder.QuestsAsking, as the recorder links
@@ -45,6 +50,7 @@ Items.WEIGHT = 0.5
 Items.MAX_ZONES = 3 -- zones named in an item's subtitle, then "... and N more"
 Items.QUEST_WEIGHT = 0.8 -- a quest of the log asks for it
 Items.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
+Items.SYNC_LIMIT = 1000 -- more items than this are built in steps, a few each frame (#384)
 
 -- The middle of an outline's points (it is convex: the middle is inside)
 local function middle(points)
@@ -164,26 +170,33 @@ function Items.Source(data, itemID, row, locale)
 		name = Items.SourceName(data, kind, id, locale),
 		icon = Items.SOURCE_ICONS[kind],
 	}
-	local parts = {}
-	if kind == "item" then
-		parts[1] = L.ITEMS_FROM_BAGS -- "opened from the bags · Elwynn Forest"
-	end
 	if #areas > 0 then
-		local zones = zonesOf(areas)
-		if #zones > 0 then
-			parts[#parts + 1] = table.concat(zones, ", ")
-		end
 		source.mapID = areas[1].mapID
 		source.x, source.y = middle(areas[1].points)
 		-- a vendor stands on its point: the map shows it with the pin, as an NPC
 		-- of a service; the others are found around their areas
 		source.areas = kind ~= "vendor" and areas or nil
 	end
+	-- what it is, not where: the list shows it under its zone (#384)
 	if kind == "vendor" then
-		parts[#parts + 1] = Items.VendorText(row)
+		source.subtitle = Items.VendorText(row) or L.ITEMS_KIND_VENDOR
+	else
+		source.subtitle = Items.KindText(kind)
 	end
-	source.subtitle = #parts > 0 and table.concat(parts, " · ") or nil
 	return source
+end
+
+-- What a source is, for its subtitle ("Creature", "Object", "Opened from the
+-- bags", "Vendor")
+function Items.KindText(kind)
+	if kind == "npc" then
+		return L.ITEMS_KIND_NPC
+	elseif kind == "object" then
+		return L.ITEMS_KIND_OBJECT
+	elseif kind == "item" then
+		return L.ITEMS_FROM_BAGS
+	end
+	return L.ITEMS_KIND_VENDOR
 end
 
 -- Whether a source of the pack is for the player: a vendor of the other
@@ -198,11 +211,10 @@ end
 -- as an area of the item, shared too). npcID: so that a vendor whose stock the
 -- pack knows is left out (Items.PackVendors).
 function Items.VendorSource(npcID, name, mapID, x, y)
-	local place = ns.MapPlace(mapID)
 	return {
 		id = "vendor:" .. npcID,
 		name = name,
-		subtitle = place and place.name or nil,
+		subtitle = L.ITEMS_KIND_VENDOR,
 		icon = Items.SOURCE_ICONS.vendor,
 		mapID = mapID,
 		x = x,
@@ -210,6 +222,29 @@ function Items.VendorSource(npcID, name, mapID, x, y)
 		npcID = npcID,
 		spot = { mapID = mapID, points = { x, y }, icon = Items.SOURCE_ICONS.vendor },
 	}
+end
+
+-- Where another source says an item drops (#384): a creature ("npc", areas:
+-- its areas as result entries carry them), an object ("object", areas: its
+-- spawns) or a container from the bags ("item", no areas). The same for every
+-- item it drops, so one table is shared by all of them, as vendors.
+-- packKey: "npc:<id>"... so that a source the pack has for that item wins.
+-- levels: a creature's { min, max }, its subtitle then ("Level 5–7").
+function Items.DropSource(kind, id, name, areas, levels)
+	local creatures = ns.Creatures
+	local source = {
+		id = kind .. ":" .. id,
+		name = name,
+		icon = Items.SOURCE_ICONS[kind],
+		packKey = kind .. ":" .. id,
+		subtitle = levels and creatures and creatures.LevelText(levels) or Items.KindText(kind),
+	}
+	if areas and #areas > 0 then
+		source.areas = areas
+		source.mapID = areas[1].mapID
+		source.x, source.y = middle(areas[1].points)
+	end
+	return source
 end
 
 -- The vendors whose stock the pack knows: { [npcID] = true }. For those NPCs,
@@ -226,30 +261,71 @@ function Items.PackVendors(data)
 	return known
 end
 
+-- The names of some maps' zones, once each, in their order
+local function zoneNames(mapIDs)
+	local names, seen = {}, {}
+	for _, mapID in ipairs(mapIDs) do
+		local place = ns.MapPlace(mapID)
+		local name = place and place.zoneName
+		if name and not seen[name] then
+			seen[name] = true
+			names[#names + 1] = name
+		end
+	end
+	return names
+end
+
+-- Whether another source's source is left out of an item: a vendor whose
+-- stock the pack knows (known: Items.PackVendors), a creature or object the
+-- pack has for that item (packed: { ["npc:<id>"] = true })
+local function leftOut(source, known, packed)
+	return (known and source.npcID and known[source.npcID]) or (packed and source.packKey and packed[source.packKey])
+end
+
+-- The pack's sources of an item as { ["kind:id"] = true }
+local function packedOf(item)
+	local packed = {}
+	for _, row in ipairs(item and item.sources or {}) do
+		packed[row[1] .. ":" .. row[2]] = true
+	end
+	return packed
+end
+
 -- One result for an item. item: the pack's (or nil); more: what another
--- source knows of it (Items.SetExtra: { names, sources }, or nil), its vendors
--- added to the pack's unless the pack knows that vendor's stock (known:
--- Items.PackVendors). quest: the name of a quest of the log that asks for it,
--- if any; faction: the player's (vendors of the other one are left out; an
--- item none of whose sources is left has no result).
+-- source knows of it (Items.SetExtra: { names, sources } with its vendors, or
+-- { names, zones } with the maps of sources it works out later, more.load:
+-- the function that does), its vendors added to the pack's unless the pack
+-- knows that vendor's stock (known: Items.PackVendors). quest: the name of a
+-- quest of the log that asks for it, if any; faction: the player's (vendors
+-- of the other one are left out; an item none of whose sources is left has no
+-- result).
+-- entry.zones: the maps of all its sources, each once (the search tells with
+-- them whether it is in the open map). Sources known now are in
+-- entry.sources; with more.load, entry.loadSources joins them to the others
+-- when they are needed (ns.SourcesOf).
 function Items.Entry(data, itemID, item, locale, quest, faction, more, known)
 	local names = item and item.names or more and more.names
 	local name = ns.LocalName(names, locale)
 	if not name then
 		return nil
 	end
-	local sources, areas, words = {}, {}, {}
-	local looted = {} -- the areas of what it drops from: their zones are search words
+	local sources, words, maps, seen = {}, {}, {}, {}
+	local looted = {} -- the areas of what it drops from in the pack: their zones are search words
+	local function onMap(mapID)
+		if mapID and not seen[mapID] then
+			seen[mapID] = true
+			maps[#maps + 1] = mapID
+		end
+	end
 	local function add(source)
 		sources[#sources + 1] = source
-		if source.areas then
+		for _, place in ipairs(ns.SourcePlaces(source)) do
+			onMap(place.mapID)
+		end
+		if source.areas and not source.packKey then
 			for _, each in ipairs(source.areas) do
-				areas[#areas + 1] = each
 				looted[#looted + 1] = each
 			end
-		elseif source.spot or source.mapID then
-			-- a vendor: drawn on the item's map with its coin, not a small star
-			areas[#areas + 1] = source.spot or { mapID = source.mapID, points = { source.x, source.y }, icon = source.icon }
 		end
 	end
 	for _, row in ipairs(item and item.sources or {}) do
@@ -257,12 +333,19 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known)
 			add(Items.Source(data, itemID, row, locale))
 		end
 	end
+	-- what the pack has as a source of this item wins: another source's same
+	-- creature or object is left out
+	local packed = packedOf(item)
 	for _, source in ipairs(more and more.sources or {}) do
-		if not (known and known[source.npcID]) then
+		if not leftOut(source, known, packed) then
 			add(source)
 		end
 	end
-	if #sources == 0 then
+	local later = more and more.load ~= nil
+	for _, mapID in ipairs(later and more.zones or {}) do
+		onMap(mapID)
+	end
+	if #sources == 0 and not later then
 		return nil
 	end
 	for _, other in pairs(names) do
@@ -271,30 +354,62 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known)
 		end
 	end
 	table.sort(words)
-	-- "lino elwynn": the zones it drops in, not its vendors' (an item sold in
-	-- every city would turn up for any city's name, over the city itself)
+	-- "lino elwynn": the zones it drops in in the pack, not its vendors' (an
+	-- item sold in every city would turn up for any city's name, over the
+	-- city itself) nor those of other sources (thousands of items: tens of MB)
 	for _, zone in ipairs(zonesOf(looted)) do
 		words[#words + 1] = zone:lower()
 	end
-	local zones = zonesOf(areas)
 	local entry = {
 		id = itemID,
 		name = name,
-		subtitle = quest and L.ITEMS_FOR_QUEST:format(quest) or Items.ZonesText(zones),
-		subtitleZones = not quest or nil, -- the list names only the zones of part of its places (#376)
+		subtitle = quest and L.ITEMS_FOR_QUEST:format(quest) or Items.ZonesText(zoneNames(maps)),
 		keywords = words,
 		icon = clientItem("GetItemIconByID", itemID) or Items.ICON,
 		weight = quest and Items.QUEST_WEIGHT or Items.WEIGHT,
-		sources = sources,
+		forQuest = quest, -- its subtitle says so, also in each zone (UI/Results.lua)
+		zones = (later and #sources == 0 and more.zones) or maps, -- QuestieDB's own list: shared by many items
 	}
-	-- every place on the map, a vendor with its coin, never the pin: the item
-	-- is at many places (even sold by one vendor; its own line has the pin)
-	if #areas > 0 then
-		entry.areas = areas
-		entry.mapID = areas[1].mapID
-		entry.x, entry.y = middle(areas[1].points)
+	if later then
+		entry.loadSources = Items.LoadSources
+		entry.ownSources = #sources > 0 and sources or nil
+		entry.load = more.load -- one function for every item: no table of its own kept
+	else
+		entry.sources = sources
+	end
+	-- its first place (the click and the map look at all of them: ns.PlacesOf)
+	for _, source in ipairs(sources) do
+		if source.mapID then
+			entry.mapID, entry.x, entry.y = source.mapID, source.x, source.y
+			break
+		end
+	end
+	if not entry.mapID and maps[1] then
+		entry.mapID, entry.x, entry.y = maps[1], 0.5, 0.5
 	end
 	return entry
+end
+
+-- What the last build was made from: { data, known } (the pack's items and
+-- Items.PackVendors of them), for the sources worked out later
+local made = {}
+
+-- An item's sources when a search needs them (entry.loadSources, through
+-- ns.SourcesOf): those known when it was built, then those its other source
+-- works out now (entry.load), without what the pack already has
+function Items.LoadSources(entry)
+	local list = {}
+	for _, source in ipairs(entry.ownSources or {}) do
+		list[#list + 1] = source
+	end
+	local data = made.data
+	local packed = packedOf(data and data.items and data.items[entry.id])
+	for _, source in ipairs(entry.load(entry.id) or {}) do
+		if not leftOut(source, made.known, packed) then
+			list[#list + 1] = source
+		end
+	end
+	return list
 end
 
 -- The first quest of list that is in the log: its name, or nil
@@ -348,12 +463,23 @@ local function logQuests()
 end
 
 -- What other sources know of each item, joined: { [itemID] = { names,
--- sources } } (the first source's names; every source's vendors)
-local function joined(extra)
+-- sources, zones, load } } (the first source's names; every source's
+-- vendors; the maps and the way to work out the rest of the one that works
+-- them out later: loads[source], Items.SetExtra)
+local function joined(extra, loads)
 	local list = {}
-	for _, items in pairs(extra or {}) do
-		for itemID, more in pairs(items) do
+	local ids = {}
+	for source in pairs(extra or {}) do
+		ids[#ids + 1] = source
+	end
+	table.sort(ids) -- the same order on every build
+	for _, source in ipairs(ids) do
+		local load = loads and loads[source]
+		for itemID, more in pairs(extra[source]) do
 			local seen = list[itemID]
+			if load then
+				more = { names = more.names, sources = more.sources, zones = more.zones, load = load }
+			end
 			if not seen then
 				list[itemID] = more
 			else
@@ -364,38 +490,55 @@ local function joined(extra)
 				for _, each in ipairs(more.sources or {}) do
 					sources[#sources + 1] = each
 				end
-				list[itemID] = { names = seen.names, sources = sources }
+				list[itemID] = { names = seen.names, sources = sources, zones = seen.zones or more.zones,
+					load = seen.load or more.load }
 			end
 		end
 	end
 	return list
 end
 
--- Every result: the pack's items, with the vendors other sources know
--- (extra: { [source] = { [itemID] = { names, sources } } }, or nil), and the
--- items only those sources know
-function Items.Entries(data, locale, wanted, faction, extra)
-	local entries = {}
-	local more = joined(extra)
+-- The work of building every result: { ids, make(itemID) -> entry or nil }.
+-- ids: the pack's items, then the items only other sources know (extra: {
+-- [source] = { [itemID] = { names, sources } or { names, zones } } }, or nil;
+-- loads: { [source] = function(itemID) -> its sources } for those that work
+-- them out later, Items.SetExtra)
+function Items.Job(data, locale, wanted, faction, extra, loads)
+	local more = joined(extra, loads)
 	local known = next(more) and Items.PackVendors(data) or nil
+	made = { data = data, known = known }
 	local items = data and data.items or {}
-	for itemID, item in pairs(items) do
-		entries[#entries + 1] = Items.Entry(data, itemID, item, locale, wanted and wanted[itemID], faction, more[itemID],
-			known)
+	local ids = {}
+	for itemID in pairs(items) do
+		ids[#ids + 1] = itemID
 	end
-	for itemID, each in pairs(more) do
+	for itemID in pairs(more) do
 		if not items[itemID] then
-			entries[#entries + 1] = Items.Entry(data, itemID, nil, locale, wanted and wanted[itemID], faction, each, known)
+			ids[#ids + 1] = itemID
 		end
 	end
-	table.sort(entries, function(a, b) return a.id < b.id end)
+	table.sort(ids)
+	return ids, function(itemID)
+		return Items.Entry(data, itemID, items[itemID], locale, wanted and wanted[itemID], faction, more[itemID], known)
+	end
+end
+
+-- Every result at once (few items, and the tests)
+function Items.Entries(data, locale, wanted, faction, extra, loads)
+	local ids, make = Items.Job(data, locale, wanted, faction, extra, loads)
+	local entries = {}
+	for _, itemID in ipairs(ids) do
+		entries[#entries + 1] = make(itemID)
+	end
 	return entries
 end
 
 local provider
 local data, wantedKey -- the pack's items while on, and which ones a quest wants
+local building -- the results being built in steps, or nil
 local waiting -- a look at the quest log is due
 local extra = {} -- source -> its items (Items.SetExtra)
+local loads = {} -- source -> how it works out an item's sources later, if it does
 
 local function keyOf(wanted)
 	local list = {}
@@ -416,7 +559,43 @@ local function push(force)
 	local key = keyOf(wanted)
 	if force or key ~= wantedKey then
 		wantedKey = key
-		provider:SetEntries(Items.Entries(data, locale, wanted, (UnitFactionGroup("player")), extra), { frozen = true })
+		local ids, make = Items.Job(data, locale, wanted, (UnitFactionGroup("player")), extra, loads)
+		if #ids <= Items.SYNC_LIMIT then
+			building = nil
+			local entries = {}
+			for _, itemID in ipairs(ids) do
+				entries[#entries + 1] = make(itemID)
+			end
+			provider:SetEntries(entries, { frozen = true })
+			return
+		end
+		-- thousands (QuestieDB's): a few each frame, so the game never stalls
+		local build = { ids = ids, make = make, index = 1, entries = {} }
+		building = build
+		local function step()
+			if building ~= build then
+				return -- replaced by a newer build, or turned off
+			end
+			local budget = ns.FrameBudget()
+			local started = debugprofilestop()
+			while build.index <= #build.ids and budget > 0 do
+				build.entries[#build.entries + 1] = build.make(build.ids[build.index])
+				build.index = build.index + 1
+				if debugprofilestop() - started > budget then
+					break
+				end
+			end
+			ns.SpendFrameBudget(debugprofilestop() - started)
+			if build.index <= #build.ids then
+				C_Timer.After(0, step)
+				return
+			end
+			building = nil
+			if provider:IsEnabled() then
+				provider:SetEntries(build.entries, { frozen = true })
+			end
+		end
+		C_Timer.After(0, step)
 	end
 end
 
@@ -424,8 +603,12 @@ end
 -- { [locale] = name }, sources = { Items.VendorSource(...), ... } } }. Its
 -- vendors join the pack's sources, except those whose stock the pack knows;
 -- its items the pack lacks are results too.
-function Items.SetExtra(source, items)
+-- With load (#384): { [itemID] = { names, zones = { mapID, ... } } }, the
+-- maps of its sources, and load(itemID) works the sources out when a search
+-- needs them (Items.VendorSource and Items.DropSource tables).
+function Items.SetExtra(source, items, load)
 	extra[source] = items
+	loads[source] = items and load or nil
 	push(true)
 end
 
@@ -462,7 +645,7 @@ provider = MapScoutAPI:RegisterProvider("items", {
 	end,
 	OnDisable = function()
 		ns.UnregisterEvent("QUEST_LOG_UPDATE", "Items")
-		data, wantedKey = nil, nil
+		data, wantedKey, building, made = nil, nil, nil, {}
 		ns.Packs.Release("items")
 	end,
 })

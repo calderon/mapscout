@@ -236,7 +236,7 @@ describe("UI/Results.lua", function()
 		assert.are.equal("50 yd", ns.Results.lines[2].distance)
 	end)
 
-	it("lists a result's sources under it, the nearest first, then how many more", function()
+	it("lists an item once per zone, each with every source it has there, the nearest first (#384)", function()
 		StubGlobals({
 			UnitPosition = function() return 0, 0, 0, 0 end,
 			CreateVector2D = function(x, y) return { x = x, y = y } end,
@@ -245,9 +245,17 @@ describe("UI/Results.lua", function()
 			return 0, { GetXY = function() return pos.x * 100, 0 end }
 		end
 		local sources = {
-			{ id = "a", name = "Lejos", subtitle = "Forjaz", mapID = 1455, x = 0.9, y = 0.5 },
+			{ id = "a", name = "Lejos", subtitle = "Criatura", mapID = 1455, x = 0.9, y = 0.5 },
 			{ id = "b", name = "Bolsas", subtitle = "Se abre desde las bolsas" },
-			{ id = "c", name = "Cerca", subtitle = "Forjaz", mapID = 1455, x = 0.2, y = 0.5 },
+			{ id = "c", name = "Cerca", subtitle = "Criatura", mapID = 1455, x = 0.2, y = 0.5 },
+			{ id = "d", name = "Diente partido", subtitle = "Criatura", mapID = 1454, x = 0.5, y = 0.5,
+				areas = { { mapID = 1454, points = { 0.5, 0.5 } } } },
+			-- in two zones: in each, with only its places there
+			-- on the continent, on no zone: not here, though Forjaz is in it
+			{ id = "f", name = "Cavador", subtitle = "Criatura", mapID = 1415, x = 0.4, y = 0.8,
+				areas = { { mapID = 1415, points = { 0.4, 0.8 } } } },
+			{ id = "e", name = "Cofre", subtitle = "Objeto", mapID = 1426, x = 0.1, y = 0.1,
+				areas = { { mapID = 1426, points = { 0.1, 0.1 } }, { mapID = 1455, points = { 0.3, 0.5 } } } },
 		}
 		for i = 1, 4 do
 			sources[#sources + 1] = { id = "x" .. i, name = "Otro " .. i }
@@ -257,20 +265,41 @@ describe("UI/Results.lua", function()
 		})
 		assert.are.same({
 			"zone: In Forjaz",
-			"result: Paño de lino | Objetos",
-			"result: Cerca | Forjaz",
-			"result: Lejos | Forjaz",
+			"result: Paño de lino | 8 sources",
+			"result: Cerca | Criatura",
+			"result: Lejos | Criatura",
+			"result: Cofre | Objeto", -- its distance needs the player's map: unknown here, after them
 			"result: Bolsas | Se abre desde las bolsas",
 			"result: Otro 1",
 			"result: Otro 2",
-			"more: … and 2 more",
+			"result: Otro 3",
+			"result: Otro 4",
+			"elsewhere: Elsewhere",
+			"group: Reinos del Este › Dun Morogh",
+			"result: Paño de lino | 1 source",
+			"result: Cofre | Objeto",
+			"group: Kalimdor › Orgrimmar",
+			"result: Paño de lino | 1 source",
+			"result: Diente partido | Criatura",
+			"group: Reinos del Este", -- on no zone: the continent alone, last
+			"result: Paño de lino | 1 source",
+			"result: Cavador | Criatura",
 		}, search("paño"))
+		local chest = ns.Results.lines[14].result.item.entry
+		assert.are.same({ { mapID = 1426, points = { 0.1, 0.1 } } }, chest.areas) -- only Dun Morogh's
 		local near = ns.Results.lines[3]
 		assert.is_true(near.source)
 		assert.are.equal("20 yd", near.distance)
 		assert.are.equal("Cerca", near.result.item.entry.name)
 		assert.are.equal(ns.Results.lines[2].result, near.result.parent) -- what the history remembers
 		assert.are.equal(ns.Results.lines[2].result, ns.Results.FirstResult())
+		-- other words name its sources: only those are left, each in its zone
+		assert.are.same({
+			"elsewhere: Elsewhere",
+			"group: Kalimdor › Orgrimmar",
+			"result: Paño de lino | 1 source",
+			"result: Diente partido | Criatura",
+		}, search("paño die"))
 	end)
 
 	it("folds a result with many points into a group row that lists them, the nearest first", function()

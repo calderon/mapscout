@@ -88,6 +88,33 @@ describe("Core/Util.lua", function()
 		assert.matches('"Grom\'gol, Tierras Inhóspitas" is searched as "gromgol tierras inhospitas"', ChatLog[#ChatLog], 1, true)
 	end)
 
+	describe("PlacesOf", function()
+		it("is every place of an item's sources, worked out when asked and kept until the next search", function()
+			local wolf = { mapID = 2, points = { 0.2, 0.2, 0.3, 0.2, 0.3, 0.3 } }
+			local coin = { mapID = 3, points = { 0.5, 0.5 } }
+			local loads = 0
+			local item = { loadSources = function()
+				loads = loads + 1
+				return {
+					{ name = "Lobo", areas = { wolf } },
+					{ name = "Vendedor", spot = coin },
+					{ name = "Aldren", mapID = 4, x = 0.1, y = 0.2, icon = "coin" }, -- ours: its point
+					{ name = "Bolsa" }, -- from the bags: no place
+				}
+			end }
+			local places = ns.PlacesOf(item)
+			assert.are.same({ wolf, coin, { mapID = 4, points = { 0.1, 0.2 }, icon = "coin" } }, places)
+			assert.are.equal(places, ns.PlacesOf(item)) -- the same list until cleared
+			assert.are.equal(1, loads)
+			ns.ClearPlaces()
+			assert.are_not.equal(places, ns.PlacesOf(item))
+			assert.are.equal(2, loads)
+			assert.is_nil(ns.PlacesOf({ sources = { { name = "Bolsa" } } }))
+			local areas = { wolf }
+			assert.are.equal(areas, ns.PlacesOf({ areas = areas })) -- not an item: as it is
+		end)
+	end)
+
 	describe("JoinSources", function()
 		it("keeps its own, then the player's records, then the rest, without the same thing twice", function()
 			local bank = { id = "pack", category = "bank", mapID = 1, x = 0.5, y = 0.5 }

@@ -5,9 +5,12 @@
 --     Continent › Zone     the rest, grouped, groups in the order of their best result
 -- Each row: icon, name (a star before it for a favorite, UI/Favorites.lua),
 -- subtitle (category · place) and, in this zone, distance.
--- A result with sources (an item: what it drops from) has a row for each one
--- under it, indented, the nearest first (up to MAX_SOURCES, then "... and N
--- more"); hovering or clicking one shows that source alone.
+-- A result with sources (an item: what it drops from, who sells it) is shown
+-- once per zone it can be got in (#384): in the open map's section if it is
+-- that zone, else under that zone's group, each time with a row for every
+-- source it has there, indented, the nearest first; hovering or clicking one
+-- shows that source alone. Typed words that name sources, not the item
+-- ("linen die", Engine.SourcePass), leave only the sources they name.
 -- With text but no results, a short hint. The list has a limited height and
 -- scrolls. Rows come from a small pool: only the lines in view have a row,
 -- laid out again as the list scrolls, so no frames are created while typing.
@@ -139,7 +142,7 @@ end
 -- an item's vendors, a creature) under its place nearest to the player, as
 -- its distance and a click use (#361); any other under its own map
 function Results.GroupMap(entry, hereMap, hereX, hereY)
-	local places = entry.spots or entry.areas
+	local places = ns.PlacesOf(entry)
 	if places and hereMap then
 		local nearest = ns.NearestSpot(places, hereMap, hereX, hereY)
 		if nearest then
@@ -195,7 +198,7 @@ function Results.AddSources(lines, result)
 		return a.order < b.order
 	end)
 	for i, each in ipairs(list) do
-		if i > Results.MAX_SOURCES then
+		if i > Results.MAX_SOURCES and not result.item.entry.zonePart then -- a zone's: all of them
 			lines[#lines + 1] = { kind = "more", text = L.RESULTS_MORE_SOURCES:format(#list - Results.MAX_SOURCES) }
 			break
 		end
@@ -207,6 +210,136 @@ function Results.AddSources(lines, result)
 			result = { item = item, inZone = result.inZone, parent = result },
 		}
 	end
+end
+
+-- An item's sources by zone (#384): { [zoneID] = { source, ... } }, the zones
+-- in a list in the order their first source came, and the sources with no
+-- place (a container from the bags). A source in several zones (a creature,
+-- a chest) is in each, as a copy with only that zone's places. words: typed
+-- words that must name each source kept (its name or its zone), or nil.
+function Results.SourcesByZone(entry, words)
+	local zones, order, loose = {}, {}, {}
+	local function keep(source)
+		return not words or ns.Engine.SourceHas(source, words)
+	end
+	local function into(zoneID, source)
+		if not keep(source) then
+			return
+		end
+		local list = zones[zoneID]
+		if not list then
+			list = {}
+			zones[zoneID] = list
+			order[#order + 1] = zoneID
+		end
+		list[#list + 1] = source
+	end
+	for _, source in ipairs(ns.SourcesOf(entry) or {}) do
+		local places = ns.SourcePlaces(source)
+		if #places == 0 then
+			if keep(source) then
+				loose[#loose + 1] = source
+			end
+		else
+			local byZone, inOrder = {}, {}
+			for _, place in ipairs(places) do
+				local where = ns.MapPlace(place.mapID)
+				local zoneID = where and where.zoneID or place.mapID
+				if not byZone[zoneID] then
+					byZone[zoneID] = {}
+					inOrder[#inOrder + 1] = zoneID
+				end
+				table.insert(byZone[zoneID], place)
+			end
+			if #inOrder == 1 then
+				into(inOrder[1], source)
+			else
+				for _, zoneID in ipairs(inOrder) do
+					local copy = {}
+					for key, value in pairs(source) do
+						copy[key] = value
+					end
+					local first = byZone[zoneID][1]
+					if source.areas then
+						copy.areas = byZone[zoneID]
+					end
+					local point = Results.PointsOf({ areas = { first } })[1]
+					copy.mapID, copy.x, copy.y = first.mapID, point and point.x or source.x, point and point.y or source.y
+					into(zoneID, copy)
+				end
+			end
+		end
+	end
+	return zones, order, loose
+end
+
+-- An item as one result per zone (#384): { { entry, inZone, zoneID }, ... },
+-- the open map's zone first, then the nearest. Each entry is a copy of the
+-- item with that zone's sources (and those with no place, in the first one).
+-- Empty when no source is left (words: Results.SourcesByZone).
+function Results.ItemByZone(entry, openMapID, words)
+	local zones, order, loose = Results.SourcesByZone(entry, words)
+	local parts = {}
+	local function part(sources, zoneID)
+		local copy = {}
+		for key, value in pairs(entry) do
+			copy[key] = value
+		end
+		copy.loadSources, copy.ownSources, copy.load, copy.zones = nil, nil, nil, nil
+		copy.sources, copy.zonePart = sources, true
+		copy.mapID, copy.x, copy.y = nil, nil, nil
+		for _, source in ipairs(sources) do
+			if source.mapID then
+				copy.mapID, copy.x, copy.y = source.mapID, source.x, source.y
+				break
+			end
+		end
+		if not entry.forQuest then -- "For: <quest>" stays; else how many sources it has here
+			copy.subtitle = #sources == 1 and L.ITEMS_ONE_SOURCE or L.ITEMS_SOURCES:format(#sources)
+		end
+		-- here: its zone is the open map or inside it, or the open map is inside
+		-- that zone (a cave); never a whole continent the open zone is in (a
+		-- QuestieDB spawn on no zone: "Eastern Kingdoms" while in Loch Modan)
+		local open = ns.MapPlace(openMapID)
+		local inZone = zoneID ~= nil and open ~= nil
+			and (ns.IsMapInside(zoneID, openMapID) or open.zoneID == zoneID)
+		local place = ns.MapPlace(zoneID)
+		parts[#parts + 1] = { entry = copy, inZone = inZone, zoneID = zoneID,
+			noZone = place ~= nil and place.zoneID == place.continentID, -- on a continent, on no zone: last
+			yards = zoneID and ns.EntryDistance(copy) or nil }
+	end
+	for _, zoneID in ipairs(order) do
+		part(zones[zoneID], zoneID)
+	end
+	table.sort(parts, function(a, b)
+		if a.inZone ~= b.inZone then
+			return a.inZone
+		end
+		if a.noZone ~= b.noZone then
+			return b.noZone
+		end
+		if (a.yards ~= nil) ~= (b.yards ~= nil) then
+			return a.yards ~= nil
+		end
+		if a.yards and a.yards ~= b.yards then
+			return a.yards < b.yards
+		end
+		return a.zoneID < b.zoneID
+	end)
+	if #loose > 0 then
+		if parts[1] then
+			local sources = parts[1].entry.sources
+			for _, source in ipairs(loose) do
+				sources[#sources + 1] = source
+			end
+			if not entry.forQuest then
+				parts[1].entry.subtitle = L.ITEMS_SOURCES:format(#sources)
+			end
+		else
+			part(loose, nil)
+		end
+	end
+	return parts
 end
 
 -- The places of a result found at many points (#323): each of its spots (a
@@ -415,28 +548,37 @@ function Results.Build(results, query, stats)
 	-- A result here at many places that are also in other zones (#376): its
 	-- places here under this map, the rest elsewhere, as two results
 	local list = {}
+	local sourceWords = stats and stats.sourceWords
 	for _, result in ipairs(results) do
+		local function part(entry, inZone, suffix)
+			local item = {}
+			for key, value in pairs(result.item) do
+				item[key] = value
+			end
+			item.entry = entry
+			local copy = {}
+			for key, value in pairs(result) do
+				copy[key] = value
+			end
+			copy.item, copy.inZone, copy.unfoldKey = item, inZone, result.item.key .. suffix
+			return copy
+		end
 		local here, others = nil, nil
-		if result.inZone then
-			here, others = Results.SplitByMap(result.item.entry, openMapID)
+		local entry = result.item.entry
+		if ns.SourcesOf(entry) then
+			-- an item: once per zone, with its sources there (#384)
+			for _, each in ipairs(Results.ItemByZone(entry, openMapID, sourceWords and sourceWords[result.item])) do
+				local copy = part(each.entry, each.inZone, "@" .. tostring(each.zoneID))
+				copy.yards = each.yards
+				list[#list + 1] = copy
+			end
+		elseif result.inZone then
+			here, others = Results.SplitByMap(entry, openMapID)
 		end
 		if here then
-			local function part(entry, inZone, suffix)
-				local item = {}
-				for key, value in pairs(result.item) do
-					item[key] = value
-				end
-				item.entry = entry
-				local copy = {}
-				for key, value in pairs(result) do
-					copy[key] = value
-				end
-				copy.item, copy.inZone, copy.unfoldKey = item, inZone, result.item.key .. suffix
-				return copy
-			end
 			list[#list + 1] = part(here, true, "@here")
 			list[#list + 1] = part(others, false, "@others")
-		else
+		elseif not ns.SourcesOf(entry) then
 			list[#list + 1] = result
 		end
 	end
@@ -454,7 +596,9 @@ function Results.Build(results, query, stats)
 				local parent = ns.MapPlace(place.parent)
 				key = parent and parent.name or place.name
 			else
-				key = (place.continentName or "?") .. " › " .. place.zoneName
+				-- a place on the continent itself, on no zone: the continent alone
+				key = place.zoneID == place.continentID and place.continentName
+					or (place.continentName or "?") .. " › " .. place.zoneName
 				headerMaps[result] = place.zoneID
 			end
 			if not groups[key] then
@@ -468,8 +612,9 @@ function Results.Build(results, query, stats)
 	local function addResult(result)
 		local entry = result.item.entry
 		local line = { kind = "result", result = result, text = entry.name, subtitle = subtitle(result) }
-		if #Results.PointsOf(entry) > 1 then
-			-- Many points: a group row, without distance, that unfolds them
+		if #Results.PointsOf(entry) > 1 and not ns.SourcesOf(entry) then
+			-- Many points: a group row, without distance, that unfolds them (an
+			-- item lists its sources instead: who drops or sells it, #384)
 			line.group = true
 			lines[#lines + 1] = line
 			line.zoneMapID = headerMaps[result] -- to unfold it later (Results.ToggleGroup)

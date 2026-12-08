@@ -334,6 +334,72 @@ function candidates(query)
 	return items
 end
 
+-- Words that name sources (#384) ----------------------------------------------
+
+Engine.SOURCE_ITEMS = 100 -- most items whose sources one search works out
+Engine.SOURCE_NAME_WORD = 3 -- the words that name the item: one at least this long
+
+-- Whether every word is the start of a word of the source's name or of the
+-- zones it is in
+local function sourceHas(source, words)
+	local text = " " .. ns.Normalize(source.name or "")
+	for _, place in ipairs(ns.SourcePlaces(source)) do
+		local where = ns.MapPlace(place.mapID)
+		if where then
+			text = text .. " " .. ns.Normalize(where.zoneName or "")
+		end
+	end
+	for _, word in ipairs(words) do
+		if not text:find(" " .. word, 1, true) then
+			return false
+		end
+	end
+	return true
+end
+Engine.SourceHas = sourceHas
+
+-- Items with sources (an item's: what it drops from) the main pass left out
+-- because some typed words are not in them: kept when the other words find
+-- the item (one of them long enough: not "de") and these name one of its
+-- sources or its zone ("madeja de lino die": a creature "Diente..." drops
+-- it). Returns { [item] = { the words for its sources } }, or nil; the list
+-- shows only the sources they name (UI/Results.lua).
+function Engine.SourcePass(query, needles, pool, top)
+	local found, loads = nil, 0
+	local words, nwords = query.words, #needles
+	for i = 1, #pool do
+		local item = pool[i]
+		local entry = item.entry
+		if entry.loadSources or entry.sources then
+			local haystack = item.haystack
+			local named, others, long = {}, {}, false
+			for w = 1, nwords do
+				if find(haystack, needles[w], 1, true) then
+					named[#named + 1] = words[w]
+					long = long or #words[w] >= Engine.SOURCE_NAME_WORD
+				else
+					others[#others + 1] = words[w]
+				end
+			end
+			if long and #others > 0 and loads < Engine.SOURCE_ITEMS then
+				local points = score(item, { words = named, text = table.concat(named, " ") }, false)
+				if points then
+					loads = loads + 1
+					for _, source in ipairs(ns.SourcesOf(entry) or {}) do
+						if sourceHas(source, others) then
+							found = found or {}
+							found[item] = others
+							top:add(item, points)
+							break
+						end
+					end
+				end
+			end
+		end
+	end
+	return found
+end
+
 -- Search ---------------------------------------------------------------------
 
 -- The matches of the last searches with text, newest last:
@@ -562,6 +628,7 @@ end
 -- /ms debug bench. Each result: { item, score, fuzzy, inZone }; result.item.entry
 -- is the provider's entry (copy it before handing it to another addon).
 function Engine.Search(query, opts)
+	ns.ClearPlaces() -- an item's places are worked out again for this search (#384)
 	opts = opts or {}
 	local max = opts.max or (ns.db and ns.db.options.maxResults) or Engine.DEFAULT_MAX
 	local stats = { candidates = 0, narrowed = false, fuzzy = false, inZone = 0 }
@@ -618,7 +685,16 @@ function Engine.Search(query, opts)
 		if isInside(mapID) then
 			return zoneTop
 		end
-		for _, list in ipairs(entry.spots or entry.areas or {}) do
+		local zones = entry.zones -- an item: the maps of its sources, without working them out (#384)
+		if zones then
+			for i = 1, #zones do
+				if isInside(zones[i]) then
+					return zoneTop
+				end
+			end
+			return otherTop
+		end
+		for _, list in ipairs(ns.PlacesOf(entry) or {}) do
 			if list.mapID and isInside(list.mapID) then
 				return zoneTop
 			end
@@ -710,6 +786,13 @@ function Engine.Search(query, opts)
 		end
 		remember(query.text, key, matched, short)
 		step("score")
+
+		-- "linen cloth die": an item named by some words, the others naming
+		-- some of its sources (#384)
+		if nwords >= 2 then
+			stats.sourceWords = Engine.SourcePass(query, needles, candidates(query), top)
+			step("sources")
+		end
 
 		-- typos only in words of 4+ letters: with none, the pass would find nothing
 		local typos = false

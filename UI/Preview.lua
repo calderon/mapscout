@@ -424,8 +424,12 @@ local function draw(layer, place)
 	layer.drawing = {} -- the frames shown this time; the others are hidden after
 	local openMapID = ns.Map.GetMapID()
 	local shown
-	if place.areas then
-		local outlines, points = Preview.SplitAreas(place.areas)
+	local areas = place.areas
+	if ns.SourcesOf(place) then
+		areas = ns.PlacesOf(place) -- an item: the places of all its sources, worked out now (#384)
+	end
+	if areas then
+		local outlines, points = Preview.SplitAreas(areas)
 		local drawn = showRoute(layer, target, outlines, openMapID, "areas", place.areaColor)
 		drawn = (#points > 0 and showSpots(layer, target, points, openMapID, place.spotIcon, place.areaColor)) or drawn
 		-- none on this map: no pin, as if it were only there

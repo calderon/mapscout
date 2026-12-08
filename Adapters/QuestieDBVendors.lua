@@ -1,4 +1,5 @@
--- MapScout adapter: where to buy an item, from QuestieDB (#263).
+-- MapScout adapter: where to buy an item, from QuestieDB (#263), and where it
+-- drops (#384).
 -- QuestieDB's items carry the NPCs that sell them (vendors). Read at runtime
 -- (nothing copied) they tell @item where to buy an item before our own vendor
 -- data (#261) covers the world; our data stays needed for players without
@@ -15,6 +16,14 @@
 -- stock the pack knows, so each vendor recorded moves to our data by itself.
 -- Built in small steps once Items is turned on (at login, or later); dropped
 -- when it is turned off.
+-- Drops (#384): the creatures that drop an item (DB.Item.npcDrops), with
+-- their areas (QCreatures.Get: shared with Creatures, not copied), the
+-- objects (objectDrops: their spawns) and the containers (itemDrops). One
+-- source table per creature, object or container, shared by every item.
+-- Thousands of items drop from something: at login only their names and the
+-- maps they are found on are kept (the maps' list shared by every item with
+-- the same ones); their sources are worked out when a search finds the item
+-- (Vendors.SourcesOf, through Items.SetExtra), not before.
 
 local _, ns = ...
 local L = ns.L
@@ -60,29 +69,154 @@ local function namesOf(itemID, locale)
 	return names
 end
 
--- What QuestieDB knows of one item: { names, sources }, or nil when no vendor
--- of it is for the player. npcs: the NPCs already looked at (Vendors.Npc).
-function Vendors.ItemFor(itemID, who, npcs)
-	local list = DB.Item.vendors(itemID)
-	if type(list) ~= "table" or #list == 0 then
-		return nil
+-- A creature that drops items: its source (Items.DropSource, its areas
+-- shared with Creatures), or false when it can't be fought or has no place
+function Vendors.DropNpc(npcID, who)
+	local creatures = ns.QuestieCreatures
+	local creature = creatures and creatures.Get(npcID, who)
+	if not (creature and creature.shaped and #creature.shaped > 0) then
+		return false
 	end
-	local sources = {}
-	for _, npcID in ipairs(list) do
-		local npc = npcs[npcID]
-		if npc == nil then
-			npc = Vendors.Npc(npcID, who)
-			npcs[npcID] = npc
-		end
-		if npc then
-			sources[#sources + 1] = npc
+	return ns.Items.DropSource("npc", npcID, ns.LocalName(creature.names, who.locale), creature.shaped,
+		creature.levels)
+end
+
+-- An object that drops items (a chest, a plant): its source, or false
+function Vendors.DropObject(objectID)
+	local name = DB.Object and DB.Object.name(objectID)
+	local places = {}
+	for _, spawns in ipairs(name and Adapter.AllSpawns(DB.Object.spawns(objectID)) or {}) do
+		for i = 1, #spawns.points - 1, 2 do -- each spawn a dot, not one outline through all of them
+			places[#places + 1] = { mapID = spawns.mapID, points = { spawns.points[i], spawns.points[i + 1] } }
 		end
 	end
-	if #sources == 0 then
+	if #places == 0 then
+		return false
+	end
+	return ns.Items.DropSource("object", objectID, name, places)
+end
+
+-- A container opened from the bags: its source, or false
+function Vendors.DropItem(containerID)
+	local name = DB.Item.name(containerID)
+	if not name or name == "" then
+		return false
+	end
+	return ns.Items.DropSource("item", containerID, name)
+end
+
+-- Each ID of a list through make, once per ID (cache: { [id] = value or false })
+local function eachOf(list, cache, make, fn)
+	for _, id in ipairs(type(list) == "table" and list or {}) do
+		local value = cache[id]
+		if value == nil then
+			value = make(id) or false
+			cache[id] = value
+		end
+		if value then
+			fn(value)
+		end
+	end
+end
+
+-- The maps an object (a chest, a plant) is found on, or false
+local function objectZones(objectID)
+	local name = DB.Object and DB.Object.name(objectID)
+	local maps = name and name ~= "" and Adapter.SpawnMaps(DB.Object.spawns(objectID))
+	return maps and #maps > 0 and maps or false
+end
+
+-- Whether a container from the bags is known by name
+local function containerKnown(containerID)
+	local name = DB.Item.name(containerID)
+	return name ~= nil and name ~= ""
+end
+
+-- What QuestieDB knows of one item, kept for the whole session: { names,
+-- zones = { mapID, ... } } (the maps of its sources: the search tells with
+-- them whether it is in the open map without working the sources out), or
+-- nil when nothing of it is for the player. cache: what was already looked
+-- at ({ npcs, creatures, objects, containers, lists }; lists: one table per
+-- different list of maps, shared).
+function Vendors.ItemFor(itemID, who, cache)
+	local maps, any = {}, false
+	local function add(list)
+		any = true
+		for _, mapID in ipairs(list) do
+			maps[mapID] = true
+		end
+	end
+	local creatures = ns.QuestieCreatures
+	if creatures and DB.Item.npcDrops then
+		eachOf(DB.Item.npcDrops(itemID), cache.creatures, function(id)
+			return creatures.Zones(id, who)
+		end, add)
+	end
+	if DB.Item.objectDrops then
+		eachOf(DB.Item.objectDrops(itemID), cache.objects, objectZones, add)
+	end
+	if DB.Item.itemDrops then
+		eachOf(DB.Item.itemDrops(itemID), cache.containers, containerKnown, function()
+			any = true
+		end)
+	end
+	eachOf(DB.Item.vendors(itemID), cache.npcs, function(id)
+		return Vendors.Npc(id, who)
+	end, function(vendor)
+		add({ vendor.mapID })
+	end)
+	if not any then
 		return nil
 	end
 	local names = namesOf(itemID, who.locale)
-	return names and { names = names, sources = sources } or nil
+	if not names then
+		return nil
+	end
+	local list = {}
+	for mapID in pairs(maps) do
+		list[#list + 1] = mapID
+	end
+	table.sort(list)
+	local key = table.concat(list, ",")
+	local zones = cache.lists[key]
+	if not zones then
+		zones = list
+		cache.lists[key] = zones
+	end
+	return { names = names, zones = zones }
+end
+
+-- The sources of the session: one table per creature, object, container and
+-- vendor, shared by every item (made when a search first needs them)
+local sources = { npc = {}, object = {}, item = {}, vendor = {} }
+local player -- Adapter.Player() of the last build
+
+-- Where one item drops and who sells it (Items.DropSource and
+-- Items.VendorSource tables), worked out when a search finds it
+function Vendors.SourcesOf(itemID)
+	local who = player
+	local list = {}
+	if not who then
+		return list
+	end
+	local function keep(source)
+		list[#list + 1] = source
+	end
+	if DB.Item.npcDrops then
+		eachOf(DB.Item.npcDrops(itemID), sources.npc, function(id)
+			return Vendors.DropNpc(id, who)
+		end, keep)
+	end
+	if DB.Item.objectDrops then
+		eachOf(DB.Item.objectDrops(itemID), sources.object, Vendors.DropObject, keep)
+	end
+	if DB.Item.itemDrops then
+		eachOf(DB.Item.itemDrops(itemID), sources.item, Vendors.DropItem, keep)
+	end
+	eachOf(DB.Item.vendors(itemID), sources.vendor, function(id)
+		return Vendors.Npc(id, who)
+	end, keep)
+	return list
 end
 
 local building
@@ -110,7 +244,7 @@ step = function(build)
 	local i = build.index
 	while i <= stop do
 		local itemID = build.ids[i]
-		local item = Vendors.ItemFor(itemID, build.who, build.npcs)
+		local item = Vendors.ItemFor(itemID, build.who, build.cache)
 		if item then
 			build.items[itemID] = item
 			build.count = build.count + 1
@@ -130,22 +264,25 @@ step = function(build)
 	end
 	building = nil
 	local vendors = 0
-	for _, npc in pairs(build.npcs) do
+	for _, npc in pairs(build.cache.npcs) do
 		if npc then
 			vendors = vendors + 1
 		end
 	end
 	Vendors.stats = { items = #build.ids, sold = build.count, vendors = vendors, ms = debugprofilestop() - build.start }
 	if ns.Items and isOn() then
-		ns.Items.SetExtra("questiedb", build.items)
+		ns.Items.SetExtra("questiedb", build.items, Vendors.SourcesOf)
 	end
 end
 
 function Vendors.Build()
 	local who = Adapter.Player()
 	who.locale = GetLocale()
+	player = who
+	sources = { npc = {}, object = {}, item = {}, vendor = {} }
 	local build = {
-		ids = DB.Item.GetAllIds() or {}, index = 1, items = {}, npcs = {}, count = 0, who = who,
+		ids = DB.Item.GetAllIds() or {}, index = 1, items = {}, count = 0, who = who,
+		cache = { npcs = {}, creatures = {}, objects = {}, containers = {}, lists = {} },
 		start = debugprofilestop(),
 	}
 	building = build
@@ -161,9 +298,14 @@ ns.Registry.Listen(function(what, id)
 	if isOn() then
 		Vendors.Build()
 	else
-		building = nil
+		building, player = nil, nil
+		sources = { npc = {}, object = {}, item = {}, vendor = {} }
 		if ns.Items then
 			ns.Items.SetExtra("questiedb", nil)
+		end
+		local creatures = ns.Registry.Get("creatures")
+		if ns.QuestieCreatures and not (creatures and creatures.enabled) then
+			ns.QuestieCreatures.Forget()
 		end
 	end
 end)

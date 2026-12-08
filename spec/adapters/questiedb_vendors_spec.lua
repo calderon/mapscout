@@ -14,7 +14,9 @@ describe("Adapters/QuestieDBVendors.lua", function()
 		[8343] = { name = "Hilo grueso", raw = "Heavy Thread", vendors = { 66, 3364, 77 } },
 		[9999] = { name = "Solo Horda", raw = "Horde Only", vendors = { 3364 } },
 		[2589] = { name = "Paño de lino", raw = "Linen Cloth" }, -- not sold
+		[5000] = { name = "Colmillo", raw = "Fang", npcDrops = { 40, 41 }, objectDrops = { 900 }, itemDrops = { 2589 } },
 	}
+	local OBJECTS = { [900] = { name = "Cofre maltrecho", spawns = HERE } }
 	local PACK = {
 		items = {
 			[2589] = { names = { esES = "Paño de lino" }, sources = { { "npc", 40, points = { { 1426, 1000, 1000 } } } } },
@@ -49,6 +51,13 @@ describe("Adapters/QuestieDBVendors.lua", function()
 				name = function(id) return ITEMS[id].name end,
 				GetRaw = function(id, key) return key == "name" and ITEMS[id].raw or nil end,
 				vendors = function(id) return ITEMS[id].vendors end,
+				npcDrops = function(id) return ITEMS[id].npcDrops end,
+				objectDrops = function(id) return ITEMS[id].objectDrops end,
+				itemDrops = function(id) return ITEMS[id].itemDrops end,
+			},
+			Object = {
+				name = function(id) return OBJECTS[id] and OBJECTS[id].name end,
+				spawns = function(id) return OBJECTS[id] and OBJECTS[id].spawns end,
 			},
 		} or nil
 		StubGlobals({
@@ -114,7 +123,7 @@ describe("Adapters/QuestieDBVendors.lua", function()
 
 	local function vendorsOf(id)
 		local list = {}
-		for _, source in ipairs(entry(id) and entry(id).sources or {}) do
+		for _, source in ipairs(entry(id) and ns.SourcesOf(entry(id)) or {}) do
 			local npc = source.id:match("vendor:(%d+)$")
 			if npc then
 				list[#list + 1] = tonumber(npc)
@@ -123,6 +132,49 @@ describe("Adapters/QuestieDBVendors.lua", function()
 		table.sort(list)
 		return list
 	end
+
+	it("adds where an item drops: its creatures (areas shared), objects and containers, the pack's winning", function()
+		load(true)
+		local wolf = { names = { esES = "Lobo" }, shaped = { { mapID = 1426, points = { 0.2, 0.2 } } } }
+		ns.QuestieCreatures = { -- 40: can't be fought
+			Get = function(id) return id == 41 and wolf or nil end,
+			Zones = function(id) return id == 41 and { 1426 } or nil end,
+		}
+		local list = ns.QuestieVendors.SourcesOf(5000)
+		local ids = {}
+		for i, source in ipairs(list) do
+			ids[i] = source.id
+		end
+		assert.are.same({ "npc:41", "object:900", "item:2589" }, ids)
+		assert.are.equal(wolf.shaped, list[1].areas) -- shared, not copied
+		assert.are.equal("Lobo", list[1].name)
+		assert.are.equal("Cofre maltrecho", list[2].name)
+		assert.are.equal(ns.L.ITEMS_FROM_BAGS, list[3].subtitle)
+		-- worked out again (another search): the same tables
+		assert.are.equal(list[1], ns.QuestieVendors.SourcesOf(5000)[1])
+		-- a creature the pack has as a source of that item is the pack's
+		local linen = ns.Items.Entry(PACK, 2589, PACK.items[2589], "esES", nil, "Alliance",
+			{ names = { esES = "Paño de lino" }, sources = { ns.Items.DropSource("npc", 40, "Minero", wolf.shaped) } }, {})
+		assert.are.equal(1, #linen.sources)
+		ns.QuestieCreatures = nil
+	end)
+
+	it("keeps of each item only its names and the maps of its sources (#384)", function()
+		load(true)
+		ns.QuestieCreatures = { Zones = function(id) return id == 41 and { 1426 } or nil end }
+		local who = { locale = "esES", faction = "A" }
+		local cache = { npcs = {}, creatures = {}, objects = {}, containers = {}, lists = {} }
+		local fang = ns.QuestieVendors.ItemFor(5000, who, cache)
+		assert.are.same({ names = { esES = "Colmillo", enUS = "Fang" }, zones = { 1426, 1455 } }, fang)
+		-- the same maps: the same list, shared
+		assert.are.equal(ns.QuestieVendors.ItemFor(2321, who, cache).zones, ns.QuestieVendors.ItemFor(8343, who, cache).zones)
+		assert.is_nil(ns.QuestieVendors.ItemFor(9999, who, cache)) -- only the other faction sells it
+		assert.is_nil(ns.QuestieVendors.ItemFor(2589, who, cache)) -- nothing of it
+		-- the result keeps no sources: they are worked out when a search needs them
+		assert.is_nil(entry(8343).sources)
+		assert.are.same({ 1455 }, entry(8343).zones)
+		ns.QuestieCreatures = nil
+	end)
 
 	it("does nothing without QuestieDB", function()
 		load(false)
@@ -134,14 +186,14 @@ describe("Adapters/QuestieDBVendors.lua", function()
 		load(true)
 		assert.is_nil(ns.Registry.Get("questiedb-vendors"))
 		assert.are.same({ 66 }, vendorsOf(8343)) -- not the Horde's, nor one without a place
-		local source = entry(8343).sources[1]
-		assert.are.same({ "Tharynn", "Forjaz" }, { source.name, source.subtitle }) -- no price
+		local source = ns.SourcesOf(entry(8343))[1]
+		assert.are.same({ "Tharynn", "Vendedor" }, { source.name, source.subtitle }) -- no price
 	end)
 
 	it("shares one source per vendor among the items it sells", function()
 		load(true)
 		local function tharynn(id)
-			for _, source in ipairs(entry(id).sources) do
+			for _, source in ipairs(ns.SourcesOf(entry(id))) do
 				if source.npcID == 66 then
 					return source
 				end
@@ -162,14 +214,14 @@ describe("Adapters/QuestieDBVendors.lua", function()
 		load(true)
 		assert.are.same({ 66, 1214 }, vendorsOf(2321))
 		local aldren
-		for _, source in ipairs(entry(2321).sources) do
+		for _, source in ipairs(ns.SourcesOf(entry(2321))) do
 			if source.id:match("vendor:1214$") then
 				assert.is_nil(aldren) -- once
 				aldren = source
 			end
 		end
 		assert.is_truthy(aldren.subtitle:find("10", 1, true)) -- the pack's, with its price
-		assert.are.equal(1, #entry(2589).sources) -- not sold: as the pack has it
+		assert.are.equal(1, #ns.SourcesOf(entry(2589))) -- not sold: as the pack has it
 	end)
 
 	it("follows @item's toggle: built while on, dropped while off", function()
@@ -180,7 +232,7 @@ describe("Adapters/QuestieDBVendors.lua", function()
 		ns.Registry.SetEnabled("items", true)
 		settle()
 		assert.are.same({ 66 }, vendorsOf(8343))
-		assert.are.equal(4, ns.QuestieVendors.stats.items)
-		assert.are.equal(2, ns.QuestieVendors.stats.sold)
+		assert.are.equal(5, ns.QuestieVendors.stats.items)
+		assert.are.equal(3, ns.QuestieVendors.stats.sold) -- sold or dropped (the fang drops from a chest)
 	end)
 end)
