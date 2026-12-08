@@ -147,6 +147,32 @@ describe("Providers/Creatures.lua", function()
 		assert.are.same({ "Azuregos" }, names("@boss"))
 	end)
 
+	it("says an elite is one, and gives the level in the tooltip when shown (#383)", function()
+		start()
+		local elite = ns.Creatures.Entry(471, { names = { esES = "Madre Colmillo" }, rank = "elite", levels = { 7, 10 },
+			points = { { 1426, 5000, 5000 } } }, "esES")
+		assert.are.equal("Élite · Dun Morogh", elite.subtitle)
+		assert.is_nil(elite.category) -- not a rare
+		local lines = {}
+		elite.moreTooltip({ AddLine = function(_, text) lines[#lines + 1] = text end }, elite)
+		assert.are.same({ "Nivel 7–10" }, lines)
+		assert.are.equal("Nivel 12", ns.Creatures.LevelText({ 12, 12 }))
+	end)
+
+	it("takes from another source the rank and level ours doesn't know, never over ours", function()
+		local joined = ns.Creatures.Joined({ creatures = {
+			[79] = { names = { esES = "Narg" }, points = { { 1426, 1000, 1000 } } },
+			[80] = { names = { esES = "Otro" }, rank = "rare", points = { { 1426, 1000, 1000 } } },
+		} }, { questiedb = {
+			[79] = { names = { esES = "Narg" }, rank = "rare", levels = { 10, 10 },
+				shaped = { { mapID = 1426, points = { 0.2, 0.2 } } } }, -- the same map: its areas are left out
+			[80] = { names = { esES = "Otro" }, rank = "elite", shaped = {} },
+		} })
+		assert.are.equal("rare", joined.creatures[79].rank)
+		assert.are.same({ 10, 10 }, joined.creatures[79].levels)
+		assert.are.equal("rare", joined.creatures[80].rank) -- ours wins
+	end)
+
 	it("keeps the rank and reaction of a creature joined with another source's", function()
 		local joined = ns.Creatures.Joined({ creatures = { [79] = { names = { esES = "Narg" }, rank = "rare",
 			reaction = "hostile", points = { { 1426, 1000, 1000 } } } } },

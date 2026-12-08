@@ -232,7 +232,7 @@ Measured on Daniel's Mac in Forever (2026-12-03, #86) with every provider on, Qu
 | First search after the map opens | one frame | ~8 ms (was 35 ms before warming the index in steps) |
 | Background work per frame (adapters building, index warming) | `ns.FRAME_BUDGET_MS` = 4 ms, shared | at login, 6 frames over 5 ms in 30 s (was ~30) |
 | Memory with every provider off | minimal | ~4 MB (1.2 MB of it was development harvest data) |
-| Memory with everything on | — | ~15–19 MB: QuestieDB's available quests ~4 MB and services/trainers ~3.5 MB, geography ~2.8 MB, GatherMate2 nodes ~2.5 MB. With QuestieDB's creatures (#301) ~56 MB (creatures ~26 MB, items ~11 MB); the index of words (#347) adds ~3 MB (creatures 1.3 MB, items 0.65 MB) |
+| Memory with everything on | — | ~15–19 MB: QuestieDB's available quests ~4 MB and services/trainers ~3.5 MB, geography ~2.8 MB, GatherMate2 nodes ~2.5 MB. With QuestieDB's creatures (#301) ~56 MB (creatures ~26 MB, items ~11 MB); the index of words (#347) adds ~3 MB (creatures 1.3 MB, items 0.65 MB). On 2026-12-08, with books, learned records and QuestieDB's ranks and levels (#383): ~66 MB in all, creatures ~28.8 MB, items ~11.7 MB |
 
 - **Shared frame budget.** Every job done in steps (the QuestieDB and GatherMate2 adapters, warming the index) asks `ns.FrameBudget()` how much of this frame is left and tells `ns.SpendFrameBudget(ms)` what it used: several builds at once never add up to a frozen frame.
 - **Entries without a copy.** MapScout's own providers push `SetEntries(list, { frozen = true })` (see Providers).

@@ -193,7 +193,7 @@ def main(argv=None):
         creatures.names(HARVEST), creatures.fixes(os.path.join(MANUAL, "creature_names.csv")))
     count = creatures.write_pack(os.path.join(OUT, "Creatures.lua"), args.build, date,
                                  creatures.pack(found_areas, creature_names, also, creatures.reactions(HARVEST),
-                                                 creatures.ranks(HARVEST)))
+                                                 creatures.ranks(HARVEST), creatures.levels(HARVEST)))
     print("Creatures.lua: %d creatures" % count)
 
     found_opened = opened.points(HARVEST)

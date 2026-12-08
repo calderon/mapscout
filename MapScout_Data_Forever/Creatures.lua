@@ -11,12 +11,14 @@ pack.categories.creatures = function()
 		-- [npcID] = { names = { [locale] = name }, also = { the game's misspelt names, searchable },
 		--   reaction = "hostile" or "neutral" (none: not known),
 		--   rank = "rare", "rareelite" or "worldboss" (none: an ordinary one),
+		--   levels = { lowest, highest } recorded,
 		--   quests = { questID, ... },
 		--   areas = { { uiMapID, x1, y1, x2, y2, ... } } (outlines), points = { { uiMapID, x, y } } }
 		-- x, y 0-10000 on the map
 		creatures = {
 			[6] = {
 				names = { esES = "Alimaña kóbold" },
+				levels = { 1, 2 },
 				quests = { 7 },
 				areas = {
 					{ 1429, 4708, 3585, 4712, 3570, 4722, 3563, 4885, 3452, 4895, 3459, 4968, 3565, 4972, 3580, 4968, 3595, 4958, 3602, 4880, 3651, 4722, 3607, 4712, 3600 },
@@ -24,6 +26,7 @@ pack.categories.creatures = function()
 			},
 			[30] = {
 				names = { esES = "Araña del bosque" },
+				levels = { 5, 5 },
 				reaction = "hostile",
 				points = {
 					{ 1429, 3982, 7733 },
@@ -32,6 +35,7 @@ pack.categories.creatures = function()
 			},
 			[36] = {
 				names = { esES = "Gólem de la cosecha" },
+				levels = { 11, 12 },
 				areas = {
 					{ 1436, 3357, 4709, 3361, 4694, 3417, 4587, 3458, 4553, 3468, 4547, 3478, 4553, 3616, 4647, 3647, 4740, 3651, 4755, 3647, 4770, 3637, 4776, 3566, 4776, 3371, 4730, 3361, 4724 },
 				},
@@ -42,6 +46,7 @@ pack.categories.creatures = function()
 			},
 			[38] = {
 				names = { esES = "Matona Defias" },
+				levels = { 3, 4 },
 				reaction = "hostile",
 				areas = {
 					{ 1429, 5134, 4928, 5147, 4691, 5151, 4676, 5161, 4669, 5357, 4659, 5367, 4666, 5491, 4844, 5512, 4893, 5516, 4908, 5512, 4923, 5304, 5134, 5294, 5141, 5262, 5151, 5252, 5144, 5184, 5067, 5150, 4990, 5146, 4975 },
@@ -53,6 +58,7 @@ pack.categories.creatures = function()
 			[40] = {
 				names = { esES = "Minero kóbold" },
 				also = { "Minero klbold" },
+				levels = { 6, 7 },
 				reaction = "hostile",
 				areas = {
 					{ 1429, 4052, 8129, 4056, 8114, 4085, 8050, 4146, 7988, 4156, 7981, 4166, 7988, 4170, 8003, 4166, 8018, 4076, 8144, 4066, 8151, 4056, 8144 },
@@ -68,6 +74,7 @@ pack.categories.creatures = function()
 			},
 			[43] = {
 				names = { esES = "Araña minera" },
+				levels = { 7, 7 },
 				reaction = "hostile",
 				areas = {
 					{ 1429, 5985, 4911, 6025, 4730, 6029, 4715, 6039, 4708, 6124, 4704, 6134, 4711, 6138, 4726, 6134, 4741, 6009, 4926, 5999, 4933, 5989, 4926 },
@@ -75,12 +82,14 @@ pack.categories.creatures = function()
 			},
 			[46] = {
 				names = { esES = "Batidor múrloc" },
+				levels = { 9, 10 },
 				areas = {
 					{ 1429, 7634, 5916, 7638, 5901, 7949, 5344, 7959, 5337, 7969, 5344, 8014, 5416, 8018, 5431, 8012, 5880, 8008, 5895, 7998, 5902, 7790, 6040, 7780, 6033, 7638, 5931 },
 				},
 			},
 			[69] = {
 				names = { esES = "Lobo maderero" },
+				levels = { 2, 2 },
 				points = {
 					{ 1429, 4846, 3367 },
 					{ 1429, 4851, 3774 },
@@ -88,6 +97,7 @@ pack.categories.creatures = function()
 			},
 			[79] = {
 				names = { esES = "Narg el Capataz" },
+				levels = { 10, 10 },
 				rank = "rare",
 				reaction = "hostile",
 				points = {
@@ -96,6 +106,7 @@ pack.categories.creatures = function()
 			},
 			[80] = {
 				names = { esES = "Obrero kóbold" },
+				levels = { 3, 4 },
 				quests = { 21 },
 				areas = {
 					{ 1429, 4828, 2973, 4829, 2919, 4846, 2741, 4850, 2726, 4981, 2544, 4991, 2537, 5001, 2544, 5038, 2660, 5042, 2675, 5038, 2690, 4923, 2891, 4852, 2988, 4842, 2995, 4832, 2988 },
@@ -103,6 +114,7 @@ pack.categories.creatures = function()
 			},
 			[94] = {
 				names = { esES = "Cortapurso Defias" },
+				levels = { 6, 6 },
 				points = {
 					{ 1429, 3116, 6774 },
 					{ 1429, 3171, 6640 },
@@ -110,6 +122,7 @@ pack.categories.creatures = function()
 			},
 			[95] = {
 				names = { esES = "Contrabandista Defias" },
+				levels = { 11, 12 },
 				quests = { 12 },
 				areas = {
 					{ 1436, 4443, 2493, 4444, 2444, 4470, 2216, 4474, 2201, 4535, 2163, 4545, 2157, 4555, 2163, 4559, 2178, 4555, 2193, 4467, 2508, 4457, 2514, 4447, 2508 },
@@ -127,6 +140,7 @@ pack.categories.creatures = function()
 			},
 			[97] = {
 				names = { esES = "Jabato Zarparrío" },
+				levels = { 8, 9 },
 				reaction = "hostile",
 				points = {
 					{ 1429, 2492, 9335 },
@@ -140,6 +154,7 @@ pack.categories.creatures = function()
 			},
 			[103] = {
 				names = { esES = "Garrick Piesuaves" },
+				levels = { 5, 5 },
 				reaction = "hostile",
 				points = {
 					{ 1429, 5683, 4871 },
@@ -147,6 +162,7 @@ pack.categories.creatures = function()
 			},
 			[113] = {
 				names = { esES = "Jabalí colmillopétreo" },
+				levels = { 5, 6 },
 				reaction = "neutral",
 				areas = {
 					{ 1429, 3672, 9037, 3676, 9022, 3686, 9015, 3756, 8992, 3876, 9053, 3886, 9060, 3890, 9075, 3886, 9090, 3876, 9097, 3686, 9059, 3676, 9052 },
@@ -166,6 +182,7 @@ pack.categories.creatures = function()
 			},
 			[114] = {
 				names = { esES = "Vigilante de la cosecha" },
+				levels = { 14, 15 },
 				quests = { 9 },
 				areas = {
 					{ 1436, 3556, 5046, 3560, 5031, 3743, 4868, 3753, 4862, 3834, 4816, 3844, 4822, 4125, 5273, 4129, 5288, 4125, 5303, 3974, 5572, 3964, 5578, 3829, 5573, 3819, 5567, 3560, 5061 },
@@ -177,6 +194,7 @@ pack.categories.creatures = function()
 			},
 			[116] = {
 				names = { esES = "Bandido Defias" },
+				levels = { 8, 9 },
 				reaction = "hostile",
 				points = {
 					{ 1429, 3171, 6640 },
@@ -187,6 +205,7 @@ pack.categories.creatures = function()
 			},
 			[117] = {
 				names = { esES = "Gnoll Zarparrío" },
+				levels = { 11, 12 },
 				areas = {
 					{ 1436, 4305, 1581, 4309, 1566, 4395, 1428, 4558, 1269, 4568, 1263, 4578, 1269, 4694, 1385, 4698, 1400, 4694, 1415, 4623, 1551, 4556, 1631, 4546, 1637, 4322, 1688, 4312, 1682, 4308, 1667 },
 					{ 1436, 5105, 1442, 5109, 1427, 5187, 1353, 5197, 1347, 5292, 1364, 5302, 1370, 5306, 1385, 5317, 1484, 5314, 1562, 5310, 1577, 5288, 1638, 5207, 1785, 5197, 1791, 5187, 1785, 5183, 1770 },
@@ -197,18 +216,21 @@ pack.categories.creatures = function()
 			},
 			[118] = {
 				names = { esES = "Merodeador" },
+				levels = { 10, 10 },
 				points = {
 					{ 1429, 7918, 6268 },
 				},
 			},
 			[123] = {
 				names = { esES = "Bastardo Zarparrío" },
+				levels = { 14, 14 },
 				points = {
 					{ 1436, 3010, 4758 },
 				},
 			},
 			[124] = {
 				names = { esES = "Tosco Zarparrío" },
+				levels = { 15, 15 },
 				points = {
 					{ 1436, 2882, 4987 },
 					{ 1436, 2908, 5024 },
@@ -216,6 +238,7 @@ pack.categories.creatures = function()
 			},
 			[126] = {
 				names = { esES = "Correcostas múrloc" },
+				levels = { 12, 13 },
 				areas = {
 					{ 1436, 4093, 1127, 4097, 1112, 4107, 1106, 4164, 1120, 4330, 1195, 4340, 1201, 4344, 1216, 4340, 1231, 4330, 1237, 4157, 1279, 4147, 1273, 4097, 1142 },
 					{ 1436, 4325, 908, 4329, 893, 4483, 735, 4493, 729, 4554, 746, 4564, 752, 4727, 877, 4731, 892, 4727, 907, 4717, 913, 4491, 977, 4352, 981, 4342, 975, 4338, 960 },
@@ -228,6 +251,7 @@ pack.categories.creatures = function()
 			},
 			[157] = {
 				names = { esES = "Dentosangre" },
+				levels = { 14, 15 },
 				areas = {
 					{ 1436, 4735, 4799, 4739, 4784, 4749, 4778, 4759, 4784, 4763, 4799, 4811, 5079, 4807, 5094, 4797, 5100, 4787, 5094, 4743, 4941, 4739, 4926 },
 				},
@@ -239,6 +263,7 @@ pack.categories.creatures = function()
 			},
 			[171] = {
 				names = { esES = "Guerrero múrloc" },
+				levels = { 15, 16 },
 				points = {
 					{ 1436, 2968, 3421 },
 					{ 1436, 2993, 3129 },
@@ -253,6 +278,7 @@ pack.categories.creatures = function()
 			},
 			[199] = {
 				names = { esES = "Desgarrador joven" },
+				levels = { 10, 11 },
 				areas = {
 					{ 1436, 5023, 1553, 5027, 1538, 5091, 1455, 5101, 1449, 5111, 1455, 5115, 1470, 5100, 1583, 5096, 1598, 5086, 1604, 5076, 1598, 5027, 1568 },
 				},
@@ -266,12 +292,14 @@ pack.categories.creatures = function()
 			},
 			[257] = {
 				names = { esES = "Trabajador kóbold" },
+				levels = { 3, 3 },
 				areas = {
 					{ 1429, 4620, 3221, 4624, 3206, 4634, 3199, 4732, 3214, 4742, 3221, 4826, 3288, 4886, 3358, 4919, 3463, 4923, 3478, 4901, 3625, 4897, 3640, 4887, 3647, 4827, 3636, 4755, 3614, 4745, 3607, 4624, 3236 },
 				},
 			},
 			[285] = {
 				names = { esES = "Múrloc" },
+				levels = { 6, 7 },
 				quests = { 279, 99128 },
 				points = {
 					{ 1429, 5059, 6842 },
@@ -283,6 +311,7 @@ pack.categories.creatures = function()
 			},
 			[299] = {
 				names = { esES = "Lobo joven" },
+				levels = { 1, 1 },
 				reaction = "neutral",
 				areas = {
 					{ 1429, 4551, 4430, 4606, 3866, 4610, 3851, 4696, 3773, 4706, 3766, 4820, 3727, 4926, 3718, 4936, 3725, 4940, 3740, 4936, 3755, 4632, 4521, 4622, 4528, 4612, 4521, 4555, 4445 },
@@ -295,6 +324,7 @@ pack.categories.creatures = function()
 			},
 			[327] = {
 				names = { esES = "Dentdoro" },
+				levels = { 8, 8 },
 				reaction = "hostile",
 				points = {
 					{ 1429, 4147, 7815 },
@@ -302,6 +332,7 @@ pack.categories.creatures = function()
 			},
 			[442] = {
 				names = { esES = "Tarántula" },
+				levels = { 16, 16 },
 				reaction = "hostile",
 				points = {
 					{ 1433, 1337, 6719 },
@@ -309,12 +340,14 @@ pack.categories.creatures = function()
 			},
 			[448] = {
 				names = { esES = "Hogger" },
+				levels = { 11, 11 },
 				points = {
 					{ 1429, 2723, 8626 },
 				},
 			},
 			[454] = {
 				names = { esES = "Dentosangre joven" },
+				levels = { 12, 13 },
 				areas = {
 					{ 1436, 4355, 3265, 4359, 3250, 4459, 2999, 4469, 2993, 4479, 2999, 4518, 3137, 4522, 3152, 4518, 3167, 4379, 3280, 4369, 3286, 4359, 3280 },
 					{ 1436, 4660, 4129, 4664, 4114, 4674, 4108, 4812, 4110, 4822, 4116, 4826, 4131, 4850, 4300, 4846, 4315, 4836, 4321, 4826, 4315, 4664, 4144 },
@@ -332,6 +365,7 @@ pack.categories.creatures = function()
 			},
 			[456] = {
 				names = { esES = "Oráculo menor múrloc" },
+				levels = { 13, 14 },
 				areas = {
 					{ 1436, 3541, 1830, 3545, 1815, 3574, 1708, 3846, 1296, 3856, 1290, 3866, 1296, 3900, 1328, 3904, 1343, 3904, 1549, 3897, 1594, 3893, 1609, 3717, 1741, 3565, 1845, 3555, 1851, 3545, 1845 },
 					{ 1436, 4120, 967, 4124, 952, 4134, 946, 4144, 952, 4328, 1192, 4352, 1252, 4356, 1267, 4352, 1282, 4342, 1288, 4200, 1281, 4190, 1275, 4143, 1155, 4139, 1140 },
@@ -343,6 +377,7 @@ pack.categories.creatures = function()
 			},
 			[458] = {
 				names = { esES = "Cazador múrloc" },
+				levels = { 16, 16 },
 				points = {
 					{ 1436, 2942, 3341 },
 					{ 1436, 3028, 2813 },
@@ -350,6 +385,7 @@ pack.categories.creatures = function()
 			},
 			[471] = {
 				names = { esES = "Madre Colmillo" },
+				levels = { 7, 7 },
 				reaction = "hostile",
 				points = {
 					{ 1429, 6132, 4731 },
@@ -357,12 +393,14 @@ pack.categories.creatures = function()
 			},
 			[473] = {
 				names = { esES = "Morgan el Coleccionista" },
+				levels = { 10, 10 },
 				points = {
 					{ 1429, 7109, 8065 },
 				},
 			},
 			[474] = {
 				names = { esES = "Zahorí bribón Defias" },
+				levels = { 9, 10 },
 				quests = { 91724 },
 				areas = {
 					{ 1429, 7232, 5509, 7236, 5494, 7281, 5449, 7748, 5110, 7758, 5103, 7768, 5110, 7772, 5125, 7768, 5140, 7718, 5303, 7585, 5635, 7575, 5642, 7251, 5694, 7241, 5687, 7237, 5672 },
@@ -374,6 +412,7 @@ pack.categories.creatures = function()
 			},
 			[475] = {
 				names = { esES = "Tunelador kóbold" },
+				levels = { 5, 6 },
 				reaction = "hostile",
 				areas = {
 					{ 1429, 3953, 8284, 3963, 8238, 3967, 8223, 4068, 7910, 4078, 7903, 4129, 7905, 4139, 7912, 4194, 7969, 4198, 7984, 4194, 7999, 4043, 8261, 4033, 8268, 3967, 8306, 3957, 8299 },
@@ -385,6 +424,7 @@ pack.categories.creatures = function()
 			},
 			[476] = {
 				names = { esES = "Geomántico kóbold" },
+				levels = { 7, 8 },
 				quests = { 91723 },
 				areas = {
 					{ 1429, 6436, 5555, 6440, 5540, 6450, 5533, 6460, 5540, 6503, 5585, 6507, 5600, 6495, 5760, 6491, 5775, 6479, 5817, 6469, 5824, 6459, 5817, 6455, 5802 },
@@ -395,6 +435,7 @@ pack.categories.creatures = function()
 			},
 			[478] = {
 				names = { esES = "Avanzado Zarparrío" },
+				levels = { 9, 10 },
 				areas = {
 					{ 1429, 2443, 9385, 2447, 9332, 2451, 9317, 2461, 9310, 2515, 9284, 2525, 9291, 2529, 9306, 2525, 9321, 2467, 9400, 2457, 9407, 2447, 9400 },
 					{ 1429, 2478, 8913, 2482, 8898, 2604, 8612, 2614, 8605, 2747, 8627, 2822, 8644, 2832, 8651, 2836, 8666, 2859, 8759, 2852, 8802, 2848, 8817, 2838, 8824, 2498, 9016, 2488, 9009, 2484, 8994 },
@@ -409,6 +450,7 @@ pack.categories.creatures = function()
 			},
 			[480] = {
 				names = { esES = "Gólem oxidado de la cosecha" },
+				levels = { 9, 10 },
 				points = {
 					{ 1436, 5377, 2471 },
 					{ 1436, 5775, 1888 },
@@ -417,12 +459,14 @@ pack.categories.creatures = function()
 			},
 			[481] = {
 				names = { esES = "Asaltante de caminos Defias" },
+				levels = { 10, 10 },
 				points = {
 					{ 1436, 5709, 1868 },
 				},
 			},
 			[500] = {
 				names = { esES = "Explorador Zarparrío" },
+				levels = { 12, 13 },
 				areas = {
 					{ 1436, 4340, 1537, 4344, 1522, 4395, 1428, 4405, 1422, 4415, 1428, 4574, 1693, 4578, 1708, 4574, 1723, 4564, 1729, 4554, 1723, 4344, 1552 },
 					{ 1436, 4996, 1475, 5000, 1460, 5010, 1454, 5265, 1325, 5275, 1331, 5313, 1469, 5317, 1484, 5313, 1499, 5303, 1505, 5092, 1594, 5082, 1588, 5000, 1490 },
@@ -430,12 +474,14 @@ pack.categories.creatures = function()
 			},
 			[501] = {
 				names = { esES = "Herborista Zarparrío" },
+				levels = { 14, 14 },
 				points = {
 					{ 1436, 3054, 4703 },
 				},
 			},
 			[504] = {
 				names = { esES = "Trampera Defias" },
+				levels = { 12, 13 },
 				quests = { 12 },
 				areas = {
 					{ 1436, 4446, 2460, 4452, 2020, 4456, 2005, 4515, 1833, 4525, 1827, 4535, 1833, 4539, 1848, 4559, 2178, 4555, 2193, 4470, 2475, 4460, 2481, 4450, 2475 },
@@ -451,6 +497,7 @@ pack.categories.creatures = function()
 			},
 			[513] = {
 				names = { esES = "Redista múrloc" },
+				levels = { 14, 15 },
 				areas = {
 					{ 1436, 3641, 1621, 3645, 1606, 3748, 1507, 3843, 1429, 3853, 1423, 3886, 1426, 3953, 1456, 3963, 1462, 3967, 1477, 3963, 1492, 3914, 1639, 3904, 1645, 3762, 1702, 3709, 1713, 3699, 1707, 3645, 1636 },
 				},
@@ -465,6 +512,7 @@ pack.categories.creatures = function()
 			},
 			[515] = {
 				names = { esES = "Asaltante múrloc" },
+				levels = { 11, 12 },
 				points = {
 					{ 1436, 4470, 957 },
 					{ 1436, 4689, 927 },
@@ -475,6 +523,7 @@ pack.categories.creatures = function()
 			},
 			[524] = {
 				names = { esES = "Jabalí Ocultorroca" },
+				levels = { 7, 8 },
 				reaction = "neutral",
 				points = {
 					{ 1429, 4298, 7684 },
@@ -484,6 +533,7 @@ pack.categories.creatures = function()
 			},
 			[525] = {
 				names = { esES = "Lobo sarnoso" },
+				levels = { 5, 6 },
 				reaction = "hostile",
 				points = {
 					{ 1429, 2407, 7695 },
@@ -498,6 +548,7 @@ pack.categories.creatures = function()
 			},
 			[547] = {
 				names = { esES = "Gran dentosangre" },
+				levels = { 16, 16 },
 				reaction = "neutral",
 				points = {
 					{ 1433, 2628, 6787 },
@@ -505,12 +556,14 @@ pack.categories.creatures = function()
 			},
 			[550] = {
 				names = { esES = "Mensajero Defias" },
+				levels = { 14, 14 },
 				points = {
 					{ 1436, 3537, 4335 },
 				},
 			},
 			[589] = {
 				names = { esES = "Saqueador Defias" },
+				levels = { 14, 15 },
 				quests = { 13 },
 				areas = {
 					{ 1436, 2958, 4645, 2962, 4630, 2989, 4554, 3092, 4320, 3102, 4314, 3151, 4285, 3161, 4291, 3165, 4306, 3173, 4407, 3176, 4453, 3172, 4468, 3053, 4809, 3043, 4815, 3033, 4809, 2980, 4752, 2976, 4737 },
@@ -523,6 +576,7 @@ pack.categories.creatures = function()
 			},
 			[590] = {
 				names = { esES = "Despojadora Defias" },
+				levels = { 13, 14 },
 				quests = { 13 },
 				areas = {
 					{ 1436, 2935, 5054, 2958, 4645, 2962, 4630, 3022, 4537, 3032, 4531, 3115, 4495, 3190, 4507, 3200, 4513, 3204, 4528, 3200, 4543, 3070, 4920, 2959, 5069, 2949, 5075, 2939, 5069 },
@@ -537,12 +591,14 @@ pack.categories.creatures = function()
 			},
 			[732] = {
 				names = { esES = "Rondador múrloc" },
+				levels = { 9, 10 },
 				areas = {
 					{ 1429, 7679, 5893, 7683, 5878, 7796, 5646, 7949, 5344, 7959, 5337, 7969, 5344, 8014, 5416, 8018, 5431, 8011, 5677, 8007, 5692, 7977, 5748, 7851, 5951, 7841, 5958, 7693, 5915, 7683, 5908 },
 				},
 			},
 			[735] = {
 				names = { esES = "Correcorrientes múrloc" },
+				levels = { 6, 7 },
 				reaction = "hostile",
 				quests = { 99128 },
 				areas = {
@@ -554,6 +610,7 @@ pack.categories.creatures = function()
 			},
 			[822] = {
 				names = { esES = "Oso del bosque joven" },
+				levels = { 8, 9 },
 				reaction = "hostile",
 				areas = {
 					{ 1429, 4317, 8088, 4338, 7925, 4342, 7910, 4352, 7903, 4424, 7887, 4434, 7894, 4438, 7909, 4434, 7924, 4419, 7971, 4341, 8103, 4331, 8110, 4321, 8103 },
@@ -567,6 +624,7 @@ pack.categories.creatures = function()
 			},
 			[824] = {
 				names = { esES = "Cavador Defias" },
+				levels = { 15, 15 },
 				points = {
 					{ 1415, 4114, 7917 },
 					{ 1415, 4122, 7920 },
@@ -574,6 +632,7 @@ pack.categories.creatures = function()
 			},
 			[833] = {
 				names = { esES = "Coyote líder" },
+				levels = { 11, 12 },
 				points = {
 					{ 1436, 3103, 3680 },
 					{ 1436, 3214, 3118 },
@@ -583,6 +642,7 @@ pack.categories.creatures = function()
 			},
 			[834] = {
 				names = { esES = "Coyote" },
+				levels = { 10, 11 },
 				points = {
 					{ 1436, 3378, 4297 },
 					{ 1436, 5557, 3019 },
@@ -591,18 +651,21 @@ pack.categories.creatures = function()
 			},
 			[880] = {
 				names = { esES = "Erlan Yermestia" },
+				levels = { 8, 8 },
 				points = {
 					{ 1429, 7109, 8065 },
 				},
 			},
 			[881] = {
 				names = { esES = "Surena Caledon" },
+				levels = { 9, 9 },
 				points = {
 					{ 1429, 7109, 8065 },
 				},
 			},
 			[1109] = {
 				names = { esES = "Desgarrador" },
+				levels = { 13, 14 },
 				points = {
 					{ 1436, 4057, 3821 },
 					{ 1436, 4326, 4623 },
@@ -616,6 +679,7 @@ pack.categories.creatures = function()
 			},
 			[1165] = {
 				names = { esES = "Geomántico Rompecantos" },
+				levels = { 17, 18 },
 				areas = {
 					{ 1432, 6658, 6291, 6663, 6272, 6968, 5906, 6981, 5898, 6994, 5906, 7041, 5962, 7046, 5981, 7056, 6137, 7024, 6297, 7019, 6316, 7006, 6324, 6927, 6338, 6821, 6350, 6676, 6318, 6663, 6310 },
 				},
@@ -626,12 +690,14 @@ pack.categories.creatures = function()
 			},
 			[1167] = {
 				names = { esES = "Cavador Rompecantos" },
+				levels = { 18, 19 },
 				areas = {
 					{ 1432, 6649, 6321, 6654, 6302, 6667, 6294, 7033, 6119, 7046, 6127, 7051, 6146, 7061, 6299, 7056, 6318, 7043, 6326, 6761, 6348, 6667, 6348, 6654, 6340 },
 				},
 			},
 			[1184] = {
 				names = { esES = "Rondador del risco" },
+				levels = { 14, 14 },
 				points = {
 					{ 1432, 6334, 6438 },
 					{ 1432, 6416, 6483 },
@@ -639,6 +705,7 @@ pack.categories.creatures = function()
 			},
 			[1186] = {
 				names = { esES = "Oso negro viejo" },
+				levels = { 11, 12 },
 				points = {
 					{ 1432, 3402, 3560 },
 					{ 1432, 4026, 5108 },
@@ -646,18 +713,21 @@ pack.categories.creatures = function()
 			},
 			[1188] = {
 				names = { esES = "Oso negro grizul" },
+				levels = { 13, 14 },
 				areas = {
 					{ 1432, 4221, 5950, 4226, 5931, 4239, 5923, 4252, 5931, 4347, 6136, 4352, 6155, 4362, 6230, 4357, 6249, 4344, 6257, 4331, 6249, 4226, 5969 },
 				},
 			},
 			[1190] = {
 				names = { esES = "Jabalí montés" },
+				levels = { 11, 11 },
 				points = {
 					{ 1432, 3727, 3660 },
 				},
 			},
 			[1191] = {
 				names = { esES = "Jabalí montés sarnoso" },
+				levels = { 14, 15 },
 				points = {
 					{ 1432, 6073, 6273 },
 					{ 1432, 6164, 5892 },
@@ -668,6 +738,7 @@ pack.categories.creatures = function()
 			},
 			[1195] = {
 				names = { esES = "Rondador del bosque" },
+				levels = { 10, 11 },
 				points = {
 					{ 1432, 3131, 5049 },
 					{ 1432, 3378, 3600 },
@@ -676,12 +747,14 @@ pack.categories.creatures = function()
 			},
 			[1222] = {
 				names = { esES = "Zapador Hierro Negro" },
+				levels = { 17, 17 },
 				points = {
 					{ 1432, 5536, 1290 },
 				},
 			},
 			[1236] = {
 				names = { esES = "Cavador kóbold" },
+				levels = { 12, 13 },
 				quests = { 92745 },
 				areas = {
 					{ 1436, 4460, 2032, 4464, 2017, 4515, 1833, 4525, 1827, 4535, 1833, 4539, 1848, 4508, 2227, 4504, 2242, 4494, 2248, 4484, 2242, 4480, 2227 },
@@ -689,12 +762,14 @@ pack.categories.creatures = function()
 			},
 			[1393] = {
 				names = { esES = "Trogg rabioso" },
+				levels = { 20, 20 },
 				points = {
 					{ 1432, 6863, 6315 },
 				},
 			},
 			[1426] = {
 				names = { esES = "Minero Zarparrío" },
+				levels = { 14, 15 },
 				quests = { 92745 },
 				areas = {
 					{ 1436, 2867, 4931, 2871, 4916, 2960, 4607, 2983, 4576, 2993, 4570, 3076, 4585, 3086, 4591, 3090, 4606, 3077, 4859, 3073, 4874, 3010, 5000, 2956, 5035, 2946, 5041, 2908, 5045, 2898, 5039, 2871, 4946 },
@@ -702,6 +777,7 @@ pack.categories.creatures = function()
 			},
 			[1922] = {
 				names = { esES = "Lobo gris del bosque" },
+				levels = { 7, 8 },
 				areas = {
 					{ 1429, 7350, 6544, 7354, 6529, 7364, 6522, 7441, 6520, 7451, 6527, 7455, 6542, 7453, 6709, 7449, 6724, 7439, 6731, 7429, 6724, 7354, 6559 },
 				},
@@ -716,6 +792,7 @@ pack.categories.creatures = function()
 			},
 			[2103] = {
 				names = { esES = "Explorador Faucedraco" },
+				levels = { 19, 19 },
 				quests = { 455 },
 				points = {
 					{ 1437, 5005, 8182 },
@@ -724,6 +801,7 @@ pack.categories.creatures = function()
 			},
 			[6250] = {
 				names = { esES = "Reptador" },
+				levels = { 11, 12 },
 				areas = {
 					{ 1436, 3014, 2813, 3018, 2798, 3028, 2792, 3131, 2743, 3141, 2749, 3145, 2764, 3141, 2779, 3050, 2876, 3040, 2882, 3030, 2876, 3026, 2861 },
 				},
@@ -733,6 +811,7 @@ pack.categories.creatures = function()
 			},
 			[248362] = {
 				names = { esES = "Buscabrillantes Narf" },
+				levels = { 3, 3 },
 				points = {
 					{ 1429, 4903, 2848 },
 					{ 1429, 4910, 2786 },
@@ -740,6 +819,7 @@ pack.categories.creatures = function()
 			},
 			[248463] = {
 				names = { esES = "Estruendor" },
+				levels = { 6, 7 },
 				reaction = "hostile",
 				points = {
 					{ 1429, 4156, 8003 },
@@ -749,6 +829,7 @@ pack.categories.creatures = function()
 			},
 			[248464] = {
 				names = { esES = "Nimsy" },
+				levels = { 6, 6 },
 				reaction = "hostile",
 				points = {
 					{ 1429, 4156, 8003 },
@@ -756,6 +837,7 @@ pack.categories.creatures = function()
 			},
 			[248474] = {
 				names = { esES = "Geoescultora Yip" },
+				levels = { 7, 7 },
 				reaction = "hostile",
 				points = {
 					{ 1429, 6064, 4965 },

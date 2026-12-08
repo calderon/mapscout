@@ -203,6 +203,18 @@ def _all_rows(folder):
     return list(read(folder).values()) + list(read_sightings(folder).values())
 
 
+def levels(folder):
+    """{npc: [lowest, highest]}: the levels its kills and sightings recorded
+    (#383); creatures with none are left out."""
+    out = {}
+    for row in _all_rows(folder):
+        if row.get("level"):
+            level = int(row["level"])
+            low, high = out.get(int(row["npc"]), [level, level])
+            out[int(row["npc"])] = [min(low, level), max(high, level)]
+    return out
+
+
 def ranks(folder):
     """{npc: rank}: what most of its sightings say (a tie: the highest of
     RANKS); creatures never seen as rares are left out."""
@@ -309,7 +321,7 @@ def fixed_names(creature_names, typos):
     return names, also
 
 
-def pack(area_rows, creature_names, also=None, reaction=None, rank=None):
+def pack(area_rows, creature_names, also=None, reaction=None, rank=None, level=None):
     """{npc: {"names", "also", "rank", "reaction", "quests", "areas",
     "points"}} for the pack, from the rows of creature_areas.csv; creatures
     with no name are left out. also: {npc: [other spellings that find it]};
@@ -322,6 +334,7 @@ def pack(area_rows, creature_names, also=None, reaction=None, rank=None):
             continue
         creature = out.setdefault(npc, {"names": creature_names[npc], "also": sorted((also or {}).get(npc, [])),
                                         "reaction": (reaction or {}).get(npc), "rank": (rank or {}).get(npc),
+                                        "levels": (level or {}).get(npc),
                                         "quests": set(), "areas": [], "points": []})
         creature["quests"].update(_objective_key(q)[0] for q in _quests(row["quests"]))
         coords = []
@@ -352,6 +365,7 @@ def write_pack(path, version, date, creatures):
     out.append("\t\t-- [npcID] = { names = { [locale] = name }, also = { the game's misspelt names, searchable },")
     out.append("\t\t--   reaction = \"hostile\" or \"neutral\" (none: not known),")
     out.append("\t\t--   rank = \"rare\", \"rareelite\" or \"worldboss\" (none: an ordinary one),")
+    out.append("\t\t--   levels = { lowest, highest } recorded,")
     out.append("\t\t--   quests = { questID, ... },")
     out.append("\t\t--   areas = { { uiMapID, x1, y1, x2, y2, ... } } (outlines), points = { { uiMapID, x, y } } }")
     out.append("\t\t-- x, y 0-10000 on the map")
@@ -363,6 +377,8 @@ def write_pack(path, version, date, creatures):
             "%s = %s" % (locale, lua.string(name)) for locale, name in sorted(creature["names"].items())))
         if creature.get("also"):
             out.append("\t\t\t\talso = { %s }," % ", ".join(lua.string(n) for n in creature["also"]))
+        if creature.get("levels"):
+            out.append("\t\t\t\tlevels = %s," % lua.row(creature["levels"]))
         if creature.get("rank"):
             out.append("\t\t\t\trank = %s," % lua.string(creature["rank"]))
         if creature.get("reaction"):

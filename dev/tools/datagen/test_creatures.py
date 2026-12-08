@@ -83,7 +83,7 @@ class Creatures(unittest.TestCase):
         found = creatures.pack(rows, {116: {"esES": "Bandido Defias"}})
         self.assertEqual([116], list(found))  # no name: left out
         self.assertEqual({"names": {"esES": "Bandido Defias"}, "also": [], "reaction": None, "rank": None,
-                          "quests": [7, 83],
+                          "levels": None, "quests": [7, 83],
                           "areas": [[1429, 5000, 5000, 5200, 5000, 5200, 5300]], "points": [[1429, 9000, 9000]]},
                          found[116])
 
@@ -152,6 +152,10 @@ class Creatures(unittest.TestCase):
                    dict(kill(79, 0.9, 0.9), rank="rareelite"),
                    dict(kill(81, 0.1, 0.1), rank="rare"), dict(kill(81, 0.5, 0.5), rank="worldboss"))
         self.assertEqual({79: "rare", 81: "worldboss"}, creatures.ranks(self.folder))
+
+    def test_levels_are_the_lowest_and_highest_recorded(self):
+        self.save(kill(116, 0.1, 0.1, level=8), kill(116, 0.3, 0.3, level=10), kill(118, 0.1, 0.1, level=None))
+        self.assertEqual({116: [8, 10]}, creatures.levels(self.folder))
 
     def test_write_pack(self):
         path = os.path.join(self.folder, "Creatures.lua")
