@@ -1,0 +1,91 @@
+name: Announce
+
+# Posts "MapScout vX.Y.Z is out → <CurseForge page>" on Bluesky.
+# - Called by the release workflow after the Package workflow has published the release.
+# - Can be run by hand from the Actions tab to retry a tag. By hand it only prints the
+#   post unless "dry_run" is unticked.
+# Needs the BLUESKY_HANDLE (with or without @) and BLUESKY_APP_PASSWORD (an app
+# password, not the account one) secrets.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      BLUESKY_HANDLE:
+        required: true
+      BLUESKY_APP_PASSWORD:
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to announce (e.g. v1.0.0)"
+        required: true
+        type: string
+      dry_run:
+        description: "Only print the post, don't publish it"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  bluesky:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+      ADDON: MapScout
+      URL: https://www.curseforge.com/wow/addons/mapscout
+      # Only a manual run can be a dry run; from the release workflow it always posts
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+      BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+    steps:
+      - name: Post on Bluesky
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Not a release tag: $TAG" >&2
+            exit 1
+          fi
+
+          prefix="$ADDON $TAG is out → "
+          text="$prefix$URL"
+          # Bluesky doesn't turn URLs into links by itself: a "facet" marks the link,
+          # with its position in UTF-8 bytes (the arrow takes 3)
+          start=$(printf '%s' "$prefix" | wc -c)
+          end=$(printf '%s' "$text" | wc -c)
+
+          record=$(jq -n --arg text "$text" --arg url "$URL" \
+            --argjson start "$start" --argjson end "$end" \
+            --arg now "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" '{
+              "$type": "app.bsky.feed.post",
+              text: $text,
+              createdAt: $now,
+              langs: ["en"],
+              facets: [{
+                index: {byteStart: $start, byteEnd: $end},
+                features: [{"$type": "app.bsky.richtext.facet#link", uri: $url}]
+              }]
+            }')
+          echo "$record"
+
+          if [[ "$DRY_RUN" == "true" ]]; then
+            echo "Dry run: not posted."
+            exit 0
+          fi
+
+          session=$(jq -n --arg id "${BLUESKY_HANDLE#@}" --arg pw "$BLUESKY_APP_PASSWORD" \
+            '{identifier: $id, password: $pw}' |
+            curl -fsS https://bsky.social/xrpc/com.atproto.server.createSession \
+              -H 'Content-Type: application/json' --data @-)
+          jwt=$(jq -r .accessJwt <<<"$session")
+          did=$(jq -r .did <<<"$session")
+          echo "::add-mask::$jwt"
+
+          jq -n --arg repo "$did" --argjson record "$record" \
+            '{repo: $repo, collection: "app.bsky.feed.post", record: $record}' |
+            curl -fsS https://bsky.social/xrpc/com.atproto.repo.createRecord \
+              -H 'Content-Type: application/json' -H "Authorization: Bearer $jwt" --data @-

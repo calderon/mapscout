@@ -37,3 +37,13 @@ jobs:
       tag: ${{ needs.release-please.outputs.tag_name }}
     secrets:
       CF_API_KEY: ${{ secrets.CF_API_KEY }}
+
+  # Only once the release is packaged and published
+  announce:
+    needs: [release-please, package]
+    uses: ./.github/workflows/announce.yml
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}
+    secrets:
+      BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+      BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
