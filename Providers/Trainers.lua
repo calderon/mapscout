@@ -21,6 +21,7 @@ local Trainers = {}
 ns.Trainers = Trainers
 
 -- The toggles, in the order of the options: { id, word key }
+Trainers.WHO_NEAR = 0.015 -- map units: an NPC this close to one of our places teaches there
 Trainers.CATEGORIES = {
 	{ id = "class", words = "TRAINER_CLASS" },
 	{ id = "otherclass", words = "TRAINER_OTHERCLASS" },
@@ -91,6 +92,9 @@ function Trainers.Entries(data)
 				entries[#entries + 1] = {
 					id = ("%s:%s:%d:%d"):format(kind, what, mapID, i),
 					name = L[nameKey(kind, what)],
+					byService = true, -- named after its NPCs when others know them (#392)
+					trainerKind = kind,
+					trainerWhat = what,
 					subtitle = place or (map and map.name) or nil,
 					category = category,
 					keywords = keywords,
@@ -142,27 +146,41 @@ end
 local provider
 local own -- our pack's entries, while on
 local extra = {} -- source -> its entries (Trainers.SetExtra)
+local who = {} -- source -> who trains what where (Trainers.SetNames)
 
 local function push()
 	if not (provider and provider:IsEnabled()) then
 		return
 	end
-	local list = {}
-	for _, entry in ipairs(own or {}) do
-		list[#list + 1] = entry
+	-- our places named after their NPCs (#392), then one per NPC and place
+	local lists = {}
+	for _, source in ipairs({ "learned", "questiedb" }) do
+		lists[#lists + 1] = who[source]
 	end
-	for _, entries in pairs(extra) do
-		for _, entry in ipairs(entries) do
-			list[#list + 1] = entry
-		end
-	end
-	provider:SetEntries(list, { frozen = true })
+	local joined = ns.JoinSources(own, extra, 0)
+	provider:SetEntries(ns.DropNear(Trainers.Expand(joined, lists, Trainers.WHO_NEAR), Trainers.WHO_NEAR),
+		{ frozen = true })
 end
 
 -- Entries from another source of ours (nil drops them), shown with the pack's
 function Trainers.SetExtra(source, entries)
 	extra[source] = entries
 	push()
+end
+
+-- Who trains what where, from another source ({ { kind, what, mapID, x, y,
+-- name }, ... }, or nil to drop it): our places are named after them (#392)
+function Trainers.SetNames(source, list)
+	who[source] = list
+	push()
+end
+
+-- One entry per NPC who teaches the same (kind and class or profession) near
+-- one of our places. Pure.
+function Trainers.Expand(entries, lists, near)
+	return ns.ExpandByNPC(entries, lists, near, function(entry, npc)
+		return npc.kind == entry.trainerKind and tostring(npc.what):lower() == tostring(entry.trainerWhat):lower()
+	end)
 end
 
 local aliases = ns.Words("TRAINER")
