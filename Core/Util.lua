@@ -283,6 +283,55 @@ function ns.DropNear(list, near, keep)
 	return out
 end
 
+-- Results named after a service ("Bank", "Mage trainer") turned into one per
+-- NPC of other sources' lists ({ { mapID, x, y, name, ... }, ... }) who gives
+-- that service near them (same(entry, npc)), named after the NPC, the service
+-- and place in the subtitle (#392). An entry with none, or not byService, as
+-- it is. Pure.
+function ns.ExpandByNPC(entries, lists, near, same)
+	local limit = near * near
+	local out = {}
+	for _, entry in ipairs(entries) do
+		local named, seen = {}, {}
+		if entry.byService then
+			for _, list in ipairs(lists) do
+				for _, npc in ipairs(list) do
+					if npc.mapID == entry.mapID and npc.name and not seen[npc.name] and same(entry, npc) then
+						local dx, dy = npc.x - entry.x, npc.y - entry.y
+						if dx * dx + dy * dy <= limit then
+							seen[npc.name] = true
+							named[#named + 1] = npc.name
+						end
+					end
+				end
+			end
+		end
+		if #named == 0 then
+			out[#out + 1] = entry
+		else
+			table.sort(named)
+			for _, name in ipairs(named) do
+				local copy = {}
+				for key, value in pairs(entry) do
+					copy[key] = value
+				end
+				copy.id = tostring(entry.id) .. ":" .. name
+				copy.name = name
+				copy.subtitle = entry.subtitle and (entry.name .. " · " .. entry.subtitle) or entry.name
+				copy.byService = nil
+				local keywords = {}
+				for i, word in ipairs(entry.keywords or {}) do
+					keywords[i] = word
+				end
+				keywords[#keywords + 1] = entry.name:lower() -- "banco" still finds it by its service
+				copy.keywords = keywords
+				out[#out + 1] = copy
+			end
+		end
+	end
+	return out
+end
+
 -- Is this map the other one, or inside it (a city in its zone, a zone in its continent)?
 function ns.IsMapInside(mapID, outerID)
 	if not (mapID and outerID) then

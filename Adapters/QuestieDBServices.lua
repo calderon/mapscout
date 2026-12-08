@@ -118,6 +118,26 @@ function Services.TrainerCategory(title, ownClass)
 	return nil
 end
 
+-- What a trainer teaches, by its title: its Trainers kind ("class",
+-- "profession", "riding", "weapon") and what ("MAGE", "alchemy", ""), as our
+-- pack has them; nil when the title doesn't say
+function Services.TrainerWhat(title)
+	local text = " " .. ns.Normalize(title or "") .. " "
+	for _, kind in ipairs(Services.TRAINER_KINDS) do
+		for _, key in ipairs(kind[2]) do
+			if names(text, key) then
+				return kind[1], kind[1] == "profession" and key:sub(9):lower() or ""
+			end
+		end
+	end
+	for _, class in ipairs(Services.CLASSES) do
+		if names(text, "TRAINER_" .. class) then
+			return "class", class
+		end
+	end
+	return nil
+end
+
 local function has(flags, mask)
 	return mask > 0 and band and band(flags, mask) ~= 0
 end
@@ -152,8 +172,13 @@ function Services.EntryFor(npcID, who)
 	if not mapID then
 		return nil
 	end
-	local named = main.id ~= "trainer" and { category = main.id, mapID = mapID, x = x, y = y,
-		name = DB.Npc.name(npcID) } or nil
+	local named = { category = main.id, mapID = mapID, x = x, y = y, name = DB.Npc.name(npcID) }
+	if main.id == "trainer" then
+		named.kind, named.what = Services.TrainerWhat(DB.Npc.subName(npcID))
+		if not named.kind then
+			named = nil -- its title doesn't say what it teaches
+		end
+	end
 	if who.covered and who.covered(mapID, main.id) then
 		return nil, named -- MapScout's own data has this service here: only its name
 	end
@@ -246,7 +271,7 @@ step = function(build)
 			build.entries[#build.entries + 1] = entry
 		end
 		if named and named.name then
-			build.names[#build.names + 1] = named
+			table.insert(named.kind and build.trainerNames or build.names, named)
 		end
 		i = i + 1
 		if debugprofilestop() - started > budget then
@@ -267,6 +292,9 @@ step = function(build)
 	share(built)
 	if ns.Services and ns.Services.SetNames then
 		ns.Services.SetNames("questiedb", build.names)
+	end
+	if ns.Trainers and ns.Trainers.SetNames then
+		ns.Trainers.SetNames("questiedb", build.trainerNames)
 	end
 end
 
@@ -300,7 +328,7 @@ function Services.Build()
 	local _, class = UnitClass("player")
 	who.class = class
 	local build = {
-		ids = DB.Npc.GetAllIds() or {}, index = 1, entries = {}, names = {}, who = who, start = debugprofilestop(),
+		ids = DB.Npc.GetAllIds() or {}, index = 1, entries = {}, names = {}, trainerNames = {}, who = who, start = debugprofilestop(),
 	}
 	building = build
 	C_Timer.After(0, function()
@@ -320,6 +348,9 @@ local function rebuild()
 		share(nil)
 		if ns.Services and ns.Services.SetNames then
 			ns.Services.SetNames("questiedb", nil)
+		end
+		if ns.Trainers and ns.Trainers.SetNames then
+			ns.Trainers.SetNames("questiedb", nil)
 		end
 	end
 end

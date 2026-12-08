@@ -146,47 +146,9 @@ local who = {} -- source -> { { category, mapID, x, y, name }, ... } (Services.S
 -- entry's service near it (#392); an entry with none, or not named after its
 -- service, as it is. Pure.
 function Services.Expand(entries, lists, near)
-	local limit = near * near
-	local out = {}
-	for _, entry in ipairs(entries) do
-		local named, seen = {}, {}
-		if entry.byService then
-			for _, list in ipairs(lists) do
-				for _, npc in ipairs(list) do
-					if npc.category == entry.category and npc.mapID == entry.mapID and npc.name and not seen[npc.name] then
-						local dx, dy = npc.x - entry.x, npc.y - entry.y
-						if dx * dx + dy * dy <= limit then
-							seen[npc.name] = true
-							named[#named + 1] = npc.name
-						end
-					end
-				end
-			end
-		end
-		if #named == 0 then
-			out[#out + 1] = entry
-		else
-			table.sort(named)
-			for _, name in ipairs(named) do
-				local copy = {}
-				for key, value in pairs(entry) do
-					copy[key] = value
-				end
-				copy.id = tostring(entry.id) .. ":" .. name
-				copy.name = name
-				copy.subtitle = entry.subtitle and (entry.name .. " · " .. entry.subtitle) or entry.name
-				copy.byService = nil
-				local keywords = {}
-				for i, word in ipairs(entry.keywords or {}) do
-					keywords[i] = word
-				end
-				keywords[#keywords + 1] = entry.name:lower() -- "banco" still finds it by its service
-				copy.keywords = keywords
-				out[#out + 1] = copy
-			end
-		end
-	end
-	return out
+	return ns.ExpandByNPC(entries, lists, near, function(entry, npc)
+		return npc.category == entry.category
+	end)
 end
 
 local function push()

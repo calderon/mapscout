@@ -84,6 +84,19 @@ describe("Providers/Trainers.lua", function()
 		return found
 	end
 
+	it("names a place of ours after the trainers who teach the same there (#392)", function()
+		start()
+		local mage = { id = "class:MAGE:1453:1", name = "Instructor de magos", subtitle = "Ventormenta", category = "class",
+			mapID = 1453, x = 0.5, y = 0.5, keywords = {}, byService = true, trainerKind = "class", trainerWhat = "MAGE" }
+		local out = ns.Trainers.Expand({ mage }, { {
+			{ kind = "class", what = "MAGE", mapID = 1453, x = 0.505, y = 0.5, name = "Jennea" },
+			{ kind = "class", what = "PRIEST", mapID = 1453, x = 0.5, y = 0.5, name = "Sacerdote" }, -- teaches another class
+			{ kind = "profession", what = "alchemy", mapID = 1453, x = 0.5, y = 0.5, name = "Alquimista" },
+		} }, 0.015)
+		assert.are.equal(1, #out)
+		assert.are.same({ "Jennea", "Instructor de magos · Ventormenta" }, { out[1].name, out[1].subtitle })
+	end)
+
 	it("names each result after what it teaches, with the place the game gave it", function()
 		start()
 		assert.are.equal(1, loads)

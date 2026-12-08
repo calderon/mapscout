@@ -98,8 +98,8 @@ describe("Providers/Services.lua", function()
 				{ category = "bank", mapID = 1453, x = 0.5, y = 0.5, name = "Olivia" } }, -- the same NPC again
 		}, 0.015)
 		local names = {}
-		for i, entry in ipairs(out) do
-			names[i] = entry.name .. " | " .. tostring(entry.subtitle)
+		for i, result in ipairs(out) do
+			names[i] = result.name .. " | " .. tostring(result.subtitle)
 		end
 		assert.are.same({ "Barnum | Banco · Ventormenta", "Olivia | Banco · Ventormenta", "Buzón | nil" }, names)
 		assert.truthy(table.concat(out[1].keywords, " "):find("banco", 1, true))
