@@ -177,13 +177,39 @@ function Items.Source(data, itemID, row, locale)
 		-- of a service; the others are found around their areas
 		source.areas = kind ~= "vendor" and areas or nil
 	end
-	-- what it is, not where: the list shows it under its zone (#384)
+	-- what it is, not where: the list shows it under its zone (#384); a
+	-- creature's level when known (#406)
 	if kind == "vendor" then
 		source.subtitle = Items.VendorText(row) or L.ITEMS_KIND_VENDOR
 	else
-		source.subtitle = Items.KindText(kind)
+		local creatures = ns.Creatures
+		local levels = kind == "npc" and creatures and Items.CreatureLevels(id)
+		source.subtitle = levels and creatures.LevelText(levels) or Items.KindText(kind)
 	end
 	return source
+end
+
+-- A creature's levels { lowest, highest }: our pack's when its creatures are
+-- loaded (@creature on), else QuestieDB's, else nil
+function Items.CreatureLevels(npcID)
+	local packs = ns.Packs
+	if packs.IsBuilt("creatures") then
+		local pack = packs.Get("creatures")
+		local creature = pack and pack.creatures and pack.creatures[npcID]
+		if creature and creature.levels then
+			return creature.levels
+		end
+	end
+	local adapter = ns.QuestieAdapter
+	local npc = adapter and adapter.db and adapter.db.Npc
+	if npc and npc.minLevel then
+		local low = npc.minLevel(npcID)
+		local high = npc.maxLevel and npc.maxLevel(npcID)
+		if type(low) == "number" and low > 0 then
+			return { low, type(high) == "number" and high >= low and high or low }
+		end
+	end
+	return nil
 end
 
 -- What a source is, for its subtitle ("Creature", "Object", "Opened from the

@@ -147,15 +147,17 @@ describe("Providers/Creatures.lua", function()
 		assert.are.same({ "Azuregos" }, names("@boss"))
 	end)
 
-	it("says an elite is one, and gives the level in the tooltip when shown (#383)", function()
+	it("says an elite is one, and its level in the subtitle when known (#383, #406)", function()
 		start()
 		local elite = ns.Creatures.Entry(471, { names = { esES = "Madre Colmillo" }, rank = "elite", levels = { 7, 10 },
 			points = { { 1426, 5000, 5000 } } }, "esES")
-		assert.are.equal("Élite · Dun Morogh", elite.subtitle)
+		assert.are.equal("Élite · Nivel 7–10 · Dun Morogh", elite.subtitle)
+		assert.are.equal("Élite · Nivel 7–10", elite.subtitlePrefix) -- kept when the list splits it by zone
 		assert.is_nil(elite.category) -- not a rare
-		local lines = {}
-		elite.moreTooltip({ AddLine = function(_, text) lines[#lines + 1] = text end }, elite)
-		assert.are.same({ "Nivel 7–10" }, lines)
+		assert.is_nil(elite.moreTooltip) -- the tooltip shows the subtitle: not twice
+		local wolf = ns.Creatures.Entry(69, { names = { esES = "Lobo" }, levels = { 5, 5 },
+			points = { { 1426, 5000, 5000 } } }, "esES")
+		assert.are.equal("Nivel 5 · Dun Morogh", wolf.subtitle)
 		assert.are.equal("Nivel 12", ns.Creatures.LevelText({ 12, 12 }))
 	end)
 

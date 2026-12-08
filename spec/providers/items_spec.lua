@@ -131,6 +131,21 @@ describe("Providers/Items.lua", function()
 		assert.are.same({}, ReportedErrors)
 	end)
 
+	it("says a creature source's level when known: ours, else QuestieDB's (#406)", function()
+		start()
+		LoadAddonFile("Providers/Creatures.lua", ns)
+		ns.QuestieAdapter = { db = { Npc = {
+			minLevel = function(id) return id == 40 and 5 or nil end,
+			maxLevel = function(id) return id == 40 and 7 or nil end,
+		} } }
+		local data = PACK
+		local miner = ns.Items.Source(data, 2589, data.items[2589].sources[1], "esES")
+		assert.are.equal("Nivel 5–7", miner.subtitle)
+		local other = ns.Items.Source(data, 2589, data.items[2589].sources[2], "esES")
+		assert.are.equal("Criatura", other.subtitle) -- not known
+		ns.QuestieAdapter = nil
+	end)
+
 	it("names a container by its item, and places it where that container drops", function()
 		start()
 		local residue = entry(247884)
