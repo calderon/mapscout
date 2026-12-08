@@ -274,6 +274,11 @@ QCreatures.SKIP = {
 -- already as result entries carry them, shared with the entry, not copied),
 -- or nil when it is friendly to the player (who: Adapter.Player()), has no
 -- spawn on a known map or is in QCreatures.SKIP
+-- QuestieDB's NPC rank -> the pack's (#383; checked in Forever on 2026-12-08:
+-- Narg the Taskmaster 4, Mother Fang 1, Azuregos 3, as the game classifies
+-- them; 3 is also the capital cities' leaders, as the game's skull)
+QCreatures.RANKS = { [1] = "elite", [2] = "rareelite", [3] = "worldboss", [4] = "rare" }
+
 function QCreatures.Creature(npcID, who)
 	if QCreatures.SKIP[npcID] then
 		return nil
@@ -304,7 +309,11 @@ function QCreatures.Creature(npcID, who)
 	if type(english) == "string" and english ~= "" and english ~= name then
 		names.enUS = english
 	end
-	return { names = names, shaped = areas }
+	local low, high = DB.Npc.minLevel and DB.Npc.minLevel(npcID), DB.Npc.maxLevel and DB.Npc.maxLevel(npcID)
+	local levels = type(low) == "number" and low > 0 and { low, type(high) == "number" and high >= low and high or low }
+		or nil
+	return { names = names, shaped = areas, rank = QCreatures.RANKS[DB.Npc.rank and DB.Npc.rank(npcID) or 0],
+		levels = levels }
 end
 
 -- Building in steps ----------------------------------------------------------------

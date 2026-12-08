@@ -38,7 +38,27 @@ Creatures.RANKS = {
 	rare = { category = "rares", text = "CREATURES_RANK_RARE" },
 	rareelite = { category = "rares", text = "CREATURES_RANK_RAREELITE" },
 	worldboss = { category = "worldbosses", text = "CREATURES_RANK_WORLDBOSS" },
+	elite = { text = "CREATURES_RANK_ELITE" }, -- no category: an elite is no rare, but says so (#383)
 }
+
+-- Its level in its tooltip, worked out when shown (Preview.FillTooltip)
+function Creatures.AddLevel(tooltip, entry)
+	local text = Creatures.LevelText(entry.levels)
+	if text then
+		tooltip:AddLine(text, 0.8, 0.8, 0.8)
+	end
+end
+
+-- Its level for the tooltip ("Level 10", "Level 7–10"), from { min, max }
+function Creatures.LevelText(levels)
+	if type(levels) ~= "table" or not levels[1] then
+		return nil
+	end
+	if levels[2] and levels[2] ~= levels[1] then
+		return L.CREATURES_LEVELS:format(levels[1], levels[2])
+	end
+	return L.CREATURES_LEVEL:format(levels[1])
+end
 
 Creatures.Name = ns.LocalName
 
@@ -119,6 +139,8 @@ function Creatures.Entry(npc, creature, locale, wanted)
 		x = x,
 		y = y,
 		areas = areas,
+		levels = creature.levels, -- shared, not copied: thousands of creatures
+		moreTooltip = creature.levels and Creatures.AddLevel or nil,
 		areaColor = Creatures.COLORS[creature.reaction] or Creatures.COLORS.neutral,
 	}
 end
@@ -218,7 +240,9 @@ function Creatures.Joined(data, extra)
 				for _, each in ipairs(mine.shaped or {}) do -- an earlier source's
 					shaped[#shaped + 1] = each
 				end
-				if #shaped > 0 then
+				-- what ours doesn't know (its rank, its level) comes from the other source (#383)
+				local learns = (other.rank and not mine.rank) or (other.levels and not mine.levels)
+				if #shaped > 0 or learns then
 					local names = {}
 					for locale, name in pairs(other.names or {}) do
 						names[locale] = name
@@ -226,8 +250,10 @@ function Creatures.Joined(data, extra)
 					for locale, name in pairs(mine.names or {}) do
 						names[locale] = name -- the pack's names first
 					end
-					creatures[npc] = { names = names, quests = mine.quests, also = mine.also, rank = mine.rank,
-						reaction = mine.reaction, areas = mine.areas, points = mine.points, shaped = shaped }
+					creatures[npc] = { names = names, quests = mine.quests, also = mine.also,
+						rank = mine.rank or other.rank, levels = mine.levels or other.levels,
+						reaction = mine.reaction, areas = mine.areas, points = mine.points,
+						shaped = #shaped > 0 and shaped or mine.shaped }
 				end
 			end
 		end
