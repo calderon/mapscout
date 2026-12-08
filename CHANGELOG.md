@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.6.0](https://github.com/calderon/mapscout/compare/v1.5.0...v1.6.0) (2026-12-08)
+
+
+### Features
+
+* record and find treasure chests from our own data ([15d357e](https://github.com/calderon/mapscout/commit/15d357e6a1521a2bfd3a99831a0229c1fbc082db)), closes [#252](https://github.com/calderon/mapscout/issues/252)
+* **search:** find books out in the world ([fc7592c](https://github.com/calderon/mapscout/commit/fc7592ce3d6fd4c001faa3261ee5ea2c4f1468b8)), closes [#387](https://github.com/calderon/mapscout/issues/387)
+* **search:** find fishing pools ([1ab5f0f](https://github.com/calderon/mapscout/commit/1ab5f0fe560f0e9de7444b012870e3f19fcfc53c)), closes [#256](https://github.com/calderon/mapscout/issues/256)
+* **search:** one result per book, with whether you have it ([ca4141f](https://github.com/calderon/mapscout/commit/ca4141f672896e6303291747a90268bf5979a678)), closes [#390](https://github.com/calderon/mapscout/issues/390)
+* **search:** show a book at its own place ([26c9698](https://github.com/calderon/mapscout/commit/26c969846e189fa144c6432803af4ee4b9b5c463)), closes [#387](https://github.com/calderon/mapscout/issues/387)
+* show what you save while contributing in your own searches ([9e959e3](https://github.com/calderon/mapscout/commit/9e959e38981a72343600c8b2fe041ed2c560d08e)), closes [#212](https://github.com/calderon/mapscout/issues/212)
+
+
+### Bug Fixes
+
+* **ui:** put a place first when the text names it ([48a900a](https://github.com/calderon/mapscout/commit/48a900a815227a20c1cacb9949728a900b70a52a)), closes [#393](https://github.com/calderon/mapscout/issues/393)
+
 ## [1.5.0](https://github.com/calderon/mapscout/compare/v1.4.0...v1.5.0) (2026-12-06)
 
 
