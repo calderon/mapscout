@@ -217,6 +217,16 @@ describe("Providers/Items.lua", function()
 			assert.are.same({ 1455, 0.3, 0.4 }, { badge.mapID, badge.x, badge.y })
 		end)
 
+		it("say what the vendor sells, as its title, before the price (#404)", function()
+			start()
+			ns.QuestieAdapter = { db = { Npc = { subName = function(id) return id == 1214 and "Suministros de sastrería" or nil end } } }
+			local thread = ns.Items.Entry(DATA, 2321, DATA.items[2321], "esES", nil, "Alliance")
+			assert.are.equal("Suministros de sastrería · 10" .. SILVER .. " 12" .. COPPER, thread.sources[1].subtitle)
+			assert.are.equal("Tharynn", ns.Items.VendorSource(66, "Tharynn", 1455, 0.5, 0.5, "Suministros").name)
+			assert.are.equal("Suministros", ns.Items.VendorSource(66, "Tharynn", 1455, 0.5, 0.5, "Suministros").subtitle)
+			ns.QuestieAdapter = nil
+		end)
+
 		it("leave an item out when only the other faction sells it; neutral ones stay", function()
 			start()
 			assert.is_nil(ns.Items.Entry(DATA, 29434, DATA.items[29434], "esES", nil, "Horde"))

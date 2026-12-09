@@ -7,11 +7,12 @@
 -- (the part on the open map), or, when the route isn't known, a big soft
 -- circle without the pin.
 -- Something that may be at any of several spots (a mining vein, an herb) has
--- all of them drawn as small pulsing dots (its own icon when it has one,
+-- all of them drawn as small still dots (its own icon when it has one,
 -- spotIcon), without the pin.
 -- Something found over areas (a creature) has each area's outline drawn as a
 -- closed golden line, and its single points as dots, without the pin (a
--- point with an icon of its own, an item's vendor, drawn with that icon).
+-- point with an icon of its own, an item's vendor, drawn with that icon and a
+-- glowing blue border).
 -- A result with areaColor (a creature: red if it attacks on sight, yellow if
 -- it only fights back, #302) has its outlines in that colour and its single
 -- points as round dots of it.
@@ -21,6 +22,11 @@
 -- hovered result is drawn instead of it, pulsing (the pinned one hides while
 -- another result is hovered, even one off the open map, to cut the noise),
 -- and goes away with the mouse.
+-- Points that are something named (#404: an item's vendor or chest, a vein,
+-- a route's stop, the marker of a place) show a tooltip with its name and what
+-- it is when the mouse is over them; a creature's areas and dots don't (their
+-- result already says it). They only feel the mouse moving: clicks go on to
+-- the map under them.
 -- The marker is MapScout's own frame hung on the map's canvas (as Bridge's
 -- pins), so it follows zoom and panning, and keeps its size on screen.
 -- ns.Preview.Show(place) / Hide() (hover) and Pin(place) / Unpin() (click)
@@ -43,12 +49,16 @@ Preview.ROUTE_THICKNESS = 3 -- route lines, on screen
 Preview.SPOT_SIZE = 16 -- the dots of a result with spots, on screen
 Preview.SPOT_TEXTURE = "Interface\\Cooldown\\star4"
 Preview.SPOT_ICON_SIZE = 14 -- a spot drawn with the result's own icon (spotIcon)
--- The glow around a spot with an icon of its own (a vendor's coin): the
--- game's highlighted action button border, golden, behind the icon (over it,
--- it washed the coin white): only its luminous rim shows around the icon
-Preview.SPOT_MARK_TEXTURE = "Interface\\Buttons\\UI-ActionButton-Border"
-Preview.SPOT_MARK_SIZE = 28
-Preview.SPOT_MARK_COLOR = { 1, 0.75, 0.1 }
+-- A spot with an icon of its own (a vendor's coin) stands out with a still,
+-- glowing electric blue border: plain squares behind the icon, each a bit
+-- bigger and fainter than the one before, so only their rims show and the
+-- blue fades outwards. Painted, not added: added to the map's light golds,
+-- blue turned white (and the game's glow textures have no transparency to
+-- be painted with: they came out as black squares).
+Preview.SPOT_MARK_TEXTURE = "Interface\\Buttons\\WHITE8X8"
+-- { size, alpha } of each square, the innermost (around the 14 of the icon) first
+Preview.SPOT_MARK_STEPS = { { 17, 1 }, { 19, 0.5 }, { 21, 0.25 }, { 23, 0.12 } }
+Preview.SPOT_MARK_COLOR = { 0.1, 0.55, 1 } -- electric blue: stands out on the map's golds and browns
 Preview.PIN_PULSE = 3 -- seconds a clicked result pulses before it stays still
 Preview.LINE_COLOR = { 1, 0.82, 0 } -- the game's gold
 -- The round dot of a result with areaColor: a white disc tinted, over a
@@ -56,6 +66,44 @@ Preview.LINE_COLOR = { 1, 0.82, 0 } -- the game's gold
 Preview.DOT_TEXTURE = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
 Preview.DOT_SIZE = 10
 Preview.DOT_BORDER = 3
+Preview.HIT_SIZE = 16 -- the part of a point that shows its tooltip, on screen
+
+-- The tooltip of a point on the map (#404): the same as its row's in the
+-- list (Preview.FillTooltip: name, subtitle, place, coordinates, distance),
+-- for that point. label: what it is ({ name, subtitle }); at: { mapID, x, y }
+-- of the point
+function Preview.PointTooltip(owner, label, at)
+	local tooltip = GameTooltip
+	if not (tooltip and label and label.name) then
+		return
+	end
+	local entry = { name = label.name, subtitle = label.subtitle, details = label.details,
+		moreTooltip = label.moreTooltip, levels = label.levels,
+		mapID = at and at.mapID or label.mapID, x = at and at.x or label.x, y = at and at.y or label.y }
+	local yards = ns.DistanceToPlayer(entry.mapID, entry.x, entry.y)
+	tooltip:SetOwner(owner, "ANCHOR_RIGHT")
+	Preview.FillTooltip(tooltip, { item = { entry = entry } }, entry.subtitle, yards and ns.FormatDistance(yards))
+	tooltip:Show()
+end
+
+-- Makes a frame show a point's tooltip (frame.label) while the mouse is over
+-- it, without taking the map's clicks; false where the game can't do that
+local function hoverOnly(frame)
+	if not (frame.SetMouseMotionEnabled and frame.SetMouseClickEnabled) then
+		return false
+	end
+	frame:SetMouseClickEnabled(false)
+	frame:SetMouseMotionEnabled(true)
+	frame:SetScript("OnEnter", function(self)
+		Preview.PointTooltip(self, self.label, self.at)
+	end)
+	frame:SetScript("OnLeave", function()
+		if GameTooltip then
+			GameTooltip:Hide()
+		end
+	end)
+	return true
+end
 
 -- The two layers: frames made when first needed (marker, route, spots,
 -- areas), the frame names, whether they pulse, and the place drawn.
@@ -64,7 +112,7 @@ local layers = {
 	pin = { names = { marker = "MapScoutPinnedMarker", route = "MapScoutPinnedRoute",
 		spots = "MapScoutPinnedSpots", areas = "MapScoutPinnedAreas" }, above = 0 },
 	hover = { names = { marker = "MapScoutPreviewMarker", route = "MapScoutPreviewRoute",
-		spots = "MapScoutPreviewSpots", areas = "MapScoutPreviewAreas" }, above = 10, pulsing = true },
+		spots = "MapScoutPreviewSpots", areas = "MapScoutPreviewAreas" }, above = 10 },
 }
 local FRAMES = { "marker", "route", "spots", "areas" }
 
@@ -85,7 +133,9 @@ end
 local function createMarker(parent, name)
 	local frame = CreateFrame("Frame", name, parent)
 	frame:SetSize(Preview.SIZE, Preview.SIZE)
-	frame:EnableMouse(false) -- the map under it keeps working
+	if not hoverOnly(frame) then -- its tooltip, if the game can show it without taking clicks
+		frame:EnableMouse(false) -- the map under it keeps working
+	end
 
 	local glow = frame:CreateTexture(nil, "BACKGROUND")
 	glow:SetTexture(Preview.GLOW_TEXTURE)
@@ -166,6 +216,7 @@ local function layerFrame(layer, kind, target)
 			frame = createRouteFrame(target, layer.names[kind])
 			if kind == "spots" then
 				frame.dots = {}
+				frame.hits = {} -- the frames that show the spots' tooltips (#404)
 			end
 		end
 		layer[kind] = frame
@@ -181,7 +232,9 @@ local function showFrame(layer, frame)
 	if layer.drawing then
 		layer.drawing[frame] = true
 	end
-	if not layer.pulsing then
+	-- only the pin pulses: dots, outlines and routes stay still (a blinking
+	-- map tires the eye)
+	if not layer.pulsing or frame ~= layer.marker then
 		frame.Pulse:Stop() -- back to full light and size
 	elseif not frame.Pulse:IsPlaying() then
 		frame.Pulse:Play()
@@ -280,25 +333,45 @@ function Preview.SplitAreas(areas)
 	return outlines, points
 end
 
--- Where the spots of a result are on the open map: { x, y, icon } (0-1) per
--- spot that falls inside it; icon: the spot's own (a vendor's coin), if any
-function Preview.SpotPositions(spots, openMapID)
+-- Where the spots of a result are on the open map: { x, y, icon, label }
+-- (0-1) per spot that falls inside it; icon: the spot's own (a vendor's
+-- coin), if any; label: what labelOf(spot) says it is ({ name, subtitle }:
+-- its tooltip, #404), if anything
+function Preview.SpotPositions(spots, openMapID, labelOf)
 	local list = {}
 	for _, spot in ipairs(spots or {}) do
 		local points = spot.points or {}
+		local label = labelOf and labelOf(spot) or nil
 		for i = 1, #points - 1, 2 do
 			local x, y = ns.PositionOnMap(spot.mapID, points[i], points[i + 1], openMapID)
 			if x and x >= 0 and x <= 1 and y >= 0 and y <= 1 then
-				list[#list + 1] = { x, y, spot.icon }
+				list[#list + 1] = { x, y, spot.icon, label,
+					label and { mapID = spot.mapID, x = points[i], y = points[i + 1] } or nil }
 			end
 		end
 	end
 	return list
 end
 
+-- The frame over spot i that shows its tooltip, made once; hidden without a label
+local function spotHit(frame, i, label, at)
+	local hit = frame.hits[i]
+	if hit == nil then
+		hit = CreateFrame("Frame", nil, frame)
+		hit:SetSize(Preview.HIT_SIZE, Preview.HIT_SIZE)
+		hit = hoverOnly(hit) and hit or false
+		frame.hits[i] = hit
+	end
+	if hit then
+		hit.label, hit.at = label, at
+		hit:SetShown(label ~= nil)
+	end
+	return hit and label and hit or nil
+end
+
 -- Dot i of a spots frame, made once, drawn as the result's own icon or,
 -- without one, a round dot of color or a golden star. marked: a spot with an
--- icon of its own (an item's vendor), with a golden glow around it so it
+-- icon of its own (an item's vendor), with a blue glow around it so it
 -- stands out among the map's other icons. Returns the textures to show.
 local function spotDot(frame, i, icon, marked, color)
 	local dot = frame.dots[i]
@@ -318,8 +391,8 @@ local function spotDot(frame, i, icon, marked, color)
 			dot[3]:SetVertexColor(0, 0, 0, 0.7)
 			dot[3]:SetSize(Preview.DOT_SIZE + Preview.DOT_BORDER, Preview.DOT_SIZE + Preview.DOT_BORDER)
 		end
-		if dot[2] then
-			dot[2]:Hide()
+		for _, mark in ipairs(dot.marks or {}) do
+			mark:Hide()
 		end
 		return { dot[3], texture }
 	end
@@ -338,25 +411,34 @@ local function spotDot(frame, i, icon, marked, color)
 		texture:SetSize(Preview.SPOT_SIZE, Preview.SPOT_SIZE)
 	end
 	if not marked then
-		if dot[2] then
-			dot[2]:Hide()
+		for _, mark in ipairs(dot.marks or {}) do
+			mark:Hide()
 		end
 		return { texture }
 	end
-	if not dot[2] then
-		dot[2] = frame:CreateTexture(nil, "BACKGROUND")
-		dot[2]:SetTexture(Preview.SPOT_MARK_TEXTURE)
-		dot[2]:SetBlendMode("ADD")
-		dot[2]:SetVertexColor(unpack(Preview.SPOT_MARK_COLOR))
-		dot[2]:SetSize(Preview.SPOT_MARK_SIZE, Preview.SPOT_MARK_SIZE)
+	if not dot.marks then
+		dot.marks = {}
+		local r, g, b = unpack(Preview.SPOT_MARK_COLOR)
+		for n, step in ipairs(Preview.SPOT_MARK_STEPS) do
+			local mark = frame:CreateTexture(nil, "BACKGROUND", nil, -n) -- the innermost on top
+			mark:SetTexture(Preview.SPOT_MARK_TEXTURE)
+			mark:SetBlendMode("BLEND")
+			mark:SetVertexColor(r, g, b, step[2])
+			mark:SetSize(step[1], step[1])
+			dot.marks[n] = mark
+		end
 	end
-	return { dot[2], texture }
+	local list = { texture }
+	for _, mark in ipairs(dot.marks) do
+		list[#list + 1] = mark
+	end
+	return list
 end
 
 -- Draws every spot on the canvas (color: round dots of it, for the spots
 -- without an icon). Returns true if some are on the open map.
-local function showSpots(layer, target, spots, openMapID, icon, color)
-	local positions = Preview.SpotPositions(spots, openMapID)
+local function showSpots(layer, target, spots, openMapID, icon, color, labelOf)
+	local positions = Preview.SpotPositions(spots, openMapID, labelOf)
 	if #positions == 0 then
 		return false
 	end
@@ -368,11 +450,22 @@ local function showSpots(layer, target, spots, openMapID, icon, color)
 			texture:SetPoint("CENTER", frame, "TOPLEFT", position[1] * width, -position[2] * height)
 			texture:Show()
 		end
+		local hit = spotHit(frame, i, position[4], position[5])
+		if hit then
+			hit:ClearAllPoints()
+			hit:SetPoint("CENTER", frame, "TOPLEFT", position[1] * width, -position[2] * height)
+		end
 	end
 	for i = #positions + 1, #frame.dots do
-		for _, texture in pairs(frame.dots[i]) do -- [2] may be missing while [3] is there
-			texture:Hide()
+		for key, texture in pairs(frame.dots[i]) do -- [2] may be missing while [3] is there
+			if key ~= "marks" then
+				texture:Hide()
+			end
 		end
+		for _, mark in ipairs(frame.dots[i].marks or {}) do
+			mark:Hide()
+		end
+		spotHit(frame, i, nil)
 	end
 	showFrame(layer, frame)
 	return true
@@ -393,8 +486,29 @@ local function showMarker(layer, target, place, x, y)
 	local glowSize = roams and Preview.ROAM_SIZE or Preview.GLOW_SIZE
 	marker.Glow:SetSize(glowSize, glowSize)
 	marker.Pin:SetShown(not roams)
+	marker.label = place.name and place or nil -- its tooltip: the place's own, as in the list
+	marker.at = nil
 	showFrame(layer, marker)
 	return roams
+end
+
+-- What each point of a place is, for its tooltip (#404), or nil: an item's
+-- point is its source's (a creature's are not: its area says it); a result
+-- with spots (a vein), the result's own; areas of anything else, nothing
+function Preview.LabelOf(place)
+	if ns.SourcesOf(place) then
+		return function(spot)
+			local source = ns.SourceOfPlace(place, spot)
+			return source and source.kind ~= "npc" and source or nil
+		end
+	end
+	if place.spots and not place.areaColor then
+		local label = { name = place.name, subtitle = place.subtitle }
+		return function()
+			return label
+		end
+	end
+	return nil
 end
 
 -- Hides what a layer draws (it keeps its place), but for the frames in keep
@@ -431,16 +545,23 @@ local function draw(layer, place)
 	if areas then
 		local outlines, points = Preview.SplitAreas(areas)
 		local drawn = showRoute(layer, target, outlines, openMapID, "areas", place.areaColor)
-		drawn = (#points > 0 and showSpots(layer, target, points, openMapID, place.spotIcon, place.areaColor)) or drawn
+		drawn = (#points > 0 and showSpots(layer, target, points, openMapID, place.spotIcon, place.areaColor,
+			Preview.LabelOf(place))) or drawn
 		-- none on this map: no pin, as if it were only there
 		shown = drawn and { mapID = place.mapID, x = place.x, y = place.y, areas = true } or nil
 	elseif place.spots then
 		-- none on this map: no pin on one of them, as if it were there
-		shown = showSpots(layer, target, place.spots, openMapID, place.spotIcon)
+		shown = showSpots(layer, target, place.spots, openMapID, place.spotIcon, nil, Preview.LabelOf(place))
 			and { mapID = place.mapID, x = place.x, y = place.y, spots = true } or nil
 	elseif place.points then
-		-- a route's stops (#327): each one as a spot, none on this map: no pin
-		shown = showSpots(layer, target, ns.PointsAsSpots(place.points), openMapID, place.spotIcon)
+		-- a route's stops (#327): each one as a spot (its own name), none on this map: no pin
+		local spots, labels = {}, {}
+		for _, point in ipairs(place.points) do
+			local spot = { mapID = point.mapID, points = { point.x, point.y } }
+			spots[#spots + 1] = spot
+			labels[spot] = { name = point.name or place.name, subtitle = point.subtitle }
+		end
+		shown = showSpots(layer, target, spots, openMapID, place.spotIcon, nil, function(spot) return labels[spot] end)
 			and { mapID = place.mapID, x = place.x, y = place.y, spots = true } or nil
 	elseif place.route and showRoute(layer, target, place.route, openMapID) then
 		shown = { mapID = place.mapID, x = place.x, y = place.y, route = true }
@@ -487,12 +608,33 @@ function Preview.SamePlace(a, b)
 		and a.x == b.x and a.y == b.y and shapeOf(a) == shapeOf(b)))
 end
 
--- Shows a hovered place instead of the pinned one, pulsing; the pinned place
--- itself isn't drawn twice. Returns true when something is shown.
+-- A layer pulses for PIN_PULSE seconds, then stays still
+local function pulseAWhile(layer)
+	layer.pulsing = true
+	local token = {}
+	layer.token = token
+	C_Timer.After(Preview.PIN_PULSE, function()
+		if layer.token == token then
+			layer.pulsing = nil
+			for _, kind in ipairs(FRAMES) do
+				if layer[kind] then
+					layer[kind].Pulse:Stop() -- back to full light and size
+				end
+			end
+		end
+	end)
+end
+
+-- Shows a hovered place instead of the pinned one, pulsing a few seconds
+-- (then still: a blinking map tires the eye); the pinned place itself isn't
+-- drawn twice. Returns true when something is shown.
 function Preview.Show(place)
 	if Preview.SamePlace(place, layers.pin.place) then
 		Preview.Hide()
 		return layers.pin.shown ~= nil
+	end
+	if not Preview.SamePlace(place, layers.hover.place) then
+		pulseAWhile(layers.hover)
 	end
 	layers.hover.place = place
 	draw(layers.hover, place)
@@ -522,19 +664,8 @@ end
 -- open map.
 function Preview.Pin(place)
 	local layer = layers.pin
-	layer.place, layer.pulsing = place, true
-	local token = {}
-	layer.token = token
-	C_Timer.After(Preview.PIN_PULSE, function()
-		if layer.token == token then
-			layer.pulsing = nil
-			for _, kind in ipairs(FRAMES) do
-				if layer[kind] then
-					layer[kind].Pulse:Stop() -- back to full light and size
-				end
-			end
-		end
-	end)
+	layer.place = place
+	pulseAWhile(layer)
 	draw(layer, place)
 	local shown = layer.shown ~= nil
 	syncPin()

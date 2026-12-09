@@ -169,6 +169,7 @@ function Items.Source(data, itemID, row, locale)
 		id = ("%d:%s:%d"):format(itemID, kind, id),
 		name = Items.SourceName(data, kind, id, locale),
 		icon = Items.SOURCE_ICONS[kind],
+		kind = kind, -- "npc", "object", "item" or "vendor"
 	}
 	if #areas > 0 then
 		source.mapID = areas[1].mapID
@@ -180,13 +181,23 @@ function Items.Source(data, itemID, row, locale)
 	-- what it is, not where: the list shows it under its zone (#384); a
 	-- creature's level when known (#406)
 	if kind == "vendor" then
-		source.subtitle = Items.VendorText(row) or L.ITEMS_KIND_VENDOR
+		-- its title ("Tailoring Supplies") and price, either, or "Vendor"
+		local title, price = Items.NpcTitle(id), Items.VendorText(row)
+		source.subtitle = title and price and (title .. " · " .. price) or title or price or L.ITEMS_KIND_VENDOR
 	else
 		local creatures = ns.Creatures
 		local levels = kind == "npc" and creatures and Items.CreatureLevels(id)
 		source.subtitle = levels and creatures.LevelText(levels) or Items.KindText(kind)
 	end
 	return source
+end
+
+-- An NPC's title ("Tailoring Supplies"), from QuestieDB, or nil
+function Items.NpcTitle(npcID)
+	local adapter = ns.QuestieAdapter
+	local npc = adapter and adapter.db and adapter.db.Npc
+	local title = npc and npc.subName and npc.subName(npcID)
+	return type(title) == "string" and title ~= "" and title or nil
 end
 
 -- A creature's levels { lowest, highest }: our pack's when its creatures are
@@ -236,12 +247,14 @@ end
 -- every item it sells, so one table is shared by all of them (spot: its point
 -- as an area of the item, shared too). npcID: so that a vendor whose stock the
 -- pack knows is left out (Items.PackVendors).
-function Items.VendorSource(npcID, name, mapID, x, y)
+-- title: the NPC's ("Tailoring Supplies"), its subtitle; else "Vendor".
+function Items.VendorSource(npcID, name, mapID, x, y, title)
 	return {
 		id = "vendor:" .. npcID,
 		name = name,
-		subtitle = L.ITEMS_KIND_VENDOR,
+		subtitle = title or L.ITEMS_KIND_VENDOR,
 		icon = Items.SOURCE_ICONS.vendor,
+		kind = "vendor",
 		mapID = mapID,
 		x = x,
 		y = y,
@@ -262,6 +275,7 @@ function Items.DropSource(kind, id, name, areas, levels)
 		id = kind .. ":" .. id,
 		name = name,
 		icon = Items.SOURCE_ICONS[kind],
+		kind = kind,
 		packKey = kind .. ":" .. id,
 		subtitle = levels and creatures and creatures.LevelText(levels) or Items.KindText(kind),
 	}

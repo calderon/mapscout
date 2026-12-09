@@ -52,7 +52,9 @@ function Vendors.Npc(npcID, who)
 	if not (mapID and name and name ~= "") then
 		return false
 	end
-	return ns.Items.VendorSource(npcID, name, mapID, x, y)
+	-- what it sells, as its title says ("Tailoring Supplies"), when it has one
+	local title = DB.Npc.subName and DB.Npc.subName(npcID)
+	return ns.Items.VendorSource(npcID, name, mapID, x, y, type(title) == "string" and title ~= "" and title or nil)
 end
 
 -- An item's names: { [locale] = name, enUS = its English name }
