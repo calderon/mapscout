@@ -288,6 +288,11 @@ function Results.ItemByZone(entry, openMapID, words)
 		copy.loadSources, copy.ownSources, copy.load, copy.zones = nil, nil, nil, nil
 		copy.sources, copy.zonePart, copy.zoneID = sources, true, zoneID
 		copy.mapID, copy.x, copy.y = nil, nil, nil
+		local origin -- only this zone's sources' (#412)
+		for _, source in ipairs(sources) do
+			origin = ns.JoinOrigins(origin, source.origin)
+		end
+		copy.origin = origin or entry.origin
 		for _, source in ipairs(sources) do
 			if source.mapID then
 				copy.mapID, copy.x, copy.y = source.mapID, source.x, source.y
@@ -453,7 +458,8 @@ function Results.AddPoints(lines, result, groupLine, zoneMapID)
 			where = L.PREVIEW_COORDS:format(point.x * 100, point.y * 100) -- the header already names the map
 		end
 		local placeEntry = { id = point.id, name = point.name or entry.name, mapID = point.mapID, x = point.x, y = point.y,
-			icon = point.icon or entry.spotIcon or entry.icon, subtitle = point.subtitle or where }
+			icon = point.icon or entry.spotIcon or entry.icon, subtitle = point.subtitle or where,
+			origin = point.origin or entry.origin }
 		local item = { provider = result.item.provider, category = result.item.category, key = result.item.key,
 			entry = placeEntry }
 		lines[#lines + 1] = {
@@ -726,6 +732,7 @@ local function createRow(parent, index)
 		if ns.Menu and #ns.Menu.For(line.result) > 0 then -- only when its menu has something
 			GameTooltip:AddLine(L.RESULTS_RIGHT_CLICK, 0.5, 0.5, 0.5)
 		end
+		ns.Preview.AddOrigin(GameTooltip, line.result.item.entry) -- the very last line (#412)
 		GameTooltip:Show()
 	end)
 	row:SetScript("OnLeave", function()

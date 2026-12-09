@@ -86,10 +86,12 @@ describe("Providers/Books.lua", function()
 		end
 		table.sort(maps)
 		assert.are.same({ 1426, 1453, 1455 }, maps)
+		assert.are.same({ "mapscout", "learned" }, book.origin) -- the pack's and the player's (#412)
 		assert.are.same({ 7000 }, { pack.maps[1426].book[409562][2] }) -- the pack itself unchanged
 		assert.is_nil(pack.maps[1455])
 		ns.Gathering.SetOpened("learned", nil)
 		assert.are.equal(2, #ns.Registry.Get("books").entries[1].points)
+		assert.are.equal("mapscout", ns.Registry.Get("books").entries[1].origin)
 	end)
 
 	it("adds an opened chest to its result on that map, or makes one on a map the pack hasn't it on", function()
@@ -114,6 +116,26 @@ describe("Providers/Books.lua", function()
 			{ object = 106319, map = 1455, x = 0.5, y = 0.5 },
 		})
 		assert.are.same({ "1426:2", "1455:1" }, chests())
+		local origins = {}
+		for _, entry in ipairs(ns.Registry.Get("gathering").entries) do
+			if entry.category == "treasure" then
+				origins[entry.mapID] = entry.origin
+			end
+		end
+		-- the pack's chest with one more the player opened; one only the player saw (#412)
+		assert.are.same({ [1426] = { "mapscout", "learned" }, [1455] = "learned" }, origins)
+		-- as each record says: sent or not
+		ns.Gathering.SetOpened("learned", {
+			{ object = 106319, map = 1426, x = 0.2, y = 0.2, origin = "pending" },
+			{ object = 106319, map = 1455, x = 0.5, y = 0.5, origin = "pending" },
+			{ object = 106319, map = 1455, x = 0.6, y = 0.5, origin = "learned" },
+		})
+		for _, entry in ipairs(ns.Registry.Get("gathering").entries) do
+			if entry.category == "treasure" then
+				origins[entry.mapID] = entry.origin
+			end
+		end
+		assert.are.same({ [1426] = { "mapscout", "pending" }, [1455] = { "pending", "learned" } }, origins)
 	end)
 
 	it("makes a book found once a single point, with no list of places", function()
@@ -190,6 +212,7 @@ describe("Providers/Books.lua", function()
 		assert.are.equal("Las lecciones", byID[300].name)
 		assert.are.equal("Libro viejo · Ciudad de Ventormenta", byID[300].subtitle)
 		assert.are.same({ 20 }, byID[300].bookQuests)
+		assert.are.same({ "mapscout", "questiedb" }, { byID[409562].origin, byID[300].origin })
 		ns.Books.SetExtra("questiedb", nil)
 		assert.are.equal(1, #ns.Registry.Get("books").entries)
 	end)

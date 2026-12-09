@@ -170,6 +170,7 @@ function Items.Source(data, itemID, row, locale)
 		name = Items.SourceName(data, kind, id, locale),
 		icon = Items.SOURCE_ICONS[kind],
 		kind = kind, -- "npc", "object", "item" or "vendor"
+		origin = "mapscout", -- our pack's (#412)
 	}
 	if #areas > 0 then
 		source.mapID = areas[1].mapID
@@ -342,8 +343,9 @@ end
 -- entry.zones: the maps of all its sources, each once (the search tells with
 -- them whether it is in the open map). Sources known now are in
 -- entry.sources; with more.load, entry.loadSources joins them to the others
--- when they are needed (ns.SourcesOf).
-function Items.Entry(data, itemID, item, locale, quest, faction, more, known)
+-- when they are needed (ns.SourcesOf). moreOrigin: which sources more comes
+-- from (#412: entry.origin, with ours when the pack has any of its sources).
+function Items.Entry(data, itemID, item, locale, quest, faction, more, known, moreOrigin)
 	local names = item and item.names or more and more.names
 	local name = ns.LocalName(names, locale)
 	if not name then
@@ -373,6 +375,7 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known)
 			add(Items.Source(data, itemID, row, locale))
 		end
 	end
+	local packSources = #sources
 	-- what the pack has as a source of this item wins: another source's same
 	-- creature or object is left out
 	local packed = packedOf(item)
@@ -382,6 +385,10 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known)
 		end
 	end
 	local later = more and more.load ~= nil
+	local origin = packSources > 0 and "mapscout" or nil
+	if later or #sources > packSources then
+		origin = origin and ns.JoinOrigins(origin, moreOrigin) or moreOrigin
+	end
 	for _, mapID in ipairs(later and more.zones or {}) do
 		onMap(mapID)
 	end
@@ -409,6 +416,7 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known)
 		weight = quest and Items.QUEST_WEIGHT or Items.WEIGHT,
 		forQuest = quest, -- its subtitle says so, also in each zone (UI/Results.lua)
 		zones = (later and #sources == 0 and more.zones) or maps, -- QuestieDB's own list: shared by many items
+		origin = origin,
 	}
 	if later then
 		entry.loadSources = Items.LoadSources
@@ -505,9 +513,10 @@ end
 -- What other sources know of each item, joined: { [itemID] = { names,
 -- sources, zones, load } } (the first source's names; every source's
 -- vendors; the maps and the way to work out the rest of the one that works
--- them out later: loads[source], Items.SetExtra)
+-- them out later: loads[source], Items.SetExtra), and which sources know
+-- each one: { [itemID] = origin } (#412)
 local function joined(extra, loads)
-	local list = {}
+	local list, origins = {}, {}
 	local ids = {}
 	for source in pairs(extra or {}) do
 		ids[#ids + 1] = source
@@ -517,6 +526,7 @@ local function joined(extra, loads)
 		local load = loads and loads[source]
 		for itemID, more in pairs(extra[source]) do
 			local seen = list[itemID]
+			origins[itemID] = seen and ns.JoinOrigins(origins[itemID], source) or source
 			if load then
 				more = { names = more.names, sources = more.sources, zones = more.zones, load = load }
 			end
@@ -535,7 +545,7 @@ local function joined(extra, loads)
 			end
 		end
 	end
-	return list
+	return list, origins
 end
 
 -- The work of building every result: { ids, make(itemID) -> entry or nil }.
@@ -544,7 +554,7 @@ end
 -- loads: { [source] = function(itemID) -> its sources } for those that work
 -- them out later, Items.SetExtra)
 function Items.Job(data, locale, wanted, faction, extra, loads)
-	local more = joined(extra, loads)
+	local more, origins = joined(extra, loads)
 	local known = next(more) and Items.PackVendors(data) or nil
 	made = { data = data, known = known }
 	local items = data and data.items or {}
@@ -559,7 +569,8 @@ function Items.Job(data, locale, wanted, faction, extra, loads)
 	end
 	table.sort(ids)
 	return ids, function(itemID)
-		return Items.Entry(data, itemID, items[itemID], locale, wanted and wanted[itemID], faction, more[itemID], known)
+		return Items.Entry(data, itemID, items[itemID], locale, wanted and wanted[itemID], faction, more[itemID], known,
+			origins[itemID])
 	end
 end
 

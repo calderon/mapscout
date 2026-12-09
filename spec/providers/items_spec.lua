@@ -272,6 +272,10 @@ describe("Providers/Items.lua", function()
 			local linen = byID[2589].sources
 			assert.are.equal(4, #linen) -- the pack's three, and Tharynn
 			assert.are.equal("vendor:66", linen[4].id)
+			-- where they come from (#412): the pack's and the other source's
+			assert.are.same({ "mapscout", "test" }, byID[2589].origin)
+			assert.are.equal("mapscout", linen[1].origin)
+			assert.are.equal("mapscout", byID[2321].origin) -- the other source's vendor left out
 			local thread = byID[2321].sources
 			assert.are.equal(1, #thread) -- only the pack's, with its price
 			assert.is_truthy(thread[1].subtitle:find("10", 1, true))
@@ -329,6 +333,7 @@ describe("Providers/Items.lua", function()
 			end)
 			local thread = entry(8343)
 			assert.is_nil(thread.sources) -- nothing kept in the item
+			assert.are.equal("test", thread.origin) -- only the other source knows it (#412)
 			assert.are.same({ 1429 }, thread.zones)
 			assert.are.same({ 1429, 0.5, 0.5 }, { thread.mapID, thread.x, thread.y })
 			assert.are.equal(0, asked)

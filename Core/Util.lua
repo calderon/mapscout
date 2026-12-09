@@ -230,12 +230,97 @@ end
 -- record and QuestieDB's of the same banker are one, and so are the two
 -- records of one graveyard (where the player died and where they talked to
 -- its spirit healer). Two bankers at one bank are two.
-ns.SOURCE_ORDER = { learned = 1 }
+ns.SOURCE_ORDER = { mapscout = 0, pending = 1, learned = 2 }
+
+-- Where a result's data comes from (#412): entry.origin, one source id
+-- ("mapscout": our data pack; "pending": the player's own records not sent
+-- yet; "learned": theirs already sent, until a pack has them;
+-- "questiedb", "gathermate2": other addons' data read in the game; another
+-- provider's own name) or a list of them. Live game data has none.
+
+-- An entry's origins as a list, each once: ours first, then the player's,
+-- then the rest by name; {} with none
+function ns.Origins(entry)
+	local origin = entry and entry.origin
+	local list, seen = {}, {}
+	for _, each in ipairs(type(origin) == "table" and origin or { origin }) do
+		if type(each) == "string" and each ~= "" and not seen[each] then
+			seen[each] = true
+			list[#list + 1] = each
+		end
+	end
+	table.sort(list, function(a, b)
+		local pa, pb = ns.SOURCE_ORDER[a] or 9, ns.SOURCE_ORDER[b] or 9
+		if pa ~= pb then
+			return pa < pb
+		end
+		return a < b
+	end)
+	return list
+end
+
+-- Two origins (a string, a list or nil) joined: a string when they are one,
+-- else a list of each once, in order (ns.Origins); nil with none
+function ns.JoinOrigins(a, b)
+	local list = {}
+	for _, each in ipairs(type(a) == "table" and a or { a }) do
+		list[#list + 1] = each
+	end
+	for _, each in ipairs(type(b) == "table" and b or { b }) do
+		list[#list + 1] = each
+	end
+	list = ns.Origins({ origin = list })
+	if #list <= 1 then
+		return list[1]
+	end
+	return list
+end
+
+-- The entries of a list with no origin of their own get this one (the same
+-- tables, changed); returns the list
+function ns.WithOrigin(entries, origin)
+	for _, entry in ipairs(entries or {}) do
+		if entry.origin == nil then
+			entry.origin = origin
+		end
+	end
+	return entries
+end
+
+-- The player's own records: MapScout's data on its way to the pack, said as
+-- part of MapScout's name ("MapScout (discovered by you)")
+local OWN = { pending = true, learned = true }
+
+-- What the tooltip says of an entry's origins ("MapScout, QuestieDB",
+-- "MapScout (pending contribution)", "MapScout (also discovered by you)"),
+-- or nil
+function ns.OriginText(entry)
+	local names, own, ours = {}, {}, false
+	for _, origin in ipairs(ns.Origins(entry)) do
+		if origin == "mapscout" then
+			ours = true
+		elseif OWN[origin] then
+			own[#own + 1] = L["ORIGIN_" .. origin:upper()]
+		else
+			local key = "ORIGIN_" .. origin:upper()
+			names[#names + 1] = rawget(ns.L_EN, key) and L[key] or origin -- another provider's: its own name
+		end
+	end
+	if #own > 0 then
+		local said = table.concat(own, ", ")
+		table.insert(names, 1, L.ORIGIN_OWN:format(L.ORIGIN_MAPSCOUT, ours and L.ORIGIN_ALSO:format(said) or said))
+	elseif ours then
+		table.insert(names, 1, L.ORIGIN_MAPSCOUT)
+	end
+	return #names > 0 and table.concat(names, ", ") or nil
+end
+
 function ns.JoinSources(own, extra, near)
 	local list = {}
 	for _, entry in ipairs(own or {}) do
 		list[#list + 1] = entry
 	end
+	ns.WithOrigin(own, "mapscout")
 	local sources = {}
 	for source in pairs(extra or {}) do
 		sources[#sources + 1] = source
@@ -249,6 +334,7 @@ function ns.JoinSources(own, extra, near)
 	end)
 	local own_ = #list
 	for _, source in ipairs(sources) do
+		ns.WithOrigin(extra[source], source)
 		for _, entry in ipairs(extra[source]) do
 			list[#list + 1] = entry
 		end

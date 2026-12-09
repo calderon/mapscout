@@ -180,6 +180,7 @@ describe("Providers/Dungeons.lua", function()
 		assert.are.same({ 1440, 0.14, 0.14 }, { byID[48].mapID, byID[48].x, byID[48].y })
 		assert.is_nil(byID[48].details) -- no "entrance to be confirmed"
 		assert.are.same({ 1436, 0.425 }, { byID[36].mapID, byID[36].x })
+		assert.are.same({ "learned", "mapscout" }, { byID[48].origin, byID[36].origin }) -- whose point (#412)
 		for _, e in ipairs(ns.Dungeons.Entries(data)) do -- without it: to be confirmed
 			if e.id == 48 then
 				assert.is_nil(e.mapID)

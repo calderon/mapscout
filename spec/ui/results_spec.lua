@@ -245,10 +245,10 @@ describe("UI/Results.lua", function()
 			return 0, { GetXY = function() return pos.x * 100, 0 end }
 		end
 		local sources = {
-			{ id = "a", name = "Lejos", subtitle = "Criatura", mapID = 1455, x = 0.9, y = 0.5 },
+			{ id = "a", name = "Lejos", subtitle = "Criatura", mapID = 1455, x = 0.9, y = 0.5, origin = "mapscout" },
 			{ id = "b", name = "Bolsas", subtitle = "Se abre desde las bolsas" },
 			{ id = "c", name = "Cerca", subtitle = "Criatura", mapID = 1455, x = 0.2, y = 0.5 },
-			{ id = "d", name = "Diente partido", subtitle = "Criatura", mapID = 1454, x = 0.5, y = 0.5,
+			{ id = "d", name = "Diente partido", subtitle = "Criatura", mapID = 1454, x = 0.5, y = 0.5, origin = "questiedb",
 				areas = { { mapID = 1454, points = { 0.5, 0.5 } } } },
 			-- in two zones: in each, with only its places there
 			-- on the continent, on no zone: not here, though Forjaz is in it
@@ -261,7 +261,8 @@ describe("UI/Results.lua", function()
 			sources[#sources + 1] = { id = "x" .. i, name = "Otro " .. i }
 		end
 		MapScoutAPI:RegisterProvider("items", { name = "Objetos" }):SetEntries({
-			{ id = 1, name = "Paño de lino", mapID = 1455, x = 0.5, y = 0.5, sources = sources },
+			{ id = 1, name = "Paño de lino", mapID = 1455, x = 0.5, y = 0.5, sources = sources,
+				origin = { "mapscout", "questiedb" } },
 		})
 		assert.are.same({
 			"zone: In Forjaz",
@@ -286,6 +287,9 @@ describe("UI/Results.lua", function()
 			"result: Cavador | Criatura",
 		}, search("paño"))
 		local chest = ns.Results.lines[14].result.item.entry
+		-- each zone's row says where only its own sources come from (#412)
+		assert.are.equal("mapscout", ns.Results.lines[2].result.item.entry.origin)
+		assert.are.equal("questiedb", ns.Results.lines[16].result.item.entry.origin)
 		assert.are.same({ { mapID = 1426, points = { 0.1, 0.1 } } }, chest.areas) -- only Dun Morogh's
 		local near = ns.Results.lines[3]
 		assert.is_true(near.source)
@@ -673,7 +677,7 @@ describe("UI/Results.lua hover", function()
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
 		MapScoutAPI:RegisterProvider("p", { name = "P" }):SetEntries({
-			{ id = 1, name = "Buzón de Forjaz", mapID = 1455, x = 0.3, y = 0.6 },
+			{ id = 1, name = "Buzón de Forjaz", mapID = 1455, x = 0.3, y = 0.6, origin = "mapscout" },
 		})
 		local shown, hidden = {}, 0
 		ns.Preview.Show = function(place) shown[#shown + 1] = place.name end
@@ -692,6 +696,8 @@ describe("UI/Results.lua hover", function()
 		rows[2]:Run("OnEnter")
 		assert.are.same({ "Buzón de Forjaz" }, shown)
 		assert.are.equal("Buzón de Forjaz", GameTooltip:GetText())
+		local lines = rawget(GameTooltip, "lines")
+		assert.are.equal("Source: MapScout", lines[#lines]) -- below the hints too (#412)
 		rows[2]:Run("OnLeave")
 		assert.is_true(hidden >= 1)
 	end)

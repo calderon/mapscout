@@ -150,6 +150,9 @@ describe("Adapters/QuestieDBVendors.lua", function()
 		assert.are.equal("Lobo", list[1].name)
 		assert.are.equal("Cofre maltrecho", list[2].name)
 		assert.are.equal(ns.L.ITEMS_FROM_BAGS, list[3].subtitle)
+		for _, source in ipairs(list) do
+			assert.are.equal("questiedb", source.origin) -- for its tooltip (#412)
+		end
 		-- worked out again (another search): the same tables
 		assert.are.equal(list[1], ns.QuestieVendors.SourcesOf(5000)[1])
 		-- a creature the pack has as a source of that item is the pack's
@@ -188,6 +191,8 @@ describe("Adapters/QuestieDBVendors.lua", function()
 		assert.are.same({ 66 }, vendorsOf(8343)) -- not the Horde's, nor one without a place
 		local source = ns.SourcesOf(entry(8343))[1]
 		assert.are.same({ "Tharynn", "Vendedor" }, { source.name, source.subtitle }) -- no price
+		assert.are.equal("questiedb", source.origin)
+		assert.are.equal("questiedb", entry(8343).origin) -- only QuestieDB knows it (#412)
 	end)
 
 	it("shares one source per vendor among the items it sells", function()

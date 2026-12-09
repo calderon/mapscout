@@ -561,6 +561,7 @@ function Contribute.NoteSent()
 	if data then
 		data.played = nil
 	end
+	Contribute.Changed() -- what is sent says so in the search's tooltips (#412)
 end
 
 -- Reminds to send what is new, with the link to the window, and starts the

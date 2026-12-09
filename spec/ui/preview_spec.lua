@@ -394,4 +394,22 @@ describe("UI/Preview.lua", function()
 		assert.are.same({ "Buzones", "Sala de los Expedicionarios, Forjaz › Reinos del Este", "45.2, 67.8",
 			"120 m away" }, tooltip.lines)
 	end)
+
+	it("adds where the data comes from as a line of its own (#412)", function()
+		local tooltip = CreateFrame("GameTooltip")
+		local entry = { name = "Linen Cloth", origin = { "questiedb", "mapscout" } }
+		ns.Preview.FillTooltip(tooltip, { item = { entry = entry } })
+		assert.is_nil(rawget(tooltip, "lines")) -- not part of the rest: the caller adds it last
+		ns.Preview.AddOrigin(tooltip, entry)
+		assert.are.same({ "Source: MapScout, QuestieDB" }, tooltip.lines)
+		tooltip = CreateFrame("GameTooltip")
+		ns.Preview.AddOrigin(tooltip, { name = "Node", origin = { "learned", "Other addon" } })
+		assert.are.same({ "Source: MapScout (discovered by you), Other addon" }, tooltip.lines)
+	end)
+
+	it("says nothing of the source when it isn't known", function()
+		local tooltip = CreateFrame("GameTooltip")
+		ns.Preview.AddOrigin(tooltip, { name = "Elwynn Forest" })
+		assert.is_nil(rawget(tooltip, "lines")) -- no line at all
+	end)
 end)

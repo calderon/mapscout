@@ -115,12 +115,33 @@ function Learned.TrainerNames(data)
 	return list
 end
 
--- The objects opened (chests, books): { { object, map, x, y }, ... }
+-- Where a record stands (#412): "learned" once the player has sent it (it
+-- waits for a pack), "pending" until then
+function Learned.OriginOf(record)
+	return record.sent and "learned" or "pending"
+end
+
+-- The records split by where they stand (Learned.OriginOf): { pending =
+-- data, learned = data }, each with only its records of every kind
+Learned.KINDS = { "npcs", "objects", "graveyards", "opened", "entrances" }
+function Learned.Split(data)
+	local parts = { pending = {}, learned = {} }
+	for _, kind in ipairs(Learned.KINDS) do
+		parts.pending[kind], parts.learned[kind] = {}, {}
+		for key, record in pairs(data[kind] or {}) do
+			parts[Learned.OriginOf(record)][kind][key] = record
+		end
+	end
+	return parts
+end
+
+-- The objects opened (chests, books): { { object, map, x, y, origin }, ... }
 function Learned.Opened(data)
 	local list = {}
 	for _, record in pairs(data.opened or {}) do
 		if record.object and record.map and record.x and record.y then
-			list[#list + 1] = { object = record.object, map = record.map, x = record.x, y = record.y }
+			list[#list + 1] = { object = record.object, map = record.map, x = record.x, y = record.y,
+				origin = Learned.OriginOf(record) }
 		end
 	end
 	table.sort(list, function(a, b)
@@ -129,8 +150,8 @@ function Learned.Opened(data)
 	return list
 end
 
--- The dungeon entrances walked through: { [instance] = { map, x, y } } (the
--- first kept of each instance, in a fixed order)
+-- The dungeon entrances walked through: { [instance] = { map, x, y, origin } }
+-- (the first kept of each instance, in a fixed order)
 function Learned.Entrances(data)
 	local keys = {}
 	for key in pairs(data.entrances or {}) do
@@ -141,7 +162,7 @@ function Learned.Entrances(data)
 	for _, key in ipairs(keys) do
 		local record = data.entrances[key]
 		if record.instance and record.map and record.x and record.y and not list[record.instance] then
-			list[record.instance] = { map = record.map, x = record.x, y = record.y }
+			list[record.instance] = { map = record.map, x = record.x, y = record.y, origin = Learned.OriginOf(record) }
 		end
 	end
 	return list
@@ -174,13 +195,21 @@ function Learned.GraveyardsData(data)
 	return { maps = maps }
 end
 
--- Entries of another provider's builder, with ids of their own: a learned
--- "bank:1453:1" is not the pack's "bank:1453:1" (favorites, history)
-local function own(entries)
-	for _, entry in ipairs(entries) do
-		entry.id = Learned.SOURCE .. ":" .. tostring(entry.id)
+-- Entries of another provider's builder (build(data) -> entries), once for
+-- the records not sent and once for those sent, each marked with where it
+-- stands (#412) and with ids of their own: a learned "bank:1453:1" is not the
+-- pack's "bank:1453:1" (favorites, history), nor a sent one
+local function own(parts, build)
+	local list = {}
+	for _, origin in ipairs({ "pending", "learned" }) do
+		local prefix = Learned.SOURCE .. ":" .. (origin == "learned" and "sent:" or "")
+		for _, entry in ipairs(build(parts[origin])) do
+			entry.id = prefix .. tostring(entry.id)
+			entry.origin = origin
+			list[#list + 1] = entry
+		end
 	end
-	return entries
+	return list
 end
 
 local function enabled(id)
@@ -191,22 +220,30 @@ end
 -- Hands every provider what the records give, or nothing (off: nil)
 function Learned.Push(data)
 	local on = data ~= nil
+	local parts = on and Learned.Split(data)
 	if ns.Services then
-		ns.Services.SetExtra(Learned.SOURCE, on and own(ns.Services.Entries(Learned.ServicesData(data))) or nil)
+		ns.Services.SetExtra(Learned.SOURCE, on and own(parts, function(part)
+			return ns.Services.Entries(Learned.ServicesData(part))
+		end) or nil)
 		if ns.Services.SetNames then -- who gives each service: our places are named after them (#392)
 			ns.Services.SetNames(Learned.SOURCE, on and Learned.ServiceNames(data) or nil)
 		end
 	end
 	if ns.MeetingStones then
 		local stones = on and enabled("meetingstones") and ns.Packs.Get("meetingstones")
-		ns.MeetingStones.SetExtra(Learned.SOURCE, on and own(ns.MeetingStones.Entries(
-			Learned.MeetingStonesData(data, stones and stones.activities))) or nil)
+		ns.MeetingStones.SetExtra(Learned.SOURCE, on and own(parts, function(part)
+			return ns.MeetingStones.Entries(Learned.MeetingStonesData(part, stones and stones.activities))
+		end) or nil)
 	end
 	if ns.SpiritHealers then
-		ns.SpiritHealers.SetExtra(Learned.SOURCE, on and own(ns.SpiritHealers.Entries(Learned.GraveyardsData(data))) or nil)
+		ns.SpiritHealers.SetExtra(Learned.SOURCE, on and own(parts, function(part)
+			return ns.SpiritHealers.Entries(Learned.GraveyardsData(part))
+		end) or nil)
 	end
 	if ns.Trainers then -- as services: our places named after them, and theirs where we have none
-		ns.Trainers.SetExtra(Learned.SOURCE, on and own(ns.Trainers.Entries(Learned.TrainersData(data))) or nil)
+		ns.Trainers.SetExtra(Learned.SOURCE, on and own(parts, function(part)
+			return ns.Trainers.Entries(Learned.TrainersData(part))
+		end) or nil)
 		ns.Trainers.SetNames(Learned.SOURCE, on and Learned.TrainerNames(data) or nil)
 	end
 	if ns.Gathering and ns.Gathering.SetOpened then -- chests, and books through it
@@ -217,15 +254,17 @@ function Learned.Push(data)
 	end
 end
 
--- How many records the results come from: a kill or a loot changes nothing here
+-- How many records the results come from, and how many of them are sent (a
+-- record sent changes its tooltip, #412): a kill or a loot changes nothing here
 local function signature(data)
-	local n = 0
-	for _, kind in ipairs({ "npcs", "objects", "graveyards", "opened", "entrances" }) do
-		for _ in pairs(data[kind] or {}) do
+	local n, sent = 0, 0
+	for _, kind in ipairs(Learned.KINDS) do
+		for _, record in pairs(data[kind] or {}) do
 			n = n + 1
+			sent = sent + (record.sent and 1 or 0)
 		end
 	end
-	return n
+	return n .. ":" .. sent
 end
 
 local last, waiting

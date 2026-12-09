@@ -565,7 +565,7 @@ step = function(build)
 		ms = debugprofilestop() - build.start,
 	}
 	if provider and provider:IsEnabled() then
-		provider:SetEntries(build.entries, { frozen = true })
+		provider:SetEntries(ns.WithOrigin(build.entries, "questiedb"), { frozen = true })
 		if ns.Books then
 			ns.Books.SetExtra("questiedb", build.books)
 		end
