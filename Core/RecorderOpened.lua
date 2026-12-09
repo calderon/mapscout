@@ -28,9 +28,11 @@ Recorder.TOOLTIP_OBJECT = 4 -- Enum.TooltipDataType.Object, when the client has 
 local lastObject -- { name, at }: the last world object a tooltip named
 local told = {} -- object GUIDs already told while the recorder runs
 
--- A name without the game's colour codes ("|cffff00ffCofre maltrecho|r")
+-- A name without the game's colour codes ("|cffff00ffCofre maltrecho|r").
+-- nil for a secret value: the game hides some tooltip texts from addons (seen
+-- on 2026-12-10 while queued for a dungeon), and touching one is an error.
 function Recorder.PlainName(text)
-	if type(text) ~= "string" then
+	if type(text) ~= "string" or (issecretvalue and issecretvalue(text)) then
 		return nil
 	end
 	text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")

@@ -94,6 +94,15 @@ describe("Core/RecorderOpened.lua", function()
 		assert.is_nil(Recorder.PlainName("  "))
 	end)
 
+	it("leaves out a name the game keeps secret", function()
+		local hidden = "Cofre maltrecho"
+		_G.issecretvalue = function(v) return v == hidden end
+		local ok, name = pcall(Recorder.PlainName, hidden)
+		_G.issecretvalue = nil
+		assert.is_true(ok)
+		assert.is_nil(name)
+	end)
+
 	it("keeps one record per object and place, adding the name a kept one lacked", function()
 		local list = {}
 		local entry, key, new = Recorder.AddOpened(list, { object = 106319, map = 1436, x = 0.484, y = 0.608 }, 10)
