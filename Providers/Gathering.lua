@@ -146,9 +146,10 @@ end
 -- The pack's rows with the spots of opened objects added (#401): a copy of
 -- data.maps where something is added ({ [mapID] = { [kind] = { [objectID] =
 -- { x1, y1, ... } } } }, 0-10000), the pack's own tables elsewhere. opened:
--- lists of { object, map, x, y } (0-1); only objects the pack knows, of the
--- kinds wanted (nil: any).
-function Gathering.WithOpened(data, opened, wanted)
+-- lists of { object, map, x, y, origin } (0-1); only objects the pack knows,
+-- of the kinds wanted (nil: any). origins: a table to fill with where the
+-- spots added to each row come from ({ [row] = origin }, #412), or nil.
+function Gathering.WithOpened(data, opened, wanted, origins)
 	local maps = data and data.maps or {}
 	if not opened or #opened == 0 then
 		return maps
@@ -184,6 +185,9 @@ function Gathering.WithOpened(data, opened, wanted)
 				byKind[kind][record.object], copied[mapID][key] = row, true
 			end
 			local row = byKind[kind][record.object]
+			if origins then
+				origins[row] = ns.JoinOrigins(origins[row], record.origin or "learned")
+			end
 			row[#row + 1] = math.floor(record.x * 10000 + 0.5)
 			row[#row + 1] = math.floor(record.y * 10000 + 0.5)
 		end
@@ -191,11 +195,24 @@ function Gathering.WithOpened(data, opened, wanted)
 	return copy
 end
 
+-- Where a row of Gathering.WithOpened comes from (#412): the pack's as it is
+-- ("mapscout"), with spots the player opened added (both), or only those;
+-- the player's as origins (WithOpened's) says, else "learned"
+function Gathering.RowOrigin(data, mapID, kind, objectID, row, origins)
+	local byKind = data and data.maps and data.maps[mapID]
+	local packed = byKind and byKind[kind] and byKind[kind][objectID]
+	if row == packed then
+		return "mapscout"
+	end
+	local own = origins and origins[row] or "learned"
+	return packed and ns.JoinOrigins("mapscout", own) or own
+end
+
 -- The pack's results: one per kind of object and map (opened: the player's
 -- opened objects to add, Gathering.WithOpened)
 function Gathering.PackEntries(data, locale, opened)
-	local list = {}
-	for mapID, kinds in pairs(Gathering.WithOpened(data, opened, Gathering.KINDS)) do
+	local list, origins = {}, {}
+	for mapID, kinds in pairs(Gathering.WithOpened(data, opened, Gathering.KINDS, origins)) do
 		for kind, objects in pairs(kinds) do
 			if Gathering.KINDS[kind] then
 				for objectID, row in pairs(objects) do
@@ -206,8 +223,10 @@ function Gathering.PackEntries(data, locale, opened)
 						for i, value in ipairs(row) do
 							points[i] = value / 10000
 						end
-						list[#list + 1] = Gathering.Entry(("pack:%s:%d:%d"):format(kind, mapID, objectID), kind, mapID,
+						local entry = Gathering.Entry(("pack:%s:%d:%d"):format(kind, mapID, objectID), kind, mapID,
 							name, points, names.enUS)
+						entry.origin = Gathering.RowOrigin(data, mapID, kind, objectID, row, origins)
+						list[#list + 1] = entry
 					end
 				end
 			end
@@ -227,7 +246,8 @@ local function push()
 			chests = chests + 1
 		end
 	end
-	for _, entries in pairs(extra) do
+	for source, entries in pairs(extra) do
+		ns.WithOrigin(entries, source)
 		for _, entry in ipairs(entries) do
 			list[#list + 1] = entry
 			if entry.category == "treasure" then

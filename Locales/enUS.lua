@@ -76,6 +76,14 @@ local EN = {
 	RESULTS_FOLD = "Click: hide the points",
 	PREVIEW_AREAS = "Found around these areas.",
 	PREVIEW_DISTANCE = "%s away",
+	PREVIEW_ORIGIN = "Source: %s",
+	ORIGIN_MAPSCOUT = "MapScout",
+	ORIGIN_PENDING = "pending contribution",
+	ORIGIN_LEARNED = "discovered by you",
+	ORIGIN_OWN = "%s (%s)", -- MapScout (discovered by you)
+	ORIGIN_ALSO = "also %s", -- MapScout (also discovered by you): the pack's and the player's
+	ORIGIN_QUESTIEDB = "QuestieDB",
+	ORIGIN_GATHERMATE2 = "GatherMate2",
 
 	-- Going to a result
 

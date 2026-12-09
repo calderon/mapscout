@@ -73,7 +73,7 @@ function Dungeons.Entries(data, learned)
 	local others = data.otherNames or {}
 	local otherNames, otherEnglish = others[GetLocale()] or {}, others.enUS or {}
 	local order = {}
-	local function add(instance, kind, uiMap, x, y, level, wing, index, note, hint)
+	local function add(instance, kind, uiMap, x, y, level, wing, index, note, hint, origin)
 		local name = names[instance] or english[instance]
 		if not (name and CATEGORY[kind]) then
 			return
@@ -129,28 +129,30 @@ function Dungeons.Entries(data, learned)
 			y = py,
 			icon = Dungeons.ICONS[kind],
 			weight = mapID and 0.6 or 0.5,
+			origin = origin or "mapscout", -- where its point comes from (#412)
 		}
 		order[entry] = instance + (index or 0) / 100
 		entries[#entries + 1] = entry
 	end
 	learned = learned or {}
 	-- an entrance's point, the pack's when checked, else one a player saw: uiMap, x, y (0-1)
+	-- and where it comes from (#412: the pack's, else the source's, seen.origin)
 	local function pointOf(instance, row)
 		if row[2] > 0 then
-			return row[2], row[3] / 10000, row[4] / 10000
+			return row[2], row[3] / 10000, row[4] / 10000, "mapscout"
 		end
 		local seen = learned[instance]
 		if seen and seen.map and seen.x and seen.y then
-			return seen.map, seen.x, seen.y
+			return seen.map, seen.x, seen.y, seen.origin or "learned"
 		end
-		return 0, 0, 0
+		return 0, 0, 0, "mapscout"
 	end
 	for instance, row in pairs(data.entrances) do
 		local kind, level = row[1], row[5]
 		local from = via[instance] and data.entrances[via[instance][1]]
-		local fromMap, fromX, fromY = 0, 0, 0
+		local fromMap, fromX, fromY, fromOrigin = 0, 0, 0, nil
 		if from then
-			fromMap, fromX, fromY = pointOf(via[instance][1], from)
+			fromMap, fromX, fromY, fromOrigin = pointOf(via[instance][1], from)
 		end
 		if from and fromMap > 0 then
 			local source, part = via[instance][1], via[instance][2]
@@ -158,14 +160,15 @@ function Dungeons.Entries(data, learned)
 			if part then
 				sourceName = L.DUNGEONS_WITH_WING:format(sourceName, (wingNames(part)))
 			end
-			add(instance, kind, fromMap, fromX, fromY, level, nil, nil, L.DUNGEONS_VIA:format(sourceName), hints[source])
+			add(instance, kind, fromMap, fromX, fromY, level, nil, nil, L.DUNGEONS_VIA:format(sourceName), hints[source],
+				fromOrigin)
 		elseif doors[instance] and #doors[instance] > 0 then
 			for index, door in ipairs(doors[instance]) do
 				add(instance, kind, door[2], door[3] / 10000, door[4] / 10000, level, door[1], index, nil, hints[instance])
 			end
 		else
-			local uiMap, x, y = pointOf(instance, row)
-			add(instance, kind, uiMap, x, y, level, nil, nil, nil, hints[instance])
+			local uiMap, x, y, origin = pointOf(instance, row)
+			add(instance, kind, uiMap, x, y, level, nil, nil, nil, hints[instance], origin)
 		end
 	end
 	table.sort(entries, function(a, b) return order[a] < order[b] end)
@@ -199,7 +202,8 @@ local function push()
 	table.sort(sources) -- the same result on every build
 	for _, source in ipairs(sources) do
 		for instance, point in pairs(extra[source]) do
-			learned[instance] = learned[instance] or point
+			learned[instance] = learned[instance]
+				or { map = point.map, x = point.x, y = point.y, origin = point.origin or source }
 		end
 	end
 	provider:SetEntries(Dungeons.Entries(ns.Packs.Get("dungeons"), learned))

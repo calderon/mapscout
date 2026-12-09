@@ -146,6 +146,7 @@ function Creatures.Entry(npc, creature, locale, wanted)
 		areas = areas,
 		levels = creature.levels, -- shared, not copied: thousands of creatures
 		areaColor = Creatures.COLORS[creature.reaction] or Creatures.COLORS.neutral,
+		origin = creature.origin or "mapscout", -- the pack's, unless Creatures.Joined says (#412)
 	}
 end
 
@@ -238,6 +239,7 @@ function Creatures.Joined(data, extra)
 		for npc, other in pairs(extra[source]) do
 			local mine = creatures[npc]
 			if not mine then
+				other.origin = other.origin or source -- the source's own table: the same every build
 				creatures[npc] = other
 			else
 				local shaped = areasOff(other.shaped, mapsOf(mine))
@@ -257,7 +259,8 @@ function Creatures.Joined(data, extra)
 					creatures[npc] = { names = names, quests = mine.quests, also = mine.also,
 						rank = mine.rank or other.rank, levels = mine.levels or other.levels,
 						reaction = mine.reaction, areas = mine.areas, points = mine.points,
-						shaped = #shaped > 0 and shaped or mine.shaped }
+						shaped = #shaped > 0 and shaped or mine.shaped,
+						origin = ns.JoinOrigins(mine.origin or "mapscout", other.origin or source) }
 				end
 			end
 		end

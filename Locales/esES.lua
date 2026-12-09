@@ -78,6 +78,10 @@ L.PREVIEW_AREAS = "Se encuentra por estas zonas."
 
 -- Vista previa
 L.PREVIEW_DISTANCE = "a %s"
+L.PREVIEW_ORIGIN = "Fuente: %s"
+L.ORIGIN_PENDING = "pendiente de contribución"
+L.ORIGIN_LEARNED = "descubierto por ti"
+L.ORIGIN_ALSO = "también %s"
 
 -- Ir a un resultado
 

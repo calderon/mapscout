@@ -121,8 +121,9 @@ end
 -- { [objectID] = { name, title, places, quests } }) for objects the pack
 -- hasn't. One result per object, with its places on every map.
 function Books.Entries(data, locale, extra, opened)
-	local byObject = {}
-	local maps = ns.Gathering and ns.Gathering.WithOpened and ns.Gathering.WithOpened(data, opened, { book = true })
+	local byObject, origins = {}, {} -- objectID -> its spots, where they come from (#412)
+	local added = {} -- row -> where the spots the player opened come from (Gathering.WithOpened)
+	local maps = ns.Gathering and ns.Gathering.WithOpened and ns.Gathering.WithOpened(data, opened, { book = true }, added)
 		or (data and data.maps) or {}
 	for mapID, kinds in pairs(maps) do
 		for objectID, row in pairs(kinds[Books.KIND] or {}) do
@@ -133,6 +134,9 @@ function Books.Entries(data, locale, extra, opened)
 			if #points >= 2 then
 				byObject[objectID] = byObject[objectID] or {}
 				table.insert(byObject[objectID], { mapID = mapID, points = points })
+				local rowOrigin = ns.Gathering and ns.Gathering.RowOrigin
+					and ns.Gathering.RowOrigin(data, mapID, Books.KIND, objectID, row, added) or "mapscout"
+				origins[objectID] = ns.JoinOrigins(origins[objectID], rowOrigin)
 			end
 		end
 	end
@@ -147,6 +151,7 @@ function Books.Entries(data, locale, extra, opened)
 			if not byObject[objectID] and not others[objectID] and book.places and #book.places > 0 then
 				others[objectID] = book
 				byObject[objectID] = book.places -- shared, not copied
+				origins[objectID] = source
 			end
 		end
 	end
@@ -201,6 +206,7 @@ function Books.Entries(data, locale, extra, opened)
 				bookItems = items,
 				bookQuests = book.quests,
 				moreTooltip = Books.AddStatus,
+				origin = origins[objectID],
 			}
 		end
 	end

@@ -122,13 +122,33 @@ describe("Adapters/Learned.lua", function()
 		assert.are.same({ "learned:class:MAGE:1455:1" }, { given.trainers.entries[1].id })
 		assert.are.same({ kind = "class", what = "MAGE", mapID = 1455, x = 0.2, y = 0.3, name = "Khelden Bremen" },
 			given.trainerNames.entries[1])
-		assert.are.same({ { object = 19019, map = 1436, x = 0.2653, y = 0.7276 } }, given.opened.entries)
-		assert.are.same({ [48] = { map = 1440, x = 0.14, y = 0.14 } }, given.entrances.entries)
+		assert.are.same({ { object = 19019, map = 1436, x = 0.2653, y = 0.7276, origin = "pending" } }, given.opened.entries)
+		assert.are.same({ [48] = { map = 1440, x = 0.14, y = 0.14, origin = "pending" } }, given.entrances.entries)
 		on = false
 		listen(false)
 		assert.is_nil(given.trainers.entries)
 		assert.is_nil(given.opened.entries)
 		assert.is_nil(given.entrances.entries)
+	end)
+
+	it("tells what is sent from what isn't, and builds again when something is sent (#412)", function()
+		listen(true)
+		for _, entry in ipairs(given.services.entries) do
+			assert.are.equal("pending", entry.origin)
+		end
+		local bank = DATA.npcs[2455]
+		bank.sent = true
+		given = {}
+		change()
+		RunTimers()
+		local origins = {}
+		for _, entry in ipairs(given.services.entries) do
+			origins[entry.id] = entry.origin
+		end
+		bank.sent = nil
+		assert.are.equal(3, #given.services.entries)
+		assert.are.equal("learned", origins["learned:sent:bank:1455:1"]) -- an id of its own
+		assert.are.equal("pending", origins["learned:mailbox:1455:2"])
 	end)
 
 	it("builds again a while after the records change, only when they did", function()

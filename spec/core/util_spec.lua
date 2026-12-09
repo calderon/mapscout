@@ -115,6 +115,53 @@ describe("Core/Util.lua", function()
 		end)
 	end)
 
+	describe("origins (#412)", function()
+		it("lists an entry's origins once each: ours, the player's, then the rest by name", function()
+			assert.are.same({}, ns.Origins({}))
+			assert.are.same({ "questiedb" }, ns.Origins({ origin = "questiedb" }))
+			assert.are.same({ "mapscout", "learned", "gathermate2", "questiedb" },
+				ns.Origins({ origin = { "questiedb", "learned", "gathermate2", "mapscout", "learned" } }))
+		end)
+
+		it("joins two origins: one string when they are the same, else a list", function()
+			assert.is_nil(ns.JoinOrigins(nil, nil))
+			assert.are.equal("mapscout", ns.JoinOrigins("mapscout", nil))
+			assert.are.equal("mapscout", ns.JoinOrigins("mapscout", "mapscout"))
+			assert.are.same({ "mapscout", "questiedb" }, ns.JoinOrigins("questiedb", "mapscout"))
+			assert.are.same({ "mapscout", "learned", "questiedb" }, ns.JoinOrigins({ "mapscout", "questiedb" }, "learned"))
+		end)
+
+		it("gives an origin only to the entries without one", function()
+			local mine, theirs = {}, { origin = "Other addon" }
+			ns.WithOrigin({ mine, theirs }, "questiedb")
+			assert.are.equal("questiedb", mine.origin)
+			assert.are.equal("Other addon", theirs.origin)
+		end)
+
+		it("says the player's own records as part of MapScout's name", function()
+			LoadAddonFile("Locales/enUS.lua", ns)
+			assert.is_nil(ns.OriginText({}))
+			assert.are.equal("MapScout, QuestieDB", ns.OriginText({ origin = { "questiedb", "mapscout" } }))
+			assert.are.equal("MapScout (pending contribution)", ns.OriginText({ origin = "pending" }))
+			assert.are.equal("MapScout (discovered by you)", ns.OriginText({ origin = "learned" }))
+			assert.are.equal("MapScout (also discovered by you), GatherMate2",
+				ns.OriginText({ origin = { "gathermate2", "learned", "mapscout" } }))
+			assert.are.equal("MapScout (pending contribution, discovered by you)",
+				ns.OriginText({ origin = { "learned", "pending" } }))
+			assert.are.equal("Other addon", ns.OriginText({ origin = "Other addon" }))
+		end)
+
+		it("marks each entry of JoinSources with where it comes from", function()
+			local bank = { id = "pack", category = "bank", mapID = 1, x = 0.5, y = 0.5 }
+			local inn = { id = "q-inn", category = "inn", mapID = 1, x = 0.2, y = 0.2 }
+			local stable = { id = "l-stable", category = "stable", mapID = 1, x = 0.4, y = 0.4 }
+			ns.JoinSources({ bank }, { questiedb = { inn }, learned = { stable } }, 0.01)
+			assert.are.equal("mapscout", bank.origin)
+			assert.are.equal("questiedb", inn.origin)
+			assert.are.equal("learned", stable.origin)
+		end)
+	end)
+
 	describe("JoinSources", function()
 		it("keeps its own, then the player's records, then the rest, without the same thing twice", function()
 			local bank = { id = "pack", category = "bank", mapID = 1, x = 0.5, y = 0.5 }

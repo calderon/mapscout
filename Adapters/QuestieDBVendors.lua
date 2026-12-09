@@ -39,6 +39,12 @@ ns.QuestieVendors = Vendors
 
 Vendors.STEP = 500 -- most items checked per frame
 
+-- A source of ours, marked as QuestieDB's for its tooltip (#412)
+local function fromQuestie(source)
+	source.origin = "questiedb"
+	return source
+end
+
 -- An NPC as a vendor: its source (Items.VendorSource, one table for every
 -- item it sells), or false when it is hostile to the player (who:
 -- Adapter.Player()) or has no place on a known map
@@ -54,7 +60,8 @@ function Vendors.Npc(npcID, who)
 	end
 	-- what it sells, as its title says ("Tailoring Supplies"), when it has one
 	local title = DB.Npc.subName and DB.Npc.subName(npcID)
-	return ns.Items.VendorSource(npcID, name, mapID, x, y, type(title) == "string" and title ~= "" and title or nil)
+	return fromQuestie(ns.Items.VendorSource(npcID, name, mapID, x, y,
+		type(title) == "string" and title ~= "" and title or nil))
 end
 
 -- An item's names: { [locale] = name, enUS = its English name }
@@ -79,8 +86,8 @@ function Vendors.DropNpc(npcID, who)
 	if not (creature and creature.shaped and #creature.shaped > 0) then
 		return false
 	end
-	return ns.Items.DropSource("npc", npcID, ns.LocalName(creature.names, who.locale), creature.shaped,
-		creature.levels)
+	return fromQuestie(ns.Items.DropSource("npc", npcID, ns.LocalName(creature.names, who.locale), creature.shaped,
+		creature.levels))
 end
 
 -- An object that drops items (a chest, a plant): its source, or false
@@ -95,7 +102,7 @@ function Vendors.DropObject(objectID)
 	if #places == 0 then
 		return false
 	end
-	return ns.Items.DropSource("object", objectID, name, places)
+	return fromQuestie(ns.Items.DropSource("object", objectID, name, places))
 end
 
 -- A container opened from the bags: its source, or false
@@ -104,7 +111,7 @@ function Vendors.DropItem(containerID)
 	if not name or name == "" then
 		return false
 	end
-	return ns.Items.DropSource("item", containerID, name)
+	return fromQuestie(ns.Items.DropSource("item", containerID, name))
 end
 
 -- Each ID of a list through make, once per ID (cache: { [id] = value or false })

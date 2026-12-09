@@ -78,11 +78,12 @@ function Preview.PointTooltip(owner, label, at)
 		return
 	end
 	local entry = { name = label.name, subtitle = label.subtitle, details = label.details,
-		moreTooltip = label.moreTooltip, levels = label.levels,
+		moreTooltip = label.moreTooltip, levels = label.levels, origin = label.origin,
 		mapID = at and at.mapID or label.mapID, x = at and at.x or label.x, y = at and at.y or label.y }
 	local yards = ns.DistanceToPlayer(entry.mapID, entry.x, entry.y)
 	tooltip:SetOwner(owner, "ANCHOR_RIGHT")
 	Preview.FillTooltip(tooltip, { item = { entry = entry } }, entry.subtitle, yards and ns.FormatDistance(yards))
+	Preview.AddOrigin(tooltip, entry)
 	tooltip:Show()
 end
 
@@ -503,7 +504,7 @@ function Preview.LabelOf(place)
 		end
 	end
 	if place.spots and not place.areaColor then
-		local label = { name = place.name, subtitle = place.subtitle }
+		local label = { name = place.name, subtitle = place.subtitle, origin = place.origin }
 		return function()
 			return label
 		end
@@ -745,6 +746,15 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 	-- player has it, #390)
 	if type(entry.moreTooltip) == "function" then
 		ns.API.SafeCall(entry.moreTooltip, tooltip, entry)
+	end
+end
+
+-- Where a result's data comes from (#412): the tooltip's very last line,
+-- after any hint its caller adds; nothing when it isn't known
+function Preview.AddOrigin(tooltip, entry)
+	local origin = ns.OriginText(entry)
+	if origin then
+		tooltip:AddLine(L.PREVIEW_ORIGIN:format(origin), 0.5, 0.5, 0.5)
 	end
 end
 

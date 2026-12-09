@@ -164,7 +164,7 @@ provider = MapScoutAPI:RegisterProvider("transport", {
 		{ id = "lifts", name = L.TRANSPORT_LIFTS, filter = "lift", filterAliases = ns.Words("LIFTS") },
 	},
 	OnEnable = function()
-		provider:SetEntries(Transport.Entries((ns.Packs.Get("transport"))))
+		provider:SetEntries(ns.WithOrigin(Transport.Entries((ns.Packs.Get("transport"))), "mapscout"))
 	end,
 	OnDisable = function()
 		ns.Packs.Release("transport")

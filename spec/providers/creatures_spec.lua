@@ -173,6 +173,9 @@ describe("Providers/Creatures.lua", function()
 		assert.are.equal("rare", joined.creatures[79].rank)
 		assert.are.same({ 10, 10 }, joined.creatures[79].levels)
 		assert.are.equal("rare", joined.creatures[80].rank) -- ours wins
+		-- where each comes from (#412): 79 learns its level from QuestieDB; 80 nothing
+		assert.are.same({ "mapscout", "questiedb" }, ns.Creatures.Entry(79, joined.creatures[79], "esES").origin)
+		assert.are.equal("mapscout", ns.Creatures.Entry(80, joined.creatures[80], "esES").origin)
 	end)
 
 	it("keeps the rank and reaction of a creature joined with another source's", function()
