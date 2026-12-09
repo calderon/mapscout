@@ -23,6 +23,9 @@
 -- Blackrock Mountain, from Searing Gorge or the Burning Steppes) tells it in
 -- its note (DUNGEONS_HINT_<HINT>), and so do the ones entered through it. Each
 -- way in becomes its own result only once its point is checked in the game.
+-- An entrance the player walked through (#401: the contribution mode's
+-- records, Dungeons.SetExtra) places an instance whose point the pack hasn't
+-- checked yet; a checked one always wins.
 -- A point on a continent map (the pack stores it there when zone maps overlap)
 -- is placed in its zone by the game, always on the outdoor zone or city
 -- (ns.PlaceOutdoors).
@@ -58,7 +61,8 @@ local function wingNames(wing)
 	return L[key], ns.L_EN[key]
 end
 
-function Dungeons.Entries(data)
+-- learned: { [instance] = { map, x, y } } (0-1), entrances other sources saw
+function Dungeons.Entries(data, learned)
 	local entries = {}
 	if not (data and data.entrances and data.names) then
 		return entries
@@ -129,23 +133,39 @@ function Dungeons.Entries(data)
 		order[entry] = instance + (index or 0) / 100
 		entries[#entries + 1] = entry
 	end
+	learned = learned or {}
+	-- an entrance's point, the pack's when checked, else one a player saw: uiMap, x, y (0-1)
+	local function pointOf(instance, row)
+		if row[2] > 0 then
+			return row[2], row[3] / 10000, row[4] / 10000
+		end
+		local seen = learned[instance]
+		if seen and seen.map and seen.x and seen.y then
+			return seen.map, seen.x, seen.y
+		end
+		return 0, 0, 0
+	end
 	for instance, row in pairs(data.entrances) do
 		local kind, level = row[1], row[5]
 		local from = via[instance] and data.entrances[via[instance][1]]
-		if from and from[2] > 0 then
+		local fromMap, fromX, fromY = 0, 0, 0
+		if from then
+			fromMap, fromX, fromY = pointOf(via[instance][1], from)
+		end
+		if from and fromMap > 0 then
 			local source, part = via[instance][1], via[instance][2]
 			local sourceName = names[source] or english[source] or ""
 			if part then
 				sourceName = L.DUNGEONS_WITH_WING:format(sourceName, (wingNames(part)))
 			end
-			add(instance, kind, from[2], from[3] / 10000, from[4] / 10000, level, nil, nil, L.DUNGEONS_VIA:format(sourceName),
-				hints[source])
+			add(instance, kind, fromMap, fromX, fromY, level, nil, nil, L.DUNGEONS_VIA:format(sourceName), hints[source])
 		elseif doors[instance] and #doors[instance] > 0 then
 			for index, door in ipairs(doors[instance]) do
 				add(instance, kind, door[2], door[3] / 10000, door[4] / 10000, level, door[1], index, nil, hints[instance])
 			end
 		else
-			add(instance, kind, row[2], row[3] / 10000, row[4] / 10000, level, nil, nil, nil, hints[instance])
+			local uiMap, x, y = pointOf(instance, row)
+			add(instance, kind, uiMap, x, y, level, nil, nil, nil, hints[instance])
 		end
 	end
 	table.sort(entries, function(a, b) return order[a] < order[b] end)
@@ -166,6 +186,32 @@ ns.RegisterDebug("dungeons", function()
 end, L.DEBUG_DUNGEONS)
 
 local provider
+local extra = {} -- source -> { [instance] = { map, x, y } } (Dungeons.SetExtra)
+
+local function push()
+	if not (provider and provider:IsEnabled()) then
+		return
+	end
+	local learned, sources = {}, {}
+	for source in pairs(extra) do
+		sources[#sources + 1] = source
+	end
+	table.sort(sources) -- the same result on every build
+	for _, source in ipairs(sources) do
+		for instance, point in pairs(extra[source]) do
+			learned[instance] = learned[instance] or point
+		end
+	end
+	provider:SetEntries(Dungeons.Entries(ns.Packs.Get("dungeons"), learned))
+end
+
+-- Entrances another source saw ({ [instance] = { map, x, y } }, nil drops
+-- them): where the pack has no checked point (#401)
+function Dungeons.SetExtra(source, entrances)
+	extra[source] = entrances
+	push()
+end
+
 provider = MapScoutAPI:RegisterProvider("dungeons", {
 	name = L.DUNGEONS_NAME,
 	description = L.DUNGEONS_DESCRIPTION,
@@ -177,7 +223,7 @@ provider = MapScoutAPI:RegisterProvider("dungeons", {
 		{ id = "raids", name = L.DUNGEONS_RAIDS, filter = "raid", filterAliases = ns.Words("RAIDS") },
 	},
 	OnEnable = function()
-		provider:SetEntries(Dungeons.Entries((ns.Packs.Get("dungeons"))))
+		push()
 	end,
 	OnDisable = function()
 		ns.Packs.Release("dungeons")

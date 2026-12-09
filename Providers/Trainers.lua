@@ -112,6 +112,66 @@ function Trainers.Entries(data)
 	return entries
 end
 
+-- Trainers' categories by the words of their title, in the order they are
+-- tried: { category, word keys }. Classes last ("Weapon Master" is no class).
+Trainers.TITLE_KINDS = {
+	{ "riding", { "TRAINER_RIDING" } },
+	{ "weapon", { "TRAINER_WEAPON" } },
+	{ "profession", { "TRAINER_ALCHEMY", "TRAINER_BLACKSMITHING", "TRAINER_COOKING", "TRAINER_ENCHANTING",
+		"TRAINER_ENGINEERING", "TRAINER_FISHING", "TRAINER_HERBALISM", "TRAINER_FIRSTAID", "TRAINER_SKINNING",
+		"TRAINER_LEATHERWORKING", "TRAINER_TAILORING", "TRAINER_MINING" } },
+}
+Trainers.CLASSES = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }
+
+local function titleNames(text, key)
+	for _, word in ipairs(ns.Words(key)) do
+		if text:find(" " .. ns.Normalize(word) .. " ", 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
+-- The Trainers category of a trainer by its title ("Mage Trainer",
+-- "Instructora de herrería"), or nil when it doesn't say. ownClass: the
+-- player's class (CLASS token): its trainers are "class", others "otherclass".
+function Trainers.CategoryOf(title, ownClass)
+	local text = " " .. ns.Normalize(title or "") .. " "
+	for _, kind in ipairs(Trainers.TITLE_KINDS) do
+		for _, key in ipairs(kind[2]) do
+			if titleNames(text, key) then
+				return kind[1]
+			end
+		end
+	end
+	for _, class in ipairs(Trainers.CLASSES) do
+		if titleNames(text, "TRAINER_" .. class) then
+			return (ownClass and class ~= ownClass) and "otherclass" or "class"
+		end
+	end
+	return nil
+end
+
+-- What a trainer teaches, by its title: its Trainers kind ("class",
+-- "profession", "riding", "weapon") and what ("MAGE", "alchemy", ""), as our
+-- pack has them; nil when the title doesn't say
+function Trainers.WhatOf(title)
+	local text = " " .. ns.Normalize(title or "") .. " "
+	for _, kind in ipairs(Trainers.TITLE_KINDS) do
+		for _, key in ipairs(kind[2]) do
+			if titleNames(text, key) then
+				return kind[1], kind[1] == "profession" and key:sub(9):lower() or ""
+			end
+		end
+	end
+	for _, class in ipairs(Trainers.CLASSES) do
+		if titleNames(text, "TRAINER_" .. class) then
+			return "class", class
+		end
+	end
+	return nil
+end
+
 -- Whether the pack has a trainer on this map (for either faction): there, our
 -- own data replaces other sources (Adapters/QuestieDBServices.lua)
 function Trainers.Covers(data, mapID)

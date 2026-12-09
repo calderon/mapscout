@@ -15,6 +15,9 @@
 -- which ones are books. The pack is only loaded while this provider is on.
 -- Its tooltip says whether the player has the book's item or handed it in,
 -- else who to hand it in to (read when shown).
+-- A book the player opened where the pack has none of it (#401: the
+-- contribution mode's records, through Gathering.SetOpened) is one more
+-- place of that book's result, when the pack knows the object is a book.
 
 local _, ns = ...
 local L = ns.L
@@ -117,9 +120,11 @@ end
 -- The books: the pack's, then other sources' (QuestieDB's, Books.SetExtra:
 -- { [objectID] = { name, title, places, quests } }) for objects the pack
 -- hasn't. One result per object, with its places on every map.
-function Books.Entries(data, locale, extra)
+function Books.Entries(data, locale, extra, opened)
 	local byObject = {}
-	for mapID, kinds in pairs(data and data.maps or {}) do
+	local maps = ns.Gathering and ns.Gathering.WithOpened and ns.Gathering.WithOpened(data, opened, { book = true })
+		or (data and data.maps) or {}
+	for mapID, kinds in pairs(maps) do
 		for objectID, row in pairs(kinds[Books.KIND] or {}) do
 			local points = {}
 			for i, value in ipairs(row) do
@@ -209,7 +214,9 @@ local extra = {} -- source -> its books (Books.SetExtra)
 
 local function push()
 	if provider and provider:IsEnabled() then
-		provider:SetEntries(Books.Entries(ns.Packs.Get("gathering"), GetLocale(), extra), { frozen = true })
+		local gathering = ns.Gathering
+		provider:SetEntries(Books.Entries(ns.Packs.Get("gathering"), GetLocale(), extra,
+			gathering and gathering.AllOpened and gathering.AllOpened()), { frozen = true })
 	end
 end
 
@@ -219,6 +226,9 @@ function Books.SetExtra(source, books)
 	extra[source] = books
 	push()
 end
+
+-- The objects opened changed (Gathering.SetOpened): their books again
+Books.Refresh = push
 
 provider = MapScoutAPI:RegisterProvider("books", {
 	name = L.BOOKS_NAME,

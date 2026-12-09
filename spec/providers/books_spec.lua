@@ -39,7 +39,7 @@ describe("Providers/Books.lua", function()
 		frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Locales/enUS.lua", "Locales/esES.lua", "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua",
 			"Core/Packs.lua", "API/MapScoutAPI.lua", "API/Registry.lua", "Search/Query.lua", "Search/Index.lua",
-			"Search/Engine.lua", "Providers/Books.lua" }) do
+			"Search/Engine.lua", "Providers/Books.lua", "Providers/Gathering.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		frame:Fire("ADDON_LOADED", "MapScout")
@@ -68,6 +68,52 @@ describe("Providers/Books.lua", function()
 		assert.are.equal(2, #book.points)
 		assert.are.same({ 1426, 0.45, 0.7, "Dun Morogh" },
 			{ book.points[1].mapID, book.points[1].x, book.points[1].y, book.points[1].subtitle })
+	end)
+
+	it("adds a place the player opened a book at to that book, when the pack knows it is one (#401)", function()
+		ns.Gathering.SetOpened("learned", {
+			{ object = 409562, map = 1455, x = 0.3, y = 0.4 }, -- the same book, somewhere new
+			{ object = 106319, map = 1455, x = 0.5, y = 0.5 }, -- a chest: not a book
+			{ object = 999, map = 1455, x = 0.5, y = 0.5 }, -- unknown to the pack: nothing
+		})
+		local entries = ns.Registry.Get("books").entries
+		assert.are.equal(1, #entries) -- the same result, not one more
+		local book = entries[1]
+		assert.are.equal(3, #book.points)
+		local maps = {}
+		for i, point in ipairs(book.points) do
+			maps[i] = point.mapID
+		end
+		table.sort(maps)
+		assert.are.same({ 1426, 1453, 1455 }, maps)
+		assert.are.same({ 7000 }, { pack.maps[1426].book[409562][2] }) -- the pack itself unchanged
+		assert.is_nil(pack.maps[1455])
+		ns.Gathering.SetOpened("learned", nil)
+		assert.are.equal(2, #ns.Registry.Get("books").entries[1].points)
+	end)
+
+	it("adds an opened chest to its result on that map, or makes one on a map the pack hasn't it on", function()
+		ns.Registry.SetEnabled("gathering", true)
+		local function chests()
+			local list = {}
+			for _, entry in ipairs(ns.Registry.Get("gathering").entries) do
+				if entry.category == "treasure" then
+					local count = 0
+					for _, spot in ipairs(entry.spots) do
+						count = count + #spot.points / 2
+					end
+					list[#list + 1] = entry.mapID .. ":" .. count
+				end
+			end
+			table.sort(list)
+			return list
+		end
+		assert.are.same({ "1426:1" }, chests())
+		ns.Gathering.SetOpened("learned", {
+			{ object = 106319, map = 1426, x = 0.2, y = 0.2 },
+			{ object = 106319, map = 1455, x = 0.5, y = 0.5 },
+		})
+		assert.are.same({ "1426:2", "1455:1" }, chests())
 	end)
 
 	it("makes a book found once a single point, with no list of places", function()

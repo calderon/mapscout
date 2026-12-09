@@ -5,6 +5,8 @@ describe("Adapters/Learned.lua", function()
 
 	local DATA = {
 		npcs = {
+			[198] = { id = 198, name = "Khelden Bremen", services = { trainer = true }, title = "Instructor de magos",
+				faction = "Alliance", map = 1455, x = 0.2, y = 0.3 },
 			[2455] = { id = 2455, services = { bank = true }, faction = "Alliance", map = 1455, x = 0.35, y = 0.6 },
 			[5520] = { id = 5520, services = { vendor = true, repair = true }, faction = "Horde", map = 1455, x = 0.5,
 				y = 0.5 },
@@ -15,6 +17,10 @@ describe("Adapters/Learned.lua", function()
 			["meetingstone:1436:500:500"] = { service = "meetingstone", map = 1436, x = 0.5, y = 0.5, activities = { 799 } },
 		},
 		graveyards = { ["death:1429:400:500"] = { map = 1429, x = 0.4, y = 0.5, how = "death" } },
+		opened = { ["19019:1436:265:727"] = { object = 19019, map = 1436, x = 0.2653, y = 0.7276 } },
+		entrances = {
+			["48:1440:140:140"] = { instance = 48, map = 1440, x = 0.14, y = 0.14, name = "Cavernas de Brazanegra" },
+		},
 	}
 
 	before_each(function()
@@ -67,6 +73,22 @@ describe("Adapters/Learned.lua", function()
 			end
 			return list
 		end }
+		ns.Trainers = {
+			WhatOf = function(title) return title == "Instructor de magos" and "class" or nil, "MAGE" end,
+			Entries = function(data)
+				local list = {}
+				for mapID, rows in pairs(data.maps) do
+					for i, row in ipairs(rows) do
+						list[#list + 1] = { id = ("%s:%s:%d:%d"):format(row[1], row[2], mapID, i) }
+					end
+				end
+				return list
+			end,
+			SetExtra = sink("trainers"),
+			SetNames = sink("trainerNames"),
+		}
+		ns.Gathering = { SetOpened = sink("opened") }
+		ns.Dungeons = { SetExtra = sink("entrances") }
 		LoadAddonFile("Adapters/Learned.lua", ns)
 	end)
 
@@ -93,6 +115,20 @@ describe("Adapters/Learned.lua", function()
 		listen(false)
 		assert.is_nil(given.services.entries)
 		assert.is_nil(given.healers.entries)
+	end)
+
+	it("hands trainers, opened objects and entrances to their providers (#401)", function()
+		listen(true)
+		assert.are.same({ "learned:class:MAGE:1455:1" }, { given.trainers.entries[1].id })
+		assert.are.same({ kind = "class", what = "MAGE", mapID = 1455, x = 0.2, y = 0.3, name = "Khelden Bremen" },
+			given.trainerNames.entries[1])
+		assert.are.same({ { object = 19019, map = 1436, x = 0.2653, y = 0.7276 } }, given.opened.entries)
+		assert.are.same({ [48] = { map = 1440, x = 0.14, y = 0.14 } }, given.entrances.entries)
+		on = false
+		listen(false)
+		assert.is_nil(given.trainers.entries)
+		assert.is_nil(given.opened.entries)
+		assert.is_nil(given.entrances.entries)
 	end)
 
 	it("builds again a while after the records change, only when they did", function()
