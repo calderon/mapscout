@@ -286,7 +286,7 @@ function Results.ItemByZone(entry, openMapID, words)
 			copy[key] = value
 		end
 		copy.loadSources, copy.ownSources, copy.load, copy.zones = nil, nil, nil, nil
-		copy.sources, copy.zonePart = sources, true
+		copy.sources, copy.zonePart, copy.zoneID = sources, true, zoneID
 		copy.mapID, copy.x, copy.y = nil, nil, nil
 		for _, source in ipairs(sources) do
 			if source.mapID then

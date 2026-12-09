@@ -119,6 +119,13 @@ end
 -- else opens the map of the one nearest to the player (its first place when
 -- that can't be known), never just the first of the list.
 function Waypoint.MapFor(entry, openMapID)
+	-- an item in one zone (#384: "Linen · Elsewhere › Ironforge"): that zone's
+	-- map, unless it is open or inside the open map's zone
+	local zoneID = entry.zonePart and entry.zoneID
+	if zoneID then
+		local open = ns.MapPlace(openMapID)
+		return (open and (open.mapID == zoneID or open.zoneID == zoneID)) and openMapID or zoneID
+	end
 	local spots = ns.PlacesOf(entry) -- an item's: also where its other sources are (#384)
 	if not spots then
 		return entry.mapID

@@ -89,6 +89,14 @@ describe("UI/Waypoint.lua", function()
 		assert.is_false(ns.Preview.OnSeveralMaps({ { mapID = 1453, points = { 0.1, 0.1 } } }))
 	end)
 
+	it("opens the zone of an item listed under it, even when its places show on the open map (#404)", function()
+		local part = { id = 9, name = "Hilo burdo", mapID = 1455, x = 0.3, y = 0.4, zonePart = true, zoneID = 1455,
+			sources = { { name = "Fillius", mapID = 1455, x = 0.3, y = 0.4 } } }
+		assert.are.equal(1455, ns.Waypoint.MapFor(part, 1426)) -- from Dun Morogh, where Forjaz shows too
+		assert.are.equal(1455, ns.Waypoint.MapFor(part, 1455))
+		assert.are.equal(9001, ns.Waypoint.MapFor(part, 9001)) -- a map inside that zone: stays
+	end)
+
 	it("closes the list, leaves the box and keeps the place drawn until another click", function()
 		ns.SearchBar.box:SetFocus()
 		ns.SearchBar.box:SetText("buzon")

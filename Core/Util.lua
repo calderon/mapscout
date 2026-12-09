@@ -552,9 +552,9 @@ end
 -- them, and they are kept until the next search (ns.ClearPlaces), so the
 -- list's distances, clicks and map don't build them again and again. nil
 -- when it has none (not an item).
-local sourcesCache, placesCache = {}, {}
+local sourcesCache, placesCache, ownersCache = {}, {}, {}
 function ns.ClearPlaces()
-	sourcesCache, placesCache = {}, {}
+	sourcesCache, placesCache, ownersCache = {}, {}, {}
 end
 
 function ns.SourcesOf(entry)
@@ -599,20 +599,29 @@ function ns.PlacesOf(entry)
 	if cached ~= nil then
 		return cached or nil
 	end
-	local list = {}
+	local list, owners = {}, {}
 	for _, each in ipairs(own or {}) do
 		list[#list + 1] = each
 	end
 	for _, source in ipairs(sources) do
 		for _, each in ipairs(ns.SourcePlaces(source)) do
 			list[#list + 1] = each
+			owners[each] = source
 		end
 	end
 	if #list == 0 then
 		list = false
 	end
-	placesCache[entry] = list
+	placesCache[entry], ownersCache[entry] = list, owners
 	return list or nil
+end
+
+-- The source of an item one of its places (ns.PlacesOf) belongs to, or nil
+-- (#404: the map's tooltip on that point)
+function ns.SourceOfPlace(entry, place)
+	ns.PlacesOf(entry)
+	local owners = ownersCache[entry]
+	return owners and owners[place] or nil
 end
 
 -- Yards from the player to a result: its point, or for a result with spots

@@ -163,6 +163,7 @@ describe("UI/Preview.lua", function()
 		assert.is_true(ns.Preview.Show(place))
 		local s = spotsFrame()
 		assert.is_true(s:IsShown())
+		assert.is_false(s.Pulse:IsPlaying()) -- still: only the pin pulses
 		assert.are.equal(0.5, s.scale)
 		assert.is_nil(marker())
 		assert.is_true(ns.Preview.shown.spots)
@@ -220,6 +221,40 @@ describe("UI/Preview.lua", function()
 		map.mapID = 1453
 		assert.is_false(ns.Preview.Show(place))
 		assert.is_nil(marker())
+	end)
+
+	it("names an item's vendor or chest on the map when the mouse is over it; never a creature's (#404)", function()
+		local chest = { name = "Cofre maltrecho", subtitle = "Objeto", kind = "object",
+			areas = { { mapID = 1455, points = { 0.5, 0.5 } } } }
+		local wolf = { name = "Lobo", subtitle = "Nivel 5", kind = "npc",
+			areas = { { mapID = 1455, points = { 0.2, 0.2 } } } }
+		local item = { name = "Paño de lino", mapID = 1455, x = 0.5, y = 0.5, sources = { chest, wolf } }
+		ns.ClearPlaces()
+		assert.is_true(ns.Preview.Show(item))
+		local s = spotsFrame()
+		local hits = {}
+		for i, hit in pairs(s.hits) do
+			if hit:IsShown() then
+				hits[#hits + 1] = { i, hit.label.name }
+			end
+		end
+		assert.are.same({ { 1, "Cofre maltrecho" } }, hits) -- the wolf's dot has none
+		s.hits[1]:Run("OnEnter")
+		assert.are.equal("Cofre maltrecho", GameTooltip:GetText())
+		-- as its row's in the list, for that point: what it is, where, its coordinates
+		assert.are.same({ "Objeto", "Forjaz › Reinos del Este", "50.0, 50.0" }, GameTooltip.lines)
+		-- a vein's spots: the result's own name
+		ns.Preview.Show({ name = "Filón de cobre", mapID = 1455, x = 0.1, y = 0.1,
+			spots = { { mapID = 1455, points = { 0.1, 0.1 } } } })
+		assert.are.equal("Filón de cobre", s.hits[1].label.name)
+		assert.is_false(s.hits[2]:IsShown())
+		-- a creature's own dots: nothing
+		ns.Preview.Show({ name = "Lobo", mapID = 1455, x = 0.2, y = 0.2, areaColor = { 1, 0, 0 },
+			areas = { { mapID = 1455, points = { 0.2, 0.2 } } } })
+		assert.is_false(s.hits[1]:IsShown())
+		-- the marker of a single place says what it is
+		ns.Preview.Show({ name = "Buzón", subtitle = "Forjaz", mapID = 1455, x = 0.3, y = 0.3 })
+		assert.are.equal("Buzón", marker().label.name)
 	end)
 
 	it("shows a big soft circle without the pin for a place that roams with no route here", function()
