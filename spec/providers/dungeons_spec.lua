@@ -167,6 +167,26 @@ describe("Providers/Dungeons.lua", function()
 		assert.are.equal(3, #search("la masacre"))
 	end)
 
+	it("places an instance not checked yet where a player walked in; a checked one keeps its own (#401)", function()
+		local data = {
+			entrances = { [48] = { "dungeon", 0, 0, 0, 24 }, [36] = { "dungeon", 1436, 4250, 7170, 16 } },
+			names = { enUS = { [48] = "Blackfathom Deeps", [36] = "Deadmines" } },
+		}
+		local learned = { [48] = { map = 1440, x = 0.14, y = 0.14 }, [36] = { map = 1436, x = 0.1, y = 0.1 } }
+		local byID = {}
+		for _, e in ipairs(ns.Dungeons.Entries(data, learned)) do
+			byID[e.id] = e
+		end
+		assert.are.same({ 1440, 0.14, 0.14 }, { byID[48].mapID, byID[48].x, byID[48].y })
+		assert.is_nil(byID[48].details) -- no "entrance to be confirmed"
+		assert.are.same({ 1436, 0.425 }, { byID[36].mapID, byID[36].x })
+		for _, e in ipairs(ns.Dungeons.Entries(data)) do -- without it: to be confirmed
+			if e.id == 48 then
+				assert.is_nil(e.mapID)
+			end
+		end
+	end)
+
 	it("lists the doors of one instance in their order", function()
 		local entries = ns.Dungeons.Entries({
 			entrances = { [189] = { "dungeon", 0, 0, 0, 30 }, [36] = { "dungeon", 1436, 4250, 7170, 16 } },

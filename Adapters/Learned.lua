@@ -5,9 +5,11 @@
 -- each provider's SetExtra, as QuestieDB's do. No store and no option of its
 -- own: what a player saves helps them at once.
 -- Done for: city services (from NPCs and mailboxes), meeting stones and
--- spirit healers (graveyards). Later: chests and books (a new place of an
--- object the pack knows has to join that object's result, not make another),
--- trainers, dungeon entrances, creatures and items.
+-- spirit healers (graveyards); since #401, trainers (named after the NPC, as
+-- services), chests and books opened (a new place of an object the pack
+-- knows joins that object's result: Gathering.SetOpened) and dungeon
+-- entrances (where the pack has no checked point: Dungeons.SetExtra).
+-- Later: creatures and items.
 -- It listens to nothing of its own: the contribution mode tells when it is
 -- turned on or off and when its records change. Off, it shows nothing.
 
@@ -78,6 +80,73 @@ function Learned.ServiceNames(data)
 	return list
 end
 
+-- The trainers' pack shape ({ maps = { [mapID] = { { kind, what, x, y, side,
+-- "", 0 } } } }, x and y 0-10000) of the kept NPCs who train, by their title
+-- (Trainers.WhatOf: one whose title doesn't say what it teaches is left out)
+function Learned.TrainersData(data)
+	local maps = {}
+	for _, npc in pairs(data.npcs or {}) do
+		local kind, what = nil, nil
+		if npc.services and npc.services.trainer and npc.map and npc.x and npc.y and ns.Trainers then
+			kind, what = ns.Trainers.WhatOf(npc.title)
+		end
+		if kind then
+			maps[npc.map] = maps[npc.map] or {}
+			table.insert(maps[npc.map], rowOf(kind, what, math.floor(npc.x * 10000 + 0.5), math.floor(npc.y * 10000 + 0.5),
+				FACTIONS[npc.faction] and npc.faction or "", "", 0))
+		end
+	end
+	return { maps = maps }
+end
+
+-- Who trains what where, from the kept NPCs: { { kind, what, mapID, x, y,
+-- name }, ... } (Trainers.SetNames)
+function Learned.TrainerNames(data)
+	local list = {}
+	for _, npc in pairs(data.npcs or {}) do
+		if npc.services and npc.services.trainer and npc.name and npc.map and npc.x and npc.y and ns.Trainers then
+			local kind, what = ns.Trainers.WhatOf(npc.title)
+			if kind then
+				list[#list + 1] = { kind = kind, what = what, mapID = npc.map, x = npc.x, y = npc.y, name = npc.name }
+			end
+		end
+	end
+	table.sort(list, function(a, b) return a.name < b.name end)
+	return list
+end
+
+-- The objects opened (chests, books): { { object, map, x, y }, ... }
+function Learned.Opened(data)
+	local list = {}
+	for _, record in pairs(data.opened or {}) do
+		if record.object and record.map and record.x and record.y then
+			list[#list + 1] = { object = record.object, map = record.map, x = record.x, y = record.y }
+		end
+	end
+	table.sort(list, function(a, b)
+		return a.object < b.object or (a.object == b.object and (a.map < b.map or (a.map == b.map and a.x < b.x)))
+	end)
+	return list
+end
+
+-- The dungeon entrances walked through: { [instance] = { map, x, y } } (the
+-- first kept of each instance, in a fixed order)
+function Learned.Entrances(data)
+	local keys = {}
+	for key in pairs(data.entrances or {}) do
+		keys[#keys + 1] = key
+	end
+	table.sort(keys)
+	local list = {}
+	for _, key in ipairs(keys) do
+		local record = data.entrances[key]
+		if record.instance and record.map and record.x and record.y and not list[record.instance] then
+			list[record.instance] = { map = record.map, x = record.x, y = record.y }
+		end
+	end
+	return list
+end
+
 -- The meeting stones' pack shape of the kept stones; activities: the pack's
 -- activity names, when loaded
 function Learned.MeetingStonesData(data, activities)
@@ -136,12 +205,22 @@ function Learned.Push(data)
 	if ns.SpiritHealers then
 		ns.SpiritHealers.SetExtra(Learned.SOURCE, on and own(ns.SpiritHealers.Entries(Learned.GraveyardsData(data))) or nil)
 	end
+	if ns.Trainers then -- as services: our places named after them, and theirs where we have none
+		ns.Trainers.SetExtra(Learned.SOURCE, on and own(ns.Trainers.Entries(Learned.TrainersData(data))) or nil)
+		ns.Trainers.SetNames(Learned.SOURCE, on and Learned.TrainerNames(data) or nil)
+	end
+	if ns.Gathering and ns.Gathering.SetOpened then -- chests, and books through it
+		ns.Gathering.SetOpened(Learned.SOURCE, on and Learned.Opened(data) or nil)
+	end
+	if ns.Dungeons and ns.Dungeons.SetExtra then
+		ns.Dungeons.SetExtra(Learned.SOURCE, on and Learned.Entrances(data) or nil)
+	end
 end
 
 -- How many records the results come from: a kill or a loot changes nothing here
 local function signature(data)
 	local n = 0
-	for _, kind in ipairs({ "npcs", "objects", "graveyards" }) do
+	for _, kind in ipairs({ "npcs", "objects", "graveyards", "opened", "entrances" }) do
 		for _ in pairs(data[kind] or {}) do
 			n = n + 1
 		end

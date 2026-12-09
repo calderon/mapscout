@@ -16,6 +16,11 @@
 --   maps = { [mapID] = { [kind] = { [objectID] = { x1, y1, ... } } } } }
 -- (x, y 0-10000), one result per object and map.
 -- The pack is only loaded while this provider is on.
+-- Objects the player opened where the pack has none of them (#401: the
+-- contribution mode's records, Gathering.SetOpened) join the pack's result
+-- of that object: the same object (one the pack knows, so it knows what it
+-- is), another spot; on a map where the pack has none of it, a result of its
+-- own, as the pack's are.
 
 local _, ns = ...
 local L = ns.L
@@ -91,6 +96,18 @@ end
 
 local provider
 local extra = {} -- source -> its entries (Gathering.SetExtra)
+local openedBy = {} -- source -> objects opened (Gathering.SetOpened)
+
+-- Every source's opened objects in one list
+local function allOpened()
+	local list = {}
+	for _, records in pairs(openedBy) do
+		for _, record in ipairs(records) do
+			list[#list + 1] = record
+		end
+	end
+	return list
+end
 local description = L.GATHERING_DESCRIPTION
 
 -- With no nodes at all, the help in the options says where they come from;
@@ -112,10 +129,73 @@ local function updateHelp(count, chests, pools)
 	end
 end
 
--- The pack's results: one per kind of object and map
-function Gathering.PackEntries(data, locale)
+-- What kind each object of the pack is: { [objectID] = kind } (any kind:
+-- Books asks for its own, "book")
+function Gathering.KindsOf(data)
+	local kinds = {}
+	for _, byKind in pairs(data and data.maps or {}) do
+		for kind, objects in pairs(byKind) do
+			for objectID in pairs(objects) do
+				kinds[objectID] = kinds[objectID] or kind
+			end
+		end
+	end
+	return kinds
+end
+
+-- The pack's rows with the spots of opened objects added (#401): a copy of
+-- data.maps where something is added ({ [mapID] = { [kind] = { [objectID] =
+-- { x1, y1, ... } } } }, 0-10000), the pack's own tables elsewhere. opened:
+-- lists of { object, map, x, y } (0-1); only objects the pack knows, of the
+-- kinds wanted (nil: any).
+function Gathering.WithOpened(data, opened, wanted)
+	local maps = data and data.maps or {}
+	if not opened or #opened == 0 then
+		return maps
+	end
+	local kinds = Gathering.KindsOf(data)
+	local copy, copied = {}, {}
+	for mapID, byKind in pairs(maps) do
+		copy[mapID] = byKind
+	end
+	for _, record in ipairs(opened) do
+		local kind = kinds[record.object]
+		if kind and (not wanted or wanted[kind]) and record.map and record.x and record.y then
+			local mapID = record.map
+			if not copied[mapID] then -- this map's tables copied once, the pack's never changed
+				local byKind = {}
+				for k, objects in pairs(copy[mapID] or {}) do
+					local objectsCopy = {}
+					for objectID, row in pairs(objects) do
+						objectsCopy[objectID] = row
+					end
+					byKind[k] = objectsCopy
+				end
+				copy[mapID], copied[mapID] = byKind, {}
+			end
+			local byKind = copy[mapID]
+			byKind[kind] = byKind[kind] or {}
+			local key = kind .. ":" .. record.object
+			if not copied[mapID][key] then
+				local row = {}
+				for i, value in ipairs(byKind[kind][record.object] or {}) do
+					row[i] = value
+				end
+				byKind[kind][record.object], copied[mapID][key] = row, true
+			end
+			local row = byKind[kind][record.object]
+			row[#row + 1] = math.floor(record.x * 10000 + 0.5)
+			row[#row + 1] = math.floor(record.y * 10000 + 0.5)
+		end
+	end
+	return copy
+end
+
+-- The pack's results: one per kind of object and map (opened: the player's
+-- opened objects to add, Gathering.WithOpened)
+function Gathering.PackEntries(data, locale, opened)
 	local list = {}
-	for mapID, kinds in pairs(data and data.maps or {}) do
+	for mapID, kinds in pairs(Gathering.WithOpened(data, opened, Gathering.KINDS)) do
 		for kind, objects in pairs(kinds) do
 			if Gathering.KINDS[kind] then
 				for objectID, row in pairs(objects) do
@@ -141,7 +221,7 @@ local function push()
 	if not (provider and provider:IsEnabled()) then
 		return
 	end
-	local list, chests, pools = Gathering.PackEntries(ns.Packs.Get("gathering"), GetLocale()), 0, 0
+	local list, chests, pools = Gathering.PackEntries(ns.Packs.Get("gathering"), GetLocale(), allOpened()), 0, 0
 	for _, entry in ipairs(list) do
 		if entry.category == "treasure" then
 			chests = chests + 1
@@ -166,6 +246,19 @@ function Gathering.SetExtra(source, entries)
 	extra[source] = entries
 	push()
 end
+
+-- Objects a source saw opened ({ { object, map, x, y }, ... }, nil drops
+-- them): new spots of the pack's objects (#401)
+function Gathering.SetOpened(source, records)
+	openedBy[source] = records
+	push()
+	if ns.Books and ns.Books.Refresh then
+		ns.Books.Refresh() -- its books too
+	end
+end
+
+-- Every source's opened objects (Books joins its own kind's)
+Gathering.AllOpened = allOpened
 
 -- /ms debug gathering: how many results, from where
 ns.RegisterDebug("gathering", function()
