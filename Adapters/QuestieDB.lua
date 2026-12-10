@@ -1,7 +1,8 @@
 -- MapScout adapter: available quests from QuestieDB.
 -- QuestieDB is the database addon by the Questie team (GPLv3, separate from
 -- Questie, supports Forever). Its data is read at runtime through its public
--- API (LibQuestieDB, contract 4); nothing is copied into MapScout.
+-- API (asked with GetLibQuestieDB, contract 6; a QuestieDB from before it,
+-- through its LibQuestieDB global, contract 4); nothing is copied into MapScout.
 -- Without QuestieDB (or with an incompatible one) this file does nothing.
 --
 -- Available quests are the ones the character can take now: not done, not in
@@ -22,13 +23,14 @@
 -- Each one's "!" has the game's quest difficulty color for the character's
 -- level, as in the quest log; repeatable quests keep the blue "!".
 
-local _, ns = ...
+local addonName, ns = ...
 local L = ns.L
 
 local QuestieAdapter = {}
 ns.QuestieAdapter = QuestieAdapter
 
-QuestieAdapter.CONTRACT = 4
+QuestieAdapter.CONTRACT = 6 -- asked with GetLibQuestieDB (QuestieDB 1.1.12+)
+QuestieAdapter.OLD_CONTRACT = 4 -- a QuestieDB from before GetLibQuestieDB, read through its global
 QuestieAdapter.STEP = 200 -- most quests checked per frame while building
 QuestieAdapter.THROTTLE = 1 -- seconds after a change before rebuilding
 QuestieAdapter.ICON = "Interface\\GossipFrame\\AvailableQuestIcon"
@@ -57,8 +59,22 @@ QuestieAdapter.HOLIDAY_SORTS = {
 -- The settings of the options (all off by default, as in Questie)
 QuestieAdapter.SETTINGS = { "highLevel", "lowLevel", "seasonal", "repeatable" }
 
-local DB = rawget(_G, "LibQuestieDB")
-if not (DB and DB.RequireContract and DB.RequireContract(QuestieAdapter.CONTRACT) and DB.Quest and DB.Npc) then
+-- QuestieDB's library: asked with our name, so QuestieDB can tell the player
+-- when MapScout needs an update (it says why when it refuses: nothing to
+-- print here). The LibQuestieDB global only for a QuestieDB without
+-- GetLibQuestieDB: it is going away, and reading it gets an addon named in chat.
+local DB
+local ask = rawget(_G, "GetLibQuestieDB")
+if type(ask) == "function" then
+	local ok, lib = pcall(ask, QuestieAdapter.CONTRACT, addonName)
+	DB = ok and lib or nil
+else
+	DB = rawget(_G, "LibQuestieDB")
+	if not (DB and DB.RequireContract and DB.RequireContract(QuestieAdapter.OLD_CONTRACT)) then
+		DB = nil
+	end
+end
+if not (DB and DB.Quest and DB.Npc) then
 	return -- no QuestieDB, or one we don't know how to read
 end
 QuestieAdapter.db = DB
