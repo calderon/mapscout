@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.7.0](https://github.com/calderon/mapscout/compare/v1.6.0...v1.7.0) (2026-12-10)
+
+
+### Features
+
+* find more creatures, items, vendors and quests ([eac89bc](https://github.com/calderon/mapscout/commit/eac89bc5c575fb9cbd09d5ad0652411b24abd9e6)), closes [#241](https://github.com/calderon/mapscout/issues/241)
+* **map:** name the points of a result on the map ([ea85e14](https://github.com/calderon/mapscout/commit/ea85e149b0b39bfbeaada5c3260063753742ac4a)), closes [#404](https://github.com/calderon/mapscout/issues/404)
+* **search:** find rares, world bosses and elites everywhere ([4b05f42](https://github.com/calderon/mapscout/commit/4b05f42c05b1f1a8e717fcd3fde57c036b7c32aa)), closes [#383](https://github.com/calderon/mapscout/issues/383)
+* **search:** name services after the NPC who gives them ([286b1da](https://github.com/calderon/mapscout/commit/286b1daae8f93ef0f18055fb89b1c972afbabf30)), closes [#392](https://github.com/calderon/mapscout/issues/392)
+* **search:** name trainers after the NPC who teaches ([9f5cd3c](https://github.com/calderon/mapscout/commit/9f5cd3c9f6aaade93b5c11d4983078f82c31cf05)), closes [#392](https://github.com/calderon/mapscout/issues/392)
+* **search:** say where a result's data comes from in its tooltip ([66eac2b](https://github.com/calderon/mapscout/commit/66eac2b9ee5a4076f987420cf6d6c21ab3de8506)), closes [#412](https://github.com/calderon/mapscout/issues/412)
+* **search:** show a creature's level in its subtitle ([4811740](https://github.com/calderon/mapscout/commit/48117400e39ddf86e3a4cbd2b8b85a8244cedcb1)), closes [#406](https://github.com/calderon/mapscout/issues/406)
+* **search:** show where items drop, from QuestieDB ([551d39a](https://github.com/calderon/mapscout/commit/551d39a038a60ee8f2d158e5285bb3d5ea964d48)), closes [#384](https://github.com/calderon/mapscout/issues/384)
+* **search:** use saved trainers, chests, books and entrances ([99ab3cf](https://github.com/calderon/mapscout/commit/99ab3cf920b64841f72c745cada51c226c7a1a07)), closes [#401](https://github.com/calderon/mapscout/issues/401)
+
+
+### Bug Fixes
+
+* **recorder:** skip a tooltip name the game keeps secret ([53bdb0b](https://github.com/calderon/mapscout/commit/53bdb0b0aac30b446192e0cebec4dc5057929a04)), closes [#430](https://github.com/calderon/mapscout/issues/430)
+
 ## [1.6.0](https://github.com/calderon/mapscout/compare/v1.5.0...v1.6.0) (2026-12-08)
 
 
