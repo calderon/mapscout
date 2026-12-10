@@ -33,14 +33,20 @@ describe("UI/QuestDetails.lua", function()
 		return list
 	end
 
-	it("is in the menu of a quest not in the log", function()
+	it("is in the menu of any quest, in the log or not", function()
 		assert.same({ "Show details" }, menuTexts(result()))
-		assert.same({}, menuTexts(result({ questID = 7 }))) -- in the log: #369
+		assert.same({ "Show details" }, menuTexts(result({ questID = 7 })))
 		assert.same({}, menuTexts(result({ questID = false })))
 	end)
 
-	it("opens the quest window with what is known", function()
+	it("opens a quest not in the log with what is known", function()
 		assert.is_true(ns.QuestDetails.Show(result()))
 		assert.are.same({ questID = 8, title = "Una misión disponible" }, opened)
+	end)
+
+	it("opens a quest of the log with the game's live data", function()
+		ns.QuestInfo.FromLog = function(questID) return { questID = questID, fromLog = true } end
+		ns.QuestDetails.Show(result({ questID = 7 }))
+		assert.are.same({ questID = 7, fromLog = true }, opened)
 	end)
 end)
