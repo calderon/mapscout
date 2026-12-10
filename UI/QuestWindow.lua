@@ -301,18 +301,101 @@ end
 
 -- Over the game's quest details when the map has its quest panel; else at
 -- the right of the map
-local function dock()
-	panel:ClearAllPoints()
+-- Is the map's quest panel unfolded, beside the map? Folded, the game keeps
+-- it "shown" but under the map, so where it is tells.
+function QuestWindow.QuestPanelBeside()
 	local questMap = rawget(_G, "QuestMapFrame")
 	local details = type(questMap) == "table" and questMap.DetailsFrame
-	if type(details) == "table" and questMap:IsShown() then
+	local canvas = WorldMapFrame.ScrollContainer or WorldMapFrame
+	if type(details) ~= "table" or not questMap:IsVisible() then
+		return false
+	end
+	local left, right = details:GetLeft(), canvas:GetRight()
+	return left ~= nil and right ~= nil and left >= right - 2
+end
+
+-- Where the panel is now: "beside" (over the unfolded quest panel), or the
+-- window it follows outside the map; dock() moves it when this changes
+local docked
+
+-- The map's title bar above its map area (the map frame most players see:
+-- a 22-high bar and its 1-pixel frame)
+QuestWindow.TITLE_HEIGHT = 23
+QuestWindow.BOTTOM_EDGE = 6
+
+local function dock()
+	panel:ClearAllPoints()
+	local canvas = WorldMapFrame.ScrollContainer or WorldMapFrame
+	if QuestWindow.QuestPanelBeside() then
+		docked = "beside"
+		local details = rawget(_G, "QuestMapFrame").DetailsFrame
 		panel:SetPoint("TOPLEFT", details, "TOPLEFT")
 		panel:SetPoint("BOTTOMRIGHT", details, "BOTTOMRIGHT")
 		return
 	end
+	-- The quest panel is folded: outside the map, where it would unfold (its
+	-- right), so no map is covered, and past any window another addon hangs
+	-- there; on the map's left when the screen has no room
+	local after = QuestWindow.BesideMap()
+	docked = after
+	-- from the top of the map's title bar to the bottom of its map area
+	local top = (canvas:GetTop() or 0) + QuestWindow.TITLE_HEIGHT - (WorldMapFrame:GetTop() or 0)
+	local height = (canvas:GetHeight() or 0) + QuestWindow.TITLE_HEIGHT - QuestWindow.BOTTOM_EDGE
+	local right, screen = after:GetRight(), UIParent:GetRight()
+	local gap = after == WorldMapFrame and 0 or 2
+	panel:SetWidth(WIDTH)
+	if right and screen and right + gap + WIDTH > screen then
+		panel:SetHeight(height)
+		panel:SetPoint("TOPRIGHT", WorldMapFrame, "TOPLEFT", 0, top)
+	elseif after ~= WorldMapFrame then
+		-- as tall as that window and against it: one row of windows
+		panel:SetPoint("TOPLEFT", after, "TOPRIGHT", gap, 0)
+		panel:SetPoint("BOTTOMLEFT", after, "BOTTOMRIGHT", gap, 0)
+	else
+		panel:SetHeight(height)
+		panel:SetPoint("TOPLEFT", WorldMapFrame, "TOPRIGHT", 0, top)
+	end
+end
+
+-- While open: the quest panel folded or unfolded, or a window beside the map
+-- opened or closed (another addon's: nothing tells us), so look a few times a
+-- second and move along
+QuestWindow.WATCH_EVERY = 0.25
+local function watch(self, elapsed)
+	self.watched = (self.watched or 0) + elapsed
+	if self.watched < QuestWindow.WATCH_EVERY then
+		return
+	end
+	self.watched = 0
+	local now = QuestWindow.QuestPanelBeside() and "beside" or QuestWindow.BesideMap()
+	if now ~= docked then
+		dock()
+	end
+end
+
+-- Windows that hang beside the map's right edge, as tall as half the map or
+-- more (another addon's panel; not small side tabs): the last one in that
+-- row, else the map. Only read, whoever made them.
+QuestWindow.BESIDE_SLACK = 30 -- how far from the edge such a window may start
+function QuestWindow.BesideMap()
 	local canvas = WorldMapFrame.ScrollContainer or WorldMapFrame
-	panel:SetPoint("TOPRIGHT", canvas, "TOPRIGHT", -4, -4)
-	panel:SetSize(WIDTH, math.min(HEIGHT, canvas:GetHeight() - 8))
+	local tall = (canvas:GetHeight() or 0) / 2
+	local after, edge = WorldMapFrame, WorldMapFrame:GetRight()
+	local skip = { [ns.Map.layer] = true, [rawget(_G, "QuestMapFrame") or false] = true }
+	local moved = true
+	while moved and edge do
+		moved = false
+		for _, child in ipairs({ WorldMapFrame:GetChildren() }) do
+			if not skip[child] and child ~= panel and child:IsVisible() then
+				local left, right = child:GetLeft(), child:GetRight()
+				if left and right and right > edge and left >= edge - 12 and left <= edge + QuestWindow.BESIDE_SLACK
+					and (child:GetHeight() or 0) >= tall then
+					after, edge, moved = child, right, true
+				end
+			end
+		end
+	end
+	return after
 end
 
 local function build()
@@ -397,7 +480,11 @@ local function build()
 			end
 		end)
 	end)
+	panel:SetScript("OnShow", function(self)
+		self:SetScript("OnUpdate", watch)
+	end)
 	panel:SetScript("OnHide", function(self)
+		self:SetScript("OnUpdate", nil)
 		self:UnregisterAllEvents()
 		if ns.Packs then
 			ns.Packs.Release("quests") -- only kept while a quest's details are shown
@@ -406,6 +493,8 @@ local function build()
 	ns.Map.Listen(function(what)
 		if what == "hidden" then
 			QuestWindow.Close()
+		elseif what == "resized" and panel:IsShown() then
+			dock() -- the quest panel was folded or unfolded
 		end
 	end)
 end
