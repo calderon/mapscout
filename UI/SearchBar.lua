@@ -10,6 +10,8 @@
 -- Typing searches after a short pause (debounce), so fast typing runs one
 -- search, not one per letter. Esc clears the text, then leaves the box: it
 -- never closes the map by accident (the box has the keyboard while focused).
+-- On the windowed map the bar lives on top of MapScout's side panel instead
+-- (UI/SidePanel.lua, #410).
 -- The keyboard also walks the results (#56): Up/Down select one, Tab the
 -- first of the next group (Shift+Tab back), Alt+1-9 goes to the Nth one,
 -- Enter to the selected one (or the first). While the @ suggestions are
@@ -192,10 +194,44 @@ local function titleButtons(layer, gear)
 	return buttons
 end
 
--- Places the bar: in the title strip when the zone path leaves room for it,
--- otherwise inside the map. Only MapScout's frames move.
+-- On top of MapScout's side panel (UI/SidePanel.lua, windowed map): the box
+-- fills the strip, the gear at its right; hidden while the panel is (its tab
+-- not chosen)
+local function layoutInPanel(place)
+	local box, gear = SearchBar.box, SearchBar.gear
+	SearchBar.placement = place
+	box:ClearAllPoints()
+	gear:ClearAllPoints()
+	if place == "hidden" then
+		box:ClearFocus()
+		box:Hide()
+		gear:Hide()
+		return
+	end
+	local top = ns.SidePanel.Top()
+	SearchBar.Raise(box, SearchBar.IN_PANEL)
+	SearchBar.Raise(gear, SearchBar.IN_PANEL)
+	gear:SetPoint("RIGHT", top, "RIGHT", -12, 0)
+	box:SetPoint("LEFT", top, "LEFT", 18, 0)
+	box:SetPoint("RIGHT", gear, "LEFT", -8, 0)
+	box:Show()
+	gear:Show()
+end
+
+-- Places the bar: in the side panel when it holds the search; else in the
+-- title strip when the zone path leaves room for it, otherwise inside the
+-- map. Only MapScout's frames move.
 local function layout()
 	local box, gear, layer = SearchBar.box, SearchBar.gear, ns.Map.layer
+	local place = ns.SidePanel and ns.SidePanel.SearchPlace()
+	if place then
+		layoutInPanel(place)
+		return
+	end
+	box:Show()
+	gear:Show()
+	SearchBar.Raise(box)
+	SearchBar.Raise(gear)
 	gear:ClearAllPoints()
 	local x = SearchBar.TITLE_X
 	local layerRight = layer.GetRight and layer:GetRight()
@@ -233,6 +269,7 @@ SearchBar.Layout = layout
 -- levels in it: the bar goes in the same strata, above the highest of them,
 -- or the title strip hides it. Only MapScout's frames change.
 SearchBar.LEVEL_ABOVE_BORDER = 10
+SearchBar.IN_PANEL = 4 -- over the side panel (UI/SidePanel.lua), which is at 0
 
 local function highestLevel(frame)
 	local highest = frame:GetFrameLevel() or 0
@@ -374,6 +411,9 @@ function SearchBar.Create()
 			SearchBar.Search()
 		else
 			self:ClearFocus()
+			if ns.SidePanel then
+				ns.SidePanel.Escape() -- with the side tab, the quest panel comes back
+			end
 		end
 	end)
 	box:SetScript("OnEnterPressed", function(self)
