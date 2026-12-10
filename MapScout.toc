@@ -23,6 +23,7 @@ Core/Util.lua
 Core/DB.lua
 Core/Packs.lua
 Core/QuestInfo.lua
+Core/Kills.lua
 Core/Recorder.lua
 Core/RecorderQuests.lua
 Core/RecorderLoot.lua

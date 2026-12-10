@@ -154,7 +154,7 @@ describe("Providers/Creatures.lua", function()
 		assert.are.equal("Élite · Nivel 7–10 · Dun Morogh", elite.subtitle)
 		assert.are.equal("Élite · Nivel 7–10", elite.subtitlePrefix) -- kept when the list splits it by zone
 		assert.is_nil(elite.category) -- not a rare
-		assert.is_nil(elite.moreTooltip) -- the tooltip shows the subtitle: not twice
+		assert.are.equal(ns.Creatures.AddKills, elite.moreTooltip) -- only the kills (#372): the subtitle isn't told twice
 		local wolf = ns.Creatures.Entry(69, { names = { esES = "Lobo" }, levels = { 5, 5 },
 			points = { { 1426, 5000, 5000 } } }, "esES")
 		assert.are.equal("Nivel 5 · Dun Morogh", wolf.subtitle)

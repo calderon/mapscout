@@ -147,7 +147,15 @@ function Creatures.Entry(npc, creature, locale, wanted)
 		levels = creature.levels, -- shared, not copied: thousands of creatures
 		areaColor = Creatures.COLORS[creature.reaction] or Creatures.COLORS.neutral,
 		origin = creature.origin or "mapscout", -- the pack's, unless Creatures.Joined says (#412)
+		moreTooltip = Creatures.AddKills, -- how many this character has killed (#372)
 	}
+end
+
+-- How many of it this character has killed, in its tooltip (Core/Kills.lua)
+function Creatures.AddKills(tooltip, entry)
+	if ns.Kills then
+		ns.Kills.AddTooltip(tooltip, entry)
+	end
 end
 
 -- The creatures a quest of the log asks to kill: { [npc] = true }. questIDs:
