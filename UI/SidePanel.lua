@@ -299,13 +299,16 @@ local function dock(force)
 	end
 end
 
--- What the body shows: the details, the results, or the note
+-- What the body shows: the details, the results, the start page (an empty
+-- box, #443) or the note (nothing for the start page)
 local function fillBody()
 	local results = ns.Results
 	local listed = results and results.lines and #results.lines > 0
 	local hasText = ns.SearchBar.box and ns.SearchBar.box:GetText() ~= ""
 	local suggesting = ns.Suggestions and ns.Suggestions.IsShown() -- its list drops over the note
-	panel.Note:SetShown(not details and not (listed and hasText) and not suggesting)
+	local idle = not details and not (listed and hasText) and not suggesting
+	local page = ns.StartPage.Show(idle and not hasText and mode ~= "maximized")
+	panel.Note:SetShown(idle and not page)
 end
 
 -- Lays everything out for the map as it is now (force: the map changed size,
@@ -581,6 +584,7 @@ function SidePanel.Create()
 	note:SetWordWrap(true)
 	note:SetText(L.SIDE_PANEL_EMPTY)
 	panel.Note = note
+	ns.StartPage.Create(body)
 
 	buildTab()
 
