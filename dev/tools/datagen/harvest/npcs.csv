@@ -1,35 +1,45 @@
 npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
-54,esES,Corina Aceralia,Alliance,Forjador de armas,repair vendor,,1429,0.4156,0.6582,,1796085789,1429:0.4156:0.6582:D23C12AC9C
+54,esES,Corina Aceralia,Alliance,Forjador de armas,repair vendor,,1429,0.415,0.6583,,1796640558,1429:0.4156:0.6582:D23C12AC9C 1429:0.415:0.6583:25580F2415
 66,esES,Tharynn Bouden,Alliance,Suministros comerciales,vendor,,1429,0.4179,0.6713,,1796574848,1429:0.4179:0.6713:0DE9A1CA75
 68,esES,Guardia urbano de Ventormenta,Alliance,Nivel 55,,,1453,0.6808,0.7413,,1796298601,1453:0.6808:0.7413:F22A50031F
-74,esES,Kurran Aceralia,Alliance,Mercader de armaduras de tela y cuero,repair vendor,,1429,0.4141,0.6571,,1796085881,1429:0.4141:0.6571:DD6710B5A0
+74,esES,Kurran Aceralia,Alliance,Mercader de armaduras de tela y cuero,repair vendor,,1429,0.4137,0.6562,,1796640561,1429:0.4141:0.6571:DD6710B5A0 1429:0.4137:0.6562:1BC4D9073F
 78,esES,Janos Nudillomartillo,Alliance,Forjador de armas,repair vendor,,1429,0.4727,0.4195,,1796575896,1429:0.4727:0.4195:142EE3D1B4
-151,esES,Brog Patosar,Alliance,Suministros generales,vendor,,1429,0.4387,0.6589,,1796578752,1429:0.4391:0.6591:737DDE86F7
+151,esES,Brog Patosar,Alliance,Suministros generales,vendor,,1429,0.4387,0.6588,,1796656342,1429:0.4391:0.6591:737DDE86F7 1429:0.4387:0.6588:F8E205219B
 152,esES,Hermano Danil,Alliance,Suministros generales,vendor,,1429,0.4743,0.4154,,1796576352,1429:0.475:0.4163:1CC9183199
 197,esES,Alguacil McBride,Alliance,Nivel 20,,,1429,0.4885,0.4166,,1796577339,1429:0.4886:0.4165:D41F4AAFA4
 198,esES,Khelden Bremen,Alliance,Instructor de magos,trainer,,1429,0.496,0.3949,132058:Quisiera recibir instrucción para magos.,1796576519,1429:0.496:0.3949:527E144FB7
 222,esES,Nillen Andemar,Alliance,Vendedor de mazas,repair vendor,,1432,0.4283,0.0992,,1796301515,1432:0.4283:0.0992:3B0D4C0BFF
+225,esES,Gavin Nudárbol,Alliance,Forjador de armas,repair vendor,,1431,0.737,0.4866,,1796659768,1431:0.737:0.4866:A3F69CA081
+226,esES,Morg Tuerzarbol,Alliance,Armero,repair vendor,,1431,0.737,0.4866,,1796659766,1431:0.737:0.4866:A25541E09E
+227,esES,Mabel Solaj,Alliance,Vendedor de víveres,vendor,,1431,0.7417,0.448,,1796659835,1431:0.7417:0.448:BFDBB28E7F
 233,esES,Granjero Saldean,Alliance,Nivel 20,vendor,,1436,0.5607,0.3118,132060:Me gustaría ver lo que tienes a la venta.,1796170693,1436:0.5608:0.3127:A4D19AE2A3 1436:0.5598:0.3128:89876DAD85
-295,esES,Tabernero Farley,Alliance,Tabernero,,,1429,0.4379,0.6586,132060:Quiero ver tus mercancías. | 132053:¿Qué puedo hacer en una posada? | 132052:Fija tu hogar en esta taberna.,1796578737,1429:0.4379:0.6586:2B63895EDB
-352,esES,Dungar Tragolargo,Alliance,Maestro de grifos,flight,,1453,0.7132,0.7239,132057:¡Necesito un transporte!,1796300854,1453:0.7132:0.7239:98CF3C0A63
+274,esES,Posadero Hann,Alliance,Camarero,vendor,,1431,0.7373,0.4423,,1796659794,1431:0.7373:0.4423:3E623FD726
+277,esES,Roberto Pupellyverbos,Alliance,Entendido en vino dulce,vendor,,1453,0.5987,0.7695,132060:Quiero ver tus mercancías.,1796656078,1453:0.5987:0.7695:E66793BAFF
+295,esES,Tabernero Farley,Alliance,Tabernero,innkeeper vendor,,1429,0.4379,0.6585,132060:Quiero ver tus mercancías. | 132053:¿Qué puedo hacer en una posada? | 132052:Fija tu hogar en esta taberna.,1796656423,1429:0.4379:0.6586:2B63895EDB 1429:0.4379:0.6585:384FCE96A1
+331,esES,Maginor Dumas,Alliance,Mago maestro,trainer,,1453,0.4914,0.8759,132053:Quiero olvidar mis talentos de legado o de clase. | 132058:Quisiera recibir instrucción para magos.,1796856382,1453:0.4918:0.8765:07AD70FE0B
+332,esES,Maestro Mathias Shaw,Alliance,Líder del IV:7,,,1453,0.7843,0.7084,,1796660518,1453:0.7843:0.7084:99FD430B19
+352,esES,Dungar Tragolargo,Alliance,Maestro de grifos,flight,,1453,0.7126,0.7229,132057:¡Necesito un transporte!,1796857091,1453:0.7132:0.7239:98CF3C0A63 1453:0.7129:0.7229:6171BDCE7A 1453:0.7126:0.7229:D07AE684CA
 372,esES,Karm Yerropluma,Alliance,Suministros de minería,vendor,,1432,0.3716,0.4728,,1796250619,1432:0.3716:0.4728:EA4FEB4BE2
-465,esES,Posadero Dobbins,Alliance,Camarero,vendor,,1429,0.4393,0.6573,,1796578734,1429:0.4393:0.6573:212020429B
+384,esES,Katie Hunter,Alliance,Criador de caballos,,,1429,0.8412,0.6548,,1796640057,1429:0.8412:0.6548:17E6D2ABDB
+465,esES,Posadero Dobbins,Alliance,Camarero,vendor,,1429,0.4387,0.6583,,1796656445,1429:0.4393:0.6573:212020429B 1429:0.4387:0.6581:1A0C15FA1E
 491,esES,Intendente Lewis,Alliance,Intendente,vendor,,1436,0.5687,0.4719,132060:Me gustaría comprarte algo.,1796149055,1436:0.5687:0.4719:2DB3E5B9FF
-514,esES,Herrero Argus,Alliance,Oficial herrero,,,1429,0.4165,0.6557,132058:Instrúyeme.,1796085771,1429:0.4165:0.6557:176AF0B707
-523,esES,Thor,Alliance,Maestro de grifos,flight,,1436,0.5653,0.5265,132057:¡Necesito un transporte!,1796554738,1436:0.5654:0.5256:F7DD0E2D22 1436:0.5657:0.5257:6ECB28EFFB 1436:0.5653:0.5268:123212547A 1436:0.5653:0.5265:9E2DE47E31
+514,esES,Herrero Argus,Alliance,Oficial herrero,,,1429,0.417,0.6561,132058:Instrúyeme.,1796640552,1429:0.4165:0.6557:176AF0B707 1429:0.417:0.6561:08591E5F8F
+523,esES,Thor,Alliance,Maestro de grifos,flight,,1436,0.5655,0.5269,132057:¡Necesito un transporte!,1796860107,1436:0.5654:0.5256:F7DD0E2D22 1436:0.5657:0.5257:6ECB28EFFB 1436:0.5653:0.5268:123212547A 1436:0.5653:0.5265:9E2DE47E31 1436:0.5649:0.5264:0771652EC6 1436:0.5662:0.5266:5761A6A086 1436:0.5655:0.5269:BC8149E469
 727,esES,Montaraz de Forjaz,Alliance,Nivel 30,,,1426,0.4762,0.4562,132053:Instructor de profesión | 132053:Instructor de clase | 132053:Maestro de establos | 132053:La posada | 132053:Maestro de hermandad | 132053:Maestro de grifos | 132053:Banco,1795823436,1426:0.48:0.5533 1426:0.4641:0.5448 1426:0.4768:0.5609 1426:0.4768:0.5609:0677BDEEAE 1426:0.4641:0.547:3BC3A6A19D 1426:0.4652:0.5291:A80C07CDAE 1426:0.4807:0.5514:0677BDEEAE 1426:0.4643:0.5221:3BC3A6A19D 1426:0.4648:0.5224:F655C9894A 1426:0.4607:0.5218:1A445F3282
 777,esES,Amy Davenport,Alliance,Vendedora,vendor,,1433,0.2389,0.4748,,1796583702,1433:0.2393:0.4743:1764AF63CD
 789,esES,Kimberly Hiett,Alliance,Fabricante de flechas,repair vendor,,1433,0.2192,0.4553,,1796583734,1433:0.2192:0.4553:629A232386
-790,esES,Karen Taylor,Alliance,Suministros de minería y herrería,vendor,,1433,0.2493,0.4736,,1796583692,1433:0.2493:0.4736:13D9C10C1A
-793,esES,Kara Adams,Alliance,Artesano de escudos,repair vendor,,1433,0.2556,0.4656,,1796583684,1433:0.2556:0.4656:0EFACFCCB5
-843,esES,Gina MacGregor,Alliance,Suministros comerciales,vendor,,1436,0.5768,0.5388,,1796171848,1436:0.576:0.5396:F968F047F2 1436:0.5768:0.5388:2C4802F931
+790,esES,Karen Taylor,Alliance,Suministros de minería y herrería,vendor,,1433,0.2485,0.4745,,1796758252,1433:0.2493:0.4736:13D9C10C1A 1433:0.2485:0.4745:6678C34288
+791,esES,Lindsay Cierreniza,Alliance,Suministros generales,vendor,,1433,0.2366,0.4737,,1796758119,1433:0.2366:0.4737:8A8CC35773
+793,esES,Kara Adams,Alliance,Artesano de escudos,repair vendor,,1433,0.2557,0.4656,,1796758269,1433:0.2556:0.4656:0EFACFCCB5 1433:0.2557:0.4656:0AB0F51013
+812,esES,Alma Jainrose,Alliance,Instructor de botánica,trainer,,1433,0.1632,0.4565,,1796758041,1433:0.1632:0.4565:E0D6F56060
+843,esES,Gina MacGregor,Alliance,Suministros comerciales,vendor,,1436,0.5761,0.5405,,1796857182,1436:0.576:0.5396:F968F047F2 1436:0.5768:0.5388:2C4802F931 1436:0.5761:0.5405:B4321C945E
 894,esES,Homer Pedregosa,Alliance,Vendedor de frutas,vendor,,1429,0.3368,0.8291,,1796580487,1429:0.337:0.8299:615482B863 1429:0.3368:0.8291:2F7F6F3681
-931,esES,Ariena Tempespluma,Alliance,Maestro de grifos,,,1433,0.2555,0.5936,132057:Muéstrame adónde puedo ir volando.,1796583019,1433:0.2555:0.5936:4689636397
+931,esES,Ariena Tempespluma,Alliance,Maestro de grifos,flight,,1433,0.2561,0.5928,132057:Muéstrame adónde puedo ir volando.,1796758312,1433:0.2555:0.5936:4689636397 1433:0.2551:0.5937:278134D508 1433:0.2561:0.5928:92DF5EA57C
 955,esES,Sargento De Vries,Alliance,Oficial de moral,vendor,,1429,0.241,0.7313,,1796085373,1429:0.241:0.7313:67E3EE70D2
 956,esES,Dorin Filosón,Alliance,Armero,repair vendor,,1433,0.2556,0.4656,,1796583686,1433:0.2556:0.4656:6A95DD2046
 963,esES,Ayudante del alguacil Rainer,Alliance,Nivel 10,,,1429,0.2427,0.7458,,1796085319,1429:0.2427:0.7452:E096C5423D
 1103,esES,Eldrin,Alliance,Oficial de sastrería,trainer,,1429,0.7923,0.6899,132058:Instrúyeme.,1796081368,1429:0.7924:0.6901:BC2C0AFF20 1429:0.7923:0.6899:3D15A6A2FA
-1198,esES,Rallic Finn,Alliance,Fabricante de arcos,repair vendor,,1429,0.8329,0.6603,,1796002253,1429:0.8329:0.6603:94765D69C1
+1198,esES,Rallic Finn,Alliance,Fabricante de arcos,repair vendor,,1429,0.8328,0.6605,,1796640064,1429:0.8329:0.6603:94765D69C1 1429:0.8328:0.6605:669111FA0A
 1213,esES,Godric Rothgar,Alliance,Fabricante de armaduras y escudos,repair vendor,,1429,0.4772,0.4156,,1796578220,1429:0.4765:0.4149:3568DE3274
 1214,esES,Aldren Córdono,Alliance,Sastre,repair vendor,,1432,0.6489,0.6608,,1796293668,1432:0.6489:0.6608:817B68E801
 1226,esES,Maxan Anvol,Alliance,Instructor de sacerdotes,,,1426,0.4729,0.5216,,1795812510,1426:0.4729:0.5216:D1AB3C7EAD
@@ -38,10 +48,19 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 1287,esES,Marda Weller,Alliance,Mercader de armas,,,1453,0.6399,0.686,132060:Quiero ver tus mercancías.,1795987923,1453:0.6399:0.686:F6302A0041
 1289,esES,Gunther Pozador,Alliance,Mercader de armas,,,1453,0.6399,0.686,132060:Quiero ver tus mercancías.,1795987928,1453:0.6399:0.686:0651F2EC40
 1299,esES,Lisbeth Schneider,Alliance,Sastre,,,1453,0.5811,0.6701,132060:Quiero ver tus mercancías.,1795988424,1453:0.5811:0.6701:B64828F93B
+1300,esES,Lawrence Schneider,Alliance,Oficial de sastrería,trainer,,1453,0.5345,0.8157,132058:Instrúyeme.,1796854527,1453:0.5337:0.8142:FF655F239D
 1309,esES,Wynne Larson,Alliance,Mercader de túnicas,repair vendor,,1453,0.5197,0.8383,132060:Quiero ver tus mercancías.,1796086311,1453:0.5195:0.8368:7CC451F7D5 1453:0.5206:0.8362:8A33532E72 1453:0.5197:0.8383:8A33532E72
 1310,esES,Evan Larson,Alliance,Fabricante de sombreros y cascos,repair vendor,,1453,0.5244,0.8368,132060:Quiero ver tus mercancías.,1796086226,1453:0.5244:0.8368:56DFA1FCBD
-1325,esES,Jasper Vil,Alliance,Vendedor sospechoso,vendor,,1453,0.8023,0.7027,132060:Quiero ver tus mercancías.,1796573628,1453:0.8023:0.7027:95EE3BF0B4
+1312,esES,Ardwyn Cailen,Alliance,Mercader de varitas,repair vendor,,1453,0.5287,0.7507,132060:Quiero ver tus mercancías.,1796856640,1453:0.5296:0.751:210F802396
+1314,esES,Duncan Cullen,Alliance,Mercader de armaduras ligeras,repair vendor,,1453,0.5338,0.8197,132060:Quiero ver tus mercancías.,1796854472,1453:0.5338:0.8197:1BE4B15846
+1315,esES,Allan Hafgan,Alliance,Mercader de bastones,repair vendor,,1453,0.5287,0.7507,132060:Quiero ver tus mercancías.,1796856637,1453:0.5296:0.751:5D1CD526C1
+1316,esES,Adair Gilroy,Alliance,Bibliotecario,vendor,,1453,0.5179,0.7486,,1796855092,1453:0.5179:0.7486:1D25A15889
+1317,esES,Lucan Cordell,Alliance,Experto encantador,,,1453,0.5307,0.7428,,1796855017,1453:0.5307:0.7428:AAC23486BD
+1318,esES,Jessara Cordell,Alliance,Objetos de encantamiento,vendor,,1453,0.5292,0.74,132060:Quiero ver tus mercancías.,1796855023,1453:0.5292:0.74:4DC79208BB
+1325,esES,Jasper Vil,Alliance,Vendedor sospechoso,vendor,,1453,0.8023,0.7013,132060:Quiero ver tus mercancías.,1796660476,1453:0.8023:0.7027:95EE3BF0B4 1453:0.8023:0.7013:ABA1F28749
+1326,esES,Sloan McCoy,Alliance,Proveedor de venenos,vendor,,1453,0.7869,0.7083,132060:Quiero ver tus mercancías.,1796660467,1453:0.7869:0.7083:4B6D943E25
 1340,esES,Montaraz Kadrell,Alliance,Nivel 30,,,1432,0.3273,0.4963,,1796336113,1432:0.3708:0.429:683DAD8B6E 1432:0.3677:0.4205:683DAD8B6E 1432:0.3477:0.4712:683DAD8B6E 1432:0.3273:0.4963:2D8AF3197A
+1347,esES,Alexandra Bolero,Alliance,Suministros de sastrería,vendor,,1453,0.5335,0.8174,132060:Quiero ver tus mercancías.,1796854483,1453:0.5335:0.8174:7589CE37E7
 1423,esES,Guardia de Ventormenta,Alliance,Nivel 24,,,1429,0.2459,0.7144,,1796085388,1429:0.7415:0.7245:0CD120E13B 1429:0.2448:0.7159:95D85D5E0F
 1448,esES,Neal Allen,Alliance,Proveedor de artículos de ingeniería y objetos diversos,vendor,,1437,0.1075,0.5676,,1796339928,1437:0.1075:0.5676:6586F5DC4A
 1452,esES,Gruham Rumdnul,Alliance,Suministros generales,vendor,,1437,0.1203,0.5801,,1796340200,1437:0.1203:0.5801:BDF1F9CA30
@@ -53,35 +72,45 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 1474,esES,Rann Flamejes,Alliance,Suministros de sastrería,vendor,,1432,0.3601,0.4597,,1796250992,1432:0.3601:0.4591:47E9296650
 1571,esES,Shellei Brondir,Alliance,Maestro de grifos,flight,,1437,0.0948,0.5968,132057:Muéstrame adónde puedo ir volando.,1796340568,1437:0.0947:0.5969:15E3BB7BDF
 1572,esES,Thorgrum Borrelson,Alliance,Maestro de grifos,flight,,1432,0.3388,0.5097,132057:¡Necesito un transporte!,1796336129,1432:0.3396:0.5102:C29C430B9D 1432:0.3388:0.5097:4A55BD4555
-1573,esES,Gryth Thurden,Alliance,Maestro de grifos,flight,,1455,0.5589,0.4787,132057:¡Necesito un transporte!,1796336469,1455:0.5572:0.4738:ECA10958E4 1455:0.5589:0.4787:085F5624D8
+1573,esES,Gryth Thurden,Alliance,Maestro de grifos,flight,,1455,0.558,0.4746,132057:¡Necesito un transporte!,1796854087,1455:0.5572:0.4738:ECA10958E4 1455:0.5589:0.4787:085F5624D8 1455:0.558:0.4746:A369BAD487
 1650,esES,Terry Palin,Alliance,Leñador,vendor,,1429,0.8298,0.6339,,1796001985,1429:0.8298:0.6339:3AB3662F4E
 1651,esES,Lee Brown,Alliance,Pescador,,,1429,0.4758,0.6234,132058:Instrúyeme.,1796575185,1429:0.4754:0.6231:080F0C4A44
-1668,esES,William MacGregor,Alliance,Fabricante de arcos,repair vendor,,1436,0.5766,0.5387,,1796172460,1436:0.576:0.5396:A24765E076 1436:0.5768:0.5388:0E3DF42580
-1670,esES,Mike Molina,Alliance,Vendedor de pan,vendor,,1436,0.5769,0.538,,1796156038,1436:0.5769:0.538:B074BCF20A
+1668,esES,William MacGregor,Alliance,Fabricante de arcos,repair vendor,,1436,0.5768,0.539,,1796857287,1436:0.576:0.5396:A24765E076 1436:0.5768:0.5388:0E3DF42580 1436:0.5768:0.539:5999E696FE
+1670,esES,Mike Molina,Alliance,Vendedor de pan,vendor,,1436,0.5771,0.5368,,1796857317,1436:0.5769:0.538:B074BCF20A 1436:0.5771:0.5368:E67A4AA1E8
+1678,esES,Vernon Sano,Alliance,Proveedor de anzuelos y aparejos,vendor,,1433,0.2239,0.4778,,1796757940,1433:0.2239:0.4778:3C1DCA4341
 1681,esES,Brock Buscapiedras,Alliance,Instructor de minería,trainer,,1432,0.3703,0.4774,132058:Me gustaría recibir instrucción.,1796250630,1432:0.3703:0.4774:2C61579E22
 1691,esES,Kreg Bilmn,Alliance,Suministros generales,vendor,,1426,0.472,0.5245,,1795823303,1426:0.4719:0.5233:64C5C24A61
+1694,esES,Loslor Rudge,Alliance,Suministros de ingeniería,vendor,,1426,0.5008,0.4938,132060:Me gustaría comprarte algo.,1796759092,1426:0.5008:0.4938:F1E3B75084
+1702,esES,Bronk Comengranaje,Alliance,Oficial de ingeniería,trainer,,1426,0.5011,0.5034,132058:Instrúyeme.,1796759108,1426:0.5011:0.5034:30FBD18DCA
 1703,esES,Uthrar Threx,Alliance,Oficial de sastrería,,,1455,0.4354,0.2792,132058:Instrúyeme.,1795937319,1455:0.4354:0.2792:39D1028C09
 1976,esES,Patrulla urbana de Ventormenta,Alliance,Nivel 55,,,1453,0.5479,0.5673,,1795775059,
-2046,esES,Andrew Krighton,Alliance,Fabricante de armaduras y escudos,repair vendor,,1429,0.417,0.6573,,1796085767,1429:0.417:0.6573:C280C09BF2
+2046,esES,Andrew Krighton,Alliance,Fabricante de armaduras y escudos,repair vendor,,1429,0.4167,0.6581,,1796640555,1429:0.417:0.6573:C280C09BF2 1429:0.4167:0.6581:8A763B3F3A
 2326,esES,Thamner Pol,Alliance,Médico,,,1426,0.4719,0.5256,132058:Instrúyeme.,1795823300,1426:0.472:0.5254:62F20A1645
+2409,esES,Felicia Maline,Alliance,Maestro de grifos,flight,,1431,0.7746,0.4429,132057:Muéstrame adónde puedo ir volando.,1796659886,1431:0.7746:0.4429:940E0D3335
+2455,esES,Olivia Ladoquemao,Alliance,Banquero,bank,,1453,0.6416,0.8049,132050:Desearía revisar mi caja fuerte.,1796856958,1453:0.6415:0.805:C17A40EF9F 1453:0.6416:0.8049:8B8CAABE14
 2460,esES,Barnum Mantopétreo,Alliance,Banquero,bank,,1455,0.3461,0.5905,,1796149898,1455:0.3461:0.5905:BE65545C17
-2461,esES,Bailey Mantopétreo,Alliance,Banquero,bank,,1455,0.3538,0.606,,1796150132,1455:0.3551:0.605:C57AED21BB 1455:0.3538:0.606:23E852E2D0
+2461,esES,Bailey Mantopétreo,Alliance,Banquero,bank,,1455,0.3566,0.607,,1796853650,1455:0.3551:0.605:C57AED21BB 1455:0.3538:0.606:23E852E2D0 1455:0.3566:0.607:DADBFB632F
+2485,esES,Larimaine Purdue,Alliance,Instructor de portal,trainer,,1453,0.5026,0.8604,"132058:Por favor, enséñame.",1796856415,1453:0.503:0.8599:A52FE476E6
 2504,esES,Donyal Tovald,Alliance,Bibliotecario,,,1453,0.7523,0.3011,,1796573975,1453:0.7511:0.3022:FEFAD210A6
 2784,esES,Rey Magni Barbabronce,Alliance,,,,1455,0.3941,0.5575,,1795717553,
 2786,esES,Gerrig Agarrahueso,Alliance,Nivel 30,,,1455,0.5057,0.0595,,1796149718,1455:0.5057:0.0595:5F90BF294C
 2878,esES,Peria Lamenur,Alliance,Instructor de mascotas,,,1426,0.4661,0.5409,,1795811667,1426:0.4661:0.5409:D5DD2251FC
 2879,esES,Karrina Mekenda,Alliance,Instructor de mascotas,,,1453,0.6736,0.3691,,1795774864,
 3085,esES,Gloria Femmel,Alliance,Suministros de cocina,vendor,,1433,0.2158,0.4341,,1796583750,1433:0.2158:0.4341:02FB9E6E68
+3087,esES,Ramacho de cristal,Alliance,Instructor de cocina,trainer,,1433,0.1775,0.4358,132058:Instrúyeme.,1796758068,1433:0.1775:0.4358:256866BAFC
 3089,esES,Sherman Femmel,Alliance,Carnicero,vendor,,1433,0.2167,0.4333,,1796583748,1433:0.2167:0.4333:387DC55A0B
 3091,esES,Franklin Hamar,Alliance,Suministros de sastrería,vendor,,1433,0.2201,0.4539,,1796583788,1433:0.2201:0.4539:4BBC788DBE
+3137,esES,Matt Johnson,Alliance,Instructor de minería,trainer,,1431,0.7405,0.4962,,1796659758,1431:0.7405:0.4962:2FBB459549
 3178,esES,Stuart Fleming,Alliance,Pescador,vendor,,1437,0.0804,0.5831,,1796340109,1437:0.0804:0.5831:3B964C4C59
 3179,esES,Harold Riggs,Alliance,Instructor de pesca,trainer,,1437,0.081,0.5856,132058:Instrúyeme.,1796340115,1437:0.081:0.5856:227F72AB65
 3291,esES,Greishan Calefacero,Alliance,Viajante,vendor,,1432,0.2662,0.2228,,1796336727,1432:0.3445:0.4718:A83B085D70 1432:0.2662:0.2228:40C999CAB9
 3937,esES,Kira Cántico,Alliance,Panadero itinerante,vendor,,1429,0.4325,0.6768,,1796574860,1429:0.4325:0.6768:0EE7CFE927
 4259,esES,Thurgrum Forjahonda,Alliance,Suministros de herrería,repair vendor,,1455,0.5148,0.4321,,1795774336,
+4305,esES,Kriggon Talsone,Alliance,Pescador,vendor,,1436,0.362,0.9014,,1796754369,1436:0.362:0.9014:C4944B305E
+4732,esES,Randal Predatio,Alliance,Instructor de equitación,,,1429,0.8426,0.6493,,1796640047,1429:0.8426:0.6493:1FE7CF9942
 5049,esES,Lyesa Frenteacerada,Alliance,,vendor,,1455,0.3576,0.854,,1795772904,
 5099,esES,Soleil Mantopétreo,Alliance,,bank,,1455,0.3619,0.6221,,1795733181,
-5109,esES,Myra Tyrngaarde,Alliance,Vendedor de pan,vendor,,1455,0.2995,0.6799,,1796155626,1455:0.2995:0.6799:0CEF75F894
+5109,esES,Myra Tyrngaarde,Alliance,Vendedor de pan,vendor,,1455,0.2599,0.6141,,1796853958,1455:0.2995:0.6799:0CEF75F894 1455:0.2599:0.6141:68567EA730
 5124,esES,Sognar Barbarrisco,Alliance,Vendedor de carne,vendor,,1455,0.6307,0.7159,,1795774215,
 5130,esES,Jondor Frenteacerada,Alliance,,,,1455,0.3576,0.854,132055:¿Cómo puedo formar una hermandad? | 132056:Quiero crear el blasón de una hermandad.,1795772884,
 5154,esES,Poranna Trenzanubes,Alliance,Suministros de sastrería,vendor,,1455,0.4339,0.2803,,1795937306,1455:0.4339:0.2803:5CEBF8E204
@@ -90,6 +119,8 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 5159,esES,Daryl Riknussun,Alliance,Instructor de cocina,,,1455,0.603,0.3669,"132058:Necesito instrucción, Daryl.",1795937209,1455:0.6007:0.3693:4E25DAB6FE 1455:0.603:0.3669:453F38A5BB
 5160,esES,Emrul Riknussun,Alliance,Proveedor de artículos de cocina,vendor,,1455,0.5996,0.3769,,1795828797,1455:0.5996:0.3769:32A3D1B88E
 5164,esES,Grumnus Forjacero,Alliance,Artesano armero,,,1455,0.503,0.4275,,1795937241,1455:0.503:0.4275:F9B033A3A2
+5392,esES,Yarr Martillal,Alliance,Instructor de minería,trainer,,1426,0.5004,0.5031,,1796759103,1426:0.5004:0.5031:07DD0066A3
+5497,esES,Jennea Cannon,Alliance,Instructor de magos,trainer,,1453,0.496,0.859,132053:Quiero olvidar mis talentos de legado o de clase. | 132058:Quisiera recibir instrucción para magos.,1796856221,1453:0.496:0.859:28A5E12CC0
 5509,esES,Kathrum Manacha,Alliance,Mercader de hachas,repair vendor,,1453,0.5941,0.3395,132060:Quiero ver tus mercancías.,1795774809,
 5512,esES,Kaita Forjahonda,Alliance,Suministros de herrería,repair vendor,,1453,0.6326,0.3747,132060:Quiero ver tus mercancías.,1795774837,
 5567,esES,Sellandus,Alliance,Experto sastre,trainer,,1453,0.5236,0.8339,132058:Instrúyeme.,1796086234,1453:0.5236:0.8339:DFE06E1ED0
@@ -101,10 +132,14 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 6491,esES,Ángel de la Resurrección,Neutral,Nivel 60,,,1426,0.5421,0.3903,132054:Devuélveme a la vida.,1795801082,
 6727,esES,Tabernero Brianna,Alliance,Tabernero,vendor,,1433,0.2192,0.4486,132053:Háblame sobre las mazmorras que puedo explorar. | 132060:Deja que eche un vistazo a tus mercancías. | 132052:Fija tu hogar en esta taberna.,1796583758,1433:0.2192:0.4486:7E79461739
 6737,esES,Tabernero Shaussiy,Alliance,Tabernero,vendor,,1439,0.3699,0.4412,132053:Háblame sobre las mazmorras que puedo explorar. | 132052:Fija tu hogar en esta taberna. | 132060:Deja que eche un vistazo a tus mercancías.,1796555740,1439:0.3699:0.4412:15D53EE061
+6740,esES,Tabernera Allison,Alliance,Tabernero,vendor,,1453,0.6035,0.7514,132053:Háblame sobre las mazmorras que puedo explorar. | 132060:Deja que eche un vistazo a tus mercancías. | 132052:Fija tu hogar en esta taberna.,1796655930,1453:0.6041:0.7513:652456AB90
+7207,esES,Doc Mixilpixil,Alliance,Nivel 45,,,1453,0.8004,0.6997,,1796660488,1453:0.8004:0.6997:C494C36039
+7944,esES,Maestro manitas Sobrechispa,Alliance,Maestro ingeniero gnomo,,,1455,0.6934,0.5072,,1796758791,1455:0.6934:0.5072:D7C46DF1F7
+7954,esES,Binjy Plumasilba,Alliance,Piloto de mecazancudo,trainer,,1426,0.4916,0.4811,132058:Quiero aprender a montar un corcel.,1796759065,1426:0.4916:0.4811:6A0882C807
 8681,esES,Confecciones Eric,Alliance,Suministros de sastrería especializada,vendor,,1455,0.4318,0.2918,,1795937329,1455:0.4318:0.2918:B95E0D9F22
 8720,esES,Subastador Redmuse,Alliance,,auction,,1455,0.2444,0.7443,,1795719302,
-8931,esES,Tabernera Heather,Alliance,Tabernero,,,1436,0.5286,0.5369,132053:Háblame sobre las mazmorras que puedo explorar. | 132060:Deja que eche un vistazo a tus mercancías. | 132052:Fija tu hogar en esta taberna.,1796133104,1436:0.5286:0.5369:1C5D68B3B3
-8934,esES,Christopher Hewen,Alliance,Vendedor de víveres,vendor,,1436,0.5226,0.5286,,1796168565,1436:0.5226:0.5286:2D736A401F
+8931,esES,Tabernera Heather,Alliance,Tabernero,vendor,,1436,0.5283,0.5363,132053:Háblame sobre las mazmorras que puedo explorar. | 132060:Deja que eche un vistazo a tus mercancías. | 132052:Fija tu hogar en esta taberna.,1796857602,1436:0.5286:0.5369:1C5D68B3B3 1436:0.5283:0.5363:6D9925F7D3
+8934,esES,Christopher Hewen,Alliance,Vendedor de víveres,vendor,,1436,0.5224,0.5287,,1796857562,1436:0.5226:0.5286:2D736A401F 1436:0.5224:0.5284:9F8737D8AA
 8965,esES,Shawn,Neutral,Nivel 1,,,1433,0.2425,0.5358,,1796583867,1433:0.2425:0.5358:4F1EDFD315
 11026,esES,Duendy Ruedadentada,Alliance,Oficial de ingeniería,,,1453,0.6185,0.3088,132058:Instrúyeme.,1796573745,1453:0.6186:0.307:F088F4F766 1453:0.6185:0.3088:EA4AFB95B8
 11065,esES,Thonys Piedrapilar,Alliance,Oficial encantador,trainer,,1455,0.6027,0.4507,132058:Instrúyeme.,1796149549,1455:0.6023:0.4487:67817CBB6F 1455:0.6007:0.4533:67817CBB6F 1455:0.6027:0.4507:FB828D672E
@@ -123,6 +158,7 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 248415,esES,Tordrin Hojadusta,Alliance,Instructor de cazadores,,,1429,0.5126,0.4085,,1796577401,1429:0.5117:0.409:D130A85686
 249713,esES,Niña extraña,Neutral,Nivel 1,,,1415,0.4115,0.7911,,1796551393,1415:0.4115:0.7911:7D187666F1
 253092,esES,Alba Lunajusta,Alliance,Nivel 24,,,1436,0.5248,0.5302,,1796554704,1436:0.5244:0.5303:604B77394B 1436:0.5241:0.5305:FA2BC62A59 1436:0.525:0.5305:823983D3A6 1436:0.525:0.5302:C4DC7A1709 1436:0.5248:0.5302:A3D860B707
+256389,esES,Tamelyn Aldridge,Alliance,Oficial de suministros,vendor,,1433,0.1068,0.7117,,1796584139,1433:0.1068:0.7117:77FCB4B99C
 256390,esES,Marcy Baker,Alliance,Recepción de inventarios,,,1433,0.0972,0.7099,,1796582802,1433:0.0972:0.7099:BA2FEEEEDA
 256729,esES,Nina Fuegocierto,Alliance,Alquimista,vendor,,1433,0.1086,0.7258,132060:Me gustaría comprarte algo.,1796582822,1433:0.1086:0.7258:505207CA29
 256731,esES,Kalsey Sanden,Alliance,Chef,vendor,,1433,0.1086,0.7258,,1796582816,1433:0.1086:0.7258:CCEF07C469
@@ -131,9 +167,13 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 256735,esES,Mivin Tejesombra,Alliance,Sastre,vendor,,1433,0.0997,0.7275,132060:Me gustaría comprarte algo.,1796582832,1433:0.0997:0.7275:C338B34459
 256736,esES,Huey Clarosol,Alliance,Cuidador de mulas,vendor,,1433,0.0843,0.7224,,1796582789,1433:0.0843:0.7224:615A0C79B6
 258548,esES,Ellie Petrocejas,Alliance,Recetas de sastrería,vendor,,1455,0.4354,0.2792,,1795937320,1455:0.4354:0.2792:BAF50C7857
+258879,esES,Mensajero Bonvapor,Neutral,Nivel 32,mailbox,,1433,0.0959,0.7187,,1796639933,1433:0.0959:0.7187:4D99B8754A
 258930,esES,Isaac Chan,Alliance,Instructor de mascotas,,,1429,0.4178,0.6643,,1796085751,1429:0.4178:0.6643:88932EBA07
 265813,esES,Eric Martillo Radiante,Alliance,Aventurero,,,1426,0.4667,0.5396,,1795802532,
-268238,esES,Nordun Vistafirme,Alliance,Vendedor ambulante de armas a distancia,repair vendor,,1429,0.4198,0.666,,1796085753,1429:0.4198:0.666:1703167149
+267674,esES,Caballo marrón,Neutral,Nivel 1,,,1429,0.8428,0.6468,,1796640050,1429:0.8428:0.6468:84AAC15510
+267678,esES,Pinto,Neutral,Nivel 1,,,1429,0.8408,0.6487,,1796640052,1429:0.8408:0.6487:26C190FEA3
+268047,esES,Emisaria de Theramore,Alliance,Nivel 23,,,1455,0.3805,0.7828,,1796854010,1455:0.3805:0.7828:7B45D03DD8
+268238,esES,Nordun Vistafirme,Alliance,Vendedor ambulante de armas a distancia,repair vendor,,1429,0.4205,0.6656,,1796656569,1429:0.4198:0.666:1703167149 1429:0.4205:0.6656:D7D94890DF
 270581,esES,Fyrenz Vishonar,Alliance,Transfiguradora,transmog,,1453,0.4793,0.8453,4675665:Me gustaría cambiar la apariencia de mi equipamiento. | 4675720:Me gustaría desactivar la transfiguración.,1795775178,
 274781,esES,Guardia regio férreo,Alliance,,,,1455,0.4108,0.5064,,1795732758,
 276318,esES,Idrieth Musgoleda,Alliance,Nivel 12,,,1453,0.2597,0.5435,,1796555302,1453:0.2597:0.5435:4C507343AA

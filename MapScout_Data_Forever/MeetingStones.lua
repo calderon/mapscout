@@ -13,12 +13,16 @@ pack.categories.meetingstones = function()
 		-- the group finder activities (GroupFinderActivity IDs) the stone opens
 		maps = {
 			[1436] = {
-				{ "meetingstone", 4158, 7225, { 799 } },
+				{ "meetingstone", 4153, 7223, { 799 } },
+			},
+			[1455] = {
+				{ "meetingstone", 2802, 4738, { 1984 } },
 			},
 		},
 		-- [activity] = { [locale] = name }: the dungeon an activity is for
 		activities = {
 			[799] = { enUS = "Deadmines", esES = "Minas de la Muerte", esMX = "Minas de la Muerte" },
+			[1984] = { enUS = "Hall of Thanes", esES = "Salón de los Feudales", esMX = "Salón de Señores Feudales" },
 		},
 	}
 end

@@ -122,6 +122,10 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 1019:npc:116:1429:700:782,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandida Defias,1429,0.7,0.7824
 1019:npc:116:1429:705:764,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandido Defias,1429,0.7056,0.7648
 1019:npc:116:1429:716:816,1019,esES,Pañuelo de lino rojo,83,npc,116,Bandida Defias,1429,0.7166,0.8162
+1274:npc:36:1436:464:677,1274,esES,Lúpulos,117,npc,36,Gólem de la cosecha,1436,0.4645,0.6775
+1274:npc:36:1436:465:661,1274,esES,Lúpulos,117,npc,36,Gólem de la cosecha,1436,0.4652,0.6615
+1274:npc:36:1436:467:692,1274,esES,Lúpulos,117,npc,36,Gólem de la cosecha,1436,0.4676,0.6923
+1381:npc:550:1436:446:696,1381,esES,Un mensaje misterioso,142,npc,550,Mensajero Defias,1436,0.4466,0.6965
 1528:object:2724:1436:367:566,1528,esES,Un puñado de copos,151,object,2724,,1436,0.3677,0.5663
 1528:object:2724:1436:372:509,1528,esES,Un puñado de copos,151,object,2724,,1436,0.3728,0.5095
 1528:object:2724:1436:427:367,1528,esES,Un puñado de copos,151,object,2724,,1436,0.4274,0.3679
@@ -172,6 +176,7 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 2636:npc:1393:1432:693:631,2636,esES,Ídolo de piedra grabado,297,npc,1393,Trogg rabioso,1432,0.6933,0.631
 2636:npc:1393:1432:695:680,2636,esES,Ídolo de piedra grabado,297,npc,1393,Trogg rabioso,1432,0.6953,0.6809
 2998:object:1166:1436:363:546,2998,esES,Una sencilla brújula,399,object,1166,,1436,0.3632,0.5462
+3636:npc:391:1436:339:843,3636,esES,Escama de Viejo Ojosombrío,104,npc,391,Viejo Ojosombrío,1436,0.3393,0.8433
 11119:object:161557:1429:541:474,11119,esES,Cosecha de Milly,3904,object,161557,,1429,0.5416,0.4749
 11119:object:161557:1429:542:497,11119,esES,Cosecha de Milly,3904,object,161557,,1429,0.5425,0.4973
 11119:object:161557:1429:544:493,11119,esES,Cosecha de Milly,3904,object,161557,,1429,0.5444,0.493
@@ -241,6 +246,7 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y
 278398:object:665282:1432:695:626,278398,esES,Herramientas de excavación,86613,object,665282,,1432,0.6955,0.6266
 278398:object:665282:1432:701:633,278398,esES,Herramientas de excavación,86613,object,665282,,1432,0.7019,0.6337
 278398:object:665282:1432:723:616,278398,esES,Herramientas de excavación,86613,object,665282,,1432,0.7239,0.6168
+280911:npc:712:1433:112:641,280911,esES,Collera con pinchos,98407,npc,712,Vándalo de Crestagrana,1433,0.1123,0.6419
 286205:object:694772:1429:478:609,286205,esES,Pescado a medio comer,99127,object,694772,,1429,0.4784,0.6091
 286205:object:694772:1429:482:586,286205,esES,Pescado a medio comer,99127,object,694772,,1429,0.4824,0.5867
 286205:object:694772:1429:483:607,286205,esES,Pescado a medio comer,99127,object,694772,,1429,0.4837,0.6076
