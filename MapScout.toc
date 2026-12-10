@@ -22,6 +22,7 @@ Core/Caps.lua
 Core/Util.lua
 Core/DB.lua
 Core/Packs.lua
+Core/QuestInfo.lua
 Core/Recorder.lua
 Core/RecorderQuests.lua
 Core/RecorderLoot.lua
@@ -76,6 +77,8 @@ UI/Menu.lua
 UI/MenuKeys.lua
 UI/Favorites.lua
 UI/Share.lua
+UI/QuestWindow.lua
+UI/QuestDetails.lua
 UI/CopyWindow.lua
 UI/ContributeWindow.lua
 UI/ContributeView.lua

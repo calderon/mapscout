@@ -1,0 +1,67 @@
+-- Core/QuestInfo.lua: what is known of a quest, for its details window
+describe("Core/QuestInfo.lua", function()
+	local ns
+
+	before_each(function()
+		ResetWoW()
+		ns = LoadAddonFile("Core/Init.lua")
+		LoadAddonFile("Core/QuestInfo.lua", ns)
+	end)
+
+	local PACK = {
+		[13] = {
+			level = 14, money = 600, xp = 975,
+			rewards = { { 2589, 2 } }, choices = { { 6076, 1 }, { 60, 1 } },
+			objectives = { { "monster", 15 }, { "monster", 15 } },
+			texts = {
+				esES = {
+					title = "Las Milicias del Pueblo",
+					text = "Hola, $N. ¿Listo, $gamigo:amiga;?",
+					objective = "Mata 15 saqueadores Defias.",
+					objectives = { "Saqueador Defias", "" },
+				},
+			},
+		},
+	}
+
+	it("takes the pack's quest in the player's language", function()
+		local info = ns.QuestInfo.Get(13, "?", "esES", PACK, false)
+		assert.are.equal("Las Milicias del Pueblo", info.title)
+		assert.are.same({ 14, 600, 975 }, { info.level, info.money, info.xp })
+		assert.are.same({ { id = 2589, count = 2 } }, info.rewards)
+		assert.are.same({ { id = 6076, count = 1 }, { id = 60, count = 1 } }, info.choices)
+		assert.are.same({ { text = "Saqueador Defias", amount = 15 }, { amount = 15 } }, info.objectives)
+		assert.are.same({ "mapscout" }, info.origins)
+		assert.is_true(info.known)
+	end)
+
+	it("uses the same language's other texts (esMX and esES)", function()
+		assert.are.equal("Las Milicias del Pueblo", ns.QuestInfo.Get(13, "?", "esMX", PACK, false).title)
+	end)
+
+	it("keeps rewards but no texts in another language, and asks QuestieDB for those", function()
+		local info = ns.QuestInfo.Get(13, "From the result", "enUS", PACK,
+			{ title = "Riverpaw Gnoll Bounty", level = 10, lines = { "Kill gnolls.", "Bring paws." } })
+		assert.are.equal("Riverpaw Gnoll Bounty", info.title)
+		assert.are.equal(14, info.level) -- the pack's wins
+		assert.are.equal("Kill gnolls.\nBring paws.", info.objective)
+		assert.are.same({ { amount = 15 }, { amount = 15 } }, info.objectives)
+		assert.are.same({ "mapscout", "questiedb" }, info.origins)
+	end)
+
+	it("says when nothing is known, with the result's name", function()
+		local info = ns.QuestInfo.Get(99, "Una misión", "esES", {}, false)
+		assert.are.equal("Una misión", info.title)
+		assert.is_false(info.known)
+		assert.are.same({}, info.origins)
+	end)
+
+	it("puts the character in the texts", function()
+		local who = { name = "Iggy", race = "Humano", class = "Mago", female = false }
+		assert.are.equal("Hola, Iggy. ¿Listo, amigo? Eres Humano, Mago.",
+			ns.QuestInfo.Fill("Hola, $N. ¿Listo, $gamigo:amiga;? Eres $r, $C.", who))
+		who.female = true
+		assert.are.equal("¿lista, amiga?", ns.QuestInfo.Fill("¿$Glisto:lista;, $gamigo:amiga;?", who))
+		assert.are.equal("Hola, $N.", ns.QuestInfo.Fill("Hola, $N.", {}))
+	end)
+end)
