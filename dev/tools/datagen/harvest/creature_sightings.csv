@@ -1,2 +1,6 @@
 key,npc,locale,name,level,rank,reaction,uiMap,x,y,radius
 79:1429:413:794,79,esES,Narg el Capataz,10,rare,hostile,1429,0.4131,0.7943,
+442:1433:140:675,442,esES,Tarántula,16,,hostile,1433,0.1407,0.6753,10
+712:1433:112:646,712,esES,Vándalo de Crestagrana,14,,hostile,1433,0.112,0.6467,10
+712:1433:92:678,712,esES,Vándalo de Crestagrana,14,,hostile,1433,0.0925,0.6786,10
+2784:1455:443:497,2784,esES,Rey Magni Barbabronce,,worldboss,,1455,0.4431,0.4972,
