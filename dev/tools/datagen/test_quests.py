@@ -92,5 +92,50 @@ class Quests(unittest.TestCase):
         self.assertIsNone(quests.gendered("Un texto distinto del todo.", "Otro que no se parece nada aquí."))
 
 
+    def test_pack_keeps_what_a_quest_window_shows(self):
+        rows = list(quests.from_saved(SAVED).values())
+        rows[0]["rewards"], rows[0]["xp"] = [[2589, 2]], 40
+        found, names = quests.pack(rows)
+        entry = found[333]
+        self.assertEqual((2, 17, 40), (entry["level"], entry["money"], entry["xp"]))
+        self.assertEqual([[2589, 2]], entry["rewards"])
+        self.assertEqual([[279897, 1], [280095, 1]], entry["choices"])
+        self.assertEqual([["item", 8], ["item", 4]], entry["objectives"])
+        self.assertEqual([["npc", 1427]], entry["givers"])
+        texts = entry["texts"]["esES"]
+        self.assertEqual("Harlan", texts["title"])
+        self.assertEqual("Hola, chico.\n\nVe a ver a Rema.", texts["text"])
+        self.assertEqual(["", "Trozo de carne de jabalí"], texts["objectives"])  # "" where the name didn't load
+        self.assertNotIn("completion", texts)
+        self.assertEqual({1427: {"esES": "Harlan Bagley"}}, names["npc"])
+
+    def test_pack_joins_both_sexes_texts(self):
+        row = dict(quests.from_saved(SAVED)[333], sexes={"text": 3},
+                   other={"text": "Hola, chico.\n\nVe a ver a Rema."})
+        row["text"] = "Hola, chica.\n\nVe a ver a Rema."
+        found, _ = quests.pack([row])
+        self.assertEqual("Hola, $gchico:chica;.\n\nVe a ver a Rema.", found[333]["texts"]["esES"]["text"])
+        row["other"] = {"text": "Un texto que no tiene nada que ver con el otro, nada."}
+        found, _ = quests.pack([row])
+        self.assertEqual("Hola, chica.\n\nVe a ver a Rema.", found[333]["texts"]["esES"]["text"])  # the one seen
+
+    def test_pack_leaves_out_quests_without_a_title(self):
+        found, _ = quests.pack([{"quest": 5, "locale": "esES", "level": 3}])
+        self.assertEqual({}, found)
+
+    def test_write_pack(self):
+        found, names = quests.pack(list(quests.from_saved(SAVED).values()))
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "Quests.lua")
+            self.assertEqual(1, quests.write_pack(path, "1.60.1.71139", "2026-11-25", found, names))
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
+        self.assertIn("pack.categories.quests = function()", text)
+        self.assertIn("[333] = {", text)
+        self.assertIn('choices = { { 279897, 1 }, { 280095, 1 } },', text)
+        self.assertIn('text = "Hola, chico.\\n\\nVe a ver a Rema.",', text)
+        self.assertIn('objectives = { "", "Trozo de carne de jabalí" },', text)
+        self.assertIn('[1427] = { esES = "Harlan Bagley" },', text)
+
 if __name__ == "__main__":
     unittest.main()

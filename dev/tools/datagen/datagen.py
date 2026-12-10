@@ -230,6 +230,9 @@ def main(argv=None):
         count, len(vendor_sources), len({s["id"] for found in vendor_sources.values() for s in found})))
 
     known_quests = list(quests.read(HARVEST).values())
+    quest_entries, quest_names = quests.pack(known_quests)
+    count = quests.write_pack(os.path.join(OUT, "Quests.lua"), args.build, date, quest_entries, quest_names)
+    print("Quests.lua: %d quests" % count)
     found_sources = questsources.sources(known_quests, questsources.asked(
         known_quests, questitems.read(HARVEST).values(), items.names(drops.loot_points(HARVEST))))
     questsources.write(HARVEST, found_sources)
