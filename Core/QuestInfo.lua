@@ -137,3 +137,75 @@ function QuestInfo.Fill(text, who)
 	end)
 	return text
 end
+
+-- A quest of the player's log, from the game (live: the objectives carry the
+-- player's progress, "Boar Meat: 3/4"), in the same shape as QuestInfo.Get;
+-- nil when it is not in the log. The log's text needs the quest selected: it
+-- is selected for the reading and the old selection put back (as the game's
+-- own quest log does; no frame is touched).
+local function call(fn, ...)
+	if type(fn) ~= "function" then
+		return nil
+	end
+	local ok, a, b, c, d, e, f = pcall(fn, ...)
+	if ok then
+		return a, b, c, d, e, f
+	end
+end
+
+local function logItems(count, read, questID)
+	local list = {}
+	for i = 1, count or 0 do
+		local _, _, amount, _, _, itemID = call(read, i, questID)
+		if type(itemID) == "number" and itemID > 0 then
+			list[#list + 1] = { id = itemID, count = amount or 1 }
+		end
+	end
+	return list
+end
+
+local function positive(value)
+	return type(value) == "number" and value > 0 and value or nil
+end
+
+function QuestInfo.FromLog(questID)
+	local log = C_QuestLog
+	local index = log and call(log.GetLogIndexForQuestID, questID)
+	local entry = index and call(log.GetInfo, index)
+	if not entry then
+		return nil
+	end
+	local info = { questID = questID, title = entry.title, level = positive(entry.level), objectives = {},
+		origins = {}, known = true, fromLog = true }
+	-- The client may not have loaded a quest's rewards yet (it gives none):
+	-- ask for them; the panel reads the quest again when they arrive
+	if HaveQuestRewardData and call(HaveQuestRewardData, questID) == false then
+		info.loading = true
+		call(log.RequestLoadQuestByID, questID)
+		if C_TaskQuest then
+			call(C_TaskQuest.RequestPreloadRewardData, questID)
+		end
+	end
+	if GetQuestLogQuestText and log.SetSelectedQuest then
+		local old = call(log.GetSelectedQuest)
+		call(log.SetSelectedQuest, questID)
+		local text, objective = call(GetQuestLogQuestText, index)
+		info.money = positive(call(GetQuestLogRewardMoney, questID))
+		info.xp = positive(call(GetQuestLogRewardXP, questID))
+		info.rewards = logItems(call(GetNumQuestLogRewards, questID), GetQuestLogRewardInfo, questID)
+		info.choices = logItems(call(GetNumQuestLogChoices, questID), GetQuestLogChoiceInfo, questID)
+		call(log.SetSelectedQuest, old or 0)
+		info.text = text ~= "" and text or nil
+		info.objective = objective ~= "" and objective or nil
+	end
+	info.rewards, info.choices = info.rewards or {}, info.choices or {}
+	for _, objective in ipairs(call(log.GetQuestObjectives, questID) or {}) do
+		if type(objective.text) == "string" and objective.text ~= "" then
+			-- the game's line, with the progress: no amount added
+			info.objectives[#info.objectives + 1] = { text = objective.text, done = objective.finished == true }
+		end
+	end
+	info.title = info.title or ("#" .. tostring(questID))
+	return info
+end
+

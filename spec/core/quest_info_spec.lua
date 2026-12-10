@@ -64,4 +64,40 @@ describe("Core/QuestInfo.lua", function()
 		assert.are.equal("¿lista, amiga?", ns.QuestInfo.Fill("¿$Glisto:lista;, $gamigo:amiga;?", who))
 		assert.are.equal("Hola, $N.", ns.QuestInfo.Fill("Hola, $N.", {}))
 	end)
+
+	it("reads a quest of the log from the game, with the player's progress", function()
+		local selected = 50
+		StubGlobals({
+			C_QuestLog = {
+				GetLogIndexForQuestID = function(id) return id == 376 and 4 or nil end,
+				GetInfo = function() return { title = "Los Malditos", level = 2 } end,
+				GetSelectedQuest = function() return selected end,
+				SetSelectedQuest = function(id) selected = id end,
+				GetQuestObjectives = function()
+					return { { text = "Garra de carroñero: 6/6", finished = true },
+						{ text = "Ala de Murciumbrío: 2/6", finished = false } }
+				end,
+			},
+			GetQuestLogQuestText = function()
+				assert.are.equal(376, selected) -- read with the quest selected
+				return "Mis deberes son...", "El novicio Elreth necesita..."
+			end,
+			GetQuestLogRewardMoney = function() return 0 end,
+			GetQuestLogRewardXP = function() return 170 end,
+			GetNumQuestLogRewards = function() return 0 end,
+			GetNumQuestLogChoices = function() return 2 end,
+			GetQuestLogChoiceInfo = function(i) return "?", nil, 1, nil, nil, i == 1 and 2575 or 2576 end,
+		})
+		local info = ns.QuestInfo.FromLog(376)
+		assert.are.equal(50, selected) -- the old selection is back
+		assert.are.equal("Los Malditos", info.title)
+		assert.are.same({ 2, 170 }, { info.level, info.xp })
+		assert.is_nil(info.money)
+		assert.are.equal("Mis deberes son...", info.text)
+		assert.are.same({ { id = 2575, count = 1 }, { id = 2576, count = 1 } }, info.choices)
+		assert.are.same({ { text = "Garra de carroñero: 6/6", done = true },
+			{ text = "Ala de Murciumbrío: 2/6", done = false } }, info.objectives)
+		assert.is_true(info.fromLog)
+		assert.is_nil(ns.QuestInfo.FromLog(99)) -- not in the log
+	end)
 end)

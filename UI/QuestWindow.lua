@@ -25,6 +25,7 @@ local INK = { 0.18, 0.12, 0.06 } -- text on the parchment
 local HEADER_INK = { 0, 0, 0 }
 local REWARD_INK = { 0.90, 0.79, 0.67 } -- text on the rewards banner
 local NOTE_INK = { 0.35, 0.3, 0.25 }
+local DONE_INK = { 0.45, 0.42, 0.38 } -- an objective already done
 local ART = {
 	background = "QuestDetailsBackgrounds",
 	border = "QuestLog-frame",
@@ -261,7 +262,8 @@ local function render(info)
 	for _, objective in ipairs(info.objectives) do
 		if objective.text then
 			local amount = objective.amount and objective.amount > 1 and (": " .. objective.amount) or ""
-			line(content, fill(objective.text) .. amount, "QuestFontNormalSmall", INK, first and 10 or 2)
+			line(content, fill(objective.text) .. amount, "QuestFontNormalSmall", objective.done and DONE_INK or INK,
+				first and 10 or 2)
 			first = false
 		end
 	end
@@ -289,11 +291,14 @@ local function render(info)
 	if scroll.ScrollBar then
 		scroll.ScrollBar:SetShown(height > scroll:GetHeight())
 	end
+	panel:UnregisterAllEvents()
 	if waiting then
 		panel:RegisterEvent("ITEM_DATA_LOAD_RESULT")
 		panel:RegisterEvent("GET_ITEM_INFO_RECEIVED")
-	else
-		panel:UnregisterAllEvents()
+	end
+	if info.fromLog then
+		panel:RegisterEvent("QUEST_LOG_UPDATE") -- the player's progress, live
+		panel:RegisterEvent("QUEST_DATA_LOAD_RESULT") -- its rewards, when the client hadn't them
 	end
 end
 
@@ -466,18 +471,26 @@ local function build()
 	label:SetText(L.QUEST_WINDOW_REWARDS)
 	panel.Rewards = banner
 
-	-- An item's name arrived: show it (once per burst)
 	local pending = false
-	panel:SetScript("OnEvent", function()
+	-- An item's name arrived, or the log changed: show it (once per burst)
+	local logChanged = false
+	panel:SetScript("OnEvent", function(_, event)
+		logChanged = logChanged or event == "QUEST_LOG_UPDATE" or event == "QUEST_DATA_LOAD_RESULT"
 		if pending then
 			return
 		end
 		pending = true
 		C_Timer.After(0.1, function()
 			pending = false
-			if panel:IsShown() and current then
-				render(current)
+			if not (panel:IsShown() and current) then
+				return
 			end
+			if logChanged and current.fromLog then
+				-- read again; gone from the log (handed in, abandoned): what else is known
+				current = ns.QuestInfo.FromLog(current.questID) or ns.QuestInfo.Get(current.questID, current.title)
+			end
+			logChanged = false
+			render(current)
 		end)
 	end)
 	panel:SetScript("OnShow", function(self)
