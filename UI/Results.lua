@@ -21,6 +21,10 @@
 -- pins...) closes the list and leaves the box; clicking the box shows it again.
 -- The list opens only when the box is used (typing, focus, Enter): searches
 -- run by themselves (a provider finishing its build) never open it.
+-- On the windowed map the list fills MapScout's side panel under the box
+-- (UI/SidePanel.lua, #410): no row cap, no border of its own, and it stays
+-- open while there is text (a click elsewhere only leaves the box); a
+-- result's details take its place, and "Back" brings it back as it was.
 
 local _, ns = ...
 local L = ns.L
@@ -28,6 +32,7 @@ local L = ns.L
 local Results = {}
 ns.Results = Results
 
+Results.LEVEL = 5 -- over the map's border; the side panel's body is at 2 (UI/SidePanel.lua)
 Results.ROW_HEIGHT = 20
 Results.HEADER_HEIGHT = 18
 Results.MAX_VISIBLE_ROWS = 12
@@ -943,7 +948,7 @@ function Results.Create()
 		return
 	end
 	local frame = CreateFrame("Frame", "MapScoutResults", ns.Map.layer, "BackdropTemplate")
-	ns.SearchBar.Raise(frame, 5)
+	ns.SearchBar.Raise(frame, Results.LEVEL)
 	if frame.SetBackdrop then
 		frame:SetBackdrop({
 			bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
@@ -1087,23 +1092,34 @@ function Results.Show(lines, keepScroll)
 	if not frame then
 		return
 	end
-	if #lines == 0 then
+	local placement = ns.SearchBar.placement
+	local inPanel = placement == "panel"
+	if #lines == 0 or placement == "hidden" or (inPanel and ns.SidePanel.IsShowingDetails()) then
+		-- nothing to show, or not now (the panel's tab isn't chosen, a result's
+		-- details are shown): the lines are kept for when it is
 		stopDistances()
 		frame:Hide()
+		Results.Changed()
 		return
 	end
 	local box = ns.SearchBar.box
 	local width = math.max(box:GetWidth() + Results.WIDTH_EXTRA, Results.MIN_WIDTH)
+	local maxHeight = Results.MAX_VISIBLE_ROWS * Results.ROW_HEIGHT
 	-- In the title strip the bar is at the map's right edge: the list lines up
 	-- with the right edge of the box and grows to the left, so it stays over
-	-- the map. Inside, it hangs from the box.
+	-- the map. Inside, it hangs from the box. In the side panel, it fills it.
 	frame:ClearAllPoints()
-	if ns.SearchBar.placement == "title" then
+	Results.Framed(not inPanel)
+	if inPanel then
+		local body = ns.SidePanel.Body()
+		width = body:GetWidth() or width
+		maxHeight = math.max(Results.ROW_HEIGHT, (body:GetHeight() or 0) - 8)
+		frame:SetPoint("TOPLEFT", body, "TOPLEFT")
+	elseif placement == "title" then
 		frame:SetPoint("TOPRIGHT", box, "BOTTOMRIGHT", 0, -2)
 	else
 		frame:SetPoint("TOPLEFT", box, "BOTTOMLEFT", -6, -2)
 	end
-	local maxHeight = Results.MAX_VISIBLE_ROWS * Results.ROW_HEIGHT
 	local scroll, content = Results.scroll, Results.content
 
 	-- Notes that wrap make their lines taller, so whether the list fits is
@@ -1119,12 +1135,77 @@ function Results.Show(lines, keepScroll)
 	scroll:SetPoint("TOPLEFT", 4, -4)
 	scroll:SetPoint("BOTTOMRIGHT", -4 - (Results.overflows and SCROLL_BAR_SPACE or 0), 4)
 	content:SetSize(inner, y)
-	frame:SetSize(width, Results.viewHeight + 8)
+	frame:SetSize(width, (inPanel and maxHeight or Results.viewHeight) + 8)
 	scroll:SetVerticalScroll(offset)
 	Results.Render(offset) -- also when the scroll was already there
 	Results.UpdateScrollBar()
 	frame:Show()
 	startDistances(lines)
+	Results.Changed()
+end
+
+-- The side panel hears when the list shows or hides (its note follows)
+function Results.Changed()
+	if ns.SidePanel then
+		ns.SidePanel.ResultsChanged()
+	end
+end
+
+-- With its own border and background (a list dropping down), or bare (in
+-- the side panel, which has its own)
+function Results.Framed(framed)
+	local frame = Results.frame
+	if not (frame and frame.SetBackdropColor) or frame.framed == framed then
+		return
+	end
+	frame.framed = framed
+	frame:SetBackdropColor(0.05, 0.05, 0.05, framed and 0.92 or 0)
+	frame:SetBackdropBorderColor(0.5, 0.5, 0.5, framed and 1 or 0)
+end
+
+-- A result's details take the side panel: the list steps aside as it is
+-- (lines, scroll, selection)
+function Results.Suspend()
+	stopDistances()
+	if Results.frame then
+		Results.frame:Hide()
+	end
+	ns.Preview.Hide()
+	tellHover(nil)
+end
+
+-- Back from the details: the same list, scrolled and selected as it was
+function Results.Resume()
+	if #Results.lines == 0 then
+		return
+	end
+	local selected = Results.selected
+	Results.Show(Results.lines, true)
+	if selected and Results.IsShown() then
+		Results.selected = selected
+		Results.Render(Results.offset)
+	end
+end
+
+-- The bar moved (between the title strip and the side panel, or the panel
+-- changed size): the list follows, as it is
+function Results.Relayout()
+	local frame = Results.frame
+	if not frame then
+		return
+	end
+	local placement = ns.SearchBar.placement
+	if #Results.lines == 0 or not (frame:IsShown() or placement == "panel") then
+		if placement == "hidden" then
+			frame:Hide()
+		end
+		return
+	end
+	local box = ns.SearchBar.box
+	if placement == "panel" and not (box and box:GetText() ~= "") then
+		return
+	end
+	Results.Resume()
 end
 
 function Results.Hide()
@@ -1139,6 +1220,7 @@ function Results.Hide()
 	end
 	ns.Preview.Hide()
 	tellHover(nil)
+	Results.Changed()
 end
 
 function Results.IsShown()
@@ -1158,6 +1240,13 @@ function Results.ClickedSomewhere()
 	local suggestions = ns.Suggestions and ns.Suggestions.frame
 	if Results.frame:IsMouseOver() or (box and box:IsMouseOver()) or (ns.Menu and ns.Menu.IsOpen())
 		or (suggestions and suggestions:IsShown() and suggestions:IsMouseOver()) then
+		return
+	end
+	if ns.SearchBar.placement == "panel" then
+		-- the side panel keeps its list: only the box is left
+		if box then
+			box:ClearFocus()
+		end
 		return
 	end
 	Results.Hide()
@@ -1356,7 +1445,11 @@ ns.SearchBar.Listen(function(results, query, stats)
 		Results.Hide() -- only an @ word being typed: its suggestions, no results
 		return
 	end
-	if stats and stats.quiet and not Results.IsShown() then
+	local inPanel = ns.SearchBar.placement == "panel"
+	if stats and stats.quiet and inPanel and ns.SidePanel.IsShowingDetails() then
+		return -- the list behind a result's details stays as the player left it
+	end
+	if stats and stats.quiet and not Results.IsShown() and not inPanel then
 		local box = ns.SearchBar.box
 		if not (box and box:HasFocus()) then
 			return

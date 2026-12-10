@@ -558,6 +558,58 @@ describe("UI/Results.lua", function()
 		end)
 	end)
 
+	describe("in the side panel (#410)", function()
+		local body, details
+
+		before_each(function()
+			body = CreateFrame("Frame")
+			body:SetSize(330, 400)
+			details = false
+			ns.SidePanel = {
+				Body = function() return body end,
+				Top = function() return CreateFrame("Frame") end,
+				SearchPlace = function() return "panel" end,
+				IsShowingDetails = function() return details end,
+				ResultsChanged = function() end,
+			}
+			ns.SearchBar.Layout()
+		end)
+
+		it("fills the panel under the box, with no row cap", function()
+			search("buzon")
+			local list = ns.Results.frame
+			assert.is_true(list:IsShown())
+			assert.are.same({ "TOPLEFT", body, "TOPLEFT" }, list.points[1])
+			assert.are.equal(330, list.width)
+			assert.are.equal(400, list.height)
+		end)
+
+		it("stays open on a click elsewhere, only leaving the box", function()
+			local box = ns.SearchBar.box
+			box:SetFocus()
+			search("buzon")
+			frame:Fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+			assert.is_true(ns.Results.frame:IsShown())
+			assert.is_false(box:HasFocus())
+		end)
+
+		it("steps aside for a result's details and comes back as it was", function()
+			search("buzon")
+			ns.Results.Move(1)
+			ns.Results.Move(1)
+			local selected = ns.Results.selected
+			details = true
+			ns.Results.Suspend()
+			assert.is_false(ns.Results.frame:IsShown())
+			ns.SearchBar.Search(true) -- a quiet search meanwhile: the details stay
+			assert.is_false(ns.Results.frame:IsShown())
+			details = false
+			ns.Results.Resume()
+			assert.is_true(ns.Results.frame:IsShown())
+			assert.are.equal(selected, ns.Results.selected)
+		end)
+	end)
+
 	it("shows a hint when nothing matches, and nothing for an empty search", function()
 		assert.are.same({ "empty: No results", "hint: Try @ or coordinates (45 67)" },
 			search("zzzz"))
