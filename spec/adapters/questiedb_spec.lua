@@ -72,9 +72,12 @@ describe("Adapters/QuestieDB.lua", function()
 		}
 	end
 
-	local function load(db)
+	-- db: QuestieDB's library; ask: its GetLibQuestieDB (nil: a QuestieDB from
+	-- before it, read through the LibQuestieDB global)
+	local function load(db, ask)
 		ResetWoW()
 		StubGlobals({
+			GetLibQuestieDB = ask,
 			C_Map = {
 				GetMapInfo = function(id) return MAPS[id] end,
 				GetMapChildrenInfo = function(root)
@@ -136,6 +139,25 @@ describe("Adapters/QuestieDB.lua", function()
 		load(nil)
 		assert.is_nil(ns.Registry.Get("questiedb"))
 		load(fakeDB(5))
+		assert.is_nil(ns.Registry.Get("questiedb"))
+	end)
+
+	it("asks QuestieDB for its library with contract 6 and MapScout's name", function()
+		local db, asked = fakeDB(6), {}
+		load(nil, function(contract, name)
+			asked[#asked + 1] = { contract, name }
+			return db
+		end)
+		assert.are.same({ { 6, "MapScout" } }, asked)
+		assert.are.equal(db, ns.QuestieAdapter.db)
+		assert.is_not_nil(ns.Registry.Get("questiedb"))
+	end)
+
+	it("never reads the global when QuestieDB has GetLibQuestieDB, and stops when it refuses", function()
+		load(fakeDB(4), function() return nil, "QuestieDB contract mismatch" end)
+		assert.is_nil(ns.QuestieAdapter.db)
+		assert.is_nil(ns.Registry.Get("questiedb"))
+		load(fakeDB(4), function() error("boom") end)
 		assert.is_nil(ns.Registry.Get("questiedb"))
 	end)
 
