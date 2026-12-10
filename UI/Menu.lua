@@ -130,10 +130,11 @@ function Menu.Close()
 end
 
 -- After an action the results list closes, as after choosing a result: the
--- player did what they came for (a route set, a stop added)
-local function closeList()
+-- player did what they came for (a route set, a stop added). The side panel
+-- keeps its list.
+local function closeList(result)
 	if ns.Results and ns.Results.IsShown() then
-		ns.Results.Hide()
+		ns.Results.Used(result)
 		local box = ns.SearchBar and ns.SearchBar.box
 		if box then
 			box:ClearFocus()
@@ -146,7 +147,7 @@ function Menu.Run(item, result)
 	if item.action.keepOpen and ns.SearchBar and ns.SearchBar.Search then
 		ns.SearchBar.Search(true) -- the list is open: refreshed, not closed
 	else
-		closeList()
+		closeList(result)
 	end
 end
 

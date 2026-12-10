@@ -1223,6 +1223,34 @@ function Results.Hide()
 	Results.Changed()
 end
 
+-- A result was used (clicked, or an action from its menu): the list under
+-- the box closes, the player did what they came for; the side panel keeps
+-- its list, to pick the next one (a group's next point, another result),
+-- with the used result's row chosen, as its place stays on the map.
+-- Returns true when the list closed.
+function Results.Used(result)
+	if ns.SearchBar.placement == "panel" then
+		-- that very row, else the first one of the same thing (a recent
+		-- search comes back as a new result of the same item)
+		local chosen
+		for i, line in ipairs(Results.lines) do
+			if line.kind == "result" and line.result == result then
+				chosen = i
+				break
+			elseif not chosen and line.kind == "result" and result and line.result.item == result.item then
+				chosen = i
+			end
+		end
+		if chosen then
+			Results.selected = chosen
+			Results.Render(Results.offset)
+		end
+		return false
+	end
+	Results.Hide()
+	return true
+end
+
 function Results.IsShown()
 	return Results.frame ~= nil and Results.frame:IsShown() == true
 end

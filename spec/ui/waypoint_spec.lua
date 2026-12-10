@@ -97,6 +97,30 @@ describe("UI/Waypoint.lua", function()
 		assert.are.equal(9001, ns.Waypoint.MapFor(part, 9001)) -- a map inside that zone: stays
 	end)
 
+	it("keeps the list in the side panel, to pick the next result", function()
+		ns.SearchBar.box:SetText("buzon")
+		ns.SearchBar.Search()
+		ns.SearchBar.placement = "panel"
+		local first = ns.Results.FirstResult()
+		ns.Waypoint.Go(first, "buzon")
+		assert.is_true(ns.Results.frame:IsShown())
+		assert.are.equal(first, ns.Results.lines[ns.Results.selected].result) -- its row stays chosen
+		assert.is_table(ns.Preview.shown)
+	end)
+
+	it("shows a recent search's results in the side panel, with it chosen", function()
+		ns.SearchBar.box:SetText("buzon")
+		ns.SearchBar.Search()
+		local first = ns.Results.FirstResult()
+		ns.Results.Hide()
+		ns.SearchBar.box:SetText("")
+		ns.SearchBar.placement = "panel"
+		ns.SidePanel = { IsShowingDetails = function() return false end, Body = function() return ns.Results.frame:GetParent() end }
+		assert.is_true(ns.Waypoint.GoBack({ key = first.item.key, text = "buzon" }))
+		assert.is_true(ns.Results.frame:IsShown())
+		assert.are.equal(first.item, ns.Results.lines[ns.Results.selected].result.item)
+	end)
+
 	it("closes the list, leaves the box and keeps the place drawn until another click", function()
 		ns.SearchBar.box:SetFocus()
 		ns.SearchBar.box:SetText("buzon")

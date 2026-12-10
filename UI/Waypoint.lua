@@ -102,6 +102,9 @@ function Waypoint.GoBack(choice)
 	if box then
 		box:SetText(text) -- as if it had been typed: back in the box, its results
 	end
+	if ns.SearchBar.placement == "panel" then
+		ns.SearchBar.Search() -- the side panel shows them, with this one chosen
+	end
 	local item = ns.Index.Find(choice.key)
 	if item and Waypoint.Go({ item = item }, text) then
 		return true
@@ -157,7 +160,7 @@ function Waypoint.Go(result, text, opts)
 	if goTo and WorldMapFrame:GetMapID() ~= goTo then
 		WorldMapFrame:SetMapID(goTo) -- the list searches again for the new map...
 	end
-	ns.Results.Hide() -- ...and is closed after that
+	ns.Results.Used(result) -- ...and is closed after that (the side panel keeps it)
 	if ns.SearchBar.box then
 		ns.SearchBar.box:ClearFocus()
 	end

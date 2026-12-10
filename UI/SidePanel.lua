@@ -16,7 +16,9 @@
 -- results while searching (UI/Results.lua), a result's details (UI/QuestWindow.lua:
 -- "Back" returns to the list as it was), or a short note.
 -- Only our own frames: the game's and other addons' frames are only read for
--- where they are, never changed (no taint). Where things are is looked at a few
+-- where they are, never changed (no taint), with one exception: while ours is
+-- chosen, the glow of the tab that was chosen before fades (only its alpha,
+-- given back as it was), so only one tab looks chosen. Where things are is looked at a few
 -- times a second while the map is open: nothing tells us when another addon
 -- moves its windows or tabs.
 
@@ -52,6 +54,7 @@ local mode -- "tab" | "beside" | "maximized", as last laid out
 local where -- what the panel was docked to, to move it only when that changes
 local tabOver -- the side tab ours sits above (false: alone)
 local others = {} -- the side tabs of others, last seen
+local faded = {} -- the glows of others' tabs faded while ours is chosen
 
 -- Pure decisions (tested) ---------------------------------------------------------
 
@@ -189,6 +192,39 @@ end
 
 -- Laying out ----------------------------------------------------------------------
 
+-- The "chosen" glow of another side tab: the game's (SelectedTexture) or any
+-- texture with the game's glow art (other addons draw theirs with it)
+local function glowOf(other)
+	local glow = rawget(other, "SelectedTexture")
+	if type(glow) == "table" and glow.SetAlpha then
+		return glow
+	end
+	for _, region in ipairs({ other:GetRegions() }) do
+		if region.GetAtlas and region:GetAtlas() == TAB_ART.selected then
+			return region
+		end
+	end
+end
+
+-- While ours is chosen, the other tabs don't look chosen (only one glows);
+-- otherwise their glows are as they were
+local function fadeOthers(on)
+	if on then
+		for _, other in ipairs(others) do
+			local glow = glowOf(other)
+			if glow and not faded[glow] then
+				faded[glow] = true
+				glow:SetAlpha(0)
+			end
+		end
+		return
+	end
+	for glow in pairs(faded) do
+		glow:SetAlpha(1)
+	end
+	faded = {}
+end
+
 local function placeTab()
 	local quests = questMap()
 	local edge = quests and quests:GetRight()
@@ -208,15 +244,17 @@ local function placeTab()
 	-- tab), as big as the others; their column starts under ours (EasyFind
 	-- skips what hangs on the map's edge: that is why ours hangs from the map)
 	local target = first and first.frame or false
-	if target ~= tabOver or not tab:IsShown() then
-		tabOver = target
+	-- in line with their column (not just near the quest panel's edge)
+	local x = first and first.left - edge or SidePanel.TAB_FIRST[1]
+	if target ~= tabOver or math.abs(x - (tab.x or x + 1)) > 0.5 or not tab:IsShown() then
+		tabOver, tab.x = target, x
 		local width, height = SidePanel.TAB_SIZE[1], SidePanel.TAB_SIZE[2]
 		if target then
 			width, height = target:GetWidth(), target:GetHeight()
 		end
 		tab:SetSize(width, height)
 		tab:ClearAllPoints()
-		tab:SetPoint("TOPLEFT", quests, "TOPRIGHT", SidePanel.TAB_FIRST[1], SidePanel.TAB_FIRST[2])
+		tab:SetPoint("TOPLEFT", quests, "TOPRIGHT", x, SidePanel.TAB_FIRST[2])
 	end
 	tab:Show()
 end
@@ -285,9 +323,11 @@ function SidePanel.Update(force)
 	if how == "tab" then
 		placeTab()
 		tab.Selected:SetShown(selected)
+		fadeOthers(selected)
 	else
 		tab:Hide()
 		tabOver = nil
+		fadeOthers(false)
 	end
 	local show = ns.Map.IsShown() and SidePanel.ShownFor(how, selected, details)
 	if show then
@@ -452,15 +492,28 @@ local function art(parent, layer, atlas)
 	return texture
 end
 
+-- The tab's art at its own size, centered, as the game draws its side tabs
+-- (stretched to the frame, ours looked bigger than theirs)
+local function tabArt(layer, atlas)
+	local texture = tab:CreateTexture(nil, layer)
+	if hasAtlas(atlas) then
+		texture:SetAtlas(atlas, true)
+		texture:SetPoint("CENTER")
+	else
+		texture:Hide()
+	end
+	return texture
+end
+
 local function buildTab()
 	-- straight on the map (not on our layer): other addons that lay out side
 	-- tabs look at what hangs from the map's edge and leave its place free
 	tab = CreateFrame("Button", "MapScoutSideTab", WorldMapFrame)
 	ns.SearchBar.Raise(tab)
 	tab:SetSize(SidePanel.TAB_SIZE[1], SidePanel.TAB_SIZE[2])
-	local background = art(tab, "BACKGROUND", TAB_ART.tab)
-	background:SetAllPoints()
+	local background = tabArt("BACKGROUND", TAB_ART.tab)
 	if not hasAtlas(TAB_ART.tab) then
+		background:SetAllPoints()
 		background:SetColorTexture(0.1, 0.08, 0.05, 0.9)
 		background:Show()
 	end
@@ -468,11 +521,9 @@ local function buildTab()
 	icon:SetTexture(ICON)
 	icon:SetSize(22, 22)
 	icon:SetPoint("CENTER")
-	tab.Selected = art(tab, "OVERLAY", TAB_ART.selected)
-	tab.Selected:SetAllPoints()
+	tab.Selected = tabArt("OVERLAY", TAB_ART.selected)
 	tab.Selected:SetShown(false)
-	local hover = art(tab, "HIGHLIGHT", TAB_ART.hover)
-	hover:SetAllPoints()
+	tabArt("HIGHLIGHT", TAB_ART.hover)
 	tab:SetScript("OnClick", function()
 		SidePanel.Select(not selected)
 	end)
