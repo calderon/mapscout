@@ -1,7 +1,8 @@
 """Quests recorded in the game (Core/RecorderQuests.lua, kept by the harvest
 mode in MapScout's SavedVariables), brought into harvest/quests.csv: one row
-per quest, ready to build a quests category later. Forever's client has
-almost no quest data (QuestV2 only lists IDs), so this is our only source.
+per quest, and the pack's quests category (Quests.lua) made from it.
+Forever's client has almost no quest data (QuestV2 only lists IDs), so this
+is our only source.
 
 Importing again only adds what was missing, as the game does: a field still
 empty, a giver or ender, a new place of one, an objective's text. Lists are
@@ -26,6 +27,7 @@ import os
 import re
 
 import harvest
+import lua
 
 COLUMNS = ["quest", "locale", "title", "level", "group", "frequency", "repeatable", "tag", "elite", "dungeon",
            "raid", "timed", "money", "xp", "requiredMoney", "rewards", "choices", "spells", "required", "provided",
@@ -235,3 +237,114 @@ def gendered(male, female):
     if changed > max(3, len([t for t in a if not t.isspace()]) // 4):
         return None
     return "".join(out)
+
+
+# The pack's quests category -------------------------------------------------
+
+MALE, FEMALE = 2, 3
+
+
+def text_for_both(row, field):
+    """A text as the pack keeps it: both sexes' versions joined with $g when
+    the quest was seen by both, else the one seen (also when they can't be
+    joined)."""
+    seen = row.get(field)
+    other = (row.get("other") or {}).get(field)
+    if not seen or not other:
+        return seen or None
+    sex = (row.get("sexes") or {}).get(field, MALE)
+    male, female = (seen, other) if sex != FEMALE else (other, seen)
+    return gendered(male, female) or seen
+
+
+def pack(rows):
+    """{quest: entry} for Quests.lua, and {"npc"|"object": {id: {locale:
+    name}}} of their givers and enders. Only quests with a title."""
+    out, names = {}, {"npc": {}, "object": {}}
+    for row in rows:
+        locale = row.get("locale")
+        if not row.get("title") or not locale:
+            continue
+        texts = {"title": row["title"]}
+        for field in TEXTS:
+            text = text_for_both(row, field)
+            if text:
+                texts[field] = text
+        objectives = [[o[0] or "", o[1] or 0] for o in row.get("objectives") or []]
+        if any(o[2] for o in row.get("objectives") or []):
+            texts["objectives"] = [o[2] or "" for o in row["objectives"]]
+        entry = {"texts": {locale: texts}, "objectives": objectives}
+        for field in ("level", "money", "xp", "requiredMoney"):
+            if row.get(field):
+                entry[field] = row[field]
+        for field in ("rewards", "choices", "required"):
+            entry[field] = [list(i) for i in row.get(field) or []]
+        for role in ("givers", "enders"):
+            entry[role] = []
+            for who in row.get(role) or []:
+                if who.get("kind") not in names or not who.get("id"):
+                    continue
+                entry[role].append([who["kind"], int(who["id"])])
+                if who.get("name"):
+                    names[who["kind"]].setdefault(int(who["id"]), {})[locale] = who["name"]
+            entry[role].sort()
+        out[row["quest"]] = entry
+    return out, names
+
+
+def _names_text(by_locale):
+    return "{ %s }" % ", ".join("%s = %s" % (locale, lua.string(name)) for locale, name in sorted(by_locale.items()))
+
+
+def write_pack(path, version, date, entries, names):
+    """Writes Quests.lua; returns how many quests."""
+    out = [lua.header("quests", version, date, [
+        "harvest/quests.csv: quest windows recorded in the game with the harvest mode",
+    ])]
+    out.append("local _, pack = ...\n")
+    out.append("-- Built only when MapScout asks for it (see Pack.lua)")
+    out.append("pack.categories.quests = function()")
+    out.append("\treturn {")
+    out.append("\t\tbuild = %s," % lua.string(version))
+    out.append("\t\t-- [questID] = { level, money (copper), xp, requiredMoney (copper),")
+    out.append("\t\t--   rewards, choices, required = { { itemID, count } },")
+    out.append('\t\t--   objectives = { { type ("item", "monster", "object", "event", "log"...), amount } },')
+    out.append('\t\t--   givers, enders = { { "npc"|"object", id } },')
+    out.append("\t\t--   texts = { [locale] = { title, text, objective, progress, completion,")
+    out.append("\t\t--     objectives = { text of each objective, \"\" when unknown } } } }")
+    out.append("\t\t-- Texts keep $N, $R, $C (the player's name, race, class) and $gmale:female;")
+    out.append("\t\tquests = {")
+    for quest in sorted(entries):
+        entry = entries[quest]
+        out.append("\t\t\t[%d] = {" % quest)
+        for field in ("level", "money", "xp", "requiredMoney"):
+            if entry.get(field):
+                out.append("\t\t\t\t%s = %d," % (field, entry[field]))
+        for field in ("rewards", "choices", "required", "objectives", "givers", "enders"):
+            if entry.get(field):
+                out.append("\t\t\t\t%s = { %s }," % (field, ", ".join(lua.row(r) for r in entry[field])))
+        out.append("\t\t\t\ttexts = {")
+        for locale in sorted(entry["texts"]):
+            texts = entry["texts"][locale]
+            out.append("\t\t\t\t\t%s = {" % locale)
+            for field in ["title"] + TEXTS:
+                if texts.get(field):
+                    out.append("\t\t\t\t\t\t%s = %s," % (field, lua.string(texts[field])))
+            if texts.get("objectives"):
+                out.append("\t\t\t\t\t\tobjectives = %s," % lua.row(texts["objectives"]))
+            out.append("\t\t\t\t\t},")
+        out.append("\t\t\t\t},")
+        out.append("\t\t\t},")
+    out.append("\t\t},")
+    for kind, field in (("npc", "npcs"), ("object", "objects")):
+        out.append("\t\t-- [%s] = { [locale] = name }: the givers' and enders' names" % (
+            "npcID" if kind == "npc" else "objectID"))
+        out.append("\t\t%s = {" % field)
+        for who in sorted(names[kind]):
+            out.append("\t\t\t[%d] = %s," % (who, _names_text(names[kind][who])))
+        out.append("\t\t},")
+    out.append("\t}")
+    out.append("end")
+    with open(path, "w", encoding="utf-8", newline="\n") as target:
+        target.write("\n".join(out) + "\n")
+    return len(entries)

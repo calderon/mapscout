@@ -48,6 +48,7 @@ Tables per output:
 - `Creatures.lua`: only the harvest (the client's `Creature` table has only pets),
   plus `manual/creature_names.csv`: typos in the game's own names, fixed by
   hand with their sources (the game's spelling still finds the creature).
+- `Quests.lua`: only the harvest (`quests.csv`, see `quests.py`).
 - `Items.lua`: only the harvest (`item_drops.csv`, with the creatures' names of
   `Creatures.lua`'s sources), see `items.py`.
 - `Transport.lua`: `TaxiPathNode`, `AreaTrigger`, `AreaPOI` (enUS, esES, esMX), `UiMap`, `UiMapAssignment`, plus `manual/transport.csv`.
@@ -131,8 +132,11 @@ missing (a field, a giver or ender, a place, an objective's text), and an
 objective's text loses the player's progress ("Boar Meat: 3/4"). Texts keep
 `$N`, `$R` and `$C` for the player's name, race and class; a text seen by
 characters of both sexes is kept twice (`other`, with `sexes`), and
-`quests.gendered()` joins them with the game's `$g` marks. No pack category is
-made from them yet.
+`quests.gendered()` joins them with the game's `$g` marks. The pack's
+`Quests.lua` is made from them (`quests.pack()`): per quest, what a quest
+window shows (level, money, XP, rewards, choices, required items and money,
+objectives, givers and enders) and, per language, its texts, with both sexes'
+versions joined (the one seen when they can't be joined).
 
 The items received on accepting a quest (a delivery's letter) are its
 `provided` items. The generator then joins, by item ID, every item a quest

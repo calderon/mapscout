@@ -5,7 +5,11 @@ describe("Core/Packs.lua", function()
 	-- The game loading the real pack (its files in .toc order)
 	local function loadRealPack()
 		local pack = {}
-		for _, path in ipairs({ "MapScout_Data_Forever/Pack.lua", "MapScout_Data_Forever/Dungeons.lua" }) do
+		for _, path in ipairs({
+			"MapScout_Data_Forever/Pack.lua",
+			"MapScout_Data_Forever/Dungeons.lua",
+			"MapScout_Data_Forever/Quests.lua",
+		}) do
 			assert(loadfile(path))("MapScout_Data_Forever", pack)
 		end
 	end
@@ -54,6 +58,18 @@ describe("Core/Packs.lua", function()
 		assert.are.equal(dungeons, ns.Packs.Get("dungeons")) -- built once
 		assert.are.same({ "MapScout_Data_Forever" }, loads)
 		assert.are.same({ "dungeons" }, ns.Packs.Built())
+	end)
+
+	it("builds the quests only when they are asked for", function()
+		local ns = setup({ WOW_PROJECT_ID = 18 })
+		ns.Packs.Get("dungeons")
+		assert.is_false(ns.Packs.IsBuilt("quests"))
+		local quests = ns.Packs.Get("quests")
+		local quest = quests.quests[7]
+		assert.are.equal("La limpieza del campamento kóbold", quest.texts.esES.title)
+		assert.are.same({ { "monster", 10 } }, quest.objectives)
+		assert.are.same({ { "npc", 197 } }, quest.givers)
+		assert.are.same({ "dungeons", "quests" }, ns.Packs.Built())
 	end)
 
 	it("forgets a released category and builds it again when asked", function()
