@@ -21,6 +21,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 * **Your quests**: the quests in your log, where to do them or where to turn them in.
 * **Things that move**: an NPC who walks a route shows that route; a vein or an herb that can appear in several spots shows all of them; a creature shows the areas where it is found.
 * **Creatures**: where they are found, in **red** if they attack on sight and in **yellow** if they only fight back. Rares and world bosses players have seen have their own words, `@rare` and `@boss`.
+* **Your kills**: a creature's tooltip says how many of it you have killed, and for a rare one when you last did. Counted per character from the day you install MapScout; it stays on your computer.
 * **Items**: where an item drops and what drops it, and which vendors sell it and for how much, the nearest source first.
 * **Light**: untick a whole group in the options and MapScout stops loading it.
 * **Helps improve itself**: if you want, it notes down what you discover while playing so you can send it (off by default, see below).
@@ -224,6 +225,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 * **Tus misiones**: las misiones de tu registro, dónde hacerlas o dónde entregarlas.
 * **Lo que se mueve**: un PNJ que recorre un camino enseña ese camino; una mena o una hierba que puede salir en varios sitios los enseña todos; una criatura enseña las zonas donde se encuentra.
 * **Criaturas**: dónde se encuentran, en **rojo** si te atacan al verte y en **amarillo** si solo se defienden. Los raros y jefes del mundo que han visto los jugadores tienen sus propias palabras, `@raro` y `@jefe`.
+* **Lo que has matado**: el tooltip de una criatura dice cuántas has matado y, si es rara, cuándo fue la última. Se cuenta por personaje desde el día en que instalas MapScout y no sale de tu ordenador.
 * **Objetos**: dónde cae un objeto y qué lo suelta, y qué vendedores lo venden y a qué precio, lo más cercano primero.
 * **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo.
 * **Ayuda a mejorarse**: si quieres, apunta lo que descubres jugando para que lo envíes (apagado por defecto, ver más abajo).

@@ -1,0 +1,154 @@
+-- MapScout: how many of each creature this character has killed (#372). The
+-- game keeps no such count (no per-creature statistic in Forever), so
+-- MapScout counts it: always, whether contributing or not, from the day it is
+-- installed. Personal: per character (MapScoutCharDB.kills), never shared nor
+-- in the contribution export.
+--   kills[npcID] = { count, last = time of the last kill, class = "rare"... }
+-- Only the player's and their pet's killing blows: PARTY_KILL (Forever's own
+-- event; addons have no combat log there, see Core/RecorderKills.lua) also
+-- comes for the group's, and its first value says who dealt the blow. A kill
+-- whose GUIDs the game keeps secret (inside instances) is not counted.
+-- A creature's result shows it in its tooltip (Providers/Creatures.lua):
+-- "Killed: 5"; a rare one, when it was last killed.
+
+local _, ns = ...
+local L = ns.L
+
+local Kills = {}
+ns.Kills = Kills
+
+-- Classifications told with the last kill (they don't respawn often)
+Kills.RARE = { rare = true, rareelite = true, worldboss = true }
+
+local MINUTE, HOUR, DAY = 60, 3600, 86400
+
+-- The units that may show a dead creature (its classification)
+local UNITS = { "target", "focus", "mouseover", "softenemy" }
+for i = 1, 40 do
+	UNITS[#UNITS + 1] = "nameplate" .. i
+end
+
+local function readable(value)
+	return value ~= nil and not (issecretvalue and issecretvalue(value))
+end
+
+-- A creature's NPC ID from its GUID ("Creature-0-…-<npcID>-<spawn>"), or nil
+function Kills.NpcOf(guid)
+	if type(guid) ~= "string" then
+		return nil
+	end
+	local kind, _, _, _, _, id = strsplit("-", guid)
+	if kind ~= "Creature" and kind ~= "Vehicle" then
+		return nil
+	end
+	id = tonumber(id)
+	return id and id > 0 and id or nil
+end
+
+-- Did the player or their pet deal this blow?
+function Kills.IsMine(attacker, player, pet)
+	return attacker ~= nil and (attacker == player or (pet ~= nil and attacker == pet))
+end
+
+-- Counts one kill in store (kills by NPC ID); class only when known
+function Kills.Add(store, npcID, class, at)
+	local entry = store[npcID]
+	if type(entry) ~= "table" then
+		entry = { count = 0 }
+		store[npcID] = entry
+	end
+	entry.count = (entry.count or 0) + 1
+	entry.last = at
+	if class and class ~= "" then
+		entry.class = class
+	end
+	return entry
+end
+
+-- How long ago, in words: "just now", "5 minutes ago", "3 hours ago", "2 days ago"
+function Kills.Ago(seconds)
+	seconds = math.max(0, seconds or 0)
+	if seconds < MINUTE then
+		return L.KILLS_JUST_NOW
+	end
+	local amount, one, many
+	if seconds < HOUR then
+		amount, one, many = math.floor(seconds / MINUTE), L.KILLS_MINUTE_AGO, L.KILLS_MINUTES_AGO
+	elseif seconds < DAY then
+		amount, one, many = math.floor(seconds / HOUR), L.KILLS_HOUR_AGO, L.KILLS_HOURS_AGO
+	else
+		amount, one, many = math.floor(seconds / DAY), L.KILLS_DAY_AGO, L.KILLS_DAYS_AGO
+	end
+	return amount == 1 and one or many:format(amount)
+end
+
+-- The tooltip's line for a creature's count, or nil when never killed.
+-- rare: its result says it is one (else the class seen at the kill says)
+function Kills.Text(entry, now, rare)
+	if type(entry) ~= "table" or (entry.count or 0) < 1 then
+		return nil
+	end
+	if (rare or Kills.RARE[entry.class]) and entry.last then
+		local ago = Kills.Ago(now - entry.last)
+		if entry.count == 1 then
+			return L.KILLS_ONCE_LAST:format(ago)
+		end
+		return L.KILLS_TIMES_LAST:format(entry.count, ago)
+	end
+	return L.KILLS_COUNT:format(entry.count)
+end
+
+local function store()
+	local char = ns.charDB
+	return char and char.kills
+end
+
+-- This character's count of a creature, or nil
+function Kills.Of(npcID)
+	local kills = store()
+	return kills and kills[npcID] or nil
+end
+
+-- Adds the count to a creature result's tooltip (its entry.id is the NPC ID)
+function Kills.AddTooltip(tooltip, entry)
+	local text = Kills.Text(Kills.Of(entry.id), time(), entry.category == "rares" or entry.category == "worldbosses")
+	if text then
+		tooltip:AddLine(text, 0.9, 0.75, 0.55)
+	end
+end
+
+-- The classification of the unit showing a GUID now, or nil
+local function classOf(guid)
+	for _, unit in ipairs(UNITS) do
+		local shown = UnitGUID(unit)
+		if readable(shown) and shown == guid then
+			local class = UnitClassification(unit)
+			return readable(class) and class or nil
+		end
+	end
+	return nil
+end
+
+-- PARTY_KILL: (attacker GUID, victim GUID)
+function Kills.OnKill(attacker, victim)
+	local kills = store()
+	if not (kills and readable(attacker) and readable(victim)) then
+		return nil
+	end
+	local pet = UnitGUID("pet")
+	if not Kills.IsMine(attacker, UnitGUID("player"), readable(pet) and pet or nil) then
+		return nil
+	end
+	local npcID = Kills.NpcOf(victim)
+	if not npcID then
+		return nil
+	end
+	return Kills.Add(kills, npcID, classOf(victim), time())
+end
+
+local valid = C_EventUtils and C_EventUtils.IsEventValid
+if not valid or valid("PARTY_KILL") then
+	ns.RegisterEvent("PARTY_KILL", "Kills", function(_, attacker, victim)
+		Kills.OnKill(attacker, victim)
+	end)
+end

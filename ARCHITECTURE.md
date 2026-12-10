@@ -27,6 +27,7 @@ MapScout/
     Errors.lua                 # the last MapScout errors of the session, even with Lua errors hidden
     Caps.lua                   # which C_* APIs and features exist in this client
     DB.lua                     # SavedVariables, defaults, schema version + migrations
+    Kills.lua                  # this character's kill count per creature (PARTY_KILL, player and pet only); never shared (#372)
     Util.lua                   # text normalization, coordinates, map helpers
     RecorderQuests.lua         # the recorder's quest moments: offered, accepted, handed in, in the log (see Data sources)
     RecorderLoot.lua           # the recorder's loot moments: where quest items and any other item drop (see Data sources)
