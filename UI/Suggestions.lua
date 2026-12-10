@@ -7,7 +7,7 @@
 -- cursor leaves it or the box loses the focus.
 -- The same list shows the player's favorites (UI/Favorites.lua, with a star)
 -- and then the recent searches (the history) when the box is empty and has
--- the focus: the place chosen and, greyed, what was typed (a favorite already
+-- the focus (not in the side panel: its start page lists them): the place chosen and, greyed, what was typed (a favorite already
 -- listed isn't repeated as a recent search). Enter (or a click) goes there
 -- again, Tab puts what was typed (a favorite: its name) back in the box, and
 -- a last row clears the history.
@@ -146,6 +146,10 @@ function Suggestions.Update()
 	end
 	local list
 	if box:GetText():match("^%s*$") then
+		if ns.SearchBar.placement == "panel" then
+			Suggestions.Hide() -- the side panel's start page lists them (UI/StartPage.lua)
+			return
+		end
 		list = historyList()
 	else
 		local at, _, typed = ns.Suggest.WordAt(box:GetText(), box:GetCursorPosition())

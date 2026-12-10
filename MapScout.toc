@@ -78,6 +78,7 @@ UI/Menu.lua
 UI/MenuKeys.lua
 UI/Favorites.lua
 UI/Share.lua
+UI/StartPage.lua
 UI/SidePanel.lua
 UI/QuestWindow.lua
 UI/QuestDetails.lua

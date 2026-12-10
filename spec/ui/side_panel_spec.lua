@@ -44,7 +44,7 @@ describe("UI/SidePanel.lua", function()
 		local frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "API/MapScoutAPI.lua", "API/Registry.lua",
 			"Search/Query.lua", "Search/Suggest.lua", "Search/Index.lua", "Search/Engine.lua", "UI/Map.lua",
-			"UI/SearchBar.lua", "UI/SidePanel.lua" }) do
+			"UI/SearchBar.lua", "UI/StartPage.lua", "UI/SidePanel.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		calls = {}
