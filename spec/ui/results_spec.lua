@@ -39,9 +39,18 @@ describe("UI/Results.lua", function()
 		})
 	end)
 
-	local function search(text)
+	-- The lines of the list as text, with every continent unfolded (they start
+	-- folded, #445) unless folded is true
+	local function search(text, folded)
 		ns.SearchBar.box:SetText(text)
 		ns.SearchBar.Search()
+		if not folded then
+			for _, line in ipairs(ns.Results.lines) do
+				if line.kind == "continent" and line.hidden then
+					ns.Results.ToggleContinent(line)
+				end
+			end
+		end
 		local lines = {}
 		for i, line in ipairs(ns.Results.lines) do
 			lines[i] = line.kind .. ": " .. line.text .. (line.subtitle and (" | " .. line.subtitle) or "")
@@ -93,24 +102,70 @@ describe("UI/Results.lua", function()
 	end)
 
 	it("groups results: this map first, then the rest by continent and zone", function()
-		-- same score for all: shorter names first, and groups in the order of their best result
+		-- same score for all: shorter names first; continents by name, and their
+		-- zones by name inside them (#445)
 		assert.are.same({
 			"zone: In Forjaz",
 			"result: Buzón del museo | Buzones · Sala de los Expedicionarios",
 			"result: Buzón de la Gran Fundición | Buzones",
 			"elsewhere: Elsewhere",
-			"group: Reinos del Este › Dun Morogh",
-			"result: Buzón de Kharanos | Buzones",
-			"group: Kalimdor › Orgrimmar",
+			"continent: Kalimdor",
+			"group: Orgrimmar",
 			"result: Buzón de Orgrimmar | Buzones",
-			"group: Reinos del Este › Ciudad de Ventormenta",
+			"continent: Reinos del Este",
+			"group: Ciudad de Ventormenta",
 			"result: Buzón de Ventormenta | Buzones",
+			"group: Dun Morogh",
+			"result: Buzón de Kharanos | Buzones",
 		}, search("buzon"))
 	end)
 
+	it("starts with the continents folded, each unfolding by itself (#445)", function()
+		assert.are.same({
+			"zone: In Forjaz",
+			"result: Buzón del museo | Buzones · Sala de los Expedicionarios",
+			"result: Buzón de la Gran Fundición | Buzones",
+			"elsewhere: Elsewhere",
+			"continent: Kalimdor",
+			"continent: Reinos del Este",
+		}, search("buzon", true))
+		assert.is_nil(ns.Results.NthResult(3)) -- folded rows have no Alt+number
+		ns.Results.ToggleContinent(ns.Results.lines[6])
+		assert.are.same({ "continent: Reinos del Este", "group: Ciudad de Ventormenta" }, { search("buzon", true)[6],
+			search("buzon", true)[7] }) -- the same search again keeps it unfolded
+		assert.are.equal("Buzón de Ventormenta", ns.Results.NthResult(3).item.entry.name)
+		ns.Results.ToggleContinent(ns.Results.lines[6])
+		assert.are.equal(6, #ns.Results.lines)
+		search("buzo", true) -- a new text: folded again
+		assert.are.equal("continent: Reinos del Este", search("buzon", true)[6])
+		assert.are.equal(6, #ns.Results.lines)
+		-- the only continent, nothing in the open map: unfolded, Enter has a first one
+		assert.are.same({ "elsewhere: Elsewhere", "continent: Kalimdor", "group: Orgrimmar",
+			"result: Buzón de Orgrimmar | Buzones" }, search("buzon de orgrimmar", true))
+		assert.are.equal("Buzón de Orgrimmar", ns.Results.Chosen().item.entry.name)
+	end)
+
+	it("doesn't repeat in a row's subtitle the zone its header names (#445)", function()
+		MapScoutAPI:RegisterProvider("healers", { name = "Ángeles" }):SetEntries({
+			{ id = 1, name = "Ángel de Forjaz", subtitle = "Forjaz", mapID = 1455, x = 0.5, y = 0.5 },
+			{ id = 2, name = "Ángel de Kharanos", subtitle = "Dun Morogh", mapID = 1426, x = 0.5, y = 0.5 },
+			{ id = 3, name = "Ángel raro", subtitle = "Raro · Dun Morogh", mapID = 1426, x = 0.4, y = 0.5 },
+		})
+		assert.are.same({
+			"zone: In Forjaz",
+			"result: Ángel de Forjaz | ",
+			"elsewhere: Elsewhere",
+			"continent: Reinos del Este",
+			"group: Dun Morogh",
+			"result: Ángel raro | Raro",
+			"result: Ángel de Kharanos | ",
+		}, search("angel"))
+	end)
+
 	describe("keyboard", function()
-		-- "buzon": 1 In Forjaz, 2 museo, 3 Gran Fundición, 4 Elsewhere, 5 Dun Morogh,
-		-- 6 Kharanos, 7 Orgrimmar, 8 Orgrimmar's, 9 Ventormenta, 10 Ventormenta's
+		-- "buzon" (unfolded): 1 In Forjaz, 2 museo, 3 Gran Fundición, 4 Elsewhere,
+		-- 5 Kalimdor, 6 Orgrimmar, 7 Orgrimmar's, 8 Reinos del Este, 9 Ventormenta,
+		-- 10 Ventormenta's, 11 Dun Morogh, 12 Kharanos
 		local function selected()
 			return ns.Results.lines[ns.Results.selected].text
 		end
@@ -122,11 +177,11 @@ describe("UI/Results.lua", function()
 			assert.are.equal("Buzón del museo", selected())
 			ns.Results.Move(1)
 			ns.Results.Move(1) -- over the headers
-			assert.are.equal("Buzón de Kharanos", selected())
+			assert.are.equal("Buzón de Orgrimmar", selected())
 			ns.Results.Move(-1)
 			ns.Results.Move(-1)
 			ns.Results.Move(-1) -- round to the last
-			assert.are.equal("Buzón de Ventormenta", selected())
+			assert.are.equal("Buzón de Kharanos", selected())
 			ns.Results.Move(1)
 			assert.are.equal("Buzón del museo", selected())
 		end)
@@ -134,7 +189,7 @@ describe("UI/Results.lua", function()
 		it("starts from the last one going up", function()
 			search("buzon")
 			ns.Results.Move(-1)
-			assert.are.equal("Buzón de Ventormenta", selected())
+			assert.are.equal("Buzón de Kharanos", selected())
 		end)
 
 		it("jumps to the first result of the next group, and back", function()
@@ -143,16 +198,17 @@ describe("UI/Results.lua", function()
 			assert.are.equal("Buzón del museo", selected())
 			ns.Results.Move(1) -- Gran Fundición, still in Forjaz
 			ns.Results.MoveGroup()
-			assert.are.equal("Buzón de Kharanos", selected())
-			ns.Results.MoveGroup()
-			ns.Results.MoveGroup()
+			assert.are.equal("Buzón de Orgrimmar", selected())
+			ns.Results.MoveGroup() -- zone by zone, over the continents' headers (#445)
 			assert.are.equal("Buzón de Ventormenta", selected())
+			ns.Results.MoveGroup()
+			assert.are.equal("Buzón de Kharanos", selected())
 			ns.Results.MoveGroup() -- round to the first group
 			assert.are.equal("Buzón del museo", selected())
 			ns.Results.MoveGroup(true) -- back, from a group's start: the last group
-			assert.are.equal("Buzón de Ventormenta", selected())
+			assert.are.equal("Buzón de Kharanos", selected())
 			ns.Results.MoveGroup(true)
-			assert.are.equal("Buzón de Orgrimmar", selected())
+			assert.are.equal("Buzón de Ventormenta", selected())
 			ns.Results.Select(3) -- Gran Fundición: back goes to its group's start
 			ns.Results.MoveGroup(true)
 			assert.are.equal("Buzón del museo", selected())
@@ -161,7 +217,7 @@ describe("UI/Results.lua", function()
 		it("numbers the results for Alt+number", function()
 			search("buzon")
 			assert.are.equal("Buzón del museo", ns.Results.NthResult(1).item.entry.name)
-			assert.are.equal("Buzón de Kharanos", ns.Results.NthResult(3).item.entry.name)
+			assert.are.equal("Buzón de Orgrimmar", ns.Results.NthResult(3).item.entry.name)
 			assert.is_nil(ns.Results.NthResult(9))
 		end)
 
@@ -276,20 +332,21 @@ describe("UI/Results.lua", function()
 			"result: Otro 3",
 			"result: Otro 4",
 			"elsewhere: Elsewhere",
-			"group: Reinos del Este › Dun Morogh",
-			"result: Paño de lino | 1 source",
-			"result: Cofre | Objeto",
-			"group: Kalimdor › Orgrimmar",
+			"continent: Kalimdor",
+			"group: Orgrimmar",
 			"result: Paño de lino | 1 source",
 			"result: Diente partido | Criatura",
-			"group: Reinos del Este", -- on no zone: the continent alone, last
-			"result: Paño de lino | 1 source",
+			"continent: Reinos del Este",
+			"result: Paño de lino | 1 source", -- on no zone: right under its continent (#445)
 			"result: Cavador | Criatura",
+			"group: Dun Morogh",
+			"result: Paño de lino | 1 source",
+			"result: Cofre | Objeto",
 		}, search("paño"))
-		local chest = ns.Results.lines[14].result.item.entry
+		local chest = ns.Results.lines[21].result.item.entry
 		-- each zone's row says where only its own sources come from (#412)
 		assert.are.equal("mapscout", ns.Results.lines[2].result.item.entry.origin)
-		assert.are.equal("questiedb", ns.Results.lines[16].result.item.entry.origin)
+		assert.are.equal("questiedb", ns.Results.lines[14].result.item.entry.origin)
 		assert.are.same({ { mapID = 1426, points = { 0.1, 0.1 } } }, chest.areas) -- only Dun Morogh's
 		local near = ns.Results.lines[3]
 		assert.is_true(near.source)
@@ -300,7 +357,8 @@ describe("UI/Results.lua", function()
 		-- other words name its sources: only those are left, each in its zone
 		assert.are.same({
 			"elsewhere: Elsewhere",
-			"group: Kalimdor › Orgrimmar",
+			"continent: Kalimdor",
+			"group: Orgrimmar",
 			"result: Paño de lino | 1 source",
 			"result: Diente partido | Criatura",
 		}, search("paño die"))
@@ -363,7 +421,7 @@ describe("UI/Results.lua", function()
 		local found = search("botas")
 		assert.are.equal("zone: In Forjaz", found[1])
 		assert.are.equal("elsewhere: " .. ns.L.RESULTS_ELSEWHERE, found[3])
-		local here, others = ns.Results.lines[2], ns.Results.lines[5]
+		local here, others = ns.Results.lines[2], ns.Results.lines[6] -- under Elsewhere, its continent and zone
 		assert.are.equal(2, #here.result.item.entry.spots) -- Forjaz and a map inside it
 		assert.are.equal(1, #others.result.item.entry.spots) -- Stormwind
 		assert.are.equal(1455, here.result.item.entry.mapID)
@@ -682,7 +740,7 @@ describe("UI/Results.lua", function()
 	it("shows the scroll bar only when the list doesn't fit", function()
 		local bar = CreateFrame("Slider")
 		ns.Results.scroll.ScrollBar = bar
-		search("buzon") -- 10 lines: fits
+		search("buzon", true) -- 6 lines (its continents folded): fits
 		assert.is_false(ns.Results.overflows)
 		assert.is_false(bar:IsShown())
 		local many = {}

@@ -140,7 +140,7 @@ OnTextChanged
   → Merge duplicates
   → Ranking: favorites > aliases > frequency/recency > text score
   → cap (default 50)
-  → Results: "In this zone" first, then "Elsewhere" by continent → zone
+  → Results: "In this zone" first, then "Elsewhere" as a tree: continent, then zone, by name; continents start folded (#445)
 ```
 
 - **Normalization once.** Each entry's text is normalized when indexed (lowercase, accents removed, punctuation and apostrophes ignored), never per keystroke.
