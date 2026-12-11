@@ -61,6 +61,11 @@ function StartPage.Lines(favorites, history, words)
 	return lines
 end
 
+-- What a suggestion writes in the box: its @ word and a space, to search it
+function StartPage.WordText(word)
+	return "@" .. word .. " "
+end
+
 -- Drawing ---------------------------------------------------------------------------
 
 local frame, scroll, child
@@ -80,9 +85,9 @@ local function use(line)
 		ns.Waypoint.GoBack(line.choice)
 	elseif line.word then
 		local box = ns.SearchBar.box
-		local text, cursor = ns.Suggest.Complete("", 0, line.word)
+		local text = StartPage.WordText(line.word)
 		box:SetText(text)
-		box:SetCursorPosition(cursor)
+		box:SetCursorPosition(#text)
 		box:SetFocus()
 		ns.SearchBar.Search()
 	end

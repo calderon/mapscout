@@ -30,6 +30,10 @@ describe("UI/StartPage.lua", function()
 		assert.are.equal("Herbs", lines[8].name)
 	end)
 
+	it("writes a suggestion's @ word in the box, ready to search", function()
+		assert.are.equal("@herb ", ns.StartPage.WordText("herb"))
+	end)
+
 	it("leaves out empty sections and a favorite among the recent searches", function()
 		local lines = ns.StartPage.Lines({ { key = "services:1", name = "Bank" } },
 			{ { key = "services:1", name = "Bank", text = "bank" } }, {})
