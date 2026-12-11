@@ -2,7 +2,10 @@
 --   In <open map>          results in the open map (or inside it), with distance;
 --                          equally good matches nearest first (Engine.NearestFirst)
 --   Elsewhere
---     Continent › Zone     the rest, grouped, groups in the order of their best result
+--     Continent            the rest as a tree (#445): continents, then their
+--       Zone               zones, both by name; a continent starts folded (a
+--                          click unfolds it; alone, with nothing here, it is
+--                          unfolded); a row doesn't repeat its header's zone
 -- Each row: icon, name (a star before it for a favorite, UI/Favorites.lua),
 -- subtitle (category · place) and, in this zone, distance.
 -- A result with sources (an item: what it drops from, who sells it) is shown
@@ -41,6 +44,12 @@ Results.MIN_WIDTH = 300 -- never narrower, even when the box is
 Results.DEFAULT_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 Results.MAX_SOURCES = 5 -- source rows under a result
 Results.SOURCE_INDENT = 16
+Results.TREE_STEP = 12 -- "Elsewhere" as a tree (#445): a continent one step in, its zones two, their rows three
+Results.ELSEWHERE_GAP = 10 -- room above "Elsewhere", apart from the open map's results
+Results.CONTINENT_GAP = 6 -- room above a continent's header...
+Results.ZONE_GAP = 6 -- ...above a zone's...
+Results.ZONE_BELOW = 3 -- ...and between a zone's name and its rows
+Results.WHEEL_STEP = 2 -- rows the mouse wheel scrolls per notch, gliding there
 Results.FOLD_SIZE = 14 -- the + / - of a result with many points
 Results.MAX_ZONES = 3 -- zones named in the subtitle of part of a split result (#376)
 Results.MIN_SUBTITLE = 24 -- less room than this for the subtitle: hidden
@@ -65,7 +74,7 @@ end
 
 local rows = {} -- the pool of row frames, as many as fit in view
 local tops, heights = {}, {} -- where each line starts in the list, and how tall it is
-Results.lines = {} -- what is shown: { kind = "places"|"zone"|"elsewhere"|"group"|"result"|"empty"|"hint"|"didyoumean", ... }
+Results.lines = {} -- what is shown: { kind = "places"|"zone"|"elsewhere"|"continent"|"group"|"result"|"empty"|"hint"|"didyoumean", ... }
 local highlighted -- the line another addon lit (MapScoutAPI:HighlightPlace)
 local hovered -- the result under the mouse (or selected), as told to other addons
 
@@ -107,9 +116,20 @@ local function categoryName(item)
 	return record and record.spec.name
 end
 
-local function subtitle(result)
+-- header: the zone the header above it names; said there, not again (#445)
+local function subtitle(result, header)
 	local entry, parts = result.item.entry, {}
-	parts[#parts + 1] = entry.subtitle or categoryName(result.item)
+	local own = entry.subtitle or categoryName(result.item)
+	if own and header then
+		local kept = {}
+		for piece in (own .. " · "):gmatch("(.-) · ") do
+			if piece ~= header then
+				kept[#kept + 1] = piece
+			end
+		end
+		own = #kept > 0 and table.concat(kept, " · ") or nil
+	end
+	parts[#parts + 1] = own
 	if entry.roams or entry.route then
 		parts[#parts + 1] = L.RESULTS_ROAMS -- one spot of its route, not where it is now
 	end
@@ -554,7 +574,7 @@ function Results.Build(results, query, stats)
 
 	local openMapID = ns.Map.GetMapID()
 	local openPlace = ns.MapPlace(openMapID)
-	local zone, groups, order, headerMaps = {}, {}, {}, {}
+	local zone, groups, order, headerMaps, headerNames = {}, {}, {}, {}, {}
 	local hereMap, hereX, hereY = ns.PlayerMapPosition()
 	-- A result here at many places that are also in other zones (#376): its
 	-- places here under this map, the rest elsewhere, as two results
@@ -597,32 +617,46 @@ function Results.Build(results, query, stats)
 		if result.inZone then
 			zone[#zone + 1] = result
 			headerMaps[result] = openMapID
+			headerNames[result] = openPlace and openPlace.name
 		else
 			local place = ns.MapPlace(Results.GroupMap(result.item.entry, hereMap, hereX, hereY))
-			local key
+			-- a tree (#445): continent, then zone; a result with no zone of its
+			-- own goes right under its continent's header
+			local top, zoneName
 			if not place then
-				key = L.RESULTS_NO_PLACE
+				top = L.RESULTS_NO_PLACE
 			elseif result.item.entry.isMap then
 				-- a whole map: under the map above it (continents under the world)
 				local parent = ns.MapPlace(place.parent)
-				key = parent and parent.name or place.name
+				top = parent and parent.name or place.name
+			elseif place.zoneID == place.continentID then
+				top = place.continentName or "?" -- on the continent itself, on no zone
 			else
-				-- a place on the continent itself, on no zone: the continent alone
-				key = place.zoneID == place.continentID and place.continentName
-					or (place.continentName or "?") .. " › " .. place.zoneName
+				top, zoneName = place.continentName or "?", place.zoneName
 				headerMaps[result] = place.zoneID
+				headerNames[result] = place.zoneName
 			end
-			if not groups[key] then
-				groups[key] = {}
-				order[#order + 1] = key
+			local group = groups[top]
+			if not group then
+				group = { name = top, results = {}, zones = {}, zoneOrder = {} }
+				groups[top] = group
+				order[#order + 1] = top
 			end
-			table.insert(groups[key], result)
+			if zoneName then
+				if not group.zones[zoneName] then
+					group.zones[zoneName] = {}
+					group.zoneOrder[#group.zoneOrder + 1] = zoneName
+				end
+				table.insert(group.zones[zoneName], result)
+			else
+				table.insert(group.results, result)
+			end
 		end
 	end
 
 	local function addResult(result)
 		local entry = result.item.entry
-		local line = { kind = "result", result = result, text = entry.name, subtitle = subtitle(result) }
+		local line = { kind = "result", result = result, text = entry.name, subtitle = subtitle(result, headerNames[result]) }
 		if #Results.PointsOf(entry) > 1 and not ns.SourcesOf(entry) then
 			-- Many points: a group row, without distance, that unfolds them (an
 			-- item lists its sources instead: who drops or sells it, #384)
@@ -661,10 +695,52 @@ function Results.Build(results, query, stats)
 	end
 	if #order > 0 then
 		lines[#lines + 1] = { kind = "elsewhere", text = L.RESULTS_ELSEWHERE }
+		-- each row inside its header (#445): its sources and points too
+		local function addIndented(result, depth)
+			local first = #lines + 1
+			addResult(result)
+			for i = first, #lines do
+				lines[i].depth = depth
+			end
+		end
+		-- continents and their zones by name (#445); "Unknown place" last
+		local function byName(a, b)
+			if (a == L.RESULTS_NO_PLACE) ~= (b == L.RESULTS_NO_PLACE) then
+				return b == L.RESULTS_NO_PLACE
+			end
+			local na, nb = ns.Normalize(a), ns.Normalize(b)
+			if na ~= nb then
+				return na < nb
+			end
+			return a < b
+		end
+		table.sort(order, byName)
+		-- the only continent of a list with nothing in the open map: unfolded,
+		-- nothing to choose between (and Enter has a first result)
+		local alone = #order == 1 and #zone == 0 and #places == 0
 		for _, key in ipairs(order) do
-			lines[#lines + 1] = { kind = "group", text = key }
-			for _, result in ipairs(groups[key]) do
-				addResult(result)
+			local group = groups[key]
+			table.sort(group.zoneOrder, byName)
+			-- a continent starts folded: its header unfolds it (Results.ToggleContinent)
+			local header = { kind = "continent", text = key, depth = 1, foldKey = "continent:" .. key }
+			lines[#lines + 1] = header
+			local first = #lines + 1
+			for _, result in ipairs(group.results) do
+				addIndented(result, 2)
+			end
+			for _, zoneName in ipairs(group.zoneOrder) do
+				lines[#lines + 1] = { kind = "group", text = zoneName, depth = 2 }
+				for _, result in ipairs(group.zones[zoneName]) do
+					addIndented(result, 3)
+				end
+			end
+			local state = Results.unfolded[header.foldKey]
+			if state == false or (state == nil and not alone) then
+				header.hidden = {}
+				for i = first, #lines do
+					header.hidden[#header.hidden + 1] = lines[i]
+					lines[i] = nil
+				end
 			end
 		end
 	end
@@ -675,6 +751,8 @@ end
 
 local HEADER_COLOR = { 1, 0.82, 0 } -- the game's gold
 local GROUP_COLOR = { 0.6, 0.6, 0.6 }
+local CONTINENT_COLOR = { 0.92, 0.92, 0.92 } -- "Elsewhere" tree (#445): a continent bright...
+local ZONE_COLOR = { 0.85, 0.72, 0.45 } -- ...its zones a soft gold, apart from the grey subtitles
 local SUGGESTION_COLOR = { 0.4, 0.78, 1 } -- a link: it can be clicked
 
 local function iconOf(item)
@@ -751,6 +829,8 @@ local function createRow(parent, index)
 		local line = self.line
 		if line and line.kind == "result" and button == "RightButton" then
 			ns.Menu.Open(self, line.result)
+		elseif line and line.kind == "continent" then
+			Results.ToggleContinent(line)
 		elseif line and line.group then
 			Results.ToggleGroup(line)
 		elseif line and line.kind == "result" then
@@ -787,10 +867,31 @@ function Results.FitName(room, nameWidth)
 	return nil, room - nameWidth - 6 >= Results.MIN_SUBTITLE -- 6: the gap before the subtitle
 end
 
+-- The room above a header of the "Elsewhere" tree (#445)
+local function headerGap(line)
+	return (line.kind == "elsewhere" and Results.ELSEWHERE_GAP) or (line.kind == "continent" and Results.CONTINENT_GAP)
+		or (line.kind == "group" and Results.ZONE_GAP) or 0
+end
+
+-- The room under a header, before its rows
+local function headerBelow(line)
+	return line.kind == "group" and Results.ZONE_BELOW or 0
+end
+
+-- How far in a line is drawn for its place in the "Elsewhere" tree (#445)
+local function treeIndent(line)
+	return (line.depth or 0) * Results.TREE_STEP
+end
+
+-- Where a row's icon starts: inside its header, a source or point further in
+local function iconLeft(line)
+	return 4 + treeIndent(line) + (line.source and Results.SOURCE_INDENT or 0)
+end
+
 -- Cuts a result's name before the distance (or the + / -) when it doesn't fit
 local function fitName(row, line)
 	row.Name:SetWidth(0) -- its own width, to measure it
-	local left = (line.source and 4 + Results.SOURCE_INDENT or 4) + 16 + 4 -- the icon and its gaps
+	local left = iconLeft(line) + 16 + 4 -- the icon and its gaps
 	local right = 4
 	if row.Distance:IsShown() then
 		right = right + textWidth(row.Distance) + 4
@@ -814,18 +915,30 @@ local function fillRow(row, line, height)
 	else
 		row:UnlockHighlight()
 	end
-	row:EnableMouse(isResult or line.kind == "didyoumean")
+	local isContinent = line.kind == "continent"
+	row:EnableMouse(isResult or isContinent or line.kind == "didyoumean")
 	row.Icon:SetShown(isResult)
 	row.Sub:SetShown(isResult)
 	row.Distance:SetShown(isResult and line.distance ~= nil)
-	row.Fold:SetShown(isResult and line.group == true)
+	row.Fold:SetShown((isResult and line.group == true) or isContinent)
+	row.Fold:ClearAllPoints()
+	row.Highlight:ClearAllPoints()
+	row.Highlight:SetPoint("TOPLEFT", 0, -headerGap(line)) -- the hover lights the header, not the gap above
+	row.Highlight:SetPoint("BOTTOMRIGHT")
+	if isContinent then -- level with its name, under the gap above it
+		row.Fold:SetPoint("BOTTOMRIGHT", -4, 2)
+		row.Fold:SetTexture(line.hidden and "Interface\\Buttons\\UI-PlusButton-Up"
+			or "Interface\\Buttons\\UI-MinusButton-Up")
+	else
+		row.Fold:SetPoint("RIGHT", -4, 0)
+	end
 	if line.group then
 		row.Fold:SetTexture(Results.IsUnfolded(line.result) and "Interface\\Buttons\\UI-MinusButton-Up"
 			or "Interface\\Buttons\\UI-PlusButton-Up")
 	end
 	row.Name:ClearAllPoints()
 	row.Icon:ClearAllPoints()
-	row.Icon:SetPoint("LEFT", line.source and 4 + Results.SOURCE_INDENT or 4, 0)
+	row.Icon:SetPoint("LEFT", iconLeft(line), 0)
 	if isResult then
 		setIcon(row.Icon, iconOf(line.result.item))
 		local entry = line.result.item.entry
@@ -855,8 +968,14 @@ local function fillRow(row, line, height)
 		row.Name:SetPoint("RIGHT", row, "RIGHT", -4, 0)
 		row.Name:SetTextColor(SUGGESTION_COLOR[1], SUGGESTION_COLOR[2], SUGGESTION_COLOR[3])
 	else
-		row.Name:SetPoint("LEFT", (line.kind == "group" and 12) or (line.kind == "more" and 24 + Results.SOURCE_INDENT) or 4, 0)
-		local color = (line.kind == "group" or line.kind == "more") and GROUP_COLOR or HEADER_COLOR
+		local indent = (line.kind == "more" and 24 + Results.SOURCE_INDENT or 4) + treeIndent(line)
+		if headerGap(line) > 0 then -- the gap goes above: the name at the bottom
+			row.Name:SetPoint("BOTTOMLEFT", indent, (Results.HEADER_HEIGHT - 12) / 2 + headerBelow(line))
+		else
+			row.Name:SetPoint("LEFT", indent, 0)
+		end
+		local color = (line.kind == "continent" and CONTINENT_COLOR) or (line.kind == "group" and ZONE_COLOR)
+			or (line.kind == "more" and GROUP_COLOR) or HEADER_COLOR
 		row.Name:SetTextColor(color[1], color[2], color[3])
 	end
 	local wraps = line.kind == "empty" or line.kind == "hint"
@@ -880,7 +999,8 @@ local function lineHeight(line, inner)
 		measure:SetText(line.text)
 		return math.max(Results.HEADER_HEIGHT, (measure:GetStringHeight() or 0) + 6)
 	end
-	return line.kind == "result" and Results.ROW_HEIGHT or Results.HEADER_HEIGHT
+	return line.kind == "result" and Results.ROW_HEIGHT
+		or (Results.HEADER_HEIGHT + headerGap(line) + headerBelow(line))
 end
 
 -- Works out where each line goes; returns the height of the whole list
@@ -982,6 +1102,34 @@ function Results.Create()
 	measure:SetWordWrap(true)
 	measure:Hide()
 	Results.measure = measure
+	-- The mouse wheel glides a couple of rows per notch instead of jumping
+	-- half the list (the template's step)
+	local glide = CreateFrame("Frame", nil, scroll)
+	glide:Hide()
+	local function scrollTo(value)
+		local bar = scroll.ScrollBar or _G[scroll:GetName() .. "ScrollBar"]
+		if bar and bar.SetValue then
+			bar:SetValue(value) -- the bar moves the list and stays in step
+		else
+			scroll:SetVerticalScroll(value)
+		end
+	end
+	glide:SetScript("OnUpdate", function(self, elapsed)
+		local now = scroll:GetVerticalScroll()
+		local left = self.target - now
+		if math.abs(left) < 0.5 then
+			scrollTo(self.target)
+			self:Hide()
+			return
+		end
+		scrollTo(now + left * math.min(1, elapsed * 14))
+	end)
+	scroll:SetScript("OnMouseWheel", function(self, delta)
+		local range = self:GetVerticalScrollRange() or 0
+		local from = glide:IsShown() and glide.target or self:GetVerticalScroll()
+		glide.target = math.max(0, math.min(range, from - delta * Results.WHEEL_STEP * Results.ROW_HEIGHT))
+		glide:Show()
+	end)
 	-- scrolling lays out the lines that come into view
 	scroll:HookScript("OnVerticalScroll", function(_, offset)
 		Results.Render(offset)
@@ -1231,7 +1379,18 @@ end
 function Results.Used(result)
 	if ns.SearchBar.placement == "panel" then
 		-- that very row, else the first one of the same thing (a recent
-		-- search comes back as a new result of the same item)
+		-- search comes back as a new result of the same item); inside a
+		-- folded continent, that continent unfolds (#445)
+		if result then
+			for _, line in ipairs(Results.lines) do
+				for _, each in ipairs(line.hidden or {}) do
+					if each.kind == "result" and (each.result == result or each.result.item == result.item) then
+						Results.ToggleContinent(line)
+						break
+					end
+				end
+			end
+		end
 		local chosen
 		for i, line in ipairs(Results.lines) do
 			if line.kind == "result" and line.result == result then
@@ -1316,7 +1475,9 @@ end
 local function groupStarts(lines)
 	local starts = {}
 	for i, line in ipairs(lines) do
-		if line.kind == "zone" or line.kind == "group" then
+		-- a continent header starts a group only for the results right under it
+		local direct = line.kind == "continent" and lines[i + 1] and lines[i + 1].kind == "result"
+		if line.kind == "zone" or line.kind == "group" or direct then
 			starts[#starts + 1] = i
 		end
 	end
@@ -1514,6 +1675,35 @@ function Results.ClearHighlight()
 end
 
 -- A click on a group row: its points listed under it, or taken away
+-- Folds or unfolds a continent of "Elsewhere" (#445): its lines are kept on
+-- its header while folded, as they were (rows unfolded inside stay so)
+function Results.ToggleContinent(line)
+	local lines, at = Results.lines, nil
+	for i, each in ipairs(lines) do
+		if each == line then
+			at = i
+			break
+		end
+	end
+	if not at then
+		return
+	end
+	if line.hidden then
+		Results.unfolded[line.foldKey] = true
+		for i, each in ipairs(line.hidden) do
+			table.insert(lines, at + i, each)
+		end
+		line.hidden = nil
+	else
+		Results.unfolded[line.foldKey] = false
+		line.hidden = {}
+		while lines[at + 1] and lines[at + 1].kind ~= "continent" do
+			line.hidden[#line.hidden + 1] = table.remove(lines, at + 1)
+		end
+	end
+	Results.Show(lines, true)
+end
+
 function Results.ToggleGroup(line)
 	local lines, at = Results.lines, nil
 	for i, each in ipairs(lines) do
@@ -1536,6 +1726,7 @@ function Results.ToggleGroup(line)
 		local added = {}
 		Results.AddPoints(added, line.result, line, line.zoneMapID)
 		for i, each in ipairs(added) do
+			each.depth = line.depth -- inside the same header as the row (#445)
 			table.insert(lines, at + i, each)
 		end
 	end

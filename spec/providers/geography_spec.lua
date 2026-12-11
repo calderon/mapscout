@@ -105,7 +105,7 @@ describe("Providers/Geography.lua", function()
 		ns.SearchBar.Search()
 		local groups = {}
 		for _, line in ipairs(ns.Results.lines) do
-			if line.kind == "group" then
+			if line.kind == "continent" or line.kind == "group" then
 				groups[#groups + 1] = line.text
 			end
 		end
@@ -114,7 +114,7 @@ describe("Providers/Geography.lua", function()
 
 	it("groups whole maps under the map above them", function()
 		-- cities under their continent, one group each, not one per city
-		assert.are.same({ "Reinos del Este", "Kalimdor" }, groupsOf("@ciudades "))
+		assert.are.same({ "Kalimdor", "Reinos del Este" }, groupsOf("@ciudades ")) -- by name (#445)
 		-- continents under the world
 		assert.are.same({ "Azeroth" }, groupsOf("@continentes "))
 	end)
