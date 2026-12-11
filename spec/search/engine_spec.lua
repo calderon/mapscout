@@ -555,23 +555,34 @@ describe("Search engine with the open map", function()
 			return out, results, stats
 		end
 
-		it("sorts equally good matches in the open map by distance", function()
+		it("sorts the open map's results by distance alone, whatever their score (#447)", function()
 			local out, results = keys("buzon", {
 				{ id = "far", name = "Buzón", mapID = 1455, x = 0.5, y = 0.5 },
 				{ id = "near", name = "Buzón del banco", mapID = 1455, x = 0.1, y = 0.1 },
 				{ id = "mid", name = "Buzón de la plaza", mapID = 1455, x = 0.2, y = 0.2 },
 			})
-			-- "Buzón" is the exact name: it still comes first, however far
-			assert.are.same({ "far", "near", "mid" }, out)
-			assert.are.equal(math.sqrt(2) * 100, results[2].yards)
+			-- "Buzón" is the exact name, yet the farthest: last
+			assert.are.same({ "near", "mid", "far" }, out)
+			assert.are.equal(math.sqrt(2) * 100, results[1].yards)
 		end)
 
-		it("keeps the weight before the distance", function()
+		it("puts the nearest before a heavier one (own class trainer, #447)", function()
 			local out = keys("instructor", {
 				{ id = "near", name = "Instructor", mapID = 1455, x = 0.1, y = 0.1 },
 				{ id = "mine", name = "Instructor", mapID = 1455, x = 0.9, y = 0.9, weight = 1 },
 			})
-			assert.are.same({ "mine", "near" }, out)
+			assert.are.same({ "near", "mine" }, out)
+		end)
+
+		it("keeps favorites first, the nearest of them first (#447)", function()
+			MapScoutDB.favorites["p:fav"] = true
+			MapScoutDB.favorites["p:fav2"] = true
+			local out = keys("buzon", {
+				{ id = "near", name = "Buzón", mapID = 1455, x = 0.1, y = 0.1 },
+				{ id = "fav", name = "Buzón", mapID = 1455, x = 0.9, y = 0.9 },
+				{ id = "fav2", name = "Buzón", mapID = 1455, x = 0.5, y = 0.5 },
+			})
+			assert.are.same({ "fav2", "fav", "near" }, out)
 		end)
 
 		it("sorts results of @ words alone by distance too", function()

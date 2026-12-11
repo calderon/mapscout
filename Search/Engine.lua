@@ -20,8 +20,8 @@
 -- the index, only the previous matches are checked again; the matches of the
 -- last few texts are kept, so deleting letters ("vent" -> "ven") narrows too.
 -- Ties keep a stable order: shorter name, then alphabetical, then key.
--- In the open map, ties go nearest first instead, and a typo match never goes
--- above a real one (Engine.NearestFirst).
+-- In the open map, results go nearest first instead, whatever their score:
+-- favorites first and typo matches last (Engine.NearestFirst, #447).
 
 local _, ns = ...
 local L = ns.L
@@ -544,63 +544,63 @@ function Top:results()
 	return results
 end
 
--- The results in the open map, in place: real matches before typo matches
--- (an alias counts as real), then the score (how well the text matches, and
--- the weight), then the distance, nearest first: a result with spots or areas
--- by its nearest one, as the row shows. Those whose distance can't be known
--- (a whole map, the player on another continent) keep their order after the
--- rest of their score. Each result keeps its distance in result.yards, worked
--- out once here: the order doesn't follow the player while the list is open.
+-- The results in the open map, in place, by distance alone (#447): favorites
+-- first, then real matches, then typo matches (an alias counts as real); in
+-- each, the nearest first, whatever the score (a weight, how well the text
+-- matches): a result with spots or areas by its nearest one, as the row
+-- shows. Those whose distance can't be known (a whole map, the player on
+-- another continent) go after the rest of their kind, in score order. Each
+-- result keeps its distance in result.yards, worked out once here: the order
+-- doesn't follow the player while the list is open.
 -- With max, results come in plain order (Top:results(), all the matches in
--- the open map) and only the best max are kept, but the cut is made by
--- distance: every result tied with the last one kept (same kind of match and
--- same score, up to Engine.NEAREST_TIES more) is measured too, so the nearest
--- of a big tie (@quest in a whole zone) isn't lost to a shorter name.
+-- the open map) and the cut keeps the nearest max of them; only the best
+-- max + Engine.NEAREST_TIES are measured, so a huge list (@quest in a whole
+-- zone) doesn't measure everything.
 local function isTypo(result)
 	return result.fuzzy and result.score < ALIAS_SCORE or false
 end
 
+-- 1 a favorite, 2 a real match, 3 a typo match
+local function kindRank(result)
+	if result.score >= FAVORITE_SCORE then
+		return 1
+	end
+	return isTypo(result) and 3 or 2
+end
+
 function Engine.NearestFirst(results, max)
-	-- real matches before typo matches, otherwise as they came
-	local real, typos = {}, {}
-	for _, result in ipairs(results) do
-		local list = isTypo(result) and typos or real
-		list[#list + 1] = result
+	-- favorites, real matches, typo matches; otherwise as they came
+	local order = {}
+	for i, result in ipairs(results) do
+		order[result] = i
 	end
-	for i, result in ipairs(real) do
-		results[i] = result
-	end
-	for i, result in ipairs(typos) do
-		results[#real + i] = result
-	end
+	table.sort(results, function(a, b)
+		local rankA, rankB = kindRank(a), kindRank(b)
+		if rankA ~= rankB then
+			return rankA < rankB
+		end
+		return order[a] < order[b]
+	end)
 	if max and max < 1 then
 		for i = #results, 1, -1 do
 			results[i] = nil
 		end
-	elseif max and #results > max then
-		local last = results[max]
-		local keep, limit = max, math.min(#results, max + Engine.NEAREST_TIES)
-		while keep < limit and results[keep + 1].score == last.score
-			and isTypo(results[keep + 1]) == isTypo(last) do
-			keep = keep + 1
-		end
-		for i = #results, keep + 1, -1 do
+		return results
+	end
+	if max then
+		for i = #results, max + Engine.NEAREST_TIES + 1, -1 do -- never measured: too far down
 			results[i] = nil
 		end
 	end
-	local order = {}
 	for i, result in ipairs(results) do
 		local entry = result.item.entry
 		result.yards = not entry.isMap and ns.EntryDistance(entry) or nil
 		order[result] = i
 	end
 	table.sort(results, function(a, b)
-		local typoA, typoB = isTypo(a), isTypo(b)
-		if typoA ~= typoB then
-			return typoB
-		end
-		if a.score ~= b.score then
-			return a.score > b.score
+		local rankA, rankB = kindRank(a), kindRank(b)
+		if rankA ~= rankB then
+			return rankA < rankB
 		end
 		if (a.yards ~= nil) ~= (b.yards ~= nil) then
 			return a.yards ~= nil
