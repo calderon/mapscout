@@ -40,10 +40,16 @@ describe("UI/Results.lua", function()
 	end)
 
 	-- The lines of the list as text, with every continent unfolded (they start
-	-- folded, #445) unless folded is true
-	local function search(text, folded)
+	-- folded, #445) unless folded is true; all: past "Show N more" too (#448)
+	local function search(text, folded, all)
 		ns.SearchBar.box:SetText(text)
 		ns.SearchBar.Search()
+		for _, line in ipairs(all and ns.Results.lines or {}) do -- every row of the open map (#448)
+			if line.kind == "showmore" then
+				ns.Results.ShowMore(line)
+				break
+			end
+		end
 		if not folded then
 			for _, line in ipairs(ns.Results.lines) do
 				if line.kind == "continent" and line.hidden then
@@ -118,6 +124,32 @@ describe("UI/Results.lua", function()
 			"group: Dun Morogh",
 			"result: Buzón de Kharanos | Buzones",
 		}, search("buzon"))
+	end)
+
+	it("shows the nearest 10 in the open map, then \"Show N more\" (#448)", function()
+		local many = {}
+		for i = 1, 13 do
+			many[i] = { id = i, name = "Posada " .. i, mapID = 1455, x = 0.5, y = 0.5 }
+		end
+		MapScoutAPI:RegisterProvider("inns", { name = "Inns" }):SetEntries(many)
+		local found = search("posada")
+		assert.are.equal(12, #found) -- the header, 10 rows and the link
+		assert.are.equal("showmore: Show 3 more", found[12])
+		assert.is_nil(ns.Results.NthResult(11)) -- the hidden ones have no Alt+number
+		ns.Results.ShowMore(ns.Results.lines[12])
+		assert.are.equal(14, #ns.Results.lines)
+		assert.are.equal("result", ns.Results.lines[12].kind)
+		assert.is_table(ns.Results.NthResult(13))
+		assert.are.equal(14, #search("posada")) -- the same search again: still all shown
+		assert.are.equal(12, #search("posad")) -- a new text: the nearest 10 again
+		-- a result behind it, chosen again (a recent search) in the side panel, shows them all
+		ns.SearchBar.placement = "panel"
+		ns.SidePanel = { IsShowingDetails = function() return false end, Body = function() return ns.Results.frame:GetParent() end,
+			ResultsChanged = function() end }
+		local hidden = ns.Results.lines[12].hidden[1].result
+		ns.Results.Used(hidden)
+		assert.are.equal(14, #ns.Results.lines)
+		assert.are.equal(hidden, ns.Results.lines[ns.Results.selected].result)
 	end)
 
 	it("starts with the continents folded, each unfolding by itself (#445)", function()
@@ -245,7 +277,7 @@ describe("UI/Results.lua", function()
 				many[i] = { id = i, name = "Posada " .. i, mapID = 1455, x = 0.5, y = 0.5 }
 			end
 			MapScoutAPI:RegisterProvider("inns", { name = "Inns" }):SetEntries(many)
-			search("posada")
+			search("posada", false, true)
 			ns.Results.Move(-1) -- the last one, at the bottom
 			assert.is_true(ns.Results.offset > 0)
 			local lit = {}
@@ -708,7 +740,7 @@ describe("UI/Results.lua", function()
 			many[i] = { id = i, name = "Posada " .. i, mapID = 1455, x = 0.5, y = 0.5 }
 		end
 		MapScoutAPI:RegisterProvider("inns", { name = "Inns" }):SetEntries(many)
-		search("posada")
+		search("posada", false, true)
 		local lines = #ns.Results.lines
 		assert.is_true(lines > 40)
 		local created = ns.Results.RowCount()
@@ -748,7 +780,7 @@ describe("UI/Results.lua", function()
 			many[i] = { id = i, name = "Posada " .. i, mapID = 1455, x = 0.5, y = 0.5 }
 		end
 		MapScoutAPI:RegisterProvider("inns", { name = "Inns" }):SetEntries(many)
-		search("posada")
+		search("posada", false, true)
 		assert.is_true(ns.Results.overflows)
 		assert.is_true(bar:IsShown())
 		ns.Results.scroll:Run("OnScrollRangeChanged") -- the template showing it again
