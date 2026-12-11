@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.8.0](https://github.com/calderon/mapscout/compare/v1.7.0...v1.8.0) (2026-12-11)
+
+
+### Features
+
+* count the creatures you kill ([7fede94](https://github.com/calderon/mapscout/commit/7fede94f05896e5f8e4222ecc1db79d6a6ab8981)), closes [#372](https://github.com/calderon/mapscout/issues/372)
+* **data:** add the recorded quests to the data pack ([120c88a](https://github.com/calderon/mapscout/commit/120c88addfd20fcb0e9286d905797048d69a53d6)), closes [#368](https://github.com/calderon/mapscout/issues/368)
+* group "Elsewhere" results by continent, then zone ([7993caf](https://github.com/calderon/mapscout/commit/7993caffa398b4c91aa0ce8a2a161f9ad0732e50)), closes [#445](https://github.com/calderon/mapscout/issues/445)
+* order the open zone's results by distance only ([f982d42](https://github.com/calderon/mapscout/commit/f982d42f5f07dacf03be4e35cca02aa12c7260d0)), closes [#447](https://github.com/calderon/mapscout/issues/447)
+* **quests:** show a quest's details beside the map ([1c8820b](https://github.com/calderon/mapscout/commit/1c8820bbba12bd95a22384137c303706698343ef)), closes [#370](https://github.com/calderon/mapscout/issues/370)
+* **quests:** show the details of a quest you don't have ([0705ae6](https://github.com/calderon/mapscout/commit/0705ae66ac60e3b2bf657cbee859256e193170a1)), closes [#370](https://github.com/calderon/mapscout/issues/370)
+* search a suggestion clicked on the start page ([fb2ebb4](https://github.com/calderon/mapscout/commit/fb2ebb488c4e482c1fa799a26b1e345a2cff15c4)), closes [#443](https://github.com/calderon/mapscout/issues/443)
+* search from a side panel beside the map ([74c94b7](https://github.com/calderon/mapscout/commit/74c94b7a22128f3d20f72ad03b7c6794e6138dac)), closes [#410](https://github.com/calderon/mapscout/issues/410)
+* show favorites, recent searches and suggestions in the side panel ([3ec2481](https://github.com/calderon/mapscout/commit/3ec2481c3f185cc693cae0db61bd4adc92ee7e3a)), closes [#443](https://github.com/calderon/mapscout/issues/443)
+* show quests of the log in MapScout's details panel ([19bb071](https://github.com/calderon/mapscout/commit/19bb071a760829a2a361e216d423be003a59ea03)), closes [#369](https://github.com/calderon/mapscout/issues/369)
+* show the nearest 10 in the open zone, then "Show more" ([df2f726](https://github.com/calderon/mapscout/commit/df2f726761940801debe8db36ebfa3a34b23794a)), closes [#448](https://github.com/calderon/mapscout/issues/448)
+* tighten the "Elsewhere" continents ([4b008d1](https://github.com/calderon/mapscout/commit/4b008d17a545e54f3174fc1a402fccfb45b2bc04)), closes [#451](https://github.com/calderon/mapscout/issues/451)
+
+
+### Bug Fixes
+
+* ask QuestieDB for its library the new way ([bdd7569](https://github.com/calderon/mapscout/commit/bdd7569d4a5f082d840c22b729917894161a0831)), closes [#429](https://github.com/calderon/mapscout/issues/429)
+* tidy the side panel's tab and keep its list after a click ([e5361e2](https://github.com/calderon/mapscout/commit/e5361e2062638c947e3e58b77e54b533a56811dc)), closes [#441](https://github.com/calderon/mapscout/issues/441)
+
 ## [1.7.0](https://github.com/calderon/mapscout/compare/v1.6.0...v1.7.0) (2026-12-10)
 
 
