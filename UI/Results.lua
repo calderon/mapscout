@@ -45,10 +45,10 @@ Results.MIN_WIDTH = 300 -- never narrower, even when the box is
 Results.DEFAULT_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 Results.MAX_SOURCES = 5 -- source rows under a result
 Results.SOURCE_INDENT = 16
-Results.TREE_STEP = 12 -- "Elsewhere" as a tree (#445): a continent one step in, its zones two, their rows three
+Results.TREE_STEP = 12 -- "Elsewhere" as a tree (#445): a continent level with "Elsewhere" (#451), its zones one step in, their rows two
 Results.ELSEWHERE_GAP = 10 -- room above "Elsewhere", apart from the open map's results
-Results.CONTINENT_GAP = 6 -- room above a continent's header...
-Results.ZONE_GAP = 6 -- ...above a zone's...
+Results.CONTINENT_GAP = 0 -- room above a continent's header: none, they read as one list (#451)
+Results.ZONE_GAP = 6 -- room above a zone's header...
 Results.ZONE_BELOW = 3 -- ...and between a zone's name and its rows
 Results.ZONE_SHOWN = 10 -- results shown in "In <zone>" before "Show N more" (#448)
 Results.WHEEL_STEP = 2 -- rows the mouse wheel scrolls per notch, gliding there
@@ -738,16 +738,17 @@ function Results.Build(results, query, stats)
 			local group = groups[key]
 			table.sort(group.zoneOrder, byName)
 			-- a continent starts folded: its header unfolds it (Results.ToggleContinent)
-			local header = { kind = "continent", text = key, depth = 1, foldKey = "continent:" .. key }
+			local header = { kind = "continent", text = key, depth = 0, foldKey = "continent:" .. key }
 			lines[#lines + 1] = header
 			local first = #lines + 1
 			for _, result in ipairs(group.results) do
-				addIndented(result, 2)
+				addIndented(result, 1)
 			end
 			for _, zoneName in ipairs(group.zoneOrder) do
-				lines[#lines + 1] = { kind = "group", text = zoneName, depth = 2 }
+				-- right under its continent's name, no gap between them (#451)
+				lines[#lines + 1] = { kind = "group", text = zoneName, depth = 1, first = lines[#lines] == header }
 				for _, result in ipairs(group.zones[zoneName]) do
-					addIndented(result, 3)
+					addIndented(result, 2)
 				end
 			end
 			local state = Results.unfolded[header.foldKey]
@@ -888,7 +889,7 @@ end
 -- The room above a header of the "Elsewhere" tree (#445)
 local function headerGap(line)
 	return (line.kind == "elsewhere" and Results.ELSEWHERE_GAP) or (line.kind == "continent" and Results.CONTINENT_GAP)
-		or (line.kind == "group" and Results.ZONE_GAP) or 0
+		or (line.kind == "group" and not line.first and Results.ZONE_GAP) or 0
 end
 
 -- The room under a header, before its rows
@@ -990,7 +991,7 @@ local function fillRow(row, line, height)
 		row.Name:SetTextColor(SUGGESTION_COLOR[1], SUGGESTION_COLOR[2], SUGGESTION_COLOR[3])
 	else
 		local indent = (line.kind == "more" and 24 + Results.SOURCE_INDENT or 4) + treeIndent(line)
-		if headerGap(line) > 0 then -- the gap goes above: the name at the bottom
+		if headerGap(line) > 0 or headerBelow(line) > 0 then -- gaps above and below: the name over the one below
 			row.Name:SetPoint("BOTTOMLEFT", indent, (Results.HEADER_HEIGHT - 12) / 2 + headerBelow(line))
 		else
 			row.Name:SetPoint("LEFT", indent, 0)
