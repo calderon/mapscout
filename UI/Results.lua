@@ -1,6 +1,7 @@
 -- MapScout: the list of results under the search bar.
---   In <open map>          results in the open map (or inside it), with distance;
---                          equally good matches nearest first (Engine.NearestFirst)
+--   In <open map>          results in the open map (or inside it), with distance,
+--                          nearest first (Engine.NearestFirst); the nearest 10,
+--                          then "Show N more" (#448)
 --   Elsewhere
 --     Continent            the rest as a tree (#445): continents, then their
 --       Zone               zones, both by name; a continent starts folded (a
@@ -49,10 +50,12 @@ Results.ELSEWHERE_GAP = 10 -- room above "Elsewhere", apart from the open map's 
 Results.CONTINENT_GAP = 6 -- room above a continent's header...
 Results.ZONE_GAP = 6 -- ...above a zone's...
 Results.ZONE_BELOW = 3 -- ...and between a zone's name and its rows
+Results.ZONE_SHOWN = 10 -- results shown in "In <zone>" before "Show N more" (#448)
 Results.WHEEL_STEP = 2 -- rows the mouse wheel scrolls per notch, gliding there
 Results.FOLD_SIZE = 14 -- the + / - of a result with many points
 Results.MAX_ZONES = 3 -- zones named in the subtitle of part of a split result (#376)
 Results.MIN_SUBTITLE = 24 -- less room than this for the subtitle: hidden
+local SHOW_MORE_KEY = "zone:more" -- in Results.unfolded: the open map's results all shown (#448)
 Results.unfolded = {} -- unfold key -> true/false: its points are listed or not (until the text changes)
 
 -- Whether a group row's points are listed: as the player left it with this
@@ -689,8 +692,21 @@ function Results.Build(results, query, stats)
 	end
 	if #zone > 0 then
 		lines[#lines + 1] = { kind = "zone", text = L.RESULTS_IN_ZONE:format(openPlace and openPlace.name or "?") }
-		for _, result in ipairs(zone) do
+		local first
+		for i, result in ipairs(zone) do
+			if i == Results.ZONE_SHOWN + 1 then
+				first = #lines + 1
+			end
 			addResult(result)
+		end
+		-- the nearest few; a "Show N more" row keeps the rest (#448)
+		if first and Results.unfolded[SHOW_MORE_KEY] ~= true then
+			local more = { kind = "showmore", text = L.RESULTS_SHOW_MORE:format(#zone - Results.ZONE_SHOWN), hidden = {} }
+			for i = first, #lines do
+				more.hidden[#more.hidden + 1] = lines[i]
+				lines[i] = nil
+			end
+			lines[#lines + 1] = more
 		end
 	end
 	if #order > 0 then
@@ -831,6 +847,8 @@ local function createRow(parent, index)
 			ns.Menu.Open(self, line.result)
 		elseif line and line.kind == "continent" then
 			Results.ToggleContinent(line)
+		elseif line and line.kind == "showmore" then
+			Results.ShowMore(line)
 		elseif line and line.group then
 			Results.ToggleGroup(line)
 		elseif line and line.kind == "result" then
@@ -916,7 +934,7 @@ local function fillRow(row, line, height)
 		row:UnlockHighlight()
 	end
 	local isContinent = line.kind == "continent"
-	row:EnableMouse(isResult or isContinent or line.kind == "didyoumean")
+	row:EnableMouse(isResult or isContinent or line.kind == "didyoumean" or line.kind == "showmore")
 	row.Icon:SetShown(isResult)
 	row.Sub:SetShown(isResult)
 	row.Distance:SetShown(isResult and line.distance ~= nil)
@@ -963,6 +981,9 @@ local function fillRow(row, line, height)
 		row.Name:SetPoint("TOPLEFT", 4, -3)
 		row.Name:SetPoint("RIGHT", row, "RIGHT", -4, 0)
 		row.Name:SetTextColor(HEADER_COLOR[1], HEADER_COLOR[2], HEADER_COLOR[3])
+	elseif line.kind == "showmore" then -- a link, over the results' names
+		row.Name:SetPoint("LEFT", 4 + 16 + 4, 0)
+		row.Name:SetTextColor(SUGGESTION_COLOR[1], SUGGESTION_COLOR[2], SUGGESTION_COLOR[3])
 	elseif line.kind == "didyoumean" then
 		row.Name:SetPoint("LEFT", 4, 0)
 		row.Name:SetPoint("RIGHT", row, "RIGHT", -4, 0)
@@ -1381,14 +1402,23 @@ function Results.Used(result)
 		-- that very row, else the first one of the same thing (a recent
 		-- search comes back as a new result of the same item); inside a
 		-- folded continent, that continent unfolds (#445)
-		if result then
+		if result then -- or behind "Show N more" (#448)
+			local found
 			for _, line in ipairs(Results.lines) do
 				for _, each in ipairs(line.hidden or {}) do
 					if each.kind == "result" and (each.result == result or each.result.item == result.item) then
-						Results.ToggleContinent(line)
+						found = line
 						break
 					end
 				end
+				if found then
+					break
+				end
+			end
+			if found and found.kind == "showmore" then
+				Results.ShowMore(found)
+			elseif found then
+				Results.ToggleContinent(found)
 			end
 		end
 		local chosen
@@ -1675,6 +1705,23 @@ function Results.ClearHighlight()
 end
 
 -- A click on a group row: its points listed under it, or taken away
+-- "Show N more" (#448): the open map's other results take its place, until
+-- the text changes
+function Results.ShowMore(line)
+	local lines = Results.lines
+	for at, each in ipairs(lines) do
+		if each == line then
+			Results.unfolded[SHOW_MORE_KEY] = true
+			table.remove(lines, at)
+			for i, hidden in ipairs(line.hidden) do
+				table.insert(lines, at + i - 1, hidden)
+			end
+			Results.Show(lines, true)
+			return
+		end
+	end
+end
+
 -- Folds or unfolds a continent of "Elsewhere" (#445): its lines are kept on
 -- its header while folded, as they were (rows unfolded inside stay so)
 function Results.ToggleContinent(line)

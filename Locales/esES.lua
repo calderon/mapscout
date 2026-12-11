@@ -57,6 +57,7 @@ L.SETTINGS = "Opciones de MapScout"
 
 -- Resultados
 L.RESULTS_IN_ZONE = "En %s"
+L.RESULTS_SHOW_MORE = "Ver %d más"
 L.RESULTS_ELSEWHERE = "En el resto del mundo"
 L.RESULTS_PLACES = "Lugares"
 L.RESULTS_NO_PLACE = "Lugar desconocido"

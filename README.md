@@ -63,7 +63,7 @@ Open the world map (**M** key). The search bar is at the top of the map, next to
 
 #### Reading the results
 
-* **In <zone>**: results in the map you have open, with how far they are, the nearest first (your favorites always on top).
+* **In <zone>**: results in the map you have open, with how far they are, the nearest first (your favorites always on top). The nearest 10 are shown; "Show N more" lists the rest.
 * **Elsewhere**: the rest of the world, as a tree: each continent, then its zones, both by name. Continents start folded: click one to unfold it. A row doesn't repeat the zone its header already names.
 * Something found both here and in other zones (an item many vendors sell, a creature) shows twice: under **In <zone>** with only its places there, and under **Elsewhere** with the rest.
 * Each result has an icon, its name and, below, what it is and where.
@@ -267,7 +267,7 @@ Abre el mapa del mundo (tecla **M**). La barra de búsqueda está arriba del map
 
 #### Cómo leer los resultados
 
-* **En <zona>**: resultados del mapa que tienes abierto, con la distancia a la que están, del más cercano al más lejano (tus favoritos, siempre arriba).
+* **En <zona>**: resultados del mapa que tienes abierto, con la distancia a la que están, del más cercano al más lejano (tus favoritos, siempre arriba). Salen los 10 más cercanos; «Ver N más» enseña el resto.
 * **En el resto del mundo**: lo demás, en árbol: cada continente y, debajo, sus zonas, por orden alfabético. Los continentes salen plegados: pulsa uno para desplegarlo. Una fila no repite la zona que ya dice su cabecera.
 * Lo que está aquí y también en otras zonas (un objeto que venden muchos vendedores, una criatura) sale dos veces: en **En <zona>** solo con sus sitios de aquí, y en **En el resto del mundo** con los demás.
 * Cada resultado lleva un icono, su nombre y, debajo, qué es y dónde está.

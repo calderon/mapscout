@@ -54,6 +54,7 @@ local EN = {
 
 	-- Results
 	RESULTS_IN_ZONE = "In %s",
+	RESULTS_SHOW_MORE = "Show %d more",
 	RESULTS_ELSEWHERE = "Elsewhere",
 	RESULTS_PLACES = "Places",
 	RESULTS_NO_PLACE = "Unknown place",
