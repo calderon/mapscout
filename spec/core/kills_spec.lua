@@ -29,7 +29,7 @@ describe("Core/Kills.lua", function()
 				return units[unit] and units[unit].guid
 			end,
 			UnitClassification = function(unit) return units[unit] and units[unit].class end,
-			C_EventUtils = { IsEventValid = function(event) return event == "PARTY_KILL" end },
+			C_EventUtils = { IsEventValid = function(event) return event == "PARTY_KILL" or event == "PLAYER_DEAD" end },
 		})
 		local before = #FakeFrames
 		ns = LoadAddonFile("Core/Init.lua")
@@ -97,5 +97,62 @@ describe("Core/Kills.lua", function()
 		Kills.AddTooltip(tooltip, { id = 116 })
 		Kills.AddTooltip(tooltip, { id = 79 }) -- never killed: nothing
 		assert.are.same({ "Killed: 1" }, lines)
+	end)
+
+	describe("what killed the player (#458)", function()
+		-- the death recap's hits, as Forever gave them in the probe (Ivar el Hediondo, 1971)
+		local IVAR = "Creature-0-32013-0-15231588-1971-B330060ADC"
+		local function hit(source, overkill, at)
+			return { sourceGUID = source, sourceName = "Ivar el Hediondo", overkill = overkill, timestamp = at,
+				event = "SPELL_DAMAGE" }
+		end
+		local recap
+
+		before_each(function()
+			recap = { events = { hit(IVAR, -1, 100.5), hit(THUG, -1, 99), hit(IVAR, 12, 101) }, id = 13 }
+			StubGlobals({ C_DeathRecap = {
+				HasRecapEvents = function() return recap.events ~= nil end,
+				GetRecapEvents = function() return recap.events end,
+				GetRecapLink = function() return "|cff71d5ff|Hdeath:" .. recap.id .. "|h[Has muerto.]|h" end,
+			} })
+		end)
+
+		it("takes the killing blow's creature, else the latest hit's", function()
+			assert.are.equal(1971, Kills.KillerOf(recap.events))
+			assert.are.equal(1971, Kills.KillerOf({ hit(THUG, -1, 99), hit(IVAR, -1, 100) })) -- no killing blow: the latest
+			assert.is_nil(Kills.KillerOf({ hit(ME, 3, 1) })) -- a player
+			assert.is_nil(Kills.KillerOf({}))
+		end)
+
+		it("counts each death once, also over a reload", function()
+			frame:Fire("PLAYER_DEAD")
+			RunTimers()
+			local entry = _G.MapScoutCharDB.kills[1971]
+			assert.are.same({ killedYou = 1, killedYouLast = now }, entry)
+			Kills.OnDeath() -- the same death again (a reload): not counted twice
+			assert.are.equal(1, entry.killedYou)
+			recap.events, recap.id = { hit(IVAR, 0, 500) }, 14
+			Kills.OnDeath()
+			assert.are.equal(2, entry.killedYou)
+			assert.are.equal("Killed you: 2", Kills.KilledYouText(entry))
+		end)
+
+		it("counts nothing when a player or a fall killed you, or there is no recap", function()
+			recap.events = { hit(nil, 5, 1) }
+			Kills.OnDeath()
+			recap.events = nil
+			recap.id = 99
+			Kills.OnDeath()
+			assert.is_nil(next(_G.MapScoutCharDB.kills))
+			assert.is_nil(Kills.KilledYouText(nil))
+		end)
+
+		it("adds it to a creature's tooltip, under the kill count", function()
+			frame:Fire("PARTY_KILL", ME, IVAR)
+			Kills.OnDeath()
+			local lines = {}
+			Kills.AddTooltip({ AddLine = function(_, text) lines[#lines + 1] = text end }, { id = 1971 })
+			assert.are.same({ "Killed: 1", "Killed you: 1" }, lines)
+		end)
 	end)
 end)

@@ -10,6 +10,12 @@
 -- whose GUIDs the game keeps secret (inside instances) is not counted.
 -- A creature's result shows it in its tooltip (Providers/Creatures.lua):
 -- "Killed: 5"; a rare one, when it was last killed.
+-- It also counts the creatures that kill the player (#458):
+--   kills[npcID].killedYou, .killedYouLast
+-- from the game's death recap (C_DeathRecap: Forever has it, checked with a
+-- probe on 2026-12-12; each hit gives its source's GUID): the killing blow's
+-- creature. Each death once, by its recap (kept in MapScoutCharDB.lastDeath),
+-- also when the player reloads before it is read.
 
 local _, ns = ...
 local L = ns.L
@@ -109,12 +115,88 @@ function Kills.Of(npcID)
 	return kills and kills[npcID] or nil
 end
 
--- Adds the count to a creature result's tooltip (its entry.id is the NPC ID)
+-- "Killed you: 2", or nil when it never has
+function Kills.KilledYouText(entry)
+	local times = type(entry) == "table" and entry.killedYou or 0
+	return times > 0 and L.KILLS_KILLED_YOU:format(times) or nil
+end
+
+-- Adds the counts to a creature result's tooltip (its entry.id is the NPC ID)
 function Kills.AddTooltip(tooltip, entry)
-	local text = Kills.Text(Kills.Of(entry.id), time(), entry.category == "rares" or entry.category == "worldbosses")
+	local mine = Kills.Of(entry.id)
+	local text = Kills.Text(mine, time(), entry.category == "rares" or entry.category == "worldbosses")
 	if text then
 		tooltip:AddLine(text, 0.9, 0.75, 0.55)
 	end
+	local killedYou = Kills.KilledYouText(mine)
+	if killedYou then
+		tooltip:AddLine(killedYou, 0.9, 0.45, 0.4)
+	end
+end
+
+-- Who killed the player, from the death recap's hits (each { sourceGUID,
+-- overkill, timestamp }): the killing blow (overkill 0 or more), else the
+-- latest hit. Its creature's NPC ID, or nil (a player, a fall, nothing)
+function Kills.KillerOf(events)
+	if type(events) ~= "table" then
+		return nil
+	end
+	local blow, latest
+	for _, hit in ipairs(events) do
+		if type(hit) == "table" then
+			if type(hit.overkill) == "number" and hit.overkill >= 0 and not blow then
+				blow = hit
+			end
+			if not latest or (hit.timestamp or 0) > (latest.timestamp or 0) then
+				latest = hit
+			end
+		end
+	end
+	local hit = blow or latest
+	local source = hit and hit.sourceGUID
+	return readable(source) and Kills.NpcOf(source) or nil
+end
+
+-- A death, told by the recap: { key, npc } (key: its link's ID and its first
+-- hit's time, so a new session's same ID isn't taken for it), or nil
+local function lastDeath()
+	local recap = rawget(_G, "C_DeathRecap")
+	if not (recap and recap.HasRecapEvents and recap.GetRecapEvents) then
+		return nil
+	end
+	local ok, has = pcall(recap.HasRecapEvents)
+	if not (ok and has) then
+		return nil
+	end
+	local fine, events = pcall(recap.GetRecapEvents)
+	if not (fine and type(events) == "table" and #events > 0) then
+		return nil
+	end
+	local link = recap.GetRecapLink and select(2, pcall(recap.GetRecapLink))
+	local id = type(link) == "string" and link:match("death:(%d+)") or "?"
+	local first = events[1]
+	return { key = id .. ":" .. tostring(first and first.timestamp), npc = Kills.KillerOf(events) }
+end
+
+-- Counts the player's last death, once
+function Kills.OnDeath()
+	local kills, char = store(), ns.charDB
+	local death = kills and lastDeath()
+	if not death or char.lastDeath == death.key then
+		return nil
+	end
+	char.lastDeath = death.key
+	if not death.npc then
+		return nil
+	end
+	local entry = kills[death.npc]
+	if type(entry) ~= "table" then
+		entry = {}
+		kills[death.npc] = entry
+	end
+	entry.killedYou = (entry.killedYou or 0) + 1
+	entry.killedYouLast = time()
+	return entry
 end
 
 -- The classification of the unit showing a GUID now, or nil
@@ -152,3 +234,16 @@ if not valid or valid("PARTY_KILL") then
 		Kills.OnKill(attacker, victim)
 	end)
 end
+
+-- The recap is filled a moment after the death; a death the player reloaded
+-- over is read at login
+Kills.RECAP_DELAY = 1
+if not valid or valid("PLAYER_DEAD") then
+	ns.RegisterEvent("PLAYER_DEAD", "Kills", function()
+		C_Timer.After(Kills.RECAP_DELAY, Kills.OnDeath)
+	end)
+end
+ns.RegisterEvent("PLAYER_LOGIN", "Kills", function()
+	ns.UnregisterEvent("PLAYER_LOGIN", "Kills")
+	C_Timer.After(Kills.RECAP_DELAY, Kills.OnDeath)
+end)

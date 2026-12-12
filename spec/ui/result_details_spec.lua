@@ -20,7 +20,8 @@ describe("UI/ResultDetails.lua", function()
 			return places[mapID]
 		end
 		ns.Kills = { Of = function(npc) return npc == 116 and { count = 9 } or nil end,
-			Text = function(entry) return entry and ("Killed: " .. entry.count) or nil end }
+			Text = function(entry) return entry and ("Killed: " .. entry.count) or nil end,
+			KilledYouText = function(entry) return entry and "Killed you: 1" or nil end }
 		ns.OriginText = function(entry) return entry.origin == "questiedb" and "QuestieDB" or nil end
 		ns.Recorder = {
 			KillObjectives = function() return objectives end,
@@ -51,6 +52,7 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.equal("Trampero Defias", card.title)
 		assert.are.equal("Nivel 9", card.what)
 		assert.are.equal("Killed: 9", card.kills)
+		assert.are.equal("Killed you: 1", card.killedYou) -- #458
 		assert.are.same({ "Bosque de Elwynn › Reinos del Este", "Claros de Tirisfal › Reinos del Este" }, card.zones)
 		assert.are.equal(ns.L.PREVIEW_AREAS, card.zoneNote)
 		assert.are.same({}, card.sections)
