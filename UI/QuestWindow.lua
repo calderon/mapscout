@@ -46,7 +46,8 @@ local XP_ICON = 894556
 local MONEY_ICON = 133784
 local UNKNOWN_ICON = "Interface\\Icons\\INV_Misc_QuestionMark"
 
-local panel, current
+local panel, current, currentResult
+local clickable -- defined below
 local lines, items = {}, {} -- reused widgets: font strings and item buttons
 local waiting = false -- some item's name had not loaded
 
@@ -120,6 +121,40 @@ local function line(parent, text, font, color, gap, width, x)
 	fs:Show()
 	layout.y = layout.y - fs:GetStringHeight()
 	return fs
+end
+
+-- A line a click acts on (who gives the quest): it searches for that name,
+-- and the card closes, as on the other cards (UI/ResultDetails.lua)
+local clicks = {}
+clickable = function(fs, name)
+	layout.nClicks = layout.nClicks + 1
+	local button = clicks[layout.nClicks]
+	if not button then
+		button = CreateFrame("Button", nil, panel.Content)
+		local glow = button:CreateTexture(nil, "HIGHLIGHT")
+		glow:SetAllPoints()
+		glow:SetColorTexture(0.55, 0.35, 0.1, 0.18)
+		button:SetScript("OnClick", function(self)
+			QuestWindow.Close()
+			if ns.Results and ns.Results.UseSuggestion then
+				ns.Results.UseSuggestion({ text = self.search })
+			end
+		end)
+		button:SetScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+			GameTooltip:SetText(L.DETAILS_SEARCH_HINT, 1, 1, 1)
+			GameTooltip:Show()
+		end)
+		button:SetScript("OnLeave", function()
+			GameTooltip:Hide()
+		end)
+		clicks[layout.nClicks] = button
+	end
+	button.search = name
+	button:ClearAllPoints()
+	button:SetPoint("TOPLEFT", fs, "TOPLEFT", -4, 2)
+	button:SetPoint("BOTTOMRIGHT", fs, "BOTTOMRIGHT", 4, -2)
+	button:Show()
 end
 
 local function itemButton(index)
@@ -227,7 +262,7 @@ local function rewards(info)
 		frame:Hide()
 		return 0
 	end
-	layout.y = -45
+	layout.y = -54 -- under the banner's heading piece (55 high), not on it
 	if #info.choices > 0 then
 		line(frame, L.QUEST_WINDOW_CHOOSE, "QuestMapRewardsFont", REWARD_INK, 0, 265, 10)
 		grid(frame, info.choices)
@@ -248,10 +283,16 @@ local function render(info)
 	local function fill(text)
 		return ns.QuestInfo.Fill(text, who)
 	end
-	layout = { y = 0, nLines = 0, nItems = 0 }
+	layout = { y = 0, nLines = 0, nItems = 0, nClicks = 0 }
 	waiting = false
 
+	-- the result's actions at the bottom (UI/CardActions.lua), the rewards over them
+	local buttons = ns.CardActions and ns.CardActions.Layout(panel, QuestWindow.Target(info, currentResult)) or 0
+	panel.Rewards:ClearAllPoints()
+	panel.Rewards:SetPoint("BOTTOMLEFT", 0, buttons)
+	panel.Rewards:SetPoint("BOTTOMRIGHT", -1, buttons)
 	local below = rewards(info)
+	below = below > 0 and below + buttons or (buttons > 0 and buttons - 4 or 0)
 	local content = panel.Content
 	layout.y = -5
 	-- the header, as the other cards (UI/ResultDetails.lua): its icon, the
@@ -264,19 +305,40 @@ local function render(info)
 	for _, objective in ipairs(info.objectives) do
 		ready = ready and objective.done == true
 	end
+	-- as the results list draws it: the game's "!" in its difficulty color
+	-- for the character's level (green: easy)
+	-- the game's sharp atlas when there is one (its small texture blurs this big),
+	-- greyed so the color shows as in the list
 	local atlas = ready and ART.readyIcon or ART.questIcon
 	if hasAtlas(atlas) then
 		icon:SetAtlas(atlas)
 	else
 		icon:SetTexture(ready and ACTIVE_ICON or AVAILABLE_ICON)
 	end
+	local tint = not ready and info.level and UnitLevel and ns.QuestDifficultyColor(ns.QuestDifficulty(info.level,
+		info.requiredLevel, UnitLevel("player") or 1, ns.QuestTrivialGap()))
+	icon:SetDesaturated(tint ~= nil)
+	icon:SetVertexColor(tint and tint.r or 1, tint and tint.g or 1, tint and tint.b or 1)
 	icon:Show()
 	local x, width = 5 + QUEST_ICON + 8, TEXT_WIDTH - QUEST_ICON - 8
 	line(content, info.title, "QuestTitleFont", HEADER_INK, 5, width, x)
 	if info.level then
-		line(content, L.QUEST_WINDOW_LEVEL:format(info.level), "QuestFontNormalSmall", INK, 3, width, x)
+		local level = L.QUEST_WINDOW_LEVEL:format(info.level)
+		if info.requiredLevel and info.requiredLevel ~= info.level then
+			level = level .. " · " .. L.QUEST_WINDOW_REQUIRED:format(info.requiredLevel)
+		end
+		line(content, level, "QuestFontNormalSmall", INK, 3, width, x)
 	end
 	layout.y = math.min(layout.y, -5 - QUEST_ICON)
+	-- who gives it and who takes it back: a click searches for them
+	local first = true
+	for _, list in ipairs({ { info.givers, L.QUEST_WINDOW_GIVER }, { info.enders, L.QUEST_WINDOW_ENDER } }) do
+		for _, person in ipairs(list[1] or {}) do
+			local fs = line(content, list[2]:format(person.name), "QuestFont", INK, first and 12 or 3)
+			clickable(fs, person.name)
+			first = false
+		end
+	end
 	if not info.known then
 		line(content, L.QUEST_WINDOW_NO_DATA, "QuestFont", INK, 14)
 	end
@@ -312,6 +374,9 @@ local function render(info)
 	end
 	for i = layout.nItems + 1, #items do
 		items[i]:Hide()
+	end
+	for i = layout.nClicks + 1, #clicks do
+		clicks[i]:Hide()
 	end
 
 	local scroll = panel.Scroll
@@ -445,7 +510,8 @@ local function build()
 			end
 			if logChanged and current.fromLog then
 				-- read again; gone from the log (handed in, abandoned): what else is known
-				current = ns.QuestInfo.FromLog(current.questID) or ns.QuestInfo.Get(current.questID, current.title)
+				current = ns.QuestInfo.AddWho(ns.QuestInfo.FromLog(current.questID)
+					or ns.QuestInfo.Get(current.questID, current.title))
 			end
 			logChanged = false
 			render(current)
@@ -463,7 +529,37 @@ local function build()
 	end)
 end
 
-function QuestWindow.Open(info)
+-- What the card's buttons act on (Bridge's "Set route": a place): a quest of
+-- your log, where it is handed in (its first ender NPC's spot, from
+-- QuestieDB); any other, the result it was opened from (where it is taken)
+function QuestWindow.Target(info, result)
+	if not (result and info and info.fromLog) then
+		return result
+	end
+	local adapter = ns.QuestieAdapter
+	local DB = adapter and adapter.db
+	for _, ender in ipairs(info.enders or {}) do
+		if ender.kind == "npc" and DB and DB.Npc and DB.Npc.spawns and adapter.FirstSpawn then
+			local ok, mapID, x, y = pcall(function()
+				return adapter.FirstSpawn(DB.Npc.spawns(ender.id))
+			end)
+			if ok and mapID then
+				local entry = {}
+				for k, v in pairs(result.item.entry) do
+					entry[k] = v
+				end
+				entry.mapID, entry.x, entry.y = mapID, x, y
+				entry.spots, entry.areas, entry.points, entry.route = nil, nil, nil, nil
+				return { item = { entry = entry, provider = result.item.provider, key = result.item.key } }
+			end
+		end
+	end
+	return result
+end
+
+-- info from ns.QuestInfo; result: the result it was opened from (its
+-- actions are the card's buttons)
+function QuestWindow.Open(info, result)
 	if ns.ResultDetails and ns.ResultDetails.IsShown() then
 		ns.ResultDetails.Close() -- one card at a time
 	end
@@ -471,13 +567,14 @@ function QuestWindow.Open(info)
 	if not panel then
 		build()
 	end
-	current = info
+	current = ns.QuestInfo.AddWho(info)
+	currentResult = result
 	open = true
 	panel:ClearAllPoints()
 	panel:SetPoint("TOPLEFT", body, "TOPLEFT")
 	panel:SetPoint("BOTTOMRIGHT", body, "BOTTOMRIGHT")
 	panel:Show()
-	render(info)
+	render(current)
 	panel.Scroll:SetVerticalScroll(0)
 end
 

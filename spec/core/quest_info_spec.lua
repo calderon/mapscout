@@ -100,4 +100,41 @@ describe("Core/QuestInfo.lua", function()
 		assert.is_true(info.fromLog)
 		assert.is_nil(ns.QuestInfo.FromLog(99)) -- not in the log
 	end)
+
+	describe("who gives it and takes it back (#454)", function()
+		local DATA = {
+			quests = { [13] = { givers = { { "npc", 233 } }, enders = { { "object", 47 }, { "npc", 999 } } } },
+			npcs = { [233] = { esMX = "Granjero Saldean" } }, -- esES and esMX share their names
+			objects = { [47] = { esES = "Se busca: Teniente Fangore" } },
+		}
+		local DB = {
+			Quest = {
+				startedBy = function(id) return id == 14 and { { 7 }, nil, { 300 } } or nil end,
+				finishedBy = function(id) return id == 14 and { { 8 } } or nil end,
+				requiredLevel = function(id) return id == 14 and 10 or 0 end,
+			},
+			Npc = { name = function(id) return ({ [7] = "Rane Yorick", [8] = "Dalar Tejalba" })[id] end },
+			Object = { name = function() return nil end },
+			Item = { name = function(id) return id == 300 and "Una carta manchada" or nil end },
+		}
+
+		it("takes our pack's givers and enders, named in the player's language", function()
+			local who = ns.QuestInfo.Who(13, "esES", DATA, DB)
+			assert.are.same({ { name = "Granjero Saldean", kind = "npc", id = 233 } }, who.givers)
+			assert.are.same({ { name = "Se busca: Teniente Fangore", kind = "object", id = 47 } }, who.enders) -- 999 has no name
+			assert.is_nil(who.requiredLevel)
+		end)
+
+		it("asks QuestieDB for what our pack doesn't know, and the level it needs", function()
+			local who = ns.QuestInfo.Who(14, "esES", DATA, DB)
+			assert.are.same({ { name = "Rane Yorick", kind = "npc", id = 7 },
+				{ name = "Una carta manchada", kind = "item", id = 300 } }, who.givers)
+			assert.are.same({ { name = "Dalar Tejalba", kind = "npc", id = 8 } }, who.enders)
+			assert.are.equal(10, who.requiredLevel)
+		end)
+
+		it("knows nobody without a pack or QuestieDB", function()
+			assert.are.same({ givers = {}, enders = {} }, ns.QuestInfo.Who(13, "esES", nil, nil))
+		end)
+	end)
 end)

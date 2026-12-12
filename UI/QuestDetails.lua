@@ -39,7 +39,7 @@ function QuestDetails.Show(result)
 		return false
 	end
 	local info = QuestDetails.InLog(questID) and ns.QuestInfo.FromLog(questID)
-	ns.QuestWindow.Open(info or ns.QuestInfo.Get(questID, entry.name))
+	ns.QuestWindow.Open(info or ns.QuestInfo.Get(questID, entry.name), result)
 	return true
 end
 
