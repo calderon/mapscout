@@ -35,7 +35,12 @@ local ART = {
 	rewardsTop = "QuestLog-reward-header-top",
 	rewardsTile = "QuestLog-reward-tile-vertical",
 	itemFrame = "QuestItemBorder",
+	questIcon = "QuestNormal", -- the "!" of a quest you can take
+	readyIcon = "QuestTurnin", -- the "?" of one ready to hand in
 }
+local QUEST_ICON = 40 -- the header's quest icon, as an item's on its card
+local AVAILABLE_ICON = "Interface\\GossipFrame\\AvailableQuestIcon"
+local ACTIVE_ICON = "Interface\\GossipFrame\\ActiveQuestIcon"
 local ICON_BORDER = 651080 -- the item's quality border
 local XP_ICON = 894556
 local MONEY_ICON = 133784
@@ -249,33 +254,59 @@ local function render(info)
 	local below = rewards(info)
 	local content = panel.Content
 	layout.y = -5
-	line(content, info.title, "QuestTitleFont", HEADER_INK, 5, 270)
-	if info.level then
-		line(content, L.QUEST_WINDOW_LEVEL:format(info.level), "QuestFontNormalSmall", INK, 3)
+	-- the header, as the other cards (UI/ResultDetails.lua): its icon, the
+	-- title and its level beside it
+	local icon = panel.Icon
+	icon:ClearAllPoints()
+	icon:SetPoint("TOPLEFT", content, "TOPLEFT", 5, -5)
+	-- the "!" of a quest to do; the "?" of one of your log ready to hand in
+	local ready = info.fromLog and #info.objectives > 0
+	for _, objective in ipairs(info.objectives) do
+		ready = ready and objective.done == true
 	end
+	local atlas = ready and ART.readyIcon or ART.questIcon
+	if hasAtlas(atlas) then
+		icon:SetAtlas(atlas)
+	else
+		icon:SetTexture(ready and ACTIVE_ICON or AVAILABLE_ICON)
+	end
+	icon:Show()
+	local x, width = 5 + QUEST_ICON + 8, TEXT_WIDTH - QUEST_ICON - 8
+	line(content, info.title, "QuestTitleFont", HEADER_INK, 5, width, x)
+	if info.level then
+		line(content, L.QUEST_WINDOW_LEVEL:format(info.level), "QuestFontNormalSmall", INK, 3, width, x)
+	end
+	layout.y = math.min(layout.y, -5 - QUEST_ICON)
 	if not info.known then
-		line(content, L.QUEST_WINDOW_NO_DATA, "QuestFont", INK, 10)
+		line(content, L.QUEST_WINDOW_NO_DATA, "QuestFont", INK, 14)
+	end
+	local objectives = {}
+	for _, objective in ipairs(info.objectives) do
+		if objective.text then
+			objectives[#objectives + 1] = objective
+		end
+	end
+	if info.objective or #objectives > 0 then
+		line(content, L.QUEST_WINDOW_OBJECTIVES, "QuestTitleFont", HEADER_INK, 14)
 	end
 	if info.objective then
 		line(content, fill(info.objective), "QuestFont", INK, 5)
 	end
-	local first = true
-	for _, objective in ipairs(info.objectives) do
-		if objective.text then
-			local amount = objective.amount and objective.amount > 1 and (": " .. objective.amount) or ""
-			line(content, fill(objective.text) .. amount, "QuestFontNormalSmall", objective.done and DONE_INK or INK,
-				first and 10 or 2)
-			first = false
-		end
+	for i, objective in ipairs(objectives) do
+		local amount = objective.amount and objective.amount > 1 and (": " .. objective.amount) or ""
+		line(content, fill(objective.text) .. amount, "QuestFontNormalSmall", objective.done and DONE_INK or INK,
+			i == 1 and (info.objective and 10 or 5) or 2)
 	end
 	if info.text then
-		line(content, L.QUEST_WINDOW_DESCRIPTION, "QuestTitleFont", HEADER_INK, 20)
+		line(content, L.QUEST_WINDOW_DESCRIPTION, "QuestTitleFont", HEADER_INK, 18)
 		line(content, fill(info.text), "QuestFont", INK, 5)
 	end
+	-- where its data comes from: at the bottom right, over the rewards
 	local origin = ns.OriginText({ origin = info.origins })
-	if origin then
-		line(content, L.PREVIEW_ORIGIN:format(origin), "GameFontDisableSmall", NOTE_INK, 15)
-	end
+	panel.Origin:SetShown(origin ~= nil)
+	panel.Origin:SetText(origin and L.PREVIEW_ORIGIN:format(origin) or "")
+	panel.Origin:ClearAllPoints()
+	panel.Origin:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -18, below > 0 and below + 6 or 12)
 	for i = layout.nLines + 1, #lines do
 		lines[i]:Hide()
 	end
@@ -286,7 +317,7 @@ local function render(info)
 	local scroll = panel.Scroll
 	scroll:ClearAllPoints()
 	scroll:SetPoint("TOPLEFT", 5, -43)
-	scroll:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -15, below > 0 and below + 4 or 8)
+	scroll:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -15, (below > 0 and below + 4 or 8) + (origin and 18 or 0))
 	local height = -layout.y + 10
 	content:SetHeight(math.max(1, height))
 	if scroll.ScrollBar then
@@ -363,6 +394,15 @@ local function build()
 	content:SetSize(TEXT_WIDTH + 10, 1)
 	scroll:SetScrollChild(content)
 	panel.Scroll, panel.Content = scroll, content
+	local icon = content:CreateTexture(nil, "ARTWORK")
+	icon:SetSize(QUEST_ICON, QUEST_ICON)
+	icon:Hide()
+	panel.Icon = icon
+	local origin = panel:CreateFontString(nil, "ARTWORK")
+	origin:SetFontObject("GameFontDisableSmall")
+	origin:SetTextColor(NOTE_INK[1], NOTE_INK[2], NOTE_INK[3])
+	origin:SetJustifyH("RIGHT")
+	panel.Origin = origin
 	if scroll.ScrollBar then
 		scroll.ScrollBar:ClearAllPoints()
 		local x, y = thin and 6 or -4, thin and 0 or 16
