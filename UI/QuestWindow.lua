@@ -529,11 +529,13 @@ local function build()
 	end)
 end
 
--- What the card's buttons act on (Bridge's "Set route": a place): a quest of
--- your log, where it is handed in (its first ender NPC's spot, from
--- QuestieDB); any other, the result it was opened from (where it is taken)
+-- What the card's buttons act on (Bridge's "Set route": a place): the result
+-- it was opened from, as its menu does (#456). A quest of the log already
+-- sits where the game puts it: its objective area while it is still to do,
+-- its turn-in once complete (Providers/Quests.lua). Only one with no place
+-- leads to its turn-in NPC's spot (QuestieDB).
 function QuestWindow.Target(info, result)
-	if not (result and info and info.fromLog) then
+	if not (result and info and info.fromLog) or result.item.entry.mapID then
 		return result
 	end
 	local adapter = ns.QuestieAdapter
