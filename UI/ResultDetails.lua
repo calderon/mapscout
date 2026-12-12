@@ -326,13 +326,17 @@ function ResultDetails.Render(result)
 		top = math.min(top, -48 - ICON_SIZE)
 	end
 	top = showModel(result, top)
-	-- where its data comes from: at the bottom right, fixed
+	-- the result's actions at the bottom (UI/CardActions.lua); where its data
+	-- comes from over them, at the right
+	local actions = ns.CardActions and ns.CardActions.Layout(frame, result) or 0
 	local origin = frame.Origin
 	origin:SetShown(card.origin ~= nil)
 	origin:SetText(card.origin or "")
+	origin:ClearAllPoints()
+	origin:SetPoint("BOTTOMRIGHT", -18, actions > 0 and actions + 2 or 12)
 	frame.Scroll:ClearAllPoints()
 	frame.Scroll:SetPoint("TOPLEFT", 5, top - 4)
-	frame.Scroll:SetPoint("BOTTOMRIGHT", -15, card.origin and 26 or 8)
+	frame.Scroll:SetPoint("BOTTOMRIGHT", -15, (actions > 0 and actions or 8) + (card.origin and 18 or 0))
 	-- the rest, scrolling
 	local n, y, clicks = 0, 0, 0
 	local function put(value, font, fallback, color, gap)
@@ -550,7 +554,20 @@ local function build()
 	end)
 end
 
+-- A source row of an item that is a creature (Cabeza de Ivar: Ivar el
+-- Hediondo) opens the creature's own card: its model, kills and zones
+function ResultDetails.Resolve(result)
+	local entry = result and result.item and result.item.entry
+	if not (entry and result.parent and entry.kind == "npc") then
+		return result
+	end
+	local npc = tonumber(tostring(entry.id or ""):match("(%d+)$"))
+	local item = npc and ns.Index and ns.Index.Find and ns.Index.Find("creatures:" .. npc)
+	return item and { item = item } or result
+end
+
 function ResultDetails.Open(result)
+	result = ResultDetails.Resolve(result)
 	if ns.QuestWindow and ns.QuestWindow.IsShown() then
 		ns.QuestWindow.Close() -- one card at a time
 	end

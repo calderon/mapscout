@@ -119,6 +119,20 @@ describe("UI/ResultDetails.lua", function()
 		assert.has_error(function() MapScoutAPI:RegisterResultDetails("", { title = "X", Lines = print }) end)
 	end)
 
+	it("opens a creature source's own card, else the source as it is", function()
+		local ivar = { key = "creatures:3896", provider = "creatures", entry = { id = 3896, name = "Ivar el Hediondo" } }
+		ns.Index = { Find = function(key) return key == "creatures:3896" and ivar or nil end }
+		local function source(id, kind)
+			return { item = { entry = { id = id, kind = kind, name = "Ivar el Hediondo" }, provider = "items" },
+				parent = result({}, "items") }
+		end
+		assert.are.equal(ivar, ns.ResultDetails.Resolve(source("3076:npc:3896", "npc")).item)
+		local unknown = source("3076:npc:1", "npc")
+		assert.are.equal(unknown, ns.ResultDetails.Resolve(unknown)) -- not found: as it is
+		local vendor = source("vendor:3896", "vendor")
+		assert.are.equal(vendor, ns.ResultDetails.Resolve(vendor)) -- only creatures
+	end)
+
 	it("offers 'Show details' on every result but quests, which have their own", function()
 		local function menu(r)
 			local list = {}

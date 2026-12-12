@@ -111,6 +111,89 @@ function QuestInfo.Get(questID, name, locale, pack, fromQuestie)
 	return info
 end
 
+-- Who gives a quest and who takes it back, and the level it needs (#454):
+-- { givers = { { name, kind, id } }, enders = { ... }, requiredLevel }.
+-- kind: "npc", "object" or "item" (an item that starts it). Our pack first
+-- (its quests category: givers, enders and their names in the player's
+-- language), then QuestieDB (startedBy, finishedBy, requiredLevel, and its
+-- names). packData: the pack's category table ({ quests, npcs, objects });
+-- DB: QuestieDB's library. Both nil: none of them.
+local function packName(data, kind, id, locale)
+	local names = data and data[kind == "object" and "objects" or "npcs"]
+	local byLocale = names and names[id]
+	if type(byLocale) ~= "table" then
+		return nil
+	end
+	return byLocale[locale] or (SAME[locale] and byLocale[SAME[locale]]) or byLocale.enUS or select(2, next(byLocale))
+end
+
+local function fromPack(data, list, locale)
+	local out = {}
+	for _, pair in ipairs(list or {}) do
+		local kind, id = pair[1], pair[2]
+		local name = packName(data, kind, id, locale)
+		if name then
+			out[#out + 1] = { name = name, kind = kind, id = id }
+		end
+	end
+	return out
+end
+
+local function fromQuestie(DB, starters)
+	local out = {}
+	if type(starters) ~= "table" then
+		return out
+	end
+	local kinds = { { "npc", DB.Npc }, { "object", DB.Object }, { "item", DB.Item } }
+	for i, kind in ipairs(kinds) do
+		local entity = kind[2]
+		for _, id in ipairs(type(starters[i]) == "table" and starters[i] or {}) do
+			local ok, name = pcall(entity and entity.name or error, id)
+			if ok and type(name) == "string" and name ~= "" then
+				out[#out + 1] = { name = name, kind = kind[1], id = id }
+			end
+		end
+	end
+	return out
+end
+
+function QuestInfo.Who(questID, locale, packData, DB)
+	local who = { givers = {}, enders = {} }
+	local entry = packData and packData.quests and packData.quests[questID]
+	if entry then
+		who.givers = fromPack(packData, entry.givers, locale)
+		who.enders = fromPack(packData, entry.enders, locale)
+	end
+	local Q = DB and DB.Quest
+	if Q then
+		local function read(field)
+			if type(Q[field]) ~= "function" then
+				return nil
+			end
+			local ok, value = pcall(Q[field], questID)
+			return ok and value or nil
+		end
+		if #who.givers == 0 then
+			who.givers = fromQuestie(DB, read("startedBy"))
+		end
+		if #who.enders == 0 then
+			who.enders = fromQuestie(DB, read("finishedBy"))
+		end
+		local required = read("requiredLevel")
+		who.requiredLevel = type(required) == "number" and required > 0 and required or nil
+	end
+	return who
+end
+
+-- Who: from the real pack and QuestieDB, added to info
+local function addWho(info, locale)
+	local data = ns.Packs and ns.Packs.Get("quests")
+	local who = QuestInfo.Who(info.questID, locale or GetLocale(), data, ns.QuestieAdapter and ns.QuestieAdapter.db)
+	info.givers, info.enders, info.requiredLevel = who.givers, who.enders, who.requiredLevel
+	return info
+end
+QuestInfo.AddWho = addWho
+
 -- The current character, for Fill: { name, race, class, female }
 function QuestInfo.Player()
 	return {
