@@ -6,7 +6,8 @@
 --   * on top: its name, what it is ("Elite · Level 30–31", no zone) and, for
 --     a creature, its 3D model
 --   * where it is found: every zone it is in
---   * a creature: how many this character has killed (#372), as a badge
+--   * a creature: how many this character has killed (#372) and how many
+--     times it killed this character (#458), as badges side by side
 --   * the provider's details and live lines (a book: whether you have it)
 --   * an item's sources: who drops it, who sells it
 --   * a creature: the quests of the log that ask to kill it
@@ -137,8 +138,9 @@ function ResultDetails.Build(result, opts)
 		card.icon = entry.icon -- no model for an item: its icon
 	end
 	if creature and ns.Kills then
-		card.kills = ns.Kills.Text(ns.Kills.Of(entry.id), time(),
-			entry.category == "rares" or entry.category == "worldbosses")
+		local mine = ns.Kills.Of(entry.id)
+		card.kills = ns.Kills.Text(mine, time(), entry.category == "rares" or entry.category == "worldbosses")
+		card.killedYou = ns.Kills.KilledYouText and ns.Kills.KilledYouText(mine) -- #458
 	end
 	if #sources == 0 then -- an item's sources say where it is: its first point would mislead
 		card.zones, card.zoneNote = zoneLines(entry), zoneNote(entry)
@@ -186,6 +188,8 @@ local PLACE_INK = { 0.42, 0.2, 0.04 }
 local NOTE_INK = { 0.35, 0.3, 0.25 }
 local KILLS_INK = { 0.5, 0.08, 0.04 } -- the kill count's badge
 local SKULL = "Interface\\TargetingFrame\\UI-TargetingFrame-Skull"
+local KILLED_YOU_INK = { 0.22, 0.2, 0.3 } -- how many times it killed you
+local KILLED_YOU_ICON = "Interface\\Icons\\Ability_Rogue_FeignDeath"
 local TEXT_WIDTH = 270
 local MODEL_HEIGHT = 170
 local ART = {
@@ -363,16 +367,24 @@ function ResultDetails.Render(result)
 			put(card.zoneNote, "QuestFontNormalSmall", "GameFontNormalSmall", NOTE_INK, 4)
 		end
 	end
-	local badge = frame.Kills
-	if card.kills then
-		badge:ClearAllPoints()
-		badge:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 10, y - 12)
-		badge.Text:SetText(card.kills)
-		badge:SetWidth(math.min(TEXT_WIDTH, (badge.Text:GetStringWidth() or 100) + 44))
-		badge:Show()
-		y = y - 12 - badge:GetHeight()
-	else
-		badge:Hide()
+	-- the kill badges, side by side: how many you killed, how many times it killed you
+	local left, row = 10, 0
+	for _, pair in ipairs({ { frame.Kills, card.kills }, { frame.KilledYou, card.killedYou } }) do
+		local badge, value = pair[1], pair[2]
+		if value then
+			badge:ClearAllPoints()
+			badge:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", left, y - 12)
+			badge.Text:SetText(value)
+			local width = math.min(TEXT_WIDTH, (badge.Text:GetStringWidth() or 100) + 44)
+			badge:SetWidth(width)
+			badge:Show()
+			left, row = left + width + 6, badge:GetHeight()
+		else
+			badge:Hide()
+		end
+	end
+	if row > 0 then
+		y = y - 12 - row
 	end
 	for i, note in ipairs(card.notes) do
 		put(note, "QuestFont", "GameFontHighlight", INK, i == 1 and 12 or 3)
@@ -473,27 +485,31 @@ local function build()
 	origin:SetJustifyH("RIGHT")
 	origin:SetPoint("BOTTOMRIGHT", -18, 12)
 	frame.Origin = origin
-	-- the kill count: a badge with the skull
-	local badge = CreateFrame("Frame", nil, content)
-	badge:SetSize(TEXT_WIDTH, 28)
-	local fill = badge:CreateTexture(nil, "BACKGROUND")
-	fill:SetAllPoints()
-	fill:SetColorTexture(KILLS_INK[1], KILLS_INK[2], KILLS_INK[3], 0.12)
-	local edge = badge:CreateTexture(nil, "BORDER")
-	edge:SetColorTexture(KILLS_INK[1], KILLS_INK[2], KILLS_INK[3], 0.8)
-	edge:SetPoint("TOPLEFT")
-	edge:SetPoint("BOTTOMLEFT")
-	edge:SetWidth(3)
-	local skull = badge:CreateTexture(nil, "ARTWORK")
-	skull:SetTexture(SKULL)
-	skull:SetSize(18, 18)
-	skull:SetPoint("LEFT", 10, 0)
-	badge.Text = badge:CreateFontString(nil, "ARTWORK")
-	badge.Text:SetFontObject(rawget(_G, "QuestFont") or "GameFontHighlight")
-	badge.Text:SetTextColor(KILLS_INK[1], KILLS_INK[2], KILLS_INK[3])
-	badge.Text:SetPoint("LEFT", skull, "RIGHT", 8, 0)
-	badge:Hide()
-	frame.Kills = badge
+	-- the kill counts: badges with their icon
+	local function badgeOf(ink, texture)
+		local badge = CreateFrame("Frame", nil, content)
+		badge:SetSize(TEXT_WIDTH, 28)
+		local fill = badge:CreateTexture(nil, "BACKGROUND")
+		fill:SetAllPoints()
+		fill:SetColorTexture(ink[1], ink[2], ink[3], 0.12)
+		local edge = badge:CreateTexture(nil, "BORDER")
+		edge:SetColorTexture(ink[1], ink[2], ink[3], 0.8)
+		edge:SetPoint("TOPLEFT")
+		edge:SetPoint("BOTTOMLEFT")
+		edge:SetWidth(3)
+		local mark = badge:CreateTexture(nil, "ARTWORK")
+		mark:SetTexture(texture)
+		mark:SetSize(18, 18)
+		mark:SetPoint("LEFT", 10, 0)
+		badge.Text = badge:CreateFontString(nil, "ARTWORK")
+		badge.Text:SetFontObject(rawget(_G, "QuestFont") or "GameFontHighlight")
+		badge.Text:SetTextColor(ink[1], ink[2], ink[3])
+		badge.Text:SetPoint("LEFT", mark, "RIGHT", 8, 0)
+		badge:Hide()
+		return badge
+	end
+	frame.Kills = badgeOf(KILLS_INK, SKULL)
+	frame.KilledYou = badgeOf(KILLED_YOU_INK, KILLED_YOU_ICON)
 	local icon = frame:CreateTexture(nil, "ARTWORK")
 	icon:SetSize(ICON_SIZE, ICON_SIZE)
 	icon:SetPoint("TOPLEFT", 15, -48)

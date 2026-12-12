@@ -344,6 +344,7 @@ local EN = {
 	DETAILS_QUESTS = "Quests in your log that ask for it",
 	SIDE_PANEL_TAB = "Search with MapScout",
 	KILLS_COUNT = "Killed: %d",
+	KILLS_KILLED_YOU = "Killed you: %d",
 	KILLS_ONCE_LAST = "Killed once, %s",
 	KILLS_TIMES_LAST = "Killed %d times, last %s",
 	KILLS_JUST_NOW = "just now",
