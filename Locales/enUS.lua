@@ -326,6 +326,7 @@ local EN = {
 	QUEST_WINDOW_LEVEL = "Level %d",
 	QUEST_WINDOW_NO_DATA = "No data yet. Take the quest with contributing on, and MapScout will learn it.",
 	QUEST_WINDOW_DESCRIPTION = "Description",
+	QUEST_WINDOW_OBJECTIVES = "Objectives",
 	QUEST_WINDOW_BACK = "Back",
 	QUEST_WINDOW_REWARDS = "Rewards",
 	QUEST_WINDOW_CHOOSE = "You will be able to choose one of these rewards:",
