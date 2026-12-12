@@ -2,7 +2,7 @@
 
 Other addons talk to MapScout through the global `MapScoutAPI`. Functions work with `:` or `.` (`MapScoutAPI:Foo(x)` is the same as `MapScoutAPI.Foo(x)`). The API is read-only and versioned: `MapScoutAPI.version` only goes up with incompatible changes. Check that `MapScoutAPI` exists before using it: MapScout is always optional.
 
-This page covers following and driving the results list, searching and showing results, and adding actions to its results. The full reference (providers, result fields, actions) comes with MapScout 2.0.
+This page covers following and driving the results list, searching and showing results, and adding actions and details to its results. The full reference (providers, result fields, actions) comes with MapScout 2.0.
 
 ## Events
 
@@ -69,6 +69,26 @@ Lighting up a result does not fire `RESULT_HOVER`: only the player's own hover d
 | `provider` | A provider's id: the action is hidden while that provider is turned off. |
 
 Each function gets its own copy of the result, as in the events, and runs safely. A row of an item's source (a vendor, a drop) gives `source = true` and `parent`, the item's result.
+
+## Details of a result
+
+New in MapScout 1.8. "Show details" in a result's menu opens its card in MapScout's side panel beside the map: what it is and where, an item's sources, the quests of the log that ask to kill a creature, and where its data comes from. Your addon can add sections to it.
+
+| Function | Returns | What it does |
+|---|---|---|
+| `MapScoutAPI:RegisterResultDetails(id, spec)` | `true` | Adds a section to the card of every result it applies to. Registering the same `id` again replaces it. A bad `spec` raises an error. |
+| `MapScoutAPI:UnregisterResultDetails(id)` | — | Removes it. |
+
+`spec`:
+
+| Field | What it does |
+|---|---|
+| `title` | The section's heading. Required. |
+| `Lines` | `function(result)` returning `{ "line", ... }`: the section's lines. With no line, the section is left out for that result. Required. |
+| `IsAvailable` | `function(result)`: return `true` to add it. Added for every result when missing. |
+| `order` | Lower first; 100 by default. |
+
+Each function gets its own copy of the result, as in the events, and runs safely: a function that errors is reported and its section left out, never the card.
 
 ## Example: Bridge
 

@@ -41,6 +41,7 @@ API/Registry.lua
 API/Callbacks.lua
 API/Highlight.lua
 API/Actions.lua
+API/Details.lua
 API/Utilities.lua
 Search/Query.lua
 Search/Suggest.lua
@@ -82,6 +83,7 @@ UI/StartPage.lua
 UI/SidePanel.lua
 UI/QuestWindow.lua
 UI/QuestDetails.lua
+UI/ResultDetails.lua
 UI/CopyWindow.lua
 UI/ContributeWindow.lua
 UI/ContributeView.lua

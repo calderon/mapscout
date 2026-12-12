@@ -424,6 +424,9 @@ local function build()
 end
 
 function QuestWindow.Open(info)
+	if ns.ResultDetails and ns.ResultDetails.IsShown() then
+		ns.ResultDetails.Close() -- one card at a time
+	end
 	local body = ns.SidePanel.ShowDetails()
 	if not panel then
 		build()
