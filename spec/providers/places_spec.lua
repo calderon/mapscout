@@ -48,6 +48,9 @@ describe("Providers/Geography.lua: towns and places", function()
 	end)
 
 	local function search(text)
+		while PendingTimers() > 0 do -- the pack's long list is checked in steps
+			RunTimers()
+		end
 		local found = {}
 		for i, r in ipairs((ns.Engine.Search(ns.Query.Parse(text)))) do
 			found[i] = r.item.entry
