@@ -137,8 +137,8 @@ function Callbacks.Ready()
 end
 
 if ns.Registry then
-	ns.Registry.Listen(function(what, id, enabled)
-		if what == "toggled" and started then
+	ns.Registry.Listen(function(what, id, enabled, how)
+		if what == "toggled" and started and how ~= "login" then
 			Callbacks.Fire("PROVIDER_TOGGLED", id, enabled == true)
 		end
 	end)

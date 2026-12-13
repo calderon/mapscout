@@ -81,8 +81,14 @@ function API.Start()
 	ready = true
 	local pending = queue
 	queue = {}
+	if ns.Registry then
+		ns.Registry.HoldEnables() -- the providers registered now are turned on in steps (#488)
+	end
 	for _, call in ipairs(pending) do
 		API.SafeCall(call.fn, unpack(call.args, call.first, call.n))
+	end
+	if ns.Registry then
+		ns.Registry.ReleaseEnables()
 	end
 	if ns.Callbacks then
 		ns.Callbacks.Ready() -- READY, once what was queued is in place
