@@ -329,7 +329,9 @@ function candidates(query)
 	local items = candidatesCache[key]
 	if not items then
 		items = buildCandidates(query)
-		candidatesCache[key] = items
+		if not ns.Index.Missed() then -- a list without the parts not built yet is not kept
+			candidatesCache[key] = items
+		end
 	end
 	return items
 end
@@ -423,6 +425,9 @@ local function narrowFrom(text, key)
 end
 
 local function remember(text, key, matched, short)
+	if ns.Index.Missed() then
+		return -- without the parts not built yet: not one to narrow from
+	end
 	for i = #recent, 1, -1 do
 		if recent[i].text == text and recent[i].filters == key then
 			table.remove(recent, i)
@@ -627,9 +632,13 @@ end
 -- Returns the results (best first; this zone's first) and some numbers for
 -- /ms debug bench. Each result: { item, score, fuzzy, inZone }; result.item.entry
 -- is the provider's entry (copy it before handing it to another addon).
+-- opts.ready (#490): only the parts of the index already built are searched;
+-- the rest are built in steps, stats.partial says so, and the search bar
+-- searches again when they are (Index.Listen "built")
 function Engine.Search(query, opts)
 	ns.ClearPlaces() -- an item's places are worked out again for this search (#384)
 	opts = opts or {}
+	ns.Index.ReadyOnly(opts.ready)
 	local max = opts.max or (ns.db and ns.db.options.maxResults) or Engine.DEFAULT_MAX
 	local stats = { candidates = 0, narrowed = false, fuzzy = false, inZone = 0 }
 	local zoneMapID = opts.zoneMapID
@@ -659,6 +668,7 @@ function Engine.Search(query, opts)
 		if allOff then
 			stats.disabledByText = matches
 			stats.results = 0
+			ns.Index.ReadyOnly(false)
 			return {}, stats
 		end
 	end
@@ -887,6 +897,8 @@ function Engine.Search(query, opts)
 	end
 	step("end")
 	stats.results = #results
+	stats.partial = ns.Index.Missed() or nil
+	ns.Index.ReadyOnly(false)
 	return results, stats
 end
 
