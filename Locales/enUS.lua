@@ -61,7 +61,6 @@ local EN = {
 	RESULTS_NONE = "No results",
 	RESULTS_HINT = "Try @ or coordinates (45 67)",
 	RESULTS_DID_YOU_MEAN = "Did you mean «%s»?",
-	RESULTS_KEY = "%s+%d: go here from the search box",
 	RESULTS_RIGHT_CLICK = "Right-click or Shift+Enter: more options",
 	RESULTS_WIDENED = "Nothing in %s; showing all of %s",
 	RESULTS_DISABLED = "%s: turned off in the options (/ms)",

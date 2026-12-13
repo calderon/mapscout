@@ -185,18 +185,17 @@ describe("UI/Waypoint.lua", function()
 		assert.is_nil(find("SetUserWaypoint"))
 	end)
 
-	it("goes to the Nth result with Alt+number, without typing its letter", function()
+	it("leaves Option/Alt+number to type its letter: there is no number shortcut (#464)", function()
 		local box = ns.SearchBar.box
 		box:SetText("museo")
 		ns.SearchBar.Search()
+		local before = map.mapID
 		StubGlobals({ IsAltKeyDown = function() return true end })
-		box:Run("OnKeyDown", "2") -- there is only one
-		assert.are.equal(1453, map.mapID)
 		box:Run("OnKeyDown", "1")
-		assert.are.equal(9001, map.mapID)
-		box:SetText("museo¡") -- what Option+1 writes on a Mac
+		assert.are.equal(before, map.mapID)
+		box:SetText("museo@") -- what Option+2 writes on a Spanish Mac keyboard
 		box:Run("OnTextChanged", true)
-		assert.are.equal("museo", box:GetText())
+		assert.are.equal("museo@", box:GetText())
 	end)
 
 	it("goes with Enter to the result selected with the arrows", function()
