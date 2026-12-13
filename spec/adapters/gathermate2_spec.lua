@@ -157,7 +157,7 @@ describe("Adapters/GatherMate2.lua", function()
 			end
 		end
 		assert.are.same({ { mapID = 1426, points = { 0.1, 0.2, 0.3, 0.4 } } }, (function()
-			local spots = copper.spots
+			local spots = AsPlaces(copper.spots)
 			table.sort(spots[1].points) -- pairs() order: compare the values
 			return spots
 		end)())
@@ -195,7 +195,7 @@ describe("Adapters/GatherMate2.lua", function()
 		assert.are.equal(2, #herb)
 		local node = herb[2]
 		assert.are.same({ "node", "Flor de paz", ns.L.ITEMS_KIND_HERB }, { node.kind, node.name, node.subtitle })
-		assert.are.same({ { mapID = 1426, points = { 0.2, 0.2 } } }, node.areas) -- each spot a point
+		assert.are.same({ { mapID = 1426, points = { 0.2, 0.2 } } }, AsPlaces(node.areas)) -- each spot a point
 		-- a vein looted (its "object" source is the pack's node): that source becomes the node,
 		-- with every spot of that name, ours and GatherMate2's
 		local vein = { kind = "object", id = "2770:object:1731", name = "?", mapID = 1426, x = 0.1, y = 0.2 }
@@ -204,7 +204,7 @@ describe("Adapters/GatherMate2.lua", function()
 		assert.are.equal(wolf, ore[1])
 		assert.are.same({ "node", "Filón de cobre", ns.L.ITEMS_KIND_ORE }, { ore[2].kind, ore[2].name, ore[2].subtitle })
 		local maps = {}
-		for _, area in ipairs(ore[2].areas) do
+		for _, area in ipairs(AsPlaces(ore[2].areas)) do
 			maps[area.mapID] = (maps[area.mapID] or 0) + 1
 		end
 		-- the pack's spot in Dun Morogh (where the pack has veins, GatherMate2's are left out) and GatherMate2's in Forjaz
@@ -259,7 +259,7 @@ describe("Adapters/GatherMate2.lua", function()
 				ours = entry
 			end
 		end
-		assert.are.same({ { mapID = 1426, points = { 0.7, 0.7, 0.75, 0.7 } } }, ours.spots)
+		assert.are.same({ { mapID = 1426, points = { 0.7, 0.7, 0.75, 0.7 } } }, AsPlaces(ours.spots))
 		assert.are.same({ "Cofre maltrecho · Dun Morogh" }, search("battered chest"))
 	end)
 

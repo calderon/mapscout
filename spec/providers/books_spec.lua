@@ -102,7 +102,7 @@ describe("Providers/Books.lua", function()
 				if entry.category == "treasure" then
 					local count = 0
 					for _, spot in ipairs(entry.spots) do
-						count = count + #spot.points / 2
+						count = count + #AsPlace(spot).points / 2
 					end
 					list[#list + 1] = entry.mapID .. ":" .. count
 				end

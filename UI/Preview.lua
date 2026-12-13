@@ -345,14 +345,14 @@ end
 function Preview.SplitAreas(areas)
 	local outlines, points = {}, {}
 	for _, area in ipairs(areas or {}) do
-		local list = area.points or {}
-		if #list >= 6 then
+		if ns.AreaSize(area) >= 3 then
+			local list = ns.AreaPoints(area) -- a string's made now (#418)
 			local closed = {}
 			for i, value in ipairs(list) do
 				closed[i] = value
 			end
 			closed[#closed + 1], closed[#closed + 2] = list[1], list[2]
-			outlines[#outlines + 1] = { mapID = area.mapID, points = closed, area = area }
+			outlines[#outlines + 1] = { mapID = ns.AreaMap(area), points = closed, area = area }
 		else
 			points[#points + 1] = area
 		end
@@ -367,14 +367,14 @@ end
 function Preview.SpotPositions(spots, openMapID, labelOf, colorOf)
 	local list = {}
 	for _, spot in ipairs(spots or {}) do
-		local points = spot.points or {}
+		local mapID, icon = ns.AreaMap(spot), ns.AreaIcon(spot)
 		local label = labelOf and labelOf(spot) or nil
 		local color = colorOf and colorOf(spot) or nil
-		for i = 1, #points - 1, 2 do
-			local x, y = ns.PositionOnMap(spot.mapID, points[i], points[i + 1], openMapID)
+		for i = 1, ns.AreaSize(spot) do
+			local px, py = ns.AreaPoint(spot, i)
+			local x, y = ns.PositionOnMap(mapID, px, py, openMapID)
 			if x and x >= 0 and x <= 1 and y >= 0 and y <= 1 then
-				list[#list + 1] = { x, y, spot.icon, label,
-					label and { mapID = spot.mapID, x = points[i], y = points[i + 1] } or nil, color }
+				list[#list + 1] = { x, y, icon, label, label and { mapID = mapID, x = px, y = py } or nil, color }
 			end
 		end
 	end
@@ -903,8 +903,9 @@ end
 function Preview.OnSeveralMaps(spots)
 	local first
 	for _, spot in ipairs(spots or {}) do
-		first = first or spot.mapID
-		if spot.mapID ~= first then
+		local mapID = ns.AreaMap(spot)
+		first = first or mapID
+		if mapID ~= first then
 			return true
 		end
 	end

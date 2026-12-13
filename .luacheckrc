@@ -14,14 +14,14 @@ ignore = {
 }
 
 -- Unit tests (busted): its globals, and the helpers defined in spec/helpers/wow.lua
-local testHelpers = { "LoadAddonFile", "NewNamespace", "ResetWoW", "StubGlobals", "RunTimers", "PendingTimers", "FakeFrames", "ChatLog", "ReportedErrors" }
+local testHelpers = { "LoadAddonFile", "NewNamespace", "ResetWoW", "StubGlobals", "RunTimers", "PendingTimers", "AsPlace", "AsPlaces", "FakeFrames", "ChatLog", "ReportedErrors" }
 files["spec/"] = {
 	std = "+busted",
 	read_globals = testHelpers,
 }
 files["spec/helpers/"] = {
 	globals = {
-		"LoadAddonFile", "NewNamespace", "ResetWoW", "StubGlobals", "RunTimers", "PendingTimers", "FakeFrames", "ChatLog", "ReportedErrors", "GameTooltip",
+		"LoadAddonFile", "NewNamespace", "ResetWoW", "StubGlobals", "RunTimers", "PendingTimers", "AsPlace", "AsPlaces", "FakeFrames", "ChatLog", "ReportedErrors", "GameTooltip",
 		-- WoW API stubs
 		"GetLocale", "GetBuildInfo", "IsMacClient", "debugprofilestop", "bit", "time", "hooksecurefunc", "InCombatLockdown", "C_Timer", "CreateFrame", "DEFAULT_CHAT_FRAME", "geterrorhandler", "strtrim", "UnitExists",
 		"xpcall", "jit", "unpack",

@@ -56,21 +56,24 @@ Items.QUEST_WEIGHT = 0.8 -- a quest of the log asks for it
 Items.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
 
 -- The middle of an outline's points (it is convex: the middle is inside)
-local function middle(points)
-	local sx, sy, n = 0, 0, #points / 2
-	for i = 1, #points - 1, 2 do
-		sx, sy = sx + points[i], sy + points[i + 1]
+-- The middle of a place's points (a string or a table, #418)
+local function middle(place)
+	local sx, sy, n = 0, 0, ns.AreaSize(place)
+	for i = 1, n do
+		local x, y = ns.AreaPoint(place, i)
+		sx, sy = sx + x, sy + y
 	end
 	return sx / n, sy / n
 end
 
--- A pack row { uiMapID, x1, y1, ... } (0-10000) as an area of a result
+-- A pack row { uiMapID, x1, y1, ... } (0-10000) as an area of a result (a
+-- string: #418)
 local function area(row)
 	local points = {}
 	for i = 2, #row do
 		points[i - 1] = row[i] / 10000
 	end
-	return { mapID = row[1], points = points }
+	return ns.Area(row[1], points)
 end
 
 local zonesOf = ns.ZonesOf -- the names of the zones of some areas, once each
@@ -178,8 +181,12 @@ function Items.Source(data, itemID, row, locale)
 		origin = "mapscout", -- our pack's (#412)
 	}
 	if #areas > 0 then
-		source.mapID = areas[1].mapID
-		source.x, source.y = middle(areas[1].points)
+		source.mapID = ns.AreaMap(areas[1])
+		source.x, source.y = middle(areas[1])
+		local point = kind == "vendor" and row.points and row.points[1]
+		if point then -- a vendor stands on a point: its own, not the compact place's (#418)
+			source.mapID, source.x, source.y = point[1], point[2] / 10000, point[3] / 10000
+		end
 		-- a vendor stands on its point: the map shows it with the pin, as an NPC
 		-- of a service; the others are found around their areas
 		source.areas = kind ~= "vendor" and areas or nil
@@ -292,8 +299,8 @@ function Items.DropSource(kind, id, name, areas, levels)
 	}
 	if areas and #areas > 0 then
 		source.areas = areas
-		source.mapID = areas[1].mapID
-		source.x, source.y = middle(areas[1].points)
+		source.mapID = ns.AreaMap(areas[1])
+		source.x, source.y = middle(areas[1])
 	end
 	return source
 end
@@ -372,7 +379,7 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known, mo
 	local function add(source)
 		sources[#sources + 1] = source
 		for _, place in ipairs(ns.SourcePlaces(source)) do
-			onMap(place.mapID)
+			onMap(ns.AreaMap(place))
 		end
 		if source.areas and not source.packKey then
 			for _, each in ipairs(source.areas) do
