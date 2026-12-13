@@ -719,10 +719,15 @@ function Results.Build(results, query, stats)
 				-- a whole map: under the map above it (continents under the world)
 				local parent = ns.MapPlace(place.parent)
 				top = parent and parent.name or place.name
+			elseif not place.continentName then
+				-- a map on no continent (Isla de Zephras, #474): a header of its own, at the top
+				top = place.zoneName or place.name
+				headerMaps[result] = place.zoneID
+				headerNames[result] = top
 			elseif place.zoneID == place.continentID then
-				top = place.continentName or "?" -- on the continent itself, on no zone
+				top = place.continentName -- on the continent itself, on no zone
 			else
-				top, zoneName = place.continentName or "?", place.zoneName
+				top, zoneName = place.continentName, place.zoneName
 				headerMaps[result] = place.zoneID
 				headerNames[result] = place.zoneName
 			end
