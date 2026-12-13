@@ -588,18 +588,34 @@ end
 -- The spot of a list of spots ({ { mapID, points = { x1, y1... } } }) nearest
 -- to a point: its map, x, y and the yards to it. Spots whose distance can't be
 -- known (another continent) are skipped; with none, nil.
+-- (#496: the point and each list's map are put in the world once, and
+-- squared yards compared; the same answer as ns.Yards on every point)
 function ns.NearestSpot(spots, mapID, x, y)
+	if not (mapID and CreateVector2D and C_Map and C_Map.GetWorldPosFromMapPos) then
+		return nil
+	end
+	local from = mapInWorld(mapID)
+	if not from then
+		return nil
+	end
+	local px, py = from[1] + x * from[3] + y * from[5], from[2] + x * from[4] + y * from[6]
 	local bestMap, bestX, bestY, best
 	for _, list in ipairs(spots or {}) do
-		local points = list.points or {}
-		for i = 1, #points - 1, 2 do
-			local yards = ns.Yards(mapID, x, y, list.mapID, points[i], points[i + 1])
-			if yards and (not best or yards < best) then
-				bestMap, bestX, bestY, best = list.mapID, points[i], points[i + 1], yards
+		local map = list.mapID and mapInWorld(list.mapID)
+		if map and map.continent == from.continent then
+			local ox, oy, ax, ay, bx, by = map[1] - px, map[2] - py, map[3], map[4], map[5], map[6]
+			local points = list.points or {}
+			for i = 1, #points - 1, 2 do
+				local u, v = points[i], points[i + 1]
+				local dx, dy = ox + u * ax + v * bx, oy + u * ay + v * by
+				local squared = dx * dx + dy * dy
+				if not best or squared < best then
+					bestMap, bestX, bestY, best = list.mapID, u, v, squared
+				end
 			end
 		end
 	end
-	return bestMap, bestX, bestY, best
+	return bestMap, bestX, bestY, best and math.sqrt(best)
 end
 
 -- Where the player is on the map the game says they are in: mapID, x, y, or nil
@@ -639,12 +655,26 @@ end
 -- An item's sources (#384): what it drops from and who sells it. Those of
 -- another source (QuestieDB: hundreds of creatures drop a cloth) are not kept
 -- in the item: entry.loadSources(entry) works them out when a search needs
--- them, and they are kept until the next search (ns.ClearPlaces), so the
--- list's distances, clicks and map don't build them again and again. nil
--- when it has none (not an item).
+-- them, and they are kept while nothing searched changes (ns.KeepPlaces), so
+-- the list's distances, clicks and map, and the next searches, don't build
+-- them again and again. nil when it has none (not an item).
 local sourcesCache, placesCache, ownersCache = {}, {}, {}
+local keptVersion, kept = nil, 0
+ns.PLACES_KEPT = 3000 -- most items whose sources are kept between searches (memory)
+
 function ns.ClearPlaces()
-	sourcesCache, placesCache, ownersCache = {}, {}, {}
+	sourcesCache, placesCache, ownersCache, kept = {}, {}, {}, 0
+end
+
+-- At the start of a search: what was worked out is kept while the index is
+-- the same (version: Index.version, up on any change of entries) and they are
+-- not too many (#496: @objetos worked out the sources of 550 items again on
+-- every search, 66 ms)
+function ns.KeepPlaces(version)
+	if version ~= keptVersion or kept > ns.PLACES_KEPT then
+		ns.ClearPlaces()
+		keptVersion = version
+	end
 end
 
 -- An item's plants and veins (#467) join its sources here, once per search:
@@ -686,6 +716,7 @@ function ns.SourcesOf(entry)
 		end
 		cached = cached and withNodes(entry, cached) or false
 		sourcesCache[entry] = cached
+		kept = kept + 1
 	end
 	return cached or nil
 end
@@ -747,14 +778,55 @@ end
 -- Yards from the player to a result: its point, or for a result with spots
 -- (a mining vein: any of them) or areas (a creature: the points of their
 -- outlines) the nearest one. nil when it can't be known.
-function ns.EntryDistance(entry)
+-- Yards from a point to each source's places, kept for one point (#496: an
+-- item's sources are shared by many items, the creature that drops them)
+local sourceYards = { yards = {} }
+
+local function nearestSource(source, mapID, x, y)
+	local known = sourceYards
+	if known.mapID ~= mapID or known.x ~= x or known.y ~= y then
+		known.mapID, known.x, known.y, known.yards = mapID, x, y, {}
+	end
+	local yards = known.yards[source]
+	if yards == nil then
+		local _, _, _, found = ns.NearestSpot(ns.SourcePlaces(source), mapID, x, y)
+		yards = found or false
+		known.yards[source] = yards
+	end
+	return yards or nil
+end
+
+-- The yards from the player (or from mapID, x, y when given: one search
+-- measuring many asks the game once) to the nearest place of an entry
+function ns.EntryDistance(entry, mapID, x, y)
+	local sources = ns.SourcesOf(entry)
+	if sources then -- an item: its own places and each source's, the nearest of all
+		local fromMap, fromX, fromY = mapID, x, y
+		if not fromMap then
+			fromMap, fromX, fromY = ns.PlayerMapPosition()
+		end
+		if fromMap then
+			local _, _, _, best = ns.NearestSpot(entry.spots or entry.areas, fromMap, fromX, fromY)
+			for _, source in ipairs(sources) do
+				local yards = nearestSource(source, fromMap, fromX, fromY)
+				if yards and (not best or yards < best) then
+					best = yards
+				end
+			end
+			if best then
+				return best
+			end
+		end
+	end
 	local spots = ns.PlacesOf(entry) or ns.PointsAsSpots(entry.points)
 	if not spots then
 		return ns.DistanceToPlayer(entry.mapID, entry.x, entry.y)
 	end
-	local mapID, x, y = ns.PlayerMapPosition()
 	if not mapID then
-		return nil
+		mapID, x, y = ns.PlayerMapPosition()
+		if not mapID then
+			return nil
+		end
 	end
 	local _, _, _, yards = ns.NearestSpot(spots, mapID, x, y)
 	return yards

@@ -703,6 +703,21 @@ describe("Search engine with the open map", function()
 			assert.are.same({ "t3", "t2" }, out)
 		end)
 
+		it("with @ words alone keeps the same results, measuring only the best max + NEAREST_TIES (#496)", function()
+			local was = ns.Engine.NEAREST_TIES
+			ns.Engine.NEAREST_TIES = 1
+			MapScoutDB.favorites["p:t5"] = true
+			local list = {}
+			for i = 1, 6 do
+				list[i] = { id = "t" .. i, name = "Cosa" .. ("x"):rep(i), mapID = 1455, x = 0.1 * (7 - i), y = 0 }
+			end
+			local out = keys("@things", list, { zoneMapID = 1455, max = 2 })
+			ns.Engine.NEAREST_TIES = was
+			-- the favorite first; then the nearest of the rest of the best 2 + 1 by
+			-- score (t1 and t2, the shortest names): t2, as when every one was kept
+			assert.are.same({ "t5", "t2" }, out)
+		end)
+
 		it("cuts a typo match first when the list is full", function()
 			local out = keys("posada", {
 				{ id = "real", name = "Posada del Lago", mapID = 1455, x = 0.9, y = 0.9 },
