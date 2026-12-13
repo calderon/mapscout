@@ -21,7 +21,7 @@
 -- laid out again as the list scrolls, so no frames are created while typing.
 -- Hovering a row previews the place on the map (UI/Preview.lua); clicking
 -- it goes there (UI/Waypoint.lua). From the box, the keyboard selects a
--- result (Up/Down, Tab for the next group, Alt+1-9 for the Nth one): the
+-- result (Up/Down, Tab for the next group): the
 -- selected row is lit, kept in view and previewed like a hovered one. A click anywhere else (the map, one of its
 -- pins...) closes the list and leaves the box; clicking the box shows it again.
 -- The list opens only when the box is used (typing, focus, Enter): searches
@@ -837,8 +837,6 @@ local function createRow(parent, index)
 		ns.Preview.FillTooltip(GameTooltip, line.result, line.subtitle, line.distance)
 		if line.group then
 			GameTooltip:AddLine(Results.IsUnfolded(line.result) and L.RESULTS_FOLD or L.RESULTS_UNFOLD, 0.5, 0.5, 0.5)
-		elseif line.number and line.number <= 9 then -- its key from the box (Option on Mac)
-			GameTooltip:AddLine(L.RESULTS_KEY:format(ns.KeyName("ALT"), line.number), 0.5, 0.5, 0.5)
 		end
 		if ns.Menu and #ns.Menu.For(line.result) > 0 then -- only when its menu has something
 			GameTooltip:AddLine(L.RESULTS_RIGHT_CLICK, 0.5, 0.5, 0.5)
@@ -1261,13 +1259,6 @@ function Results.Show(lines, keepScroll)
 	Results.lines = lines
 	highlighted = nil -- that line is gone
 	Results.selected = nil -- a new list: nothing selected (Enter: the first)
-	local number = 0
-	for _, line in ipairs(lines) do
-		if line.kind == "result" and not line.group then -- a group row is not a place to go
-			number = number + 1
-			line.number = number -- Alt+number picks it
-		end
-	end
 	local frame = Results.frame
 	if not frame then
 		return
@@ -1598,15 +1589,6 @@ function Results.MoveGroup(back)
 		target = target or nextResult(lines, starts[1], 1)
 	end
 	return target ~= nil and Results.Select(target)
-end
-
--- The Nth result of the list (Alt+N), or nil
-function Results.NthResult(n)
-	for _, line in ipairs(Results.lines) do
-		if line.number == n then
-			return line.result
-		end
-	end
 end
 
 -- "Did you mean…?" (#157): the suggested text goes in the box and is searched

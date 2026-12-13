@@ -135,11 +135,10 @@ describe("UI/Results.lua", function()
 		local found = search("posada")
 		assert.are.equal(12, #found) -- the header, 10 rows and the link
 		assert.are.equal("showmore: Show 3 more", found[12])
-		assert.is_nil(ns.Results.NthResult(11)) -- the hidden ones have no Alt+number
 		ns.Results.ShowMore(ns.Results.lines[12])
 		assert.are.equal(14, #ns.Results.lines)
 		assert.are.equal("result", ns.Results.lines[12].kind)
-		assert.is_table(ns.Results.NthResult(13))
+		assert.are.equal("result", ns.Results.lines[13].kind)
 		assert.are.equal(14, #search("posada")) -- the same search again: still all shown
 		assert.are.equal(12, #search("posad")) -- a new text: the nearest 10 again
 		-- a result behind it, chosen again (a recent search) in the side panel, shows them all
@@ -161,11 +160,10 @@ describe("UI/Results.lua", function()
 			"continent: Kalimdor",
 			"continent: Reinos del Este",
 		}, search("buzon", true))
-		assert.is_nil(ns.Results.NthResult(3)) -- folded rows have no Alt+number
 		ns.Results.ToggleContinent(ns.Results.lines[6])
 		assert.are.same({ "continent: Reinos del Este", "group: Ciudad de Ventormenta" }, { search("buzon", true)[6],
 			search("buzon", true)[7] }) -- the same search again keeps it unfolded
-		assert.are.equal("Buzón de Ventormenta", ns.Results.NthResult(3).item.entry.name)
+		assert.are.equal("Buzón de Ventormenta", ns.Results.lines[8].text)
 		ns.Results.ToggleContinent(ns.Results.lines[6])
 		assert.are.equal(6, #ns.Results.lines)
 		search("buzo", true) -- a new text: folded again
@@ -244,13 +242,6 @@ describe("UI/Results.lua", function()
 			ns.Results.Select(3) -- Gran Fundición: back goes to its group's start
 			ns.Results.MoveGroup(true)
 			assert.are.equal("Buzón del museo", selected())
-		end)
-
-		it("numbers the results for Alt+number", function()
-			search("buzon")
-			assert.are.equal("Buzón del museo", ns.Results.NthResult(1).item.entry.name)
-			assert.are.equal("Buzón de Orgrimmar", ns.Results.NthResult(3).item.entry.name)
-			assert.is_nil(ns.Results.NthResult(9))
 		end)
 
 		it("goes with Enter to the selected result, or the first one", function()
@@ -442,7 +433,6 @@ describe("UI/Results.lua", function()
 		local group = ns.Results.lines[2]
 		assert.is_true(group.group)
 		assert.is_nil(group.distance)
-		assert.is_nil(group.number) -- not a place to go: no Alt+number
 		assert.is_nil(ns.Results.FirstResult()) -- nor Enter
 
 		ns.Results.ToggleGroup(group)
@@ -455,7 +445,6 @@ describe("UI/Results.lua", function()
 		assert.are.equal(0.1, near.result.item.entry.x)
 		assert.is_nil(near.result.item.entry.spots) -- each point is a single place
 		assert.are.equal(group.result, near.result.parent)
-		assert.are.equal(1, near.number)
 		assert.are.equal(near.result, ns.Results.FirstResult())
 
 		search("cobre") -- the same search again (the map moved): still unfolded

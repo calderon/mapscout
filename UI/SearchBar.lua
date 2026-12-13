@@ -13,8 +13,9 @@
 -- On the windowed map the bar lives on top of MapScout's side panel instead
 -- (UI/SidePanel.lua, #410).
 -- The keyboard also walks the results (#56): Up/Down select one, Tab the
--- first of the next group (Shift+Tab back), Alt+1-9 goes to the Nth one,
--- Enter to the selected one (or the first). While the @ suggestions are
+-- first of the next group (Shift+Tab back), Enter goes to the selected one
+-- (or the first). No Alt+number (#464: on a Mac, Option+number types a
+-- letter, "@" on a Spanish keyboard, and Cmd+number fires the action bar). While the @ suggestions are
 -- open (UI/Suggestions.lua), Up/Down, Tab, Enter and Esc are theirs. The
 -- same list shows the recent searches in an empty box (#58). While the box
 -- has the focus no key reaches the game.
@@ -37,7 +38,6 @@ local listeners = {} -- fn(results, query, stats)
 local timer
 local timerQuiet = false -- the pending search is a quiet one (see Search)
 local live = false -- /ms debug bar live: print every search
-local altPick -- Alt+number just went to a result: { text, cursor } to put back
 
 function SearchBar.Listen(fn)
 	listeners[#listeners + 1] = fn
@@ -315,14 +315,6 @@ function SearchBar.Create()
 		if userInput and menuKeys() then
 			ns.MenuKeys.Close() -- typing: back to searching
 		end
-		if userInput and altPick then
-			-- the letter Alt+number writes (Option+1 is "¡" on a Mac) is not typed
-			local text, cursor = altPick.text, altPick.cursor
-			altPick = nil
-			self:SetText(text)
-			self:SetCursorPosition(cursor)
-			return
-		end
 		if userInput then
 			schedule()
 			suggest()
@@ -366,24 +358,6 @@ function SearchBar.Create()
 		if ns.Results then
 			ns.Results.MoveGroup(IsShiftKeyDown())
 		end
-	end)
-	-- Alt+1-9: go to the Nth result
-	box:HookScript("OnKeyDown", function(self, key)
-		local n = IsAltKeyDown() and tonumber(key)
-		if not (n and n >= 1 and n <= 9) then
-			return
-		end
-		flush()
-		local result = ns.Results and ns.Results.IsShown() and ns.Results.NthResult(n)
-		if not result then
-			return
-		end
-		local text = self:GetText()
-		altPick = { text = text, cursor = self:GetCursorPosition() }
-		C_Timer.After(0, function()
-			altPick = nil -- no letter came (Windows)
-		end)
-		ns.Waypoint.Go(result, text)
 	end)
 	-- Back to a box that still has text: show its results again. Empty: the
 	-- recent searches (UI/Suggestions.lua)

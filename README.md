@@ -55,7 +55,6 @@ Open the world map (**M** key). The search bar is at the top of the map, next to
 | Select a result | **↑ / ↓** while typing | Same |
 | Jump to the next group of results | **Tab** (**Shift + Tab** goes back) | Same |
 | Go to the selected result (or the first one) | **Enter** | **Return** |
-| Go to the 1st…9th result | **Alt + 1…9** | **⌥ Option + 1…9** |
 | Clear the text / leave the bar | **Esc** (once clears, twice leaves) | Same |
 | See your recent searches | Click the **empty** bar: **Enter** or a click goes there again, **Tab** puts what you typed back. The last row (or the options) clears them | Same |
 | Options | The **gear** next to the bar, or `/ms` | Same |
@@ -259,7 +258,6 @@ Abre el mapa del mundo (tecla **M**). La barra de búsqueda está arriba del map
 | Elegir un resultado | **↑ / ↓** mientras escribes | Igual |
 | Saltar al siguiente grupo de resultados | **Tab** (**Mayús + Tab** vuelve atrás) | Igual |
 | Ir al resultado elegido (o al primero) | **Intro** | **Retorno** |
-| Ir al resultado 1.º…9.º | **Alt + 1…9** | **⌥ Opción + 1…9** |
 | Borrar el texto / salir de la barra | **Esc** (una vez borra, dos sale) | Igual |
 | Ver tus búsquedas recientes | Pulsa en la barra **vacía**: **Intro** o un clic te lleva otra vez, **Tab** vuelve a poner lo que escribiste. La última fila (o las opciones) las borra | Igual |
 | Opciones | La **rueda dentada** junto a la barra, o `/ms` | Igual |
