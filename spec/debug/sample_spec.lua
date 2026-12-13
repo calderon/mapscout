@@ -42,6 +42,9 @@ describe("Debug/Sample.lua", function()
 
 	it("adds 5,000 more places with big", function()
 		SlashCmdList.MAPSCOUT("debug sample big")
+		while PendingTimers() > 0 do -- a long list is checked in steps
+			RunTimers()
+		end
 		assert.are.equal(#ns.Sample.ENTRIES + 5000, #ns.Registry.Get("sample").entries)
 	end)
 
