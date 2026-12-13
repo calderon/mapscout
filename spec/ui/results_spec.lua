@@ -79,6 +79,19 @@ describe("UI/Results.lua", function()
 		assert.are.same({ herb, other }, ns.Results.WithoutJoinedNodes({ herb, other }, { filters = {} })) -- no item: all stay
 	end)
 
+	it("keeps what was unfolded per text as typed, also with only @ words (#476)", function()
+		local function build(raw)
+			ns.Results.Build({}, { raw = raw, text = "", filters = {} }, {})
+		end
+		build("@enemigo ")
+		ns.Results.unfolded["zone:more"] = true
+		build("@enemigo") -- the same search (spaces aside): still unfolded
+		assert.is_true(ns.Results.unfolded["zone:more"])
+		build("@hierba ") -- another @ search, with no other text either: folded again
+		assert.is_nil(ns.Results.unfolded["zone:more"])
+		assert.are.equal("@enemigo lobo", ns.Results.FoldText({ raw = "  @Enemigo   Lobo " }))
+	end)
+
 	it("says why an @ category has nothing yet, instead of the usual hint (#402)", function()
 		local query = { text = "@buzones", filters = { { provider = "services", category = "mail" } } }
 		local lines = ns.Results.Build({}, query, {})
