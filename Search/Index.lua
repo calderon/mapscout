@@ -45,36 +45,47 @@ end
 
 -- An indexed entry. The entry itself is the provider's copy kept by the
 -- registry; MapScout never changes it.
+-- Eight fields (#417): a table of up to 8 keeps room for 8, of 9 to 16 for 16
+-- (40 bytes each). Its category and weight are read from the entry
+-- (Index.Category, Index.Weight); the words of its name and of its keywords
+-- are one list, the name's first (words[1..nameCount]).
 local function makeItem(providerID, entry)
 	local name = ns.Normalize(entry.name)
-	local item = {
-		key = providerID .. ":" .. tostring(entry.id),
-		provider = providerID,
-		category = entry.category,
-		entry = entry,
-		name = name,
-		nameWords = ns.SplitWords(name),
-		keywords = {}, -- normalized keywords
-		keywordWords = {},
-		weight = type(entry.weight) == "number" and entry.weight or 0.5,
-		seen = 0, -- the last Index.Lookup that took it (made here: no table grows later)
-	}
+	local words = ns.SplitWords(name)
+	local nameCount = #words
 	if type(entry.keywords) == "table" then
 		for _, keyword in ipairs(entry.keywords) do
 			local normalized = ns.Normalize(keyword)
 			if normalized ~= "" then
-				item.keywords[#item.keywords + 1] = normalized
 				for _, word in ipairs(ns.SplitWords(normalized)) do
-					item.keywordWords[#item.keywordWords + 1] = word
+					words[#words + 1] = word
 				end
 			end
 		end
 	end
-	-- Every word in one text, each after a space: a typed word that isn't
-	-- inside it can't match any word (words have no spaces), so most items are
-	-- passed over with one find; " v" finds the words that start with "v"
-	item.haystack = " " .. table.concat(item.nameWords, " ") .. " " .. table.concat(item.keywordWords, " ")
-	return item
+	return {
+		key = providerID .. ":" .. tostring(entry.id),
+		provider = providerID,
+		entry = entry,
+		name = name,
+		words = words,
+		nameCount = nameCount,
+		seen = 0, -- the last Index.Lookup that took it (made here: no table grows later)
+		-- Every word in one text, each after a space: a typed word that isn't
+		-- inside it can't match any word (words have no spaces), so most items
+		-- are passed over with one find; " v" finds the words that start with "v"
+		haystack = " " .. table.concat(words, " "),
+	}
+end
+
+-- An item's category and weight, from its entry
+function Index.Category(item)
+	return item.entry.category
+end
+
+function Index.Weight(item)
+	local weight = item.entry.weight
+	return type(weight) == "number" and weight or 0.5
 end
 
 -- Adds an item's words to its part's words. Items come one after another, so
@@ -104,8 +115,7 @@ end
 
 local function addItem(items, vocab, item)
 	items[#items + 1] = item
-	addWords(vocab, item, item.nameWords)
-	addWords(vocab, item, item.keywordWords)
+	addWords(vocab, item, item.words)
 end
 
 -- All the words in one text, each between spaces; the list isn't needed after

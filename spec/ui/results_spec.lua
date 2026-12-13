@@ -122,7 +122,7 @@ describe("UI/Results.lua", function()
 		assert.are.same({ "zone: In Forjaz", "result: Furtivo de Dun Morogh | Objetos" }, { found[3], found[4] })
 		assert.are.equal(4, #found)
 		assert.are.same(false, ns.Results.NamesPlace({ item = { provider = "geography", name = "morogh viejo",
-			nameWords = { "morogh", "viejo" } } }, { "dun", "morog" }))
+			words = { "morogh", "viejo", "elwynn" }, nameCount = 2 } }, { "dun", "morog" }))
 	end)
 
 	it("groups a result at many places under the one nearest to the player", function()
