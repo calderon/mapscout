@@ -132,6 +132,12 @@ describe("Adapters/GatherMate2.lua", function()
 		assert.matches("/gathermate", record.spec.description, 1, true)
 		assert.matches(ns.L.GATHERING_HELP_TREASURE, record.spec.description, 1, true)
 		assert.matches(ns.L.GATHERING_HELP_FISHING, record.spec.description, 1, true)
+		-- and an @ search of them says it too (#402)
+		local empty = {}
+		for _, category in ipairs(record.spec.categories) do
+			empty[category.id] = category.empty
+		end
+		assert.are.same({ treasure = ns.L.GATHERING_HELP_TREASURE, fishing = ns.L.GATHERING_HELP_FISHING }, empty)
 	end)
 
 	it("gives one result per kind of node and map, with all its spots", function()
@@ -175,6 +181,9 @@ describe("Adapters/GatherMate2.lua", function()
 			assert.are.same({ "Banco de salvino mayor · Dun Morogh" }, search(text), text)
 		end
 		assert.is_nil(ns.Registry.Get("gathering").spec.description:find(ns.L.GATHERING_HELP_FISHING, 1, true))
+		for _, category in ipairs(ns.Registry.Get("gathering").spec.categories) do
+			assert.is_nil(category.empty) -- pools and chests found: nothing to explain
+		end
 	end)
 
 	it("reads nothing of a category that is off, and builds again when it is turned on", function()

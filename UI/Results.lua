@@ -194,6 +194,22 @@ local function widenedNote(widened)
 	return L.RESULTS_WIDENED:format(table.concat(narrowed, ", "), table.concat(wide, ", "))
 end
 
+-- Why the @ categories of a query have nothing (a category's empty text: no
+-- fishing pools known yet), or an empty list
+local function emptyNotes(filters)
+	local notes, seen = {}, {}
+	for _, filter in ipairs(filters or {}) do
+		local record = ns.Registry.Get(filter.provider)
+		for _, category in ipairs(record and record.spec.categories or {}) do
+			if category.id == filter.category and type(category.empty) == "string" and not seen[category.empty] then
+				seen[category.empty] = true
+				notes[#notes + 1] = category.empty
+			end
+		end
+	end
+	return notes
+end
+
 -- The names of the @ filters of a query that are turned off in the options
 local function disabledFilters(filters)
 	local names = {}
@@ -559,7 +575,14 @@ function Results.Build(results, query, stats)
 				lines[2] = { kind = "didyoumean", suggestion = suggestion,
 					text = L.RESULTS_DID_YOU_MEAN:format(strtrim(suggestion.text)) }
 			end
-			lines[#lines + 1] = { kind = "hint", text = L.RESULTS_HINT }
+			-- an @ category with nothing yet says why, instead of the usual hint
+			local notes = emptyNotes(query.filters)
+			for _, note in ipairs(notes) do
+				lines[#lines + 1] = { kind = "hint", text = note }
+			end
+			if #notes == 0 then
+				lines[#lines + 1] = { kind = "hint", text = L.RESULTS_HINT }
+			end
 		end
 		return lines
 	end

@@ -59,6 +59,15 @@ class Opened(unittest.TestCase):
         self.assertEqual({1436: {"treasure": {106319: [4840, 6084]}, "book": {409562: [4500, 7000]}}}, data["maps"])
         self.assertEqual([(2724, 1, "")], opened.pending(found, kinds, names))
 
+    def test_veins_herbs_and_pools_go_to_their_own_kinds(self):
+        self.save(chest(1618, 0.661, 0.506, name="Flor de paz", ui_map=1420),
+                  chest(1731, 0.3, 0.3, name="Filón de cobre", ui_map=1420),
+                  chest(180582, 0.5, 0.9, name="Banco de pargos", ui_map=1420))
+        kinds = {1618: ("herb", "Peacebloom"), 1731: ("ore", "Copper Vein"), 180582: ("fishing", "Snapper School")}
+        data = opened.pack(opened.points(self.folder), kinds, opened.names(self.folder))
+        self.assertEqual({1420: {"herb": {1618: [6610, 5060]}, "ore": {1731: [3000, 3000]},
+                                 "fishing": {180582: [5000, 9000]}}}, data["maps"])
+
     def test_the_manual_name_when_none_was_recorded(self):
         self.drops(("object", 106318, 0.2, 0.2))
         data = opened.pack(opened.points(self.folder), {106318: ("chest", "Battered Chest")}, {})
