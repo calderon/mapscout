@@ -52,7 +52,7 @@ Open the world map (**M** key). The search bar is at the top of the map, next to
 | Search | Click the bar and type | Same |
 | See where a result is (the map doesn't change) | Hover over it | Same |
 | Go to a result | **Click** on it | Same |
-| Select a result | **↑ / ↓** while typing | Same |
+| Select a result | **↑ / ↓** while typing (also a folded group: **Enter** or **→** unfolds it, **←** folds it) | Same |
 | Jump to the next group of results | **Tab** (**Shift + Tab** goes back) | Same |
 | Go to the selected result (or the first one) | **Enter** | **Return** |
 | Clear the text / leave the bar | **Esc** (once clears, twice leaves) | Same |
@@ -255,7 +255,7 @@ Abre el mapa del mundo (tecla **M**). La barra de búsqueda está arriba del map
 | Buscar | Pulsa en la barra y escribe | Igual |
 | Ver dónde está un resultado (el mapa no cambia) | Pasa el ratón por encima | Igual |
 | Ir a un resultado | **Clic** en él | Igual |
-| Elegir un resultado | **↑ / ↓** mientras escribes | Igual |
+| Elegir un resultado | **↑ / ↓** mientras escribes (también un grupo plegado: **Intro** o **→** lo despliega, **←** lo pliega) | Igual |
 | Saltar al siguiente grupo de resultados | **Tab** (**Mayús + Tab** vuelve atrás) | Igual |
 | Ir al resultado elegido (o al primero) | **Intro** | **Retorno** |
 | Borrar el texto / salir de la barra | **Esc** (una vez borra, dos sale) | Igual |

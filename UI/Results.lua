@@ -21,7 +21,8 @@
 -- laid out again as the list scrolls, so no frames are created while typing.
 -- Hovering a row previews the place on the map (UI/Preview.lua); clicking
 -- it goes there (UI/Waypoint.lua). From the box, the keyboard selects a
--- result (Up/Down, Tab for the next group): the
+-- row (Up/Down, Tab for the next group; also group rows, continents and
+-- "Show N more", #465): the
 -- selected row is lit, kept in view and previewed like a hovered one. A click anywhere else (the map, one of its
 -- pins...) closes the list and leaves the box; clicking the box shows it again.
 -- The list opens only when the box is used (typing, focus, Enter): searches
@@ -44,7 +45,7 @@ Results.MAX_VISIBLE_ROWS = 12
 Results.WIDTH_EXTRA = 28 -- the gear and some air to the right of the box
 Results.MIN_WIDTH = 300 -- never narrower, even when the box is
 Results.DEFAULT_ICON = "Interface\\Icons\\INV_Misc_Map_01"
-Results.MAX_SOURCES = 10 -- source rows under a result, then "Show N more"
+Results.MAX_SOURCES = 10 -- source rows under a result (or points under a group row), then "Show N more"
 Results.SOURCE_INDENT = 16
 Results.TREE_STEP = 12 -- "Elsewhere" as a tree (#445): a continent level with "Elsewhere" (#451), its zones one step in, their rows two
 Results.ELSEWHERE_GAP = 10 -- room above "Elsewhere", apart from the open map's results
@@ -506,7 +507,14 @@ function Results.AddPoints(lines, result, groupLine, zoneMapID)
 		end
 		return a.order < b.order
 	end)
-	for _, each in ipairs(list) do
+	-- the nearest 10; a "Show N more" row keeps the rest, until the text changes (#465)
+	local moreKey = unfoldKey(result) .. ":points"
+	local more
+	if #list > Results.MAX_SOURCES and Results.unfolded[moreKey] ~= true then
+		more = { kind = "showmore", source = true, key = moreKey, hidden = {}, groupLine = groupLine,
+			text = L.RESULTS_SHOW_MORE:format(#list - Results.MAX_SOURCES) }
+	end
+	for i, each in ipairs(list) do
 		local point = each.point
 		local place = ns.MapPlace(point.mapID)
 		local where = place and place.name
@@ -518,11 +526,19 @@ function Results.AddPoints(lines, result, groupLine, zoneMapID)
 			origin = point.origin or entry.origin }
 		local item = { provider = result.item.provider, category = result.item.category, key = result.item.key,
 			entry = placeEntry }
-		lines[#lines + 1] = {
+		local line = {
 			kind = "result", source = true, groupLine = groupLine, text = placeEntry.name, subtitle = placeEntry.subtitle,
 			distance = each.yards and ns.FormatDistance(each.yards) or nil,
 			result = { item = item, inZone = result.inZone, parent = result },
 		}
+		if more and i > Results.MAX_SOURCES then
+			more.hidden[#more.hidden + 1] = line
+		else
+			lines[#lines + 1] = line
+		end
+	end
+	if more then
+		lines[#lines + 1] = more
 	end
 end
 
@@ -960,7 +976,7 @@ end
 local function fillRow(row, line, height)
 	row.line = line
 	local isResult = line.kind == "result"
-	row.Selected:SetShown(isResult and Results.lines[Results.selected or 0] == line)
+	row.Selected:SetShown(Results.lines[Results.selected or 0] == line) -- any row the keyboard reaches (#465)
 	if isResult and line == highlighted then -- lit by another addon, as a hover
 		row:LockHighlight()
 	else
@@ -1507,10 +1523,19 @@ function Results.FirstResult()
 end
 
 -- Keyboard (#56) ------------------------------------------------------------------
--- The box moves the selection; Results.selected is the index of a result line.
+-- The box moves the selection; Results.selected is the index of a line the
+-- keyboard reaches (#465): every row a click does something with.
 
--- The next result line after i (step 1) or before it (step -1), going round
--- the list; from 0, the first (or, step -1, the last).
+local REACHABLE = { result = true, continent = true, showmore = true, didyoumean = true }
+
+-- Whether the keyboard stops on a line: a result (also a group row), a
+-- continent of "Elsewhere", "Show N more" or "Did you mean…?"
+function Results.Reachable(line)
+	return line ~= nil and REACHABLE[line.kind] == true
+end
+
+-- The next reachable line after i (step 1) or before it (step -1), going
+-- round the list; from 0, the first (or, step -1, the last).
 local function nextResult(lines, i, step)
 	local n = #lines
 	for _ = 1, n do
@@ -1520,29 +1545,39 @@ local function nextResult(lines, i, step)
 		elseif i < 1 then
 			i = n
 		end
-		if lines[i].kind == "result" and not lines[i].group then
+		if Results.Reachable(lines[i]) then
 			return i
 		end
 	end
 end
 
--- Where each group starts: this zone and each zone elsewhere
+-- Where each group starts: this zone, each continent and each zone elsewhere
 local function groupStarts(lines)
 	local starts = {}
 	for i, line in ipairs(lines) do
-		-- a continent header starts a group only for the results right under it
-		local direct = line.kind == "continent" and lines[i + 1] and lines[i + 1].kind == "result"
-		if line.kind == "zone" or line.kind == "group" or direct then
+		if line.kind == "zone" or line.kind == "group" or line.kind == "continent" then
 			starts[#starts + 1] = i
 		end
 	end
 	return starts
 end
 
--- Selects line i: lit, scrolled into view, previewed (with its tooltip)
+-- Where Tab lands for a group that starts at line start: a folded continent
+-- itself (#465), else the first reachable line after the header
+local function groupTarget(lines, start)
+	local line = lines[start]
+	if line.kind == "continent" and line.hidden then
+		return start
+	end
+	local i = nextResult(lines, start, 1)
+	return i and i > start and i or nil
+end
+
+-- Selects line i: lit, scrolled into view, and a result previewed (with its
+-- tooltip)
 function Results.Select(i)
 	local line = Results.lines[i]
-	if not (line and line.kind == "result") then
+	if not Results.Reachable(line) then
 		return false
 	end
 	Results.selected = i
@@ -1562,6 +1597,10 @@ function Results.Select(i)
 		Results.scroll:SetVerticalScroll(offset)
 	end
 	Results.Render(offset)
+	if line.kind ~= "result" then -- a header or a link: nothing to preview
+		GameTooltip:Hide()
+		return true
+	end
 	ns.Preview.Show(line.result.item.entry)
 	for _, row in ipairs(rows) do
 		if row.line == line and row:IsShown() then
@@ -1595,21 +1634,26 @@ function Results.MoveGroup(back)
 	end
 	if back then
 		for k = #starts, 1, -1 do
-			local first = nextResult(lines, starts[k], 1)
+			local first = groupTarget(lines, starts[k])
 			if first and first < selected then
 				target = first
 				break
 			end
 		end
-		target = target or nextResult(lines, starts[#starts], 1)
+		for k = #starts, 1, -1 do
+			target = target or groupTarget(lines, starts[k])
+		end
 	else
 		for _, start in ipairs(starts) do
-			if start > selected then
-				target = nextResult(lines, start, 1)
+			local first = start >= selected and groupTarget(lines, start)
+			if first and first > selected then
+				target = first
 				break
 			end
 		end
-		target = target or nextResult(lines, starts[1], 1)
+		for _, start in ipairs(starts) do
+			target = target or groupTarget(lines, start)
+		end
 	end
 	return target ~= nil and Results.Select(target)
 end
@@ -1652,10 +1696,81 @@ end
 -- What Enter goes to: the selected result, or the first one
 function Results.Chosen()
 	local line = Results.lines[Results.selected or 0]
-	if line and line.kind == "result" then
+	if line and line.kind == "result" and not line.group then
 		return line.result
 	end
 	return Results.FirstResult()
+end
+
+-- Selects the line the list now has at, or that line itself (after folding
+-- or unfolding, which builds the list again)
+local function reselect(line, at)
+	for i, each in ipairs(Results.lines) do
+		if each == line then
+			at = i
+			break
+		end
+	end
+	if at and Results.Reachable(Results.lines[at]) then
+		Results.Select(at)
+	end
+end
+
+-- Enter on a selected row that isn't a place to go (#465): what a click on
+-- it does (fold or unfold a group or a continent, show more, search the
+-- suggestion). Returns true when it did something.
+function Results.Activate()
+	local at = Results.selected
+	local line = Results.IsShown() and Results.lines[at or 0]
+	if not line then
+		return false
+	end
+	if line.kind == "result" and line.group then
+		Results.ToggleGroup(line)
+	elseif line.kind == "continent" then
+		Results.ToggleContinent(line)
+	elseif line.kind == "showmore" then
+		Results.ShowMore(line)
+		reselect(nil, at) -- the first row it showed
+		return true
+	elseif line.kind == "didyoumean" then
+		Results.UseSuggestion(line.suggestion)
+		return true
+	else
+		return false
+	end
+	reselect(line)
+	return true
+end
+
+-- Right (unfold) or Left (fold) on the selected group row or continent;
+-- Left on a point of an unfolded group folds it and selects the group.
+-- Returns true when it did something.
+function Results.Fold(unfold)
+	local line = Results.IsShown() and Results.lines[Results.selected or 0]
+	if not line then
+		return false
+	end
+	if not unfold and line.groupLine then
+		line = line.groupLine
+	end
+	local folded
+	if line.kind == "result" and line.group then
+		folded = not Results.IsUnfolded(line.result)
+	elseif line.kind == "continent" then
+		folded = line.hidden ~= nil
+	else
+		return false
+	end
+	if folded == unfold then
+		if line.group then
+			Results.ToggleGroup(line)
+		else
+			Results.ToggleContinent(line)
+		end
+	end
+	reselect(line)
+	return true
 end
 
 -- Rows created so far (the pool: reused between searches and scrolling)
