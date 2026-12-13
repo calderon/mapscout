@@ -241,10 +241,43 @@ Measured on Daniel's Mac in Forever (2026-12-03, #86) with every provider on, Qu
 | Memory with every provider off | minimal | ~4 MB (1.2 MB of it was development harvest data) |
 | Memory with everything on | — | ~15–19 MB: QuestieDB's available quests ~4 MB and services/trainers ~3.5 MB, geography ~2.8 MB, GatherMate2 nodes ~2.5 MB. With QuestieDB's creatures (#301) ~56 MB (creatures ~26 MB, items ~11 MB); the index of words (#347) adds ~3 MB (creatures 1.3 MB, items 0.65 MB). On 2026-12-08, with books, learned records and QuestieDB's ranks and levels (#383): ~66 MB in all, creatures ~28.8 MB, items ~11.7 MB |
 
+### 2.0 baseline (#415)
+
+Measured on 2026-12-13, v1.9.0, Daniel's Mac in Forever, after a full game restart: every provider on, QuestieDB, GatherMate2 and Bridge loaded. Each 2.0 performance task records its before/after against these numbers.
+
+**Memory: ~110 MB** for MapScout (was ~93 MB on 2026-12-09, v1.6.0) plus ~4.1 MB for the data pack addon. With every provider off: ~9.6 MB, of which ~4 MB are the development harvest (`MapScoutDB.harvest`, not in players' files) and ~1 MB the contribution mode's records.
+
+| Provider | Memory | Entries | Index (with entries) |
+|---|---|---|---|
+| Items | ~51.6 MB, including the ~8.7 MB of QuestieDB creature tables shared with Creatures | ~10.4 MB | ~21 MB |
+| Creatures | ~28.9 MB | ~10.7 MB | ~17.4 MB |
+| Gathering | ~6.2 MB | ~1.4 MB | ~2 MB |
+| Geography | ~2.6 MB | ~0.7 MB | ~1.7 MB |
+| Trainers | ~2.4 MB | ~0.3 MB | ~0.7 MB |
+| QuestieDB quests | ~1.9 MB | ~1.4 MB | ~2.9 MB |
+| The rest (flights, dungeons, transport, spirit healers, meeting stones, quests, Bridge) | under 0.2 MB each | | |
+
+Items and Creatures are ~73 % of the total. Items holds ~20 MB outside its entries, index and the shared tables (the QuestieDB vendors and drops adapter). Readings are differences after turning a provider off, so they are rough: flights read 8.3 MB (with 0.1 MB of entries and index), very likely search caches freed by the first toggles, and services and books read below zero (turning them off rebuilt something else).
+
+Data pack, each category built alone: items ~2.1 MB, quests ~0.7 MB (only while a quest's details show), places ~0.4 MB, creatures ~0.4 MB, the rest under 0.03 MB each. Contribution mode: ~1 MB with the caps of `Contribute.MAX` full for quests (150, ~0.47 MB) and stock (100, ~0.33 MB); the caps keep it bounded, no pruning needed.
+
+**Stalls: 18 at login, 1 in 12 minutes of play.** The worst frame of MapScout since the game started was 191 ms, at login. Over 16 ms at login:
+
+| What | Worst |
+|---|---|
+| `SetEntries` of Creatures | 108 ms |
+| `SetEntries` of Items | 69 ms |
+| Turning every provider on (`PLAYER_LOGIN`; was ~26 ms in 1.0) | 53 ms |
+| Steps of the QuestieDB creatures build (`QuestieDBCreatures.lua`, 14 of them): one NPC with many spawns takes longer than the step's budget | 16–48 ms |
+| `SetEntries` of Gathering | 33 ms |
+
+In play: one step of warming the index (17.5 ms, map open). Quest log changes, kills and searches stayed under 16 ms; MapScout used ~0.05 ms per frame on average. The QuestieDB quests adapter took ~10.7 s in the background at login (2 s on 2026-12-03), within the frame budget.
+
+- **Stall budget (2.0, #415).** No frame of MapScout's over 16 ms in normal play: login, questing, opening the map, searching. `/ms debug perf` keeps every piece of work over `Perf.STALL_MS` (an event handler, a `SetEntries`, a search, a step of background work, with the file and line that spent it) in `session.stalls`, and in `session.peaks` when the profiler's worst frame of MapScout grew while measuring. The profiler's numbers count since the game started (not since `/reload`): a peak already there when measuring starts came before it. The 134 ms peak of the 2026-12-03 login measure was one of those.
 - **Shared frame budget.** Every job done in steps (the QuestieDB and GatherMate2 adapters, warming the index) asks `ns.FrameBudget()` how much of this frame is left and tells `ns.SpendFrameBudget(ms)` what it used: several builds at once never add up to a frozen frame.
 - **Entries without a copy.** MapScout's own providers push `SetEntries(list, { frozen = true })` (see Providers).
 - **Known costs left.** Turning every provider on at login takes ~26 ms in one frame, while the loading screen is still up. Validating a big list of entries (QuestieDB's 1,100 quests with their points) takes ~11 ms, once per change.
-- **How to measure** (development only, `Debug/Perf.lua`, not in the zip): `/ms debug bench <text>` times a search from scratch, the same checking every item, and the text typed letter by letter, with each step's time (`opts.timing`: pool, score…); it collects the garbage before each measure, or the collector catching up makes the same search take 7 or 16 ms. `/ms debug perf on <name>` … `off` records each event handler, each `SetEntries`, each search (text, ms, candidates, memory made) and, every few seconds, the profiler's numbers, apart for map closed and open; `/ms debug perf login` measures the next login; `/ms debug perf memory` turns the providers off one by one to see what each costs. Everything goes to `MapScoutDB.perf`, read from the SavedVariables file after `/reload`. Reading the addons' memory (`UpdateAddOnMemoryUsage`) takes over 50 ms and is charged to MapScout: never do it every few seconds.
+- **How to measure** (development only, `Debug/Perf.lua`, not in the zip): `/ms debug bench <text>` times a search from scratch, the same checking every item, and the text typed letter by letter, with each step's time (`opts.timing`: pool, score…); it collects the garbage before each measure, or the collector catching up makes the same search take 7 or 16 ms. `/ms debug perf on <name>` … `off` records each event handler, each `SetEntries`, each search (text, ms, candidates, memory made) and, every few seconds, the profiler's numbers, apart for map closed and open; `/ms debug perf login` measures the next login; `/ms debug perf memory` turns the providers off one by one to see what each costs (Creatures and Items last: they share QuestieDB's creature tables, measured apart as `sharedKB`), then, with all off, builds each data pack category alone (`packCategories`: the quests only exist while a quest's details show) and sizes the contribution mode's records kind by kind (`contribution`: count, not sent, KB, cap). Everything goes to `MapScoutDB.perf`, read from the SavedVariables file after `/reload`. Reading the addons' memory (`UpdateAddOnMemoryUsage`) takes over 50 ms and is charged to MapScout: never do it every few seconds.
 
 ## Persistence
 
