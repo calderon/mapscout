@@ -191,11 +191,18 @@ function Perf.Start(name, every)
 	if Handle then
 		originalSetEntries = Handle.SetEntries
 		Handle.SetEntries = function(self, list)
+			local kb = collectgarbage("count")
 			local start = debugprofilestop()
+			self.record.timing = nil
 			originalSetEntries(self, list)
 			local ms = debugprofilestop() - start
 			add(part("entries"), self.record.id, ms, type(list) == "table" and #list or 0)
-			stall("SetEntries " .. self.record.id, ms)
+			-- where the time went: checking, telling the listeners (index,
+			-- search bar...), and the Lua memory it left
+			local timing = self.record.timing
+			stall(("SetEntries %s (%d entries; check %s ms, listeners %s ms, %+.0f KB)"):format(self.record.id,
+				type(list) == "table" and #list or 0, timing and ("%.1f"):format(timing.check) or "?",
+				timing and ("%.1f"):format(timing.notify) or "?", collectgarbage("count") - kb), ms)
 		end
 		session.handle = Handle
 	end
@@ -527,6 +534,38 @@ function Perf.Memory()
 	nextOne()
 end
 
+-- How long checking a provider's entries takes here, again, on the entries
+-- it has now: the quick and the full check, each with the garbage collector
+-- running and stopped (to tell the check's own cost from the collector's)
+function Perf.Check(id)
+	local record = ns.Registry.Get(id)
+	if not (record and record.entries and #record.entries > 0) then
+		ns.Print(("perf: %s no tiene entradas"):format(tostring(id)))
+		return
+	end
+	local entries, out = record.entries, { id = id, n = #record.entries, date = date("%Y-%m-%d %H:%M") }
+	local function time(check)
+		local kb, start = collectgarbage("count"), debugprofilestop()
+		for i = 1, #entries do
+			check(record, entries[i])
+		end
+		return debugprofilestop() - start, collectgarbage("count") - kb
+	end
+	local quick = ns.Registry.QuickProblem
+	local full = function(r, e) return ns.Registry.EntryProblem(r, e) end
+	out.quick, out.quickKB = time(quick)
+	out.full, out.fullKB = time(full)
+	collectgarbage("stop")
+	out.quickNoGC, out.quickNoGCKB = time(quick)
+	out.fullNoGC, out.fullNoGCKB = time(full)
+	collectgarbage("restart")
+	MapScoutDB.perf = MapScoutDB.perf or {}
+	MapScoutDB.perf.check = MapScoutDB.perf.check or {}
+	MapScoutDB.perf.check[id] = out
+	ns.Print(("perf: %s, %d entradas. Rápida %.1f ms (sin recolector %.1f), completa %.1f ms (sin recolector %.1f)")
+		:format(id, out.n, out.quick, out.quickNoGC, out.full, out.fullNoGC))
+end
+
 -- The next login: from MapScout's ADDON_LOADED until 30 s after entering the
 -- world, sampled every second
 Perf.LOGIN_FOR = 30
@@ -559,11 +598,13 @@ ns.RegisterDebug("perf", function(args)
 		ns.Print("perf: se medirá la próxima entrada. Sal del juego y vuelve a entrar (o /reload).")
 	elseif action == "memory" then
 		Perf.Memory()
+	elseif action == "check" then
+		Perf.Check(rest)
 	elseif action == "clear" then
 		MapScoutDB.perf, MapScoutDB.perfLogin = nil, nil
 		MapScoutDB.probe = nil -- what old probes of the game left (development only)
 		ns.Print("perf: borradas las mediciones y los sondeos antiguos")
 	else
-		ns.Print("perf: /ms debug perf on <nombre> | off | login | memory | clear")
+		ns.Print("perf: /ms debug perf on <nombre> | off | login | memory | check <proveedor> | clear")
 	end
 end, "medir memoria y CPU (on <nombre> | off | login | memory | clear)")

@@ -685,6 +685,7 @@ ns.RegisterDebug("items", function()
 end, L.DEBUG_ITEMS)
 
 local aliases = ns.Words("ITEMS")
+ns.Registry.Trust("items") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("items", {
 	name = L.ITEMS_NAME,
 	description = L.ITEMS_DESCRIPTION,

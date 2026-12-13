@@ -642,6 +642,7 @@ for _, word in ipairs(ns.Words("QUESTS")) do
 end
 aliases[#aliases + 1] = "quest"
 
+ns.Registry.Trust("questiedb") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("questiedb", {
 	name = L.AVAILABLE_NAME,
 	description = L.AVAILABLE_DESCRIPTION,

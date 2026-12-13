@@ -421,6 +421,7 @@ local function category(kind, name)
 end
 
 local aliases = ns.Words("GATHERING")
+ns.Registry.Trust("gathering") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("gathering", {
 	name = L.GATHERING_NAME,
 	description = description .. "\n\n" .. L.GATHERING_HELP_IMPORT, -- until some nodes are found

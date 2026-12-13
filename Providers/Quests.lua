@@ -144,6 +144,7 @@ local function followMap()
 	end)
 end
 
+ns.Registry.Trust("quests") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("quests", {
 	name = L.QUESTS_NAME,
 	description = L.QUESTS_DESCRIPTION,
