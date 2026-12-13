@@ -93,6 +93,7 @@ Options/Panel.lua
 Options/Contribute.lua
 Options/Categories.lua
 Options/History.lua
+Options/Map.lua
 
 #@do-not-package@
 Debug/Sample.lua

@@ -601,6 +601,12 @@ ns.Map.Listen(function(what)
 	if what == "attached" then
 		SidePanel.Create()
 	elseif what == "shown" then
+		-- the map opens on our tab (#484), unless the player wants the quest
+		-- log first; without the cursor in the box, so M still closes the map
+		local options = ns.db and ns.db.options
+		if options and options.openOnSearch ~= false then
+			selected = true
+		end
 		if ns.Results and ns.Results.CanWatchClicks() then
 			ns.RegisterEvent("GLOBAL_MOUSE_DOWN", "SidePanel", clicked)
 		end
