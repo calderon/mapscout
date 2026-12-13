@@ -131,7 +131,8 @@ Registry.RouteProblem = routeProblem
 
 -- What is wrong with spots, or nil: the points where something may be (a
 -- mining vein, an herb), any of them, as a list of { mapID, points = { x1,
--- y1, x2, y2... } } (0-1), at least one point each
+-- y1, x2, y2... } } (0-1), at least one point each, or of the same as a
+-- string (ns.Area, #418: a seventh of the memory)
 -- (areas: the same shape, each an outline or a single point)
 local function spotsProblem(spots, field)
 	field = field or "spots"
@@ -139,7 +140,15 @@ local function spotsProblem(spots, field)
 		return field .. " must be a list of points on maps"
 	end
 	for i, list in ipairs(spots) do
+		if type(list) == "string" then
+			if #list < 6 or (#list - 2) % 4 ~= 0 or not ns.AreaMap(list) or ns.AreaMap(list) == 0 then
+				return ("%s[%d]: not a place made by MapScoutAPI:Area"):format(field, i)
+			end
+		end
 		local mapID, points = type(list) == "table" and list.mapID, type(list) == "table" and list.points
+		if type(list) == "string" then
+			mapID, points = ns.AreaMap(list), { 0, 0 } -- its points are 0-1 by how it is made
+		end
 		if type(mapID) ~= "number" or type(points) ~= "table" or #points < 2 or #points % 2 ~= 0 then
 			return ("%s[%d] needs a mapID and at least one point (x1, y1, x2, y2...)"):format(field, i)
 		end

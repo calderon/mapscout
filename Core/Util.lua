@@ -196,7 +196,7 @@ end
 function ns.ZonesOf(list)
 	local zones, seen = {}, {}
 	for _, each in ipairs(list or {}) do
-		local place = ns.MapPlace(each.mapID)
+		local place = ns.MapPlace(ns.AreaMap(each))
 		local zone = place and place.name
 		if zone and not seen[zone] then
 			seen[zone] = true
@@ -564,6 +564,83 @@ function ns.Yards(mapA, xa, ya, mapB, xb, yb)
 	return math.sqrt(dx * dx + dy * dy)
 end
 
+-- Areas (#418) -------------------------------------------------------------------
+-- A place of a result's areas or spots ({ mapID, points = { x1, y1, ... } },
+-- 0-1) can also be a string: its map in 2 bytes, then each coordinate in 2
+-- (x * 65535: ~5 cm on the biggest map). Thousands of creature outlines and
+-- drop places take a seventh of the memory so (14,531 areas: 7.9 -> 1.1 MB).
+-- Everything that reads a place goes through these, which take both forms;
+-- a table may carry more (icon), a string only its map and points.
+local char, byte, floor = string.char, string.byte, math.floor
+
+local function q16(value)
+	value = floor((value < 0 and 0 or value > 1 and 1 or value) * 65535 + 0.5)
+	return floor(value / 256), value % 256
+end
+
+-- A place as a string, from its map and its points (x1, y1, x2, y2, ...)
+function ns.Area(mapID, points)
+	local parts, bytes = {}, { floor(mapID / 256) % 256, mapID % 256 }
+	for i = 1, #points do
+		bytes[#bytes + 1], bytes[#bytes + 2] = q16(points[i])
+		if #bytes >= 4000 then -- string.char takes a limited number of values
+			parts[#parts + 1] = char(unpack(bytes))
+			bytes = {}
+		end
+	end
+	parts[#parts + 1] = char(unpack(bytes))
+	return table.concat(parts)
+end
+
+function ns.AreaMap(area)
+	if type(area) == "string" then
+		local hi, lo = byte(area, 1, 2)
+		return hi and hi * 256 + lo or nil
+	end
+	return type(area) == "table" and area.mapID or nil
+end
+
+-- How many points
+function ns.AreaSize(area)
+	if type(area) == "string" then
+		return floor((#area - 2) / 4)
+	end
+	return type(area) == "table" and type(area.points) == "table" and floor(#area.points / 2) or 0
+end
+
+-- The i-th point: x, y
+function ns.AreaPoint(area, i)
+	if type(area) == "string" then
+		local at = 3 + (i - 1) * 4
+		local a, b, c, d = byte(area, at, at + 3)
+		if not d then
+			return nil
+		end
+		return (a * 256 + b) / 65535, (c * 256 + d) / 65535
+	end
+	local points = area.points
+	return points[i * 2 - 1], points[i * 2]
+end
+
+-- Every point, as a list (x1, y1, ...): a table's own, a string's made now
+function ns.AreaPoints(area)
+	if type(area) ~= "string" then
+		return type(area) == "table" and area.points or {}
+	end
+	local points = {}
+	for at = 3, #area - 3, 4 do
+		local a, b, c, d = byte(area, at, at + 3)
+		points[#points + 1] = (a * 256 + b) / 65535
+		points[#points + 1] = (c * 256 + d) / 65535
+	end
+	return points
+end
+
+-- What a table place carries besides its points (a vendor's coin)
+function ns.AreaIcon(area)
+	return type(area) == "table" and area.icon or nil
+end
+
 -- A result's named points (points = { { name, mapID, x, y }, ... }: the stops
 -- of a route) as a list of spots, one per map in the order they first come, so
 -- that what draws and measures spots works with them too. nil without points.
@@ -601,16 +678,29 @@ function ns.NearestSpot(spots, mapID, x, y)
 	local px, py = from[1] + x * from[3] + y * from[5], from[2] + x * from[4] + y * from[6]
 	local bestMap, bestX, bestY, best
 	for _, list in ipairs(spots or {}) do
-		local map = list.mapID and mapInWorld(list.mapID)
+		local listMap = ns.AreaMap(list)
+		local map = listMap and mapInWorld(listMap)
 		if map and map.continent == from.continent then
 			local ox, oy, ax, ay, bx, by = map[1] - px, map[2] - py, map[3], map[4], map[5], map[6]
-			local points = list.points or {}
-			for i = 1, #points - 1, 2 do
-				local u, v = points[i], points[i + 1]
-				local dx, dy = ox + u * ax + v * bx, oy + u * ay + v * by
-				local squared = dx * dx + dy * dy
-				if not best or squared < best then
-					bestMap, bestX, bestY, best = list.mapID, u, v, squared
+			if type(list) == "string" then -- read in place (#418): no list of points made
+				for at = 3, #list - 3, 4 do
+					local a, b, c, d = byte(list, at, at + 3)
+					local u, v = (a * 256 + b) / 65535, (c * 256 + d) / 65535
+					local dx, dy = ox + u * ax + v * bx, oy + u * ay + v * by
+					local squared = dx * dx + dy * dy
+					if not best or squared < best then
+						bestMap, bestX, bestY, best = listMap, u, v, squared
+					end
+				end
+			else
+				local points = list.points or {}
+				for i = 1, #points - 1, 2 do
+					local u, v = points[i], points[i + 1]
+					local dx, dy = ox + u * ax + v * bx, oy + u * ay + v * by
+					local squared = dx * dx + dy * dy
+					if not best or squared < best then
+						bestMap, bestX, bestY, best = listMap, u, v, squared
+					end
 				end
 			end
 		end

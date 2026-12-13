@@ -90,7 +90,7 @@ function Gathering.Entry(id, kind, mapID, name, points, english, icon)
 		mapID = mapID,
 		x = x,
 		y = y,
-		spots = { { mapID = mapID, points = points } },
+		spots = { ns.Area(mapID, points) }, -- a string (#418)
 	}
 end
 
@@ -343,9 +343,9 @@ local function nodeSource(nodes, key)
 	local list, areas, origin = nodes.byName[key], {}, nil
 	for _, entry in ipairs(list) do
 		for _, spot in ipairs(entry.spots or {}) do
-			local points = spot.points or {}
-			for i = 1, #points - 1, 2 do
-				areas[#areas + 1] = { mapID = spot.mapID, points = { points[i], points[i + 1] } }
+			local spotMap = ns.AreaMap(spot)
+			for i = 1, ns.AreaSize(spot) do
+				areas[#areas + 1] = ns.Area(spotMap, { ns.AreaPoint(spot, i) })
 			end
 		end
 		origin = ns.JoinOrigins(origin, entry.origin)
@@ -359,9 +359,9 @@ local function nodeSource(nodes, key)
 		kind = "node",
 		category = first.category,
 		areas = areas,
-		mapID = areas[1].mapID,
-		x = areas[1].points[1],
-		y = areas[1].points[2],
+		mapID = ns.AreaMap(areas[1]),
+		x = (ns.AreaPoint(areas[1], 1)),
+		y = select(2, ns.AreaPoint(areas[1], 1)),
 		origin = origin,
 	} or false
 	nodes.sources[key] = source

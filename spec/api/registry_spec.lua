@@ -145,6 +145,23 @@ describe("API/Registry.lua", function()
 			assert.are.equal(1, #ReportedErrors) -- only once per provider
 		end)
 
+		it("takes compact places (MapScoutAPI:Area) and tables in areas and spots, and tells a bad one (#418)", function()
+			load()
+			LoadAddonFile("API/Utilities.lua", ns)
+			login()
+			local provider = MapScoutAPI:RegisterProvider("p", { name = "P" })
+			provider:SetEntries({
+				entry(1, { areas = { MapScoutAPI:Area(1429, { 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 }) } }),
+				entry(2, { spots = { { mapID = 1429, points = { 0.1, 0.2 } }, MapScoutAPI:Area(1429, { 0.5, 0.5 }) } }),
+				entry(3, { areas = { "oops" } }),
+			})
+			assert.are.equal(2, #Registry.Get("p").entries)
+			assert.matches("areas[1]: not a place made by MapScoutAPI:Area", ReportedErrors[1], 1, true)
+			assert.is_nil(MapScoutAPI:Area(1429, { 0.1 })) -- odd
+			assert.is_nil(MapScoutAPI:Area(0, { 0.1, 0.2 })) -- no map
+			assert.is_nil(MapScoutAPI:Area(1429, { "a", 0.2 }))
+		end)
+
 		it("checks the roams flag and the route of an entry", function()
 			load()
 			login()

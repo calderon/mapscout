@@ -96,7 +96,7 @@ function Vendors.DropObject(objectID)
 	local places = {}
 	for _, spawns in ipairs(name and Adapter.AllSpawns(DB.Object.spawns(objectID)) or {}) do
 		for i = 1, #spawns.points - 1, 2 do -- each spawn a dot, not one outline through all of them
-			places[#places + 1] = { mapID = spawns.mapID, points = { spawns.points[i], spawns.points[i + 1] } }
+			places[#places + 1] = ns.Area(spawns.mapID, { spawns.points[i], spawns.points[i + 1] }) -- a string (#418)
 		end
 	end
 	if #places == 0 then

@@ -733,6 +733,107 @@ function Perf.Creatures()
 	step()
 end
 
+-- Formats for areas (#418): every area of today's results (creatures, items
+-- and their sources worked out so far, gathering, QuestieDB's shared creature
+-- shapes), each kept once, built again in each format; the game's own memory
+-- count says what each one costs. Saved in MapScoutDB.perf.areas.
+local function allAreas()
+	local found, list, points = {}, {}, 0
+	local function keep(areas)
+		for _, area in ipairs(type(areas) == "table" and areas or {}) do
+			if type(area) == "table" and type(area.points) == "table" and not found[area] then
+				found[area] = true
+				list[#list + 1] = area
+				points = points + #area.points / 2
+			end
+		end
+	end
+	for _, id in ipairs({ "creatures", "items", "gathering" }) do
+		local record = ns.Registry.Get(id)
+		for _, entry in ipairs(record and record.entries or {}) do
+			keep(entry.areas)
+			keep(entry.spots)
+			for _, source in ipairs(type(entry.sources) == "table" and entry.sources or {}) do
+				keep(source.areas)
+			end
+		end
+	end
+	local QC = ns.QuestieCreatures
+	for _, creature in pairs(QC and QC.Shared and QC.Shared() or {}) do
+		if creature then
+			keep(creature.shaped)
+		end
+	end
+	return list, points
+end
+
+local function q16(value)
+	return math.floor(math.max(0, math.min(1, value)) * 65535 + 0.5)
+end
+
+Perf.AREA_FORMATS = {
+	-- today: { mapID, points = { x1, y1, ... } }
+	{ "today", function(area)
+		local points = {}
+		for i, value in ipairs(area.points) do
+			points[i] = value
+		end
+		return { mapID = area.mapID, points = points }
+	end },
+	-- one table: { mapID, x1, y1, ... }
+	{ "one table", function(area)
+		local flat = { area.mapID }
+		for i, value in ipairs(area.points) do
+			flat[i + 1] = value
+		end
+		return flat
+	end },
+	-- packed: { mapID, x1 * 65536 + y1, ... } (16 bits each)
+	{ "packed", function(area)
+		local flat, p = { area.mapID }, area.points
+		for i = 1, #p - 1, 2 do
+			flat[#flat + 1] = q16(p[i]) * 65536 + q16(p[i + 1])
+		end
+		return flat
+	end },
+	-- a string: mapID and each coordinate in 2 bytes
+	{ "string", function(area)
+		local bytes, p = { math.floor(area.mapID / 256), area.mapID % 256 }, area.points
+		for i = 1, #p do
+			local v = q16(p[i])
+			bytes[#bytes + 1] = math.floor(v / 256)
+			bytes[#bytes + 1] = v % 256
+		end
+		local parts = {}
+		for i = 1, #bytes, 4000 do -- string.char takes a limited number of arguments
+			parts[#parts + 1] = string.char(unpack(bytes, i, math.min(i + 3999, #bytes)))
+		end
+		return table.concat(parts)
+	end },
+}
+
+function Perf.Areas()
+	local list, points = allAreas()
+	local out = { date = date("%Y-%m-%d %H:%M"), areas = #list, points = points, formats = {} }
+	for _, format in ipairs(Perf.AREA_FORMATS) do
+		collectgarbage("collect")
+		local before = collectgarbage("count")
+		local built = {}
+		for i, area in ipairs(list) do
+			built[i] = format[2](area)
+		end
+		collectgarbage("collect")
+		-- (built is still held here, so all of it is counted)
+		out.formats[#out.formats + 1] = { name = format[1], kb = collectgarbage("count") - before, n = #built }
+	end
+	MapScoutDB.perf = MapScoutDB.perf or {}
+	MapScoutDB.perf.areas = out
+	ns.Print(("perf: %d áreas, %d puntos:"):format(out.areas, out.points))
+	for _, format in ipairs(out.formats) do
+		DEFAULT_CHAT_FRAME:AddMessage(("  %s: %.0f KB"):format(format.name, format.kb))
+	end
+end
+
 -- The next login: from MapScout's ADDON_LOADED until 30 s after entering the
 -- world, sampled every second
 Perf.LOGIN_FOR = 30
@@ -769,11 +870,13 @@ ns.RegisterDebug("perf", function(args)
 		Perf.Check(rest)
 	elseif action == "creatures" then
 		Perf.Creatures()
+	elseif action == "areas" then
+		Perf.Areas()
 	elseif action == "clear" then
 		MapScoutDB.perf, MapScoutDB.perfLogin = nil, nil
 		MapScoutDB.probe = nil -- what old probes of the game left (development only)
 		ns.Print("perf: borradas las mediciones y los sondeos antiguos")
 	else
-		ns.Print("perf: /ms debug perf on <nombre> | off | login | memory | check <proveedor> | creatures | clear")
+		ns.Print("perf: /ms debug perf on <nombre> | off | login | memory | check <proveedor> | creatures | areas | clear")
 	end
 end, "medir memoria y CPU (on <nombre> | off | login | memory | clear)")

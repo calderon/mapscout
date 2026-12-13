@@ -70,21 +70,23 @@ end
 Creatures.Name = ns.LocalName
 
 -- The middle of an outline's points (it is convex: the middle is inside)
-local function middle(points)
-	local sx, sy, n = 0, 0, #points / 2
-	for i = 1, #points - 1, 2 do
-		sx, sy = sx + points[i], sy + points[i + 1]
+local function middle(place)
+	local sx, sy, n = 0, 0, ns.AreaSize(place)
+	for i = 1, n do
+		local x, y = ns.AreaPoint(place, i)
+		sx, sy = sx + x, sy + y
 	end
 	return sx / n, sy / n
 end
 
--- A pack row { uiMapID, x1, y1, ... } (0-10000) as an area of the result
+-- A pack row { uiMapID, x1, y1, ... } (0-10000) as an area of the result (a
+-- string: #418)
 local function area(row)
 	local points = {}
 	for i = 2, #row do
 		points[i - 1] = row[i] / 10000
 	end
-	return { mapID = row[1], points = points }
+	return ns.Area(row[1], points)
 end
 
 -- One result for a creature of the pack. wanted: a quest of the log asks to
@@ -118,7 +120,7 @@ function Creatures.Entry(npc, creature, locale, wanted)
 	end
 	table.sort(words)
 	for _, each in ipairs(areas) do
-		local place = ns.MapPlace(each.mapID)
+		local place = ns.MapPlace(ns.AreaMap(each))
 		local zone = place and place.name
 		if zone and not seen[zone] then
 			seen[zone] = true
@@ -126,7 +128,7 @@ function Creatures.Entry(npc, creature, locale, wanted)
 			words[#words + 1] = zone:lower() -- "jabali elwynn"
 		end
 	end
-	local x, y = middle(areas[1].points)
+	local x, y = middle(areas[1])
 	local rank = Creatures.RANKS[creature.rank]
 	-- what it is before where (#406): "Rare elite · Level 7–10 · Elwynn Forest"
 	local prefix = Creatures.Prefix(rank and L[rank.text], creature.levels)
@@ -144,7 +146,7 @@ function Creatures.Entry(npc, creature, locale, wanted)
 		keywords = words,
 		icon = Creatures.ICON,
 		weight = wanted and Creatures.QUEST_WEIGHT or Creatures.WEIGHT,
-		mapID = areas[1].mapID,
+		mapID = ns.AreaMap(areas[1]),
 		x = x,
 		y = y,
 		areas = areas,
@@ -239,7 +241,7 @@ end
 local function areasOff(areas, maps)
 	local list = {}
 	for _, each in ipairs(areas or {}) do
-		if not maps[each.mapID] then
+		if not maps[ns.AreaMap(each)] then
 			list[#list + 1] = each
 		end
 	end

@@ -54,7 +54,7 @@ local function zoneLines(entry)
 	end
 	for _, list in ipairs({ entry.areas or false, entry.spots or false }) do
 		for _, each in ipairs(list or {}) do
-			add(each.mapID)
+			add(ns.AreaMap(each))
 		end
 	end
 	if #maps == 0 then

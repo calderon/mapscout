@@ -346,7 +346,7 @@ Engine.SOURCE_NAME_WORD = 3 -- the words that name the item: one at least this l
 local function sourceHas(source, words)
 	local text = " " .. ns.Normalize(source.name or "")
 	for _, place in ipairs(ns.SourcePlaces(source)) do
-		local where = ns.MapPlace(place.mapID)
+		local where = ns.MapPlace(ns.AreaMap(place))
 		if where then
 			text = text .. " " .. ns.Normalize(where.zoneName or "")
 		end
@@ -713,7 +713,8 @@ function Engine.Search(query, opts)
 			return otherTop
 		end
 		for _, list in ipairs(ns.PlacesOf(entry) or {}) do
-			if list.mapID and isInside(list.mapID) then
+			local listMap = ns.AreaMap(list)
+			if listMap and isInside(listMap) then
 				return zoneTop
 			end
 		end

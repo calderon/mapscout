@@ -137,7 +137,8 @@ function Waypoint.MapFor(entry, openMapID)
 	end
 	if openMapID then
 		for _, spot in ipairs(spots) do
-			if spot.mapID and ns.IsMapInside(spot.mapID, openMapID) then
+			local spotMap = ns.AreaMap(spot)
+			if spotMap and ns.IsMapInside(spotMap, openMapID) then
 				return openMapID
 			end
 		end

@@ -119,9 +119,10 @@ describe("Providers/Creatures.lua", function()
 		assert.are.same({
 			{ mapID = 1426, points = { 0.4, 0.4, 0.6, 0.4, 0.6, 0.6, 0.4, 0.6 } },
 			{ mapID = 1455, points = { 0.1, 0.2 } },
-		}, miner.areas)
+		}, AsPlaces(miner.areas))
 		-- its own point: the middle of its first area
-		assert.are.same({ 1426, 0.5, 0.5 }, { miner.mapID, miner.x, miner.y })
+		assert.are.equal(1426, miner.mapID)
+		assert.is_true(math.abs(miner.x - 0.5) < 1e-4 and math.abs(miner.y - 0.5) < 1e-4)
 		assert.are.same({}, ReportedErrors)
 	end)
 

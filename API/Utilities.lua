@@ -116,6 +116,23 @@ function Utilities.Open(text)
 	return true
 end
 
+-- A place of a result's areas or spots, compact (#418): mapID and its points
+-- { x1, y1, x2, y2, ... } (0-1) as one string, a seventh of the memory of
+-- { mapID = ..., points = { ... } }, which is still accepted. nil for a bad call.
+function Utilities.Area(mapID, points)
+	if type(mapID) ~= "number" or mapID < 1 or mapID > 65535 or type(points) ~= "table" or #points < 2
+		or #points % 2 ~= 0 then
+		return nil
+	end
+	for _, value in ipairs(points) do
+		if type(value) ~= "number" then
+			return nil
+		end
+	end
+	return ns.Area(mapID, points)
+end
+
+API.Define("Area", Utilities.Area)
 API.Define("Search", Utilities.Search)
 API.Define("ShowResult", Utilities.ShowResult)
 API.Define("Open", Utilities.Open)
