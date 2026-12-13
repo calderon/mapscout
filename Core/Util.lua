@@ -345,15 +345,17 @@ end
 -- The list without an entry that has the same name and category as an
 -- earlier one within near (0-1 map units) on the same map; the first keep
 -- entries are never dropped (a provider's own)
+-- (#492: each entry is compared only with those kept of the same map,
+-- category and name, not with every one kept)
 function ns.DropNear(list, near, keep)
 	local limit = (near or 0) * (near or 0)
-	local out = {}
+	local out, same = {}, {}
 	for i, entry in ipairs(list) do
+		local key = tostring(entry.mapID) .. "\0" .. tostring(entry.category) .. "\0" .. tostring(entry.name)
 		local taken = false
-		if i > (keep or 0) then
-			for _, other in ipairs(out) do
-				if other.mapID == entry.mapID and other.category == entry.category and other.name == entry.name
-					and other.x and entry.x then
+		if i > (keep or 0) and entry.x then
+			for _, other in ipairs(same[key] or {}) do
+				if other.x then
 					local dx, dy = other.x - entry.x, other.y - entry.y
 					if dx * dx + dy * dy <= limit then
 						taken = true
@@ -364,6 +366,8 @@ function ns.DropNear(list, near, keep)
 		end
 		if not taken then
 			out[#out + 1] = entry
+			same[key] = same[key] or {}
+			table.insert(same[key], entry)
 		end
 	end
 	return out

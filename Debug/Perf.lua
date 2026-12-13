@@ -29,6 +29,13 @@ Perf.SAMPLE_EVERY = 5 -- seconds
 -- piece of work over it (an event handler, a SetEntries, a search, a step of
 -- background work) is kept in session.stalls with when and what it was.
 Perf.STALL_MS = 16
+-- Functions timed apart while measuring (module in ns, or "ns" itself)
+Perf.PIECES = {
+	{ "ns", "JoinSources" }, { "ns", "DropNear" }, { "ns", "ExpandByNPC" },
+	{ "Creatures", "Joined" }, { "Creatures", "Order" }, { "Creatures", "Wanted" }, { "Creatures", "Entries" },
+	{ "Items", "Wanted" }, { "Items", "Job" }, { "Items", "PackVendors" }, { "Items", "Entries" },
+	{ "Services", "Expand" }, { "Trainers", "Expand" },
+}
 Perf.MAX_STALLS = 100
 
 local session, ticker, originalSetEntries
@@ -223,6 +230,24 @@ function Perf.Start(name, every)
 			end
 		end
 	end
+	-- The pieces a provider's SetExtra does (#492), timed apart
+	session.pieces = {}
+	for _, piece in ipairs(Perf.PIECES) do
+		local module = piece[1] == "ns" and ns or ns[piece[1]]
+		local original = type(module) == "table" and rawget(module, piece[2])
+		if type(original) == "function" then
+			local label = piece[1] .. "." .. piece[2]
+			session.pieces[#session.pieces + 1] = { module, piece[2], original }
+			module[piece[2]] = function(...)
+				local start = debugprofilestop()
+				local a, b, c = original(...)
+				local ms = debugprofilestop() - start
+				add(part("events"), label, ms)
+				stall(label, ms)
+				return a, b, c
+			end
+		end
+	end
 	local search = ns.Engine.Search
 	session.search = search
 	ns.Engine.Search = function(query, opts)
@@ -289,6 +314,10 @@ function Perf.Stop()
 	for module, original in pairs(session.extras or {}) do
 		module.SetExtra = original
 	end
+	for _, piece in ipairs(session.pieces or {}) do
+		piece[1][piece[2]] = piece[3]
+	end
+	session.pieces = nil
 	session.extras = nil
 	if session.search then
 		ns.Engine.Search = session.search

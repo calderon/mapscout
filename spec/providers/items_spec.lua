@@ -310,6 +310,23 @@ describe("Providers/Items.lua", function()
 			assert.are.equal(2589, search("@objeto lino dun morogh")[1].id) -- where it drops still is
 		end)
 
+		it("with thousands, are built over several frames, all of them (#492)", function()
+			start()
+			local before = #entries()
+			ns.Items.SYNC_LIMIT = 5
+			local many = {}
+			for itemID = 9001, 9030 do
+				many[itemID] = { names = { esES = "Cosa " .. itemID }, sources = { vendor(itemID, 66, "Tharynn", 1426) } }
+			end
+			ns.Items.SetExtra("test", many)
+			assert.are.equal(before, #entries()) -- nothing yet in this frame
+			while PendingTimers() > 0 do
+				RunTimers()
+			end
+			assert.are.equal(before + 30, #entries())
+			assert.are.equal("Cosa 9001", entry(9001).name)
+		end)
+
 		it("make a result of an item only they know, found by its names", function()
 			start()
 			ns.Items.SetExtra("test", {

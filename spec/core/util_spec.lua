@@ -185,6 +185,52 @@ describe("Core/Util.lua", function()
 		end)
 	end)
 
+	describe("DropNear (#492)", function()
+		-- 1.x's way: every entry against every one kept
+		local function reference(list, near, keep)
+			local limit, out = (near or 0) * (near or 0), {}
+			for i, entry in ipairs(list) do
+				local taken = false
+				if i > (keep or 0) then
+					for _, other in ipairs(out) do
+						if other.mapID == entry.mapID and other.category == entry.category and other.name == entry.name
+							and other.x and entry.x then
+							local dx, dy = other.x - entry.x, other.y - entry.y
+							if dx * dx + dy * dy <= limit then
+								taken = true
+								break
+							end
+						end
+					end
+				end
+				if not taken then
+					out[#out + 1] = entry
+				end
+			end
+			return out
+		end
+
+		it("drops the same entries as comparing with every one kept", function()
+			local state = 11
+			local function random(n) -- the same numbers on every run
+				state = (state * 1103515245 + 12345) % 2147483648
+				return state % n
+			end
+			for _, near in ipairs({ 0, 0.01, 0.05 }) do
+				local list = {}
+				for i = 1, 400 do
+					list[i] = { id = i, mapID = 1453 + random(3), category = ({ "bank", "inn", nil })[random(3) + 1],
+						name = "Name " .. random(6), x = random(1000) / 1000, y = random(1000) / 1000 }
+					if random(10) == 0 then
+						list[i].x, list[i].y = nil, nil -- no place: never dropped nor dropping
+					end
+				end
+				assert.are.same(reference(list, near, 30), ns.DropNear(list, near, 30))
+				assert.are.same(reference(list, near), ns.DropNear(list, near))
+			end
+		end)
+	end)
+
 	describe("frame budget", function()
 		local now
 		before_each(function()
