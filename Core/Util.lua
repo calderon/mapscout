@@ -664,6 +664,9 @@ ns.PLACES_KEPT = 3000 -- most items whose sources are kept between searches (mem
 
 function ns.ClearPlaces()
 	sourcesCache, placesCache, ownersCache, kept = {}, {}, {}, 0
+	if ns.ClearSourceYards then
+		ns.ClearSourceYards()
+	end
 end
 
 -- At the start of a search: what was worked out is kept while the index is
@@ -781,6 +784,11 @@ end
 -- Yards from a point to each source's places, kept for one point (#496: an
 -- item's sources are shared by many items, the creature that drops them)
 local sourceYards = { yards = {} }
+
+-- Lets go of the yards kept (they hold the sources: #489)
+function ns.ClearSourceYards()
+	sourceYards = { yards = {} }
+end
 
 local function nearestSource(source, mapID, x, y)
 	local known = sourceYards

@@ -415,6 +415,21 @@ describe("Search engine", function()
 			ChatLog[#ChatLog])
 	end)
 
+	it("lets go of the sources kept between searches when a provider changes (#489)", function()
+		local loads = 0
+		local item = entry("i", "Lino", { loadSources = function()
+			loads = loads + 1
+			return { { name = "Lobo", mapID = 1455, x = 0.5, y = 0.5 } }
+		end })
+		local p = provider("p", { item })
+		ns.SourcesOf(item)
+		ns.SourcesOf(item)
+		assert.are.equal(1, loads) -- kept
+		p:SetEntries({ item }) -- the provider changed: nothing old is held
+		ns.SourcesOf(item)
+		assert.are.equal(2, loads)
+	end)
+
 	describe("searching only what is built (#490)", function()
 		local function big(n)
 			local list = {}
