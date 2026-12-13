@@ -173,6 +173,7 @@ end
 -- the log's quests { [questID] = true }; objectives: Recorder.KillObjectives()
 function Creatures.Wanted(data, questIDs, objectives)
 	local wanted = {}
+	local killed = ns.Recorder.KilledNames(objectives)
 	for npc, creature in pairs(data and data.creatures or {}) do
 		for _, questID in ipairs(creature.quests or {}) do
 			if questIDs[questID] then
@@ -182,7 +183,7 @@ function Creatures.Wanted(data, questIDs, objectives)
 		end
 		if not wanted[npc] and #objectives > 0 then
 			for _, name in pairs(creature.names or {}) do
-				if ns.Recorder.QuestsKilling(objectives, name) then
+				if killed[name] then
 					wanted[npc] = true
 					break
 				end
