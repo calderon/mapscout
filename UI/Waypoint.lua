@@ -118,9 +118,11 @@ function Waypoint.GoBack(choice)
 end
 
 -- The map to open for a result. One at many places (spots, areas: an item's
--- vendors, a creature) stays on the open map when some of them are on it,
--- else opens the map of the one nearest to the player (its first place when
--- that can't be known), never just the first of the list.
+-- vendors, a creature) stays on the open map when some of them are on it (on
+-- that map or one inside it: a city in its zone, a zone in its continent;
+-- not a neighbour whose rectangle overlaps it at the edge, #479), else opens
+-- the map of the one nearest to the player (its first place when that can't
+-- be known), never just the first of the list.
 function Waypoint.MapFor(entry, openMapID)
 	-- an item in one zone (#384: "Linen · Elsewhere › Ironforge"): that zone's
 	-- map, unless it is open or inside the open map's zone
@@ -133,8 +135,12 @@ function Waypoint.MapFor(entry, openMapID)
 	if not spots then
 		return entry.mapID
 	end
-	if openMapID and #ns.Preview.SpotPositions(spots, openMapID) > 0 then
-		return openMapID
+	if openMapID then
+		for _, spot in ipairs(spots) do
+			if spot.mapID and ns.IsMapInside(spot.mapID, openMapID) then
+				return openMapID
+			end
+		end
 	end
 	return Waypoint.SpotFor(entry).mapID
 end
