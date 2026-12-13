@@ -607,12 +607,21 @@ function Results.WithoutJoinedNodes(results, query)
 	return kept
 end
 
+-- What tells one search from another for what stays unfolded: the text as
+-- typed, lowercase, spaces trimmed and joined
+function Results.FoldText(query)
+	local raw = query and (query.raw or query.text) or ""
+	return strtrim((raw:lower():gsub("%s+", " ")))
+end
+
 -- Turns the engine's results into the lines of the list.
 function Results.Build(results, query, stats)
 	local lines = {}
 	results = Results.WithoutJoinedNodes(results, query)
-	-- A new search: every result with many points starts folded again
-	local text = query and query.text or ""
+	-- A new search: every result with many points starts folded again. The
+	-- text as typed, @ words included (#476: @enemigo and @hierba have no
+	-- other text, and were taken for the same search)
+	local text = Results.FoldText(query)
 	if text ~= Results.foldText then
 		Results.unfolded, Results.foldText = {}, text
 	end
