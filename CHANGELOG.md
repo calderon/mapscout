@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.9.0](https://github.com/calderon/mapscout/compare/v1.8.0...v1.9.0) (2026-12-13)
+
+
+### Features
+
+* find more creatures and items ([fc32c9c](https://github.com/calderon/mapscout/commit/fc32c9cbaa6ddb214c30d395b7c2cf3506ca7404)), closes [#462](https://github.com/calderon/mapscout/issues/462)
+* invite to share unsent data from the start page ([037c527](https://github.com/calderon/mapscout/commit/037c527429def81a9fea146f7c0f184aa38dec47)), closes [#470](https://github.com/calderon/mapscout/issues/470)
+* open the map on the search instead of the quest log ([2b0c451](https://github.com/calderon/mapscout/commit/2b0c451a79ed3d7227a6b0128fe5eedadc1f5704)), closes [#484](https://github.com/calderon/mapscout/issues/484)
+* record fishing pools and show where fish are caught ([c86652b](https://github.com/calderon/mapscout/commit/c86652b0e997629f416ffa16bd7c00dd9f64dbf8)), closes [#462](https://github.com/calderon/mapscout/issues/462)
+* show herbs and veins as sources of the items they give ([59a14e9](https://github.com/calderon/mapscout/commit/59a14e968b9a997f696e5b27f10b937b37cc2275)), closes [#467](https://github.com/calderon/mapscout/issues/467)
+
+
+### Bug Fixes
+
+* keep each search's unfolded rows apart, also with only @ words ([705efce](https://github.com/calderon/mapscout/commit/705efce849e74a7855c10e33e78c370f728c6e93)), closes [#476](https://github.com/calderon/mapscout/issues/476)
+* leave out creatures QuestieDB calls Unknown Entity ([48ec457](https://github.com/calderon/mapscout/commit/48ec45773c48c04aeb3d3a20a54caaaeb038dd06)), closes [#477](https://github.com/calderon/mapscout/issues/477)
+* open a result's own zone when it is near the open zone's edge ([1fbff78](https://github.com/calderon/mapscout/commit/1fbff78649ca1d5ff9f49da794290f59995d9c1f)), closes [#479](https://github.com/calderon/mapscout/issues/479)
+* show maps on no continent under their own name ([c110d66](https://github.com/calderon/mapscout/commit/c110d66b45f54e251c6a475230deb2165d3d4836)), closes [#474](https://github.com/calderon/mapscout/issues/474)
+
 ## [1.8.0](https://github.com/calderon/mapscout/compare/v1.7.0...v1.8.0) (2026-12-13)
 
 
