@@ -156,6 +156,14 @@ describe("UI/Results.lua", function()
 		ns.SearchBar.placement = "panel"
 		ns.SidePanel = { IsShowingDetails = function() return false end, Body = function() return ns.Results.frame:GetParent() end,
 			ResultsChanged = function() end }
+		-- the keyboard reaches "Show N more" and Enter shows them, the first one selected (#465)
+		search("posad")
+		ns.Results.Select(12)
+		assert.is_true(ns.Results.Activate())
+		assert.are.equal(14, #ns.Results.lines)
+		assert.are.equal("result", ns.Results.lines[ns.Results.selected].kind)
+		assert.are.equal(12, ns.Results.selected)
+		search("posada")
 		local hidden = ns.Results.lines[12].hidden[1].result
 		ns.Results.Used(hidden)
 		assert.are.equal(14, #ns.Results.lines)
@@ -211,20 +219,55 @@ describe("UI/Results.lua", function()
 			return ns.Results.lines[ns.Results.selected].text
 		end
 
-		it("moves the selection over results only, going round", function()
+		it("moves the selection over results and continents, over the other headers, going round (#465)", function()
 			search("buzon")
 			assert.is_nil(ns.Results.selected)
 			ns.Results.Move(1)
 			assert.are.equal("Buzón del museo", selected())
 			ns.Results.Move(1)
-			ns.Results.Move(1) -- over the headers
+			ns.Results.Move(1) -- over "Elsewhere"
+			assert.are.equal("Kalimdor", selected())
+			ns.Results.Move(1) -- over the zone's header
 			assert.are.equal("Buzón de Orgrimmar", selected())
+			ns.Results.Move(-1)
 			ns.Results.Move(-1)
 			ns.Results.Move(-1)
 			ns.Results.Move(-1) -- round to the last
 			assert.are.equal("Buzón de Kharanos", selected())
 			ns.Results.Move(1)
 			assert.are.equal("Buzón del museo", selected())
+		end)
+
+		it("reaches a folded continent and unfolds it with Enter or Right, folds it with Left (#465)", function()
+			search("buzon", true) -- continents folded
+			ns.Results.Move(1)
+			ns.Results.Move(1)
+			ns.Results.Move(1)
+			assert.are.equal("Kalimdor", selected())
+			ns.Results.Move(1)
+			assert.are.equal("Reinos del Este", selected())
+			assert.is_true(ns.Results.Activate()) -- Enter: as a click
+			assert.are.equal("Reinos del Este", selected()) -- still on it
+			assert.are.equal("group", ns.Results.lines[ns.Results.selected + 1].kind)
+			assert.is_true(ns.Results.Fold(false)) -- Left: folded again
+			assert.is_not_nil(ns.Results.lines[ns.Results.selected].hidden)
+			assert.is_true(ns.Results.Fold(true)) -- Right: unfolded
+			assert.is_nil(ns.Results.lines[ns.Results.selected].hidden)
+			ns.Results.Select(2) -- a result: Left/Right are the cursor's
+			assert.is_false(ns.Results.Fold(true))
+			assert.is_false(ns.Results.Activate()) -- Enter goes there instead
+		end)
+
+		it("lands on a folded continent with Tab (#465)", function()
+			search("buzon", true)
+			ns.Results.MoveGroup()
+			assert.are.equal("Buzón del museo", selected())
+			ns.Results.MoveGroup()
+			assert.are.equal("Kalimdor", selected())
+			ns.Results.MoveGroup()
+			assert.are.equal("Reinos del Este", selected())
+			ns.Results.MoveGroup(true)
+			assert.are.equal("Kalimdor", selected())
 		end)
 
 		it("starts from the last one going up", function()
@@ -465,6 +508,50 @@ describe("UI/Results.lua", function()
 		ns.Results.ToggleGroup(ns.Results.lines[2])
 		search("filon de cobre") -- a new search: folded again
 		assert.are.equal(2, #ns.Results.lines)
+		-- the keyboard reaches the group row (#465): Enter or Right unfolds it,
+		-- Left on one of its points folds it and goes back to it
+		ns.Results.Move(1)
+		assert.are.equal(2, ns.Results.selected)
+		assert.is_nil(ns.Results.Chosen()) -- not a place to go
+		assert.is_true(ns.Results.Activate())
+		assert.are.equal(5, #ns.Results.lines)
+		assert.are.equal(2, ns.Results.selected)
+		ns.Results.Move(1)
+		assert.are.equal(near.text, ns.Results.lines[ns.Results.selected].text)
+		assert.is_true(ns.Results.Fold(false))
+		assert.are.equal(2, #ns.Results.lines)
+		assert.are.equal(2, ns.Results.selected)
+		assert.is_true(ns.Results.Fold(true))
+		assert.are.equal(5, #ns.Results.lines)
+	end)
+
+	it("lists an unfolded group's nearest 10 points, then \"Show N more\" (#465)", function()
+		StubGlobals({
+			UnitPosition = function() return 0, 0, 0, 0 end,
+			CreateVector2D = function(x, y) return { x = x, y = y } end,
+		})
+		_G.C_Map.GetWorldPosFromMapPos = function(_, pos)
+			return 0, { GetXY = function() return pos.x * 100, 0 end }
+		end
+		local points = {}
+		for i = 1, 13 do
+			points[#points + 1], points[#points + 2] = i / 100, 0.5
+		end
+		MapScoutAPI:RegisterProvider("gathering", { name = "Recolección" }):SetEntries({
+			{ id = "silver", name = "Hojaplata", mapID = 1455, x = 0.01, y = 0.5, spots = { { mapID = 1455, points = points } } },
+		})
+		search("hojaplata")
+		local group = ns.Results.lines[2]
+		ns.Results.ToggleGroup(group)
+		assert.are.equal(13, #ns.Results.lines) -- header, group, 10 points, the link
+		local more = ns.Results.lines[13]
+		assert.are.same({ "showmore", "Show 3 more" }, { more.kind, more.text })
+		ns.Results.ShowMore(more)
+		assert.are.equal(15, #ns.Results.lines)
+		ns.Results.ToggleGroup(group) -- folding takes them all away
+		assert.are.equal(2, #ns.Results.lines)
+		ns.Results.ToggleGroup(group) -- the same text: still all shown
+		assert.are.equal(15, #ns.Results.lines)
 	end)
 
 	it("splits a result at places here and in other zones into two, each unfolding by itself", function()

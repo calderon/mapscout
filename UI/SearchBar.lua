@@ -12,9 +12,10 @@
 -- never closes the map by accident (the box has the keyboard while focused).
 -- On the windowed map the bar lives on top of MapScout's side panel instead
 -- (UI/SidePanel.lua, #410).
--- The keyboard also walks the results (#56): Up/Down select one, Tab the
--- first of the next group (Shift+Tab back), Enter goes to the selected one
--- (or the first). No Alt+number (#464: on a Mac, Option+number types a
+-- The keyboard also walks the results (#56): Up/Down select a row (also a
+-- group, a continent, "Show N more", #465), Tab the first of the next group
+-- (Shift+Tab back), Enter goes to the selected one (or the first), or does
+-- what a click on that row does; Right/Left unfold and fold it. No Alt+number (#464: on a Mac, Option+number types a
 -- letter, "@" on a Spanish keyboard, and Cmd+number fires the action bar). While the @ suggestions are
 -- open (UI/Suggestions.lua), Up/Down, Tab, Enter and Esc are theirs. The
 -- same list shows the recent searches in an empty box (#58). While the box
@@ -337,6 +338,10 @@ function SearchBar.Create()
 		if (key == "UP" or key == "DOWN") and suggesting() then
 			ns.Suggestions.Move(key == "UP" and -1 or 1)
 		elseif key == "LEFT" or key == "RIGHT" then
+			-- a selected group row or continent: unfold (Right) or fold (Left) it (#465)
+			if ns.Results and ns.Results.Fold(key == "RIGHT") then
+				return
+			end
 			C_Timer.After(0, suggest) -- once the cursor has moved
 		elseif key == "UP" or key == "DOWN" then
 			flush()
@@ -413,6 +418,8 @@ function SearchBar.Create()
 		end
 		if timer or not (ns.Results and ns.Results.IsShown()) then
 			SearchBar.Search() -- what is typed now
+		elseif ns.Results.Activate() then
+			return -- a selected header or link: what a click on it does (#465)
 		end
 		local chosen = ns.Results and ns.Results.Chosen()
 		if chosen then
