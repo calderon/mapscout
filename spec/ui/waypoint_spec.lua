@@ -85,6 +85,15 @@ describe("UI/Waypoint.lua", function()
 		-- no open map known, nor the player's place: its first place
 		assert.are.equal(1453, ns.Waypoint.MapFor(many, nil))
 		assert.are.equal(1455, ns.Waypoint.MapFor({ mapID = 1455, x = 0.1, y = 0.1 }, 1453))
+		-- a place of a neighbouring zone whose coordinates land on the open map (rectangles overlap
+		-- at the edges): its own map, not the open one (#479)
+		local edge = { id = 10, name = "Lupo", mapID = 1426, x = 0.99, y = 0.5,
+			areas = { { mapID = 1426, points = { 0.99, 0.5 } } } }
+		local project = ns.PositionOnMap
+		ns.PositionOnMap = function() return 0.01, 0.5 end -- as if it fell inside Forjaz
+		assert.are.equal(1426, ns.Waypoint.MapFor(edge, 1455))
+		ns.PositionOnMap = project
+		assert.are.equal(1415, ns.Waypoint.MapFor(edge, 1415)) -- the continent it is in: stays
 		assert.is_true(ns.Preview.OnSeveralMaps(many.areas))
 		assert.is_false(ns.Preview.OnSeveralMaps({ { mapID = 1453, points = { 0.1, 0.1 } } }))
 	end)
