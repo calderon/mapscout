@@ -25,6 +25,11 @@ local Perf = {}
 ns.Perf = Perf
 
 Perf.SAMPLE_EVERY = 5 -- seconds
+-- The stall budget (#415): no frame of MapScout's over this many ms. Each
+-- piece of work over it (an event handler, a SetEntries, a search, a step of
+-- background work) is kept in session.stalls with when and what it was.
+Perf.STALL_MS = 16
+Perf.MAX_STALLS = 100
 
 local session, ticker, originalSetEntries
 
@@ -50,6 +55,24 @@ end
 
 local function part(name)
 	return session[name][state()]
+end
+
+local function stall(what, ms)
+	if ms <= Perf.STALL_MS or #session.stalls >= Perf.MAX_STALLS then
+		return
+	end
+	session.stalls[#session.stalls + 1] = { t = math.floor(GetTime() - session.started + 0.5), map = state(),
+		what = what, ms = ms }
+end
+
+-- Where a step of background work comes from ("Adapters/QuestieDB.lua:570"):
+-- the code that called ns.SpendFrameBudget
+local function caller()
+	local stack = debugstack and debugstack(3, 1, 0) or ""
+	-- "[Interface/AddOns/MapScout/Adapters/QuestieDB.lua]:570: in …", or with
+	-- [string "@…"] around the path: the path inside MapScout and the line
+	local path, line = stack:match('AddOns[/\\]MapScout[/\\]([^%]:"]+)["%]]*:(%d+)')
+	return path and (path .. ":" .. line) or "?"
 end
 
 -- The addon profiler (the CPU column of the game's addon list), if any:
@@ -97,6 +120,14 @@ end
 -- sample keeps the whole Lua memory instead, which costs nothing.
 local function sample()
 	local prof = profiler()
+	local peak = prof and prof.addon.PeakTime
+	if peak and peak > (session.peak or 0) then
+		if session.peak then -- the first reading is what came before measuring
+			session.peaks[#session.peaks + 1] = { t = math.floor(GetTime() - session.started + 0.5), map = state(),
+				ms = peak, stalls = #session.stalls }
+		end
+		session.peak = peak
+	end
 	session.samples[#session.samples + 1] = {
 		t = math.floor(GetTime() - session.started + 0.5),
 		map = state(),
@@ -120,6 +151,8 @@ local function newSession(name)
 		searches = { closed = {}, open = {} },
 		list = {}, -- each search
 		samples = {},
+		stalls = {}, -- work over Perf.STALL_MS, in order (see stall)
+		peaks = {}, -- when the profiler's worst frame of MapScout grew
 	}
 end
 
@@ -141,15 +174,28 @@ function Perf.Start(name, every)
 	session.every = every
 	session.before = { profiler = profiler(), memory = memory() }
 	ns.SetEventProbe(function(owner, event, ms)
-		add(part("events"), tostring(owner) .. " " .. event, ms)
+		local key = tostring(owner) .. " " .. event
+		add(part("events"), key, ms)
+		stall("event " .. key, ms)
 	end)
+	-- steps of background work (adapters, warming the index) tell what they
+	-- spent: one step over the stall budget is a stall
+	session.spend = ns.SpendFrameBudget
+	ns.SpendFrameBudget = function(ms)
+		if session and ms > Perf.STALL_MS then
+			stall("step " .. caller(), ms)
+		end
+		return session.spend(ms)
+	end
 	local Handle = handleClass()
 	if Handle then
 		originalSetEntries = Handle.SetEntries
 		Handle.SetEntries = function(self, list)
 			local start = debugprofilestop()
 			originalSetEntries(self, list)
-			add(part("entries"), self.record.id, debugprofilestop() - start, type(list) == "table" and #list or 0)
+			local ms = debugprofilestop() - start
+			add(part("entries"), self.record.id, ms, type(list) == "table" and #list or 0)
+			stall("SetEntries " .. self.record.id, ms)
 		end
 		session.handle = Handle
 	end
@@ -165,6 +211,7 @@ function Perf.Start(name, every)
 		local ms = debugprofilestop() - start
 		local made = collectgarbage("count") - kb
 		add(part("searches"), "bar", ms)
+		stall("search " .. tostring(query and query.raw), ms)
 		if #session.list < 200 then
 			session.list[#session.list + 1] = {
 				text = query and query.raw, ms = ms, kb = made >= 0 and made or nil,
@@ -203,6 +250,10 @@ function Perf.Stop()
 		return
 	end
 	ns.SetEventProbe(nil)
+	if session.spend then
+		ns.SpendFrameBudget = session.spend
+		session.spend = nil
+	end
 	if ticker then
 		ticker:Cancel()
 		ticker = nil
@@ -251,6 +302,19 @@ function Perf.Stop()
 			kb and ("%.0f"):format(kb) or "?", last.cpu and ("%.3f"):format(last.cpu) or "?",
 			last.app and ("%.2f"):format(last.app) or "?"))
 	end
+	local worstStall
+	for _, s in ipairs(session.stalls) do
+		if not worstStall or s.ms > worstStall.ms then
+			worstStall = s
+		end
+	end
+	DEFAULT_CHAT_FRAME:AddMessage(("  tirones de más de %d ms: %d%s"):format(Perf.STALL_MS, #session.stalls,
+		worstStall and (" (el peor: %s, %.1f ms, segundo %d)"):format(worstStall.what, worstStall.ms, worstStall.t) or ""))
+	local jump = session.peaks[#session.peaks]
+	if jump then
+		DEFAULT_CHAT_FRAME:AddMessage(("  el peor fotograma de MapScout subió a %.1f ms en el segundo %d"):format(jump.ms,
+			jump.t))
+	end
 	session = nil
 end
 
@@ -277,8 +341,9 @@ local function pow2(n)
 	return n > 0 and p or 0
 end
 
-function Perf.Size(root, skip)
-	local seen, bytes = {}, 0
+function Perf.Size(root, skip, seen)
+	local bytes = 0
+	seen = seen or {} -- given: what it holds is counted apart, and what is counted here is added to it
 	for _, t in ipairs(skip or {}) do -- counted apart (a provider's words point at its items)
 		seen[t] = true
 	end
@@ -311,7 +376,57 @@ end
 -- each reading waits this long
 Perf.MEMORY_WAIT = 0.5
 
+-- With every provider off: each category of the data pack built alone, what
+-- it adds to MapScout and to the pack addon (the quests only while a quest's
+-- details show, the others while their provider is on)
+local function packCategories(result)
+	local pack = ns.Packs.Load()
+	if not pack then
+		return
+	end
+	result.packCategories = {}
+	local names = {}
+	for name in pairs(pack.categories) do
+		names[#names + 1] = name
+	end
+	table.sort(names)
+	for _, name in ipairs(names) do
+		if not ns.Packs.IsBuilt(name) then
+			local before, packBefore = used()
+			local data = ns.Packs.Get(name)
+			local after, packAfter = used()
+			result.packCategories[name] = { kb = after - before, pack = packAfter - packBefore,
+				size = data and Perf.Size(data) or nil }
+			ns.Packs.Release(name)
+		end
+	end
+end
+
+-- The contribution mode's records, kind by kind: how many, how many not sent
+-- yet, and their rough size
+local function contribution()
+	local data = MapScoutDB.contribution
+	if type(data) ~= "table" then
+		return nil
+	end
+	local out = {}
+	for _, kind in ipairs(ns.Contribute and ns.Contribute.KINDS or {}) do
+		local n, unsent = 0, 0
+		for _, entry in pairs(data[kind] or {}) do
+			n = n + 1
+			if type(entry) == "table" and not entry.sent then
+				unsent = unsent + 1
+			end
+		end
+		out[kind] = { n = n, unsent = unsent, kb = Perf.Size(data[kind] or {}),
+			max = ns.Contribute.MAX and ns.Contribute.MAX[kind] or nil }
+	end
+	return out
+end
+
 local function finishMemory(result, on)
+	packCategories(result)
+	result.contribution = contribution()
 	result.saved = {}
 	for key, value in pairs(MapScoutDB) do
 		if type(value) == "table" and key ~= "perf" then
@@ -344,6 +459,15 @@ local function finishMemory(result, on)
 		DEFAULT_CHAT_FRAME:AddMessage(("  %s: %.0f KB (palabras del índice: %s KB)"):format(sorted[i].id, sorted[i].kb,
 			sorted[i].words and ("%.0f"):format(sorted[i].words) or "?"))
 	end
+	if result.sharedKB then
+		DEFAULT_CHAT_FRAME:AddMessage(("  criaturas compartidas de QuestieDB: ~%.0f KB (van en «items»)"):format(
+			result.sharedKB))
+	end
+	local quests = result.packCategories and result.packCategories.quests
+	if quests then
+		DEFAULT_CHAT_FRAME:AddMessage(("  misiones del paquete, con una ficha abierta: %.0f KB"):format(
+			quests.kb + quests.pack))
+	end
 	ns.Print("perf: guardado. Haz /reload para escribirlo en el archivo.")
 end
 
@@ -352,14 +476,28 @@ function Perf.Memory()
 		ns.Print("perf: en combate no")
 		return
 	end
-	local on = {}
+	-- Creatures and Items go last, Creatures first: they share QuestieDB's
+	-- creature tables (QuestieCreatures.Shared), which only go away with the
+	-- second one. Creatures' reading is then its own; Items' takes the shared
+	-- tables too, measured apart (sharedKB) to tell them from it.
+	local on, last = {}, {}
 	for _, record in ipairs(ns.Registry.List()) do
 		if record.enabled then
-			on[#on + 1] = record.id
+			if record.id == "creatures" or record.id == "items" then
+				last[record.id] = true
+			else
+				on[#on + 1] = record.id
+			end
 		end
 	end
+	on[#on + 1] = last.creatures and "creatures" or nil
+	on[#on + 1] = last.items and "items" or nil
 	ns.Print(("perf: midiendo %d proveedores, espera unos segundos…"):format(#on))
 	local result = { date = date("%Y-%m-%d %H:%M"), version = ns.VERSION, providers = {} }
+	local QC = ns.QuestieCreatures
+	if QC and QC.Shared and last.creatures and last.items then
+		result.sharedKB = Perf.Size(QC.Shared())
+	end
 	local before, pack = used()
 	result.total, result.pack = before, pack
 	local i = 0

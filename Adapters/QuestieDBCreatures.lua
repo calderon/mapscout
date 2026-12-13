@@ -350,6 +350,12 @@ function QCreatures.Get(npcID, who)
 	return creature or nil
 end
 
+-- The shared tables themselves (development: /ms debug perf memory counts
+-- them once, apart from Creatures and Items)
+function QCreatures.Shared()
+	return shared
+end
+
 -- Lets the shared tables go (Creatures and Items both off)
 function QCreatures.Forget()
 	shared = {}
