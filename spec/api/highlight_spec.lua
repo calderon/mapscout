@@ -4,14 +4,18 @@ describe("API/Highlight.lua", function()
 
 	-- Every map is one flat world of 1000 yards a side
 	local function load()
+		-- the game's maps: every one 1000 yards a side, all at the same place of
+		-- one continent (ns.Yards and ns.NearestSpot read this)
+		StubGlobals({
+			CreateVector2D = function(x, y) return { x = x, y = y } end,
+			C_Map = { GetWorldPosFromMapPos = function(_, pos)
+				return 1, { GetXY = function() return pos.x * 1000, pos.y * 1000 end }
+			end },
+		})
 		ns = LoadAddonFile("Core/Init.lua")
 		LoadAddonFile("Core/Util.lua", ns)
 		LoadAddonFile("API/MapScoutAPI.lua", ns)
 		LoadAddonFile("API/Highlight.lua", ns)
-		ns.Yards = function(_, xa, ya, _, xb, yb)
-			local dx, dy = (xa - xb) * 1000, (ya - yb) * 1000
-			return math.sqrt(dx * dx + dy * dy)
-		end
 		Highlight = ns.Highlight
 	end
 
