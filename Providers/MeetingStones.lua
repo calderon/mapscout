@@ -115,6 +115,7 @@ function MeetingStones.SetExtra(source, entries)
 end
 
 local aliases = ns.Words("MEETING_STONES")
+ns.Registry.Trust("meetingstones") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("meetingstones", {
 	name = L.MEETING_STONES_NAME,
 	description = L.MEETING_STONES_DESCRIPTION,

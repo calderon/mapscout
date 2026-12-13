@@ -236,6 +236,7 @@ end
 -- The objects opened changed (Gathering.SetOpened): their books again
 Books.Refresh = push
 
+ns.Registry.Trust("books") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("books", {
 	name = L.BOOKS_NAME,
 	description = L.BOOKS_DESCRIPTION,

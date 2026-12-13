@@ -159,6 +159,7 @@ function Geography.Rebuild()
 	provider:SetEntries(entries, { frozen = true })
 end
 
+ns.Registry.Trust("geography") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("geography", {
 	name = L.GEOGRAPHY_NAME,
 	description = L.GEOGRAPHY_DESCRIPTION,
