@@ -180,6 +180,8 @@ function LINE.drops(e)
 	local text = ("%s · %s"):format(e.name or "?", dropFrom(e))
 	if e.map then
 		text = text .. " · " .. where(e.map, e.x, e.y)
+	elseif e.instanceName then -- inside a dungeon or raid (#432)
+		text = text .. " · " .. e.instanceName
 	end
 	return text
 end

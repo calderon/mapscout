@@ -548,6 +548,7 @@ describe("Core/Contribute.lua", function()
 				[2589] = { names = { enUS = "Linen Cloth" }, sources = {
 					{ "npc", 116, areas = { { 1455, 4000, 4000, 6000, 4000, 6000, 6000, 4000, 6000 } } },
 					{ "object", 55, points = { { 1455, 2000, 2000 } } },
+					{ "npc", 263389, instances = { 3065 } }, -- dropped inside a dungeon (#432)
 				} },
 				[1019] = { names = { enUS = "Red Linen Bandana" }, quests = { 83 }, sources = { { "npc", 116,
 					points = { { 1455, 8000, 8000 } } } } },
@@ -574,6 +575,18 @@ describe("Core/Contribute.lua", function()
 			drop(7, "npc", 116, 0.5, 0.5) -- an item the pack does not have
 			assert.are.equal(4, kept("drops"))
 			assert.are.same({}, ReportedErrors)
+		end)
+
+		it("not an item dropped inside an instance the pack has for that source, but in another one (#432)", function()
+			withPack()
+			local function drop(instance)
+				ns.Contribute.Keep("drop", { item = 2589, name = "?", source = "npc", sourceID = 263389, locale = "enUS",
+					instance = instance, difficulty = 1, at = 7 })
+			end
+			drop(3065)
+			assert.are.equal(0, kept("drops"))
+			drop(2000)
+			assert.are.equal(1, kept("drops"))
 		end)
 
 		it("not a quest item the pack has there for that quest, but one for a quest it does not know", function()
@@ -1211,7 +1224,7 @@ describe("Core/Contribute.lua", function()
 			local text, n, counts = ns.Contribute.Export.Collect()
 			assert.are.equal(1, n)
 			assert.are.equal(1, counts.questitems)
-			assert.matches("\nquestitem\t13872\tenUS\tFardo de madera\t5545 9000\tobject\t176793\t\t1455\t0.5\t0.5$", text)
+			assert.matches("\nquestitem\t13872\tenUS\tFardo de madera\t5545 9000\tobject\t176793\t\t1455\t0.5\t0.5\t$", text)
 			local shown
 			for _, group in ipairs(ns.Contribute.View.Groups()) do
 				shown = group.group == "questitems" and group or shown
@@ -1421,11 +1434,21 @@ describe("Core/Contribute.lua", function()
 			local text, n, counts = ns.Contribute.Export.Collect()
 			assert.are.equal(1, n)
 			assert.are.equal(1, counts.drops)
-			assert.matches("\ndrop\t2589\tenUS\tLinen Cloth\tnpc\t40\t1455\t0.5\t0.5$", text)
+			assert.matches("\ndrop\t2589\tenUS\tLinen Cloth\tnpc\t40\t1455\t0.5\t0.5\t$", text)
 			assert.are.same({ "Linen Cloth · from a creature · 50.0, 50.0" }, viewGroup("drops").lines)
 			-- named after a kept kill of the same creature
 			ns.Contribute.Keep("kill", { npc = 40, name = "Kobold Miner", locale = "enUS", map = 1455, x = 0.1, y = 0.1 })
 			assert.are.same({ "Linen Cloth · from Kobold Miner · 50.0, 50.0" }, viewGroup("drops").lines)
+		end)
+
+		it("sends a drop inside an instance with its instance and difficulty, and no place (#432)", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("drop", { item = 2589, name = "Linen Cloth", source = "npc", sourceID = 263389,
+				locale = "enUS", instance = 3065, difficulty = 1, instanceName = "The Deadmines", at = 7 })
+			local text = ns.Contribute.Export.Collect()
+			assert.matches("\ndrop\t2589\tenUS\tLinen Cloth\tnpc\t263389\t\t\t\t3065:1$", text)
+			assert.are.same({ "Linen Cloth · from a creature · The Deadmines" }, viewGroup("drops").lines)
 		end)
 	end)
 

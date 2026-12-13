@@ -61,6 +61,21 @@ class Items(unittest.TestCase):
         ]}, found[2589])
         self.assertEqual([{"kind": "item", "id": 247883, "areas": [], "points": []}], found[247884]["sources"])
 
+    def test_pack_lists_the_instances_a_source_dropped_it_in(self):
+        rows = [dict(area(2589, "npc", 263389, "instance"), instance="3065"),
+                dict(area(2589, "npc", 263389, "instance"), instance="2000"),
+                area(2589, "npc", 40, "point", "0.9:0.9")]
+        found = items.pack(rows, {2589: {"esES": "Paño de lino"}})
+        self.assertEqual([
+            {"kind": "npc", "id": 40, "areas": [], "points": [[1429, 9000, 9000]]},
+            {"kind": "npc", "id": 263389, "areas": [], "points": [], "instances": [2000, 3065]},
+        ], found[2589]["sources"])
+        folder = tempfile.mkdtemp()
+        path = os.path.join(folder, "Items.lua")
+        items.write_pack(path, "1.60.1.71139", "2026-11-25", found, {"npc": {}, "object": {}})
+        with open(path, encoding="utf-8") as source:
+            self.assertIn('{ "npc", 263389, instances = { 2000, 3065 } },', source.read())
+
     def test_write_pack_names_only_the_sources_used(self):
         folder = tempfile.mkdtemp()
         path = os.path.join(folder, "Items.lua")

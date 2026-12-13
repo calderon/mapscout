@@ -14,15 +14,19 @@ NPC ID and the place.
               container opened from the bags: no place)
   sourceID    that creature's, object's or item's ID
   uiMap, x, y where the player stood when looting
+  instance, difficulty  inside a dungeon or raid (#432), instead of a place:
+              its ID and difficulty ID (GetInstanceInfo)
 
 item_drops.csv: for each item, source and map, the points (also those of
 quest items, questitems.py: the ones recorded before every drop was) closer than
 questitems.AREA_YARDS to each other make a group, as for quest items; a group
 of at least questitems.MIN_POINTS is an area (its outline the convex hull
 widened by questitems.MARGIN_YARDS), a smaller one stays as points. A
-container from the bags has one row without a map nor outline.
-  item, source, sourceID, uiMap, kind ("area", "point" or "container"),
-  points (how many points made it), outline ("x:y x:y ...", 0..1)
+container from the bags has one row without a map nor outline, and so has
+each instance a source dropped it in (#432), with that instance's ID.
+  item, source, sourceID, uiMap, kind ("area", "point", "container" or
+  "instance"), points (how many points made it), outline ("x:y x:y ...",
+  0..1), instance
 """
 
 import csv
@@ -32,8 +36,8 @@ import os
 import questitems
 from questitems import AREA_YARDS, MIN_POINTS, groups, outline
 
-POINTS = ["key", "item", "locale", "name", "source", "sourceID", "uiMap", "x", "y"]
-AREAS = ["item", "source", "sourceID", "uiMap", "kind", "points", "outline"]
+POINTS = ["key", "item", "locale", "name", "source", "sourceID", "uiMap", "x", "y", "instance", "difficulty"]
+AREAS = ["item", "source", "sourceID", "uiMap", "kind", "points", "outline", "instance"]
 
 _num = questitems._num
 
@@ -50,6 +54,7 @@ def from_saved(saved):
             "source": d["source"], "sourceID": int(d["sourceID"]),
             "uiMap": int(d["map"]) if placed else "", "x": _num(d["x"]) if placed else "",
             "y": _num(d["y"]) if placed else ""}
+        out[str(key)].update(questitems.instance_of(d))
     return out
 
 
@@ -113,9 +118,12 @@ def areas(folder, maps):
     """The rows of item_drops.csv from item_drop_points.csv and the quest
     items' points. Maps whose size is not known are left out (and listed: the
     second value)."""
-    by_place, containers = {}, set()
+    by_place, containers, instances = {}, set(), set()
     for row in loot_points(folder):
         source = (int(row["item"]), row["source"], int(row["sourceID"]))
+        if row.get("instance") not in (None, ""):
+            instances.add(source + (int(row["instance"]),))  # inside a dungeon or raid: no place (#432)
+            continue
         if row.get("uiMap") in (None, "") or row.get("x") in (None, ""):
             containers.add(source)  # a container opened from the bags: no place
             continue
@@ -124,6 +132,9 @@ def areas(folder, maps):
     for item, source, source_id in sorted(containers):
         out.append({"item": item, "source": source, "sourceID": source_id, "uiMap": "", "kind": "container",
                     "points": 0, "outline": ""})
+    for item, source, source_id, instance in sorted(instances):
+        out.append({"item": item, "source": source, "sourceID": source_id, "uiMap": "", "kind": "instance",
+                    "points": 0, "outline": "", "instance": instance})
     for (item, source, source_id, ui_map), points in sorted(by_place.items()):
         width, height = maps.yards(ui_map, 0, 0, 1, 0), maps.yards(ui_map, 0, 0, 0, 1)
         if not width or not height:

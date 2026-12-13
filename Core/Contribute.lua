@@ -298,7 +298,7 @@ local function fromText(record)
 	elseif record.sourceName then
 		return L.CONTRIBUTE_FROM:format(record.sourceName)
 	end
-	local zone = zoneName(record.map) or "?"
+	local zone = zoneName(record.map) or record.instanceName or "?" -- inside an instance, its name (#432)
 	return (record.source == "object" and L.CONTRIBUTE_FROM_OBJECT or L.CONTRIBUTE_FROM_CREATURE):format(zone)
 end
 Contribute.FromText = fromText

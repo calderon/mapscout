@@ -36,7 +36,8 @@
 --   "opened": a world object the player opened (a chest, a book), its name
 --     and where (Core/RecorderOpened.lua)
 --   "drop": any item looted worth noting, what it came from and where
---     (Core/RecorderLoot.lua)
+--     (Core/RecorderLoot.lua); inside an instance, in which one instead
+--     (#432)
 --   "stock": what a vendor sells, when its window opens
 --     (Core/RecorderStock.lua)
 -- When an entrance or a death happened but gave no place, record is nil and
@@ -77,9 +78,10 @@ local listeners = {} -- owner -> fn
 local running = false
 
 -- Inside an instance (dungeon, raid, battleground, arena) the game gives no
--- position and nothing is told yet: what can be recorded there is #249. Only
--- an entrance, told on arriving inside, has its place outside.
-Recorder.INSIDE_TOO = { entrance = true }
+-- position (checked in #249), so almost nothing is told there: an entrance,
+-- told on arriving inside, has its place outside; and what drops (#432),
+-- told without a place but with the instance and its difficulty.
+Recorder.INSIDE_TOO = { entrance = true, drop = true, questitem = true }
 
 local function tell(kind, record, why)
 	if not Recorder.INSIDE_TOO[kind] and IsInInstance() then

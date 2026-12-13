@@ -67,6 +67,19 @@ class Drops(unittest.TestCase):
         with open(os.path.join(self.folder, "item_drops.csv"), encoding="utf-8") as source:
             self.assertEqual(drops.AREAS, next(csv.reader(source)))
 
+    def test_drops_inside_an_instance_are_rows_of_that_instance(self):
+        inside = {"item": 2589, "name": "Paño de lino", "locale": "esES", "source": "npc", "sourceID": 263389,
+                  "instance": 3065, "difficulty": 1, "instanceName": "El Salón de los Feudales"}
+        heroic = dict(inside, difficulty=2)
+        self.assertEqual((2, 0), drops.import_saved(self.folder, {"2589:npc:263389:i3065:1": inside,
+                                                                  "2589:npc:263389:i3065:2": heroic}))
+        row = drops.read(self.folder)["2589:npc:263389:i3065:1"]
+        self.assertEqual(("", "3065", "1"), (row["uiMap"], row["instance"], row["difficulty"]))
+        rows, _ = drops.areas(self.folder, self.maps)
+        # one row per instance, whatever its difficulty; no place
+        self.assertEqual([{"item": 2589, "source": "npc", "sourceID": 263389, "uiMap": "", "kind": "instance",
+                           "points": 0, "outline": "", "instance": 3065}], rows)
+
     def test_unknown_maps_are_listed(self):
         record = drop(2589, "npc", 40, 0.5, 0.5)
         record["map"] = 9999

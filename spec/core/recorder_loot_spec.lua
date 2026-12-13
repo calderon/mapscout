@@ -283,6 +283,39 @@ describe("Core/RecorderLoot.lua", function()
 			assert.are.same({ 5545, 9000 }, entry.quests)
 		end)
 
+		it("tells drops and quest items inside an instance with the instance, no place, no secret value (#432)", function()
+			local secret = {}
+			StubGlobals({
+				IsInInstance = function() return true, "party" end,
+				GetInstanceInfo = function() return "El Salón de los Feudales", "party", 1, "Normal", 5, 0, false, 3065 end,
+				issecretvalue = function(value) return value == secret end,
+			})
+			mouseover = WOLF
+			loot = { slot(13872, "Fardo de madera", { WOLF, 1, secret, 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			local drop, quest = told("drop"), told()
+			assert.are.equal(1, #drop) -- the hidden source left out
+			assert.are.same({ 3065, 1, "El Salón de los Feudales" },
+				{ drop[1].instance, drop[1].difficulty, drop[1].instanceName })
+			assert.is_nil(drop[1].map)
+			assert.are.equal(1, #quest)
+			assert.are.equal(3065, quest[1].instance)
+			assert.is_nil(quest[1].sourceName) -- names are not asked there
+			-- nothing else is told inside
+			assert.is_nil(Recorder.Tell("kill", { npc = 1 }))
+		end)
+
+		it("keeps an instance's drops once per item, source, instance and difficulty (#432)", function()
+			local drops = {}
+			local cloth = { item = 2589, source = "npc", sourceID = 263389, instance = 3065, difficulty = 1 }
+			local _, key, new = Recorder.AddDrop(drops, cloth, 10)
+			assert.are.same({ "2589:npc:263389:i3065:1", true }, { key, new })
+			assert.is_false(select(3, Recorder.AddDrop(drops, cloth, 10)))
+			local heroic = { item = 2589, source = "npc", sourceID = 263389, instance = 3065, difficulty = 2 }
+			assert.is_true(select(3, Recorder.AddDrop(drops, heroic, 10)))
+			assert.is_true(select(3, Recorder.AddDrop(drops, { item = 2589, source = "npc", sourceID = 263389 }, 10)))
+		end)
+
 		it("keeps a container's loot (no place) once", function()
 			local drops = {}
 			local box = { item = 1, quests = { 2 }, source = "item", sourceID = 6643 }
