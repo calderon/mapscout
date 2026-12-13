@@ -336,18 +336,23 @@ local function callProvider(record, field, ...)
 end
 Registry.Call = callProvider
 
-local function enable(record)
+-- how: "login" when turned on at login (Registry.ReleaseEnables): other
+-- addons are not told of those one by one
+local function enable(record, how)
+	record.waiting = nil
 	if record.enabled or record.failed then
 		return
 	end
+	local started = debugprofilestop()
 	record.enabled = true
-	notify("toggled", record.id, true)
+	notify("toggled", record.id, true, how)
 	if record.pendingEntries then -- set before login: older than what OnEnable may push
 		local list, options = record.pendingEntries, record.pendingOptions
 		record.pendingEntries, record.pendingOptions = nil, nil
 		record.handle:SetEntries(list, options)
 	end
 	callProvider(record, "OnEnable")
+	record.enableMs = debugprofilestop() - started -- /ms debug perf
 end
 
 function disable(record)
@@ -436,6 +441,9 @@ function Handle:SetEntries(list, options)
 		return
 	end
 	if not record.enabled then
+		if record.waiting then -- turned on in a moment (Registry.ReleaseEnables): kept till then
+			record.pendingEntries, record.pendingOptions = list, options
+		end
 		return -- nothing is kept for a disabled provider
 	end
 	local quick = trusted[record.id] and not ns.TESTS
@@ -508,18 +516,80 @@ local function create(id, spec)
 	return record
 end
 
+-- At login (Registry.HoldEnables) providers are not turned on as they
+-- register: they wait, and Registry.ReleaseEnables turns them on one per frame
+-- (#488: all at once took 45 ms in one frame)
+local holding
+
 local function activate(id, spec)
 	local record = create(id, spec)
 	if not record.active then
 		record.active = true
 		notify("registered", id)
-		if wantsEnabled(record) then
+		if wantsEnabled(record) and holding then
+			record.waiting = true
+			holding[#holding + 1] = record
+		elseif wantsEnabled(record) then
 			enable(record)
 		else
 			record.pendingEntries = nil
 		end
 	end
 	return record.handle
+end
+
+function Registry.HoldEnables()
+	holding = holding or {}
+end
+
+-- How often the player chose each provider's results ({ [id] = count }),
+-- from the choices remembered (ns.db.frequency, keys "provider:id")
+local function uses()
+	local count = {}
+	for key, frequency in pairs(ns.db and ns.db.frequency or {}) do
+		local id = type(key) == "string" and key:match("^([^:]+):")
+		if id and type(frequency) == "table" then
+			count[id] = (count[id] or 0) + (frequency.count or 0)
+		end
+	end
+	return count
+end
+
+-- Turns on the providers that waited, the most used first, one per frame
+-- (all at once in the tests: ns.TESTS)
+function Registry.ReleaseEnables()
+	local list = holding or {}
+	holding = nil
+	local count, place = uses(), {}
+	for i, record in ipairs(list) do
+		place[record] = i
+	end
+	table.sort(list, function(a, b)
+		local ca, cb = count[a.id] or 0, count[b.id] or 0
+		if ca ~= cb then
+			return ca > cb
+		end
+		return place[a] < place[b]
+	end)
+	local i = 0
+	local function step()
+		i = i + 1
+		local record = list[i]
+		if not record then
+			return
+		end
+		-- still registered, and still wanted (the player may have turned it off meanwhile)
+		if record.waiting and providers[record.id] == record and wantsEnabled(record) then
+			enable(record, "login")
+		end
+		record.waiting = nil
+		if ns.TESTS then
+			step()
+		else
+			C_Timer.After(0, step)
+		end
+	end
+	step()
 end
 
 local function unregister(id)

@@ -361,6 +361,48 @@ describe("API/Registry.lua", function()
 		end)
 	end)
 
+	describe("turning providers on at login in steps (#488)", function()
+		it("turns them on one per frame, the most used first, keeping entries pushed meanwhile", function()
+			load({ frequency = { ["b:1"] = { count = 5 }, ["c:1"] = { count = 2 }, ["c:2"] = { count = 1 } } })
+			ns.TESTS = nil -- as in the game
+			local order = {}
+			local a = MapScoutAPI:RegisterProvider("a", { name = "A", OnEnable = function() order[#order + 1] = "a" end })
+			MapScoutAPI:RegisterProvider("b", { name = "B", OnEnable = function() order[#order + 1] = "b" end })
+			MapScoutAPI:RegisterProvider("c", { name = "C", OnEnable = function() order[#order + 1] = "c" end })
+			local hows = {}
+			Registry.Listen(function(what, id, _, how)
+				if what == "toggled" then
+					hows[id] = how
+				end
+			end)
+			login()
+			assert.are.same({ "b" }, order) -- one in the frame of login
+			a:SetEntries({ entry(1) }) -- before it is on: kept for then
+			RunTimers()
+			assert.are.same({ "b", "c" }, order)
+			assert.is_false(a:IsEnabled())
+			RunTimers()
+			assert.are.same({ "b", "c", "a" }, order)
+			assert.are.equal(1, #Registry.Get("a").entries)
+			-- turned on at login: marked so, and other addons are not told one by one (API/Callbacks.lua)
+			assert.are.same({ a = "login", b = "login", c = "login" }, hows)
+		end)
+
+		it("leaves off one the player turns off while it waits", function()
+			load()
+			ns.TESTS = nil
+			MapScoutAPI:RegisterProvider("a", { name = "A" })
+			MapScoutAPI:RegisterProvider("b", { name = "B" })
+			login()
+			Registry.SetEnabled("b", false)
+			while PendingTimers() > 0 do
+				RunTimers()
+			end
+			assert.is_true(Registry.Get("a").enabled)
+			assert.is_false(Registry.Get("b").enabled)
+		end)
+	end)
+
 	describe("turning on and off", function()
 		it("drops the entries, calls OnDisable and saves the choice", function()
 			load()

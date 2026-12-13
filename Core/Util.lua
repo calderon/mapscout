@@ -799,6 +799,58 @@ function ns.SpendFrameBudget(ms)
 	budgetUsed = budgetUsed + ms
 end
 
+-- Work done in steps through a coroutine (#488): ns.RunInSteps(fn) runs fn
+-- within the frame budget, the first slice at once and the rest in the next
+-- frames; inside it, long loops call ns.StepPause(), which lets the frame go
+-- when the slice's budget is spent (and does nothing outside a stepped job,
+-- so the same code runs at once there). fn must not pause inside a pcall or
+-- a sort's comparator (Lua 5.1 can't yield across them).
+local stepping -- the job whose slice is running
+
+function ns.StepPause()
+	local job = stepping
+	if job and debugprofilestop() - job.started >= job.budget then
+		coroutine.yield()
+	end
+end
+
+-- Returns the job: ns.StopSteps(job) drops it; job.done once fn ended
+function ns.RunInSteps(fn)
+	local job = { co = coroutine.create(fn) }
+	local function slice()
+		if job.stopped then
+			return
+		end
+		local budget = ns.FrameBudget()
+		if budget > 0 then
+			job.started, job.budget = debugprofilestop(), budget
+			local previous = stepping
+			stepping = job
+			local ok, problem = coroutine.resume(job.co)
+			stepping = previous
+			ns.SpendFrameBudget(debugprofilestop() - job.started)
+			if not ok then
+				job.stopped = true
+				geterrorhandler()(problem)
+				return
+			end
+			if coroutine.status(job.co) == "dead" then
+				job.done = true
+				return
+			end
+		end
+		C_Timer.After(0, slice)
+	end
+	slice()
+	return job
+end
+
+function ns.StopSteps(job)
+	if job then
+		job.stopped = true
+	end
+end
+
 -- Quest difficulty ----------------------------------------------------------------
 
 -- The game's quest difficulty colors (its QuestDifficultyColors), for when
