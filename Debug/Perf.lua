@@ -206,6 +206,23 @@ function Perf.Start(name, every)
 		end
 		session.handle = Handle
 	end
+	-- An adapter handing its data to a provider (SetExtra): the provider
+	-- builds its entries again then, outside SetEntries
+	session.extras = {}
+	for key, module in pairs(ns) do
+		if type(module) == "table" and type(rawget(module, "SetExtra")) == "function" then
+			local original = module.SetExtra
+			session.extras[module] = original
+			module.SetExtra = function(...)
+				local start = debugprofilestop()
+				local a, b, c = original(...)
+				local ms = debugprofilestop() - start
+				add(part("events"), key .. ".SetExtra", ms)
+				stall(("%s.SetExtra %s"):format(key, tostring((...))), ms)
+				return a, b, c
+			end
+		end
+	end
 	local search = ns.Engine.Search
 	session.search = search
 	ns.Engine.Search = function(query, opts)
@@ -269,6 +286,10 @@ function Perf.Stop()
 		session.handle.SetEntries = originalSetEntries
 		session.handle, originalSetEntries = nil, nil
 	end
+	for module, original in pairs(session.extras or {}) do
+		module.SetExtra = original
+	end
+	session.extras = nil
 	if session.search then
 		ns.Engine.Search = session.search
 		session.search = nil
