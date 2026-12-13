@@ -21,7 +21,12 @@
 --   sourceID   that creature's NPC ID, object's ID or item's ID
 --   sourceName the creature's name, when it is the target or under the mouse
 --   map, x, y  where the player stood when looting; none for a container
---              opened from the bags
+--              opened from the bags, nor inside an instance
+--   instance, difficulty, instanceName
+--              inside an instance (#432): its ID, its difficulty ID and its
+--              name (GetInstanceInfo), instead of a place. The game keeps
+--              secret there what a creature is called (#249): a source or a
+--              name it hides is left out, and the creature's name is not asked.
 -- A quest asks for an item when one of its objectives of type item has the
 -- item's name (the objective's text without the player's progress, "Fardo de
 -- madera: 3/8"), or when its progress window asked for that item ID earlier
@@ -58,6 +63,11 @@ end
 
 local function positive(value)
 	return type(value) == "number" and value > 0 and value or nil
+end
+
+-- A value the game lets addons read (inside an instance it keeps some secret)
+local function readable(value)
+	return value ~= nil and not (issecretvalue and issecretvalue(value))
 end
 
 -- Items that progress windows asked for this session: item ID -> { [quest] = true }
@@ -149,7 +159,10 @@ local function sourcesOf(slot)
 	end
 	local list = {}
 	for _, guid in ipairs(guids) do
-		local kind, id = Recorder.ParseGUID(guid)
+		local kind, id
+		if readable(guid) then
+			kind, id = Recorder.ParseGUID(guid)
+		end
 		local source = Recorder.LOOT_SOURCES[kind]
 		if source == "item" then
 			id = itemOfGUID(guid)
@@ -161,14 +174,41 @@ local function sourcesOf(slot)
 	return list
 end
 
--- A creature's name, when it is the target or under the mouse
+-- A creature's name, when it is the target or under the mouse (and the game
+-- doesn't keep it secret)
 local function nameOf(guid)
 	for _, unit in ipairs({ "target", "mouseover" }) do
-		if UnitGUID(unit) == guid then
-			return UnitName(unit)
+		local shown = UnitGUID(unit)
+		if readable(shown) and shown == guid then
+			local name = UnitName(unit)
+			return readable(name) and name or nil
 		end
 	end
 	return nil
+end
+
+-- Inside an instance: { instance, difficulty, instanceName } (GetInstanceInfo),
+-- else nil
+function Recorder.InstanceNow()
+	if not (IsInInstance and IsInInstance()) then
+		return nil
+	end
+	local name, _, difficulty, _, _, _, _, instanceID = GetInstanceInfo()
+	if not (readable(instanceID) and positive(instanceID)) then
+		return nil
+	end
+	return { instance = instanceID, difficulty = readable(difficulty) and positive(difficulty) or 0,
+		instanceName = readable(name) and name or nil }
+end
+
+-- Puts a record's place: where the player stood, or inside an instance which one
+local function place(record, where, inside)
+	if inside then
+		record.instance, record.difficulty, record.instanceName = inside.instance, inside.difficulty,
+			inside.instanceName
+	elseif where[1] then
+		record.map, record.x, record.y = where[1], round(where[2]), round(where[3])
+	end
 end
 
 -- A loot slot's quality, from its info or its link (nil when neither says)
@@ -197,25 +237,29 @@ function Recorder.RecordLoot()
 		return 0
 	end
 	local wanted = Recorder.QuestItemsWanted()
-	local mapID, x, y = Recorder.Where()
+	local inside = Recorder.InstanceNow()
+	local where = inside and {} or { Recorder.Where() }
 	local locale, now = GetLocale(), time()
 	local told = 0
 	for slot = 1, count do
 		local _, name, _, _, quality, _, isQuestItem, startsQuest = GetLootSlotInfo(slot)
 		local link = call(GetLootSlotLink, slot)
+		link = readable(link) and link or nil
+		name = readable(name) and name or nil
 		local itemID = link and tonumber(link:match("|Hitem:(%d+)"))
 		local quests = itemID and wanted and Recorder.QuestsAsking(wanted, itemID, name)
 		local drop = itemID and Recorder.IsDrop(qualityOf(quality, link), isQuestItem, startsQuest)
 		if quests or drop then
 			for _, source in ipairs(sourcesOf(slot)) do
-				local placed = source[1] ~= "item" and mapID
+				local container = source[1] == "item"
 				if quests then
 					local record = {
 						item = itemID, name = name, quests = quests, source = source[1], sourceID = source[2],
-						sourceName = source[1] == "npc" and nameOf(source[3]) or nil, locale = locale, at = now,
+						sourceName = source[1] == "npc" and not inside and nameOf(source[3]) or nil, locale = locale,
+						at = now,
 					}
-					if placed then
-						record.map, record.x, record.y = mapID, round(x), round(y)
+					if not container then
+						place(record, where, inside)
 					end
 					Recorder.Tell("questitem", record)
 					told = told + 1
@@ -223,8 +267,8 @@ function Recorder.RecordLoot()
 				if drop then
 					local record = { item = itemID, name = name, source = source[1], sourceID = source[2], locale = locale,
 						at = now }
-					if placed then
-						record.map, record.x, record.y = mapID, round(x), round(y)
+					if not container then
+						place(record, where, inside)
 					end
 					Recorder.Tell("drop", record)
 					told = told + 1
@@ -246,12 +290,13 @@ end)
 
 -- Keeping quest items (pure, for whoever stores them) ----------------------
 
--- Whether two records are the same place: both without one (a container), or
--- closer than yards (or, where yards can't be measured, the same spot of one
--- map). Kills use it too (Core/RecorderKills.lua).
+-- Whether two records are the same place: both without one (a container; or
+-- in the same instance and difficulty, #432), or closer than yards (or, where
+-- yards can't be measured, the same spot of one map). Kills use it too
+-- (Core/RecorderKills.lua).
 local function samePlace(a, b, yards)
 	if not (a.map and b.map) then
-		return not (a.map or b.map)
+		return not (a.map or b.map) and a.instance == b.instance and a.difficulty == b.difficulty
 	end
 	local distance = ns.Yards(a.map, a.x, a.y, b.map, b.x, b.y)
 	if distance then
@@ -273,11 +318,14 @@ function Recorder.FindQuestItem(drops, record, yards)
 	return nil
 end
 
--- The key of a new record ("3169:npc:822:1429:870:647", "1234:item:5678")
+-- The key of a new record ("3169:npc:822:1429:870:647", "1234:item:5678";
+-- inside an instance its ID and difficulty, "2589:npc:263389:i3065:1")
 function Recorder.QuestItemKey(record)
 	local key = ("%d:%s:%d"):format(record.item, record.source, record.sourceID)
 	if record.map then
 		key = key .. ":" .. Recorder.PlaceKey(nil, record.map, record.x, record.y)
+	elseif record.instance then
+		key = ("%s:i%d:%d"):format(key, record.instance, record.difficulty or 0)
 	end
 	return key
 end

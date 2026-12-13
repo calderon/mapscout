@@ -255,7 +255,8 @@ end
 
 -- The same item from the same source: inside one of that source's areas or
 -- near one of its points, as kills; a container from the bags (no place)
--- only needs the source. A quest item also needs the pack to know every
+-- only needs the source; a drop inside an instance (#432), the source in that
+-- instance (its instances). A quest item also needs the pack to know every
 -- quest it was looted for.
 local function lacksItem(entry, yards)
 	local data = category("items")
@@ -274,6 +275,14 @@ local function lacksItem(entry, yards)
 	end
 	for _, source in ipairs(item.sources or {}) do
 		if source[1] == entry.source and source[2] == entry.sourceID then
+			if entry.instance then
+				for _, instance in ipairs(source.instances or {}) do
+					if instance == entry.instance then
+						return false
+					end
+				end
+				return true
+			end
 			if not entry.map then
 				return false
 			end
@@ -291,7 +300,8 @@ function lacks.drops(entry)
 	return lacksItem(entry, PackCheck.YARDS.drops)
 end
 
--- Kinds checked even without a place: a container opened from the bags
+-- Kinds checked even without a place: a container opened from the bags, a
+-- drop inside an instance
 PackCheck.PLACELESS = { questitems = true, drops = true }
 
 -- Kinds the pack has nothing of yet: every one is lacking

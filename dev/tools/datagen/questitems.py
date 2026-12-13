@@ -14,6 +14,8 @@ adds new rows and, to a known one, the quests and names it lacked.
               container opened from the bags: no place)
   sourceID, sourceName  that creature's, object's or item's ID and name
   uiMap, x, y where the player stood when looting
+  instance, difficulty  inside a dungeon or raid (#432), instead of a place:
+              its ID and difficulty ID (GetInstanceInfo)
 
 quest_item_areas.csv: for each item and map, the points closer than
 AREA_YARDS to each other (also through others: a camp, however long) make a
@@ -29,7 +31,8 @@ import csv
 import math
 import os
 
-DROPS = ["key", "item", "locale", "name", "quests", "source", "sourceID", "sourceName", "uiMap", "x", "y"]
+DROPS = ["key", "item", "locale", "name", "quests", "source", "sourceID", "sourceName", "uiMap", "x", "y",
+         "instance", "difficulty"]
 AREAS = ["item", "uiMap", "kind", "sources", "quests", "points", "outline"]
 
 AREA_YARDS = 50  # tried with real data: kobold miners of one camp were 32-77 yards apart, linked by 32 and 46
@@ -69,7 +72,16 @@ def from_saved(saved):
             "sourceID": int(d["sourceID"]), "sourceName": d.get("sourceName") or "",
             "uiMap": int(d["map"]) if placed else "", "x": _num(d["x"]) if placed else "",
             "y": _num(d["y"]) if placed else ""}
+        out[str(key)].update(instance_of(d))
     return out
+
+
+def instance_of(d):
+    """The instance and difficulty columns of a saved record (#432): empty
+    outside an instance."""
+    if d.get("map") is None and d.get("instance"):
+        return {"instance": int(d["instance"]), "difficulty": int(d.get("difficulty") or 0)}
+    return {"instance": "", "difficulty": ""}
 
 
 def read(folder):

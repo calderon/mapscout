@@ -97,9 +97,13 @@ def pack(area_rows, item_names, item_quests=None, vendor_sources=None, sold_name
         source_key = (row["source"], int(row["sourceID"]))
         source = entry["_by"].get(source_key)
         if source is None:
-            source = {"kind": row["source"], "id": int(row["sourceID"]), "areas": [], "points": []}
+            source = {"kind": row["source"], "id": int(row["sourceID"]), "areas": [], "points": [], "instances": []}
             entry["_by"][source_key] = source
             entry["sources"].append(source)
+        if row["kind"] == "instance":
+            if int(row["instance"]) not in source["instances"]:
+                source["instances"].append(int(row["instance"]))  # dropped inside it (#432)
+            continue
         if row["kind"] == "container" or not row.get("outline"):
             continue
         coords = []
@@ -115,13 +119,17 @@ def pack(area_rows, item_names, item_quests=None, vendor_sources=None, sold_name
         entry = out.setdefault(item, {"names": names, "quests": list((item_quests or {}).get(item, [])),
                                       "sources": [], "_by": {}})
         for source in found:
-            entry["sources"].append(dict(source, areas=[], points=list(source["points"])))
+            entry["sources"].append(dict(source, areas=[], points=list(source["points"]), instances=[]))
     for entry in out.values():
         entry.pop("_by", None)
         entry["sources"].sort(key=lambda s: (KINDS.index(s["kind"]), s["id"]))
         for source in entry["sources"]:
             source["areas"].sort()
             source["points"].sort()
+            if source["instances"]:
+                source["instances"].sort()
+            else:
+                del source["instances"]  # only a source seen inside a dungeon or raid has them
     return out
 
 
@@ -156,7 +164,9 @@ def write_pack(path, version, date, items, found_names):
     out.append("\t\tbuild = %s," % lua.string(version))
     out.append("\t\t-- [itemID] = { names = { [locale] = name }, quests = { questID, ... },")
     out.append('\t\t--   sources = { { "npc"|"object"|"item", id, areas = { { uiMapID, x1, y1, ... } } (outlines),')
-    out.append("\t\t--     points = { { uiMapID, x, y } } } } } (\"item\": a container from the bags, no place)")
+    out.append("\t\t--     points = { { uiMapID, x, y } }, instances = { instanceID, ... } } } }")
+    out.append("\t\t--   (\"item\": a container from the bags, no place; instances: the dungeons and raids it")
+    out.append("\t\t--   dropped in from that source, no place there)")
     out.append('\t\t-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),')
     out.append('\t\t--   limited, extended (paid with tokens) and faction ("Alliance"/"Horde"; none: neutral)')
     out.append("\t\t-- x, y 0-10000 on the map")
@@ -173,6 +183,8 @@ def write_pack(path, version, date, items, found_names):
             for field in ("areas", "points"):
                 if source[field]:
                     parts.append("%s = { %s }" % (field, ", ".join(lua.row(r) for r in source[field])))
+            if source.get("instances"):
+                parts.append("instances = %s" % lua.row(source["instances"]))
             if source["kind"] == "vendor":
                 parts += ["%s = %s" % (field, lua.value(source[field])) for field in VENDOR_FIELDS
                           if source.get(field) and not (field == "quantity" and source[field] == 1)]

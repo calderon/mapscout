@@ -187,7 +187,8 @@ harvest` brings them into `harvest/item_drop_points.csv`, one row per item,
 source and place (see `drops.py`); importing again adds a known row's missing
 names. The generator then writes `harvest/item_drops.csv`, with the same
 grouping as quest items, per item, source and map (a container from the bags
-is one row without a map), taking in the quest items' points too (those
+is one row without a map; a drop inside a dungeon or raid, #432, one row per
+instance, without a map: the pack's source lists them as `instances`), taking in the quest items' points too (those
 recorded before every drop was), and the pack's `Items.lua` from it (see
 `items.py`): per item, its names (per language, the most common spelling),
 the quests that asked for it, and its sources, each with its areas and single

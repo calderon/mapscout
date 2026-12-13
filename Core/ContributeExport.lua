@@ -40,9 +40,11 @@
 --   questwho        quest  role  kind  id  name  seen
 --     role giver or ender; kind npc, object or item; seen as an npc's (an
 --     item has none)
---   questitem  item  locale  name  quests  source  sourceID  sourceName  uiMap  x  y
+--   questitem  item  locale  name  quests  source  sourceID  sourceName  uiMap  x  y  instance
 --     an item that quests ask for, where it dropped: quests space-separated
---     IDs; source npc, object or item (a container from the bags: no place)
+--     IDs; source npc, object or item (a container from the bags: no place);
+--     inside a dungeon or raid no place but instance, "instanceID:difficulty"
+--     (#432; added at the end, so older readers skip it)
 --   kill  npc  locale  name  level  quests  uiMap  x  y  reaction
 --     a creature killed there: quests space-separated "quest:objective" of the
 --     kill objectives that name it; reaction hostile or neutral (empty when
@@ -55,8 +57,9 @@
 --   opened  object  locale  name  uiMap  x  y
 --     a world object opened there (a chest, a book): its ID and its name
 --     from its tooltip (empty when not known)
---   drop  item  locale  name  source  sourceID  uiMap  x  y
---     an item looted there, whatever quests ask for: source as in questitem
+--   drop  item  locale  name  source  sourceID  uiMap  x  y  instance
+--     an item looted there, whatever quests ask for: source and instance as
+--     in questitem
 --   stock  npc  locale  name  items
 --     what a vendor sells, as far as seen: items space-separated
 --     "item:price:quantity:limited:extended" (price in copper, the highest
@@ -105,6 +108,11 @@ local function sortedKeys(set)
 	end
 	table.sort(list)
 	return list
+end
+
+-- Where a drop inside an instance was (#432): "instanceID:difficulty", or nil
+local function instanceText(e)
+	return e.instance and ("%d:%d"):format(e.instance, e.difficulty or 0) or nil
 end
 
 local function seenText(seen)
@@ -214,7 +222,7 @@ local ROWS = {
 	end, questLines },
 	{ "questitems", "questitem", function(e)
 		return { e.item, e.locale, e.name, table.concat(e.quests or {}, " "), e.source, e.sourceID, e.sourceName,
-			e.map, e.x, e.y }, 10
+			e.map, e.x, e.y, instanceText(e) }, 11
 	end },
 	{ "kills", "kill", function(e)
 		return { e.npc, e.locale, e.name, e.level, table.concat(e.quests or {}, " "), e.map, e.x, e.y, e.reaction }, 9
@@ -226,7 +234,7 @@ local ROWS = {
 		return { e.object, e.locale, e.name, e.map, e.x, e.y }, 6
 	end },
 	{ "drops", "drop", function(e)
-		return { e.item, e.locale, e.name, e.source, e.sourceID, e.map, e.x, e.y }, 8
+		return { e.item, e.locale, e.name, e.source, e.sourceID, e.map, e.x, e.y, instanceText(e) }, 9
 	end },
 	{ "stock", "stock", function(e)
 		return { e.npc, e.locale, e.name, stockText(e.items) }, 4

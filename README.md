@@ -144,7 +144,7 @@ MapScout can help improve its own data while you play. It is **off** until you t
 * the places city guards mark on the map when you ask them for directions;
 * mailboxes, meeting stones (with the dungeons they serve), dungeon and raid entrances, and graveyards;
 * the quests you take and hand in: their texts, objectives and rewards, who gives them and who takes them;
-* the items you loot (not money nor poor-quality items), what they came from and where, and where you and your group defeat enemies (which one, its level, whether it attacks on sight, and the quest that asks for it);
+* the items you loot (not money nor poor-quality items), what they came from and where (inside a dungeon or raid, which one), and where you and your group defeat enemies (which one, its level, whether it attacks on sight, and the quest that asks for it);
 * the rare creatures and world bosses you see, and any creature you mark: set it as your focus (better with the focus key binding, in *Key Bindings*, than with `/focus`, which some chat addons block) and walk up to it;
 * the chests, books and other objects you open, with their names;
 * what vendors sell and for how much;
@@ -348,7 +348,7 @@ MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apaga
 * los sitios que marcan en el mapa los guardias de las ciudades cuando les preguntas por algo;
 * buzones, rocas de encuentro (con las mazmorras a las que llevan), entradas de mazmorras y bandas, y cementerios;
 * las misiones que aceptas y entregas: sus textos, objetivos y recompensas, quién las da y a quién se entregan;
-* los objetos que consigues (no el dinero ni los objetos de calidad pobre), de dónde salen y dónde, y dónde derrotáis a los enemigos tú y tu grupo (cuál, su nivel, si ataca al verte y la misión que lo pide);
+* los objetos que consigues (no el dinero ni los objetos de calidad pobre), de dónde salen y dónde (dentro de una mazmorra o banda, cuál), y dónde derrotáis a los enemigos tú y tu grupo (cuál, su nivel, si ataca al verte y la misión que lo pide);
 * las criaturas raras y los jefes del mundo que ves, y cualquier criatura que marques: ponla de foco (mejor con el atajo de teclado del foco, en *Atajos de teclado*, que con `/focus`, que algunos addons de chat bloquean) y acércate a ella;
 * los cofres, libros y otros objetos que abres, con su nombre;
 * lo que venden los vendedores y a qué precio;
