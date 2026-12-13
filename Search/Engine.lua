@@ -1124,6 +1124,7 @@ end
 ns.Registry.Listen(function(what)
 	if what == "entries" or what == "toggled" or what == "removed" or what == "categories" then
 		Engine.Reset()
+		ns.ClearPlaces() -- an item's sources kept between searches hold its entry (#489)
 	end
 end)
 
