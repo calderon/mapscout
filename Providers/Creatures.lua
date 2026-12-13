@@ -30,10 +30,13 @@ Creatures.WEIGHT = 0.5
 Creatures.QUEST_WEIGHT = 0.8 -- a quest of the log asks to kill it
 Creatures.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
 Creatures.MAX_ZONES = 3 -- zones named in the subtitle, then "... and N more" (all of them are search words)
--- The colour of its areas on the map (#302), as its nameplate: red if it
--- attacks on sight, yellow if it only fights back or isn't known (recorded
--- before reactions were, or from another source)
-Creatures.COLORS = { hostile = { 1, 0.2, 0.15 }, neutral = { 1, 0.9, 0.1 } }
+-- Whether it attacks on sight (#302), a line of its tooltip in the colour of
+-- its nameplate (#407: its areas take the colour of its level); nothing when
+-- it isn't known (recorded before reactions were, or from another source)
+Creatures.REACTIONS = {
+	hostile = { text = "CREATURES_HOSTILE", color = { 1, 0.2, 0.15 } },
+	neutral = { text = "CREATURES_NEUTRAL", color = { 1, 0.9, 0.1 } },
+}
 -- A rank of the pack -> its category and the words its subtitle starts with
 Creatures.RANKS = {
 	rare = { category = "rares", text = "CREATURES_RANK_RARE" },
@@ -145,14 +148,21 @@ function Creatures.Entry(npc, creature, locale, wanted)
 		y = y,
 		areas = areas,
 		levels = creature.levels, -- shared, not copied: thousands of creatures
-		areaColor = Creatures.COLORS[creature.reaction] or Creatures.COLORS.neutral,
+		levelColors = true, -- its areas in the colour of its level for the player (#407)
+		reaction = creature.reaction,
 		origin = creature.origin or "mapscout", -- the pack's, unless Creatures.Joined says (#412)
-		moreTooltip = Creatures.AddKills, -- how many this character has killed (#372)
+		moreTooltip = Creatures.AddTooltip, -- whether it attacks on sight; how many this character has killed (#372)
 	}
 end
 
--- How many of it this character has killed, in its tooltip (Core/Kills.lua)
-function Creatures.AddKills(tooltip, entry)
+-- Its tooltip's own lines: whether it attacks on sight (#302) and how many
+-- of it this character has killed (Core/Kills.lua)
+function Creatures.AddTooltip(tooltip, entry)
+	local reaction = Creatures.REACTIONS[entry.reaction]
+	if reaction then
+		local r, g, b = unpack(reaction.color)
+		tooltip:AddLine(L[reaction.text], r, g, b)
+	end
 	if ns.Kills then
 		ns.Kills.AddTooltip(tooltip, entry)
 	end

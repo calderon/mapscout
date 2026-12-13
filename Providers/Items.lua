@@ -189,6 +189,7 @@ function Items.Source(data, itemID, row, locale)
 		local creatures = ns.Creatures
 		local levels = kind == "npc" and creatures and Items.CreatureLevels(id)
 		source.subtitle = levels and creatures.LevelText(levels) or Items.KindText(kind)
+		source.levels = levels or nil -- its areas' colour on the map (#407)
 	end
 	return source
 end
@@ -279,6 +280,7 @@ function Items.DropSource(kind, id, name, areas, levels)
 		kind = kind,
 		packKey = kind .. ":" .. id,
 		subtitle = levels and creatures and creatures.LevelText(levels) or Items.KindText(kind),
+		levels = levels, -- its areas' colour on the map (#407)
 	}
 	if areas and #areas > 0 then
 		source.areas = areas

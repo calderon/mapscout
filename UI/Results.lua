@@ -12,7 +12,8 @@
 -- A result with sources (an item: what it drops from, who sells it) is shown
 -- once per zone it can be got in (#384): in the open map's section if it is
 -- that zone, else under that zone's group, each time with a row for every
--- source it has there, indented, the nearest first; hovering or clicking one
+-- source it has there, indented, the nearest first (10, then "Show N more");
+-- hovering or clicking one
 -- shows that source alone. Typed words that name sources, not the item
 -- ("linen die", Engine.SourcePass), leave only the sources they name.
 -- With text but no results, a short hint. The list has a limited height and
@@ -43,7 +44,7 @@ Results.MAX_VISIBLE_ROWS = 12
 Results.WIDTH_EXTRA = 28 -- the gear and some air to the right of the box
 Results.MIN_WIDTH = 300 -- never narrower, even when the box is
 Results.DEFAULT_ICON = "Interface\\Icons\\INV_Misc_Map_01"
-Results.MAX_SOURCES = 5 -- source rows under a result
+Results.MAX_SOURCES = 10 -- source rows under a result, then "Show N more"
 Results.SOURCE_INDENT = 16
 Results.TREE_STEP = 12 -- "Elsewhere" as a tree (#445): a continent level with "Elsewhere" (#451), its zones one step in, their rows two
 Results.ELSEWHERE_GAP = 10 -- room above "Elsewhere", apart from the open map's results
@@ -225,18 +226,29 @@ function Results.AddSources(lines, result)
 		end
 		return a.order < b.order
 	end)
+	-- the nearest few; a "Show N more" row keeps the rest, until the text changes
+	local moreKey = unfoldKey(result) .. ":sources"
+	local more
+	if #list > Results.MAX_SOURCES and Results.unfolded[moreKey] ~= true then
+		more = { kind = "showmore", source = true, key = moreKey, hidden = {},
+			text = L.RESULTS_SHOW_MORE:format(#list - Results.MAX_SOURCES) }
+	end
 	for i, each in ipairs(list) do
-		if i > Results.MAX_SOURCES and not result.item.entry.zonePart then -- a zone's: all of them
-			lines[#lines + 1] = { kind = "more", text = L.RESULTS_MORE_SOURCES:format(#list - Results.MAX_SOURCES) }
-			break
-		end
 		local item = { provider = result.item.provider, category = result.item.category, key = result.item.key,
 			entry = each.source }
-		lines[#lines + 1] = {
+		local line = {
 			kind = "result", source = true, text = each.source.name, subtitle = each.source.subtitle,
 			distance = result.inZone and each.yards and ns.FormatDistance(each.yards) or nil,
 			result = { item = item, inZone = result.inZone, parent = result },
 		}
+		if more and i > Results.MAX_SOURCES then
+			more.hidden[#more.hidden + 1] = line
+		else
+			lines[#lines + 1] = line
+		end
+	end
+	if more then
+		lines[#lines + 1] = more
 	end
 end
 
@@ -767,7 +779,6 @@ end
 -- Frames -----------------------------------------------------------------------
 
 local HEADER_COLOR = { 1, 0.82, 0 } -- the game's gold
-local GROUP_COLOR = { 0.6, 0.6, 0.6 }
 local CONTINENT_COLOR = { 0.92, 0.92, 0.92 } -- "Elsewhere" tree (#445): a continent bright...
 local ZONE_COLOR = { 0.85, 0.72, 0.45 } -- ...its zones a soft gold, apart from the grey subtitles
 local SUGGESTION_COLOR = { 0.4, 0.78, 1 } -- a link: it can be clicked
@@ -982,22 +993,21 @@ local function fillRow(row, line, height)
 		row.Name:SetPoint("TOPLEFT", 4, -3)
 		row.Name:SetPoint("RIGHT", row, "RIGHT", -4, 0)
 		row.Name:SetTextColor(HEADER_COLOR[1], HEADER_COLOR[2], HEADER_COLOR[3])
-	elseif line.kind == "showmore" then -- a link, over the results' names
-		row.Name:SetPoint("LEFT", 4 + 16 + 4, 0)
+	elseif line.kind == "showmore" then -- a link, over the results' (or sources') names
+		row.Name:SetPoint("LEFT", 4 + 16 + 4 + (line.source and Results.SOURCE_INDENT or 0) + treeIndent(line), 0)
 		row.Name:SetTextColor(SUGGESTION_COLOR[1], SUGGESTION_COLOR[2], SUGGESTION_COLOR[3])
 	elseif line.kind == "didyoumean" then
 		row.Name:SetPoint("LEFT", 4, 0)
 		row.Name:SetPoint("RIGHT", row, "RIGHT", -4, 0)
 		row.Name:SetTextColor(SUGGESTION_COLOR[1], SUGGESTION_COLOR[2], SUGGESTION_COLOR[3])
 	else
-		local indent = (line.kind == "more" and 24 + Results.SOURCE_INDENT or 4) + treeIndent(line)
+		local indent = 4 + treeIndent(line)
 		if headerGap(line) > 0 or headerBelow(line) > 0 then -- gaps above and below: the name over the one below
 			row.Name:SetPoint("BOTTOMLEFT", indent, (Results.HEADER_HEIGHT - 12) / 2 + headerBelow(line))
 		else
 			row.Name:SetPoint("LEFT", indent, 0)
 		end
-		local color = (line.kind == "continent" and CONTINENT_COLOR) or (line.kind == "group" and ZONE_COLOR)
-			or (line.kind == "more" and GROUP_COLOR) or HEADER_COLOR
+		local color = (line.kind == "continent" and CONTINENT_COLOR) or (line.kind == "group" and ZONE_COLOR) or HEADER_COLOR
 		row.Name:SetTextColor(color[1], color[2], color[3])
 	end
 	local wraps = line.kind == "empty" or line.kind == "hint"
@@ -1706,15 +1716,16 @@ function Results.ClearHighlight()
 end
 
 -- A click on a group row: its points listed under it, or taken away
--- "Show N more" (#448): the open map's other results take its place, until
--- the text changes
+-- "Show N more" (#448): the open map's other results (or a result's other
+-- sources) take its place, until the text changes
 function Results.ShowMore(line)
 	local lines = Results.lines
 	for at, each in ipairs(lines) do
 		if each == line then
-			Results.unfolded[SHOW_MORE_KEY] = true
+			Results.unfolded[line.key or SHOW_MORE_KEY] = true
 			table.remove(lines, at)
 			for i, hidden in ipairs(line.hidden) do
+				hidden.depth = hidden.depth or line.depth -- inside the same header (#445)
 				table.insert(lines, at + i - 1, hidden)
 			end
 			Results.Show(lines, true)

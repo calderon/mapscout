@@ -20,7 +20,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 * **Forgives typos**: *"stormwnd"* still finds Stormwind.
 * **Your quests**: the quests in your log, where to do them or where to turn them in.
 * **Things that move**: an NPC who walks a route shows that route; a vein or an herb that can appear in several spots shows all of them; a creature shows the areas where it is found.
-* **Creatures**: where they are found, in **red** if they attack on sight and in **yellow** if they only fight back. Rares and world bosses players have seen have their own words, `@rare` and `@boss`.
+* **Creatures**: where they are found, as see-through areas in the colour of their level for you (grey, green, yellow, orange, red, as the quest log); their tooltip says whether they attack on sight. Rares and world bosses players have seen have their own words, `@rare` and `@boss`.
 * **Your kills**: a creature's tooltip and card say how many of it you have killed (for a rare one, when you last did) and how many times it has killed you. Counted per character from the day you install MapScout; it stays on your computer.
 * **Items**: where an item drops and what drops it, and which vendors sell it and for how much, the nearest source first.
 * **Light**: untick a whole group in the options and MapScout stops loading it.
@@ -224,7 +224,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 * **Perdona las erratas**: *«ventormneta»* encuentra Ventormenta.
 * **Tus misiones**: las misiones de tu registro, dónde hacerlas o dónde entregarlas.
 * **Lo que se mueve**: un PNJ que recorre un camino enseña ese camino; una mena o una hierba que puede salir en varios sitios los enseña todos; una criatura enseña las zonas donde se encuentra.
-* **Criaturas**: dónde se encuentran, en **rojo** si te atacan al verte y en **amarillo** si solo se defienden. Los raros y jefes del mundo que han visto los jugadores tienen sus propias palabras, `@raro` y `@jefe`.
+* **Criaturas**: dónde se encuentran, como áreas translúcidas del color de su nivel para ti (gris, verde, amarillo, naranja, rojo, como en el registro de misiones); su descripción dice si te atacan nada más verte. Los raros y jefes del mundo que han visto los jugadores tienen sus propias palabras, `@raro` y `@jefe`.
 * **Lo que has matado**: el tooltip y la ficha de una criatura dicen cuántas has matado (si es rara, cuándo fue la última) y cuántas veces te ha matado. Se cuenta por personaje desde el día en que instalas MapScout y no sale de tu ordenador.
 * **Objetos**: dónde cae un objeto y qué lo suelta, y qué vendedores lo venden y a qué precio, lo más cercano primero.
 * **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo.
