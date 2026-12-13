@@ -24,6 +24,14 @@ This page covers following and driving the results list, searching and showing r
 
 `result` is the result's entry (`id`, `name`, `mapID`, `x`, `y` and the other fields its provider gave, such as `spots`) plus `provider` (the provider's id) and `key`.
 
+### Places of areas and spots
+
+A result's `areas` (a creature's outlines, the dots of its spawns) and `spots` (where a vein may be) are lists of places. New in MapScout 2.0, a place can be compact: `MapScoutAPI:Area(mapID, points)` turns a map and its points `{ x1, y1, x2, y2, ... }` (0–1) into one string, a seventh of the memory, precise to 1/65535 of the map. MapScout's own results keep their places this way, so a place you get in a result may be a string: don't read it, pass it back. The table form `{ mapID = 1429, points = { x1, y1, ... } }` is still accepted, as before, and is the only one that may carry an `icon` per place.
+
+| Function | Returns | What it does |
+|---|---|---|
+| `MapScoutAPI:Area(mapID, points)` | string or `nil` | A compact place. `nil` without a map (1–65535) or with an odd or empty list of points. Points outside 0–1 are taken to the edge. |
+
 ## Searching and showing results
 
 New in MapScout 1.2. Before `READY` they do nothing (`Search` gives an empty list).

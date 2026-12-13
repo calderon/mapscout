@@ -15,6 +15,39 @@ function NewNamespace()
 	return ns
 end
 
+-- Places of areas or spots (#418: a string of ns.Area, or a table) as
+-- { mapID, points } with points rounded to 4 decimals, to compare with what a
+-- test expects whatever form they were kept in
+function AsPlace(place)
+	local mapID, points
+	points = {}
+	if type(place) == "string" then
+		local hi, lo = place:byte(1, 2)
+		mapID = hi * 256 + lo
+		for at = 3, #place - 1, 2 do
+			local a, b = place:byte(at, at + 1)
+			points[#points + 1] = (a * 256 + b) / 65535
+		end
+	else
+		mapID = place.mapID
+		for i, value in ipairs(place.points or {}) do
+			points[i] = value
+		end
+	end
+	for i, value in ipairs(points) do
+		points[i] = math.floor(value * 10000 + 0.5) / 10000
+	end
+	return { mapID = mapID, points = points }
+end
+
+function AsPlaces(list)
+	local out = {}
+	for i, place in ipairs(list or {}) do
+		out[i] = AsPlace(place)
+	end
+	return out
+end
+
 -- Runs an addon file like the game does: with the addon name and the
 -- shared namespace as its "..." arguments. Returns the namespace.
 function LoadAddonFile(path, ns)

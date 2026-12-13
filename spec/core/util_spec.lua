@@ -272,6 +272,47 @@ describe("Core/Util.lua", function()
 		end)
 	end)
 
+	describe("areas as strings (#418)", function()
+		it("keeps the map and every point within 1/65535, read back as from a table", function()
+			local points = { 0, 1, 0.123456, 0.987654, 0.5, 0.25 }
+			local area = ns.Area(1453, points)
+			assert.are.equal("string", type(area))
+			assert.are.equal(2 + 4 * 3, #area)
+			assert.are.equal(1453, ns.AreaMap(area))
+			assert.are.equal(3, ns.AreaSize(area))
+			local back = ns.AreaPoints(area)
+			for i, value in ipairs(points) do
+				assert.is_true(math.abs(back[i] - value) <= 0.5 / 65535)
+			end
+			local x, y = ns.AreaPoint(area, 2)
+			assert.are.equal(back[3], x)
+			assert.are.equal(back[4], y)
+			assert.is_nil(ns.AreaPoint(area, 4))
+			assert.is_nil(ns.AreaIcon(area))
+		end)
+
+		it("reads a table place the same way", function()
+			local area = { mapID = 1429, points = { 0.1, 0.2, 0.3, 0.4 }, icon = "coin" }
+			assert.are.equal(1429, ns.AreaMap(area))
+			assert.are.equal(2, ns.AreaSize(area))
+			assert.are.equal(area.points, ns.AreaPoints(area))
+			assert.are.same({ 0.3, 0.4 }, { ns.AreaPoint(area, 2) })
+			assert.are.equal("coin", ns.AreaIcon(area))
+		end)
+
+		it("makes long areas, and clamps points off the map", function()
+			local points = {}
+			for i = 1, 5000 do
+				points[i] = (i % 100) / 100
+			end
+			points[1], points[2] = -0.5, 1.5
+			local area = ns.Area(9999, points)
+			assert.are.equal(2500, ns.AreaSize(area))
+			assert.are.equal(9999, ns.AreaMap(area))
+			assert.are.same({ 0, 1 }, { ns.AreaPoint(area, 1) })
+		end)
+	end)
+
 	describe("NearestSpot (#496)", function()
 		it("finds the same spot and yards as measuring every point with Yards", function()
 			-- maps on two continents, each with its own corner and size in the world

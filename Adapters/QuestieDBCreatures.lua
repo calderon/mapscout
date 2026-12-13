@@ -265,10 +265,10 @@ function QCreatures.Shapes(mapID, spawns, width, height, areas)
 	for _, group in ipairs(groups) do
 		if #group >= QCreatures.MIN_POINTS then
 			local corners = QCreatures.Outline(group, width, height, QCreatures.MARGIN_YARDS)
-			areas[#areas + 1] = { mapID = mapID, points = QCreatures.Simplify(corners, width, height) }
+			areas[#areas + 1] = ns.Area(mapID, QCreatures.Simplify(corners, width, height)) -- a string (#418)
 		else
 			for _, point in ipairs(group) do
-				areas[#areas + 1] = { mapID = mapID, points = { point[1], point[2] } }
+				areas[#areas + 1] = ns.Area(mapID, { point[1], point[2] })
 			end
 		end
 	end
@@ -458,8 +458,9 @@ step = function(build)
 			build.creatures[npcID] = creature
 			build.count = build.count + 1
 			for _, area in ipairs(creature.shaped) do
-				if #area.points > 2 then
-					build.outlines, build.corners = build.outlines + 1, build.corners + #area.points / 2
+				local size = ns.AreaSize(area)
+				if size > 1 then
+					build.outlines, build.corners = build.outlines + 1, build.corners + size
 				else
 					build.dots = build.dots + 1
 				end

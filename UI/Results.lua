@@ -141,7 +141,7 @@ local function subtitle(result, header)
 	if entry.spots then
 		local count = 0
 		for _, list in ipairs(entry.spots) do
-			count = count + #list.points / 2
+			count = count + ns.AreaSize(list)
 		end
 		parts[#parts + 1] = count == 1 and L.RESULTS_SPOT or L.RESULTS_SPOTS:format(count) -- may be at any of them
 	elseif entry.areas and #entry.areas > 1 then
@@ -300,8 +300,9 @@ function Results.SourcesByZone(entry, words)
 		else
 			local byZone, inOrder = {}, {}
 			for _, place in ipairs(places) do
-				local where = ns.MapPlace(place.mapID)
-				local zoneID = where and where.zoneID or place.mapID
+				local placeMap = ns.AreaMap(place)
+				local where = ns.MapPlace(placeMap)
+				local zoneID = where and where.zoneID or placeMap
 				if not byZone[zoneID] then
 					byZone[zoneID] = {}
 					inOrder[#inOrder + 1] = zoneID
@@ -321,7 +322,7 @@ function Results.SourcesByZone(entry, words)
 						copy.areas = byZone[zoneID]
 					end
 					local point = Results.PointsOf({ areas = { first } })[1]
-					copy.mapID, copy.x, copy.y = first.mapID, point and point.x or source.x, point and point.y or source.y
+					copy.mapID, copy.x, copy.y = ns.AreaMap(first), point and point.x or source.x, point and point.y or source.y
 					into(zoneID, copy)
 				end
 			end
@@ -417,19 +418,21 @@ function Results.PointsOf(entry)
 		end
 	elseif type(entry.spots) == "table" then
 		for _, spot in ipairs(entry.spots) do
-			local p = spot.points or {}
-			for i = 1, #p - 1, 2 do
-				list[#list + 1] = { mapID = spot.mapID, x = p[i], y = p[i + 1] }
+			local mapID = ns.AreaMap(spot)
+			for i = 1, ns.AreaSize(spot) do
+				local x, y = ns.AreaPoint(spot, i)
+				list[#list + 1] = { mapID = mapID, x = x, y = y }
 			end
 		end
 	elseif type(entry.areas) == "table" then
 		for _, area in ipairs(entry.areas) do
-			local p, sx, sy, n = area.points or {}, 0, 0, 0
-			for i = 1, #p - 1, 2 do
-				sx, sy, n = sx + p[i], sy + p[i + 1], n + 1
+			local sx, sy, n = 0, 0, ns.AreaSize(area)
+			for i = 1, n do
+				local x, y = ns.AreaPoint(area, i)
+				sx, sy = sx + x, sy + y
 			end
 			if n > 0 then
-				list[#list + 1] = { mapID = area.mapID, x = sx / n, y = sy / n }
+				list[#list + 1] = { mapID = ns.AreaMap(area), x = sx / n, y = sy / n }
 			end
 		end
 	end
@@ -450,7 +453,8 @@ function Results.SplitByMap(entry, mapID)
 	end
 	local here, others = {}, {}
 	for _, list in ipairs(entry[field]) do
-		table.insert(list.mapID and ns.IsMapInside(list.mapID, mapID) and here or others, list)
+		local listMap = ns.AreaMap(list)
+		table.insert(listMap and ns.IsMapInside(listMap, mapID) and here or others, list)
 	end
 	if #here == 0 or #others == 0 then
 		return nil
@@ -459,7 +463,8 @@ function Results.SplitByMap(entry, mapID)
 	for _, source in ipairs(type(entry.sources) == "table" and entry.sources or {}) do
 		local inside = source.mapID ~= nil and ns.IsMapInside(source.mapID, mapID)
 		for _, area in ipairs(source.areas or {}) do
-			inside = inside or (area.mapID ~= nil and ns.IsMapInside(area.mapID, mapID))
+			local areaMap = ns.AreaMap(area)
+			inside = inside or (areaMap ~= nil and ns.IsMapInside(areaMap, mapID))
 		end
 		table.insert(inside and sourcesHere or sourcesOthers, source)
 	end
@@ -478,7 +483,7 @@ function Results.SplitByMap(entry, mapID)
 			copy.subtitle = prefix and zones and (prefix .. " · " .. zones) or prefix or zones
 		end
 		local first = Results.PointsOf({ [field] = { lists[1] } })[1]
-		copy.mapID, copy.x, copy.y = lists[1].mapID, first and first.x or entry.x, first and first.y or entry.y
+		copy.mapID, copy.x, copy.y = ns.AreaMap(lists[1]), first and first.x or entry.x, first and first.y or entry.y
 		return copy
 	end
 	return part(here, sourcesHere), part(others, sourcesOthers)

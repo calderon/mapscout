@@ -129,7 +129,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		load(true)
 		local kobold = byID()[40]
 		local maps = {}
-		for _, each in ipairs(kobold.areas) do
+		for _, each in ipairs(AsPlaces(kobold.areas)) do
 			maps[#maps + 1] = each.mapID
 		end
 		assert.same({ 1426 }, maps) -- the pack's point; QuestieDB's on Dun Morogh too
@@ -157,9 +157,11 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 			local areas = {}
 			Q.Shapes(1426, spawns, 1000, 1000, areas)
 			assert.equal(4, #areas) -- an outline and three dots
-			assert.equal(1426, areas[1].mapID)
-			assert.is_true(#areas[1].points >= 6) -- at least 3 corners
-			assert.same({ mapID = 1426, points = { 0.80, 0.80 } }, areas[2])
+			assert.equal("string", type(areas[1])) -- kept compact (#418)
+			local places = AsPlaces(areas)
+			assert.equal(1426, places[1].mapID)
+			assert.is_true(#places[1].points >= 6) -- at least 3 corners
+			assert.same({ mapID = 1426, points = { 0.80, 0.80 } }, places[2])
 		end)
 
 		it("keeps an outline's corners at least MIN_EDGE_YARDS apart", function()
