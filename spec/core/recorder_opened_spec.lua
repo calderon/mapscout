@@ -89,6 +89,64 @@ describe("Core/RecorderOpened.lua", function()
 		assert.are.equal(0, #told())
 	end)
 
+	describe("fishing pools (#462)", function()
+		local function pools()
+			local list = {}
+			for _, moment in ipairs(heard) do
+				if moment.kind == "pool" then
+					list[#list + 1] = moment.record
+				end
+			end
+			return list
+		end
+
+		it("tells the pool a tooltip named before fishing, where the player stands, even after the bobber's", function()
+			loot, fishing = { { BOBBER } }, true
+			Recorder.NoteObjectName("Sagefish School", 90)
+			Recorder.NoteObjectName("Fishing Bobber", 98) -- hovered to catch
+			frame:Fire("LOOT_OPENED")
+			local list = pools()
+			assert.are.equal(1, #list)
+			assert.are.same({ "Sagefish School", 1436, 0.484, 0.6084 }, { list[1].name, list[1].map, list[1].x, list[1].y })
+			assert.are.equal(0, #told()) -- not an object opened
+		end)
+
+		it("tells nothing without a pool named recently, nor for other loot", function()
+			loot, fishing = { { BOBBER } }, true
+			Recorder.NoteObjectName("Mailbox", 95)
+			frame:Fire("LOOT_OPENED")
+			assert.are.equal(0, #pools())
+			Recorder.NoteObjectName("Floating Wreckage", 50) -- too old
+			frame:Fire("LOOT_OPENED")
+			assert.are.equal(0, #pools())
+			fishing = false
+			Recorder.NoteObjectName("Oily Blackmouth School", 99)
+			loot = { { CHEST } }
+			frame:Fire("LOOT_OPENED")
+			assert.are.equal(0, #pools())
+		end)
+
+		it("knows pools by the words in their names, in English and the client's language", function()
+			assert.is_true(Recorder.IsPoolName("Firefin Snapper School"))
+			assert.is_true(Recorder.IsPoolName("Floating Debris"))
+			assert.is_false(Recorder.IsPoolName("Battered Chest"))
+			assert.is_false(Recorder.IsPoolName(nil))
+			ns.W.POOL_NAMES = { "banco" }
+			assert.is_true(Recorder.IsPoolName("Banco de sabiolas"))
+		end)
+
+		it("keeps one record per pool and place (pure)", function()
+			local list = {}
+			local function pool(x, name)
+				return { name = name or "Sagefish School", locale = "enUS", map = 1436, x = x, y = 0.5 }
+			end
+			assert.is_true(select(3, Recorder.AddPool(list, pool(0.5), 20)))
+			assert.is_false(select(3, Recorder.AddPool(list, pool(0.51), 20))) -- 10 yards
+			assert.is_true(select(3, Recorder.AddPool(list, pool(0.55), 20))) -- 50 yards
+			assert.is_true(select(3, Recorder.AddPool(list, pool(0.5, "Floating Wreckage"), 20)))
+		end)
+	end)
+
 	it("takes a plain name out of the game's colour codes", function()
 		assert.are.equal("Cofre maltrecho", Recorder.PlainName("|cffff00ffCofre maltrecho|r"))
 		assert.is_nil(Recorder.PlainName("  "))

@@ -16,7 +16,7 @@ ns.PackCheck = PackCheck
 -- has it. A player talks to an NPC within a few steps; an entrance's point is
 -- where the player stood up to 3 s before the loading screen.
 PackCheck.YARDS = { npcs = 10, objects = 10, directions = 10, entrances = 20, graveyards = 20, questitems = 10,
-	kills = 10, drops = 10, sightings = 10, opened = 10 }
+	kills = 10, drops = 10, sightings = 10, opened = 10, pools = 20 } -- a pool: within casting range
 
 -- A service NPC's service as kept -> the pack's service kind. Vendors (with
 -- their title, which tells quartermasters apart) are not in the pack yet: so
@@ -245,6 +245,23 @@ function lacks.opened(entry)
 		if type(row) == "table" then
 			for i = 1, #row - 1, 2 do
 				if near(entry.map, entry.x, entry.y, entry.map, row[i], row[i + 1], PackCheck.YARDS.opened) then
+					return false
+				end
+			end
+		end
+	end
+	return true
+end
+
+-- A fishing pool: one of the same name near one of the pack's pool spots
+function lacks.pools(entry)
+	local data = category("gathering")
+	local fishing = data and data.maps and data.maps[entry.map] and data.maps[entry.map].fishing
+	for objectID, row in pairs(fishing or {}) do
+		local names = data.names and data.names[objectID] or {}
+		if names[entry.locale] == entry.name and type(row) == "table" then
+			for i = 1, #row - 1, 2 do
+				if near(entry.map, entry.x, entry.y, entry.map, row[i], row[i + 1], PackCheck.YARDS.pools) then
 					return false
 				end
 			end

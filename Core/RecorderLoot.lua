@@ -285,6 +285,7 @@ Recorder.Listen("LOOT_OPENED", function()
 	Recorder.RecordLoot()
 	if Recorder.RecordOpened then
 		Recorder.RecordOpened()
+		Recorder.RecordPool() -- a fishing pool named just before (#462)
 	end
 end)
 

@@ -239,6 +239,9 @@ function Gathering.PackEntries(data, locale, opened)
 						local entry = Gathering.Entry(("pack:%s:%d:%d"):format(kind, mapID, objectID), kind, mapID,
 							name, points, names.enUS)
 						entry.origin = Gathering.RowOrigin(data, mapID, kind, objectID, row, origins)
+						if kind == "fishing" then -- where players fished, not the pool itself (#462)
+							entry.details = { L.GATHERING_POOL_APPROX }
+						end
 						list[#list + 1] = entry
 					end
 				end

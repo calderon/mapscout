@@ -57,6 +57,9 @@
 --   opened  object  locale  name  uiMap  x  y
 --     a world object opened there (a chest, a book): its ID and its name
 --     from its tooltip (empty when not known)
+--   pool  locale  name  uiMap  x  y
+--     a fishing pool fished in (#462), by its name, where the player stood
+--     (within casting range of it)
 --   drop  item  locale  name  source  sourceID  uiMap  x  y  instance
 --     an item looted there, whatever quests ask for: source and instance as
 --     in questitem
@@ -232,6 +235,9 @@ local ROWS = {
 	end },
 	{ "opened", "opened", function(e)
 		return { e.object, e.locale, e.name, e.map, e.x, e.y }, 6
+	end },
+	{ "pools", "pool", function(e)
+		return { e.locale, e.name, e.map, e.x, e.y }, 5
 	end },
 	{ "drops", "drop", function(e)
 		return { e.item, e.locale, e.name, e.source, e.sourceID, e.map, e.x, e.y, instanceText(e) }, 9

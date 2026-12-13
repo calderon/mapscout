@@ -146,6 +146,14 @@ describe("Providers/Items.lua", function()
 		ns.QuestieAdapter = nil
 	end)
 
+	it("calls what was fished Fishing, where players fished, with the rod's icon (#462)", function()
+		start()
+		local fished = ns.Items.Source(PACK, 21071, { "object", 35591, points = { { 1432, 4092, 4041 } } }, "esES")
+		assert.are.same({ ns.L.ITEMS_SOURCE_FISHING, ns.L.ITEMS_KIND_FISHING, ns.Items.FISHING_ICON },
+			{ fished.name, fished.subtitle, fished.icon })
+		assert.are.same({ { mapID = 1432, points = { 0.4092, 0.4041 } } }, fished.areas)
+	end)
+
 	it("names a container by its item, and places it where that container drops", function()
 		start()
 		local residue = entry(247884)

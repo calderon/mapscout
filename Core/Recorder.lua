@@ -35,6 +35,9 @@
 --     the player stood (Core/RecorderSightings.lua)
 --   "opened": a world object the player opened (a chest, a book), its name
 --     and where (Core/RecorderOpened.lua)
+--   "pool": a fishing pool fished in, by the name its tooltip showed, and
+--     where the player stood (within casting range: approximate; #462;
+--     Core/RecorderOpened.lua)
 --   "drop": any item looted worth noting, what it came from and where
 --     (Core/RecorderLoot.lua); inside an instance, in which one instead
 --     (#432)
