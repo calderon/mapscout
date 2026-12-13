@@ -611,6 +611,24 @@ local function keyOf(wanted)
 	return table.concat(list, ",")
 end
 
+-- How many items there are, the pack's and other sources', counted only up
+-- to just over Items.SYNC_LIMIT
+function Items.Size(pack, others)
+	local n = 0
+	for _ in pairs(pack and pack.items or {}) do
+		n = n + 1
+	end
+	for _, items in pairs(others or {}) do
+		for _ in pairs(items) do
+			n = n + 1
+			if n > Items.SYNC_LIMIT then
+				return n
+			end
+		end
+	end
+	return n
+end
+
 -- (Re)builds the results when what the quest log wants changes
 local function push(force)
 	if not (provider and provider:IsEnabled() and data) then
@@ -619,9 +637,13 @@ local function push(force)
 	local locale = GetLocale()
 	local wanted = Items.Wanted(data, logQuests(), ns.Recorder.QuestItemsWanted(), extra)
 	local key = keyOf(wanted)
-	if force or key ~= wantedKey then
-		wantedKey = key
-		local ids, make = Items.Job(data, locale, wanted, (UnitFactionGroup("player")), extra, loads)
+	if not (force or key ~= wantedKey) then
+		return
+	end
+	wantedKey = key
+	local faction = (UnitFactionGroup("player"))
+	local function start()
+		local ids, make = Items.Job(data, locale, wanted, faction, extra, loads)
 		if #ids <= Items.SYNC_LIMIT then
 			building = nil
 			local entries = {}
@@ -658,6 +680,19 @@ local function push(force)
 			end
 		end
 		C_Timer.After(0, step)
+	end
+	-- thousands of items: what the log wants (above) and the job of building
+	-- them go in different frames (#492: 11 and 13 ms in one at login)
+	if Items.Size(data, extra) > Items.SYNC_LIMIT then
+		local token = {}
+		building = token
+		C_Timer.After(0, function()
+			if building == token and provider:IsEnabled() and data then
+				start()
+			end
+		end)
+	else
+		start()
 	end
 end
 

@@ -240,6 +240,17 @@ describe("Core/RecorderKills.lua", function()
 			assert.is_false(Recorder.ObjectiveNames("Bandido Defiasx", "Bandido Defias"))
 			assert.is_false(Recorder.ObjectiveNames(nil, "Lobo"))
 		end)
+
+		it("KilledNames has a name exactly when QuestsKilling finds it (#492)", function()
+			local objectives = { { "Gromug", "1:1" }, { "Bandido Defias asesinado", "2:1" }, { "Defias Thug slain", "3:1" },
+				{ "Lobo gris del bosque asesinado", "4:1" }, { "A  B", "5:1" }, { "Solo", "6:1" } }
+			local names = { "Gromug", "Bandido Defias", "Defias Thug", "Lobo", "Lobo gris del bosque", "Lobo gris",
+				"A ", "A", "A  B", "Solo", "Bandido", "Defias Thug slain", "", "Nadie" }
+			local killed = Recorder.KilledNames(objectives)
+			for _, name in ipairs(names) do
+				assert.are.equal(Recorder.QuestsKilling(objectives, name) ~= nil, killed[name] == true, name)
+			end
+		end)
 	end)
 
 	describe("keeping", function()

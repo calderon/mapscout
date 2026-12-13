@@ -153,6 +153,25 @@ function Recorder.QuestsKilling(objectives, name)
 	return #quests > 0 and quests or nil
 end
 
+-- Every name the kill objectives can name ({ [name] = true }): an objective's
+-- text itself, and its text without the last word. A name is in it exactly
+-- when Recorder.QuestsKilling finds a quest for it, but looking a name up
+-- here makes no strings (#492: thousands of creatures on every log change).
+function Recorder.KilledNames(objectives)
+	local names = {}
+	for _, objective in ipairs(objectives) do
+		local text = objective[1]
+		if type(text) == "string" and text ~= "" then
+			names[text] = true
+			local name = text:match("^(.*) %S+$")
+			if name and name ~= "" then
+				names[name] = true
+			end
+		end
+	end
+	return names
+end
+
 -- Kills noted in combat, told when it is over
 local waiting = {}
 
