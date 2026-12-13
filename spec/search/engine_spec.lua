@@ -430,6 +430,20 @@ describe("Search engine", function()
 		assert.are.equal(2, loads)
 	end)
 
+	it("keeps eight fields at most per item of the index, the name's words first (#417)", function()
+		provider("p", { entry(1, "Banco de Forjaz", { keywords = { "bank", "money box" }, category = nil, weight = 0.7 }) })
+		local item = ns.Index.Items("p")[1]
+		local fields = 0
+		for _ in pairs(item) do
+			fields = fields + 1
+		end
+		assert.is_true(fields <= 8)
+		assert.are.same({ "banco", "de", "forjaz", "bank", "money", "box" }, item.words)
+		assert.are.equal(3, item.nameCount)
+		assert.are.equal(0.7, ns.Index.Weight(item))
+		assert.are.equal("Banco de Forjaz", search("box")[1]) -- found by a keyword
+	end)
+
 	describe("searching only what is built (#490)", function()
 		local function big(n)
 			local list = {}

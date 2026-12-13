@@ -101,13 +101,14 @@ end
 local EXACT, PREFIX, CONTAINS = LEVEL.exact, LEVEL.prefix, LEVEL.contains
 local find, byte = string.find, string.byte
 
-local function wordLevel(word, words, prefixOnly)
+-- (words[from..to]: an item's name words or its keyword words, #417)
+local function wordLevel(word, words, prefixOnly, from, to)
 	local best = 0
 	-- a word of 1 or 2 letters that must start a word: compared letter by
 	-- letter, without looking through the whole word (#347)
 	local short = prefixOnly and #word <= 2
 	local b1, b2 = byte(word, 1, 2)
-	for i = 1, #words do
+	for i = from, to do
 		local candidate = words[i]
 		if candidate == word then
 			return EXACT
@@ -132,8 +133,8 @@ local function wordLevel(word, words, prefixOnly)
 end
 
 -- Whether a list of words has this very word
-local function hasWord(words, word)
-	for i = 1, #words do
+local function hasWord(words, word, from, to)
+	for i = from, to do
 		if words[i] == word then
 			return true
 		end
@@ -170,12 +171,12 @@ local function isClose(word, candidate, max)
 	return close
 end
 
-local function fuzzyLevel(word, words)
+local function fuzzyLevel(word, words, from, to)
 	local max = allowedTypos(word)
 	if max == 0 then
 		return 0
 	end
-	for i = 1, #words do
+	for i = from, to do
 		if isClose(word, words[i], max) then
 			return FUZZY_LEVEL
 		end
@@ -187,25 +188,27 @@ end
 local function score(item, query, fuzzy)
 	local total = 0
 	local words = query.words
-	local keywordWords = item.keywordWords
+	local all, names = item.words, item.nameCount -- name words, then keyword words (#417)
+	local count = #all
+	local hasKeywords = count > names
 	local short = Engine.SHORT_WORD
 	for w = 1, #words do
 		local word = words[w]
 		local prefixOnly = #word <= short
-		local level = wordLevel(word, item.nameWords, prefixOnly)
-		if level >= PREFIX and level < EXACT and #keywordWords > 0 then
+		local level = wordLevel(word, all, prefixOnly, 1, names)
+		if level >= PREFIX and level < EXACT and hasKeywords then
 			-- the name starts with it: only an exact keyword is better (#347)
-			if hasWord(keywordWords, word) then
+			if hasWord(all, word, names + 1, count) then
 				level = EXACT - KEYWORD_PENALTY
 			end
-		elseif level < EXACT and #keywordWords > 0 then
-			local keywordLevel = wordLevel(word, keywordWords, prefixOnly) - KEYWORD_PENALTY
+		elseif level < EXACT and hasKeywords then
+			local keywordLevel = wordLevel(word, all, prefixOnly, names + 1, count) - KEYWORD_PENALTY
 			if keywordLevel > level then
 				level = keywordLevel
 			end
 		end
 		if level == 0 and fuzzy then
-			level = math.max(fuzzyLevel(word, item.nameWords), fuzzyLevel(word, item.keywordWords))
+			level = fuzzyLevel(word, all, 1, count)
 		end
 		if level == 0 then
 			return nil
@@ -220,7 +223,7 @@ local function score(item, query, fuzzy)
 	elseif #query.words > 1 and item.name:find(text, 1, true) then
 		total = total + BONUS_NAME_CONTAINS
 	end
-	return total + item.weight * WEIGHT_POINTS
+	return total + ns.Index.Weight(item) * WEIGHT_POINTS
 end
 
 -- Candidates -----------------------------------------------------------------
@@ -256,7 +259,7 @@ end
 -- Whether an item of a provider the filters want (want) is a candidate: in a
 -- wanted category, and not in one the player turned off
 local function allowed(item, want)
-	local category = item.category
+	local category = item.entry.category
 	return (want == true or category and want[category])
 		and (not category or ns.Registry.IsCategoryEnabled(item.provider, category)) and true or false
 end
@@ -301,7 +304,7 @@ local function lookedUp(query)
 	end
 	local items, checked = {}, {} -- checked: provider -> category -> allowed, once per search
 	ns.Index.Lookup(word, #word <= Engine.SHORT_WORD, ids, function(item)
-		local provider, category = item.provider, item.category or false
+		local provider, category = item.provider, item.entry.category or false
 		local known = checked[provider]
 		if not known then
 			known = {}
@@ -738,7 +741,7 @@ function Engine.Search(query, opts)
 		if #query.filters > 0 then
 			local pool = candidates(query)
 			for i = 1, #pool do
-				top:add(pool[i], pool[i].weight * WEIGHT_POINTS)
+				top:add(pool[i], ns.Index.Weight(pool[i]) * WEIGHT_POINTS)
 			end
 			stats.candidates = #pool
 		end
@@ -791,7 +794,7 @@ function Engine.Search(query, opts)
 				local skip = false
 				if not Engine.FULL_SCAN and otherTop.n >= otherTop.max and not (anyFavorite and favorites[item.key])
 					and topFor(item) == otherTop then
-					local most = wordsMost + item.weight * WEIGHT_POINTS
+					local most = wordsMost + ns.Index.Weight(item) * WEIGHT_POINTS
 						+ (byte(item.name, 1) == firstByte and BONUS_SAME_NAME or otherBonus)
 					skip = most < otherScores[1]
 				end
@@ -941,16 +944,15 @@ local function vocabulary(query)
 	local pool = candidates(query)
 	for i = 1, #pool do
 		local item = pool[i]
-		for _, words in ipairs({ item.nameWords, item.keywordWords }) do
-			for w = 1, #words do
-				local word = words[w]
-				local n = count[word]
-				if not n then
-					list[#list + 1] = word
-					n = 0
-				end
-				count[word] = n + 1
+		local words = item.words
+		for w = 1, #words do
+			local word = words[w]
+			local n = count[word]
+			if not n then
+				list[#list + 1] = word
+				n = 0
 			end
+			count[word] = n + 1
 		end
 	end
 	vocab = { list = list, count = count, text = " " .. table.concat(list, " ") }
@@ -1000,8 +1002,8 @@ end
 -- How a word is written in a name that has it ("buzon" -> "buzón"), lowercase
 local function written(query, word)
 	for _, item in ipairs(candidates(query)) do
-		for _, w in ipairs(item.nameWords) do
-			if w == word then
+		for i = 1, item.nameCount do
+			if item.words[i] == word then
 				for token in item.entry.name:gmatch("[^%s%p]+") do
 					if ns.Normalize(token) == word then
 						return token:lower()
