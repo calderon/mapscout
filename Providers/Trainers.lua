@@ -244,6 +244,7 @@ function Trainers.Expand(entries, lists, near)
 end
 
 local aliases = ns.Words("TRAINER")
+ns.Registry.Trust("trainers") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("trainers", {
 	name = L.TRAINERS_NAME,
 	description = L.TRAINERS_DESCRIPTION,

@@ -185,6 +185,7 @@ function Services.SetExtra(source, entries)
 	push()
 end
 
+ns.Registry.Trust("services") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("services", {
 	name = L.SERVICES_NAME,
 	description = L.SERVICES_DESCRIPTION,

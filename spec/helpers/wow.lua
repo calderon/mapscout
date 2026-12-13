@@ -8,7 +8,7 @@ local ADDON_NAME = "MapScout"
 -- A fresh addon namespace (the "ns" every addon file receives), with the
 -- language files already loaded, as in the game (they come first in the .toc).
 function NewNamespace()
-	local ns = {}
+	local ns = { TESTS = true } -- the registry checks every entry in full, also MapScout's own
 	for _, path in ipairs({ "Locales/enUS.lua", "Locales/esES.lua" }) do
 		assert(loadfile(path))(ADDON_NAME, ns)
 	end

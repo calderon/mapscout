@@ -216,6 +216,7 @@ function Dungeons.SetExtra(source, entrances)
 	push()
 end
 
+ns.Registry.Trust("dungeons") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("dungeons", {
 	name = L.DUNGEONS_NAME,
 	description = L.DUNGEONS_DESCRIPTION,

@@ -23,6 +23,13 @@
 -- thousands of entries): the provider promises never to change that list or
 -- its entries again; to change anything, it calls SetEntries with a new list.
 --
+-- Each entry is checked (Registry.EntryProblem); a bad one is skipped with one
+-- warning. A long list (over Registry.STEP_ABOVE entries) is checked in steps
+-- within the frame budget: its entries replace the old
+-- ones a few frames later, and until then the provider must not change them.
+-- MapScout's own providers (Registry.Trust) only get the quick checks in the
+-- game; their points, areas and sources are checked by the tests.
+--
 -- A disabled provider keeps nothing: its entries are dropped and SetEntries
 -- is ignored until it is enabled again (then OnEnable is called, and pushes
 -- them again). A provider whose code fails 3 times is turned off for the
@@ -199,8 +206,9 @@ local function sourcesProblem(sources)
 end
 Registry.SourcesProblem = sourcesProblem
 
--- Returns nil if the entry is fine, or what is wrong with it.
-local function entryProblem(record, entry)
+-- What is quick to check of an entry (id, name, place, category, flags), or
+-- nil when it is fine
+local function quickProblem(record, entry)
 	if type(entry) ~= "table" then
 		return "not a table"
 	end
@@ -224,6 +232,15 @@ local function entryProblem(record, entry)
 	if entry.roams ~= nil and type(entry.roams) ~= "boolean" then
 		return "roams must be true or false"
 	end
+	if entry.unfolded ~= nil and type(entry.unfolded) ~= "boolean" then
+		return "unfolded must be true or false"
+	end
+	return nil
+end
+
+-- What takes long to check: every point of its route, spots, areas, named
+-- points and sources
+local function deepProblem(entry)
 	if entry.route ~= nil then
 		local problem = routeProblem(entry.route)
 		if problem then
@@ -242,9 +259,6 @@ local function entryProblem(record, entry)
 			return problem
 		end
 	end
-	if entry.unfolded ~= nil and type(entry.unfolded) ~= "boolean" then
-		return "unfolded must be true or false"
-	end
 	if entry.points ~= nil then
 		local problem = pointsProblem(entry.points)
 		if problem then
@@ -256,7 +270,29 @@ local function entryProblem(record, entry)
 	end
 	return nil
 end
+
+-- Returns nil if the entry is fine, or what is wrong with it.
+local function entryProblem(record, entry)
+	return quickProblem(record, entry) or deepProblem(entry)
+end
 Registry.EntryProblem = entryProblem
+Registry.QuickProblem = quickProblem -- /ms debug perf check
+
+-- MapScout's own providers: their entries are built by code the tests check,
+-- so the game only checks what is quick (ns.TESTS: the tests check it all)
+local trusted = {}
+
+function Registry.Trust(id)
+	trusted[id] = true
+end
+
+function Registry.IsTrusted(id)
+	return trusted[id] == true
+end
+
+-- A list longer than this is checked in steps (also MapScout's own: in the
+-- game even the quick checks of 9,000 entries took 70 ms at login)
+Registry.STEP_ABOVE = 300
 
 -- Saved state ---------------------------------------------------------------
 
@@ -320,6 +356,7 @@ function disable(record)
 	end
 	record.enabled = false
 	record.entries = {}
+	record.checking = nil -- a list still being checked is dropped
 	record.pendingEntries, record.pendingOptions = nil, nil
 	notify("toggled", record.id, false)
 	if not record.failed then
@@ -331,6 +368,60 @@ end
 
 local Handle = {}
 Handle.__index = Handle
+
+-- Checks the job's entries from job.i up to `last`, keeping the good ones
+local function checkSome(job, record, last)
+	local list, entries = job.list, job.entries
+	for i = job.i, last do
+		local entry = list[i]
+		local problem = quickProblem(record, entry) or (not job.quick and deepProblem(entry)) or nil
+		if problem then
+			job.skipped = job.skipped + 1
+			job.firstProblem = job.firstProblem or problem
+		else
+			entries[#entries + 1] = job.frozen and entry or ns.CopyTable(entry)
+		end
+	end
+	job.i = last + 1
+end
+
+local function finishCheck(record, job)
+	record.entries = job.entries
+	record.skipped = job.skipped
+	if job.skipped > 0 and not record.warnedEntries then
+		record.warnedEntries = true
+		geterrorhandler()(("MapScout: provider %q: %d entries skipped (first problem: %s)"):format(record.id,
+			job.skipped, job.firstProblem))
+	end
+	notify("entries", record.id)
+end
+
+-- Entries per piece of a step: the time is looked at between pieces
+Registry.CHECK_PIECE = 25
+
+-- One step of checking a long list: as much as the frame budget lets, then
+-- the next frame. Gone when the provider is turned off or gives a new list.
+local function checkStep(record, job)
+	if record.checking ~= job or not record.enabled then
+		return
+	end
+	local budget = ns.FrameBudget()
+	if budget > 0 then
+		local started, total = debugprofilestop(), #job.list
+		repeat
+			checkSome(job, record, math.min(job.i + Registry.CHECK_PIECE - 1, total))
+		until job.i > total or debugprofilestop() - started >= budget
+		ns.SpendFrameBudget(debugprofilestop() - started)
+	end
+	if job.i > #job.list then
+		record.checking = nil
+		finishCheck(record, job)
+	else
+		C_Timer.After(0, function()
+			checkStep(record, job)
+		end)
+	end
+end
 
 function Handle:SetEntries(list, options)
 	local record = self.record
@@ -344,28 +435,23 @@ function Handle:SetEntries(list, options)
 		record.pendingEntries, record.pendingOptions = list, options -- applied when MapScout is ready
 		return
 	end
-	local frozen = options ~= nil and options.frozen == true
 	if not record.enabled then
 		return -- nothing is kept for a disabled provider
 	end
-	local entries, skipped, firstProblem = {}, 0, nil
-	for _, entry in ipairs(list) do
-		local problem = entryProblem(record, entry)
-		if problem then
-			skipped = skipped + 1
-			firstProblem = firstProblem or problem
-		else
-			entries[#entries + 1] = frozen and entry or ns.CopyTable(entry)
-		end
+	local quick = trusted[record.id] and not ns.TESTS
+	local job = { list = list, frozen = options ~= nil and options.frozen == true, quick = quick, i = 1,
+		entries = {}, skipped = 0 }
+	record.checking = nil -- a newer list replaces one still being checked
+	if #list <= Registry.STEP_ABOVE then
+		local started = debugprofilestop()
+		checkSome(job, record, #list)
+		local checked = debugprofilestop()
+		finishCheck(record, job)
+		record.timing = { check = checked - started, notify = debugprofilestop() - checked } -- /ms debug perf
+	else
+		record.checking = job
+		checkStep(record, job)
 	end
-	record.entries = entries
-	record.skipped = skipped
-	if skipped > 0 and not record.warnedEntries then
-		record.warnedEntries = true
-		geterrorhandler()(("MapScout: provider %q: %d entries skipped (first problem: %s)"):format(record.id, skipped,
-			firstProblem))
-	end
-	notify("entries", record.id)
 end
 
 function Handle:Invalidate(mapID)

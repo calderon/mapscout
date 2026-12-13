@@ -341,6 +341,7 @@ local function category(id, name, words)
 end
 
 local aliases = ns.Words("CREATURES")
+ns.Registry.Trust("creatures") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("creatures", {
 	name = L.CREATURES_NAME,
 	description = L.CREATURES_DESCRIPTION,

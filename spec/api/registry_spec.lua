@@ -260,6 +260,107 @@ describe("API/Registry.lua", function()
 		end)
 	end)
 
+	describe("checking entries in steps and trusting our own (#421)", function()
+		local function long(n, bad)
+			local list = {}
+			for i = 1, n do
+				list[i] = entry(i, { areas = { { mapID = 1429, points = { 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 } } } })
+			end
+			for _, i in ipairs(bad or {}) do
+				list[i].areas = { { mapID = 1429, points = { 2, 2 } } } -- off the map
+			end
+			return list
+		end
+
+		local function setup()
+			load()
+			login()
+			Registry.STEP_ABOVE, Registry.CHECK_PIECE = 10, 5
+			-- every piece takes 1 ms of a 4 ms budget: a few pieces per frame
+			local clock = 0
+			StubGlobals({ debugprofilestop = function()
+				clock = clock + 1
+				return clock
+			end })
+		end
+
+		it("checks another addon's long list in steps, then gives its entries at once", function()
+			setup()
+			local provider = MapScoutAPI:RegisterProvider("p", { name = "P" })
+			provider:SetEntries({ entry("old") })
+			events = {}
+			provider:SetEntries(long(60, { 7, 40 }))
+			assert.are.equal(1, #Registry.Get("p").entries) -- the old ones until the check ends
+			assert.are.same({}, events)
+			local frames = 0
+			while PendingTimers() > 0 do
+				RunTimers()
+				frames = frames + 1
+			end
+			assert.is_true(frames > 1)
+			assert.are.equal(58, #Registry.Get("p").entries)
+			assert.are.equal(2, Registry.Get("p").skipped)
+			assert.are.equal(1, #ReportedErrors)
+			assert.matches("areas[1]: points must be numbers from 0 to 1", ReportedErrors[1], 1, true)
+			assert.are.same({ "entries p nil" }, events)
+		end)
+
+		it("checks a short list from another addon at once", function()
+			setup()
+			local provider = MapScoutAPI:RegisterProvider("p", { name = "P" })
+			provider:SetEntries(long(10, { 3 }))
+			assert.are.equal(9, #Registry.Get("p").entries)
+			assert.are.equal(0, PendingTimers())
+		end)
+
+		it("drops a list still being checked when a newer one comes or the provider is turned off", function()
+			setup()
+			local provider = MapScoutAPI:RegisterProvider("p", { name = "P" })
+			provider:SetEntries(long(60))
+			provider:SetEntries({ entry("new") })
+			while PendingTimers() > 0 do
+				RunTimers()
+			end
+			assert.are.equal(1, #Registry.Get("p").entries)
+			assert.are.equal("new", Registry.Get("p").entries[1].id)
+			provider:SetEntries(long(60))
+			Registry.SetEnabled("p", false)
+			while PendingTimers() > 0 do
+				RunTimers()
+			end
+			assert.are.same({}, Registry.Get("p").entries)
+		end)
+
+		it("in the game, checks only what is quick for MapScout's own providers, in steps when long", function()
+			setup()
+			ns.TESTS = nil -- as in the game
+			Registry.Trust("own")
+			assert.is_true(Registry.IsTrusted("own"))
+			local provider = MapScoutAPI:RegisterProvider("own", { name = "Own" })
+			local short = long(10, { 3 })
+			provider:SetEntries(short, { frozen = true })
+			assert.are.equal(0, PendingTimers())
+			assert.are.equal(10, #Registry.Get("own").entries) -- the bad areas pass
+			local list = long(60, { 7 })
+			list[8] = { id = 8 } -- no name: still caught
+			provider:SetEntries(list, { frozen = true })
+			assert.are.equal(10, #Registry.Get("own").entries) -- the old ones until the check ends
+			while PendingTimers() > 0 do
+				RunTimers()
+			end
+			assert.are.equal(59, #Registry.Get("own").entries)
+			assert.matches("name is required", ReportedErrors[1], 1, true)
+		end)
+
+		it("in the tests, checks MapScout's own providers in full", function()
+			setup()
+			Registry.Trust("own")
+			local provider = MapScoutAPI:RegisterProvider("own", { name = "Own" })
+			provider:SetEntries(long(8, { 7 }), { frozen = true })
+			assert.are.equal(7, #Registry.Get("own").entries)
+		end)
+	end)
+
 	describe("turning on and off", function()
 		it("drops the entries, calls OnDisable and saves the choice", function()
 			load()

@@ -101,6 +101,7 @@ ns.RegisterDebug("spirithealers", function()
 end, L.DEBUG_SPIRIT_HEALERS)
 
 local aliases = ns.Words("SPIRIT_HEALERS")
+ns.Registry.Trust("spirithealers") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("spirithealers", {
 	name = L.SPIRIT_HEALERS_NAME,
 	description = L.SPIRIT_HEALERS_DESCRIPTION,

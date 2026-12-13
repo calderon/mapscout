@@ -151,6 +151,7 @@ ns.RegisterDebug("transport", function()
 end, L.DEBUG_TRANSPORT)
 
 local provider
+ns.Registry.Trust("transport") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("transport", {
 	name = L.TRANSPORT_NAME,
 	description = L.TRANSPORT_DESCRIPTION,

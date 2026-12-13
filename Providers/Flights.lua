@@ -103,6 +103,7 @@ function Flights.LearnKnown()
 	return learnt
 end
 
+ns.Registry.Trust("flights") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("flights", {
 	name = L.FLIGHTS_NAME,
 	description = L.FLIGHTS_DESCRIPTION,
