@@ -86,7 +86,15 @@ describe("Providers/Items.lua", function()
 		rawset(_G, "MapScoutDataForever", nil)
 	end)
 
+	-- The results are built in steps (#488): what is pending is run first
+	local function settle()
+		while PendingTimers() > 0 do
+			RunTimers()
+		end
+	end
+
 	local function entries()
+		settle()
 		return ns.Registry.Get("items").entries
 	end
 
@@ -99,6 +107,7 @@ describe("Providers/Items.lua", function()
 	end
 
 	local function search(text)
+		settle()
 		local found = {}
 		for i, r in ipairs((ns.Engine.Search(ns.Query.Parse(text)))) do
 			found[i] = r.item.entry
@@ -310,16 +319,17 @@ describe("Providers/Items.lua", function()
 			assert.are.equal(2589, search("@objeto lino dun morogh")[1].id) -- where it drops still is
 		end)
 
-		it("with thousands, are built over several frames, all of them (#492)", function()
+		it("are built in steps when the frame budget runs out, all of them (#488)", function()
 			start()
 			local before = #entries()
-			ns.Items.SYNC_LIMIT = 5
+			ns.FRAME_BUDGET_MS = 1e-9 -- every pause lets the frame go
 			local many = {}
 			for itemID = 9001, 9030 do
 				many[itemID] = { names = { esES = "Cosa " .. itemID }, sources = { vendor(itemID, 66, "Tharynn", 1426) } }
 			end
 			ns.Items.SetExtra("test", many)
-			assert.are.equal(before, #entries()) -- nothing yet in this frame
+			assert.are.equal(before, #ns.Registry.Get("items").entries) -- nothing yet in this frame
+			assert.is_true(PendingTimers() > 0)
 			while PendingTimers() > 0 do
 				RunTimers()
 			end

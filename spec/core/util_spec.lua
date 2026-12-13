@@ -252,6 +252,61 @@ describe("Core/Util.lua", function()
 		end)
 	end)
 
+	describe("work in steps (#488)", function()
+		local function count(n, out)
+			return function()
+				for i = 1, n do
+					out[#out + 1] = i
+					ns.StepPause()
+				end
+			end
+		end
+
+		it("runs at once when it fits in the frame, and StepPause does nothing outside it", function()
+			ns.StepPause() -- outside a job: nothing
+			local out = {}
+			local job = ns.RunInSteps(count(10, out))
+			assert.is_true(job.done)
+			assert.are.equal(10, #out)
+			assert.are.equal(0, PendingTimers())
+		end)
+
+		it("lets the frame go when the budget is spent, and goes on in the next ones", function()
+			local clock = 0
+			StubGlobals({ debugprofilestop = function()
+				clock = clock + 1 -- every look at the clock: 1 ms
+				return clock
+			end })
+			local out = {}
+			local job = ns.RunInSteps(count(20, out))
+			assert.is_nil(job.done)
+			assert.is_true(#out < 20)
+			local frames = 0
+			while PendingTimers() > 0 do
+				RunTimers()
+				frames = frames + 1
+			end
+			assert.is_true(job.done)
+			assert.is_true(frames > 1)
+			assert.are.equal(20, #out)
+		end)
+
+		it("stops when told, and reports an error once", function()
+			ns.FRAME_BUDGET_MS = 1e-9
+			local out = {}
+			local job = ns.RunInSteps(count(20, out))
+			ns.StopSteps(job)
+			while PendingTimers() > 0 do
+				RunTimers()
+			end
+			assert.is_true(#out < 20)
+			ns.FRAME_BUDGET_MS = 4
+			ns.RunInSteps(function() error("boom") end)
+			assert.are.equal(1, #ReportedErrors)
+			assert.matches("boom", ReportedErrors[1])
+		end)
+	end)
+
 	describe("quest difficulty", function()
 		it("says how hard a quest is for the player, as the quest log", function()
 			local function at(questLevel, required) return ns.QuestDifficulty(questLevel, required, 10, 6) end

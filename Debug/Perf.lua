@@ -35,6 +35,7 @@ Perf.PIECES = {
 	{ "Creatures", "Joined" }, { "Creatures", "Order" }, { "Creatures", "Wanted" }, { "Creatures", "Entries" },
 	{ "Items", "Wanted" }, { "Items", "Job" }, { "Items", "PackVendors" }, { "Items", "Entries" },
 	{ "Services", "Expand" }, { "Trainers", "Expand" },
+	{ "Packs", "Get" }, { "Geography", "Entries" }, { "Geography", "PackEntries" },
 }
 Perf.MAX_STALLS = 100
 
@@ -242,8 +243,17 @@ function Perf.Start(name, every)
 				local start = debugprofilestop()
 				local a, b, c = original(...)
 				local ms = debugprofilestop() - start
-				add(part("events"), label, ms)
-				stall(label, ms)
+				local first = ...
+				local what = type(first) == "string" and (label .. " " .. first) or label -- Packs.Get "items"
+				if coroutine.running() then
+					-- inside work in steps (ns.RunInSteps): it may have paused across
+					-- frames, so its time is not one frame's; each slice is measured
+					-- by what it spends of the frame budget
+					what = what .. " (in steps)"
+				else
+					stall(what, ms)
+				end
+				add(part("events"), what, ms)
 				return a, b, c
 			end
 		end
@@ -322,6 +332,10 @@ function Perf.Stop()
 	if session.search then
 		ns.Engine.Search = session.search
 		session.search = nil
+	end
+	session.enables = {} -- how long turning each provider on took, the last time
+	for _, record in ipairs(ns.Registry.List()) do
+		session.enables[record.id] = record.enableMs
 	end
 	local built, items = ns.Index.Stats()
 	local words, letters = ns.Index.WordStats()

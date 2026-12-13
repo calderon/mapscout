@@ -54,7 +54,6 @@ Items.WEIGHT = 0.5
 Items.MAX_ZONES = 3 -- zones named in an item's subtitle, then "... and N more"
 Items.QUEST_WEIGHT = 0.8 -- a quest of the log asks for it
 Items.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
-Items.SYNC_LIMIT = 1000 -- more items than this are built in steps, a few each frame (#384)
 
 -- The middle of an outline's points (it is convex: the middle is inside)
 local function middle(points)
@@ -500,10 +499,12 @@ function Items.Wanted(data, log, asked, extra)
 	local wanted = {}
 	for itemID, item in pairs(data and data.items or {}) do
 		wanted[itemID] = inLog(item.quests, log) or asking(itemID, item.names, log, asked)
+		ns.StepPause()
 	end
 	for _, items in pairs(extra or {}) do
 		for itemID, more in pairs(items) do
 			wanted[itemID] = wanted[itemID] or asking(itemID, more.names, log, asked)
+			ns.StepPause()
 		end
 	end
 	return wanted
@@ -554,6 +555,7 @@ local function joined(extra, loads)
 				list[itemID] = { names = seen.names, sources = sources, zones = seen.zones or more.zones,
 					load = seen.load or more.load }
 			end
+			ns.StepPause()
 		end
 	end
 	return list, origins
@@ -597,7 +599,8 @@ end
 
 local provider
 local data, wantedKey -- the pack's items while on, and which ones a quest wants
-local building -- the results being built in steps, or nil
+local job -- the results being built in steps (ns.RunInSteps), or nil
+local forced -- a rebuild was asked for whatever the log wants (push(true)), not done yet
 local waiting -- a look at the quest log is due
 local extra = {} -- source -> its items (Items.SetExtra)
 local loads = {} -- source -> how it works out an item's sources later, if it does
@@ -611,89 +614,34 @@ local function keyOf(wanted)
 	return table.concat(list, ",")
 end
 
--- How many items there are, the pack's and other sources', counted only up
--- to just over Items.SYNC_LIMIT
-function Items.Size(pack, others)
-	local n = 0
-	for _ in pairs(pack and pack.items or {}) do
-		n = n + 1
-	end
-	for _, items in pairs(others or {}) do
-		for _ in pairs(items) do
-			n = n + 1
-			if n > Items.SYNC_LIMIT then
-				return n
-			end
-		end
-	end
-	return n
-end
-
--- (Re)builds the results when what the quest log wants changes
+-- (Re)builds the results when what the quest log wants changes, or always
+-- (force). In steps (ns.RunInSteps, #488): with QuestieDB's thousands of
+-- items, working out what the log wants and building them took 30-70 ms in
+-- one frame. A newer push replaces one still running.
 local function push(force)
 	if not (provider and provider:IsEnabled() and data) then
 		return
 	end
-	local locale = GetLocale()
-	local wanted = Items.Wanted(data, logQuests(), ns.Recorder.QuestItemsWanted(), extra)
-	local key = keyOf(wanted)
-	if not (force or key ~= wantedKey) then
-		return
-	end
-	wantedKey = key
-	local faction = (UnitFactionGroup("player"))
-	local function start()
-		local ids, make = Items.Job(data, locale, wanted, faction, extra, loads)
-		if #ids <= Items.SYNC_LIMIT then
-			building = nil
-			local entries = {}
-			for _, itemID in ipairs(ids) do
-				entries[#entries + 1] = make(itemID)
-			end
-			provider:SetEntries(entries, { frozen = true })
+	forced = forced or force
+	ns.StopSteps(job)
+	job = ns.RunInSteps(function()
+		local locale = GetLocale()
+		local wanted = Items.Wanted(data, logQuests(), ns.Recorder.QuestItemsWanted(), extra)
+		local key = keyOf(wanted)
+		if not (forced or key ~= wantedKey) then
 			return
 		end
-		-- thousands (QuestieDB's): a few each frame, so the game never stalls
-		local build = { ids = ids, make = make, index = 1, entries = {} }
-		building = build
-		local function step()
-			if building ~= build then
-				return -- replaced by a newer build, or turned off
-			end
-			local budget = ns.FrameBudget()
-			local started = debugprofilestop()
-			while build.index <= #build.ids and budget > 0 do
-				build.entries[#build.entries + 1] = build.make(build.ids[build.index])
-				build.index = build.index + 1
-				if debugprofilestop() - started > budget then
-					break
-				end
-			end
-			ns.SpendFrameBudget(debugprofilestop() - started)
-			if build.index <= #build.ids then
-				C_Timer.After(0, step)
-				return
-			end
-			building = nil
-			if provider:IsEnabled() then
-				provider:SetEntries(build.entries, { frozen = true })
-			end
+		local ids, make = Items.Job(data, locale, wanted, (UnitFactionGroup("player")), extra, loads)
+		local entries = {}
+		for _, itemID in ipairs(ids) do
+			entries[#entries + 1] = make(itemID)
+			ns.StepPause()
 		end
-		C_Timer.After(0, step)
-	end
-	-- thousands of items: what the log wants (above) and the job of building
-	-- them go in different frames (#492: 11 and 13 ms in one at login)
-	if Items.Size(data, extra) > Items.SYNC_LIMIT then
-		local token = {}
-		building = token
-		C_Timer.After(0, function()
-			if building == token and provider:IsEnabled() and data then
-				start()
-			end
-		end)
-	else
-		start()
-	end
+		if provider:IsEnabled() then
+			wantedKey, forced = key, nil
+			provider:SetEntries(entries, { frozen = true })
+		end
+	end)
 end
 
 -- What another source knows of items (nil drops it): { [itemID] = { names =
@@ -728,7 +676,9 @@ provider = MapScoutAPI:RegisterProvider("items", {
 	filter = table.remove(aliases, 1), -- the main @ word (English, singular)
 	filterAliases = aliases,
 	OnEnable = function()
+		local started = debugprofilestop()
 		data = ns.Packs.Get("items")
+		ns.SpendFrameBudget(debugprofilestop() - started) -- ~11 ms: the build starts in the next frame
 		wantedKey = nil
 		push(true)
 		ns.RegisterEvent("QUEST_LOG_UPDATE", "Items", function()
@@ -743,7 +693,8 @@ provider = MapScoutAPI:RegisterProvider("items", {
 	end,
 	OnDisable = function()
 		ns.UnregisterEvent("QUEST_LOG_UPDATE", "Items")
-		data, wantedKey, building, made = nil, nil, nil, {}
+		ns.StopSteps(job)
+		data, wantedKey, job, forced, made = nil, nil, nil, nil, {}
 		ns.Packs.Release("items")
 	end,
 })
