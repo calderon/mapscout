@@ -61,7 +61,9 @@ function SearchBar.Search(quiet)
 		-- "@mi": wait for the word to be chosen or for more text (stats.waiting)
 		results, stats = {}, { waiting = true }
 	else
-		results, stats = ns.Engine.Search(query, { zoneMapID = ns.Map.GetMapID() })
+		-- only what the index has built: the rest is built in steps and found
+		-- when it is (#490)
+		results, stats = ns.Engine.Search(query, { zoneMapID = ns.Map.GetMapID(), ready = true })
 	end
 	stats.ms = debugprofilestop() - start
 	stats.quiet = quiet == true or nil
@@ -469,6 +471,14 @@ ns.Registry.Listen(function(what)
 		if SearchBar.box and SearchBar.box:GetText() ~= "" then
 			schedule(true)
 		end
+	end
+end)
+
+-- A part of the index a search went without is built: search again, quietly
+ns.Index.Listen(function(what)
+	local last = SearchBar.last
+	if what == "built" and SearchBar.box and SearchBar.box:GetText() ~= "" and last and last.stats.partial then
+		schedule(true) -- only when the list on show went without a part
 	end
 end)
 

@@ -415,6 +415,51 @@ describe("Search engine", function()
 			ChatLog[#ChatLog])
 	end)
 
+	describe("searching only what is built (#490)", function()
+		local function big(n)
+			local list = {}
+			for i = 1, n do
+				list[i] = entry(i, "Lobo " .. i)
+			end
+			return list
+		end
+
+		it("leaves out a big part not built yet, builds it in steps and finds it then", function()
+			ns.Index.READY_BUILD = 10
+			provider("small", { entry("s", "Lobo pequeño") })
+			provider("big", big(40))
+			local heard = {}
+			ns.Index.Listen(function(what, id) heard[#heard + 1] = what .. " " .. id end)
+			local version = ns.Index.version
+			local names, stats = search("lobo", { ready = true })
+			assert.are.same({ "Lobo pequeño" }, names) -- the small part is built at once
+			assert.is_true(stats.partial)
+			while PendingTimers() > 0 do
+				RunTimers()
+			end
+			assert.are.same({ "built big" }, heard)
+			assert.is_true(ns.Index.version > version)
+			names, stats = search("lobo", { ready = true, max = 100 })
+			assert.are.equal(41, #names)
+			assert.is_nil(stats.partial)
+		end)
+
+		it("builds everything at once without ready, as before", function()
+			ns.Index.READY_BUILD = 10
+			provider("big", big(40))
+			local names, stats = search("lobo", { max = 100 })
+			assert.are.equal(40, #names)
+			assert.is_nil(stats.partial)
+		end)
+
+		it("keeps no list made without a part, for a search that builds it all", function()
+			ns.Index.READY_BUILD = 10
+			provider("big", big(40))
+			search("lob", { ready = true }) -- left out, nothing kept to narrow from
+			assert.are.equal(40, #search("lobo", { max = 100 }))
+		end)
+	end)
+
 	describe("did you mean", function()
 		local function suggest(text, opts)
 			local _, stats = search(text, opts)
