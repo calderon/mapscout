@@ -45,6 +45,9 @@
 --   opened  world objects opened (chests, books): one record per object and
 --        place (Recorder.AddOpened, within PackCheck.YARDS.opened), with a
 --        chat line
+--   pools  fishing pools fished in (#462): one record per pool name and
+--        place (Recorder.AddPool, within PackCheck.YARDS.pools), without a
+--        chat line
 --   drops  where items drop, whatever quests ask for: one record per item,
 --        source and place (Recorder.AddDrop, within PackCheck.YARDS.drops)
 --   stock  what vendors sell, by NPC ID: every item any look showed
@@ -74,9 +77,9 @@ local Contribute = {}
 ns.Contribute = Contribute
 
 Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills",
-	"sightings", "opened", "drops", "stock" }
+	"sightings", "opened", "pools", "drops", "stock" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
-	quests = 150, questitems = 150, kills = 150, sightings = 100, opened = 100, drops = 200, stock = 100 }
+	quests = 150, questitems = 150, kills = 150, sightings = 100, opened = 100, pools = 100, drops = 200, stock = 100 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -380,6 +383,20 @@ function keep.opened(record)
 	end
 	Recorder.AddOpened(list, entry, PackCheck.YARDS.opened)
 	return record.name or L.CONTRIBUTE_OPENED_PLAIN, L.CONTRIBUTE_OPENED
+end
+
+-- A fishing pool: kept without a chat line, as drops (one per cast would be too much)
+function keep.pool(record)
+	local list = store().pools
+	local entry = timeless(record)
+	if Recorder.FindPool(list, entry, PackCheck.YARDS.pools) then
+		return nil
+	end
+	if not (PackCheck.Lacks("pools", entry) and fits("pools", false)) then
+		return nil
+	end
+	Recorder.AddPool(list, entry, PackCheck.YARDS.pools)
+	return nil
 end
 
 function keep.drop(record)

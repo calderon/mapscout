@@ -13,8 +13,13 @@
 -- of a chest or a book gives its GameObject GUID with the object's ID
 -- (Battered Chest 106319, opened with "Opening"); its tooltip, shown before
 -- opening it, has its name (type Object) but no ID nor GUID. Fishing loot
--- comes from the bobber (object 35591), not from the water: left out; a
--- fishing pool's loot is still to be checked.
+-- comes from the bobber (object 35591), not from the water: left out.
+-- A fishing pool (#462): its loot also comes from the bobber (checked on
+-- 2026-12-13, Loch Modan), but the pool is named in the object tooltip
+-- shown before casting. Fishing loot with a pool's name (Recorder.IsPoolName)
+-- in that tooltip, up to OPENED_NAME_AGE seconds before, is told as a "pool"
+-- moment: { name, locale, map, x, y, at }, where the player stood (within
+-- casting range of the pool, about 20 yards: approximate).
 
 local _, ns = ...
 
@@ -26,6 +31,7 @@ Recorder.FISHING_BOBBER = 35591
 Recorder.TOOLTIP_OBJECT = 4 -- Enum.TooltipDataType.Object, when the client has no enum
 
 local lastObject -- { name, at }: the last world object a tooltip named
+local lastPool -- { name, at }: the last fishing pool a tooltip named (the bobber's, hovered to catch, comes after it)
 local told = {} -- object GUIDs already told while the recorder runs
 
 -- A name without the game's colour codes ("|cffff00ffCofre maltrecho|r").
@@ -53,13 +59,16 @@ local function onTooltip(tip)
 	local left = _G.GameTooltipTextLeft1
 	local name = Recorder.PlainName(left and left:GetText())
 	if name then
-		lastObject = { name = name, at = GetTime() }
+		Recorder.NoteObjectName(name)
 	end
 end
 
 -- Notes a tooltip name now (also for the tests)
 function Recorder.NoteObjectName(name, at)
 	lastObject = { name = name, at = at or GetTime() }
+	if Recorder.IsPoolName(name) then
+		lastPool = lastObject
+	end
 end
 
 local hooked = false
@@ -99,6 +108,68 @@ function Recorder.RecordOpened()
 		end
 	end
 	return n
+end
+
+-- Whether an object's name is a fishing pool's: a school, floating wreckage
+-- or debris, an oil spill, a swarm (words in the client's language and in
+-- English, ns.Words("POOL_NAMES"))
+function Recorder.IsPoolName(name)
+	if type(name) ~= "string" then
+		return false
+	end
+	local text = ns.Normalize(name)
+	for _, word in ipairs(ns.Words("POOL_NAMES")) do
+		if text:find(ns.Normalize(word), 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Tells the pool fished in (#462), if the last object tooltip named one.
+-- Returns the record told, or nil.
+function Recorder.RecordPool()
+	if not (IsFishingLoot and IsFishingLoot()) then
+		return nil
+	end
+	local name = lastPool and GetTime() - lastPool.at <= Recorder.OPENED_NAME_AGE and lastPool.name or nil
+	if not name then
+		return nil
+	end
+	local mapID, x, y = Recorder.Where()
+	if not mapID then
+		return nil
+	end
+	return Recorder.Tell("pool", { name = name, locale = GetLocale(), map = mapID, x = round(x), y = round(y),
+		at = time() })
+end
+
+-- The kept record of the same pool (by name) within yards of record's
+-- place, or nil: its key and the record
+function Recorder.FindPool(list, record, yards)
+	for key, entry in pairs(list) do
+		if entry.name == record.name and Recorder.SamePlace(entry, record, yards) then
+			return key, entry
+		end
+	end
+	return nil
+end
+
+-- Adds a "pool" record to list: a new one when no record of the same pool
+-- is within yards of it. Returns the record kept, its key and whether it is
+-- a new place.
+function Recorder.AddPool(list, record, yards)
+	local key, entry = Recorder.FindPool(list, record, yards)
+	if entry then
+		return entry, key, false
+	end
+	entry = {}
+	for field, value in pairs(record) do
+		entry[field] = value
+	end
+	key = ("pool:%s:%s"):format(record.name, Recorder.PlaceKey(nil, record.map, record.x, record.y))
+	list[key] = entry
+	return entry, key, true
 end
 
 -- Keeping opened objects (pure, for whoever stores them) --------------------

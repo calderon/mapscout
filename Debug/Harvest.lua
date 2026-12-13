@@ -28,6 +28,8 @@
 --     place
 --   * opened: world objects opened (chests, books), one per object and place
 --     (Recorder.AddKill)
+--   * pools: fishing pools fished in (#462), one per pool name and place
+--     (Recorder.AddPool)
 --   * drops: where items drop, one record per item, source and place
 --     (Recorder.AddDrop)
 --   * stock: what vendors sell, by NPC ID, every item any look showed
@@ -175,6 +177,15 @@ function keep.opened(record)
 	if new then
 		ns.Print(("harvest: objeto «%s» abierto (objeto %d, %s)"):format(tostring(record.name or "?"), record.object,
 			point(record.map, record.x, record.y)))
+	end
+end
+
+function keep.pool(record)
+	local data = store()
+	data.pools = data.pools or {}
+	local _, _, new = Recorder.AddPool(data.pools, record, ns.PackCheck.YARDS.pools)
+	if new then
+		ns.Print(("harvest: banco «%s» (%s)"):format(tostring(record.name), point(record.map, record.x, record.y)))
 	end
 end
 

@@ -41,6 +41,10 @@ Items.SOURCE_ICONS = {
 	item = "Interface\\Icons\\INV_Misc_Bag_08",
 	vendor = "Interface\\Icons\\INV_Misc_Coin_01",
 }
+-- What is fished comes from the bobber (object 35591: the game tells no
+-- water nor pool, #462): that source is "Fishing", where players fished
+Items.FISHING_BOBBER = 35591
+Items.FISHING_ICON = "Interface\\Icons\\Trade_Fishing"
 Items.COINS = { -- copper in each coin, and its icon
 	{ 10000, "Interface\\MoneyFrame\\UI-GoldIcon" },
 	{ 100, "Interface\\MoneyFrame\\UI-SilverIcon" },
@@ -126,6 +130,8 @@ function Items.SourceName(data, kind, id, locale)
 	if kind == "npc" or kind == "vendor" then
 		return ns.LocalName(data.npcs and data.npcs[id], locale)
 			or (kind == "vendor" and L.ITEMS_SOURCE_VENDOR or L.ITEMS_SOURCE_NPC)
+	elseif kind == "object" and id == Items.FISHING_BOBBER then
+		return L.ITEMS_SOURCE_FISHING
 	elseif kind == "object" then
 		return ns.LocalName(data.objects and data.objects[id], locale) or L.ITEMS_SOURCE_OBJECT
 	end
@@ -190,6 +196,9 @@ function Items.Source(data, itemID, row, locale)
 		local levels = kind == "npc" and creatures and Items.CreatureLevels(id)
 		source.subtitle = levels and creatures.LevelText(levels) or Items.KindText(kind)
 		source.levels = levels or nil -- its areas' colour on the map (#407)
+	end
+	if kind == "object" and id == Items.FISHING_BOBBER then -- fished (#462): no "object" about it
+		source.icon, source.subtitle = Items.FISHING_ICON, L.ITEMS_KIND_FISHING
 	end
 	return source
 end

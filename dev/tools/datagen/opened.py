@@ -226,14 +226,15 @@ def write_pack(path, version, date, data):
     """Writes Gathering.lua; returns how many objects."""
     out = [lua.header("gathering", version, date, [
         "harvest/opened_objects.csv and harvest/item_drop_points.csv (objects looted): recorded in the game "
-        "with the harvest mode; manual/objects.csv (what each object is, checked by hand)",
+        "with the harvest mode; manual/objects.csv (what each object is, checked by hand); "
+        "harvest/fishing_pools.csv (pools fished in, approximate: within casting range)",
     ])]
     out.append("local _, pack = ...\n")
     out.append("-- Built only when MapScout asks for it (see Pack.lua)")
     out.append("pack.categories.gathering = function()")
     out.append("\treturn {")
     out.append("\t\tbuild = %s," % lua.string(version))
-    out.append("\t\t-- [objectID] = { [locale] = name }")
+    out.append("\t\t-- [objectID] = { [locale] = name } (a fishing pool's ID, negative, is made from its name)")
     out.append("\t\tnames = {")
     for obj in sorted(data["names"]):
         out.append("\t\t\t[%d] = { %s }," % (obj, ", ".join(

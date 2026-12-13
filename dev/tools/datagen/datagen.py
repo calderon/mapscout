@@ -25,6 +25,7 @@ import harvest  # noqa: E402
 import items  # noqa: E402
 import meetingstones  # noqa: E402
 import opened  # noqa: E402
+import pools  # noqa: E402
 import places  # noqa: E402
 import quests  # noqa: E402
 import questitems  # noqa: E402
@@ -62,6 +63,7 @@ def import_harvest(path):
     counts["creature_kills"] = creatures.import_saved(HARVEST, saved.get("kills"))
     counts["creature_sightings"] = creatures.import_sightings(HARVEST, saved.get("sightings"))
     counts["opened_objects"] = opened.import_saved(HARVEST, saved.get("opened"))
+    counts["fishing_pools"] = pools.import_saved(HARVEST, saved.get("pools"))
     counts["item_drop_points"] = drops.import_saved(HARVEST, saved.get("drops"))
     counts["vendor_items"] = vendors.import_saved(HARVEST, saved.get("stock"))
     for name, (added, updated) in counts.items():
@@ -199,10 +201,11 @@ def main(argv=None):
     found_opened = opened.points(HARVEST)
     object_kinds = opened.manual(os.path.join(MANUAL, "objects.csv"))
     object_names = opened.names(HARVEST)
-    count = opened.write_pack(os.path.join(OUT, "Gathering.lua"), args.build, date,
-                              opened.pack(found_opened, object_kinds, object_names, opened.contents(HARVEST),
-                                          opened.quests_started(HARVEST)))
-    print("Gathering.lua: %d chests and books" % count)
+    gathering = opened.pack(found_opened, object_kinds, object_names, opened.contents(HARVEST),
+                            opened.quests_started(HARVEST))
+    pool_count = pools.add_to_pack(gathering, pools.spots(HARVEST, maps))
+    count = opened.write_pack(os.path.join(OUT, "Gathering.lua"), args.build, date, gathering)
+    print("Gathering.lua: %d chests, books, veins, herbs and pools (%d fishing pools)" % (count, pool_count))
     for obj, looted, name in opened.pending(found_opened, object_kinds, object_names):
         print("objects: %d (%s) looted at %d places is not in manual/objects.csv" % (obj, name or "no name", looted))
 

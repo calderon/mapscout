@@ -1452,6 +1452,25 @@ describe("Core/Contribute.lua", function()
 		end)
 	end)
 
+	describe("fishing pools (#462)", function()
+		it("keeps one record per pool and place, without a chat line, and sends a line of its own", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local before = #ChatLog
+			local function pool(x)
+				return { name = "Sagefish School", locale = "enUS", map = 1455, x = x, y = 0.5, at = 7 }
+			end
+			ns.Contribute.Keep("pool", pool(0.5))
+			ns.Contribute.Keep("pool", pool(0.51)) -- 10 yards: the same pool
+			local text, n, counts = ns.Contribute.Export.Collect()
+			assert.are.equal(1, n)
+			assert.are.equal(1, counts.pools)
+			assert.are.equal(before, #ChatLog)
+			assert.matches("\npool\tenUS\tSagefish School\t1455\t0.5\t0.5", text)
+			assert.are.same({ "Sagefish School · 50.0, 50.0" }, viewGroup("pools").lines)
+		end)
+	end)
+
 	describe("vendors' stock", function()
 		local function stock(items, name)
 			return { npc = 1247, name = name or "Innkeeper Farley", locale = "enUS", items = items, at = 7 }
