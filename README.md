@@ -101,7 +101,7 @@ The options page shows the main word for each kind, in your language, and the ot
 
 #### Options
 
-Under **What to search**, untick what you don't need (a single kind, or a whole group): it won't show up in the results, and a whole group is not even loaded. **Restore defaults** turns everything back on. Some groups have options of their own, such as which available quests to show.
+Under **What to search**, untick what you don't need (a single kind, or a whole group): it won't show up in the results, and a whole group is not even loaded. **Restore defaults** turns everything back on. Some groups have options of their own, such as which available quests to show. Under **Map**, choose whether the map opens on the search or on the quest log.
 
 ---
 
@@ -308,7 +308,7 @@ La página de opciones enseña la palabra principal de cada tipo y, en su toolti
 
 #### Opciones
 
-En **Qué buscar**, desmarca lo que no te interese (un tipo suelto o un grupo entero): no saldrá en los resultados, y un grupo entero ni siquiera se carga. **Valores por defecto** lo vuelve a encender todo. Algunos grupos tienen opciones propias, como qué misiones disponibles enseñar.
+En **Qué buscar**, desmarca lo que no te interese (un tipo suelto o un grupo entero): no saldrá en los resultados, y un grupo entero ni siquiera se carga. **Valores por defecto** lo vuelve a encender todo. Algunos grupos tienen opciones propias, como qué misiones disponibles enseñar. En **Mapa** eliges si el mapa se abre en la búsqueda o en el registro de misiones.
 
 ---
 

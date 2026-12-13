@@ -128,7 +128,16 @@ describe("UI/SidePanel.lua", function()
 	end)
 
 	describe("quest panel unfolded", function()
+		it("opens on its tab, without the cursor in the box, unless the player wants the quest log first (#484)", function()
+			questPanel(true)
+			openMap()
+			assert.is_true(SidePanel.IsSelected())
+			assert.is_true(SidePanel.Frame():IsShown())
+			assert.is_false(ns.SearchBar.box:HasFocus() == true) -- M still closes the map
+		end)
+
 		it("shows a tab; the panel and the box only while it is chosen", function()
+			ns.db.options.openOnSearch = false -- the quest log first
 			questPanel(true)
 			openMap()
 			assert.is_true(SidePanel.Tab():IsShown())

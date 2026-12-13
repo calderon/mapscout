@@ -26,6 +26,7 @@ DB.ACCOUNT_DEFAULTS = {
 		settings = {}, -- "providerID.settingID" -> value when not the default
 		bar = { position = "TOPLEFT", x = 0, y = 0, scale = 1 },
 		maxResults = 50,
+		openOnSearch = true, -- the map opens with MapScout's tab chosen, over the quest log (#484)
 	},
 	aliases = {}, -- alias -> result key
 	blacklist = {}, -- result key -> true
