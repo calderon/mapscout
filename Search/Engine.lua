@@ -280,20 +280,9 @@ local function buildCandidates(query)
 	return items
 end
 
--- The candidates of a search from scratch: only those with a word that can
--- match the longest typed word (the fewest items), from the index's words.
--- The same items as candidates(query) whose text has that word, in another
--- order (the results don't depend on it: ties have a fixed order).
-local function lookedUp(query)
-	local word
-	for _, each in ipairs(query.words) do
-		if not word or #each > #word then
-			word = each
-		end
-	end
-	if not word or Engine.FULL_SCAN then
-		return candidates(query)
-	end
+-- The items found through the index (lookup(ids, keep): Index.Lookup or
+-- Index.LookupClose), of the providers and categories the query wants
+local function filtered(query, lookup)
 	local wanted, ids, wants = wantedBy(query), {}, {}
 	for _, record in ipairs(ns.Registry.List()) do
 		local want = not wanted or wanted[record.id]
@@ -303,7 +292,7 @@ local function lookedUp(query)
 		end
 	end
 	local items, checked = {}, {} -- checked: provider -> category -> allowed, once per search
-	ns.Index.Lookup(word, #word <= Engine.SHORT_WORD, ids, function(item)
+	lookup(ids, function(item)
 		local provider, category = item.provider, item.entry.category or false
 		local known = checked[provider]
 		if not known then
@@ -320,6 +309,57 @@ local function lookedUp(query)
 		end
 	end)
 	return items
+end
+
+-- The candidates of a search from scratch: only those with a word that can
+-- match the longest typed word (the fewest items), from the index's words.
+-- The same items as candidates(query) whose text has that word, in another
+-- order (the results don't depend on it: ties have a fixed order).
+local function lookedUp(query)
+	local word
+	for _, each in ipairs(query.words) do
+		if not word or #each > #word then
+			word = each
+		end
+	end
+	if not word or Engine.FULL_SCAN then
+		return candidates(query)
+	end
+	return filtered(query, function(ids, keep)
+		ns.Index.Lookup(word, #word <= Engine.SHORT_WORD, ids, keep)
+	end)
+end
+
+-- What the typo pass looks at (#502): an item it can find has, for the
+-- longest typed word that allows typos, a word that matches it (as the
+-- normal pass) or one close to it, so only those are looked at (from the
+-- index's different words), not every item. nil: every item (no such word).
+local function typoPool(query)
+	local word
+	for _, each in ipairs(query.words) do
+		if allowedTypos(each) > 0 and (not word or #each > #word) then
+			word = each
+		end
+	end
+	if not word or Engine.FULL_SCAN then
+		return nil
+	end
+	local max = allowedTypos(word)
+	return filtered(query, function(ids, keep)
+		local seen = {}
+		local function once(item)
+			if not seen[item] then
+				seen[item] = true
+				keep(item)
+			end
+		end
+		-- the word inside one of its words (4+ letters: anywhere, as wordLevel)
+		ns.Index.Lookup(word, false, ids, once)
+		-- or one close to it: a typo keeps the first letter (isClose)
+		ns.Index.LookupClose(word:sub(1, 1), function(candidate)
+			return isClose(word, candidate, max)
+		end, ids, once)
+	end)
 end
 
 local filtersKey
@@ -540,6 +580,42 @@ function Top:boost(item, points)
 	return false
 end
 
+-- Favorites, real matches and typo matches kept apart, the best max of each
+-- (#502): Engine.NearestFirst puts them in that order and cuts there, so
+-- keeping more of a kind is never needed. Only where no score changes after
+-- it is kept (Top:boost could move a result to another kind).
+local KindTop = {}
+KindTop.__index = KindTop
+
+local function newKindTop(max)
+	return setmetatable({ kinds = { newTop(max), newTop(max), newTop(max) } }, KindTop)
+end
+
+function KindTop:add(item, points, fuzzy)
+	local kind = points >= FAVORITE_SCORE and 1 or (fuzzy and points < ALIAS_SCORE) and 3 or 2
+	self.kinds[kind]:add(item, points, fuzzy)
+end
+
+function KindTop:boost(item, points)
+	for _, top in ipairs(self.kinds) do
+		if top:boost(item, points) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Favorites, then real matches, then typos; each best first
+function KindTop:results()
+	local results = {}
+	for _, top in ipairs(self.kinds) do
+		for _, result in ipairs(top:results()) do
+			results[#results + 1] = result
+		end
+	end
+	return results
+end
+
 -- The kept results as { item, score, fuzzy }, best first
 function Top:results()
 	local results = {}
@@ -684,7 +760,18 @@ function Engine.Search(query, opts)
 	-- With only @ words there are no typos, so NearestFirst would keep the best
 	-- max + NEAREST_TIES by score: only those are kept (#496: @objetos kept
 	-- and sorted thousands)
-	local zoneTop = newTop(query.text == "" and max + Engine.NEAREST_TIES or math.huge)
+	-- With one word and no alias for the text, no score changes after it is
+	-- kept, so each kind keeps only its best too (#502: "m" kept thousands)
+	local keep = max + Engine.NEAREST_TIES
+	local zoneTop
+	if query.text == "" then
+		zoneTop = newTop(keep)
+	elseif #query.words < 2 and not Engine.FULL_SCAN
+		and not (ns.db and ns.db.aliases and ns.db.aliases[query.text]) then
+		zoneTop = newKindTop(keep)
+	else
+		zoneTop = newTop(math.huge)
+	end
 	local otherTop = newTop(max)
 	local inZone = {} -- mapID -> true/false, worked out once per search (few maps, many items)
 	local function isInside(mapID)
@@ -828,7 +915,9 @@ function Engine.Search(query, opts)
 			for i = 1, #matched do
 				already[matched[i]] = true
 			end
-			local all = candidates(query) -- every item: a typo isn't in the looked-up words
+			-- the items with a word that matches or is close to a typed one, not
+			-- every item (#502); every one when no typed word allows typos here
+			local all = typoPool(query) or candidates(query)
 			for i = 1, #all do
 				local item = all[i]
 				if not already[item] then

@@ -875,9 +875,14 @@ end
 -- item's sources are shared by many items, the creature that drops them)
 local sourceYards = { yards = {} }
 
--- Lets go of the yards kept (they hold the sources: #489)
+-- Yards to each entry from one point (#502: typing "p", "po", "pos" measures
+-- the same results again and again while the player stands still)
+local entryYards = { yards = {} }
+
+-- Lets go of the yards kept (they hold the sources and entries: #489)
 function ns.ClearSourceYards()
 	sourceYards = { yards = {} }
+	entryYards = { yards = {} }
 end
 
 local function nearestSource(source, mapID, x, y)
@@ -896,7 +901,25 @@ end
 
 -- The yards from the player (or from mapID, x, y when given: one search
 -- measuring many asks the game once) to the nearest place of an entry
+local measure -- below
+
 function ns.EntryDistance(entry, mapID, x, y)
+	if not mapID then
+		return measure(entry)
+	end
+	local known = entryYards
+	if known.mapID ~= mapID or known.x ~= x or known.y ~= y then
+		known.mapID, known.x, known.y, known.yards = mapID, x, y, {}
+	end
+	local yards = known.yards[entry]
+	if yards == nil then
+		yards = measure(entry, mapID, x, y) or false
+		known.yards[entry] = yards
+	end
+	return yards or nil
+end
+
+measure = function(entry, mapID, x, y)
 	local sources = ns.SourcesOf(entry)
 	if sources then -- an item: its own places and each source's, the nearest of all
 		local fromMap, fromX, fromY = mapID, x, y
