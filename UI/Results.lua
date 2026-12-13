@@ -111,9 +111,12 @@ end
 
 local function categoryName(item)
 	local record = ns.Registry.Get(item.provider)
-	if record and item.category then
+	-- a line of a source or point (made below) says its item's category; an
+	-- item of the index has it in its entry (#417)
+	local id = item.category or (item.entry and item.entry.category)
+	if record and id then
 		for _, category in ipairs(record.spec.categories or {}) do
-			if category.id == item.category then
+			if category.id == id then
 				return category.name
 			end
 		end
@@ -251,7 +254,7 @@ function Results.AddSources(lines, result)
 			text = L.RESULTS_SHOW_MORE:format(#list - Results.MAX_SOURCES) }
 	end
 	for i, each in ipairs(list) do
-		local item = { provider = result.item.provider, category = result.item.category, key = result.item.key,
+		local item = { provider = result.item.provider, category = ns.Index.Category(result.item), key = result.item.key,
 			entry = each.source }
 		local line = {
 			kind = "result", source = true, text = each.source.name, subtitle = each.source.subtitle,
@@ -529,7 +532,7 @@ function Results.AddPoints(lines, result, groupLine, zoneMapID)
 		local placeEntry = { id = point.id, name = point.name or entry.name, mapID = point.mapID, x = point.x, y = point.y,
 			icon = point.icon or entry.spotIcon or entry.icon, subtitle = point.subtitle or where,
 			origin = point.origin or entry.origin }
-		local item = { provider = result.item.provider, category = result.item.category, key = result.item.key,
+		local item = { provider = result.item.provider, category = ns.Index.Category(result.item), key = result.item.key,
 			entry = placeEntry }
 		local line = {
 			kind = "result", source = true, groupLine = groupLine, text = placeEntry.name, subtitle = placeEntry.subtitle,
@@ -554,10 +557,17 @@ function Results.InName(result, words)
 	if not (words and #words > 0) then
 		return false
 	end
-	local nameWords = result.item.nameWords or ns.SplitWords(result.item.name or "")
+	-- an index item's name words are the first nameCount of its words (#417)
+	local item = result.item
+	local nameWords, count = item.words, item.nameCount
+	if not (nameWords and count) then
+		nameWords = ns.SplitWords(item.name or "")
+		count = #nameWords
+	end
 	for _, word in ipairs(words) do
 		local found = false
-		for _, nameWord in ipairs(nameWords) do
+		for i = 1, count do
+			local nameWord = nameWords[i]
 			if nameWord:sub(1, #word) == word then
 				found = true
 				break
