@@ -185,6 +185,16 @@ describe("UI/Results.lua", function()
 		assert.are.equal(hidden, ns.Results.lines[ns.Results.selected].result)
 	end)
 
+	it("puts a map on no continent under its own name, not \"?\" (#474)", function()
+		MAPS[9500] = { mapID = 9500, name = "Isla de Zephras", mapType = 3, parentMapID = 947 }
+		MapScoutAPI:RegisterProvider("isle", { name = "Isla" }):SetEntries({
+			{ id = 1, name = "Buzón de Zephras", mapID = 9500, x = 0.5, y = 0.5 },
+		})
+		local found = search("zephras")
+		MAPS[9500] = nil
+		assert.are.same({ "elsewhere: Elsewhere", "continent: Isla de Zephras", "result: Buzón de Zephras | Isla" }, found)
+	end)
+
 	it("starts with the continents folded, each unfolding by itself (#445)", function()
 		assert.are.same({
 			"zone: In Forjaz",
