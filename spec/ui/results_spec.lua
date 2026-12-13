@@ -64,6 +64,21 @@ describe("UI/Results.lua", function()
 		return lines
 	end
 
+	it("leaves out a plant that is already a source of an item found too, unless nodes were asked for (#467)", function()
+		ns.Gathering = { SOURCE_KINDS = { herb = "ITEMS_KIND_HERB", ore = "ITEMS_KIND_ORE" } }
+		ns.ClearPlaces()
+		local item = { item = { provider = "items", entry = { name = "Hojaplata",
+			sources = { { kind = "node", id = "node:hojaplata", name = "Hojaplata" } } } } }
+		local herb = { item = { provider = "gathering", entry = { name = "Hojaplata", category = "herb" } } }
+		local other = { item = { provider = "gathering", entry = { name = "Flor de paz", category = "herb" } } }
+		local chest = { item = { provider = "gathering", entry = { name = "Hojaplata", category = "treasure" } } }
+		local kept = ns.Results.WithoutJoinedNodes({ item, herb, other, chest }, { filters = {} })
+		assert.are.same({ item, other, chest }, kept)
+		local asked = ns.Results.WithoutJoinedNodes({ item, herb }, { filters = { { provider = "gathering", category = "herb" } } })
+		assert.are.same({ item, herb }, asked) -- @herb: the plants stay
+		assert.are.same({ herb, other }, ns.Results.WithoutJoinedNodes({ herb, other }, { filters = {} })) -- no item: all stay
+	end)
+
 	it("says why an @ category has nothing yet, instead of the usual hint (#402)", function()
 		local query = { text = "@buzones", filters = { { provider = "services", category = "mail" } } }
 		local lines = ns.Results.Build({}, query, {})
