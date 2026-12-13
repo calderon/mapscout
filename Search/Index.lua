@@ -22,6 +22,27 @@ local buckets = {} -- providerID -> list of items (nil: not built yet)
 local vocabs = {}
 Index.version = 0 -- goes up on every change: cached searches compare it
 
+-- Searching only what is built (#490): while on (Index.ReadyOnly), a big part
+-- not built yet is left out and warmed instead of built at once (a search right
+-- after login built 9,000 items in one frame: 420 ms). Index.Missed() says
+-- whether something was left out; when its part is built, Index.version goes
+-- up and the listeners hear "built" (the search bar searches again).
+local readyOnly, missed, missedSince = false, false, false
+Index.READY_BUILD = 500 -- a part of up to this many entries is still built at once (a few ms)
+local listeners = {}
+
+function Index.ReadyOnly(on)
+	readyOnly, missed = on == true, false
+end
+
+function Index.Missed()
+	return missed
+end
+
+function Index.Listen(fn)
+	listeners[#listeners + 1] = fn
+end
+
 -- An indexed entry. The entry itself is the provider's copy kept by the
 -- registry; MapScout never changes it.
 local function makeItem(providerID, entry)
@@ -109,7 +130,13 @@ function Index.Items(providerID)
 	if not (record and record.enabled) then
 		return {}
 	end
-	return buckets[providerID] or build(record)
+	local items = buckets[providerID]
+	if not items and readyOnly and #record.entries > Index.READY_BUILD then
+		missed, missedSince = true, true
+		Index.Warm()
+		return {}
+	end
+	return items or build(record)
 end
 
 -- Each item of these providers with a word that can match the typed word
@@ -219,6 +246,13 @@ warmStep = function(job)
 				if job.at > #entries then
 					buckets[record.id], vocabs[record.id] = items, finish(vocab)
 					job.record = nil
+					if missedSince then -- a search went without it: it can find more now
+						missedSince = false
+						Index.version = Index.version + 1
+						for _, fn in ipairs(listeners) do
+							fn("built", record.id)
+						end
+					end
 				end
 			end
 		end

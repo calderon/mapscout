@@ -265,6 +265,8 @@ function Perf.Start(name, every)
 			return search(query, opts) -- inside another search: counted there
 		end
 		local kb = collectgarbage("count")
+		opts = opts or {}
+		opts.timing = true -- each step's time (stats.steps), kept for the slow ones
 		local start = debugprofilestop()
 		local results, stats = search(query, opts)
 		local ms = debugprofilestop() - start
@@ -276,6 +278,8 @@ function Perf.Start(name, every)
 				text = query and query.raw, ms = ms, kb = made >= 0 and made or nil,
 				candidates = stats and stats.candidates, results = stats and stats.results,
 				narrowed = stats and stats.narrowed or nil, fuzzy = stats and stats.fuzzy or nil,
+				partial = stats and stats.partial or nil,
+				steps = ms > Perf.STALL_MS and stats and stats.steps or nil,
 			}
 		end
 		return results, stats
