@@ -430,6 +430,41 @@ describe("Search engine", function()
 		assert.are.equal(2, loads)
 	end)
 
+	it("finds the same through typos looking only at close words as looking at every item (#502)", function()
+		local syllables = { "po", "sa", "da", "ban", "co", "lo", "bo", "fe", "ria", "mon", "ta", "ña", "ga", "rra" }
+		local state = 5
+		local function random(n) -- the same numbers on every run
+			state = (state * 1103515245 + 12345) % 2147483648
+			return state % n + 1
+		end
+		local list = {}
+		for i = 1, 400 do
+			local name = {}
+			for w = 1, random(3) do
+				local word = ""
+				for _ = 1, random(3) + 1 do
+					word = word .. syllables[random(#syllables)]
+				end
+				name[w] = word
+			end
+			list[i] = entry(i, table.concat(name, " "), { keywords = random(4) == 1 and { "posada vieja" } or nil,
+				category = random(2) == 1 and "a" or nil })
+		end
+		provider("p", list, { categories = { { id = "a", name = "A", filter = "aaa" } } })
+		local found = 0
+		for _, text in ipairs({ "posdaa", "posda", "banoc", "lobbo", "monataña", "feria posdaa", "@aaa posdaa",
+			"poasda vieja" }) do
+			Engine.FULL_SCAN = true
+			local expected, expectedStats = search(text, { max = 100 })
+			Engine.FULL_SCAN = nil
+			local got, stats = search(text, { max = 100 })
+			assert.are.same(expected, got, text)
+			assert.are.equal(expectedStats.fuzzy, stats.fuzzy, text)
+			found = found + #got
+		end
+		assert.is_true(found > 20) -- the typos do find things
+	end)
+
 	it("keeps eight fields at most per item of the index, the name's words first (#417)", function()
 		provider("p", { entry(1, "Banco de Forjaz", { keywords = { "bank", "money box" }, category = nil, weight = 0.7 }) })
 		local item = ns.Index.Items("p")[1]
@@ -745,6 +780,46 @@ describe("Search engine with the open map", function()
 			-- the favorite first; then the nearest of the rest of the best 2 + 1 by
 			-- score (t1 and t2, the shortest names): t2, as when every one was kept
 			assert.are.same({ "t5", "t2" }, out)
+		end)
+
+		it("with one word keeps the same nearest results, keeping only the best of each kind (#502)", function()
+			local was = ns.Engine.NEAREST_TIES
+			ns.Engine.NEAREST_TIES = 3
+			MapScoutDB.favorites["p:f1"] = true
+			MapScoutDB.favorites["p:f2"] = true
+			local list = {}
+			local names = { "Posada", "Posadero", "Pozo", "Poste", "Posdaa", "Pasada", "Post" }
+			for i = 1, 40 do
+				list[i] = { id = (i <= 2 and "f" or "t") .. i, name = names[i % #names + 1] .. " " .. i,
+					mapID = 1455, x = ((i * 37) % 100) / 100, y = ((i * 11) % 100) / 100 }
+			end
+			for _, text in ipairs({ "p", "pos", "posada", "posdaa" }) do
+				ns.Engine.FULL_SCAN = true
+				local expected = keys(text, list, { zoneMapID = 1455, max = 4 })
+				ns.Engine.FULL_SCAN = nil
+				MapScoutAPI:UnregisterProvider("p")
+				local got = keys(text, list, { zoneMapID = 1455, max = 4 })
+				MapScoutAPI:UnregisterProvider("p")
+				assert.are.same(expected, got, text)
+			end
+			-- few real matches (so typos are looked for) and more heavier typos than
+			-- are kept: they score above the real ones, which must not be pushed out
+			local mixed = {}
+			for i = 1, 3 do
+				mixed[i] = { id = "r" .. i, name = "Posada " .. i, mapID = 1455, x = (i * 7 % 100) / 100, y = 0.5 }
+			end
+			for i = 1, 12 do
+				mixed[#mixed + 1] = { id = "y" .. i, name = "Posdaa " .. i, mapID = 1455, x = (i * 13 % 100) / 100,
+					y = 0.2, weight = 10 }
+			end
+			ns.Engine.FULL_SCAN = true
+			local expected = keys("posada", mixed, { zoneMapID = 1455, max = 2 })
+			ns.Engine.FULL_SCAN = nil
+			MapScoutAPI:UnregisterProvider("p")
+			local got = keys("posada", mixed, { zoneMapID = 1455, max = 2 })
+			assert.are.same(expected, got)
+			assert.matches("^r", got[1]) -- real matches first, as always
+			ns.Engine.NEAREST_TIES = was
 		end)
 
 		it("cuts a typo match first when the list is full", function()

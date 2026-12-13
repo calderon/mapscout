@@ -200,6 +200,51 @@ function Index.Lookup(word, short, providerIDs, keep)
 	end
 end
 
+-- Each item of these providers with a word that starts with `first` and for
+-- which test(word) is true, once each, for keep(item): the typo pass (#502)
+-- looks at every different word starting so once (found in the words' text
+-- at C speed), not at every item
+function Index.LookupClose(first, test, providerIDs, keep)
+	lookups = lookups + 1
+	local mark = lookups
+	local find, sub = string.find, string.sub
+	local needle = " " .. first
+	for _, id in ipairs(providerIDs) do
+		Index.Items(id)
+		local vocab = vocabs[id]
+		if vocab then
+			local text, more = vocab.text, vocab.more
+			local at = 1
+			while true do
+				local from, to = find(text, needle, at, true)
+				if not from then
+					break
+				end
+				local stop = find(text, " ", to + 1, true)
+				local word = sub(text, from + 1, stop - 1)
+				at = stop
+				local item = vocab.first[word]
+				if test(word) then
+					if item.seen ~= mark then
+						item.seen = mark
+						keep(item)
+					end
+					local others = more[word]
+					if others then
+						for j = 1, #others do
+							local other = others[j]
+							if other.seen ~= mark then
+								other.seen = mark
+								keep(other)
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
 -- The item with this key ("provider:id", as the history keeps it), or nil
 -- when its provider is off or no longer has it
 function Index.Find(key)
