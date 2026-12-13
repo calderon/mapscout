@@ -30,6 +30,18 @@ describe("UI/StartPage.lua", function()
 		assert.are.equal("Herbs", lines[8].name)
 	end)
 
+	it("starts with a box to share what is waiting to be sent, only when something is (#470)", function()
+		local words = { { word = "herb", name = "Herbs" } }
+		local lines = ns.StartPage.Lines({}, {}, words, 3)
+		assert.are.same({ 3, ns.L.START_SHARE:format(3), ns.L.CARD_SHARE },
+			{ lines[1].share, lines[1].label, lines[1].button })
+		assert.are.equal(ns.L.START_SUGGESTIONS, lines[2].header)
+		local one = ns.StartPage.Lines({}, {}, words, 1)[1]
+		assert.are.same({ ns.L.START_SHARE_ONE, ns.L.CARD_SHARE }, { one.label, one.button })
+		assert.is_nil(ns.StartPage.Lines({}, {}, words, 0)[1].share)
+		assert.is_nil(ns.StartPage.Lines({}, {}, words)[1].share) -- not contributing
+	end)
+
 	it("writes a suggestion's @ word in the box, ready to search", function()
 		assert.are.equal("@herb ", ns.StartPage.WordText("herb"))
 	end)
