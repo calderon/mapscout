@@ -365,6 +365,20 @@ describe("Core/Util.lua", function()
 			assert.is_nil(ns.NearestSpot({ { mapID = 3, points = { 0.5, 0.5 } } }, 1, 0.5, 0.5)) -- another continent
 		end)
 
+		it("keeps a result's yards while the point is the same (#502)", function()
+			StubGlobals({
+				CreateVector2D = function(x, y) return { x = x, y = y } end,
+				C_Map = { GetWorldPosFromMapPos = function(_, pos)
+					return 1, { GetXY = function() return pos.x * 1000, pos.y * 1000 end }
+				end },
+			})
+			local entry = { name = "Lobo", areas = { { mapID = 1, points = { 0.5, 0.5 } } } }
+			local first = ns.EntryDistance(entry, 1, 0.1, 0.1)
+			entry.areas[1].points = { 0.9, 0.9 } -- (a frozen entry never changes: this shows the yards are kept)
+			assert.are.equal(first, ns.EntryDistance(entry, 1, 0.1, 0.1))
+			assert.are_not.equal(first, ns.EntryDistance(entry, 1, 0.2, 0.2)) -- moved: measured again
+		end)
+
 		it("measures an item through its sources, shared by many items, as through all its places", function()
 			StubGlobals({
 				CreateVector2D = function(x, y) return { x = x, y = y } end,
