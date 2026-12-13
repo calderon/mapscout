@@ -79,6 +79,61 @@ function QCreatures.Groups(points, near)
 	return groups
 end
 
+-- Points ({ x, y }, 0-1, on a map width x height yards) by the cell of a grid
+-- of `cell` yards they fall in: two points closer than `cell` are in the same
+-- or neighbouring cells, so each point is compared only with those (#420)
+local function cellKey(cx, cy)
+	return cx * 65536 + cy
+end
+
+local function cellOf(point, width, height, cell)
+	return math.floor(point[1] * width / cell), math.floor(point[2] * height / cell)
+end
+
+-- QCreatures.Groups for points closer than `limit` yards, through a grid:
+-- the same groups, in the same order, without comparing every pair
+function QCreatures.GroupsNear(points, width, height, limit)
+	local parent, grid, limit2 = {}, {}, limit * limit
+	local function root(i)
+		while parent[i] ~= i do
+			parent[i] = parent[parent[i]]
+			i = parent[i]
+		end
+		return i
+	end
+	for i, point in ipairs(points) do
+		parent[i] = i
+		local cx, cy = cellOf(point, width, height, limit)
+		for dx = -1, 1 do
+			for dy = -1, 1 do
+				for _, j in ipairs(grid[cellKey(cx + dx, cy + dy)] or {}) do
+					local other = points[j]
+					local ex, ey = (point[1] - other[1]) * width, (point[2] - other[2]) * height
+					if ex * ex + ey * ey < limit2 then
+						local a, b = root(i), root(j)
+						if a ~= b then
+							parent[math.max(a, b)] = math.min(a, b)
+						end
+					end
+				end
+			end
+		end
+		local key = cellKey(cx, cy)
+		grid[key] = grid[key] or {}
+		table.insert(grid[key], i)
+	end
+	local groups, byRoot = {}, {}
+	for i, point in ipairs(points) do
+		local r = root(i)
+		if not byRoot[r] then
+			byRoot[r] = {}
+			groups[#groups + 1] = byRoot[r]
+		end
+		table.insert(byRoot[r], point)
+	end
+	return groups
+end
+
 local function cross(o, a, b)
 	return (a[1] - o[1]) * (b[2] - o[2]) - (a[2] - o[2]) * (b[1] - o[1])
 end
@@ -122,10 +177,12 @@ local function clamp(value)
 end
 
 -- The hull of the points widened by margin yards (a map width x height yards
--- across): the hull of CIRCLE points around each one
+-- across): the hull of CIRCLE points around each one. Only the corners of the
+-- points' own hull can be on it, so the circles go around those (#420: the
+-- same outline from a few dozen points instead of thousands)
 function QCreatures.Outline(points, width, height, margin)
 	local around = {}
-	for _, point in ipairs(points) do
+	for _, point in ipairs(QCreatures.Hull(points)) do
 		for k = 0, QCreatures.CIRCLE - 1 do
 			local angle = 2 * math.pi * k / QCreatures.CIRCLE
 			around[#around + 1] = { clamp(point[1] + math.cos(angle) * margin / width),
@@ -162,19 +219,29 @@ function QCreatures.Simplify(corners, width, height)
 end
 
 -- The spawns without those closer than SAME_YARDS to one already kept
+-- (through a grid of SAME_YARDS: only the kept ones in neighbouring cells)
 local function distinct(spawns, width, height)
-	local kept, limit = {}, QCreatures.SAME_YARDS * QCreatures.SAME_YARDS
+	local kept, grid, cell = {}, {}, QCreatures.SAME_YARDS
+	local limit = cell * cell
 	for _, spawn in ipairs(spawns) do
+		local cx, cy = cellOf(spawn, width, height, cell)
 		local same = false
-		for _, other in ipairs(kept) do
-			local dx, dy = (spawn[1] - other[1]) * width, (spawn[2] - other[2]) * height
-			if dx * dx + dy * dy < limit then
-				same = true
-				break
+		for dx = -1, 1 do
+			for dy = -1, 1 do
+				for _, other in ipairs(grid[cellKey(cx + dx, cy + dy)] or {}) do
+					local ex, ey = (spawn[1] - other[1]) * width, (spawn[2] - other[2]) * height
+					if ex * ex + ey * ey < limit then
+						same = true
+						break
+					end
+				end
 			end
 		end
 		if not same then
 			kept[#kept + 1] = spawn
+			local key = cellKey(cx, cy)
+			grid[key] = grid[key] or {}
+			table.insert(grid[key], spawn)
 		end
 	end
 	return kept
@@ -188,11 +255,7 @@ function QCreatures.Shapes(mapID, spawns, width, height, areas)
 	local groups
 	if width and height and width > 0 and height > 0 then
 		spawns = distinct(spawns, width, height)
-		local limit = QCreatures.AREA_YARDS
-		groups = QCreatures.Groups(spawns, function(a, b)
-			local dx, dy = (a[1] - b[1]) * width, (a[2] - b[2]) * height
-			return dx * dx + dy * dy < limit * limit
-		end)
+		groups = QCreatures.GroupsNear(spawns, width, height, QCreatures.AREA_YARDS)
 	else
 		groups = {}
 		for i, spawn in ipairs(spawns) do
@@ -247,6 +310,8 @@ local function spawnsByMap(spawns)
 	end
 	return byMap, maps
 end
+
+QCreatures.SpawnsByMap, QCreatures.SizeOf = spawnsByMap, sizeOf -- /ms debug perf creatures
 
 -- Names QuestieDB gives an NPC it has no name for ("Unknown", or the game's
 -- own word for it in the player's language; "Unknown Entity", #477, in the

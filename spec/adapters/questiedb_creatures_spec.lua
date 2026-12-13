@@ -180,6 +180,48 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 			assert.equal(3, #areas)
 		end)
 
+		-- #420: the same shapes as before, with less work
+		local function cloud(seed, n, spread)
+			local state, pts = seed, {}
+			local function random() -- the same numbers on every run
+				state = (state * 1103515245 + 12345) % 2147483648
+				return state / 2147483648
+			end
+			for i = 1, n do
+				local cluster = i % 5
+				pts[i] = { 0.1 + cluster * 0.17 + (random() - 0.5) * spread, 0.2 + cluster * 0.1 + (random() - 0.5) * spread }
+			end
+			return pts
+		end
+
+		it("groups through a grid as comparing every pair does", function()
+			local Q = ns.QuestieCreatures
+			for seed = 1, 5 do
+				local pts = cloud(seed, 300, 0.12)
+				local expected = Q.Groups(pts, function(a, b)
+					local dx, dy = (a[1] - b[1]) * 3500, (a[2] - b[2]) * 2300
+					return dx * dx + dy * dy < 100 * 100
+				end)
+				assert.same(expected, Q.GroupsNear(pts, 3500, 2300, 100))
+			end
+		end)
+
+		it("outlines from the corners of the points' hull as from circles around every point", function()
+			local Q = ns.QuestieCreatures
+			for seed = 1, 5 do
+				local pts = cloud(seed, 200, 0.04)
+				local around = {}
+				for _, point in ipairs(pts) do -- the outline as 1.x made it
+					for k = 0, Q.CIRCLE - 1 do
+						local angle = 2 * math.pi * k / Q.CIRCLE
+						around[#around + 1] = { math.min(1, math.max(0, point[1] + math.cos(angle) * 5 / 3500)),
+							math.min(1, math.max(0, point[2] + math.sin(angle) * 5 / 2300)) }
+					end
+				end
+				assert.same(Q.Hull(around), Q.Outline(pts, 3500, 2300, 5))
+			end
+		end)
+
 		it("finds the convex hull of points", function()
 			local hull = ns.QuestieCreatures.Hull({ { 0, 0 }, { 1, 0 }, { 0.5, 0.5 }, { 1, 1 }, { 0, 1 } })
 			assert.equal(4, #hull)

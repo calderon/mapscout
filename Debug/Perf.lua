@@ -277,7 +277,8 @@ function Perf.Stop()
 	local words, letters = ns.Index.WordStats()
 	session.index = { built = built, items = items, words = words, letters = letters }
 	session.adapters = {}
-	for _, name in ipairs({ "QuestieAdapter", "QuestieServices", "QuestieSpiritHealers", "GatherMateAdapter" }) do
+	for _, name in ipairs({ "QuestieAdapter", "QuestieServices", "QuestieSpiritHealers", "QuestieCreatures",
+		"QuestieVendors", "QuestieMeetingStones", "GatherMateAdapter" }) do
 		local module = ns[name]
 		if module and module.stats then
 			session.adapters[name] = ns.CopyTable(module.stats)
@@ -566,6 +567,65 @@ function Perf.Check(id)
 		:format(id, out.n, out.quick, out.quickNoGC, out.full, out.fullNoGC))
 end
 
+-- Every QuestieDB NPC as the creatures build looks at it, timed in parts:
+-- reading it from QuestieDB (Fightable), its spawns by map, and working out
+-- its areas (Shapes). In steps; keeps the totals and the slowest NPCs.
+Perf.SLOW_NPC_MS = 4
+
+function Perf.Creatures()
+	local QC, Adapter = ns.QuestieCreatures, ns.QuestieAdapter
+	local DB = Adapter and Adapter.db
+	if not (QC and QC.SpawnsByMap and DB and DB.Npc and DB.Npc.GetAllIds) then
+		ns.Print("perf: sin QuestieDB")
+		return
+	end
+	local who = Adapter.Player()
+	who.locale = GetLocale()
+	local ids = DB.Npc.GetAllIds() or {}
+	local out = { date = date("%Y-%m-%d %H:%M"), npcs = #ids, creatures = 0, read = 0, byMap = 0, shapes = 0,
+		slow = {} }
+	ns.Print(("perf: midiendo %d PNJ de QuestieDB, unos segundos…"):format(#ids))
+	local i = 1
+	local function step()
+		local started = debugprofilestop()
+		while i <= #ids and debugprofilestop() - started < 8 do
+			local npcID = ids[i]
+			i = i + 1
+			local t0 = debugprofilestop()
+			local spawns, name = QC.Fightable(npcID, who)
+			local t1 = debugprofilestop()
+			local t2, t3, count, maps = t1, t1, 0, 0
+			if spawns then
+				local byMap, list = QC.SpawnsByMap(spawns)
+				t2 = debugprofilestop()
+				local areas = {}
+				for _, mapID in ipairs(list) do
+					local size = QC.SizeOf(mapID)
+					count = count + #byMap[mapID]
+					QC.Shapes(mapID, byMap[mapID], size and size[1], size and size[2], areas)
+				end
+				t3 = debugprofilestop()
+				maps = #list
+				out.creatures = out.creatures + (#list > 0 and 1 or 0)
+			end
+			out.read, out.byMap, out.shapes = out.read + (t1 - t0), out.byMap + (t2 - t1), out.shapes + (t3 - t2)
+			if t3 - t0 >= Perf.SLOW_NPC_MS and #out.slow < 200 then
+				out.slow[#out.slow + 1] = { id = npcID, name = name, spawns = count, maps = maps, read = t1 - t0,
+					byMap = t2 - t1, shapes = t3 - t2 }
+			end
+		end
+		if i <= #ids then
+			C_Timer.After(0, step)
+			return
+		end
+		MapScoutDB.perf = MapScoutDB.perf or {}
+		MapScoutDB.perf.creatures = out
+		ns.Print(("perf: %d criaturas; leer %.0f ms, por mapa %.0f ms, áreas %.0f ms; %d PNJ de más de %d ms")
+			:format(out.creatures, out.read, out.byMap, out.shapes, #out.slow, Perf.SLOW_NPC_MS))
+	end
+	step()
+end
+
 -- The next login: from MapScout's ADDON_LOADED until 30 s after entering the
 -- world, sampled every second
 Perf.LOGIN_FOR = 30
@@ -600,11 +660,13 @@ ns.RegisterDebug("perf", function(args)
 		Perf.Memory()
 	elseif action == "check" then
 		Perf.Check(rest)
+	elseif action == "creatures" then
+		Perf.Creatures()
 	elseif action == "clear" then
 		MapScoutDB.perf, MapScoutDB.perfLogin = nil, nil
 		MapScoutDB.probe = nil -- what old probes of the game left (development only)
 		ns.Print("perf: borradas las mediciones y los sondeos antiguos")
 	else
-		ns.Print("perf: /ms debug perf on <nombre> | off | login | memory | check <proveedor> | clear")
+		ns.Print("perf: /ms debug perf on <nombre> | off | login | memory | check <proveedor> | creatures | clear")
 	end
 end, "medir memoria y CPU (on <nombre> | off | login | memory | clear)")
