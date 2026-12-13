@@ -1453,6 +1453,15 @@ pack.categories.creatures = function()
 					{ 1420, 5911, 3099 },
 				},
 			},
+			[1693] = {
+				names = { esES = "Crocolisco del lago" },
+				levels = { 14, 14 },
+				reaction = "hostile",
+				points = {
+					{ 1432, 5694, 2145 },
+					{ 1432, 5781, 2261 },
+				},
+			},
 			[1753] = {
 				names = { esES = "Ojo de gusano" },
 				levels = { 10, 10 },
@@ -1855,6 +1864,16 @@ pack.categories.creatures = function()
 				points = {
 					{ 1420, 7689, 5974 },
 					{ 1420, 7696, 5976 },
+				},
+			},
+			[12432] = {
+				names = { esES = "Viejo mentovilo" },
+				levels = { 14, 14 },
+				rank = "rare",
+				reaction = "hostile",
+				points = {
+					{ 1421, 5396, 5160 },
+					{ 1421, 5396, 5160 },
 				},
 			},
 			[248362] = {

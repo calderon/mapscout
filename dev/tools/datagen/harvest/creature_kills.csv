@@ -961,6 +961,8 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1675:1420:591:309,1675,esES,Bastardo Putrepellejo,7,358:2,1420,0.5911,0.3099,hostile
 1675:1420:595:349,1675,esES,Bastardo Putrepellejo,8,358:2,1420,0.5952,0.3495,hostile
 1675:1420:603:349,1675,esES,Bastardo Putrepellejo,8,358:2,1420,0.6036,0.3496,hostile
+1693:1432:569:214,1693,esES,Crocolisco del lago,14,,1432,0.5694,0.2145,hostile
+1693:1432:578:226,1693,esES,Crocolisco del lago,14,,1432,0.5781,0.2261,hostile
 1753:1420:580:300,1753,esES,Ojo de gusano,10,,1420,0.5806,0.3009,hostile
 1753:1420:586:310,1753,esES,Ojo de gusano,10,,1420,0.5866,0.3108,hostile
 1765:1421:580:86,1765,esES,Lupo,10,,1421,0.5802,0.0862,hostile
@@ -1134,6 +1136,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 6250:1436:304:286,6250,esES,Reptador,12,,1436,0.304,0.2861,
 6250:1436:313:276,6250,esES,Reptador,12,,1436,0.3131,0.2764,
 10358:1420:769:597,10358,esES,Sombra de Felicent,12,,1420,0.7696,0.5976,hostile
+12432:1421:539:516,12432,esES,Viejo mentovilo,14,,1421,0.5396,0.516,hostile
 248362:1429:490:284,248362,esES,Buscabrillantes Narf,3,,1429,0.4903,0.2848,
 248362:1429:491:278,248362,esES,Buscabrillantes Narf,3,,1429,0.491,0.2786,
 248463:1429:415:800,248463,esES,Estruendor,6,,1429,0.4156,0.8003,hostile

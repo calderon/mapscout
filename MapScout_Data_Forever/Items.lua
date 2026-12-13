@@ -2545,6 +2545,7 @@ pack.categories.items = function()
 					{ "npc", 1188, points = { { 1432, 4239, 5950 }, { 1432, 4344, 6230 } } },
 					{ "npc", 1778, points = { { 1421, 4785, 2320 } } },
 					{ "npc", 1797, points = { { 1421, 4188, 2192 } } },
+					{ "npc", 12432, points = { { 1421, 5396, 5160 } } },
 				},
 			},
 			[3174] = {
@@ -6328,6 +6329,12 @@ pack.categories.items = function()
 					{ "npc", 712, points = { { 1433, 1123, 6419 } } },
 				},
 			},
+			[283259] = {
+				names = { esES = "Mandiletes de piel de oso" },
+				sources = {
+					{ "npc", 12432, points = { { 1421, 5396, 5160 } } },
+				},
+			},
 			[284664] = {
 				names = { enUS = "Packmule Treat", esES = "Chuchería para mula de carga", esMX = "Comida de mula de carga" },
 				sources = {
@@ -6647,6 +6654,7 @@ pack.categories.items = function()
 			[8934] = { esES = "Christopher Hewen" },
 			[9553] = { esES = "Nadia Vernon" },
 			[10358] = { esES = "Sombra de Felicent" },
+			[12432] = { esES = "Viejo mentovilo" },
 			[248362] = { esES = "Buscabrillantes Narf" },
 			[248464] = { esES = "Nimsy" },
 			[248474] = { esES = "Geoescultora Yip" },
