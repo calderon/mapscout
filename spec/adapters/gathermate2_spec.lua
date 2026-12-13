@@ -186,6 +186,38 @@ describe("Adapters/GatherMate2.lua", function()
 		end
 	end)
 
+	it("joins an item's plants and veins to its sources: herbs by name, any node by what was looted from it (#467)", function()
+		load(true, { names = { [1731] = { esES = "Filón de cobre" } }, maps = { [1426] = { ore = { [1731] = { 1000, 2000 } } } } })
+		settle()
+		ns.ClearPlaces()
+		local wolf = { kind = "npc", id = "2447:npc:9", name = "Lobo", mapID = 1426, x = 0.5, y = 0.5 }
+		local herb = ns.SourcesOf({ id = 2447, name = "Flor de paz", sources = { wolf } })
+		assert.are.equal(2, #herb)
+		local node = herb[2]
+		assert.are.same({ "node", "Flor de paz", ns.L.ITEMS_KIND_HERB }, { node.kind, node.name, node.subtitle })
+		assert.are.same({ { mapID = 1426, points = { 0.2, 0.2 } } }, node.areas) -- each spot a point
+		-- a vein looted (its "object" source is the pack's node): that source becomes the node,
+		-- with every spot of that name, ours and GatherMate2's
+		local vein = { kind = "object", id = "2770:object:1731", name = "?", mapID = 1426, x = 0.1, y = 0.2 }
+		local ore = ns.SourcesOf({ id = 2770, name = "Mineral de cobre", sources = { vein, wolf } })
+		assert.are.equal(2, #ore)
+		assert.are.equal(wolf, ore[1])
+		assert.are.same({ "node", "Filón de cobre", ns.L.ITEMS_KIND_ORE }, { ore[2].kind, ore[2].name, ore[2].subtitle })
+		local maps = {}
+		for _, area in ipairs(ore[2].areas) do
+			maps[area.mapID] = (maps[area.mapID] or 0) + 1
+		end
+		-- the pack's spot in Dun Morogh (where the pack has veins, GatherMate2's are left out) and GatherMate2's in Forjaz
+		assert.are.same({ [1426] = 1, [1455] = 1 }, maps)
+		-- a vein is not joined by name, and nothing on a part the list made of the item
+		assert.are.equal(1, #ns.SourcesOf({ id = 2771, name = "Filón de estaño", sources = { wolf } }))
+		assert.are.equal(1, #ns.SourcesOf({ id = 2447, name = "Flor de paz", sources = { wolf }, zonePart = true }))
+		-- Gathering off: no nodes
+		ns.Registry.SetEnabled("gathering", false)
+		ns.ClearPlaces()
+		assert.are.equal(1, #ns.SourcesOf({ id = 2447, name = "Flor de paz", sources = { wolf } }))
+	end)
+
 	it("reads nothing of a category that is off, and builds again when it is turned on", function()
 		load(true)
 		ns.Registry.SetCategoryEnabled("gathering", "treasure", false)

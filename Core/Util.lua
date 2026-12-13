@@ -643,14 +643,44 @@ function ns.ClearPlaces()
 	sourcesCache, placesCache, ownersCache = {}, {}, {}
 end
 
+-- An item's plants and veins (#467) join its sources here, once per search:
+-- they replace its own source of the same node; not again on a part of the
+-- item the list made (zonePart: its sources already have them).
+local function withNodes(entry, sources)
+	local gathering = ns.Gathering
+	if not (sources and gathering and gathering.NodeSources) or entry.zonePart or entry.nodesJoined then
+		return sources
+	end
+	local nodes, replaced = gathering.NodeSources(entry, sources)
+	if not nodes then
+		return sources
+	end
+	local list = {}
+	for _, source in ipairs(sources) do
+		if not replaced[source] then
+			list[#list + 1] = source
+		end
+	end
+	for _, node in ipairs(nodes) do
+		list[#list + 1] = node
+	end
+	return list
+end
+
 function ns.SourcesOf(entry)
 	local load = entry.loadSources
-	if type(load) ~= "function" then
-		return type(entry.sources) == "table" and entry.sources or nil
+	local own = type(entry.sources) == "table" and entry.sources or nil
+	if type(load) ~= "function" and not own then
+		return nil
 	end
 	local cached = sourcesCache[entry]
 	if cached == nil then
-		cached = load(entry) or false
+		if type(load) == "function" then
+			cached = load(entry) or false
+		else
+			cached = own
+		end
+		cached = cached and withNodes(entry, cached) or false
 		sourcesCache[entry] = cached
 	end
 	return cached or nil

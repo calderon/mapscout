@@ -470,7 +470,7 @@ function Results.SplitByMap(entry, mapID)
 		end
 		copy[field] = lists
 		if entry.sources then
-			copy.sources = sources
+			copy.sources, copy.nodesJoined = sources, true
 		end
 		if entry.subtitleZones then -- its subtitle is the zones of its places: only this part's
 			local zones = ns.ZonesText(ns.ZonesOf(lists), Results.MAX_ZONES)
@@ -572,9 +572,45 @@ function Results.NamesPlace(result, words)
 	return result.item.provider == "geography" and Results.InName(result, words)
 end
 
+-- The results without the plants and veins that are already a source of an
+-- item found too (#467: "Silverleaf" the herb inside "Silverleaf" the item),
+-- unless the search asked for nodes (@herb, @ore, @gathering)
+function Results.WithoutJoinedNodes(results, query)
+	for _, filter in ipairs(query and query.filters or {}) do
+		if filter.provider == "gathering" then
+			return results
+		end
+	end
+	local joined, any = {}, false
+	for _, result in ipairs(results) do
+		local entry = result.item.entry
+		if entry.sources or entry.loadSources then
+			for _, source in ipairs(ns.SourcesOf(entry) or {}) do
+				if source.kind == "node" then
+					joined[source.id] = true
+					any = true
+				end
+			end
+		end
+	end
+	if not any then
+		return results
+	end
+	local kept = {}
+	for _, result in ipairs(results) do
+		local item = result.item
+		local node = item.provider == "gathering" and ns.Gathering and ns.Gathering.SOURCE_KINDS[item.entry.category]
+		if not (node and joined["node:" .. ns.Normalize(item.entry.name or "")]) then
+			kept[#kept + 1] = result
+		end
+	end
+	return kept
+end
+
 -- Turns the engine's results into the lines of the list.
 function Results.Build(results, query, stats)
 	local lines = {}
+	results = Results.WithoutJoinedNodes(results, query)
 	-- A new search: every result with many points starts folded again
 	local text = query and query.text or ""
 	if text ~= Results.foldText then

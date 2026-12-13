@@ -293,6 +293,115 @@ end
 -- Every source's opened objects (Books joins its own kind's)
 Gathering.AllOpened = allOpened
 
+-- Nodes as sources of items (#467) ---------------------------------------------
+-- An item's plants and veins are one more of its sources ("Silverleaf · Herb",
+-- with all their spots, ours and another source's): an herb gives the item
+-- with its own name; any node, the items the pack saw looted from it (an
+-- item's source "object" that is one of the pack's nodes). Nodes of the same
+-- name (on every map, from every source) are one source. Built from the
+-- results shown now: nothing while Gathering is off.
+
+Gathering.SOURCE_KINDS = { herb = "ITEMS_KIND_HERB", ore = "ITEMS_KIND_ORE" }
+
+local index -- { entries, byName = { [name] = { entry, ... } }, byObject = { [objectID] = name }, sources }
+
+-- The nodes of the results shown now, by name (normalized), made again when
+-- they change; nil while Gathering is off
+local function nodeIndex()
+	local record = ns.Registry.Get("gathering")
+	local entries = record and record.enabled and record.entries
+	if type(entries) ~= "table" then
+		return nil
+	end
+	if index and index.entries == entries then
+		return index
+	end
+	index = { entries = entries, byName = {}, byObject = {}, sources = {} }
+	for _, entry in ipairs(entries) do
+		if Gathering.SOURCE_KINDS[entry.category] and entry.name then
+			local key = ns.Normalize(entry.name)
+			index.byName[key] = index.byName[key] or {}
+			table.insert(index.byName[key], entry)
+			local objectID = type(entry.id) == "string" and tonumber(entry.id:match("^pack:%a+:%d+:(%d+)$"))
+			if objectID then
+				index.byObject[objectID] = key
+			end
+		end
+	end
+	return index
+end
+
+-- The source of the nodes of a name: every spot of them as a point
+local function nodeSource(nodes, key)
+	local cached = nodes.sources[key]
+	if cached ~= nil then
+		return cached or nil
+	end
+	local list, areas, origin = nodes.byName[key], {}, nil
+	for _, entry in ipairs(list) do
+		for _, spot in ipairs(entry.spots or {}) do
+			local points = spot.points or {}
+			for i = 1, #points - 1, 2 do
+				areas[#areas + 1] = { mapID = spot.mapID, points = { points[i], points[i + 1] } }
+			end
+		end
+		origin = ns.JoinOrigins(origin, entry.origin)
+	end
+	local first = list[1]
+	local source = #areas > 0 and {
+		id = "node:" .. key,
+		name = first.name,
+		subtitle = L[Gathering.SOURCE_KINDS[first.category]],
+		icon = first.icon,
+		kind = "node",
+		category = first.category,
+		areas = areas,
+		mapID = areas[1].mapID,
+		x = areas[1].points[1],
+		y = areas[1].points[2],
+		origin = origin,
+	} or false
+	nodes.sources[key] = source
+	return source or nil
+end
+
+-- An item's node sources (#467): { source, ... }, and the item's own sources
+-- they stand for ({ [source] = true }: its "object" sources that are nodes),
+-- or nil. sources: the item's other sources.
+function Gathering.NodeSources(entry, sources)
+	local nodes = nodeIndex()
+	if not (nodes and entry.name) then
+		return nil
+	end
+	local keys, seen, replaced = {}, {}, {}
+	local function want(key)
+		if key and nodes.byName[key] and not seen[key] then
+			seen[key] = true
+			keys[#keys + 1] = key
+		end
+	end
+	for _, source in ipairs(sources or {}) do
+		local objectID = source.kind == "object" and tonumber(tostring(source.id):match("object:(%d+)$"))
+		local key = objectID and nodes.byObject[objectID]
+		if key then
+			want(key)
+			replaced[source] = true
+		end
+	end
+	local own = ns.Normalize(entry.name)
+	for _, node in ipairs(nodes.byName[own] or {}) do
+		if node.category == "herb" then -- an herb gives the item of its name; a vein doesn't
+			want(own)
+			break
+		end
+	end
+	local list = {}
+	for _, key in ipairs(keys) do
+		list[#list + 1] = nodeSource(nodes, key)
+	end
+	return #list > 0 and list or nil, replaced
+end
+
 -- /ms debug gathering: how many results, from where
 ns.RegisterDebug("gathering", function()
 	local others = 0
