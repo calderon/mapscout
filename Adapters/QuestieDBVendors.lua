@@ -231,6 +231,11 @@ end
 local building
 Vendors.stats = {}
 
+-- What the adapter holds (/ms debug perf memory, #489)
+function Vendors.Held()
+	return { sources = sources, building = building, player = player }
+end
+
 local function isOn()
 	local record = ns.Registry.Get("items")
 	return record ~= nil and record.enabled == true

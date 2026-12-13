@@ -448,6 +448,35 @@ function Perf.Size(root, skip, seen)
 	return bytes / 1024
 end
 
+-- What Creatures, Items and the QuestieDB vendors adapter hold, each table
+-- counted only for what the ones before it didn't (#489): { { name, kb }, ... }
+function Perf.Breakdown()
+	local seen, out = {}, {}
+	local function measure(name, root)
+		if type(root) == "table" then
+			out[#out + 1] = { name = name, kb = Perf.Size(root, nil, seen) }
+		end
+	end
+	for _, id in ipairs({ "creatures", "items" }) do
+		local record = ns.Registry.Get(id)
+		measure(id .. " entries", record and record.entries)
+		measure(id .. " index", ns.Index.Items(id))
+		measure(id .. " words", ns.Index.WordsOf(id))
+	end
+	local QC = ns.QuestieCreatures
+	measure("QuestieDB creatures (shared)", QC and QC.Shared and QC.Shared())
+	local held = ns.Items and ns.Items.Held and ns.Items.Held() or {}
+	for _, key in ipairs({ "pack", "extra", "made", "job" }) do
+		measure("Items " .. key, held[key])
+	end
+	local vendors = ns.QuestieVendors and ns.QuestieVendors.Held and ns.QuestieVendors.Held() or {}
+	for _, kind in ipairs({ "npc", "object", "item", "vendor" }) do
+		measure("vendors sources." .. kind, vendors.sources and vendors.sources[kind])
+	end
+	measure("vendors building", vendors.building)
+	return out
+end
+
 -- Adapters let go of their data a frame after their provider is turned off:
 -- each reading waits this long
 Perf.MEMORY_WAIT = 0.5
@@ -535,6 +564,11 @@ local function finishMemory(result, on)
 		DEFAULT_CHAT_FRAME:AddMessage(("  %s: %.0f KB (palabras del índice: %s KB)"):format(sorted[i].id, sorted[i].kb,
 			sorted[i].words and ("%.0f"):format(sorted[i].words) or "?"))
 	end
+	for _, piece in ipairs(result.breakdown or {}) do
+		if piece.kb >= 100 then
+			DEFAULT_CHAT_FRAME:AddMessage(("  · %s: %.0f KB"):format(piece.name, piece.kb))
+		end
+	end
 	if result.sharedKB then
 		DEFAULT_CHAT_FRAME:AddMessage(("  criaturas compartidas de QuestieDB: ~%.0f KB (van en «items»)"):format(
 			result.sharedKB))
@@ -574,6 +608,11 @@ function Perf.Memory()
 	if QC and QC.Shared and last.creatures and last.items then
 		result.sharedKB = Perf.Size(QC.Shared())
 	end
+	result.breakdown = Perf.Breakdown()
+	-- the search's caches (kept lists, an item's sources) go first: else the
+	-- first provider turned off is charged with them (flights 8 MB, #415)
+	ns.Engine.Reset()
+	ns.ClearPlaces()
 	local before, pack = used()
 	result.total, result.pack = before, pack
 	local i = 0

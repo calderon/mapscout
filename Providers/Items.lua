@@ -605,6 +605,11 @@ local waiting -- a look at the quest log is due
 local extra = {} -- source -> its items (Items.SetExtra)
 local loads = {} -- source -> how it works out an item's sources later, if it does
 
+-- What Items holds besides its entries (/ms debug perf memory, #489)
+function Items.Held()
+	return { pack = data, extra = extra, made = made, job = job }
+end
+
 local function keyOf(wanted)
 	local list = {}
 	for itemID, quest in pairs(wanted) do
