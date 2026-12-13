@@ -23,10 +23,10 @@
 -- Source: instance 2974: DungeonJournal by Exehn (with permission)
 -- Source: instance 2994: DungeonJournal by Exehn (with permission)
 -- Source: instance 2998: DungeonJournal by Exehn (with permission)
--- Source: instance 2999: DungeonJournal by Exehn (with permission)
+-- Source: instance 2999: harvest (in game)
 -- Source: instance 3001: DungeonJournal by Exehn (with permission)
 -- Source: instance 3039: DungeonJournal by Exehn (with permission)
--- Source: instance 3065: harvest (in game, average of 3 entries)
+-- Source: instance 3065: harvest (in game, average of 4 entries)
 
 local _, pack = ...
 
@@ -67,10 +67,10 @@ pack.categories.dungeons = function()
 			[2974] = { "dungeon", 1447, 3860, 3320, 55 },
 			[2994] = { "dungeon", 1445, 7530, 1410, 48 },
 			[2998] = { "dungeon", 1437, 4770, 5620, 26 },
-			[2999] = { "dungeon", 1420, 6340, 6740, 15 },
+			[2999] = { "dungeon", 1458, 7284, 1135, 15 },
 			[3001] = { "dungeon", 1449, 4810, 610, 60 },
 			[3039] = { "dungeon", 2548, 3750, 3730, 40 },
-			[3065] = { "dungeon", 1455, 2756, 4794, 13 },
+			[3065] = { "dungeon", 1455, 2756, 4801, 13 },
 		},
 		-- Instances with several doors: [instance mapID] = { { wing, uiMapID, x, y }, ... },
 		-- one result each (they replace the entrance above)

@@ -23,6 +23,9 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 * **Creatures**: where they are found, as see-through areas in the colour of their level for you (grey, green, yellow, orange, red, as the quest log); their tooltip says whether they attack on sight. Rares and world bosses players have seen have their own words, `@rare` and `@boss`.
 * **Your kills**: a creature's tooltip and card say how many of it you have killed (for a rare one, when you last did) and how many times it has killed you. Counted per character from the day you install MapScout; it stays on your computer.
 * **Items**: where an item drops and what drops it, and which vendors sell it and for how much, the nearest source first.
+* **A card for each result**: right-click › *See details*. A creature shows its 3D model, level, where it is found and how many you have killed; an item, its sources; a quest, who gives it and who takes it, its objectives and rewards. Buttons on the card do what the right-click menu does.
+* **Favorites and sharing**: right-click a result to keep it as a favorite (always first) or to share it in the chat.
+* **Beside the map**: on the windowed map the search has its own panel next to it (with the quest log open, its own tab, the first one). With the box empty it shows your favorites, recent searches and suggestions.
 * **Light**: untick a whole group in the options and MapScout stops loading it.
 * **Helps improve itself**: if you want, it notes down what you discover while playing so you can send it (off by default, see below).
 
@@ -45,7 +48,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 
 ### 🖱️ Usage
 
-Open the world map (**M** key). The search bar is at the top of the map, next to the zone name, with a gear button beside it.
+Open the world map (**M** key). On the windowed map, the search is in a panel next to the map (with the quest log open, click its tab, the spyglass, the first one); on the maximized map, the bar is at the top, next to the zone name. A gear button beside it opens the options.
 
 | What you want to do | Windows | Mac |
 |---|---|---|
@@ -57,6 +60,7 @@ Open the world map (**M** key). The search bar is at the top of the map, next to
 | Go to the selected result (or the first one) | **Enter** | **Return** |
 | Clear the text / leave the bar | **Esc** (once clears, twice leaves) | Same |
 | See your recent searches | Click the **empty** bar: **Enter** or a click goes there again, **Tab** puts what you typed back. The last row (or the options) clears them | Same |
+| More about a result: details, favorite, share | **Right-click** on it (**Shift + Enter** on the selected one) | Same |
 | Options | The **gear** next to the bar, or `/ms` | Same |
 | Copy a text from a MapScout window | **Ctrl + C** | **⌘ Cmd + C** |
 
@@ -149,7 +153,7 @@ MapScout can help improve its own data while you play. It is **off** until you t
 * what vendors sell and for how much;
 * your game client's language and a random ID, so the same contribution is not counted twice.
 
-**What it never saves**: your character's, account's, realm's or guild's name, your chat, nor when you played. Inside dungeons, raids and battlegrounds it saves nothing but where you entered. It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
+**What it never saves**: your character's, account's, realm's or guild's name, your chat, nor when you played. Inside dungeons, raids and battlegrounds it saves only where you entered and the items you loot, with the creature they came from (which dungeon, never where inside). It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
 
 **See what was saved**, exactly as it will be sent: the *See data* button in the options, or the link in `/ms contribute status`.
 
@@ -178,7 +182,7 @@ English @ words always work, whatever the game's language.
 
 * **API**: any addon can add its own results and actions to the search through the public API, `MapScoutAPI`. How MapScout is built: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md).
 * **Diagnostics**: `/ms diag` shows the game version, what this client can do and MapScout's memory; `/ms debug` lists developer checks.
-* **Saved data**: `World of Warcraft/<your version>/WTF/Account/<ACCOUNT>/SavedVariables/MapScout.lua` (options and contributions) and `…/WTF/Account/<ACCOUNT>/<realm>/<character>/SavedVariables/MapScout.lua` (recent searches, known flight paths). The game writes them when you reload (`/reload`) or log out.
+* **Saved data**: `World of Warcraft/<your version>/WTF/Account/<ACCOUNT>/SavedVariables/MapScout.lua` (options and contributions) and `…/WTF/Account/<ACCOUNT>/<realm>/<character>/SavedVariables/MapScout.lua` (recent searches, known flight paths, your kill counts). The game writes them when you reload (`/reload`) or log out.
 * **License**: MapScout and its data pack are *All Rights Reserved*: their code and data may not be copied, modified or re-uploaded without permission. Using the public API from your own addon is free and needs no permission.
 
 ---
@@ -226,6 +230,9 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 * **Criaturas**: dónde se encuentran, como áreas translúcidas del color de su nivel para ti (gris, verde, amarillo, naranja, rojo, como en el registro de misiones); su descripción dice si te atacan nada más verte. Los raros y jefes del mundo que han visto los jugadores tienen sus propias palabras, `@raro` y `@jefe`.
 * **Lo que has matado**: el tooltip y la ficha de una criatura dicen cuántas has matado (si es rara, cuándo fue la última) y cuántas veces te ha matado. Se cuenta por personaje desde el día en que instalas MapScout y no sale de tu ordenador.
 * **Objetos**: dónde cae un objeto y qué lo suelta, y qué vendedores lo venden y a qué precio, lo más cercano primero.
+* **Una ficha para cada resultado**: clic derecho › *Ver detalles*. Una criatura enseña su modelo 3D, su nivel, dónde se encuentra y cuántas has matado; un objeto, sus fuentes; una misión, quién la da y quién la recoge, sus objetivos y recompensas. Los botones de la ficha hacen lo mismo que el menú del clic derecho.
+* **Favoritos y compartir**: con el clic derecho guardas un resultado en favoritos (siempre arriba) o lo compartes en el chat.
+* **Junto al mapa**: con el mapa en ventana, la búsqueda tiene su propio panel al lado (con el registro de misiones abierto, su propia pestaña, la primera). Con la caja vacía enseña tus favoritos, tus búsquedas recientes y sugerencias.
 * **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo.
 * **Ayuda a mejorarse**: si quieres, apunta lo que descubres jugando para que lo envíes (apagado por defecto, ver más abajo).
 
@@ -248,7 +255,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 
 ### 🖱️ Uso
 
-Abre el mapa del mundo (tecla **M**). La barra de búsqueda está arriba del mapa, junto al nombre de la zona, con una rueda dentada al lado.
+Abre el mapa del mundo (tecla **M**). Con el mapa en ventana, la búsqueda está en un panel junto al mapa (con el registro de misiones abierto, pulsa su pestaña, la del catalejo, la primera); con el mapa maximizado, la barra está arriba, junto al nombre de la zona. La rueda dentada de al lado abre las opciones.
 
 | Qué quieres hacer | Windows | Mac |
 |---|---|---|
@@ -260,6 +267,7 @@ Abre el mapa del mundo (tecla **M**). La barra de búsqueda está arriba del map
 | Ir al resultado elegido (o al primero) | **Intro** | **Retorno** |
 | Borrar el texto / salir de la barra | **Esc** (una vez borra, dos sale) | Igual |
 | Ver tus búsquedas recientes | Pulsa en la barra **vacía**: **Intro** o un clic te lleva otra vez, **Tab** vuelve a poner lo que escribiste. La última fila (o las opciones) las borra | Igual |
+| Más sobre un resultado: detalles, favoritos, compartir | **Clic derecho** en él (**Mayús + Intro** en el elegido) | Igual |
 | Opciones | La **rueda dentada** junto a la barra, o `/ms` | Igual |
 | Copiar un texto de una ventana de MapScout | **Ctrl + C** | **⌘ Cmd + C** |
 
@@ -352,7 +360,7 @@ MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apaga
 * lo que venden los vendedores y a qué precio;
 * el idioma de tu juego y un identificador al azar, para no contar dos veces la misma contribución.
 
-**Qué no guarda nunca**: el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. Dentro de mazmorras, bandas y campos de batalla no guarda nada salvo por dónde entraste. No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
+**Qué no guarda nunca**: el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. Dentro de mazmorras, bandas y campos de batalla solo guarda por dónde entraste y los objetos que consigues, con la criatura que los soltó (en qué mazmorra, nunca en qué sitio de dentro). No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
 
 **Ver lo guardado**, tal y como se enviará: el botón *Ver datos* de las opciones o el enlace de `/ms contribute status`.
 
@@ -381,7 +389,7 @@ Las palabras @ en inglés funcionan siempre, esté el juego en el idioma que est
 
 * **API**: cualquier addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`. Cómo está hecho MapScout: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md) (en inglés).
 * **Diagnóstico**: `/ms diag` enseña la versión del juego, lo que puede hacer este cliente y la memoria de MapScout; `/ms debug` lista las comprobaciones para desarrolladores.
-* **Datos guardados**: `World of Warcraft/<tu versión>/WTF/Account/<CUENTA>/SavedVariables/MapScout.lua` (opciones y contribuciones) y `…/WTF/Account/<CUENTA>/<reino>/<personaje>/SavedVariables/MapScout.lua` (búsquedas recientes, maestros de vuelo conocidos). El juego los escribe al recargar (`/reload`) o al salir.
+* **Datos guardados**: `World of Warcraft/<tu versión>/WTF/Account/<CUENTA>/SavedVariables/MapScout.lua` (opciones y contribuciones) y `…/WTF/Account/<CUENTA>/<reino>/<personaje>/SavedVariables/MapScout.lua` (búsquedas recientes, maestros de vuelo conocidos, lo que has matado). El juego los escribe al recargar (`/reload`) o al salir.
 * **Licencia**: MapScout y su paquete de datos son *Todos los derechos reservados*: no se puede copiar, modificar ni volver a subir su código ni sus datos sin permiso. Usar la API pública desde tu propio addon es libre y no necesita permiso.
 
 ---

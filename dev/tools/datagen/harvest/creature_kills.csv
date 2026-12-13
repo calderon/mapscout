@@ -671,6 +671,432 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1426:1436:305:480,1426,esES,Minero Zarparrío,14,92745:2,1436,0.3055,0.4804,
 1426:1436:306:485,1426,esES,Minero Zarparrío,15,92745:2,1436,0.3063,0.4859,
 1426:1436:307:460,1426,esES,Minero Zarparrío,15,92745:2,1436,0.3076,0.4606,
+1501:1420:304:623,1501,esES,Zombi descerebrado,1,,1420,0.3046,0.6237,neutral
+1501:1420:316:631,1501,esES,Zombi descerebrado,1,364:1,1420,0.3161,0.6315,neutral
+1501:1420:317:640,1501,esES,Zombi descerebrado,1,364:1,1420,0.3174,0.6409,neutral
+1501:1420:319:639,1501,esES,Zombi descerebrado,1,,1420,0.3197,0.639,neutral
+1501:1420:321:631,1501,esES,Zombi descerebrado,1,364:1,1420,0.3219,0.6312,neutral
+1501:1420:322:625,1501,esES,Zombi descerebrado,1,364:1,1420,0.3225,0.625,neutral
+1502:1420:317:631,1502,esES,Zombi desdichado,1,364:2,1420,0.3178,0.631,neutral
+1502:1420:319:634,1502,esES,Zombi desdichado,1,364:2,1420,0.3191,0.6348,neutral
+1502:1420:321:626,1502,esES,Zombi desdichado,1,364:2,1420,0.3213,0.6265,neutral
+1502:1420:321:635,1502,esES,Zombi desdichado,1,,1420,0.3215,0.6355,hostile
+1502:1420:324:616,1502,esES,Zombi desdichado,1,,1420,0.3248,0.6168,neutral
+1502:1420:325:636,1502,esES,Zombi desdichado,1,364:2,1420,0.3257,0.6365,neutral
+1502:1420:333:645,1502,esES,Zombi desdichado,2,364:2,1420,0.3333,0.6453,neutral
+1504:1420:275:591,1504,esES,Nocturácnida joven,3,380:1,1420,0.2751,0.5911,neutral
+1504:1420:278:591,1504,esES,Nocturácnida joven,2,380:1,1420,0.278,0.591,neutral
+1504:1420:281:584,1504,esES,Nocturácnida joven,2,380:1,1420,0.2811,0.5845,neutral
+1504:1420:282:577,1504,esES,Nocturácnida joven,3,380:1,1420,0.2825,0.5777,neutral
+1504:1420:283:587,1504,esES,Nocturácnida joven,2,380:1,1420,0.2835,0.5879,neutral
+1504:1420:285:594,1504,esES,Nocturácnida joven,2,380:1,1420,0.2853,0.5942,neutral
+1504:1420:296:594,1504,esES,Nocturácnida joven,3,380:1,1420,0.2964,0.5943,neutral
+1504:1420:298:582,1504,esES,Nocturácnida joven,3,380:1,1420,0.2986,0.5822,neutral
+1505:1420:251:593,1505,esES,Araña nocturácnida,3,380:2,1420,0.2511,0.5936,hostile
+1505:1420:255:595,1505,esES,Araña nocturácnida,4,380:2,1420,0.2555,0.5952,hostile
+1505:1420:258:594,1505,esES,Araña nocturácnida,3,380:2,1420,0.2583,0.5943,hostile
+1505:1420:261:597,1505,esES,Araña nocturácnida,4,380:2,1420,0.2617,0.5972,hostile
+1505:1420:275:594,1505,esES,Araña nocturácnida,4,380:2,1420,0.2752,0.594,hostile
+1506:1420:355:678,1506,esES,Convertido Escarlata,3,,1420,0.3555,0.6784,hostile
+1506:1420:360:684,1506,esES,Convertido Escarlata,3,,1420,0.36,0.6845,hostile
+1506:1420:364:671,1506,esES,Converso Escarlata,3,,1420,0.3641,0.6714,hostile
+1506:1420:364:684,1506,esES,Converso Escarlata,3,,1420,0.3645,0.6848,hostile
+1506:1420:370:673,1506,esES,Converso Escarlata,3,,1420,0.3702,0.6736,hostile
+1507:1420:359:687,1507,esES,Iniciado Escarlata,4,,1420,0.3593,0.6879,hostile
+1507:1420:360:684,1507,esES,Iniciado Escarlata,3,,1420,0.3604,0.6848,hostile
+1507:1420:366:676,1507,esES,Iniciado Escarlata,4,,1420,0.3668,0.6764,hostile
+1508:1420:293:686,1508,esES,Carroñero joven,1,,1420,0.2934,0.6869,neutral
+1508:1420:296:660,1508,esES,Carroñero joven,1,,1420,0.2963,0.6602,neutral
+1508:1420:304:623,1508,esES,Carroñero joven,1,,1420,0.3046,0.6237,neutral
+1508:1420:307:614,1508,esES,Carroñero joven,1,,1420,0.3071,0.6148,neutral
+1508:1420:309:608,1508,esES,Carroñero joven,1,,1420,0.3092,0.6082,neutral
+1508:1420:316:602,1508,esES,Carroñero joven,1,,1420,0.3164,0.6021,neutral
+1508:1420:320:603,1508,esES,Carroñero joven,1,,1420,0.3205,0.6039,neutral
+1512:1420:293:687,1512,esES,Murciumbrío,2,,1420,0.2931,0.6878,neutral
+1512:1420:301:698,1512,esES,Murciumbrío,2,,1420,0.3019,0.6986,neutral
+1512:1420:305:610,1512,esES,Murciumbrío,2,,1420,0.3053,0.6108,neutral
+1512:1420:308:607,1512,esES,Murciumbrío,1,,1420,0.308,0.6075,neutral
+1512:1420:313:690,1512,esES,Murciumbrío,2,,1420,0.313,0.6909,neutral
+1512:1420:319:687,1512,esES,Murciumbrío,1,,1420,0.3197,0.687,neutral
+1513:1420:354:613,1513,esES,Murciumbrío sarnoso,3,,1420,0.3548,0.6134,neutral
+1513:1420:366:615,1513,esES,Murciumbrío sarnoso,4,,1420,0.3666,0.6153,neutral
+1520:1420:448:379,1520,esES,Soldado armadóseo,6,,1420,0.4488,0.3794,hostile
+1520:1420:465:371,1520,esES,Soldado armadóseo,7,,1420,0.4653,0.3719,hostile
+1520:1420:465:389,1520,esES,Soldado armadóseo,7,,1420,0.4659,0.3892,hostile
+1520:1420:473:440,1520,esES,Soldado armadóseo,6,,1420,0.4738,0.4401,hostile
+1520:1420:486:419,1520,esES,Soldado armadóseo,7,,1420,0.4867,0.4193,hostile
+1520:1420:487:430,1520,esES,Soldado armadóseo,6,,1420,0.4875,0.4306,hostile
+1520:1420:493:444,1520,esES,Soldado armadóseo,6,,1420,0.4938,0.4446,hostile
+1522:1420:427:312,1522,esES,Tirahuesos Ojosombra,7,,1420,0.4274,0.3125,hostile
+1522:1420:427:328,1522,esES,Tirahuesos Ojosombra,8,,1420,0.4274,0.3287,hostile
+1522:1420:434:304,1522,esES,Tirahuesos Ojosombra,7,,1420,0.4342,0.3046,hostile
+1522:1420:439:355,1522,esES,Tirahuesos Ojosombra,8,,1420,0.4399,0.3554,hostile
+1522:1420:443:368,1522,esES,Tirahuesos Ojosombra,8,,1420,0.4437,0.3685,hostile
+1522:1420:444:375,1522,esES,Tirahuesos Ojosombra,7,,1420,0.4444,0.3754,hostile
+1522:1420:460:373,1522,esES,Tirahuesos Ojosombra,8,,1420,0.46,0.3735,hostile
+1522:1420:468:377,1522,esES,Tirahuesos Ojosombra,7,,1420,0.468,0.3776,hostile
+1522:1420:474:399,1522,esES,Tirahuesos Ojosombra,8,,1420,0.474,0.3998,hostile
+1522:1420:476:433,1522,esES,Tirahuesos Ojosombra,8,,1420,0.4762,0.4336,hostile
+1522:1420:480:421,1522,esES,Tirahuesos Ojosombra,7,,1420,0.4803,0.4216,hostile
+1522:1420:487:430,1522,esES,Tirahuesos Ojosombra,8,,1420,0.4875,0.4306,hostile
+1522:1420:493:370,1522,esES,Tirahuesos Ojosombra,8,,1420,0.4931,0.37,hostile
+1522:1420:494:350,1522,esES,Tirahuesos Ojosombra,8,,1420,0.4946,0.3505,hostile
+1522:1420:496:364,1522,esES,Tirahuesos Ojosombra,8,,1420,0.4968,0.3644,hostile
+1522:1420:498:368,1522,esES,Tirahuesos Ojosombra,7,,1420,0.4984,0.3689,hostile
+1523:1420:432:327,1523,esES,Soldado testapartida,8,,1420,0.4329,0.3271,hostile
+1523:1420:436:341,1523,esES,Soldado testapartida,8,,1420,0.4366,0.3413,hostile
+1523:1420:440:361,1523,esES,Soldado testapartida,8,,1420,0.4408,0.3617,hostile
+1525:1420:503:540,1525,esES,Muerto putrefacto,5,,1420,0.5035,0.54,hostile
+1525:1420:522:577,1525,esES,Muerto putrefacto,6,,1420,0.5228,0.5771,hostile
+1525:1420:525:561,1525,esES,Muerto putrefacto,5,,1420,0.5251,0.5614,hostile
+1525:1420:525:565,1525,esES,Muerto putrefacto,6,,1420,0.5256,0.5657,hostile
+1525:1420:536:568,1525,esES,Muerto putrefacto,6,,1420,0.5367,0.5684,hostile
+1525:1420:539:575,1525,esES,Muerto putrefacto,6,,1420,0.539,0.5752,hostile
+1525:1420:540:584,1525,esES,Muerto putrefacto,5,,1420,0.5404,0.5849,hostile
+1525:1420:546:575,1525,esES,Muerto putrefacto,6,,1420,0.5464,0.5753,hostile
+1526:1420:508:551,1526,esES,Cuerpo estragado,6,,1420,0.5084,0.5517,hostile
+1526:1420:510:543,1526,esES,Cuerpo estragado,7,,1420,0.51,0.5437,hostile
+1526:1420:517:587,1526,esES,Cuerpo estragado,6,,1420,0.5179,0.5872,hostile
+1526:1420:518:578,1526,esES,Cuerpo estragado,6,,1420,0.5182,0.5781,hostile
+1526:1420:524:565,1526,esES,Cuerpo estragado,6,,1420,0.5243,0.5653,hostile
+1526:1420:524:578,1526,esES,Cuerpo estragado,7,,1420,0.5246,0.5787,hostile
+1526:1420:529:568,1526,esES,Cuerpo estragado,6,,1420,0.529,0.5685,hostile
+1526:1420:530:581,1526,esES,Cuerpo estragado,7,,1420,0.5302,0.5811,hostile
+1526:1420:531:570,1526,esES,Cuerpo estragado,7,,1420,0.5313,0.5708,hostile
+1526:1420:533:574,1526,esES,Cuerpo estragado,6,,1420,0.5331,0.5742,hostile
+1526:1420:533:589,1526,esES,Cuerpo estragado,7,,1420,0.5335,0.5894,hostile
+1526:1420:538:563,1526,esES,Cuerpo estragado,6,,1420,0.5384,0.5632,hostile
+1527:1420:667:454,1527,esES,Muerte hambrienta,8,,1420,0.6679,0.4548,hostile
+1527:1420:670:428,1527,esES,Muerte hambrienta,8,,1420,0.6708,0.4284,hostile
+1527:1420:684:420,1527,esES,Muerte hambrienta,8,,1420,0.6844,0.4209,hostile
+1528:1420:667:456,1528,esES,Horror dergarbado,8,,1420,0.6678,0.4567,hostile
+1528:1420:668:448,1528,esES,Horror dergarbado,8,,1420,0.6689,0.4487,hostile
+1528:1420:669:444,1528,esES,Horror dergarbado,8,,1420,0.6694,0.4449,hostile
+1528:1420:671:441,1528,esES,Horror dergarbado,9,,1420,0.671,0.4412,hostile
+1528:1420:682:419,1528,esES,Horror dergarbado,8,,1420,0.6822,0.4193,hostile
+1529:1420:742:604,1529,esES,Horror sangrante,9,356:1,1420,0.7429,0.6045,hostile
+1529:1420:752:589,1529,esES,Horror sangrante,10,356:1,1420,0.7526,0.5894,hostile
+1529:1420:762:602,1529,esES,Horror sangrante,10,356:1,1420,0.7626,0.6021,hostile
+1529:1420:763:617,1529,esES,Horror sangrante,10,356:1,1420,0.7639,0.6173,hostile
+1529:1420:765:607,1529,esES,Horror sangrante,10,356:1,1420,0.7655,0.6073,hostile
+1529:1420:765:610,1529,esES,Horror sangrante,10,356:1,1420,0.7655,0.6109,hostile
+1529:1420:768:601,1529,esES,Horror sangrante,10,356:1,1420,0.7686,0.6013,hostile
+1529:1420:770:605,1529,esES,Horror sangrante,10,356:1,1420,0.7701,0.6059,hostile
+1530:1420:524:268,1530,esES,Anciano putrefacto,10,408:2,1420,0.5245,0.2689,hostile
+1530:1420:525:262,1530,esES,Anciano putrefacto,10,408:2,1420,0.5258,0.2623,hostile
+1530:1420:544:291,1530,esES,Anciano putrefacto,11,408:2,1420,0.544,0.2911,hostile
+1530:1420:551:308,1530,esES,Anciano putrefacto,11,408:2,1420,0.551,0.3081,hostile
+1532:1420:739:614,1532,esES,Espíritu deambulante,11,356:2,1420,0.7399,0.6148,hostile
+1532:1420:748:586,1532,esES,Espíritu deambulante,10,356:2,1420,0.7488,0.5862,hostile
+1532:1420:752:589,1532,esES,Espíritu deambulante,11,356:2,1420,0.7526,0.5894,hostile
+1532:1420:753:610,1532,esES,Espíritu deambulante,10,356:2,1420,0.7533,0.6103,hostile
+1532:1420:758:599,1532,esES,Espíritu deambulante,11,356:2,1420,0.7584,0.5994,hostile
+1532:1420:761:613,1532,esES,Espíritu deambulante,11,356:2,1420,0.7615,0.613,hostile
+1532:1420:764:617,1532,esES,Espíritu deambulante,10,356:2,1420,0.764,0.6172,hostile
+1533:1420:434:324,1533,esES,Espíritu atormentado,8,,1420,0.4346,0.3241,hostile
+1534:1420:519:265,1534,esES,Ancestro de los Lamentos,9,408:1,1420,0.5197,0.2652,hostile
+1534:1420:520:261,1534,esES,Ancestro de los Lamentos,9,408:1,1420,0.52,0.2614,hostile
+1534:1420:522:273,1534,esES,Ancestro de los Lamentos,10,408:1,1420,0.5223,0.2734,hostile
+1534:1420:525:263,1534,esES,Ancestro de los Lamentos,10,408:1,1420,0.5257,0.2631,hostile
+1534:1420:525:268,1534,esES,Ancestro de los Lamentos,9,408:1,1420,0.5253,0.2681,hostile
+1534:1420:530:288,1534,esES,Ancestro de los Lamentos,9,408:1,1420,0.5308,0.2889,hostile
+1534:1420:543:313,1534,esES,Ancestro de los Lamentos,9,408:1,1420,0.5439,0.3135,hostile
+1534:1420:547:294,1534,esES,Ancestro de los Lamentos,9,408:1,1420,0.5479,0.2948,hostile
+1534:1420:548:304,1534,esES,Ancestro de los Lamentos,9,408:1,1420,0.5483,0.3048,hostile
+1535:1420:304:473,1535,esES,Guerrero Escarlata,6,,1420,0.3045,0.4737,hostile
+1535:1420:306:484,1535,esES,Guerrero Escarlata,7,,1420,0.306,0.4842,hostile
+1535:1420:307:481,1535,esES,Guerrero Escarlata,6,,1420,0.3076,0.4817,hostile
+1535:1420:311:456,1535,esES,Guerrera Escarlata,6,,1420,0.3112,0.4564,hostile
+1535:1420:312:509,1535,esES,Guerrera Escarlata,6,,1420,0.3124,0.5091,hostile
+1535:1420:313:496,1535,esES,Guerrera Escarlata,6,,1420,0.3131,0.4969,hostile
+1535:1420:315:506,1535,esES,Guerrera Escarlata,7,,1420,0.315,0.5067,hostile
+1535:1420:316:460,1535,esES,Guerrero Escarlata,6,,1420,0.3169,0.4606,hostile
+1535:1420:316:497,1535,esES,Guerrero Escarlata,7,,1420,0.316,0.4979,hostile
+1535:1420:318:464,1535,esES,Guerrero Escarlata,6,,1420,0.3181,0.464,hostile
+1535:1420:318:482,1535,esES,Guerrera Escarlata,7,,1420,0.3181,0.4824,hostile
+1535:1420:320:467,1535,esES,Guerrero Escarlata,6,,1420,0.3207,0.4672,hostile
+1535:1420:322:508,1535,esES,Guerrero Escarlata,6,,1420,0.3221,0.5085,hostile
+1535:1420:323:503,1535,esES,Guerrera Escarlata,7,,1420,0.3235,0.5033,hostile
+1535:1420:324:475,1535,esES,Guerrero Escarlata,6,,1420,0.3241,0.4752,hostile
+1535:1420:326:448,1535,esES,Guerrero Escarlata,6,427:1,1420,0.3263,0.4484,hostile
+1535:1420:327:476,1535,esES,Guerrero Escarlata,7,,1420,0.3279,0.4767,hostile
+1535:1420:328:448,1535,esES,Guerrero Escarlata,7,427:1,1420,0.3286,0.448,hostile
+1535:1420:331:470,1535,esES,Guerrera Escarlata,6,,1420,0.3312,0.4707,hostile
+1535:1420:332:458,1535,esES,Guerrero Escarlata,6,427:1,1420,0.3327,0.4581,hostile
+1535:1420:332:475,1535,esES,Guerrero Escarlata,6,,1420,0.3322,0.4756,hostile
+1535:1420:333:485,1535,esES,Guerrera Escarlata,7,,1420,0.3333,0.485,hostile
+1535:1420:336:501,1535,esES,Guerrera Escarlata,6,,1420,0.3367,0.5018,hostile
+1535:1420:336:505,1535,esES,Guerrero Escarlata,7,,1420,0.3362,0.5053,hostile
+1535:1420:337:479,1535,esES,Guerrero Escarlata,6,,1420,0.3379,0.4797,hostile
+1535:1420:337:490,1535,esES,Guerrero Escarlata,7,,1420,0.3374,0.49,hostile
+1535:1420:342:511,1535,esES,Guerrera Escarlata,6,,1420,0.3423,0.5111,hostile
+1535:1420:345:480,1535,esES,Guerrera Escarlata,7,,1420,0.3455,0.4808,hostile
+1535:1420:349:482,1535,esES,Guerrero Escarlata,7,427:1,1420,0.3496,0.4829,hostile
+1535:1420:357:481,1535,esES,Guerrero Escarlata,7,,1420,0.3573,0.4815,hostile
+1535:1420:360:480,1535,esES,Guerrera Escarlata,7,,1420,0.3608,0.4805,hostile
+1535:1420:369:490,1535,esES,Guerrera Escarlata,7,,1420,0.3697,0.49,hostile
+1535:1420:378:482,1535,esES,Guerrera Escarlata,6,,1420,0.3782,0.4828,hostile
+1536:1420:523:689,1536,esES,Misionera Escarlata,8,,1420,0.523,0.6894,hostile
+1536:1420:529:674,1536,esES,Misionero Escarlata,7,370:3,1420,0.5297,0.6749,hostile
+1536:1420:532:686,1536,esES,Misionero Escarlata,7,370:3,1420,0.5325,0.6862,hostile
+1537:1420:517:678,1537,esES,Integrista Escarlata,8,370:2,1420,0.517,0.6781,hostile
+1537:1420:524:693,1537,esES,Integrista Escarlata,8,370:2,1420,0.5248,0.6938,hostile
+1537:1420:526:688,1537,esES,Integrista Escarlata,9,370:2,1420,0.5263,0.6881,hostile
+1537:1420:528:683,1537,esES,Integrista Escarlata,9,370:2,1420,0.528,0.6838,hostile
+1537:1420:538:665,1537,esES,Zelote Escarlata,9,,1420,0.5382,0.6654,hostile
+1537:1420:539:696,1537,esES,Integrista Escarlata,9,370:2,1420,0.5397,0.6966,hostile
+1537:1420:542:685,1537,esES,Zelote Escarlata,8,,1420,0.5429,0.6859,hostile
+1537:1420:548:685,1537,esES,Zelote Escarlata,8,,1420,0.5482,0.685,hostile
+1537:1420:794:564,1537,esES,Zelote Escarlata,9,,1420,0.7947,0.5644,hostile
+1537:1420:799:545,1537,esES,Integrista Escarlata,9,,1420,0.7994,0.5454,hostile
+1537:1420:811:553,1537,esES,Integrista Escarlata,9,,1420,0.8116,0.5532,hostile
+1538:1420:783:360,1538,esES,Sor Escarlata,10,,1420,0.7839,0.3605,hostile
+1538:1420:790:567,1538,esES,Sor Escarlata,9,,1420,0.7909,0.5674,hostile
+1538:1420:791:559,1538,esES,Sor Escarlata,10,,1420,0.7917,0.5596,hostile
+1538:1420:794:544,1538,esES,Fraile Escarlata,9,371:2,1420,0.7944,0.5443,hostile
+1538:1420:794:564,1538,esES,Sor Escarlata,9,,1420,0.7947,0.5644,hostile
+1538:1420:795:267,1538,esES,Fraile Escarlata,10,,1420,0.7953,0.2672,hostile
+1538:1420:798:547,1538,esES,Fraile Escarlata,10,371:2,1420,0.7983,0.5476,hostile
+1539:1420:784:287,1539,esES,Neófito Escarlata,11,,1420,0.7845,0.287,hostile
+1539:1420:794:266,1539,esES,Neófito Escarlata,10,,1420,0.7947,0.2664,hostile
+1540:1420:777:340,1540,esES,Vanguardia Escarlata,11,,1420,0.7779,0.3407,hostile
+1540:1420:778:316,1540,esES,Vanguardia Escarlata,11,,1420,0.7787,0.3166,hostile
+1540:1420:778:347,1540,esES,Vanguardia Escarlata,10,,1420,0.7783,0.3479,hostile
+1540:1420:783:360,1540,esES,Vanguardia Escarlata,10,,1420,0.7836,0.3602,hostile
+1540:1420:791:278,1540,esES,Soldado de Caballería Escarlata,10,,1420,0.7914,0.2781,hostile
+1540:1420:795:268,1540,esES,Soldado de Caballería Escarlata,10,,1420,0.7951,0.2683,hostile
+1543:1420:292:455,1543,esES,Saltacharco Anca Vil,8,,1420,0.2928,0.4555,hostile
+1543:1420:299:462,1543,esES,Saltacharco Anca Vil,8,,1420,0.2991,0.4628,hostile
+1543:1420:300:467,1543,esES,Saltacharco Anca Vil,8,,1420,0.3,0.4673,hostile
+1543:1420:302:457,1543,esES,Saltacharco Anca Vil,8,,1420,0.3025,0.4579,hostile
+1543:1420:303:447,1543,esES,Saltacharco Anca Vil,8,,1420,0.3031,0.447,hostile
+1543:1420:304:456,1543,esES,Saltacharco Anca Vil,8,,1420,0.3047,0.4562,hostile
+1544:1420:292:456,1544,esES,Oráculo menor Anca Vil,8,,1420,0.2922,0.4569,hostile
+1544:1420:293:463,1544,esES,Oráculo menor Anca Vil,9,,1420,0.2937,0.4634,hostile
+1544:1420:297:460,1544,esES,Oráculo menor Anca Vil,9,,1420,0.2977,0.4608,hostile
+1544:1420:301:462,1544,esES,Oráculo menor Anca Vil,8,,1420,0.301,0.4623,hostile
+1544:1420:304:456,1544,esES,Oráculo menor Anca Vil,9,,1420,0.3048,0.4567,hostile
+1547:1420:387:523,1547,esES,Can oscuro decrépito,6,,1420,0.3873,0.5232,hostile
+1547:1420:482:535,1547,esES,Can oscuro decrépito,6,,1420,0.4824,0.5351,hostile
+1547:1420:495:533,1547,esES,Can oscuro decrépito,5,,1420,0.4956,0.5334,hostile
+1547:1420:558:521,1547,esES,Can oscuro decrépito,5,,1420,0.5589,0.521,hostile
+1547:1420:604:556,1547,esES,Can oscuro decrépito,6,,1420,0.604,0.5563,hostile
+1547:1420:624:538,1547,esES,Can oscuro decrépito,6,,1420,0.624,0.5384,hostile
+1547:1420:628:551,1547,esES,Can oscuro decrépito,5,,1420,0.6284,0.551,hostile
+1547:1420:632:545,1547,esES,Can oscuro decrépito,6,,1420,0.6321,0.5459,hostile
+1547:1420:634:536,1547,esES,Can oscuro decrépito,6,,1420,0.6345,0.5367,hostile
+1547:1420:634:566,1547,esES,Can oscuro decrépito,5,,1420,0.6346,0.5667,hostile
+1547:1420:649:517,1547,esES,Can oscuro decrépito,5,,1420,0.6494,0.5174,hostile
+1547:1420:655:621,1547,esES,Can oscuro decrépito,6,,1420,0.6555,0.6215,hostile
+1547:1420:656:492,1547,esES,Can oscuro decrépito,5,,1420,0.6568,0.4927,hostile
+1547:1420:656:560,1547,esES,Can oscuro decrépito,6,,1420,0.6563,0.5602,hostile
+1547:1420:657:614,1547,esES,Can oscuro decrépito,6,,1420,0.6571,0.6141,hostile
+1547:1420:658:563,1547,esES,Can oscuro decrépito,6,,1420,0.658,0.5631,hostile
+1547:1420:659:516,1547,esES,Can oscuro decrépito,6,,1420,0.6594,0.5165,hostile
+1547:1420:660:506,1547,esES,Can oscuro decrépito,5,,1420,0.6608,0.5063,hostile
+1547:1420:665:564,1547,esES,Can oscuro decrépito,5,,1420,0.6659,0.5648,hostile
+1547:1420:672:625,1547,esES,Can oscuro decrépito,5,,1420,0.6725,0.6252,hostile
+1547:1420:694:647,1547,esES,Can oscuro decrépito,5,,1420,0.6941,0.6478,hostile
+1547:1420:698:638,1547,esES,Can oscuro decrépito,5,,1420,0.6982,0.638,hostile
+1547:1420:698:654,1547,esES,Can oscuro decrépito,5,,1420,0.6986,0.654,hostile
+1548:1420:466:458,1548,esES,Can oscuro maldito,8,,1420,0.4664,0.4589,hostile
+1548:1420:574:622,1548,esES,Can oscuro maldito,7,,1420,0.5743,0.6222,hostile
+1548:1420:587:624,1548,esES,Can oscuro maldito,7,,1420,0.5877,0.6241,hostile
+1548:1420:590:627,1548,esES,Can oscuro maldito,7,,1420,0.5909,0.6271,hostile
+1548:1420:597:629,1548,esES,Can oscuro maldito,7,,1420,0.5971,0.6298,hostile
+1548:1420:613:621,1548,esES,Can oscuro maldito,8,,1420,0.613,0.6219,hostile
+1548:1420:778:313,1548,esES,Can oscuro maldito,8,,1420,0.7781,0.3135,hostile
+1549:1420:822:448,1549,esES,Can oscuro voraz,10,,1420,0.8228,0.4482,hostile
+1549:1420:840:444,1549,esES,Can oscuro voraz,10,,1420,0.8405,0.4444,hostile
+1549:1420:840:473,1549,esES,Can oscuro voraz,10,,1420,0.8406,0.4737,hostile
+1553:1420:564:582,1553,esES,Murciumbrío mayor,6,,1420,0.5646,0.5825,neutral
+1553:1420:566:555,1553,esES,Murciumbrío mayor,6,,1420,0.5661,0.5553,neutral
+1553:1420:569:603,1553,esES,Murciumbrío mayor,6,,1420,0.5697,0.6034,neutral
+1553:1420:576:567,1553,esES,Murciumbrío mayor,6,,1420,0.5762,0.5675,neutral
+1553:1420:576:574,1553,esES,Murciumbrío mayor,7,,1420,0.5768,0.5749,neutral
+1553:1420:584:558,1553,esES,Murciumbrío mayor,6,,1420,0.5841,0.558,neutral
+1553:1420:586:552,1553,esES,Murciumbrío mayor,7,,1420,0.5861,0.5521,neutral
+1553:1420:587:624,1553,esES,Murciumbrío mayor,6,,1420,0.5877,0.6241,neutral
+1553:1420:655:560,1553,esES,Murciumbrío mayor,6,,1420,0.6556,0.5607,neutral
+1553:1420:695:557,1553,esES,Murciumbrío mayor,6,,1420,0.6958,0.5573,neutral
+1554:1420:677:589,1554,esES,Murciumbrío vampiro,8,,1420,0.6772,0.5894,hostile
+1554:1420:735:337,1554,esES,Murciumbrío vampiro,9,,1420,0.7354,0.3372,hostile
+1554:1420:756:487,1554,esES,Murciumbrío vampiro,9,,1420,0.7567,0.4873,hostile
+1554:1420:823:418,1554,esES,Murciumbrío vampiro,9,,1420,0.8231,0.418,hostile
+1554:1420:840:449,1554,esES,Murciumbrío vampiro,8,,1420,0.8408,0.4491,hostile
+1555:1420:855:545,1555,esES,Nocturácnida feroz,10,,1420,0.855,0.5459,hostile
+1555:1420:859:540,1555,esES,Nocturácnida feroz,9,,1420,0.8593,0.5404,hostile
+1555:1420:864:532,1555,esES,Nocturácnida feroz,9,,1420,0.8641,0.5328,hostile
+1555:1420:867:505,1555,esES,Nocturácnida feroz,9,,1420,0.8679,0.5057,hostile
+1555:1420:871:500,1555,esES,Nocturácnida feroz,10,,1420,0.8713,0.5009,hostile
+1654:1420:446:307,1654,esES,Gregor Agamand,10,,1420,0.4461,0.3072,hostile
+1655:1420:496:356,1655,esES,Nissa Agamand,10,,1420,0.4961,0.3563,hostile
+1656:1420:434:336,1656,esES,Thurman Agamand,10,,1420,0.4347,0.3364,hostile
+1657:1420:476:423,1657,esES,Devlin Agamand,9,,1420,0.476,0.4238,hostile
+1658:1420:523:263,1658,esES,Capitán Dargol,13,,1420,0.5237,0.2634,hostile
+1660:1420:795:261,1660,esES,Guardaespaldas Escarlata,8,372:2,1420,0.7956,0.2615,hostile
+1662:1420:517:678,1662,esES,Capitán Perrine,9,370:1,1420,0.517,0.6781,hostile
+1664:1420:791:559,1664,esES,Capitán Vachon,11,371:1,1420,0.7917,0.5596,hostile
+1665:1420:795:260,1665,esES,Capitán Melrache,12,372:1,1420,0.795,0.2608,hostile
+1667:1420:359:685,1667,esES,Meven Korgal,5,,1420,0.3593,0.6851,hostile
+1667:1420:361:684,1667,esES,Meven Korgal,5,,1420,0.3617,0.6847,hostile
+1674:1420:564:346,1674,esES,Gnoll Putrepellejo,7,,1420,0.5648,0.3465,hostile
+1674:1420:565:358,1674,esES,Gnoll Putrepellejo,6,,1420,0.5657,0.3586,hostile
+1674:1420:574:370,1674,esES,Gnoll Putrepellejo,7,,1420,0.5741,0.3705,hostile
+1674:1420:576:364,1674,esES,Gnoll Putrepellejo,6,,1420,0.5767,0.3643,hostile
+1674:1420:576:385,1674,esES,Gnoll Putrepellejo,7,,1420,0.5766,0.3857,hostile
+1674:1420:577:345,1674,esES,Gnoll Putrepellejo,6,,1420,0.5776,0.3456,hostile
+1674:1420:582:426,1674,esES,Gnoll Putrepellejo,6,,1420,0.5827,0.4264,hostile
+1674:1420:585:394,1674,esES,Gnoll Putrepellejo,7,,1420,0.5853,0.3943,hostile
+1674:1420:586:349,1674,esES,Gnoll Putrepellejo,7,,1420,0.5869,0.3493,hostile
+1674:1420:587:414,1674,esES,Gnoll Putrepellejo,7,,1420,0.5874,0.4147,hostile
+1674:1420:588:435,1674,esES,Gnoll Putrepellejo,7,,1420,0.5886,0.4357,hostile
+1674:1420:590:402,1674,esES,Gnoll Putrepellejo,7,,1420,0.5907,0.4024,hostile
+1674:1420:590:421,1674,esES,Gnoll Putrepellejo,7,,1420,0.5904,0.4213,hostile
+1674:1420:591:397,1674,esES,Gnoll Putrepellejo,6,,1420,0.5917,0.3974,hostile
+1675:1420:568:343,1675,esES,Bastardo Putrepellejo,7,358:2,1420,0.5682,0.3431,hostile
+1675:1420:582:319,1675,esES,Bastardo Putrepellejo,8,358:2,1420,0.5822,0.3199,hostile
+1675:1420:583:356,1675,esES,Bastardo Putrepellejo,7,358:2,1420,0.5832,0.3566,hostile
+1675:1420:585:349,1675,esES,Bastardo Putrepellejo,7,358:2,1420,0.5857,0.3499,hostile
+1675:1420:591:309,1675,esES,Bastardo Putrepellejo,7,358:2,1420,0.5911,0.3099,hostile
+1675:1420:595:349,1675,esES,Bastardo Putrepellejo,8,358:2,1420,0.5952,0.3495,hostile
+1675:1420:603:349,1675,esES,Bastardo Putrepellejo,8,358:2,1420,0.6036,0.3496,hostile
+1753:1420:580:300,1753,esES,Ojo de gusano,10,,1420,0.5806,0.3009,hostile
+1753:1420:586:310,1753,esES,Ojo de gusano,10,,1420,0.5866,0.3108,hostile
+1765:1421:580:86,1765,esES,Lupo,10,,1421,0.5802,0.0862,hostile
+1766:1421:453:258,1766,esES,Lupo jaspeado,11,,1421,0.453,0.2589,hostile
+1766:1421:495:215,1766,esES,Lupo jaspeado,11,,1421,0.4956,0.2153,hostile
+1766:1421:513:225,1766,esES,Lupo jaspeado,12,,1421,0.513,0.2256,hostile
+1766:1421:541:129,1766,esES,Lupo jaspeado,11,,1421,0.5418,0.1299,hostile
+1766:1421:544:131,1766,esES,Lupo jaspeado,11,,1421,0.5447,0.1314,hostile
+1766:1421:547:131,1766,esES,Lupo jaspeado,11,,1421,0.5477,0.1311,hostile
+1766:1421:552:132,1766,esES,Lupo jaspeado,11,,1421,0.5528,0.1326,hostile
+1766:1421:552:170,1766,esES,Lupo jaspeado,12,,1421,0.5522,0.17,hostile
+1766:1421:555:132,1766,esES,Lupo jaspeado,12,,1421,0.5552,0.1326,hostile
+1766:1421:562:118,1766,esES,Lupo jaspeado,11,,1421,0.5624,0.1183,hostile
+1766:1421:563:101,1766,esES,Lupo jaspeado,12,,1421,0.5636,0.1016,hostile
+1766:1421:563:105,1766,esES,Lupo jaspeado,11,,1421,0.5636,0.1055,hostile
+1766:1421:563:112,1766,esES,Lupo jaspeado,11,,1421,0.5638,0.1128,hostile
+1766:1421:567:108,1766,esES,Lupo jaspeado,11,,1421,0.5678,0.1084,hostile
+1766:1421:572:96,1766,esES,Lupo jaspeado,12,,1421,0.5726,0.0961,hostile
+1766:1421:588:167,1766,esES,Lupo jaspeado,11,,1421,0.5888,0.1673,hostile
+1767:1421:564:192,1767,esES,Machacador Anca Vil,13,,1421,0.5641,0.192,hostile
+1767:1421:579:172,1767,esES,Machacador Anca Vil,13,,1421,0.5794,0.1727,hostile
+1767:1421:588:167,1767,esES,Machacador Anca Vil,13,,1421,0.5888,0.1673,hostile
+1767:1421:595:162,1767,esES,Machacador Anca Vil,13,,1421,0.5953,0.1624,hostile
+1767:1421:596:158,1767,esES,Machacador Anca Vil,12,,1421,0.5963,0.1584,hostile
+1767:1421:599:154,1767,esES,Machacador Anca Vil,13,,1421,0.5996,0.1545,hostile
+1767:1421:602:148,1767,esES,Machacador Anca Vil,13,,1421,0.6024,0.1485,hostile
+1767:1421:608:138,1767,esES,Machacador Anca Vil,13,,1421,0.6086,0.1387,hostile
+1767:1421:611:135,1767,esES,Machacador Anca Vil,13,,1421,0.6119,0.1358,hostile
+1767:1421:615:134,1767,esES,Machacador Anca Vil,12,,1421,0.6158,0.1345,hostile
+1767:1421:622:129,1767,esES,Machacador Anca Vil,12,,1421,0.6222,0.1299,hostile
+1767:1421:630:123,1767,esES,Machacador Anca Vil,12,,1421,0.6304,0.1239,hostile
+1767:1421:637:117,1767,esES,Machacador Anca Vil,12,,1421,0.6377,0.1177,hostile
+1767:1421:640:119,1767,esES,Machacador Anca Vil,13,,1421,0.6407,0.1199,hostile
+1767:1421:645:118,1767,esES,Machacador Anca Vil,12,,1421,0.6452,0.1186,hostile
+1768:1421:640:119,1768,esES,Cazamareas Anca Vil,14,,1421,0.6407,0.1199,hostile
+1769:1421:520:282,1769,esES,Canoso Furia Lunar,10,,1421,0.5201,0.2826,hostile
+1769:1421:559:179,1769,esES,Canoso Furia Lunar,10,421:1,1421,0.5596,0.1792,hostile
+1769:1421:559:184,1769,esES,Canoso Furia Lunar,11,421:1,1421,0.559,0.1844,hostile
+1769:1421:564:190,1769,esES,Canoso Furia Lunar,11,421:1,1421,0.5646,0.1908,hostile
+1769:1421:566:180,1769,esES,Canoso Furia Lunar,11,421:1,1421,0.5661,0.1808,hostile
+1770:1421:512:285,1770,esES,Correoscuro Furia Lunar,12,,1421,0.5127,0.285,hostile
+1770:1421:522:278,1770,esES,Correoscuro Furia Lunar,11,,1421,0.5223,0.2786,hostile
+1770:1421:529:278,1770,esES,Correoscuro Furia Lunar,11,,1421,0.5294,0.2788,hostile
+1772:1421:456:233,1772,esES,Asaltaclaros Putrepellejo,12,,1421,0.4568,0.2337,hostile
+1772:1421:464:215,1772,esES,Asaltaclaros Putrepellejo,12,,1421,0.4649,0.2155,hostile
+1778:1421:450:254,1778,esES,Grisoso feroz,12,,1421,0.4501,0.2545,hostile
+1778:1421:460:258,1778,esES,Grisoso feroz,11,,1421,0.4609,0.2589,hostile
+1778:1421:471:199,1778,esES,Grisoso feroz,11,,1421,0.4715,0.1996,hostile
+1778:1421:477:198,1778,esES,Grisoso feroz,12,,1421,0.4772,0.1987,hostile
+1778:1421:478:232,1778,esES,Grisoso feroz,12,,1421,0.4785,0.232,hostile
+1778:1421:488:150,1778,esES,Grisoso feroz,12,,1421,0.4883,0.1507,hostile
+1778:1421:489:207,1778,esES,Grisoso feroz,12,,1421,0.4896,0.2075,hostile
+1778:1421:500:221,1778,esES,Grisoso feroz,12,,1421,0.5001,0.2217,hostile
+1779:1421:411:289,1779,esES,Glotón Furia Lunar,12,,1421,0.411,0.2892,hostile
+1779:1421:417:290,1779,esES,Glotón Furia Lunar,13,,1421,0.4178,0.29,hostile
+1779:1421:421:300,1779,esES,Glotón Furia Lunar,13,,1421,0.4211,0.3004,hostile
+1779:1421:432:307,1779,esES,Glotón Furia Lunar,13,,1421,0.4326,0.3075,hostile
+1779:1421:433:301,1779,esES,Glotón Furia Lunar,13,,1421,0.4332,0.3018,hostile
+1779:1421:434:313,1779,esES,Glotón Furia Lunar,13,,1421,0.4344,0.3135,hostile
+1779:1421:434:321,1779,esES,Glotón Furia Lunar,12,,1421,0.434,0.3211,hostile
+1779:1421:437:284,1779,esES,Glotón Furia Lunar,12,,1421,0.4371,0.2849,hostile
+1779:1421:475:171,1779,esES,Glotón Furia Lunar,13,,1421,0.4752,0.1716,hostile
+1779:1421:495:144,1779,esES,Glotón Furia Lunar,13,,1421,0.4956,0.1444,hostile
+1779:1421:497:180,1779,esES,Glotón Furia Lunar,12,,1421,0.4972,0.1801,hostile
+1779:1421:499:190,1779,esES,Glotón Furia Lunar,12,,1421,0.4992,0.1903,hostile
+1779:1421:501:193,1779,esES,Glotón Furia Lunar,13,,1421,0.5019,0.1938,hostile
+1779:1421:520:189,1779,esES,Glotón Furia Lunar,13,,1421,0.5203,0.1894,hostile
+1779:1421:541:477,1779,esES,Glotón Furia Lunar,12,,1421,0.5413,0.4775,hostile
+1779:1421:546:480,1779,esES,Glotón Furia Lunar,12,,1421,0.5469,0.4809,hostile
+1779:1421:559:482,1779,esES,Glotón Furia Lunar,12,,1421,0.5593,0.4824,hostile
+1779:1421:565:474,1779,esES,Glotón Furia Lunar,12,,1421,0.5651,0.4748,hostile
+1779:1421:566:460,1779,esES,Glotón Furia Lunar,12,,1421,0.566,0.4603,hostile
+1779:1421:574:448,1779,esES,Glotón Furia Lunar,12,,1421,0.5747,0.4482,hostile
+1779:1421:580:449,1779,esES,Glotón Furia Lunar,12,,1421,0.58,0.4494,hostile
+1780:1421:349:127,1780,esES,Acechamusgo,12,,1421,0.3493,0.1273,hostile
+1780:1421:353:127,1780,esES,Acechamusgo,12,,1421,0.3539,0.1272,hostile
+1780:1421:355:132,1780,esES,Acechamusgo,13,,1421,0.3556,0.1321,hostile
+1781:1421:342:92,1781,esES,Trepanieblas,13,,1421,0.3428,0.092,hostile
+1781:1421:343:87,1781,esES,Trepanieblas,14,,1421,0.3436,0.0877,hostile
+1781:1421:344:100,1781,esES,Trepanieblas,14,,1421,0.3441,0.1001,hostile
+1781:1421:347:104,1781,esES,Trepanieblas,14,,1421,0.347,0.1042,hostile
+1781:1421:347:110,1781,esES,Trepanieblas,13,,1421,0.3473,0.1109,hostile
+1781:1421:347:77,1781,esES,Trepanieblas,14,,1421,0.3474,0.0775,hostile
+1781:1421:351:113,1781,esES,Trepanieblas,14,,1421,0.3517,0.1139,hostile
+1781:1421:352:110,1781,esES,Trepanieblas,14,,1421,0.3528,0.1105,hostile
+1781:1421:352:80,1781,esES,Trepanieblas,14,,1421,0.3523,0.0801,hostile
+1781:1421:353:120,1781,esES,Trepanieblas,13,,1421,0.3539,0.1201,hostile
+1781:1421:354:107,1781,esES,Trepanieblas,14,,1421,0.3545,0.1071,hostile
+1781:1421:354:94,1781,esES,Trepanieblas,14,,1421,0.3549,0.094,hostile
+1781:1421:357:81,1781,esES,Trepanieblas,13,,1421,0.3571,0.0817,hostile
+1782:1421:379:248,1782,esES,Almanegra Furia Lunar,13,,1421,0.3797,0.2486,hostile
+1782:1421:379:263,1782,esES,Almanegra Furia Lunar,14,,1421,0.3795,0.2639,hostile
+1782:1421:382:290,1782,esES,Almanegra Furia Lunar,13,,1421,0.3825,0.2907,hostile
+1782:1421:387:250,1782,esES,Almanegra Furia Lunar,14,,1421,0.387,0.2509,hostile
+1782:1421:404:300,1782,esES,Almanegra Furia Lunar,13,,1421,0.4046,0.3003,hostile
+1782:1421:405:279,1782,esES,Almanegra Furia Lunar,13,,1421,0.4058,0.2793,hostile
+1782:1421:432:308,1782,esES,Almanegra Furia Lunar,13,,1421,0.4325,0.3084,hostile
+1782:1421:433:301,1782,esES,Almanegra Furia Lunar,13,,1421,0.4333,0.3015,hostile
+1782:1421:435:293,1782,esES,Almanegra Furia Lunar,14,,1421,0.4355,0.2933,hostile
+1782:1421:440:283,1782,esES,Almanegra Furia Lunar,14,,1421,0.4406,0.2838,hostile
+1782:1421:447:282,1782,esES,Almanegra Furia Lunar,14,,1421,0.4474,0.2828,hostile
+1782:1421:459:273,1782,esES,Almanegra Furia Lunar,14,,1421,0.4596,0.2734,hostile
+1782:1421:553:483,1782,esES,Almanegra Furia Lunar,14,,1421,0.5536,0.483,hostile
+1782:1421:565:472,1782,esES,Almanegra Furia Lunar,13,,1421,0.5654,0.4724,hostile
+1782:1421:568:459,1782,esES,Almanegra Furia Lunar,13,,1421,0.568,0.4592,hostile
+1782:1421:572:456,1782,esES,Almanegra Furia Lunar,13,,1421,0.5726,0.4568,hostile
+1782:1421:574:449,1782,esES,Almanegra Furia Lunar,13,,1421,0.5745,0.4491,hostile
+1797:1421:418:219,1797,esES,Grisoso gigante,12,,1421,0.4188,0.2196,hostile
+1797:1421:430:228,1797,esES,Grisoso gigante,12,,1421,0.4305,0.2283,hostile
+1866:1421:518:139,1866,esES,Esclavo Corvozarpa,12,,1421,0.5188,0.1398,hostile
+1866:1421:521:151,1866,esES,Esclavo Corvozarpa,11,,1421,0.5217,0.1517,hostile
+1866:1421:523:148,1866,esES,Esclavo Corvozarpa,11,,1421,0.5235,0.1484,hostile
+1866:1421:534:126,1866,esES,Esclavo Corvozarpa,11,,1421,0.5343,0.1269,hostile
+1866:1421:535:134,1866,esES,Esclavo Corvozarpa,11,,1421,0.5354,0.1344,hostile
+1867:1421:495:601,1867,esES,Aprendiz de Dalaran,13,,1421,0.4955,0.6015,hostile
+1868:1421:525:310,1868,esES,Sirviente Corvozarpa,13,,1421,0.5251,0.3109,hostile
+1890:1420:310:607,1890,esES,Esqueleto armadóseo,3,3901:1,1420,0.3101,0.6079,neutral
+1890:1420:313:604,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3132,0.6042,neutral
+1890:1420:316:602,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3164,0.6021,neutral
+1890:1420:320:606,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3205,0.6062,neutral
+1890:1420:322:621,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3229,0.6217,neutral
+1890:1420:323:613,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3234,0.6134,neutral
+1890:1420:326:608,1890,esES,Esqueleto armadóseo,3,3901:1,1420,0.3262,0.608,neutral
+1890:1420:328:616,1890,esES,Esqueleto armadóseo,3,3901:1,1420,0.3289,0.6165,neutral
+1890:1420:329:625,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3296,0.6255,neutral
+1892:1421:455:737,1892,esES,Vigilante Furia Lunar,14,,1421,0.4552,0.737,hostile
+1892:1421:470:730,1892,esES,Vigilante Furia Lunar,14,,1421,0.4709,0.7302,hostile
+1892:1421:480:720,1892,esES,Vigilante Furia Lunar,14,,1421,0.4807,0.7207,hostile
+1893:1421:434:729,1893,esES,Argos Furia Lunar,15,,1421,0.4347,0.7296,hostile
+1893:1421:455:737,1893,esES,Argos Furia Lunar,15,,1421,0.4552,0.737,hostile
+1893:1421:460:742,1893,esES,Argos Furia Lunar,15,,1421,0.4606,0.7423,hostile
+1893:1421:471:730,1893,esES,Argos Furia Lunar,14,,1421,0.4712,0.7305,hostile
+1896:1421:455:737,1896,esES,Viejo Furia Lunar,14,,1421,0.4556,0.7373,hostile
+1896:1421:480:721,1896,esES,Viejo Furia Lunar,15,,1421,0.4805,0.721,hostile
+1913:1421:616:640,1913,esES,Pastor Dalaran,17,,1421,0.6167,0.6409,hostile
+1919:1420:366:615,1919,esES,Samuel Fipps,5,,1420,0.3666,0.6153,neutral
 1922:1429:637:697,1922,esES,Lobo gris del bosque,7,,1429,0.6376,0.6976,
 1922:1429:640:653,1922,esES,Lobo gris del bosque,7,,1429,0.6408,0.6534,
 1922:1429:670:681,1922,esES,Lobo gris del bosque,7,,1429,0.6708,0.6818,
@@ -680,6 +1106,25 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1922:1429:736:654,1922,esES,Lobo gris del bosque,7,,1429,0.7364,0.6544,
 1922:1429:743:670,1922,esES,Lobo gris del bosque,7,,1429,0.7439,0.6709,
 1922:1429:744:654,1922,esES,Lobo gris del bosque,7,,1429,0.7441,0.6542,
+1935:1420:352:519,1935,esES,Mozo de labranza de Tirisfal,6,,1420,0.3522,0.5199,hostile
+1936:1420:344:522,1936,esES,Granjero Solliden,8,,1420,0.3448,0.5226,hostile
+1941:1420:558:426,1941,esES,Asaltatumbas Putrepellejo,6,358:1,1420,0.5589,0.4269,hostile
+1941:1420:558:435,1941,esES,Asaltatumbas Putrepellejo,6,358:1,1420,0.558,0.4352,hostile
+1941:1420:558:439,1941,esES,Asaltatumbas Putrepellejo,7,358:1,1420,0.5586,0.4395,hostile
+1941:1420:565:422,1941,esES,Asaltatumbas Putrepellejo,6,,1420,0.5652,0.4222,hostile
+1941:1420:566:445,1941,esES,Asaltatumbas Putrepellejo,6,358:1,1420,0.5664,0.4452,hostile
+1941:1420:568:447,1941,esES,Asaltatumbas Putrepellejo,7,358:1,1420,0.5686,0.4477,hostile
+1941:1420:570:410,1941,esES,Asaltatumbas Putrepellejo,6,358:1,1420,0.57,0.4109,hostile
+1941:1420:576:455,1941,esES,Asaltatumbas Putrepellejo,7,358:1,1420,0.5764,0.455,hostile
+1946:1420:667:451,1946,esES,Lillith Nefara,12,409:1,1420,0.6672,0.4512,hostile
+1971:1421:515:140,1971,esES,Ivar el Hediondo,13,,1421,0.5153,0.1408,hostile
+1972:1421:583:449,1972,esES,Grimson el Pálido,15,,1421,0.583,0.449,hostile
+1983:1421:449:212,1983,esES,Latipesadilla,14,,1421,0.4494,0.2122,hostile
+2060:1421:465:736,2060,esES,Consejero Herrera,12,,1421,0.465,0.7362,hostile
+2061:1421:465:736,2061,esES,Consejero Careso,13,,1421,0.4655,0.7366,hostile
+2063:1421:465:736,2063,esES,Consejero Fijalontad,13,,1421,0.4655,0.7366,hostile
+2065:1421:466:736,2065,esES,Consejero Copre,13,,1421,0.4661,0.7366,hostile
+2066:1421:465:736,2066,esES,Consejero Higarth,13,,1421,0.4655,0.7366,hostile
 2103:1437:500:818,2103,esES,Explorador Faucedraco,19,455:1,1437,0.5005,0.8182,
 2103:1437:501:806,2103,esES,Explorador Faucedraco,19,455:1,1437,0.5013,0.8066,
 6250:1436:281:361,6250,esES,Reptador,11,,1436,0.2813,0.3611,hostile
@@ -688,6 +1133,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 6250:1436:302:281,6250,esES,Reptador,11,,1436,0.3028,0.2813,
 6250:1436:304:286,6250,esES,Reptador,12,,1436,0.304,0.2861,
 6250:1436:313:276,6250,esES,Reptador,12,,1436,0.3131,0.2764,
+10358:1420:769:597,10358,esES,Sombra de Felicent,12,,1420,0.7696,0.5976,hostile
 248362:1429:490:284,248362,esES,Buscabrillantes Narf,3,,1429,0.4903,0.2848,
 248362:1429:491:278,248362,esES,Buscabrillantes Narf,3,,1429,0.491,0.2786,
 248463:1429:415:800,248463,esES,Estruendor,6,,1429,0.4156,0.8003,hostile
@@ -696,3 +1142,51 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 248464:1429:415:800,248464,esES,Nimsy,6,,1429,0.4156,0.8003,hostile
 248474:1429:606:496,248474,esES,Geoescultora Yip,7,,1429,0.6064,0.4965,hostile
 248474:1429:614:487,248474,esES,Geoescultora Yip,7,,1429,0.6145,0.4876,
+250282:1420:190:605,250282,esES,Vidente Anca Vil,9,,1420,0.1901,0.605,hostile
+259433:1420:141:683,259433,esES,Zelote mancillado,10,,1420,0.1414,0.6834,hostile
+259434:1420:129:657,259434,esES,Bracero mancillado,11,,1420,0.1291,0.6575,hostile
+259434:1420:138:671,259434,esES,Bracero mancillado,10,,1420,0.1383,0.6715,hostile
+259434:1420:142:664,259434,esES,Bracero mancillado,10,,1420,0.1424,0.6641,hostile
+260396:1420:90:592,260396,esES,Horror susurrante,13,,1420,0.0901,0.5928,hostile
+260428:1420:100:666,260428,esES,Rondador sombravalle,12,,1420,0.1009,0.6667,hostile
+260428:1420:100:671,260428,esES,Rondador sombravalle,11,,1420,0.1005,0.6713,hostile
+260428:1420:102:661,260428,esES,Rondador sombravalle,10,,1420,0.1029,0.6613,hostile
+260428:1420:103:668,260428,esES,Rondador sombravalle,10,,1420,0.1032,0.6686,hostile
+260428:1420:106:659,260428,esES,Rondador sombravalle,12,,1420,0.1061,0.6598,hostile
+260428:1420:109:660,260428,esES,Rondador sombravalle,10,,1420,0.1095,0.66,hostile
+260428:1420:118:659,260428,esES,Rondador sombravalle,11,,1420,0.1188,0.659,hostile
+260428:1420:87:669,260428,esES,Rondador sombravalle,12,,1420,0.0878,0.6698,hostile
+260428:1420:89:665,260428,esES,Rondador sombravalle,12,,1420,0.0897,0.6652,hostile
+260428:1420:92:643,260428,esES,Rondador sombravalle,12,,1420,0.0929,0.6438,hostile
+260428:1420:92:669,260428,esES,Rondador sombravalle,10,,1420,0.0927,0.6698,hostile
+260428:1420:97:670,260428,esES,Rondador sombravalle,10,,1420,0.0972,0.6708,hostile
+260428:1420:97:677,260428,esES,Rondador sombravalle,10,,1420,0.0978,0.6777,hostile
+260428:1420:99:656,260428,esES,Rondador sombravalle,12,,1420,0.0998,0.6562,hostile
+260430:1420:111:659,260430,esES,Místico sombravalle,12,,1420,0.1111,0.6596,hostile
+260430:1420:89:670,260430,esES,Místico sombravalle,11,,1420,0.0897,0.6706,hostile
+260430:1420:99:666,260430,esES,Místico sombravalle,12,,1420,0.0993,0.6663,hostile
+260431:1420:88:600,260431,esES,Rondador sombravalle,11,,1420,0.0881,0.6002,hostile
+260431:1420:92:613,260431,esES,Rondador sombravalle,11,,1420,0.0927,0.6138,hostile
+260431:1420:93:626,260431,esES,Rondador sombravalle,11,,1420,0.0935,0.6263,hostile
+260432:1420:92:621,260432,esES,Místico sombravalle,11,,1420,0.0923,0.6218,hostile
+260432:1420:95:626,260432,esES,Místico sombravalle,11,,1420,0.0953,0.626,hostile
+267006:1420:674:642,267006,esES,Neófita oscura,11,,1420,0.6748,0.6421,hostile
+267006:1420:677:640,267006,esES,Neófito oscuro,12,96897:1,1420,0.677,0.6408,hostile
+267006:1420:682:625,267006,esES,Neófito oscuro,11,96897:1,1420,0.6826,0.6258,hostile
+267006:1420:682:641,267006,esES,Neófito oscuro,12,96897:1,1420,0.6828,0.6411,hostile
+267006:1420:683:655,267006,esES,Neófito oscuro,11,96897:1,1420,0.6834,0.6559,hostile
+267006:1420:684:637,267006,esES,Neófita oscura,12,,1420,0.6848,0.6375,hostile
+267006:1420:695:646,267006,esES,Neófita oscura,12,,1420,0.6959,0.6466,hostile
+267006:1420:697:639,267006,esES,Neófito oscuro,11,96897:1,1420,0.6975,0.6399,hostile
+275437:1420:665:629,275437,esES,Déspota oscuro,10,96897:2,1420,0.6659,0.6296,hostile
+275437:1420:670:625,275437,esES,Déspota oscuro,12,96897:2,1420,0.6702,0.625,hostile
+275437:1420:674:641,275437,esES,Déspota oscuro,12,96897:2,1420,0.6741,0.6413,hostile
+275437:1420:683:656,275437,esES,Déspota oscuro,11,96897:2,1420,0.6831,0.656,hostile
+275437:1420:690:641,275437,esES,Déspota oscuro,11,96897:2,1420,0.6906,0.6418,hostile
+275437:1420:692:656,275437,esES,Déspota oscuro,11,96897:2,1420,0.6923,0.6568,hostile
+275437:1420:698:651,275437,esES,Déspota oscuro,10,96897:2,1420,0.6986,0.6514,hostile
+275437:1420:698:661,275437,esES,Déspota oscuro,10,96897:2,1420,0.6988,0.6616,hostile
+276020:1420:840:444,276020,esES,Rasgallanto,13,,1420,0.8405,0.4444,hostile
+277730:1420:144:667,277730,esES,Lobo del bosque rabioso,9,,1420,0.144,0.6671,hostile
+277882:1421:418:219,277882,esES,Murciumbrío de las laderas,13,,1421,0.4188,0.2196,hostile
+277882:1421:536:135,277882,esES,Murciumbrío de las laderas,13,,1421,0.5363,0.1357,hostile

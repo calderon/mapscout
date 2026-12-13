@@ -10,11 +10,27 @@ pack.categories.gathering = function()
 		build = "1.60.1.71139",
 		-- [objectID] = { [locale] = name }
 		names = {
+			[1618] = { enUS = "Peacebloom", esES = "Flor de paz" },
 			[106319] = { enUS = "Battered Chest", esES = "Cofre maltrecho" },
+			[405879] = { esES = "Manual de la Sociedad de Boticarios" },
+			[409501] = { esES = "Compendio de Dalaran" },
 			[409562] = { esES = "Libro de hechizos" },
 		},
 		-- [uiMapID] = { [kind] = { [objectID] = { x1, y1, x2, y2, ... } } }: x, y 0-10000 on the map
 		maps = {
+			[1420] = {
+				book = {
+					[405879] = { 5942, 5229 },
+				},
+				herb = {
+					[1618] = { 6608, 5063 },
+				},
+			},
+			[1421] = {
+				book = {
+					[409501] = { 6348, 6313 },
+				},
+			},
 			[1436] = {
 				book = {
 					[409562] = { 4541, 7025 },
@@ -27,10 +43,14 @@ pack.categories.gathering = function()
 		-- [objectID] = { items = { itemID, ... }, quests = { questID, ... } }: what a book gives,
 		-- and the quests that start at it (#390)
 		books = {
+			[405879] = { items = { 208185 }, quests = {  } },
+			[409501] = { items = { 209844 }, quests = {  } },
 			[409562] = { items = { 209845 }, quests = {  } },
 		},
 		-- [itemID] = { [locale] = name }
 		items = {
+			[208185] = { esES = "Manual de metafísica del boticario" },
+			[209844] = { esES = "Compendio de Dalaran, vol. 23" },
 			[209845] = { esES = "Encantamientos y embelesamientos" },
 		},
 	}

@@ -3,4 +3,11 @@ key,npc,locale,name,level,rank,reaction,uiMap,x,y,radius
 442:1433:140:675,442,esES,Tarántula,16,,hostile,1433,0.1407,0.6753,10
 712:1433:112:646,712,esES,Vándalo de Crestagrana,14,,hostile,1433,0.112,0.6467,10
 712:1433:92:678,712,esES,Vándalo de Crestagrana,14,,hostile,1433,0.0925,0.6786,10
+1533:1420:429:332,1533,esES,Espíritu atormentado,8,rare,hostile,1420,0.4297,0.3327,
+1936:1420:350:518,1936,esES,Granjero Solliden,8,rare,hostile,1420,0.3507,0.5187,
+2425:1458:567:941,2425,esES,Varimathras,,worldboss,,1458,0.5674,0.9413,
 2784:1455:443:497,2784,esES,Rey Magni Barbabronce,,worldboss,,1455,0.4431,0.4972,
+10181:1458:572:921,10181,esES,Lady Sylvanas Brisaveloz,,worldboss,,1458,0.5723,0.921,
+10358:1420:768:597,10358,esES,Sombra de Felicent,12,rare,hostile,1420,0.7689,0.5974,
+274300:1420:175:675,274300,esES,Sarpullefrío,12,rare,hostile,1420,0.1758,0.6758,
+276061:1420:526:562,276061,esES,Cosechador decrépito,8,rare,hostile,1420,0.5263,0.5622,

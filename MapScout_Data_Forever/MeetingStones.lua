@@ -12,16 +12,27 @@ pack.categories.meetingstones = function()
 		-- [uiMapID] = { { "meetingstone", x, y, { activity, ... } }, ... }: x, y 0-10000 on the map;
 		-- the group finder activities (GroupFinderActivity IDs) the stone opens
 		maps = {
+			[1420] = {
+				{ "meetingstone", 8204, 3920, { 805, 827, 828, 829 } },
+			},
 			[1436] = {
 				{ "meetingstone", 4153, 7223, { 799 } },
 			},
 			[1455] = {
-				{ "meetingstone", 2802, 4738, { 1984 } },
+				{ "meetingstone", 2805, 4727, { 1984 } },
+			},
+			[1458] = {
+				{ "meetingstone", 7090, 1813, { 1982 } },
 			},
 		},
 		-- [activity] = { [locale] = name }: the dungeon an activity is for
 		activities = {
 			[799] = { enUS = "Deadmines", esES = "Minas de la Muerte", esMX = "Minas de la Muerte" },
+			[805] = { enUS = "Scarlet Monastery - Graveyard", esES = "Monasterio Escarlata - Cementerio", esMX = "Monasterio Escarlata - Cementerio" },
+			[827] = { enUS = "Scarlet Monastery - Armory", esES = "Monasterio Escarlata - Armería", esMX = "Monasterio Escarlata - Arsenal" },
+			[828] = { enUS = "Scarlet Monastery - Cathedral", esES = "Monasterio Escarlata - Catedral", esMX = "Monasterio Escarlata - Catedral" },
+			[829] = { enUS = "Scarlet Monastery - Library", esES = "Monasterio Escarlata - Biblioteca", esMX = "Monasterio Escarlata - Biblioteca" },
+			[1982] = { enUS = "Ruins of Lordaeron", esES = "Ruinas de Lordaeron", esMX = "Ruinas de Lordaeron" },
 			[1984] = { enUS = "Hall of Thanes", esES = "Salón de los Feudales", esMX = "Salón de Señores Feudales" },
 		},
 	}
