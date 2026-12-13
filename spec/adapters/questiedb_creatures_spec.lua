@@ -97,6 +97,8 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		local real = ns.QuestieAdapter.RealName
 		assert.is_true(real("Lobo joven"))
 		assert.is_false(real("Unknown"))
+		assert.is_false(real("Unknown Entity")) -- #477
+		assert.is_false(real("Entidad desconocida"))
 		assert.is_false(real(""))
 		assert.is_false(real(nil))
 		rawset(_G, "UNKNOWN", "Desconocido")

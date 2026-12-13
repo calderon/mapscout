@@ -249,8 +249,9 @@ local function spawnsByMap(spawns)
 end
 
 -- Names QuestieDB gives an NPC it has no name for ("Unknown", or the game's
--- own word for it in the player's language): not a creature anyone searches
-Adapter.NO_NAMES = { unknown = true }
+-- own word for it in the player's language; "Unknown Entity", #477, in the
+-- languages MapScout speaks): not a creature anyone searches
+Adapter.NO_NAMES = { unknown = true, ["unknown entity"] = true, ["entidad desconocida"] = true }
 
 -- Whether a name is a real one
 function Adapter.RealName(name)
