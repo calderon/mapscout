@@ -396,6 +396,36 @@ describe("UI/Results.lua", function()
 		}, search("paño die"))
 	end)
 
+	it("lists an item's nearest 10 sources, then \"Show N more\" that lists the rest", function()
+		StubGlobals({
+			UnitPosition = function() return 0, 0, 0, 0 end,
+			CreateVector2D = function(x, y) return { x = x, y = y } end,
+		})
+		_G.C_Map.GetWorldPosFromMapPos = function(_, pos)
+			return 0, { GetXY = function() return pos.x * 100, 0 end }
+		end
+		local sources = {}
+		for i = 1, 13 do
+			sources[i] = { id = i, name = "Lobo " .. i, mapID = 1455, x = i / 100, y = 0.5 }
+		end
+		MapScoutAPI:RegisterProvider("items", { name = "Objetos" }):SetEntries({
+			{ id = 1, name = "Hojaplata", mapID = 1455, x = 0.5, y = 0.5, sources = sources },
+		})
+		local found = search("hojaplata")
+		assert.are.equal("result: Lobo 10", found[12])
+		assert.are.equal("showmore: Show 3 more", found[13])
+		assert.are.equal(13, #found)
+		local more = ns.Results.lines[13]
+		assert.is_true(more.source) -- indented as the sources
+		ns.Results.ShowMore(more)
+		assert.are.equal("Lobo 11", ns.Results.lines[13].text)
+		assert.are.equal("Lobo 13", ns.Results.lines[15].text)
+		assert.are.equal(15, #ns.Results.lines)
+		-- the same search again (the map moved): still all of them
+		ns.SearchBar.Search()
+		assert.are.equal(15, #ns.Results.lines)
+	end)
+
 	it("folds a result with many points into a group row that lists them, the nearest first", function()
 		StubGlobals({
 			UnitPosition = function() return 0, 0, 0, 0 end,

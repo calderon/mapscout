@@ -191,7 +191,8 @@ describe("UI/Preview.lua", function()
 			{ mapID = 1455, points = { 0.1, 0.1, 0.2, 0.1, 0.2, 0.3 } },
 			{ mapID = 1455, points = { 0.5, 0.5 } },
 		})
-		assert.are.same({ { mapID = 1455, points = { 0.1, 0.1, 0.2, 0.1, 0.2, 0.3, 0.1, 0.1 } } }, outlines)
+		assert.are.same({ { mapID = 1455, points = { 0.1, 0.1, 0.2, 0.1, 0.2, 0.3, 0.1, 0.1 },
+			area = { mapID = 1455, points = { 0.1, 0.1, 0.2, 0.1, 0.2, 0.3 } } } }, outlines)
 		assert.are.same({ { mapID = 1455, points = { 0.5, 0.5 } } }, points)
 	end)
 
@@ -249,12 +250,82 @@ describe("UI/Preview.lua", function()
 		assert.are.equal("Filón de cobre", s.hits[1].label.name)
 		assert.is_false(s.hits[2]:IsShown())
 		-- a creature's own dots: nothing
-		ns.Preview.Show({ name = "Lobo", mapID = 1455, x = 0.2, y = 0.2, areaColor = { 1, 0, 0 },
+		ns.Preview.Show({ name = "Lobo", mapID = 1455, x = 0.2, y = 0.2, levelColors = true,
 			areas = { { mapID = 1455, points = { 0.2, 0.2 } } } })
 		assert.is_false(s.hits[1]:IsShown())
 		-- the marker of a single place says what it is
 		ns.Preview.Show({ name = "Buzón", subtitle = "Forjaz", mapID = 1455, x = 0.3, y = 0.3 })
 		assert.are.equal("Buzón", marker().label.name)
+	end)
+
+	it("cuts an outline into triangles that fill it, also one that isn't convex (#407)", function()
+		local function area(triangles)
+			local sum = 0
+			for _, t in ipairs(triangles) do
+				sum = sum + math.abs((t[3] - t[1]) * (t[6] - t[2]) - (t[4] - t[2]) * (t[5] - t[1])) / 2
+			end
+			return sum
+		end
+		local square = ns.Preview.Triangulate({ 0, 0, 10, 0, 10, 10, 0, 10 })
+		assert.are.equal(2, #square)
+		assert.are.equal(100, area(square))
+		-- an L: 3 x 3 less its top-right 2 x 2
+		local l = ns.Preview.Triangulate({ 0, 0, 1, 0, 1, 2, 3, 2, 3, 3, 0, 3 })
+		assert.are.equal(4, #l)
+		assert.are.equal(5, area(l))
+		assert.are.same({}, ns.Preview.Triangulate({ 0, 0, 1, 1 }))
+	end)
+
+	it("colours a creature's areas by its level for the player, anything else's electric blue (#407)", function()
+		StubGlobals({ UnitLevel = function() return 10 end })
+		local C = ns.QUEST_DIFFICULTY_COLORS
+		local function rgb(c) return { c.r, c.g, c.b } end
+		assert.are.same(rgb(C.impossible), ns.Preview.LevelColor({ 14, 15 })) -- its highest
+		assert.are.same(rgb(C.verydifficult), ns.Preview.LevelColor({ 13 }))
+		assert.are.same(rgb(C.difficult), ns.Preview.LevelColor({ 9, 11 }))
+		assert.are.same(rgb(C.standard), ns.Preview.LevelColor({ 5, 6 }))
+		assert.are.same(rgb(C.trivial), ns.Preview.LevelColor({ 1 }))
+		assert.is_nil(ns.Preview.LevelColor(nil))
+		local area = { mapID = 1455, points = { 0.1, 0.1 } }
+		assert.are.same(rgb(C.standard), ns.Preview.AreaColor({ levelColors = true, levels = { 6 } }, area))
+		assert.are.same(ns.Preview.UNKNOWN_LEVEL_COLOR, ns.Preview.AreaColor({ levelColors = true }, area))
+		assert.are.same(ns.Preview.OTHER_AREA_COLOR, ns.Preview.AreaColor({ areas = { area } }, area))
+		-- an item: each area its source's
+		local wolf = { name = "Lobo", kind = "npc", levels = { 12, 12 }, areas = { { mapID = 1455, points = { 0.2, 0.2 } } } }
+		local chest = { name = "Cofre", kind = "object", areas = { { mapID = 1455, points = { 0.5, 0.5 } } } }
+		local item = { name = "Hojaplata", sources = { wolf, chest } }
+		ns.ClearPlaces()
+		assert.are.same(rgb(C.difficult), ns.Preview.AreaColor(item, wolf.areas[1]))
+		assert.are.same(ns.Preview.OTHER_AREA_COLOR, ns.Preview.AreaColor(item, chest.areas[1]))
+		-- one of its sources alone (its row in the list)
+		assert.are.same(rgb(C.difficult), ns.Preview.AreaColor(wolf, wolf.areas[1]))
+		assert.are.same(ns.Preview.OTHER_AREA_COLOR, ns.Preview.AreaColor(chest, chest.areas[1]))
+	end)
+
+	it("fills each area, see-through, in its colour (#407)", function()
+		StubGlobals({ UnitLevel = function() return 10 end })
+		ns.Preview.Show({ name = "Lobo", mapID = 1455, x = 0.1, y = 0.1, levelColors = true, levels = { 10 },
+			areas = { { mapID = 1455, points = { 0.1, 0.1, 0.2, 0.1, 0.2, 0.3, 0.1, 0.3 } } } })
+		local a
+		for _, f in ipairs(FakeFrames) do
+			a = f.name == "MapScoutPreviewAreas" and f or a
+		end
+		local shown = {}
+		for _, fill in ipairs(a.fills) do
+			if fill:IsShown() then
+				shown[#shown + 1] = fill
+			end
+		end
+		assert.are.equal(2, #shown) -- a square: two triangles
+		assert.are.same({ "TOPLEFT", a, "TOPLEFT", 200, -120 }, shown[1].points[1])
+		-- a smaller one later hides what it doesn't use
+		ns.Preview.Show({ name = "Lobo", mapID = 1455, x = 0.1, y = 0.1, levelColors = true, levels = { 10 },
+			areas = { { mapID = 1455, points = { 0.1, 0.1, 0.2, 0.1, 0.2, 0.3 } } } })
+		local count = 0
+		for _, fill in ipairs(a.fills) do
+			count = count + (fill:IsShown() and 1 or 0)
+		end
+		assert.are.equal(1, count)
 	end)
 
 	it("shows a big soft circle without the pin for a place that roams with no route here", function()

@@ -154,7 +154,7 @@ describe("Providers/Creatures.lua", function()
 		assert.are.equal("Élite · Nivel 7–10 · Dun Morogh", elite.subtitle)
 		assert.are.equal("Élite · Nivel 7–10", elite.subtitlePrefix) -- kept when the list splits it by zone
 		assert.is_nil(elite.category) -- not a rare
-		assert.are.equal(ns.Creatures.AddKills, elite.moreTooltip) -- only the kills (#372): the subtitle isn't told twice
+		assert.are.equal(ns.Creatures.AddTooltip, elite.moreTooltip) -- reaction and kills (#372): the subtitle isn't told twice
 		local wolf = ns.Creatures.Entry(69, { names = { esES = "Lobo" }, levels = { 5, 5 },
 			points = { { 1426, 5000, 5000 } } }, "esES")
 		assert.are.equal("Nivel 5 · Dun Morogh", wolf.subtitle)
@@ -196,10 +196,18 @@ describe("Providers/Creatures.lua", function()
 		assert.truthy(table.concat(wolf.keywords, " "):find("orgrimmar", 1, true))
 	end)
 
-	it("colours a creature's areas red when it attacks on sight, else yellow", function()
+	it("colours a creature's areas by its level and says in its tooltip whether it attacks on sight (#407)", function()
 		start()
-		assert.are.same(ns.Creatures.COLORS.hostile, entry(476).areaColor)
-		assert.are.same(ns.Creatures.COLORS.neutral, entry(40).areaColor) -- not known
+		local hostile, unknown = entry(476), entry(40)
+		assert.is_true(hostile.levelColors)
+		assert.is_true(unknown.levelColors)
+		local tooltip = { lines = {} }
+		function tooltip:AddLine(text, r, g, b) self.lines[#self.lines + 1] = { text, r, g, b } end
+		ns.Creatures.AddTooltip(tooltip, hostile)
+		assert.are.same({ "Ataca nada más verte", 1, 0.2, 0.15 }, tooltip.lines[1])
+		tooltip.lines = {}
+		ns.Creatures.AddTooltip(tooltip, unknown)
+		assert.is_nil(tooltip.lines[1]) -- not known: nothing
 	end)
 
 	it("names a creature in the player's language, a close one, English or any", function()
