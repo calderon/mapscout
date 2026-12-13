@@ -574,18 +574,21 @@ local function kindRank(result)
 end
 
 function Engine.NearestFirst(results, max)
-	-- favorites, real matches, typo matches; otherwise as they came
-	local order = {}
-	for i, result in ipairs(results) do
-		order[result] = i
+	-- favorites, real matches, typo matches; otherwise as they came (three
+	-- groups in order: no sort of what may be thousands, #496)
+	local groups = { {}, {}, {} }
+	for _, result in ipairs(results) do
+		local group = groups[kindRank(result)]
+		group[#group + 1] = result
 	end
-	table.sort(results, function(a, b)
-		local rankA, rankB = kindRank(a), kindRank(b)
-		if rankA ~= rankB then
-			return rankA < rankB
+	local n = 0
+	for _, group in ipairs(groups) do
+		for _, result in ipairs(group) do
+			n = n + 1
+			results[n] = result
 		end
-		return order[a] < order[b]
-	end)
+	end
+	local order = {}
 	if max and max < 1 then
 		for i = #results, 1, -1 do
 			results[i] = nil
@@ -597,9 +600,10 @@ function Engine.NearestFirst(results, max)
 			results[i] = nil
 		end
 	end
+	local mapID, x, y = ns.PlayerMapPosition() -- asked once for every result (#496)
 	for i, result in ipairs(results) do
 		local entry = result.item.entry
-		result.yards = not entry.isMap and ns.EntryDistance(entry) or nil
+		result.yards = not entry.isMap and ns.EntryDistance(entry, mapID, x, y) or nil
 		order[result] = i
 	end
 	table.sort(results, function(a, b)
@@ -636,7 +640,7 @@ end
 -- the rest are built in steps, stats.partial says so, and the search bar
 -- searches again when they are (Index.Listen "built")
 function Engine.Search(query, opts)
-	ns.ClearPlaces() -- an item's places are worked out again for this search (#384)
+	ns.KeepPlaces(ns.Index.version) -- an item's places: kept while the index is the same (#384, #496)
 	opts = opts or {}
 	ns.Index.ReadyOnly(opts.ready)
 	local max = opts.max or (ns.db and ns.db.options.maxResults) or Engine.DEFAULT_MAX
@@ -673,8 +677,12 @@ function Engine.Search(query, opts)
 		end
 	end
 
-	-- the open map keeps all its matches: NearestFirst cuts them by distance
-	local zoneTop, otherTop = newTop(math.huge), newTop(max)
+	-- the open map keeps all its matches: NearestFirst cuts them by distance.
+	-- With only @ words there are no typos, so NearestFirst would keep the best
+	-- max + NEAREST_TIES by score: only those are kept (#496: @objetos kept
+	-- and sorted thousands)
+	local zoneTop = newTop(query.text == "" and max + Engine.NEAREST_TIES or math.huge)
+	local otherTop = newTop(max)
 	local inZone = {} -- mapID -> true/false, worked out once per search (few maps, many items)
 	local function isInside(mapID)
 		local inside = inZone[mapID]

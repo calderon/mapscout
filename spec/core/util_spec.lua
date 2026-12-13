@@ -113,6 +113,26 @@ describe("Core/Util.lua", function()
 			local areas = { wolf }
 			assert.are.equal(areas, ns.PlacesOf({ areas = areas })) -- not an item: as it is
 		end)
+
+		it("keeps what was worked out between searches while the index is the same, and not too much (#496)", function()
+			local loads = 0
+			local item = { id = 1, loadSources = function()
+				loads = loads + 1
+				return { { name = "Lobo", mapID = 1, x = 0.5, y = 0.5 } }
+			end }
+			ns.KeepPlaces(7)
+			ns.SourcesOf(item)
+			ns.KeepPlaces(7) -- the next search, nothing changed
+			ns.SourcesOf(item)
+			assert.are.equal(1, loads)
+			ns.KeepPlaces(8) -- the index changed
+			ns.SourcesOf(item)
+			assert.are.equal(2, loads)
+			ns.PLACES_KEPT = 0 -- too many kept: let go at the next search
+			ns.KeepPlaces(8)
+			ns.SourcesOf(item)
+			assert.are.equal(3, loads)
+		end)
 	end)
 
 	describe("origins (#412)", function()
@@ -249,6 +269,80 @@ describe("Core/Util.lua", function()
 			assert.is_true(ns.FrameBudget() <= 0)
 			now = 10.016
 			assert.are.equal(ns.FRAME_BUDGET_MS, ns.FrameBudget())
+		end)
+	end)
+
+	describe("NearestSpot (#496)", function()
+		it("finds the same spot and yards as measuring every point with Yards", function()
+			-- maps on two continents, each with its own corner and size in the world
+			local WORLD = { [1] = { 0, 1000, 2000, 0, 0, 1500 }, [2] = { 0, 3000, 2500, 800, 0, 900 },
+				[3] = { 1, 0, 0, 1000, 0, 1000 } }
+			StubGlobals({
+				CreateVector2D = function(x, y) return { x = x, y = y } end,
+				C_Map = { GetWorldPosFromMapPos = function(mapID, pos)
+					local w = WORLD[mapID]
+					if not w then return nil end
+					local wx, wy = w[2] + pos.x * w[4] + pos.y * w[6], w[3] + pos.x * w[5] + pos.y * w[6] * 0
+					return w[1], { GetXY = function() return wx, wy + pos.y * w[6] end }
+				end },
+			})
+			local function reference(spots, mapID, x, y)
+				local bestMap, bestX, bestY, best
+				for _, list in ipairs(spots) do
+					local points = list.points
+					for i = 1, #points - 1, 2 do
+						local yards = ns.Yards(mapID, x, y, list.mapID, points[i], points[i + 1])
+						if yards and (not best or yards < best) then
+							bestMap, bestX, bestY, best = list.mapID, points[i], points[i + 1], yards
+						end
+					end
+				end
+				return bestMap, bestX, bestY, best
+			end
+			local state = 3
+			local function random() -- the same numbers on every run
+				state = (state * 1103515245 + 12345) % 2147483648
+				return state / 2147483648
+			end
+			for _ = 1, 20 do
+				local spots = {}
+				for s = 1, 4 do
+					local points = {}
+					for i = 1, 10 do
+						points[i] = random()
+					end
+					spots[s] = { mapID = ({ 1, 2, 3, 9 })[s], points = points }
+				end
+				local x, y = random(), random()
+				local m1, x1, y1, d1 = ns.NearestSpot(spots, 1, x, y)
+				local m2, x2, y2, d2 = reference(spots, 1, x, y)
+				assert.are.equal(m2, m1)
+				assert.are.equal(x2, x1)
+				assert.are.equal(y2, y1)
+				assert.is_true(math.abs(d1 - d2) < 1e-6)
+			end
+			assert.is_nil(ns.NearestSpot({ { mapID = 3, points = { 0.5, 0.5 } } }, 1, 0.5, 0.5)) -- another continent
+		end)
+
+		it("measures an item through its sources, shared by many items, as through all its places", function()
+			StubGlobals({
+				CreateVector2D = function(x, y) return { x = x, y = y } end,
+				C_Map = { GetWorldPosFromMapPos = function(_, pos)
+					return 1, { GetXY = function() return pos.x * 1000, pos.y * 1000 end }
+				end },
+			})
+			local wolf = { name = "Lobo", areas = { { mapID = 1, points = { 0.2, 0.2, 0.25, 0.2, 0.2, 0.25 } } } }
+			local boar = { name = "Jabalí", areas = { { mapID = 1, points = { 0.8, 0.8 } } } }
+			local vendor = { name = "Vendedor", mapID = 1, x = 0.5, y = 0.1 }
+			local meat = { id = 1, sources = { wolf, boar } }
+			local hide = { id = 2, sources = { boar, vendor }, areas = { { mapID = 1, points = { 0.6, 0.6 } } } }
+			for _, at in ipairs({ { 0.21, 0.22 }, { 0.7, 0.75 }, { 0.5, 0.12 } }) do
+				for _, item in ipairs({ meat, hide }) do
+					ns.ClearPlaces()
+					local _, _, _, expected = ns.NearestSpot(ns.PlacesOf(item), 1, at[1], at[2])
+					assert.is_true(math.abs(ns.EntryDistance(item, 1, at[1], at[2]) - expected) < 1e-6)
+				end
+			end
 		end)
 	end)
 
