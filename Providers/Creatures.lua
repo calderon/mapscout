@@ -29,6 +29,7 @@ Creatures.ICON = "Interface\\Icons\\Ability_Hunter_Pet_Wolf"
 Creatures.WEIGHT = 0.5
 Creatures.QUEST_WEIGHT = 0.8 -- a quest of the log asks to kill it
 Creatures.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
+Creatures.SYNC_LIMIT = 1000 -- more creatures than this get their entries built in steps (#420)
 Creatures.MAX_ZONES = 3 -- zones named in the subtitle, then "... and N more" (all of them are search words)
 -- Whether it attacks on sight (#302), a line of its tooltip in the colour of
 -- its nameplate (#407: its areas take the colour of its level); nothing when
@@ -203,12 +204,22 @@ local function logQuests()
 	return list
 end
 
+-- The creatures' NPC IDs in order (an entry's id is its NPC ID): the same
+-- list on every build
+function Creatures.Order(data)
+	local npcs = {}
+	for npc in pairs(data and data.creatures or {}) do
+		npcs[#npcs + 1] = npc
+	end
+	table.sort(npcs)
+	return npcs
+end
+
 function Creatures.Entries(data, locale, wanted)
 	local entries = {}
-	for npc, creature in pairs(data and data.creatures or {}) do
-		entries[#entries + 1] = Creatures.Entry(npc, creature, locale, wanted and wanted[npc])
+	for _, npc in ipairs(Creatures.Order(data)) do
+		entries[#entries + 1] = Creatures.Entry(npc, data.creatures[npc], locale, wanted and wanted[npc])
 	end
-	table.sort(entries, function(a, b) return a.id < b.id end)
 	return entries
 end
 
@@ -287,6 +298,7 @@ function Creatures.Joined(data, extra)
 end
 
 local provider
+local building -- the entries being built in steps (push)
 local extra = {} -- source -> its creatures (Creatures.SetExtra)
 local data, wantedKey -- the pack's creatures (joined with extra) while on, and which ones a quest wants
 local waiting -- a look at the quest log is due
@@ -307,10 +319,45 @@ local function push(force)
 	end
 	local wanted = Creatures.Wanted(data, logQuests(), ns.Recorder.KillObjectives())
 	local key = keyOf(wanted)
-	if force or key ~= wantedKey then
-		wantedKey = key
-		provider:SetEntries(Creatures.Entries(data, GetLocale(), wanted), { frozen = true })
+	if not (force or key ~= wantedKey) then
+		return
 	end
+	wantedKey = key
+	local npcs, locale = Creatures.Order(data), GetLocale()
+	if #npcs <= Creatures.SYNC_LIMIT then
+		building = nil
+		provider:SetEntries(Creatures.Entries(data, locale, wanted), { frozen = true })
+		return
+	end
+	-- thousands (with QuestieDB's): a few each frame, so the game never
+	-- stalls (#420: 81 ms in one frame at login)
+	local build = { npcs = npcs, creatures = data.creatures, index = 1, entries = {} }
+	building = build
+	local function step()
+		if building ~= build then
+			return -- replaced by a newer build, or turned off
+		end
+		local budget = ns.FrameBudget()
+		local started = debugprofilestop()
+		while build.index <= #npcs and budget > 0 do
+			local npc = npcs[build.index]
+			build.entries[#build.entries + 1] = Creatures.Entry(npc, build.creatures[npc], locale, wanted and wanted[npc])
+			build.index = build.index + 1
+			if debugprofilestop() - started > budget then
+				break
+			end
+		end
+		ns.SpendFrameBudget(debugprofilestop() - started)
+		if build.index <= #npcs then
+			C_Timer.After(0, step)
+			return
+		end
+		building = nil
+		if provider:IsEnabled() then
+			provider:SetEntries(build.entries, { frozen = true })
+		end
+	end
+	C_Timer.After(0, step)
 end
 
 -- Another source's creatures ({ [npc] = { names = { [locale] = name },
@@ -366,7 +413,7 @@ provider = MapScoutAPI:RegisterProvider("creatures", {
 	end,
 	OnDisable = function()
 		ns.UnregisterEvent("QUEST_LOG_UPDATE", "Creatures")
-		data, wantedKey = nil, nil
+		data, wantedKey, building = nil, nil, nil
 		ns.Packs.Release("creatures")
 	end,
 })

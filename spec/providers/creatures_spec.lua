@@ -250,6 +250,39 @@ describe("Providers/Creatures.lua", function()
 		assert.are.equal(ns.Creatures.WEIGHT, entry(476).weight)
 	end)
 
+	it("builds the entries of many creatures in steps, in the same order (#420)", function()
+		start()
+		local sync = {}
+		for i, e in ipairs(entries()) do
+			sync[i] = e.id
+		end
+		local others = {}
+		for npc = 9001, 9040 do
+			others[npc] = { names = { esES = "Otra " .. npc }, shaped = { { mapID = 1426, points = { 0.3, 0.3 } } } }
+		end
+		ns.Creatures.SYNC_LIMIT = 10
+		ns.Creatures.SetExtra("questiedb", others)
+		assert.are.same(sync, (function() -- the old entries until the new ones are built
+			local ids = {}
+			for i, e in ipairs(entries()) do
+				ids[i] = e.id
+			end
+			return ids
+		end)())
+		while PendingTimers() > 0 do
+			RunTimers()
+		end
+		local ids = {}
+		for i, e in ipairs(entries()) do
+			ids[i] = e.id
+		end
+		assert.are.equal(#sync + 40, #ids)
+		for i = 2, #ids do
+			assert.is_true(ids[i - 1] < ids[i])
+		end
+		assert.are.equal("Otra 9001", entry(9001).name)
+	end)
+
 	it("loads nothing and listens to nothing while off", function()
 		start()
 		ns.Registry.SetEnabled("creatures", false)
