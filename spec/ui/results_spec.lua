@@ -64,6 +64,17 @@ describe("UI/Results.lua", function()
 		return lines
 	end
 
+	it("says why an @ category has nothing yet, instead of the usual hint (#402)", function()
+		local query = { text = "@buzones", filters = { { provider = "services", category = "mail" } } }
+		local lines = ns.Results.Build({}, query, {})
+		assert.are.same({ ns.L.RESULTS_NONE, ns.L.RESULTS_HINT }, { lines[1].text, lines[2].text })
+		ns.Registry.Get("services").spec.categories[1].empty = "No mailboxes known yet."
+		lines = ns.Results.Build({}, query, {})
+		assert.are.same({ "empty", "hint" }, { lines[1].kind, lines[2].kind })
+		assert.are.equal("No mailboxes known yet.", lines[2].text)
+		assert.are.equal(2, #lines)
+	end)
+
 	it("puts first a place the text names, above things found there and the open map's results", function()
 		MapScoutAPI:RegisterProvider("geography", { name = "Lugares" }):SetEntries({
 			{ id = 1426, name = "Dun Morogh", mapID = 1426, x = 0.5, y = 0.5, isMap = true },

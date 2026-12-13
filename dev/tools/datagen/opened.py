@@ -1,4 +1,5 @@
-"""Objects opened in the world (#252): treasure chests, and later books (#387).
+"""Objects opened in the world (#252): treasure chests, books (#387), and
+mining veins, herbs and fishing pools (#402).
 
 The client has no table of them (they are game objects the server places).
 Two harvested sources say where one stands, both where the player stood when
@@ -9,7 +10,7 @@ looting it (a few steps from it):
   * harvest/item_drop_points.csv: the loot of an object (source "object"),
     recorded before #252, without a name.
 Nothing in them says what an object is: manual/objects.csv does, by hand, one
-row per object ID (kind "chest", "book", or "skip" for what is neither), its
+row per object ID (kind "chest", "book", "ore", "herb", "fishing", or "skip" for what is none), its
 name (in English, or in the row's locale) and who checked it. Objects not in that list are listed when generating, to be
 classified.
 
@@ -38,7 +39,9 @@ import lua
 from geo import to_int
 
 OPENED = ["key", "object", "locale", "name", "uiMap", "x", "y"]
-KINDS = {"chest": "treasure", "book": "book"}  # manual kind -> the pack's kind (books: Providers/Books.lua, #387)
+# manual kind -> the pack's kind (books: Providers/Books.lua, #387; veins, herbs
+# and pools: Providers/Gathering.lua's categories, #402)
+KINDS = {"chest": "treasure", "book": "book", "ore": "ore", "herb": "herb", "fishing": "fishing"}
 NEAR = 0.003  # map units: points of one object closer than this are one
 
 

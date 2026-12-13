@@ -110,13 +110,26 @@ local function allOpened()
 end
 local description = L.GATHERING_DESCRIPTION
 
+-- A category's text for an @ search of it that finds nothing (Results:
+-- instead of the usual hint), or none
+local function setEmpty(record, id, text)
+	for _, category in ipairs(record.spec.categories or {}) do
+		if category.id == id then
+			category.empty = text
+		end
+	end
+end
+
 -- With no nodes at all, the help in the options says where they come from;
 -- with no treasure chests or fishing pools (GatherMate2's data has none for
--- Forever: only what the player gathers), where those come from
+-- Forever: only what the player gathers), where those come from, and so does
+-- an @ search of them (@pesca)
 local function updateHelp(count, chests, pools)
 	if provider then
 		local record = ns.Registry.Get("gathering")
 		if record then
+			setEmpty(record, "treasure", chests == 0 and L.GATHERING_HELP_TREASURE or nil)
+			setEmpty(record, "fishing", pools == 0 and L.GATHERING_HELP_FISHING or nil)
 			local text = count > 0 and description or (description .. "\n\n" .. L.GATHERING_HELP_IMPORT)
 			if chests == 0 and ns.Registry.IsCategoryEnabled("gathering", "treasure") then
 				text = text .. "\n\n" .. L.GATHERING_HELP_TREASURE
