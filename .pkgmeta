@@ -11,6 +11,7 @@ manual-changelog:
 
 # Development files: not part of the addon
 ignore:
+  - ARCHITECTURE.md
   - CLAUDE.md
   - Debug
   - .busted
