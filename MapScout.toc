@@ -45,6 +45,7 @@ API/Details.lua
 API/Utilities.lua
 API/Helpers.lua
 API/Extras.lua
+API/Settings.lua
 Search/Query.lua
 Search/Suggest.lua
 Search/Index.lua
