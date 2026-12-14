@@ -46,6 +46,20 @@ function Query.ParseCoordinates(text)
 end
 
 -- opts.findZone(text) -> mapID: how a zone name is resolved (default ns.FindMapByName)
+-- Too short to search (#503): one letter, with no @ word nor coordinates
+-- ("m" matched 5,505 results and took 30-130 ms with the map open). Two
+-- letters search ("ah": auction house, "bg": battlegrounds).
+Query.MIN_LETTERS = 2
+
+function Query.TooShort(query)
+	if not query or #query.filters > 0 or query.coords then
+		return false
+	end
+	local text = (query.text or ""):gsub("%s", "")
+	local _, letters = text:gsub("[^\128-\191]", "") -- a letter of several bytes counts once
+	return letters > 0 and letters < Query.MIN_LETTERS
+end
+
 function Query.Parse(raw, opts)
 	opts = opts or {}
 	raw = raw or ""
