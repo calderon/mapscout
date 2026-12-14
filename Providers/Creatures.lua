@@ -89,9 +89,21 @@ local function area(row)
 	return ns.Area(row[1], points)
 end
 
--- One result for a creature of the pack. wanted: a quest of the log asks to
--- kill it.
-function Creatures.Entry(npc, creature, locale, wanted)
+-- A creature's subtitle, worked out when shown (ns.Subtitle, #419): what it is
+-- before where (#406), "Rare elite · Level 7–10 · Elwynn Forest", and that
+-- first part on its own
+function Creatures.Describe(entry)
+	local rank = Creatures.RANKS[entry.rank]
+	local prefix = Creatures.Prefix(rank and L[rank.text], entry.levels)
+	local zones = ns.ZonesText(ns.ZonesOf(entry.areas), Creatures.MAX_ZONES)
+	if prefix then
+		return zones and (prefix .. " · " .. zones) or prefix, prefix
+	end
+	return zones, nil
+end
+
+-- One result for a creature of the pack (what a quest wants: the index, #416)
+function Creatures.Entry(npc, creature, locale)
 	local areas = {}
 	for _, row in ipairs(creature.areas or {}) do
 		areas[#areas + 1] = area(row)
@@ -109,7 +121,7 @@ function Creatures.Entry(npc, creature, locale, wanted)
 	if not name then
 		return nil
 	end
-	local words, zones, seen = {}, {}, {}
+	local words, seen = {}, {}
 	for _, other in pairs(creature.names) do
 		if other ~= name then
 			words[#words + 1] = other:lower() -- found in every language the pack has
@@ -124,28 +136,22 @@ function Creatures.Entry(npc, creature, locale, wanted)
 		local zone = place and place.name
 		if zone and not seen[zone] then
 			seen[zone] = true
-			zones[#zones + 1] = zone
 			words[#words + 1] = zone:lower() -- "jabali elwynn"
 		end
 	end
 	local x, y = middle(areas[1])
 	local rank = Creatures.RANKS[creature.rank]
-	-- what it is before where (#406): "Rare elite · Level 7–10 · Elwynn Forest"
-	local prefix = Creatures.Prefix(rank and L[rank.text], creature.levels)
-	local subtitle = ns.ZonesText(zones, Creatures.MAX_ZONES)
-	if prefix then
-		subtitle = subtitle and (prefix .. " · " .. subtitle) or prefix
-	end
+	-- 16 fields at most (#419): a table of 17 keeps room for 32. Its subtitle
+	-- is worked out when shown (describe), and how much it weighs comes from
+	-- the index (Creatures.WEIGHT, or QUEST_WEIGHT when a quest wants it: #416)
 	return {
 		id = npc,
 		name = name,
-		subtitle = subtitle,
-		subtitleZones = true, -- the list names only the zones of part of its places (#376)
-		subtitlePrefix = prefix,
+		rank = creature.rank, -- its subtitle says it ("Rare elite")
+		describe = Creatures.Describe, -- the list names only the zones of part of its places (#376)
 		category = rank and rank.category or nil,
 		keywords = words,
 		icon = Creatures.ICON,
-		weight = wanted and Creatures.QUEST_WEIGHT or Creatures.WEIGHT,
 		mapID = ns.AreaMap(areas[1]),
 		x = x,
 		y = y,

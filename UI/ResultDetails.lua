@@ -132,7 +132,7 @@ end
 -- more"). opts.allSources: every source, not the first MAX_SOURCES
 function ResultDetails.Build(result, opts)
 	local entry, creature = result.item.entry, result.item.provider == "creatures"
-	local card = { title = entry.name, what = entry.subtitlePrefix or entry.subtitle, sections = {}, notes = {} }
+	local card = { title = entry.name, what = ns.SubtitlePrefix(entry) or ns.Subtitle(entry), sections = {}, notes = {} }
 	local sources = sourceLines(entry, opts and opts.allSources)
 	if result.item.provider == "items" then
 		card.icon = entry.icon -- no model for an item: its icon

@@ -58,6 +58,11 @@ function ns.PublicResult(result)
 		copy[k] = v
 	end
 	copy.provider, copy.key = item.provider, item.key
+	-- a subtitle worked out when shown (#419): other addons get the text
+	if copy.describe then
+		copy.subtitle, copy.subtitlePrefix = ns.Subtitle(item.entry), ns.SubtitlePrefix(item.entry)
+		copy.describe = nil
+	end
 	if result.parent then
 		copy.source = true
 		copy.parent = ns.PublicResult(result.parent)
