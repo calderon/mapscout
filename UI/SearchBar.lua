@@ -55,6 +55,9 @@ function SearchBar.Search(quiet)
 	local box = SearchBar.box
 	local text = box and box:GetText() or ""
 	local query = ns.Query.Parse(text)
+	if ns.Query.TooShort(query) then
+		return -- one letter (#503): nothing changes, what was shown stays
+	end
 	local start = debugprofilestop()
 	local results, stats
 	if ns.Suggest.OnlyWord(text) then

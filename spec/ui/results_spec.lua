@@ -110,6 +110,16 @@ describe("UI/Results.lua", function()
 		ns.Index.SetWanted("services", nil)
 	end)
 
+	it("leaves what was shown when one letter is typed (#503)", function()
+		local before = search("buzon")
+		assert.are.same(before, search("b")) -- deleting down to one letter: the list stays
+		ns.SearchBar.box:SetText("")
+		ns.SearchBar.Search()
+		local cleared = #ns.Results.lines
+		search("b") -- from an empty box: still nothing listed
+		assert.are.equal(cleared, #ns.Results.lines)
+	end)
+
 	it("says why an @ category has nothing yet, instead of the usual hint (#402)", function()
 		local query = { text = "@buzones", filters = { { provider = "services", category = "mail" } } }
 		local lines = ns.Results.Build({}, query, {})

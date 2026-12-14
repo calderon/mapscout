@@ -160,4 +160,15 @@ describe("Search/Query.lua", function()
 		SlashCmdList.MAPSCOUT("debug query @buzón Elwynn 42,5 65")
 		assert.matches('filters: services/mail · coordinates: 42.5, 65.0 · zone: elwynn = 1429 · text: ""', ChatLog[#ChatLog], 1, true)
 	end)
+	describe("too short to search (#503)", function()
+		it("is one letter without an @ word nor coordinates", function()
+			assert.is_true(Query.TooShort(Query.Parse("m")))
+			assert.is_true(Query.TooShort(Query.Parse("  m ")))
+			assert.is_true(Query.TooShort(Query.Parse("ñ"))) -- a letter of two bytes is one letter
+			assert.is_false(Query.TooShort(Query.Parse("ah"))) -- auction house
+			assert.is_false(Query.TooShort(Query.Parse("bg")))
+			assert.is_false(Query.TooShort(Query.Parse("")))
+			assert.is_false(Query.TooShort(Query.Parse("45 67"))) -- coordinates
+		end)
+	end)
 end)
