@@ -393,8 +393,8 @@ describe("Providers/Items.lua", function()
 			log = { { id = 9, title = "Hilos", objectives = { { type = "item", text = "Hilo grueso: 0/2" } } } }
 			frame:Fire("QUEST_LOG_UPDATE")
 			RunTimers()
-			assert.are.equal(ns.Items.QUEST_WEIGHT, entry(8343).weight)
-			assert.are.equal("Para: Hilos", entry(8343).subtitle)
+			assert.are.equal(ns.Items.QUEST_WEIGHT, ns.Index.Weight({ provider = "items", entry = entry(8343) }))
+			assert.are.equal("Hilos", ns.Items.QuestFor(entry(8343)))
 		end)
 	end)
 
@@ -409,25 +409,34 @@ describe("Providers/Items.lua", function()
 		assert.are.equal(0, #search("@item minero")) -- not by its sources' names
 	end)
 
-	it("puts first the items a quest of the log asks for, with the quest's name", function()
-		start()
-		assert.are.equal(entry(2589).weight, entry(247883).weight)
-		-- a quest the pack knows asks for it
-		log = { { id = 1921, title = "Ropa de lino", objectives = {} } }
-		frame:Fire("QUEST_LOG_UPDATE")
-		RunTimers()
-		assert.are.equal(ns.Items.QUEST_WEIGHT, entry(2589).weight)
-		assert.are.equal("Para: Ropa de lino", entry(2589).subtitle)
-		assert.are.equal(ns.Items.WEIGHT, entry(247883).weight)
-		-- an item objective that names it, in any of its languages
-		log = { { id = 7, title = "La efigie", objectives = { { type = "item", text = "Efigie de cera rudimentaria: 0/1" } } } }
-		frame:Fire("QUEST_LOG_UPDATE")
-		RunTimers()
-		assert.are.equal(ns.Items.QUEST_WEIGHT, entry(247883).weight)
-		assert.are.equal("Para: La efigie", entry(247883).subtitle)
-		assert.are.equal(ns.Items.WEIGHT, entry(2589).weight)
-		assert.are.equal("Dun Morogh, Forjaz", entry(2589).subtitle)
-	end)
+	-- how an item scores: QUEST_WEIGHT when a quest wants it (#416)
+	local function weight(id)
+		return ns.Index.Weight({ provider = "items", entry = entry(id) })
+	end
+
+	it("puts first the items a quest of the log asks for, with the quest's name, building nothing again (#416)",
+		function()
+			start()
+			assert.are.equal(weight(2589), weight(247883))
+			local built = entries()
+			-- a quest the pack knows asks for it
+			log = { { id = 1921, title = "Ropa de lino", objectives = {} } }
+			frame:Fire("QUEST_LOG_UPDATE")
+			RunTimers()
+			assert.are.equal(built, entries()) -- the same entries: nothing built again
+			assert.are.equal(ns.Items.QUEST_WEIGHT, weight(2589))
+			assert.are.equal("Ropa de lino", ns.Items.QuestFor(entry(2589)))
+			assert.are.equal(ns.Items.WEIGHT, weight(247883))
+			-- an item objective that names it, in any of its languages
+			log = { { id = 7, title = "La efigie", objectives = { { type = "item", text = "Efigie de cera rudimentaria: 0/1" } } } }
+			frame:Fire("QUEST_LOG_UPDATE")
+			RunTimers()
+			assert.are.equal(ns.Items.QUEST_WEIGHT, weight(247883))
+			assert.are.equal("La efigie", ns.Items.QuestFor(entry(247883)))
+			assert.are.equal(ns.Items.WEIGHT, weight(2589))
+			assert.are.equal("Dun Morogh, Forjaz", entry(2589).subtitle) -- its own, kept
+			assert.are.equal(built, entries())
+		end)
 
 	it("loads nothing and listens to nothing while off", function()
 		start()
@@ -438,6 +447,6 @@ describe("Providers/Items.lua", function()
 		RunTimers()
 		assert.are.same({}, entries())
 		ns.Registry.SetEnabled("items", true)
-		assert.are.equal(ns.Items.QUEST_WEIGHT, entry(2589).weight)
+		assert.are.equal(ns.Items.QUEST_WEIGHT, weight(2589))
 	end)
 end)

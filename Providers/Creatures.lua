@@ -191,6 +191,7 @@ function Creatures.Wanted(data, questIDs, objectives)
 				end
 			end
 		end
+		ns.StepPause() -- thousands with QuestieDB's: in steps when asked so (lookWanted)
 	end
 	return wanted
 end
@@ -304,6 +305,7 @@ local provider
 local building -- the entries being built in steps (push)
 local extra = {} -- source -> its creatures (Creatures.SetExtra)
 local data, wantedKey -- the pack's creatures (joined with extra) while on, and which ones a quest wants
+local wantedNow = {} -- npc -> true: a quest of the log asks to kill it (Index.SetWanted, #416)
 local waiting -- a look at the quest log is due
 
 local function keyOf(wanted)
@@ -315,21 +317,40 @@ local function keyOf(wanted)
 	return table.concat(list, ",")
 end
 
--- (Re)builds the results when what the quest log wants changes
-local function push(force)
+-- What the quest log wants: which creatures go first. Nothing is built
+-- again (#416): the index scores them with QUEST_WEIGHT through
+-- Index.SetWanted, and searches are told it changed.
+local looking -- what the quest log wants, being worked out in steps
+
+local function lookWanted()
 	if not (provider and provider:IsEnabled() and data) then
 		return
 	end
-	local wanted = Creatures.Wanted(data, logQuests(), ns.Recorder.KillObjectives())
-	local key = keyOf(wanted)
-	if not (force or key ~= wantedKey) then
+	ns.StopSteps(looking)
+	looking = ns.RunInSteps(function() -- up to 18 ms at once with QuestieDB's creatures
+		local wanted = Creatures.Wanted(data, logQuests(), ns.Recorder.KillObjectives())
+		local key = keyOf(wanted)
+		if key ~= wantedKey and provider:IsEnabled() then
+			wantedKey, wantedNow = key, wanted
+			ns.Index.WantedChanged("creatures")
+		end
+	end)
+end
+
+ns.Index.SetWanted("creatures", function(entry)
+	return wantedNow[entry.id]
+end, Creatures.QUEST_WEIGHT)
+
+-- (Re)builds the results: only when the creatures themselves change (the
+-- pack, another source's), never for the quest log (lookWanted)
+local function push()
+	if not (provider and provider:IsEnabled() and data) then
 		return
 	end
-	wantedKey = key
 	local npcs, locale = Creatures.Order(data), GetLocale()
 	if #npcs <= Creatures.SYNC_LIMIT then
 		building = nil
-		provider:SetEntries(Creatures.Entries(data, locale, wanted), { frozen = true })
+		provider:SetEntries(Creatures.Entries(data, locale), { frozen = true })
 		return
 	end
 	-- thousands (with QuestieDB's): a few each frame, so the game never
@@ -344,7 +365,7 @@ local function push(force)
 		local started = debugprofilestop()
 		while build.index <= #npcs and budget > 0 do
 			local npc = npcs[build.index]
-			build.entries[#build.entries + 1] = Creatures.Entry(npc, build.creatures[npc], locale, wanted and wanted[npc])
+			build.entries[#build.entries + 1] = Creatures.Entry(npc, build.creatures[npc], locale)
 			build.index = build.index + 1
 			if debugprofilestop() - started > budget then
 				break
@@ -371,7 +392,8 @@ function Creatures.SetExtra(source, creatures)
 	extra[source] = creatures
 	if provider and provider:IsEnabled() then
 		data = Creatures.Joined(ns.Packs.Get("creatures"), extra)
-		push(true)
+		push()
+		lookWanted() -- new creatures a quest may want
 	end
 end
 
@@ -403,20 +425,22 @@ provider = MapScoutAPI:RegisterProvider("creatures", {
 	OnEnable = function()
 		data = Creatures.Joined(ns.Packs.Get("creatures"), extra)
 		wantedKey = nil
-		push(true)
+		push()
+		lookWanted()
 		ns.RegisterEvent("QUEST_LOG_UPDATE", "Creatures", function()
 			if not waiting then
 				waiting = true
 				C_Timer.After(Creatures.LOG_DELAY, function()
 					waiting = nil
-					push()
+					lookWanted()
 				end)
 			end
 		end)
 	end,
 	OnDisable = function()
 		ns.UnregisterEvent("QUEST_LOG_UPDATE", "Creatures")
-		data, wantedKey, building = nil, nil, nil
+		ns.StopSteps(looking)
+		data, wantedKey, building, wantedNow, looking = nil, nil, nil, {}, nil
 		ns.Packs.Release("creatures")
 	end,
 })

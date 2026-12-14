@@ -127,7 +127,10 @@ end
 -- header: the zone the header above it names; said there, not again (#445)
 local function subtitle(result, header)
 	local entry, parts = result.item.entry, {}
-	local own = entry.subtitle or categoryName(result.item)
+	-- a quest of the log asks for it: "For: <quest>", worked out now (#416)
+	local quest = ns.Index.Wanted(result.item)
+	local own = type(quest) == "string" and L.ITEMS_FOR_QUEST:format(quest) or entry.subtitle
+		or categoryName(result.item)
 	if own and header then
 		local kept = {}
 		for piece in (own .. " · "):gmatch("(.-) · ") do
@@ -277,6 +280,11 @@ end
 -- place (a container from the bags). A source in several zones (a creature,
 -- a chest) is in each, as a copy with only that zone's places. words: typed
 -- words that must name each source kept (its name or its zone), or nil.
+-- The quest of the log that asks for an item (#416), or nil
+local function questFor(entry)
+	return entry.forQuest or (ns.Items and ns.Items.QuestFor and ns.Items.QuestFor(entry)) or nil
+end
+
 function Results.SourcesByZone(entry, words)
 	local zones, order, loose = {}, {}, {}
 	local function keep(source)
@@ -360,7 +368,7 @@ function Results.ItemByZone(entry, openMapID, words)
 				break
 			end
 		end
-		if not entry.forQuest then -- "For: <quest>" stays; else how many sources it has here
+		if not questFor(entry) then -- "For: <quest>" stays; else how many sources it has here
 			copy.subtitle = #sources == 1 and L.ITEMS_ONE_SOURCE or L.ITEMS_SOURCES:format(#sources)
 		end
 		-- here: its zone is the open map or inside it, or the open map is inside
@@ -398,7 +406,7 @@ function Results.ItemByZone(entry, openMapID, words)
 			for _, source in ipairs(loose) do
 				sources[#sources + 1] = source
 			end
-			if not entry.forQuest then
+			if not questFor(entry) then
 				parts[1].entry.subtitle = L.ITEMS_SOURCES:format(#sources)
 			end
 		else

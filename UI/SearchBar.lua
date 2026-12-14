@@ -477,8 +477,13 @@ end)
 -- A part of the index a search went without is built: search again, quietly
 ns.Index.Listen(function(what)
 	local last = SearchBar.last
-	if what == "built" and SearchBar.box and SearchBar.box:GetText() ~= "" and last and last.stats.partial then
+	if not (SearchBar.box and SearchBar.box:GetText() ~= "") then
+		return
+	end
+	if what == "built" and last and last.stats.partial then
 		schedule(true) -- only when the list on show went without a part
+	elseif what == "wanted" then
+		schedule(true) -- what a quest wants goes first (#416)
 	end
 end)
 

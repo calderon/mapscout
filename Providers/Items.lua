@@ -607,7 +607,8 @@ end
 local provider
 local data, wantedKey -- the pack's items while on, and which ones a quest wants
 local job -- the results being built in steps (ns.RunInSteps), or nil
-local forced -- a rebuild was asked for whatever the log wants (push(true)), not done yet
+local looking -- what the quest log wants, being worked out in steps (lookWanted)
+local wantedNow = {} -- itemID -> the quest's name that asks for it (#416)
 local waiting -- a look at the quest log is due
 local extra = {} -- source -> its items (Items.SetExtra)
 local loads = {} -- source -> how it works out an item's sources later, if it does
@@ -626,34 +627,53 @@ local function keyOf(wanted)
 	return table.concat(list, ",")
 end
 
--- (Re)builds the results when what the quest log wants changes, or always
--- (force). In steps (ns.RunInSteps, #488): with QuestieDB's thousands of
--- items, working out what the log wants and building them took 30-70 ms in
--- one frame. A newer push replaces one still running.
-local function push(force)
+-- What the quest log wants (#416): which items go first and say "For:
+-- <quest>". Nothing is built again: the index scores them with QUEST_WEIGHT
+-- (Index.SetWanted) and the list asks Items.QuestFor. In steps: thousands.
+local function lookWanted()
 	if not (provider and provider:IsEnabled() and data) then
 		return
 	end
-	forced = forced or force
-	ns.StopSteps(job)
-	job = ns.RunInSteps(function()
-		local locale = GetLocale()
+	ns.StopSteps(looking)
+	looking = ns.RunInSteps(function()
 		local wanted = Items.Wanted(data, logQuests(), ns.Recorder.QuestItemsWanted(), extra)
 		local key = keyOf(wanted)
-		if not (forced or key ~= wantedKey) then
-			return
+		if key ~= wantedKey and provider:IsEnabled() then
+			wantedKey, wantedNow = key, wanted
+			ns.Index.WantedChanged("items")
 		end
-		local ids, make = Items.Job(data, locale, wanted, (UnitFactionGroup("player")), extra, loads)
+	end)
+end
+
+-- The quest of the log that asks for an item (its name), or nil
+function Items.QuestFor(entry)
+	return wantedNow[entry.id]
+end
+
+ns.Index.SetWanted("items", function(entry)
+	return wantedNow[entry.id]
+end, Items.QUEST_WEIGHT)
+
+-- (Re)builds the results: only when the items themselves change (the pack,
+-- another source's), never for the quest log (lookWanted). In steps
+-- (ns.RunInSteps, #488). A newer push replaces one still running.
+local function push()
+	if not (provider and provider:IsEnabled() and data) then
+		return
+	end
+	ns.StopSteps(job)
+	job = ns.RunInSteps(function()
+		local ids, make = Items.Job(data, GetLocale(), nil, (UnitFactionGroup("player")), extra, loads)
 		local entries = {}
 		for _, itemID in ipairs(ids) do
 			entries[#entries + 1] = make(itemID)
 			ns.StepPause()
 		end
 		if provider:IsEnabled() then
-			wantedKey, forced = key, nil
 			provider:SetEntries(entries, { frozen = true })
 		end
 	end)
+	lookWanted() -- new items a quest may want
 end
 
 -- What another source knows of items (nil drops it): { [itemID] = { names =
@@ -666,7 +686,7 @@ end
 function Items.SetExtra(source, items, load)
 	extra[source] = items
 	loads[source] = items and load or nil
-	push(true)
+	push()
 end
 
 -- /ms debug items: how many, and the pack's state
@@ -692,13 +712,13 @@ provider = MapScoutAPI:RegisterProvider("items", {
 		data = ns.Packs.Get("items")
 		ns.SpendFrameBudget(debugprofilestop() - started) -- ~11 ms: the build starts in the next frame
 		wantedKey = nil
-		push(true)
+		push()
 		ns.RegisterEvent("QUEST_LOG_UPDATE", "Items", function()
 			if not waiting then
 				waiting = true
 				C_Timer.After(Items.LOG_DELAY, function()
 					waiting = nil
-					push()
+					lookWanted()
 				end)
 			end
 		end)
@@ -706,7 +726,8 @@ provider = MapScoutAPI:RegisterProvider("items", {
 	OnDisable = function()
 		ns.UnregisterEvent("QUEST_LOG_UPDATE", "Items")
 		ns.StopSteps(job)
-		data, wantedKey, job, forced, made = nil, nil, nil, nil, {}
+		ns.StopSteps(looking)
+		data, wantedKey, job, looking, wantedNow, made = nil, nil, nil, nil, {}, {}
 		ns.Packs.Release("items")
 	end,
 })
