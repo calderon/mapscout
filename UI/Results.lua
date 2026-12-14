@@ -129,7 +129,7 @@ local function subtitle(result, header)
 	local entry, parts = result.item.entry, {}
 	-- a quest of the log asks for it: "For: <quest>", worked out now (#416)
 	local quest = ns.Index.Wanted(result.item)
-	local own = type(quest) == "string" and L.ITEMS_FOR_QUEST:format(quest) or entry.subtitle
+	local own = type(quest) == "string" and L.ITEMS_FOR_QUEST:format(quest) or ns.Subtitle(entry)
 		or categoryName(result.item)
 	if own and header then
 		local kept = {}
@@ -488,9 +488,9 @@ function Results.SplitByMap(entry, mapID)
 		if entry.sources then
 			copy.sources, copy.nodesJoined = sources, true
 		end
-		if entry.subtitleZones then -- its subtitle is the zones of its places: only this part's
+		if entry.subtitleZones or entry.describe then -- its subtitle is the zones of its places: only this part's
 			local zones = ns.ZonesText(ns.ZonesOf(lists), Results.MAX_ZONES)
-			local prefix = entry.subtitlePrefix
+			local prefix = ns.SubtitlePrefix(entry)
 			copy.subtitle = prefix and zones and (prefix .. " · " .. zones) or prefix or zones
 		end
 		local first = Results.PointsOf({ [field] = { lists[1] } })[1]

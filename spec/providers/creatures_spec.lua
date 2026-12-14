@@ -115,7 +115,7 @@ describe("Providers/Creatures.lua", function()
 		assert.are.equal(5, #entries())
 		local miner = entry(40)
 		assert.are.equal("Minero kóbold", miner.name)
-		assert.are.equal("Dun Morogh, Forjaz", miner.subtitle)
+		assert.are.equal("Dun Morogh, Forjaz", ns.Subtitle(miner))
 		assert.are.same({
 			{ mapID = 1426, points = { 0.4, 0.4, 0.6, 0.4, 0.6, 0.6, 0.4, 0.6 } },
 			{ mapID = 1455, points = { 0.1, 0.2 } },
@@ -126,13 +126,25 @@ describe("Providers/Creatures.lua", function()
 		assert.are.same({}, ReportedErrors)
 	end)
 
+	it("keeps 16 fields at most per entry, its subtitle worked out when shown (#419)", function()
+		start()
+		local wolf = entry(476) or entries()[1]
+		local fields = 0
+		for _ in pairs(wolf) do
+			fields = fields + 1
+		end
+		assert.is_true(fields <= 16)
+		assert.is_nil(rawget(wolf, "subtitle"))
+		assert.is_string(ns.Subtitle(wolf))
+	end)
+
 	it("puts rares and world bosses in their own categories, saying so in the subtitle", function()
 		start()
 		local narg, boss = entry(79), entry(6109)
 		assert.are.equal("rares", narg.category)
-		assert.are.equal("Raro · Dun Morogh", narg.subtitle)
+		assert.are.equal("Raro · Dun Morogh", ns.Subtitle(narg))
 		assert.are.equal("worldbosses", boss.category)
-		assert.are.equal("Jefe del mundo · Dun Morogh", boss.subtitle)
+		assert.are.equal("Jefe del mundo · Dun Morogh", ns.Subtitle(boss))
 		assert.is_nil(entry(40).category)
 		local function names(text)
 			local list = {}
@@ -152,13 +164,13 @@ describe("Providers/Creatures.lua", function()
 		start()
 		local elite = ns.Creatures.Entry(471, { names = { esES = "Madre Colmillo" }, rank = "elite", levels = { 7, 10 },
 			points = { { 1426, 5000, 5000 } } }, "esES")
-		assert.are.equal("Élite · Nivel 7–10 · Dun Morogh", elite.subtitle)
-		assert.are.equal("Élite · Nivel 7–10", elite.subtitlePrefix) -- kept when the list splits it by zone
+		assert.are.equal("Élite · Nivel 7–10 · Dun Morogh", ns.Subtitle(elite))
+		assert.are.equal("Élite · Nivel 7–10", ns.SubtitlePrefix(elite)) -- kept when the list splits it by zone
 		assert.is_nil(elite.category) -- not a rare
 		assert.are.equal(ns.Creatures.AddTooltip, elite.moreTooltip) -- reaction and kills (#372): the subtitle isn't told twice
 		local wolf = ns.Creatures.Entry(69, { names = { esES = "Lobo" }, levels = { 5, 5 },
 			points = { { 1426, 5000, 5000 } } }, "esES")
-		assert.are.equal("Nivel 5 · Dun Morogh", wolf.subtitle)
+		assert.are.equal("Nivel 5 · Dun Morogh", ns.Subtitle(wolf))
 		assert.are.equal("Nivel 12", ns.Creatures.LevelText({ 12, 12 }))
 	end)
 
@@ -193,7 +205,7 @@ describe("Providers/Creatures.lua", function()
 			many.points[#many.points + 1] = { mapID, 5000, 5000 }
 		end
 		local wolf = ns.Creatures.Entry(9, many, "esES")
-		assert.are.equal("Dun Morogh, Forjaz, Ciudad de Ventormenta … y 1 más", wolf.subtitle)
+		assert.are.equal("Dun Morogh, Forjaz, Ciudad de Ventormenta … y 1 más", ns.Subtitle(wolf))
 		assert.truthy(table.concat(wolf.keywords, " "):find("orgrimmar", 1, true))
 	end)
 

@@ -320,7 +320,15 @@ function Items.PackVendors(data)
 end
 
 -- The names of some maps' zones, once each, in their order
-local function zoneNames(mapIDs)
+local zoneNames -- below
+
+-- An item's subtitle when shown (ns.Subtitle, #419): the zones of its sources
+-- (none for a part of it by zone, which has no zones of its own: #384)
+function Items.Describe(entry)
+	return entry.zones and Items.ZonesText(zoneNames(entry.zones)) or nil, nil
+end
+
+function zoneNames(mapIDs)
 	local names, seen = {}, {}
 	for _, mapID in ipairs(mapIDs) do
 		local place = ns.MapPlace(mapID)
@@ -424,13 +432,16 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known, mo
 	for _, zone in ipairs(zonesOf(looted)) do
 		words[#words + 1] = zone:lower()
 	end
+	-- its subtitle (the zones of its sources) is worked out when shown
+	-- (describe, #419); what a quest of the log wants comes from the index (#416)
 	local entry = {
 		id = itemID,
 		name = name,
-		subtitle = quest and L.ITEMS_FOR_QUEST:format(quest) or Items.ZonesText(zoneNames(maps)),
+		subtitle = quest and L.ITEMS_FOR_QUEST:format(quest) or nil,
+		describe = not quest and Items.Describe or nil,
 		keywords = words,
 		icon = clientItem("GetItemIconByID", itemID) or Items.ICON,
-		weight = quest and Items.QUEST_WEIGHT or Items.WEIGHT,
+		weight = quest and Items.QUEST_WEIGHT or nil,
 		forQuest = quest, -- its subtitle says so, also in each zone (UI/Results.lua)
 		zones = (later and #sources == 0 and more.zones) or maps, -- QuestieDB's own list: shared by many items
 		origin = origin,

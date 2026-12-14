@@ -121,7 +121,7 @@ describe("Providers/Items.lua", function()
 		assert.are.equal(3, #entries())
 		local cloth = entry(2589)
 		assert.are.equal("Paño de lino", cloth.name)
-		assert.are.equal("Dun Morogh, Forjaz", cloth.subtitle)
+		assert.are.equal("Dun Morogh, Forjaz", ns.Subtitle(cloth))
 		assert.is_nil(cloth.areas) -- its places are its sources' (#384)
 		assert.are.same({
 			{ mapID = 1426, points = { 0.4, 0.4, 0.6, 0.4, 0.6, 0.6, 0.4, 0.6 } },
@@ -172,7 +172,7 @@ describe("Providers/Items.lua", function()
 		assert.are.same({ 1426, 0.6441, 0.5658 }, AsPlace({ mapID = source.mapID, points = { source.x, source.y } }).points
 			and { source.mapID, AsPlace({ points = { source.x } }).points[1], AsPlace({ points = { source.y } }).points[1] })
 		assert.are.same(source.areas, ns.PlacesOf(residue))
-		assert.are.equal("Dun Morogh", residue.subtitle)
+		assert.are.equal("Dun Morogh", ns.Subtitle(residue))
 	end)
 
 	it("gives no place to a container the pack doesn't know, and stops at a loop", function()
@@ -228,7 +228,7 @@ describe("Providers/Items.lua", function()
 			assert.are.equal(ns.Items.SOURCE_ICONS.vendor, coin.icon)
 			assert.are.same({ ns.L.ITEMS_SOURCE_VENDOR, "5 por 20" .. SILVER .. " · existencias limitadas" },
 				{ thread.sources[2].name, thread.sources[2].subtitle })
-			assert.are.equal("Forjaz, Dun Morogh", thread.subtitle)
+			assert.are.equal("Forjaz, Dun Morogh", ns.Subtitle(thread))
 			local badge = ns.Items.Entry(DATA, 29434, DATA.items[29434], "esES", nil, "Alliance")
 			assert.are.equal("se paga con fichas o marcas", badge.sources[1].subtitle)
 			-- sold by one vendor only: still its coin, never the pin (the vendor's own line has it)
@@ -313,7 +313,7 @@ describe("Providers/Items.lua", function()
 			ns.Items.SetExtra("test", {
 				[8343] = { names = { esES = "Hilo grueso" }, sources = { vendor(8343, 66, "Tharynn", 1426) } },
 			})
-			assert.are.equal("Dun Morogh", entry(8343).subtitle) -- named, but not a search word
+			assert.are.equal("Dun Morogh", ns.Subtitle(entry(8343))) -- named, but not a search word
 			for _, found in ipairs(search("@objeto dun morogh")) do
 				assert.are_not.equal(8343, found.id)
 			end
@@ -348,7 +348,7 @@ describe("Providers/Items.lua", function()
 			})
 			local thread = entry(8343)
 			assert.are.equal("Hilo grueso", thread.name)
-			assert.are.equal("Dun Morogh", thread.subtitle)
+			assert.are.equal("Dun Morogh", ns.Subtitle(thread))
 			assert.are.same({ 1426, 0.5, 0.25 }, { thread.mapID, thread.x, thread.y }) -- one vendor: its point
 			assert.are.equal(1, #ns.PlacesOf(thread)) -- drawn with its coin
 			assert.are.equal(8343, search("heavy thread")[1].id)
@@ -398,6 +398,17 @@ describe("Providers/Items.lua", function()
 		end)
 	end)
 
+	it("gives no zones subtitle to a part of an item by zone, which has no zones (#419)", function()
+		start()
+		local part = {}
+		for key, value in pairs(entry(2589)) do
+			part[key] = value
+		end
+		part.zones = nil -- as Results.ItemByZone makes it
+		assert.is_nil(ns.Subtitle(part))
+		assert.are.equal("Dun Morogh, Forjaz", ns.Subtitle(entry(2589)))
+	end)
+
 	it("is found by its name in any language and its zones, and with @ words", function()
 		start()
 		assert.are.equal(2589, search("linen cloth")[1].id)
@@ -434,7 +445,7 @@ describe("Providers/Items.lua", function()
 			assert.are.equal(ns.Items.QUEST_WEIGHT, weight(247883))
 			assert.are.equal("La efigie", ns.Items.QuestFor(entry(247883)))
 			assert.are.equal(ns.Items.WEIGHT, weight(2589))
-			assert.are.equal("Dun Morogh, Forjaz", entry(2589).subtitle) -- its own, kept
+			assert.are.equal("Dun Morogh, Forjaz", ns.Subtitle(entry(2589))) -- its own, kept
 			assert.are.equal(built, entries())
 		end)
 

@@ -420,7 +420,8 @@ function ns.ExpandByNPC(entries, lists, near, same)
 				end
 				copy.id = tostring(entry.id) .. ":" .. name
 				copy.name = name
-				copy.subtitle = entry.subtitle and (entry.name .. " · " .. entry.subtitle) or entry.name
+				local own = ns.Subtitle(entry)
+				copy.subtitle = own and (entry.name .. " · " .. own) or entry.name
 				copy.byService = nil
 				local keywords = {}
 				for i, word in ipairs(entry.keywords or {}) do
@@ -575,6 +576,34 @@ function ns.Yards(mapA, xa, ya, mapB, xb, yb)
 	local dx = (a[1] + xa * a[3] + ya * a[5]) - (b[1] + xb * b[3] + yb * b[5])
 	local dy = (a[2] + xa * a[4] + ya * a[6]) - (b[2] + xb * b[4] + yb * b[6])
 	return math.sqrt(dx * dx + dy * dy)
+end
+
+-- Subtitles (#419) ----------------------------------------------------------------
+-- A result's subtitle: its own (entry.subtitle), or, for providers with
+-- thousands of entries, worked out when a row or tooltip shows it:
+-- entry.describe(entry) returns the subtitle and the part before its zones
+-- (its prefix: "Rare elite · Level 7–10"). Nothing kept per entry.
+function ns.Subtitle(entry)
+	if entry.subtitle ~= nil then
+		return entry.subtitle
+	end
+	local describe = entry.describe
+	if describe then
+		return (describe(entry))
+	end
+	return nil
+end
+
+function ns.SubtitlePrefix(entry)
+	if entry.subtitlePrefix ~= nil then
+		return entry.subtitlePrefix
+	end
+	local describe = entry.describe
+	if describe then
+		local _, prefix = describe(entry)
+		return prefix
+	end
+	return nil
 end
 
 -- Areas (#418) -------------------------------------------------------------------
