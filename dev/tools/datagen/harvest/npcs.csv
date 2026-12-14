@@ -91,7 +91,7 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 1743,esES,Guardia de la Muerte Lawrence,Horde,Nivel 22,,,1420,0.5847,0.5143,132053:Un instructor de profesión | 132053:Un instructor de clase | 132053:El maestro de establos | 132053:La posada | 132053:El guardián de murciélagos | 132053:El banco,1796978761,1420:0.5847:0.5143:8518B08432
 1744,esES,Guardia de la Muerte Mort,Horde,Nivel 24,,,1420,0.6137,0.5305,132053:Un instructor de profesión | 132053:Un instructor de clase | 132053:El maestro de establos | 132053:La posada | 132053:El guardián de murciélagos | 132053:El banco,1796945126,1420:0.6137:0.5305:BBB0B084C4
 1746,esES,Guardia de la Muerte Cyrus,Horde,Nivel 21,,,1420,0.6072,0.5201,132053:Un instructor de profesión | 132053:Un instructor de clase | 132053:El maestro de establos | 132053:La posada | 132053:El guardián de murciélagos | 132053:El banco,1796945159,1420:0.6072:0.5201:36C3B96B20
-1937,esES,Boticario Renferrel,Horde,Sociedad Real de Boticarios,,,1421,0.4291,0.4084,,1797086807,1421:0.4287:0.4087:A16D41B7A4 1421:0.4291:0.4084:A5AF4BB4A1
+1937,esES,Boticario Renferrel,Horde,Sociedad Real de Boticarios,,,1421,0.4288,0.4081,,1797203517,1421:0.4287:0.4087:A16D41B7A4 1421:0.4291:0.4084:A5AF4BB4A1 1421:0.4287:0.4081:61A568D48A 1421:0.4288:0.4081:EF9A129E34
 1976,esES,Patrulla urbana de Ventormenta,Alliance,Nivel 55,,,1453,0.5479,0.5673,,1795775059,
 2046,esES,Andrew Krighton,Alliance,Fabricante de armaduras y escudos,repair vendor,,1429,0.4167,0.6581,,1796640555,1429:0.417:0.6573:C280C09BF2 1429:0.4167:0.6581:8A763B3F3A
 2116,esES,Herrero Rand,Horde,Aprendiz armero,repair vendor,,1420,0.3238,0.6635,,1796913814,1420:0.3236:0.6631:DD67D48102 1420:0.3238:0.6635:00FB827F5E
@@ -102,12 +102,12 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 2126,esES,Maximillion,Horde,Instructor de brujos,,,1420,0.3098,0.6632,,1796865917,1420:0.3098:0.6632:C7202E19A1
 2129,esES,Clérigo oscuro Beryl,Horde,Instructor de sacerdotes,trainer,,1420,0.6162,0.5219,132058:Deseo continuar mi formación como sacerdote.,1796989843,1420:0.6165:0.522:6F2049749F 1420:0.6166:0.522:0AB81F4230
 2132,esES,Carolai Anise,Horde,Oficial alquimista,trainer,,1420,0.5946,0.5229,132058:Instrúyeme.,1797031873,1420:0.5946:0.5226:FC78FCF1AC 1420:0.5946:0.5229:1E487D99F7
-2134,esES,Sra. Invernis,Horde,Suministros generales,vendor,,1420,0.6116,0.5271,,1797034781,1420:0.6113:0.526:A57E8BEE47 1420:0.6117:0.527:0FFC838EF1 1420:0.6108:0.5259:AE45B231D1 1420:0.6108:0.5258:F5DC176CA1 1420:0.6116:0.5271:922C520455
+2134,esES,Sra. Invernis,Horde,Suministros generales,vendor,,1420,0.611,0.526,,1797205943,1420:0.6113:0.526:A57E8BEE47 1420:0.6117:0.527:0FFC838EF1 1420:0.6108:0.5259:AE45B231D1 1420:0.6108:0.5258:F5DC176CA1 1420:0.6116:0.5271:922C520455 1420:0.611:0.526:2B727F973A
 2135,esES,Abe Winters,Horde,Aprendiz armero,repair vendor,,1420,0.6026,0.5313,,1796943285,1420:0.6026:0.5313:D6B1906A0A
 2136,esES,Oliver Dwor,Horde,Aprendiz forjador de armas,repair vendor,,1420,0.6015,0.533,,1796943288,1420:0.6015:0.533:65AA576386
 2137,esES,Eliza Callen,Horde,Mercader de armaduras de cuero,repair vendor,,1420,0.6033,0.5278,,1796943295,1420:0.6033:0.5278:6BBE7B965A
 2140,esES,Edwin Harly,Horde,Suministros generales,vendor,,1421,0.4404,0.3992,,1797086903,1421:0.4404:0.3992:6EEBD96BA0
-2226,esES,Karos Razok,Horde,Cuidador de murciélagos,flight,,1421,0.4557,0.4256,132057:¡Necesito un transporte!,1797087760,1421:0.456:0.4248:9E884DBFA8 1421:0.4557:0.4253:0D446CEF8F 1421:0.4556:0.4254:AAEF018981
+2226,esES,Karos Razok,Horde,Cuidador de murciélagos,flight,,1421,0.4561,0.425,132057:¡Necesito un transporte!,1797203860,1421:0.456:0.4248:9E884DBFA8 1421:0.4557:0.4253:0D446CEF8F 1421:0.4556:0.4254:AAEF018981 1421:0.4561:0.425:485D495421
 2326,esES,Thamner Pol,Alliance,Médico,,,1426,0.4719,0.5256,132058:Instrúyeme.,1795823300,1426:0.472:0.5254:62F20A1645
 2409,esES,Felicia Maline,Alliance,Maestro de grifos,flight,,1431,0.7746,0.4429,132057:Muéstrame adónde puedo ir volando.,1796659886,1431:0.7746:0.4429:940E0D3335
 2425,esES,Varimathras,Horde,Nivel ?? (Jefe),,,1458,0.5607,0.9184,,1797038538,1458:0.5607:0.9184:168F2BDEBB
@@ -117,44 +117,89 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 2460,esES,Barnum Mantopétreo,Alliance,Banquero,bank,,1455,0.3461,0.5905,,1796149898,1455:0.3461:0.5905:BE65545C17
 2461,esES,Bailey Mantopétreo,Alliance,Banquero,bank,,1455,0.3566,0.607,,1796853650,1455:0.3551:0.605:C57AED21BB 1455:0.3538:0.606:23E852E2D0 1455:0.3566:0.607:DADBFB632F
 2485,esES,Larimaine Purdue,Alliance,Instructor de portal,trainer,,1453,0.5026,0.8604,"132058:Por favor, enséñame.",1796856415,1453:0.503:0.8599:A52FE476E6
-2492,esES,Lexington Tanafín,Horde,Instructor de portal,,,1458,0.84,0.1573,,1796995827,1458:0.84:0.1573:46D0638B94
+2492,esES,Lexington Tanafín,Horde,Instructor de portal,,,1458,0.8436,0.1598,,1797204299,1458:0.84:0.1573:46D0638B94 1458:0.8436:0.1598:C28ED10747
 2504,esES,Donyal Tovald,Alliance,Bibliotecario,,,1453,0.7523,0.3011,,1796573975,1453:0.7511:0.3022:FEFAD210A6
 2784,esES,Rey Magni Barbabronce,Alliance,,,,1455,0.3941,0.5575,,1795717553,
 2786,esES,Gerrig Agarrahueso,Alliance,Nivel 30,,,1455,0.5057,0.0595,,1796149718,1455:0.5057:0.0595:5F90BF294C
+2855,esES,Snang,Horde,Oficial de sastrería,trainer,,1454,0.629,0.4938,132058:Instrúyeme.,1797207817,1454:0.629:0.4938:0A42C5F5CD
 2878,esES,Peria Lamenur,Alliance,Instructor de mascotas,,,1426,0.4661,0.5409,,1795811667,1426:0.4661:0.5409:D5DD2251FC
 2879,esES,Karrina Mekenda,Alliance,Instructor de mascotas,,,1453,0.6736,0.3691,,1795774864,
+2934,esES,Vigilante Bel'dugur,Horde,Nivel 42,,,1458,0.5373,0.5409,,1797205096,1458:0.5373:0.5409:E31319A41B
 3085,esES,Gloria Femmel,Alliance,Suministros de cocina,vendor,,1433,0.2158,0.4341,,1796583750,1433:0.2158:0.4341:02FB9E6E68
 3087,esES,Ramacho de cristal,Alliance,Instructor de cocina,trainer,,1433,0.1775,0.4358,132058:Instrúyeme.,1796758068,1433:0.1775:0.4358:256866BAFC
 3089,esES,Sherman Femmel,Alliance,Carnicero,vendor,,1433,0.2167,0.4333,,1796583748,1433:0.2167:0.4333:387DC55A0B
 3091,esES,Franklin Hamar,Alliance,Suministros de sastrería,vendor,,1433,0.2201,0.4539,,1796583788,1433:0.2201:0.4539:4BBC788DBE
 3137,esES,Matt Johnson,Alliance,Instructor de minería,trainer,,1431,0.7405,0.4962,,1796659758,1431:0.7405:0.4962:2FBB459549
+3150,esES,Hin Denburg,Horde,Maestro de zepelines,,,1420,0.6172,0.5913,,1797205757,1420:0.6172:0.5913:83D0D0201E
+3163,esES,Uhgar,Horde,Forjador de armas,repair vendor,,1411,0.5204,0.4052,,1797241524,1411:0.5204:0.4052:A0EE2338C2
+3164,esES,Jark,Horde,Víveres,vendor,,1411,0.5433,0.4218,,1797241649,1411:0.5433:0.4218:21E647794B
+3165,esES,Ghrawt,Horde,Fabricante de arcos,repair vendor,,1411,0.5294,0.4106,,1797241560,1411:0.5294:0.4106:57244A33C0
+3166,esES,Cutac,Horde,Mercader de armaduras de tela y cuero,repair vendor,,1411,0.5307,0.4093,,1797241564,1411:0.5307:0.4093:1353F48029
+3167,esES,Wuark,Horde,Fabricante de armaduras y escudos,repair vendor,,1411,0.5192,0.4117,,1797241904,1411:0.5194:0.4116:C98C52D38B
+3171,esES,Thotar,Horde,Instructor de caza,,,1411,0.5188,0.4347,,1797241586,1411:0.5188:0.4347:FA9B66C55C
+3174,esES,Dwukk,Horde,Oficial herrero,trainer,,1411,0.5204,0.4067,132058:Instrúyeme.,1797241531,1411:0.5204:0.4067:9C34F52F92
+3175,esES,Krunn,Horde,Minero,trainer,,1411,0.5186,0.4091,,1797241548,1411:0.5186:0.4091:02F902A610
 3178,esES,Stuart Fleming,Alliance,Pescador,vendor,,1437,0.0804,0.5831,,1796340109,1437:0.0804:0.5831:3B964C4C59
 3179,esES,Harold Riggs,Alliance,Instructor de pesca,trainer,,1437,0.081,0.5856,132058:Instrúyeme.,1796340115,1437:0.081:0.5856:227F72AB65
+3191,esES,Cocinero Torka,Horde,Nivel 6,,,1411,0.5115,0.4248,132058:Instrúyeme.,1797241732,1411:0.5115:0.4248:766C8FB540
+3216,esES,Neeru Hojafuego,Horde,Nivel 37,,,1454,0.4965,0.5061,,1797210898,1454:0.496:0.5036:F9406B039C 1454:0.4965:0.5061:F9406B039C
 3291,esES,Greishan Calefacero,Alliance,Viajante,vendor,,1432,0.2662,0.2228,,1796336727,1432:0.3445:0.4718:A83B085D70 1432:0.2662:0.2228:40C999CAB9
+3296,esES,Bruto de Orgrimmar,Horde,Nivel 55,,,1454,0.5095,0.7493,132053:Un instructor de profesión | 132053:Un instructor de clase | 132053:El maestro de batalla | 132053:La Sala de los Oficiales | 132053:El maestro de establos | 132053:El maestro de armas | 132053:La maestra de zepelines | 132053:La casa de subastas | 132053:El buzón | 132053:La posada | 132053:El maestro de la hermandad | 132053:El maestro de jinetes del viento | 132053:El banco | 132053:El transfigurador | 132053:Peluquería,1797207407,1411:0.5046:0.1338:C369178CB4 1454:0.5095:0.7493:3799C01341
+3309,esES,Karus,Horde,Banquero,bank,,1454,0.4969,0.6934,132050:Desearía revisar mi caja fuerte.,1797207428,1454:0.4969:0.6934:83DDB2EFB5
+3310,esES,Doras,Horde,Maestro de jinete del viento,flight,,1454,0.4534,0.6401,132057:¡Necesito un transporte!,1797207576,1454:0.4534:0.6401:058BB65901
+3312,esES,Olvia,Horde,Vendedor de carne,vendor,,1454,0.4477,0.6973,,1797211577,1454:0.4477:0.6973:484334958A
+3315,esES,Tor'phan,Horde,Mercader de armaduras de tela y cuero,repair vendor,,1454,0.6268,0.5045,,1797207796,1454:0.6268:0.5045:95F544DE85
+3317,esES,Ollanus,Horde,Mercader de armaduras ligeras,repair vendor,,1454,0.5639,0.7379,,1797207365,1454:0.5639:0.7379:318A030139
+3318,esES,Koma,Horde,Banquero,,,1454,0.501,0.6885,132050:Desearía revisar mi caja fuerte.,1797207434,1454:0.501:0.6885:A19EE73BCA
+3319,esES,Sana,Horde,Mercader de armaduras,repair vendor,,1454,0.5594,0.7309,,1797207379,1454:0.5594:0.7309:371A1AF220
+3320,esES,Soran,Horde,Banquero,,,1454,0.4917,0.6967,132050:Desearía revisar mi caja fuerte.,1797207438,1454:0.4917:0.6967:E9F2C4DA45
+3321,esES,Morgum,Horde,Mercader de armaduras de cuero,repair vendor,,1454,0.562,0.733,,1797207382,1454:0.562:0.733:47E6B66985
+3323,esES,Horthus,Horde,Vendedor de componentes,vendor,,1454,0.4546,0.5676,,1797207666,1454:0.4546:0.5676:222919E086
+3329,esES,Kor'jus,Horde,Vendedor de champiñones,vendor,,1454,0.4907,0.5388,,1797208693,1454:0.4907:0.5388:668699241D
+3330,esES,Muragus,Horde,Mercader de bastones,repair vendor,,1454,0.4452,0.484,,1797208581,1454:0.4452:0.484:8B4AD214C6
+3347,esES,Yelmak,Horde,Experto alquimista,,,1454,0.5676,0.3333,,1797209089,1454:0.5676:0.3333:72562CCD8C
+3348,esES,Kor'geld,Horde,Suministros de alquimia,vendor,,1454,0.5616,0.3437,132060:¿Qué tienes a la venta?,1797208981,1454:0.5621:0.344:D94C78D874
+3357,esES,Makaru,Horde,Instructor de minería,trainer,,1454,0.7317,0.2621,,1797208904,1454:0.7317:0.2621:A6599C464D
+3358,esES,Gorina,Horde,Proveedor de minería,vendor,,1454,0.7324,0.2677,,1797208902,1454:0.7324:0.2677:95EC6C22C7
+3364,esES,Borya,Horde,Suministros de sastrería,vendor,,1454,0.6318,0.5131,,1797207807,1454:0.6318:0.5131:60D1C98787
+3367,esES,Felika,Horde,Mercader de víveres,vendor,,1454,0.5847,0.3855,,1797208779,1454:0.541:0.5687:4C840AEC4A 1454:0.5847:0.3855:4C840AEC4A
+3368,esES,Borstan,Horde,Vendedor de carne,vendor,,1454,0.5737,0.5331,132060:Me gustaría comprarte algo.,1797207884,1454:0.5737:0.5331:7B78B208C6
+3369,esES,Gotri,Horde,Vendedor de bolsas,vendor,,1454,0.5884,0.5286,,1797207760,1454:0.5884:0.5286:0AEE975907
+3399,esES,Zamja,Horde,Instructor de cocina,trainer,,1454,0.5744,0.5364,"132058:Necesito instrucción, Zamja.",1797207888,1454:0.5744:0.5364:095C9A6BF1
+3400,esES,Xen'to,Horde,Proveedor de artículos de cocina,vendor,,1454,0.5752,0.531,,1797207895,1454:0.5752:0.531:2926E38584
+3404,esES,Jandi,Horde,Instructor de botánica,trainer,,1454,0.5551,0.3965,,1797207942,1454:0.5551:0.3965:E573249DDC
+3405,esES,Zeal'aya,Horde,Proveedor de botánica,vendor,,1454,0.55,0.3979,,1797207938,1454:0.55:0.3979:B7381CA733
+3480,esES,Moorane Granogar,Horde,Panadero,vendor,,1413,0.5236,0.3054,,1797242653,1413:0.5236:0.3054:45912E0F2D
 3522,esES,Constanza Brisboise,Horde,Aprendiz sastre,repair vendor,,1420,0.5257,0.5574,,1797013482,1420:0.5259:0.557:87A4198D29 1420:0.5257:0.5566:BCA1E36BBB 1420:0.5257:0.5574:3CC3CF04E8
 3523,esES,Bowen Brisboise,Horde,Oficial de sastrería,trainer,,1420,0.5259,0.556,132058:Instrúyeme.,1797013438,1420:0.5257:0.5558:96F5805A6D 1420:0.5259:0.5555:FB493BCC59 1420:0.5259:0.556:BDB4584255
-3547,esES,Hamlin Atkins,Horde,Cultivador de champiñones,vendor,,1420,0.5849,0.5154,,1796989494,1420:0.6052:0.5234:B6CF505356 1420:0.5935:0.4883:4E971DF735 1420:0.5849:0.5154:4E971DF735
+3547,esES,Hamlin Atkins,Horde,Cultivador de champiñones,vendor,,1420,0.6113,0.5298,,1797206125,1420:0.6052:0.5234:B6CF505356 1420:0.5935:0.4883:4E971DF735 1420:0.5849:0.5154:4E971DF735 1420:0.6113:0.5298:6C4A908590
 3548,esES,Selina Weston,Horde,Suministros de alquimia y botánica,vendor,,1420,0.6176,0.5012,,1796945252,1420:0.6176:0.5012:8774DFD6C3
 3549,esES,Shelene Rhobart,Horde,Oficial peletero,,,1420,0.654,0.6017,132058:Instrúyeme.,1796989774,1420:0.6544:0.6002:90C9D9C7FE 1420:0.654:0.6011:A01F155465 1420:0.654:0.6017:AFA544BAAB
-3550,esES,Martine Tramblay,Horde,Suministros de pesca,vendor,,1420,0.659,0.5968,,1797034255,1420:0.6579:0.5972:29A9460497 1420:0.6589:0.5958:FEA15E642B 1420:0.659:0.5968:FD4681557B
-3551,esES,Patrice Dwyer,Horde,Suministros para venenos,vendor,,1421,0.4296,0.4182,,1797037543,1421:0.4296:0.4182:F5AD0CDA75
+3550,esES,Martine Tramblay,Horde,Suministros de pesca,vendor,,1420,0.6594,0.5976,,1797205862,1420:0.6579:0.5972:29A9460497 1420:0.6589:0.5958:FEA15E642B 1420:0.659:0.5968:FD4681557B 1420:0.6594:0.5976:625FD44D35
+3551,esES,Patrice Dwyer,Horde,Suministros para venenos,vendor,,1421,0.4297,0.4179,,1797183520,1421:0.4296:0.4182:F5AD0CDA75 1421:0.4297:0.4179:C6167E9895
 3555,esES,Johan Focht,Horde,Minero,trainer,,1421,0.4339,0.4045,,1797037602,1421:0.4339:0.4045:54986F5128
-3556,esES,Andrew Hilbert,Horde,Objetos comerciables,vendor,,1421,0.4318,0.4073,,1797037567,1421:0.4318:0.4073:A1FBEB68EA
+3556,esES,Andrew Hilbert,Horde,Objetos comerciables,vendor,,1421,0.4322,0.4075,,1797177897,1421:0.4318:0.4073:A1FBEB68EA 1421:0.4322:0.4075:6715A0CDF9
+3706,esES,Tai'jin,Horde,Instructor de sacerdotes,trainer,,1411,0.5424,0.4287,132058:Deseo continuar mi formación como sacerdote.,1797241657,1411:0.5424:0.4287:DD6B6AC761
+3881,esES,Grimtak,Horde,Carnicero,vendor,,1411,0.5118,0.4266,,1797241933,1411:0.5118:0.4266:6B8A196126
+3934,esES,Tabernero Boorand Ventollano,Horde,Tabernero,vendor,,1413,0.5199,0.2994,132053:Háblame sobre las mazmorras que puedo explorar. | 132060:Deja que eche un vistazo a tus mercancías. | 132052:Fija tu hogar en esta taberna.,1797242686,1413:0.5199:0.2994:0C9B19F817
 3937,esES,Kira Cántico,Alliance,Panadero itinerante,vendor,,1429,0.4325,0.6768,,1796574860,1429:0.4325:0.6768:0EE7CFE927
+4047,esES,Zor Soliárbol,Horde,Anciano clarividente,,,1454,0.3869,0.3846,,1797211390,1454:0.3896:0.3797:2A0EF9FCEB 1454:0.3869:0.3846:2A0EF9FCEB
 4259,esES,Thurgrum Forjahonda,Alliance,Suministros de herrería,repair vendor,,1455,0.5148,0.4321,,1795774336,
 4305,esES,Kriggon Talsone,Alliance,Pescador,vendor,,1436,0.362,0.9014,,1796754369,1436:0.362:0.9014:C4944B305E
 4549,esES,William Montague,Horde,Banquero,bank,,1458,0.6603,0.4536,,1797031099,1458:0.6603:0.4536:051BBEE63D
+4550,esES,Ofelia Montague,Horde,Banquero,bank,,1458,0.6524,0.4395,,1797206381,1458:0.6523:0.4411:962FE6EC10
 4551,esES,Michael Garrett,Horde,Cuidador de murciélagos,flight,,1458,0.6336,0.4858,132057:¡Necesito un transporte!,1797039223,1458:0.6285:0.4857:FBD692933C 1458:0.6336:0.4858:0E54EBDA17
-4552,esES,Eunice Burch,Horde,Instructor de cocina,trainer,,1458,0.623,0.4466,132058:Instrúyeme.,1797031134,1458:0.6232:0.4468:09C890BC5D 1458:0.623:0.4466:D87C81C88F
+4552,esES,Eunice Burch,Horde,Instructor de cocina,trainer,,1458,0.6218,0.4472,132058:Instrúyeme.,1797206365,1458:0.6232:0.4468:09C890BC5D 1458:0.623:0.4466:D87C81C88F 1458:0.6218:0.4472:E255C373A9
 4553,esES,Ronald Burch,Horde,Proveedor de artículos de cocina,vendor,,1458,0.6248,0.4349,,1796995655,1458:0.6248:0.4349:055E645D01
-4555,esES,Eleanor Rusk,Horde,Vendedor de víveres,vendor,,1458,0.6904,0.4844,,1797015861,1458:0.6901:0.4849:1B4CE29B8A 1458:0.6904:0.4844:6DEDD8064C
+4554,esES,Tawny Grisette,Horde,Vendedor de champiñones,vendor,,1458,0.6856,0.4848,,1797205451,1458:0.6856:0.4848:6664CA7464
+4555,esES,Eleanor Rusk,Horde,Vendedor de víveres,vendor,,1458,0.6917,0.4891,,1797205462,1458:0.6901:0.4849:1B4CE29B8A 1458:0.6904:0.4844:6DEDD8064C 1458:0.6917:0.4891:B631BD50B3
 4556,esES,Gordon Wendham,Horde,Mercader de armas,repair vendor,,1458,0.6165,0.4169,132060:Deja que eche un vistazo a tus mercancías.,1797038308,1458:0.6184:0.4163:032C753BBA 1458:0.6152:0.4133:032C753BBA 1458:0.6165:0.4169:8E50E7B724
 4557,esES,Louis Warren,Horde,Mercader de armas,repair vendor,,1458,0.6152,0.4133,,1796995530,1458:0.6152:0.4133:28163ABB26
 4558,esES,Lauren Newcomb,Horde,Mercader de armaduras ligeras,repair vendor,,1458,0.6399,0.3832,,1797031410,1458:0.6397:0.3788:6CC66F4871 1458:0.6399:0.3832:805CCEDB89
 4559,esES,Timoteo Meldon,Horde,Mercader de armaduras pesadas,repair vendor,,1458,0.6265,0.3979,,1797031442,1458:0.6258:0.3916:D0D1356227 1458:0.6265:0.3979:DD628A8CD3
 4560,esES,Walter Ellingson,Horde,Mercader de armaduras pesadas,repair vendor,,1458,0.6259,0.3896,,1797031438,1458:0.6258:0.3916:F9EA9F6F05 1458:0.6259:0.3896:36F54B4B5E
 4561,esES,Daniel Bartlett,Horde,Proveedor de mercancías,vendor,,1458,0.6418,0.3794,,1797031431,1458:0.6418:0.3785:B7B398971C 1458:0.6418:0.3794:C5191E7DF1
-4562,esES,Thomas Mordan,Horde,Vendedor de componentes,vendor,,1458,0.6938,0.3903,,1796995588,1458:0.6952:0.3919:350E91B683
+4562,esES,Thomas Mordan,Horde,Vendedor de componentes,vendor,,1458,0.6942,0.3974,,1797205481,1458:0.6952:0.3919:350E91B683 1458:0.6942:0.3974:13B577770C
 4570,esES,Sydney Upton,Horde,Mercader de bastones,repair vendor,,1458,0.6995,0.2727,,1797002846,1458:0.6995:0.2727:D121AB1FE1
 4571,esES,Morley Bates,Horde,Vendedor de hongos,vendor,,1458,0.8018,0.2669,,1796995896,1458:0.8018:0.2669:DBFE6FDF6D
 4573,esES,Armand Cromaljibe,Horde,Instructor de pesca,trainer,,1458,0.8089,0.3107,132058:Instrúyeme.,1796995776,1458:0.8089:0.3107:7B28C37263
@@ -164,13 +209,14 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 4580,esES,Lucille Castleton,Horde,Vendedor de túnicas,repair vendor,,1458,0.7102,0.2952,,1796995944,1458:0.7102:0.2952:31C30F68D7
 4581,esES,Salazar Bloch,Horde,Vendedor de libros,vendor,,1458,0.7727,0.3852,,1797000817,1458:0.7727:0.3852:BBC4E83703
 4606,esES,Aelthalyste,Horde,Instructor de sacerdotes,trainer,,1458,0.4919,0.1826,132053:Quiero olvidar mis talentos de legado o de clase. | 132058:Deseo continuar mi formación como sacerdote.,1796996454,1458:0.4919:0.1826:BA12E36F78
-4607,esES,Padre Lankester,Horde,Instructor de sacerdotes,trainer,,1458,0.496,0.155,132053:Quiero olvidar mis talentos de legado o de clase. | 132058:Deseo continuar mi formación como sacerdote.,1797015989,1458:0.4953:0.1559:0AD184F34B 1458:0.496:0.155:8DD6CAE4FE
+4607,esES,Padre Lankester,Horde,Instructor de sacerdotes,trainer,,1458,0.4946,0.1561,132053:Quiero olvidar mis talentos de legado o de clase. | 132058:Deseo continuar mi formación como sacerdote.,1797204668,1458:0.4953:0.1559:0AD184F34B 1458:0.496:0.155:8DD6CAE4FE 1458:0.4946:0.1561:B718C315C6
 4615,esES,Katrina Estrellaliada,Horde,Proveedor de botánica,vendor,,1458,0.548,0.4954,,1797038843,1458:0.548:0.4954:A53F2FFEC2
 4616,esES,Lavinia Crowe,Horde,Experto encantador,,,1458,0.621,0.6123,,1797035338,1458:0.621:0.6123:5162CF934A
 4617,esES,Thaddeus Webb,Horde,Objetos de encantamiento,vendor,,1458,0.6205,0.6041,,1797035334,1458:0.6205:0.6041:86611A71FE
 4732,esES,Randal Predatio,Alliance,Instructor de equitación,,,1429,0.8426,0.6493,,1796640047,1429:0.8426:0.6493:1FE7CF9942
 4773,esES,Velma Warnam,Horde,Instructor de equitación no-muerto,trainer,,1420,0.6001,0.5248,132058:Quiero aprender a montar un corcel.,1796944081,1420:0.6001:0.5248:419D3A3909
 4775,esES,Felicia Doan,Horde,Vendedor de víveres,vendor,,1458,0.6419,0.5028,,1796995553,1458:0.6419:0.5028:8096379C07
+4949,esES,Thrall,Horde,Jefe de Guerra,,,1454,0.3183,0.379,,1797210992,1454:0.3185:0.3787:B22CC8B16E
 5049,esES,Lyesa Frenteacerada,Alliance,,vendor,,1455,0.3576,0.854,,1795772904,
 5099,esES,Soleil Mantopétreo,Alliance,,bank,,1455,0.3619,0.6221,,1795733181,
 5109,esES,Myra Tyrngaarde,Alliance,Vendedor de pan,vendor,,1455,0.2599,0.6141,,1796853958,1455:0.2995:0.6799:0CEF75F894 1455:0.2599:0.6141:68567EA730
@@ -189,13 +235,17 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 5512,esES,Kaita Forjahonda,Alliance,Suministros de herrería,repair vendor,,1453,0.6326,0.3747,132060:Quiero ver tus mercancías.,1795774837,
 5567,esES,Sellandus,Alliance,Experto sastre,trainer,,1453,0.5236,0.8339,132058:Instrúyeme.,1796086234,1453:0.5236:0.8339:DFE06E1ED0
 5595,esES,Guardia de Forjaz,Alliance,Nivel 55,,,1455,0.5761,0.3523,,1795774478,
+5611,esES,Posadero Morag,Horde,Nivel 13,vendor,,1454,0.5442,0.6791,,1797207613,1454:0.5442:0.6791:878D08FE8A
 5688,esES,Tabernero Renee,Horde,Tabernero,innkeeper vendor,,1420,0.6173,0.5212,132053:¿Qué puedo hacer en una posada? | 132060:Deja que eche un vistazo a tus mercancías. | 132052:Fija tu hogar en esta taberna.,1796943449,1420:0.6173:0.5212:487E61D375
 5690,esES,Clyde Kellen,Horde,Pescador,trainer,,1420,0.6711,0.5099,132058:Instrúyeme.,1796978328,1420:0.6717:0.511:8E66FFFFC1 1420:0.6711:0.5099:5B1BF47D4A
 5695,esES,Vance Bajopenumbra,Horde,Oficial encantador,trainer vendor,,1420,0.6173,0.516,132058:Instrúyeme. | 132060:Me gustaría comprarte algo.,1796950514,1420:0.6173:0.5161:F10B5C1E0D
 5698,esES,Joanna Salablanca,Horde,Nivel 40,vendor,,1458,0.5317,0.3475,,1797030990,1458:0.5338:0.3456:1EA93514C7 1458:0.5317:0.3475:1EA93514C7
 5754,esES,Zane Bradford,Horde,Vendedor de varitas,repair vendor,,1458,0.6995,0.2727,,1797002848,1458:0.6995:0.2727:0909F91C2C
 5759,esES,Enfermera Neela,Horde,Instructor de primeros auxilios,trainer,,1420,0.6178,0.5278,132058:Instrúyeme.,1796989561,1420:0.6176:0.5275:1B3BBD7403 1420:0.6178:0.5278:2AD427748D
+5816,esES,Katis,Horde,Mercader de varitas,repair vendor,,1454,0.4432,0.485,,1797208583,1454:0.4432:0.485:C7392B5F5B
 5821,esES,Sheldon Von Croy,Horde,Mercader de armaduras de tela,repair vendor,,1458,0.7028,0.2921,,1796995934,1458:0.7028:0.2921:6FEBF560D7
+5871,esES,Larhka,Horde,Mercader de bebidas,vendor,,1413,0.5195,0.2972,,1797242689,1413:0.5195:0.2972:70890EA3B4
+5943,esES,Rawrk,Horde,Instructor de primeros auxilios,trainer,,1411,0.5414,0.4198,132058:Instrúyeme.,1797241640,1411:0.5414:0.4198:A6672A49BD
 6289,esES,Rand Rhobart,Horde,Desollador,trainer,,1420,0.6552,0.5997,,1796943972,1420:0.6552:0.5997:6F8EAE0FF6
 6298,esES,Thelgrum Rocamartillo,Alliance,Proveedor de minería,vendor,,1439,0.3821,0.4117,,1796555802,1439:0.3821:0.4117:23482B853F
 6300,esES,Elisa Mano de Acero,Alliance,Suministros de herrería,repair vendor,,1439,0.3813,0.4115,132060:Me gustaría comprarte algo.,1796555795,1439:0.3813:0.4115:004B61EF5A
@@ -208,33 +258,47 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 6739,esES,Tabernero Bates,Horde,Tabernero,innkeeper vendor,,1421,0.4319,0.4127,132060:Deja que eche un vistazo a tus mercancías. | 132052:Fija tu hogar en esta taberna.,1797087001,1421:0.4322:0.4134:DD96008F8E 1421:0.4319:0.4127:E480F58295
 6740,esES,Tabernera Allison,Alliance,Tabernero,vendor,,1453,0.6035,0.7514,132053:Háblame sobre las mazmorras que puedo explorar. | 132060:Deja que eche un vistazo a tus mercancías. | 132052:Fija tu hogar en esta taberna.,1796655930,1453:0.6041:0.7513:652456AB90
 6741,esES,Tabernero Norman,Horde,Tabernero,innkeeper,,1458,0.6755,0.3828,132052:Fija tu hogar en esta taberna. | 132060:Deja que eche un vistazo a tus mercancías.,1796996044,1458:0.6774:0.3797:89C3942740 1458:0.6755:0.3828:89C3942740
+6929,esES,Tabernero Gryshka,Horde,Tabernero,vendor,,1454,0.5412,0.6876,132053:Háblame sobre las mazmorras que puedo explorar. | 132052:Fija tu hogar en esta taberna. | 132060:Me gustaría comprarte algo.,1797207625,1454:0.5412:0.6876:4649047AE5
 7207,esES,Doc Mixilpixil,Alliance,Nivel 45,,,1453,0.8004,0.6997,,1796660488,1453:0.8004:0.6997:C494C36039
 7683,esES,Alessandro Luca,Horde,Cachivaches Luna Azul,,,1458,0.5828,0.5523,132060:Me gustaría comprarte algo.,1797035292,1458:0.5828:0.5523:2D20E7A945
 7944,esES,Maestro manitas Sobrechispa,Alliance,Maestro ingeniero gnomo,,,1455,0.6934,0.5072,,1796758791,1455:0.6934:0.5072:D7C46DF1F7
 7954,esES,Binjy Plumasilba,Alliance,Piloto de mecazancudo,trainer,,1426,0.4916,0.4811,132058:Quiero aprender a montar un corcel.,1796759065,1426:0.4916:0.4811:6A0882C807
 8403,esES,Jeremiah Payson,Horde,Vendedor de cucarachas,vendor,,1458,0.6749,0.4431,132060:Me gustaría comprarte algo.,1796995687,1458:0.6749:0.4431:C25329FEEE
+8659,esES,Jes'rimon,Horde,Nivel 50,,,1454,0.555,0.3374,,1797209034,1454:0.555:0.3374:B5DE04E682
+8673,esES,Subastador Thathung,Horde,Nivel 50,auction,,1454,0.5554,0.6271,,1797207523,1454:0.5554:0.6271:41A3661BCC
 8681,esES,Confecciones Eric,Alliance,Suministros de sastrería especializada,vendor,,1455,0.4318,0.2918,,1795937329,1455:0.4318:0.2918:B95E0D9F22
 8720,esES,Subastador Redmuse,Alliance,,auction,,1455,0.2444,0.7443,,1795719302,
+8724,esES,Subastador Wabang,Horde,Nivel 50,auction,,1454,0.5554,0.6464,,1797207528,1454:0.5554:0.6464:B5DD78E726
 8931,esES,Tabernera Heather,Alliance,Tabernero,vendor,,1436,0.5283,0.5363,132053:Háblame sobre las mazmorras que puedo explorar. | 132060:Deja que eche un vistazo a tus mercancías. | 132052:Fija tu hogar en esta taberna.,1796857602,1436:0.5286:0.5369:1C5D68B3B3 1436:0.5283:0.5363:6D9925F7D3
 8934,esES,Christopher Hewen,Alliance,Vendedor de víveres,vendor,,1436,0.5224,0.5287,,1796857562,1436:0.5226:0.5286:2D736A401F 1436:0.5224:0.5284:9F8737D8AA
 8965,esES,Shawn,Neutral,Nivel 1,,,1433,0.2425,0.5358,,1796583867,1433:0.2425:0.5358:4F1EDFD315
-9553,esES,Nadia Vernon,Horde,Fabricante de arcos,repair vendor,,1421,0.45,0.3938,,1797117763,1421:0.45:0.3938:1224F94536
+9553,esES,Nadia Vernon,Horde,Fabricante de arcos,repair vendor,,1421,0.4499,0.3942,,1797193682,1421:0.45:0.3938:1224F94536 1421:0.4499:0.3942:1088856634
+9566,esES,Zapetta,Horde,Maestro de zepelines,,,1420,0.6066,0.5881,,1797206998,1420:0.608:0.5882:0F8B9488A1
+9856,esES,Subastador Grimful,Horde,Nivel 50,auction,,1454,0.5518,0.623,,1797207520,1454:0.5518:0.623:627F424777
 10666,esES,Gordo,Horde,Nivel 30,,,1420,0.4139,0.55,,1796979512,1420:0.5161:0.5574:26FBEA27A9 1420:0.5221:0.5608:A698CD648E 1420:0.4139:0.55:A698CD648E
 10781,esES,Sobrestante real Bauhaus,Horde,Censo de Entrañas,,,1458,0.6952,0.4345,,1797031385,1458:0.6952:0.4345:EE9E65B7A3
 10879,esES,Presagista Balthazad,Horde,Nivel 3,,,1458,0.6804,0.4404,,1796996062,1458:0.6804:0.4404:933B283515
+10880,esES,Clamaguerras Gorlach,Horde,Nivel 3,,,1454,0.5429,0.5694,,1797207744,1454:0.5429:0.5694:D047F031DE
+11025,esES,Mukdrak,Horde,Oficial de ingeniería,trainer,,1411,0.5218,0.4079,132058:Instrúyeme.,1797241537,1411:0.5218:0.4079:79BB8B5E8B
 11026,esES,Duendy Ruedadentada,Alliance,Oficial de ingeniería,,,1453,0.6185,0.3088,132058:Instrúyeme.,1796573745,1453:0.6186:0.307:F088F4F766 1453:0.6185:0.3088:EA4AFB95B8
 11044,esES,Doctor Martin Felben,Horde,Instructor de oficiales alguimistas,trainer,,1458,0.465,0.743,132058:Instrúyeme.,1797038751,1458:0.465:0.743:D9216FB280
-11048,esES,Víctor Tutor,Horde,Oficial de sastrería,trainer,,1458,0.7027,0.2955,132058:Instrúyeme.,1796995925,1458:0.7027:0.2955:1FDE330FCF
+11046,esES,Whuut,Horde,Oficial alquimista,,,1454,0.5599,0.3304,132058:Instrúyeme.,1797209097,1454:0.5599:0.3304:860756AE79
+11048,esES,Víctor Tutor,Horde,Oficial de sastrería,trainer,,1458,0.7051,0.2959,132058:Instrúyeme.,1797204424,1458:0.7027:0.2955:1FDE330FCF 1458:0.7051:0.2959:91CD1ACED6
 11065,esES,Thonys Piedrapilar,Alliance,Oficial encantador,trainer,,1455,0.6027,0.4507,132058:Instrúyeme.,1796149549,1455:0.6023:0.4487:67817CBB6F 1455:0.6007:0.4533:67817CBB6F 1455:0.6027:0.4507:FB828D672E
-11067,esES,Malcomb Wynn,Horde,Oficial encantador,trainer,,1458,0.6226,0.6048,132058:Instrúyeme.,1797035326,1458:0.6226:0.6048:ABA1DB4982
+11067,esES,Malcomb Wynn,Horde,Oficial encantador,trainer,,1458,0.622,0.6044,132058:Instrúyeme.,1797205130,1458:0.6226:0.6048:ABA1DB4982 1458:0.622:0.6044:430150136E
 11072,esES,Kitta Vientofuego,Alliance,Artesano encantador,,,1429,0.6487,0.7065,,1796080119,1429:0.649:0.7069:69A07BA452 1429:0.6487:0.7065:39F47CE8BC
 11145,esES,Myolor Furiahendida,Alliance,Nivel 53,,,1455,0.5198,0.4095,,1795937236,1455:0.5198:0.4095:C0AAB148EC
 11867,esES,Woo Ping,Alliance,Maestro armero,,,1453,0.6396,0.6897,132053:¿Qué pueden enseñar otros maestros de armas? | 132058:Me gustaría aprender a utilizar armas.,1795987919,1453:0.6396:0.6897:C2DC4583C5
+12136,esES,Esnur Ciervoveloz,Horde,Maestro de zepelines,,,1411,0.5069,0.1298,,1797207153,1411:0.5069:0.1298:9BFAB4D672
 12657,esES,Don Pompa,Alliance,Nivel 20,,,1437,0.05,0.5708,,1796340354,1437:0.05:0.5708:6B8687C28B
 13283,esES,Lord Tony Romano,Alliance,Instructor de pícaros,,,1453,0.803,0.6862,,1796573633,1453:0.803:0.6862:B924BCD97C
+14392,esES,Señor Supremo Runthak,Horde,Nivel 60 (Élite),,,1454,0.5151,0.7505,,1797207402,1454:0.5151:0.7505:1B9CCB965D
+14720,esES,Alto señor supremo Colmillosauro,Horde,Nivel 62 (Élite),,,1454,0.5095,0.7556,,1797207405,1454:0.5095:0.7556:60651E7856
 14722,esES,Clavicus Knavingham,Alliance,Intendente de género de la Alianza,,,1453,0.5392,0.8146,,1796086157,1453:0.539:0.8158:61C240AAC8 1453:0.5392:0.8146:27B422606D
 14723,esES,Mistina Escudacero,Alliance,Intendente de género de la Alianza,,,1455,0.4325,0.3174,,1795940581,1455:0.4344:0.3206:0506ACFE32 1455:0.4325:0.3174:0506ACFE32
+14726,esES,Rashona Straglash,Horde,Intendente de género de la Horda,,,1454,0.635,0.5124,,1797207802,1454:0.635:0.5124:25001E4760
 14729,esES,Ralston Farnsley,Horde,Intendente de género de la Horda,,,1458,0.7165,0.2896,,1796995914,1458:0.7165:0.2896:F08C5F19E7
+14843,esES,Kruban Filoscuro,Neutral,Voceador de la Feria de la Luna Negra,,,1454,0.5243,0.6685,,1797207465,1454:0.5243:0.6685:50B767576B
 14991,esES,Emisario de la Liga de Arathor,Alliance,Nivel 40,,,1455,0.2763,0.8713,,1795823618,1455:0.2763:0.8713:4B341877E1
 15102,esES,Emisario Ala de Plata,Alliance,Nivel 22,,,1453,0.6786,0.7572,132051:¡Quiero unirme a la batalla!,1796300839,1453:0.6808:0.7592:6BE2F74F3F 1453:0.6786:0.7572:A45B85153F
 15350,esES,Belisario de la Horda,Horde,Nivel 60,,,1458,0.5829,0.9751,,1797038578,1458:0.5829:0.9751:3CB508D7E4
@@ -250,7 +314,8 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 247229,esES,Daniel,Alliance,Ayudante de la biblioteca,,,1429,0.4952,0.4061,132053:¿Qué son las profesiones? | 132053:¿Qué tipo de profesiones hay? | 132053:Me gustaría saber dónde puedo encontrar un instructor de profesión por aquí.,1796576639,1429:0.4952:0.4061:2568F773B3
 248415,esES,Tordrin Hojadusta,Alliance,Instructor de cazadores,,,1429,0.5126,0.4085,,1796577401,1429:0.5117:0.409:D130A85686
 249713,esES,Niña extraña,Neutral,Nivel 1,,,1415,0.4115,0.7911,,1796551393,1415:0.4115:0.7911:7D187666F1
-251001,esES,Guardia de la Muerte Kristof,Horde,Nivel 55,,,1420,0.6532,0.6018,,1796981621,1420:0.6532:0.6018:0BD29BAC9B
+250686,esES,Tabitha Tejecorazón,Horde,Nivel 25,,,1421,0.4446,0.4298,,1797185401,1421:0.4449:0.4293:C37FDABA5B 1421:0.4446:0.4298:1D6D0BB66B
+251001,esES,Guardia de la Muerte Kristof,Horde,Nivel 55,,,1420,0.6522,0.6013,132053:El banco | 132053:El guardián de murciélagos | 132053:La posada | 132053:El maestro de establos | 132053:Un instructor de clase | 132053:Un instructor de profesión,1797205849,1420:0.6532:0.6018:0BD29BAC9B 1420:0.6522:0.6013:0B77AD5858
 253092,esES,Alba Lunajusta,Alliance,Nivel 24,,,1436,0.5248,0.5302,,1796554704,1436:0.5244:0.5303:604B77394B 1436:0.5241:0.5305:FA2BC62A59 1436:0.525:0.5305:823983D3A6 1436:0.525:0.5302:C4DC7A1709 1436:0.5248:0.5302:A3D860B707
 256389,esES,Tamelyn Aldridge,Alliance,Oficial de suministros,vendor,,1433,0.1068,0.7117,,1796584139,1433:0.1068:0.7117:77FCB4B99C
 256390,esES,Marcy Baker,Alliance,Recepción de inventarios,,,1433,0.0972,0.7099,,1796582802,1433:0.0972:0.7099:BA2FEEEEDA
@@ -261,7 +326,8 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 256735,esES,Mivin Tejesombra,Alliance,Sastre,vendor,,1433,0.0997,0.7275,132060:Me gustaría comprarte algo.,1796582832,1433:0.0997:0.7275:C338B34459
 256736,esES,Huey Clarosol,Alliance,Cuidador de mulas,vendor,,1433,0.0843,0.7224,,1796582789,1433:0.0843:0.7224:615A0C79B6
 257655,esES,Guardia de la Muerte Billmuth,Horde,Nivel 10,,,1420,0.2198,0.4453,,1797013843,1420:0.2198:0.4453:DB3E94F449
-258415,esES,Angela Ward,Horde,Recetas de sastrería,vendor,,1458,0.7072,0.2964,,1797001120,1458:0.7072:0.2964:5719761B5B
+258415,esES,Angela Ward,Horde,Recetas de sastrería,vendor,,1458,0.7051,0.2959,,1797204442,1458:0.7072:0.2964:5719761B5B 1458:0.7051:0.2959:DB0BAA77FA
+258463,esES,Darah,Horde,Vendedora de recetas,vendor,,1454,0.6351,0.5033,,1797207827,1454:0.6351:0.5033:79FED2C149
 258548,esES,Ellie Petrocejas,Alliance,Recetas de sastrería,vendor,,1455,0.4354,0.2792,,1795937320,1455:0.4354:0.2792:BAF50C7857
 258879,esES,Mensajero Bonvapor,Neutral,Nivel 32,mailbox,,1433,0.0959,0.7187,,1796639933,1433:0.0959:0.7187:4D99B8754A
 258930,esES,Isaac Chan,Alliance,Instructor de mascotas,,,1429,0.4178,0.6643,,1796085751,1429:0.4178:0.6643:88932EBA07
@@ -277,6 +343,7 @@ npc,locale,name,faction,title,services,skill,uiMap,x,y,gossip,at,seen
 268047,esES,Emisaria de Theramore,Alliance,Nivel 23,,,1455,0.3805,0.7828,,1796854010,1455:0.3805:0.7828:7B45D03DD8
 268048,esES,Emisario Lanza Negra,Horde,Nivel 30,,,1458,0.6893,0.345,,1796996549,1458:0.7339:0.4406:9E156B1FE9 1458:0.6476:0.3386:FD9E78CD58 1458:0.6893:0.345:FD9E78CD58
 268238,esES,Nordun Vistafirme,Alliance,Vendedor ambulante de armas a distancia,repair vendor,,1429,0.4205,0.6656,,1796656569,1429:0.4198:0.666:1703167149 1429:0.4205:0.6656:D7D94890DF
+268745,esES,Mayhoa Pezuñacielo,Horde,Chica con cachorritos,vendor,,1454,0.4219,0.3192,,1797208220,1454:0.4219:0.3192:CC06876F26
 270581,esES,Fyrenz Vishonar,Alliance,Transfiguradora,transmog,,1453,0.4793,0.8453,4675665:Me gustaría cambiar la apariencia de mi equipamiento. | 4675720:Me gustaría desactivar la transfiguración.,1795775178,
 272101,esES,Guardia de la Muerte Lizabetha,Horde,Nivel 22,,,1420,0.5253,0.5456,132053:Un instructor de profesión | 132053:Un instructor de clase | 132053:El maestro de establos | 132053:La posada | 132053:El guardián de murciélagos | 132053:El banco,1796978816,1420:0.5251:0.5459:A68275203C 1420:0.5253:0.5456:0AC716AAC6
 272526,esES,Glix Xizzix,Neutral,"Visionario, emprendedor, barbero",,,1458,0.6979,0.4687,,1797015838,1458:0.6985:0.4721:10086618BB 1458:0.6979:0.4687:6DD396E8FC

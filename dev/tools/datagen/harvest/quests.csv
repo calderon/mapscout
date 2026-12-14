@@ -178,6 +178,11 @@ Pero no puedo saber lo que piensa... Necesito más ayuda.
 Si quieres ayudarme tú, lleva mi Glifo de Azora a la Torre de Ilgalar. Colócalo sobre la Estatua Leonida, cerca de la Torre.
 
 Cuando lo hayas hecho, el poder de Azora me permitirá ver los planes de Morganth para el futuro.","Lleva el Glifo de Azora a la Estatua Leonida, cerca de la Torre de Ilgalar, en Crestagrana.",,,"{""objective"":2,""text"":2}",
+99,esES,La locura de Arugal,15,,,,1,,,,,,1350,,,"[[3586,1],[3570,1],[5242,1]]",,,,,"[[""item"",6,""Grillete de piromadera""]]","[{""kind"":""npc"",""id"":1938,""name"":""Dalar Tejalba"",""seen"":""1421:0.4419:0.3988:7924345A91""}]","[{""kind"":""npc"",""id"":1938,""name"":""Dalar Tejalba"",""seen"":""1421:0.4419:0.3988:7924345A91""}]","Según aumenta mi conocimiento sobre la magia de Arugal, aumenta también mi desdén por el desafortunado necio. Estoy a punto de completar la investigación de su Remedio... Bonito nombre...
+
+Mi conocimiento será completo cuando descubra qué encantamiento está causando el extraño comportamiento en la Aldea Piroleña. Por el día, los aldeanos parecen ser humanos. Pero, cuando el sol desaparece, se convierten en ferocanis Furia Lunar.
+
+Necesito extraer energía de los grilletes encantados que Arugal utilizó con ellos. Tráeme seis grilletes Piroleños encantados, $N.",Lleva 6 grilletes piroleños a Dalar Tejalba en El Sepulcro.,,,"{""objective"":2,""text"":2}",
 102,esES,En patrulla por Páramos de Poniente,14,,,,,,,,,,975,,,"[[1154,1],[710,1]]",,"[[725,8]]",,,"[[""item"",8,""Garra gnoll""]]","[{""kind"":""npc"",""id"":821,""name"":""Capitán Danuvin"",""seen"":""1436:0.5638:0.4764:D24675FA3F""}]","[{""kind"":""npc"",""id"":821,""name"":""Capitán Danuvin"",""seen"":""1436:0.5643:0.4766:74F885C0AE""}]","Ventormenta nos ha abandonado. Nauseabundos aires de depravación soplan por las llanuras de los Páramos de Poniente. Este era mi hogar y no daré la espalda a los ciudadanos que decidieron permanecer aquí. Nosotros, los antiguos granjeros, ofreceremos resistencia.
 
 Tu tarea, si decidieras aceptar, consistirá en patrullar las praderas de los Páramos de Poniente. Localiza y aniquila a los infames gnolls que parecen colaborar con los ladrones de Las Minas de la Muerte. Tráeme 8 zarpas de gnoll y sabré recompensar tu valentía.",Lleva 8 zarpas de gnoll al capitán Danuvin en la Colina del Centinela.,¿Ya has reunido 8 zarpas de esos gnolls traidores?,"Bien hecho, $N. Contando con valientes aventureros como tú luchando del lado de Las Milicias del Pueblo, los Páramos de Poniente podrán volver a ser el próspero granero que una vez fueron. Por favor, acepta esto como reconocimiento por tus incansables esfuerzos.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
@@ -627,13 +632,13 @@ Al principio, Arugal se estableció en la granja de trigo que está justo al nor
 Arugal utilizó objetos encantados para reforzar su débil magia. Necesito examinar esos objetos. Continúa tu viaje y mata glotones Furia Lunar y almanegras Furia Lunar hasta que hayas reunido suficientes grilletes encantados para mi investigación. Puedes encontrar a estas repugnantes criaturas hacia el norte y el este.",Lleva 6 grilletes de glotón y 3 grilletes de almanegra a Dalar Tejalba en El Sepulcro.,Necesitaré 6 grilletes de glotón y 3 grilletes de almanegra antes de poder evaluar la situación y encontrar una solución para Arugal. Ahora haz lo que tienes que hacer y mata glotones Furia Lunar y almanegras Furia Lunar hasta que tenga todo lo que necesito.,"Espero poder adquirir suficiente energía de una muestra tan limitada. Quizás tenía que haberte pedido más grilletes.
 
 De todas formas, has demostrado una gran habilidad para reunir estos, $C.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-424,esES,La locura de Arugal,15,,,,,,,,,700,1050,,,,,,,,"[[""item"",1,""Cabeza de Grimson""]]","[{""kind"":""npc"",""id"":1938,""name"":""Dalar Tejalba"",""seen"":""1421:0.4426:0.3989:097FEDF692""}]",,"Voy a tardar mucho más de lo que había pensado en descubrir los oscuros secretos que yacen tras los encantamientos que Arugal estaba usando.
+424,esES,La locura de Arugal,15,,,,,,,,,700,1050,,,,,"[[3634,1]]",,99,"[[""item"",1,""Cabeza de Grimson""]]","[{""kind"":""npc"",""id"":1938,""name"":""Dalar Tejalba"",""seen"":""1421:0.4426:0.3989:097FEDF692""}]","[{""kind"":""npc"",""id"":1938,""name"":""Dalar Tejalba"",""seen"":""1421:0.4419:0.3988:7924345A91""}]","Voy a tardar mucho más de lo que había pensado en descubrir los oscuros secretos que yacen tras los encantamientos que Arugal estaba usando.
 
 Pero, mientras tanto, necesito que te encargues de un pequeño problema que nuestros acechadores negros han descubierto. Parece ser que Arugal permitió que su magia se extendiera hasta la Mina de Elem, en las colinas del sureste.
 
 La mina resultó ser un lugar estratégico para el avance de Varimathras.
 
-Quiero que decapites al supervisor contaminado de la mina, Grimson el Pálido. Tras su muerte, la mina será nuestra.",Mata a Grimson el Pálido y lleva su cabeza a Dalar Tejalba en El Sepulcro.,,,"{""objective"":2,""text"":2}",
+Quiero que decapites al supervisor contaminado de la mina, Grimson el Pálido. Tras su muerte, la mina será nuestra.",Mata a Grimson el Pálido y lleva su cabeza a Dalar Tejalba en El Sepulcro.,¿Has matado a Grimson el Pálido? Varimathras no estará contento si no hacemos lo que quiere.,¡Soberbio! La mina nos proporcionará excelentes recursos para nuestras tropas mientras avanzamos a través de Argénteos de camino a Azeroth.,"{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 425,esES,Ivar el Hediondo,12,,,,,,,,,350,675,,,"[[3453,1],[3583,1]]",,"[[3621,1]]",,,"[[""item"",1,""Cabeza de Ivar""]]","[{""kind"":""npc"",""id"":1950,""name"":""Rane Yorick"",""seen"":""1421:0.5342:0.1336:EDA465F5C8""}]","[{""kind"":""npc"",""id"":1950,""name"":""Rane Yorick"",""seen"":""1421:0.5339:0.1346:EDA465F5C8""}]","Mi hermano Quinn y yo teníamos que explorar el Bosque de Argénteos e informar al sumo ejecutor Hadrec. Pero no llegamos muy lejos... Cuando atravesábamos una granja, fuimos atacados por el necrófago Ivar el Hediondo.
 
 Conseguimos escapar de Ivar, pero hirió gravemente a Quinn. Ahora se está recuperando gracias a la poción que le diste, pero Ivar podría volver antes de que Quinn esté totalmente bien.
@@ -688,11 +693,44 @@ Cuando aparezca Latipesadilla, mátala.
 Lleva la esencia de Latipesadilla al sumo ejecutor Hadrec en El Sepulcro.","¿Has derrotado a Latipesadilla, $N? ¡Nuestro éxito contra los Putrepellejo depende de su destrucción!","Me he enterado de tu exitoso asalto contra los Putrepellejo, $N, y esta esencia demuestra la muerte de Latipesadilla.
 
 Hoy, la Plaga ha perdido terreno. Tu valía aumenta para los Renegados.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-438,esES,El Viejo Embarcadero,16,,,,,,,,,,875,,,,,,,,,"[{""kind"":""npc"",""id"":1952,""name"":""Sumo Ejecutor Hadrec"",""seen"":""1421:0.4336:0.4089:421AEA4A63""}]",,"$N, hemos descubierto una nueva infestación de la Plaga: El Viejo Embarcadero. El embarcadero está al este de El Sepulcro y está muy protegido por los Putrepellejo y otros no-muertos.
+438,esES,El Viejo Embarcadero,16,,,,,,,,,,875,,,,,,,439,,"[{""kind"":""npc"",""id"":1952,""name"":""Sumo Ejecutor Hadrec"",""seen"":""1421:0.4336:0.4089:421AEA4A63""}]","[{""kind"":""object"",""id"":1593,""name"":""Barco cargado de cadáveres"",""seen"":""1421:0.5836:0.3495""}]","$N, hemos descubierto una nueva infestación de la Plaga: El Viejo Embarcadero. El embarcadero está al este de El Sepulcro y está muy protegido por los Putrepellejo y otros no-muertos.
 
 Debe de haber una razón para la ocupación de la Plaga de esa zona. Vete a El Viejo Embarcadero y descubre por qué está allí la Plaga.","Ve a El Viejo Embarcadero.
 
-Encuentra la razón por la que la Plaga está ahí.",,,"{""objective"":2,""text"":2}",
+Encuentra la razón por la que la Plaga está ahí.",,"En este barco hay una pila de cadáveres envueltos. Y, mirando hacia el este a través del Lago Lordamere, se puede ver un puerto en la Isla de Fenris.
+
+El destino de esos cadáveres debe de ser la Isla de Fenris.","{""text"":2,""objective"":2,""completion"":2}",
+439,esES,Pistas de Putrepellejos,16,,,,,,,,,,290,,,,,"[[3234,1]]","[[3234,1]]",443,"[[""log"",1,""Lleva el anillo de Deliah al sumo ejecutor Hadrec en El Sepulcro.""]]","[{""kind"":""object"",""id"":1593,""name"":""Barco cargado de cadáveres"",""seen"":""1421:0.5836:0.3495""}]","[{""kind"":""npc"",""id"":1952,""name"":""Sumo Ejecutor Hadrec"",""seen"":""1421:0.4336:0.4091:BF64A6F95C""}]","Entre los cadáveres sobresale una mano, abierta. Es la mano de una mujer, con marcas de la Peste, pero relativamente fresca.
+
+En la mano hay un anillo. Al sacar el anillo e inspeccionarlo revela una inscripción:
+
+""Para Deliah""",Lleva el anillo de Deliah al sumo ejecutor Hadrec en El Sepulcro.,"$N. Has regresado, así que supongo que tus investigaciones han tenido éxito.","¿Dices que este anillo lo llevaba una mujer asesinada recientemente?
+
+El único sitio de donde se puede sacar un cadáver así es de las fosas comunes de Tirisfal. Los gnolls Putrepellejo deben de estar llevando esos cadáveres a la Isla de Fenris.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+440,esES,El anillo grabado,16,,,,,,,,,,575,,,,,"[[3234,1]]","[[3234,1]]",441,"[[""log"",1,""Lleva el anillo de Deliah al magistrado Sevren en Rémol.""]]","[{""kind"":""npc"",""id"":1952,""name"":""Sumo Ejecutor Hadrec"",""seen"":""1421:0.4336:0.4091:BF64A6F95C""}]","[{""kind"":""npc"",""id"":1499,""name"":""Magistrado Sevren"",""seen"":""1420:0.6127:0.5076:88A2F66185""}]","Si quieres encontrar al marido o bienamado de Deliah, quien le dio el anillo... habla con el magistrado Sevren en Rémol. Debería tener registros de los fallecimientos recientes y, con suerte, podrás descubrir quién es Deliah.
+
+Pero yo no contendría el aliento. Quienquiera que le dio el anillo, está probablemente muerto. Y, si no está muerto, probablemente ya no le importa Deliah.",Lleva el anillo de Deliah al magistrado Sevren en Rémol.,"Hola, $N. ¿Qué te trae de nuevo por Rémol?","Había una Deliah que vivía en Rémol no hace mucho. La enterraron en la fosa común pero, si lo que dices es cierto, los gnolls Putrepellejo deben de haber robado su cadáver para llevárselo a Argénteos.
+
+Tenemos que destruir a los Putrepellejo, al igual que a toda la Plaga. Confío en que te estés encargando de eso.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+441,esES,Raleigh y Entrañas,16,,,,,,,,,,575,,,,,"[[3234,1]]",,530,"[[""log"",1,""Lleva el anillo de Deliah a Raleigh.""]]","[{""kind"":""npc"",""id"":1499,""name"":""Magistrado Sevren"",""seen"":""1420:0.6127:0.5076:88A2F66185""}]","[{""kind"":""npc"",""id"":2050,""name"":""Raleigh Andrean"",""seen"":""1458:0.622:0.4312:4AEA5E3EE6""}]","Deliah tenía un marido, Raleigh, que ahora vive en Entrañas. Si la Deliah que vivía en Rémol es la dueña de este anillo, Raleigh lo sabrá.
+
+Raleigh está en el Barrio del Comercio, en Entrañas.",Lleva el anillo de Deliah a Raleigh.,¿Nos conocemos?,"Sí, este anillo era de mi mujer. Compartió destino con todos los que cayeron en esta dura época. No siento nada por su muerte ni por la historia del secuestro de su cadáver.
+
+Hace mucho tiempo que lo que sentía por ella se enfrió. Pero el deseo sigue quemando en mi corazón muerto, $N.
+
+Deseo de venganza.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+443,esES,Icor de Putrepellejo,17,,,,,,,,,900,1250,,,,,"[[3236,8]]",,444,"[[""item"",8,""Icor de pellejo podrido""]]","[{""kind"":""npc"",""id"":1952,""name"":""Sumo Ejecutor Hadrec"",""seen"":""1421:0.4336:0.4091:BF64A6F95C""}]","[{""kind"":""npc"",""id"":1937,""name"":""Boticario Renferrel"",""seen"":""1421:0.4288:0.4081:EF9A129E34""}]","Antes de lanzar un asalto en la Isla de Fenris, debemos determinar quién está detrás de los gnolls Putrepellejo. Nuestros boticarios creen que su origen yace en el extraño líquido que fluye por sus cuerpos.
+
+Vete a la Isla de Fenris, al este de El Viejo Embarcadero y recoge icor de los gnolls que encuentres allí. Llévaselo al boticario Renferrel, está fuera de El Sepulcro.",Lleva 8 botellas de icor de Putrepellejo al boticario Renferrel en El Sepulcro.,"¿Tienes el icor de Putrepellejo, $N?","Muy bien. Este icor nos ayudará a entender la naturaleza de los Putrepellejo y quizás nos descubra sus debilidades...
+
+... si es que tienen alguna.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+444,esES,El origen de los Putrepellejos,17,,,,,,,,,,320,,,,,"[[3237,1]]","[[3237,1]]",,"[[""log"",1,""Lleva la muestra de icor a Bethor Duroyelo en Entrañas.""]]","[{""kind"":""npc"",""id"":1937,""name"":""Boticario Renferrel"",""seen"":""1421:0.4288:0.4081:EF9A129E34""}]","[{""kind"":""npc"",""id"":1498,""name"":""Bethor Duroyelo"",""seen"":""1458:0.8436:0.1733:FC9E726642""}]","He reducido el icor que me has traído y he separado sus componentes básicos. Mis descubrimientos no son concluyentes, pero he determinado que en la creación del icor se utilizó brujería y necromancia.
+
+Mientras sigo estudiando el icor, quiero que le lleves una muestra a Bethor Duroyelo en Entrañas. Bethor no es un boticario, pero su conocimiento de la magia, puede ayudarnos a descubrir el misterio de los Putrepellejo.
+
+Vete. Encontrarás a Bethor en el Barrio de la Magia de Entrañas.",Lleva la muestra de icor a Bethor Duroyelo en Entrañas.,Necesito una gran concentración para mis estudios. Espero que tu visita no sea frívola.,"Esta sustancia está mezclada con poderosos hechizos, algunos de ellos no los había visto en mucho tiempo...
+
+Un momento, debo invocar un hechizo augurador...","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 445,esES,Entrega a Bosque de Argénteos,10,,,,,,,,,250,625,,,,,"[[3238,1]]","[[3238,1]]",447,"[[""log"",1,""Llévale las conclusiones del boticario Johaan al boticario Renferrel del Bosque de Argénteos.""]]","[{""kind"":""npc"",""id"":1518,""name"":""Boticario Johann"",""seen"":""1420:0.5951:0.5231:0A515EAED2""}]","[{""kind"":""npc"",""id"":1937,""name"":""Boticario Renferrel"",""seen"":""1421:0.4287:0.4087:A16D41B7A4""}]","El tiempo es un lujo que no nos podemos permitir quienes trabajamos para Lady Sylvanas. Pero seguro que ya te habías dado cuenta.
 
 Como miembro de la Sociedad Real de Boticarios es mi deber compartir mis conocimientos con mis colegas para que con nuestro esfuerzo colectivo logremos algún día proporcionarle a la Dama Oscura su tan ansiada Nueva Peste.
@@ -700,17 +738,22 @@ Como miembro de la Sociedad Real de Boticarios es mi deber compartir mis conocim
 Llévale estas conclusiones al boticario Renferrel que está en El Sepulcro en el Bosque de Argénteos. Sigue los caminos que parten en dirección sur desde Rémol. Desde Entrañas, dirígete hacia el suroeste.",Llévale las conclusiones del boticario Johaan al boticario Renferrel del Bosque de Argénteos.,"¿Qué te trae ante mí, $C?","¡Qué bien que el boticario Johaan haya enviado los resultados de su investigación. Con tantas innovaciones aquí en el Bosque de Argénteos, casi me había olvidado de los hallazgos que llegan de Lordaeron y Claros de Tirisfal. ¡Ah! Esto me recuerda que tengo que hacer llegar estas muestras a Necrópolis lo antes posible.
 
 Vaya, ya me he ido por las ramas, perdona... Prolonga tu estancia en el Bosque de Argénteos, $N. Sería muy útil tener a un $C en tan buena forma como tú por aquí.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+446,esES,Thule Corvozarpa,16,,,,,,,,,,290,,"[[3251,1]]",,,,"[[3250,1]]",,"[[""log"",1,""Lleva el pergamino de Bethor al boticario Renferrel en El Sepulcro de Argénteos.""]]","[{""kind"":""npc"",""id"":1498,""name"":""Bethor Duroyelo"",""seen"":""1458:0.8436:0.1733:FC9E726642""}]",,"Este icor fue creado por un viejo amigo mío: Thule Corvozarpa. Antes de la Gran Guerra, era un joven mago muy prometedor, pero cuando el rey Exánime ocupó el trono, traicionó a sus hermanos y aliados con la Plaga.
+
+No me había dado cuenta de que todavía sigue con vida, ni de que él es quien lidera a los Putrepellejo contra nosotros.
+
+Conozco muchos de sus hechizos y puedo ayudar a preparar una poción para contrarrestarlos. Lleva este pergamino al boticario Renferrel. Tiene los conjuros necesarios para la poción.",Lleva el pergamino de Bethor al boticario Renferrel en El Sepulcro de Argénteos.,,,"{""objective"":2,""text"":2}",
 447,esES,Una fórmula mortal,12,,,,,,,,,500,900,,"[[3448,20]]",,,"[[3253,6],[3254,6]]",,450,"[[""item"",6,""Corazón de grisoso""],[""item"",6,""Sangre de celerácnida""]]","[{""kind"":""npc"",""id"":1937,""name"":""Boticario Renferrel"",""seen"":""1421:0.4287:0.4087:A16D41B7A4""}]","[{""kind"":""npc"",""id"":2055,""name"":""Maestro boticario Faranell"",""seen"":""1458:0.4855:0.696:47AC0DADE1""}]","Arthas cuenta con innumerables tropas. Pero, con una Nueva Plaga podríamos erradicar tanto a al ejército de la Plaga como a la infestación humana.
 
 Mis estudios han demostrado que la sangre de araña combinada con una toxina derivada del corazón de un grisoso, resulta en un elixir letal. Reúne muestras de las arañas en Penumbra de las Celerácnidas, al noroeste, y de los osos que vagan por el Bosque de Argénteos. Lleva los componentes al maestro boticario Faranell de la Sociedad Real de Boticarios, en Entrañas.",Consigue 6 corazones de grisoso y 6 muestras de sangre de Celearácnida y llévaselas al maestro boticario Faranell en Entrañas.,"Alto, $C. ¿Qué tienes que hacer en la Sociedad Real de Boticarios?","Qué amable por parte del boticario Renferrel haberte enviado, $N. Estas muestras serán sin duda útiles para nuestra causa. Comenzaré a estudiar sus propiedades tóxicas y contaminantes ahora mismo.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 449,esES,El informe de los Mortacechadores,11,,,,,,,,,200,440,,,,,"[[3252,1]]",,3221,"[[""log"",1,""Lleva el informe  de los Mortacechadores al sumo ejecutor Hadrec en El Sepulcro.""]]","[{""kind"":""npc"",""id"":1950,""name"":""Rane Yorick"",""seen"":""1421:0.5342:0.1341:7C75069292""}]","[{""kind"":""npc"",""id"":1952,""name"":""Sumo Ejecutor Hadrec"",""seen"":""1421:0.4338:0.4084:689D49E3F1""}]","Si bien las heridas de Quinn se están curando, quiero entregar nuestro informe al sumo ejecutor Hadrec tan pronto como sea posible. Contiene información vital para la ocupación de los Renegados de Argénteos.",Lleva el informe  de los Mortacechadores al sumo ejecutor Hadrec en El Sepulcro.,¿Has descubierto lo que ha pasado con los Mortacechadores?,"No había contado con el nivel de presencia de la Plaga que vimos en el Bosque de Argénteos, ni con los problemas que nuestros Mortacechadores tuvieron en sus misiones de exploración.
 
 Tu ayuda a nuestros Mortacechadores ha sido inapreciable, $N. Y te recomendaré.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-450,esES,Una fórmula mortal,15,,,,1,,,,,1400,1350,,,,,,,,"[[""item"",1,""Diario de Berard""]]","[{""kind"":""npc"",""id"":2055,""name"":""Maestro boticario Faranell"",""seen"":""1458:0.4855:0.696:47AC0DADE1""}]",,"Puedes seguir ayudando a la Sociedad Real de Boticarios, $N.
+450,esES,Una fórmula mortal,15,,,,1,,,,,1400,1350,,,,,"[[3255,1]]",,,"[[""item"",1,""Diario de Berard""]]","[{""kind"":""npc"",""id"":2055,""name"":""Maestro boticario Faranell"",""seen"":""1458:0.4855:0.696:47AC0DADE1""}]","[{""kind"":""npc"",""id"":1937,""name"":""Boticario Renferrel"",""seen"":""1421:0.4287:0.4081:61A568D48A 1421:0.4288:0.4081:EF9A129E34""}]","Puedes seguir ayudando a la Sociedad Real de Boticarios, $N.
 
 Cuando Arugal utilizó su magia maligna en el bosque, maldijo a uno de nuestros miembros más prometedores, el boticario Berard. Ahora es un sirviente de Arugal, sin dominio de sí mismo. En estas condiciones, Berard no nos sirve de nada. Pero sus descubrimientos podrían servirnos. Estaba estudiando una antigua plaga que acabó con la vida acuática del Lago Lordamere años atrás.
 
-Ve a buscar el Diario de Berard. Está en su estudio, el la Posada de la Aldea Piroleña, y llévaselo al boticario Renferrel.",Recupera el Diario del boticario Berard de la Aldea Piroleña y llévaselo al boticario Renferrel en El Sepulcro.,,,"{""objective"":2,""text"":2}",
+Ve a buscar el Diario de Berard. Está en su estudio, el la Posada de la Aldea Piroleña, y llévaselo al boticario Renferrel.",Recupera el Diario del boticario Berard de la Aldea Piroleña y llévaselo al boticario Renferrel en El Sepulcro.,"Veo que has regresado, $N.",,"{""progress"":2,""text"":2,""objective"":2}",
 452,esES,La emboscada de Aldea Piroleña,15,,,,1,,,,,1400,1350,,,"[[3450,1],[2818,1],[3449,1]]",,,,,"[[""event"",1,""Ayuda a Faerleia a matar al Consejo Piroleño""]]","[{""kind"":""npc"",""id"":2058,""name"":""Mortacechador Faerleia"",""seen"":""1421:0.4651:0.7427:3F2811AC6C""}]","[{""kind"":""npc"",""id"":2058,""name"":""Mortacechador Faerleia"",""seen"":""1421:0.4649:0.7426:3F2811AC6C""}]","¡Has llegado justo a tiempo, $N! 
 
 El Consejo Piroleño está a punto de regresar. Arugal tiene que encargarse de otras cosas en el bastión. Utiliza el Consejo como si fueran marionetas, para mantener a los ineptos esbirros de la Aldea Piroleña bajo su control. Pero creo que sin la ayuda del Consejo Piroleño, los hijos de Arugal se volverían contra su maestro.
@@ -727,6 +770,20 @@ Contamos contigo, $N. No nos falles.","Atraviesa Dun Algaz.
 Mata 8 exploradores Faucedraco y 6 brutos Faucedraco.
 
 Informa a Valstag Quijahierro de Puerto de Menethil.",,,"{""objective"":2,""text"":2}",
+460,esES,Descansar en piezas,17,,,,,,,,,,625,,,,,"[[3317,1]]",,461,"[[""log"",1,""Lleva la cabeza de Alaric a su tumba.""]]",,"[{""kind"":""object"",""id"":1599,""name"":""Tumba poco profunda"",""seen"":""1421:0.6775:0.2478""}]","""No pareces un Putrepellejo. Bien. Ya había perdido la esperanza...
+
+Me llamo Alaric, y fui el jefe de los sirvientes y guardaespaldas de Thule. Utilizó su magia para ""protegerme"" de la Peste de no-muertos, pero su hechizo me dio una no-vida de la que no puedo escapar. Después de crear a los malvados gnolls Putrepellejo, Thule me decapitó... y dio mi cabeza a los gnolls como juguete.
+
+Por favor, llévame con mi cuerpo. Creo que los gnolls lo enterraron aquí, en el Castillo de Fenris cerca del establo, en una tumba sin nombre.”",Lleva la cabeza de Alaric a su tumba.,Esta tumba se ha cavado a toda prisa.,"Gracias, $N. Temía que los gnolls hubieran destruido mi cuerpo. Me alegra saber que no es así.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+461,esES,El nicho oculto,18,,,,,,,,,500,675,,,,,"[[3318,1]]","[[3318,1]]",491,"[[""log"",1,""Lleva a Alaric al nicho oculto.""]]","[{""kind"":""object"",""id"":1599,""name"":""Tumba poco profunda"",""seen"":""1421:0.6775:0.2478""}]","[{""kind"":""object"",""id"":112888,""name"":""Estantería polvorienta"",""seen"":""1421:0.653:0.2483""}]","Conozco un nicho oculto en el castillo que contiene un objeto muy valioso para Thule y sus viejos colegas. También contiene algo que podrías encontrar útil. ¡Llévame allí!
+
+El nicho está en la torre suroeste del castillo, detrás de una estantería polvorienta.
+
+Coge mi cuerpo, pero deja mis botas. De todas formas... nunca me quedaron bien...",Lleva a Alaric al nicho oculto.,¡Aquí es! Acércame más...,"Aquí estamos, está abierto. Déjame aquí. Pasé los mejores días de mi vida aquí y el pensamiento de descansar entre sus muros me reconforta.
+
+Asegúrate de cerrar bien el nicho, no quiero que esos Putrepellejos me encuentren.
+
+Oh, y acepta esto. Te lo has ganado.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 466,esES,Búsqueda de incendicita,,,,,,,,,,,1750,,"[[3565,1]]",,,,,,,"[{""kind"":""npc"",""id"":1377,""name"":""Piloto Roscapiedra"",""seen"":""1426:0.496:0.4857:82256FE862""}]",,"He oído decir que se encontró un extraño mineral, incendicita, en Los Humedales, en una cueva al noroeste de la Puerta de Algaz. La incendicita es un material volátil y es difícil de utilizar sin que explote, ¡pero estoy seguro de que si se funde de la forma adecuada podría hacer proyectiles de cañón que harían un daño tremendo!
 
 Tráeme mineral de incendicita y encontraré a alguien que se atreva a experimentar con él.
@@ -763,7 +820,34 @@ No sé cuál es su plan, pero que se hayan interesado por un lugar tan remoto co
 Han estado enviando cajas por carro desde Trabalomas. Muchos de esos suministros acaban en un pequeño campamento al norte de la Aldea Piroleña. Consigue los contenidos de una caja y tráemelos.",Recupera el contenido de una de las cajas de zahoríes de Dalaran. Encontrarás la Aldea Piroleña hacia el sur.,,"<Al destapar la caja, encuentras una selección de objetos cuidadosamente empaquetados. En la parte de arriba de la caja hay unos mapas amarillentos por el paso del tiempo, que parecen describir el Bosque de Argénteos y otras partes del oeste de Lordaeron.
 
 Bajo los mapas hay un colgante de aspecto misterioso.>","{""text"":2,""objective"":2,""completion"":2}",
-478,esES,Mapas y runas,14,,,,,,,,,500,750,,,,,,"[[3353,1]]",,"[[""log"",1,""Lleva el extraño colgante al $C de las Sombras Allister en El Sepulcro.""]]","[{""kind"":""object"",""id"":1627,""name"":""Cajón de Dalaran"",""seen"":""1421:0.5004:0.6033""}]",,<Rápidamente coges el colgante de la caja y vuelves a colocar la tapa.>,Lleva el extraño colgante al $C de las Sombras Allister en El Sepulcro.,,,"{""objective"":2,""text"":2}",
+478,esES,Mapas y runas,14,,,,,,,,,500,750,,,,,"[[3353,1]]","[[3353,1]]",481,"[[""log"",1,""Lleva el extraño colgante al $C de las Sombras Allister en El Sepulcro.""]]","[{""kind"":""object"",""id"":1627,""name"":""Cajón de Dalaran"",""seen"":""1421:0.5004:0.6033""}]","[{""kind"":""npc"",""id"":2121,""name"":""Sacerdote de las Sombras Allister"",""seen"":""1421:0.4404:0.4095:5C03911B3A""}]",<Rápidamente coges el colgante de la caja y vuelves a colocar la tapa.>,Lleva el extraño colgante al $C de las Sombras Allister en El Sepulcro.,"¿Has aprendido algo útil, $N?","Mapas y este... colgante, ¿mmm? Interesante.
+
+Es obvio que los zahoríes de Dalaran están interesados en Molino Ámbar por alguna razón, pero aún así, no llego a entender el motivo.
+
+Quizás Dalar sepa algo.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+479,esES,Las investigaciones de Molino Ámbar,16,,,,,,,,,800,1150,,,,,"[[3354,8]]",,516,"[[""item"",8,""Colgante Dalaran""]]","[{""kind"":""npc"",""id"":2121,""name"":""Sacerdote de las Sombras Allister"",""seen"":""1421:0.4402:0.4083:5C03911B3A""}]","[{""kind"":""npc"",""id"":2121,""name"":""Sacerdote de las Sombras Allister"",""seen"":""1421:0.4402:0.4083:5C03911B3A 1421:0.4404:0.4093:75BF40CCAC""}]","Dalar está intentando localizar la fuente de los hechizos de los magos. Por ahora, tendremos que ralentizar su avance como podamos...
+
+Los conjuradores, magos y protectores tienen, sin lugar a dudas, los colgantes. Quítaselos.
+
+Sigue hacia el sur por el camino principal y después, dirígete al este, a Molino Ámbar.",Consigue 8 colgantes de Dalaran al $C de las Sombras Allister en El Sepulcro.,"Debemos darnos prisa, no podemos permitir que lleven a cabo su plan, o podríamos perder nuestra posición en el Bosque de Argénteos.","Dalar ha descubierto que han avanzado bastante a pesar del revés.
+
+Tienen a un zahorí de gran poder guiando la energía mágica. Tenemos que detenerle rápidamente.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+481,esES,El análisis de Dalar,14,,,,,,,,,,100,,,,,"[[3353,1]]","[[3353,1]]",482,"[[""log"",1,""Lleva el colgante con runas grabadas a Dalar Tejalba en El Sepulcro.""]]","[{""kind"":""npc"",""id"":2121,""name"":""Sacerdote de las Sombras Allister"",""seen"":""1421:0.4404:0.4095:5C03911B3A""}]","[{""kind"":""npc"",""id"":1938,""name"":""Dalar Tejalba"",""seen"":""1421:0.4419:0.3988:7924345A91""}]","Lleva el colgante a Dalar Tejalba, quizás pueda ayudarnos a entender los planes de los magos.",Lleva el colgante con runas grabadas a Dalar Tejalba en El Sepulcro.,"¿Sí, $C? ¿Qué quieres?","Interesante, parece que se trata de más maquinaciones del Kirin Tor. Se trata de un poderoso artefacto. Los poderosos zahoríes del Kirin Tor lo utilizaban frecuentemente para canalizar las energías mágicas.
+
+Que estén enviando tantos a Molino Ámbar indica que deben de estar preparando un proyecto de gran magnitud.
+
+A ver si consigo atravesar sus escudos y frustrar su intento...","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+482,esES,Las intenciones de los Dalaran,14,,,,,,,,,,100,,,,,,,479,,"[{""kind"":""npc"",""id"":1938,""name"":""Dalar Tejalba"",""seen"":""1421:0.4419:0.3988:7924345A91""}]","[{""kind"":""npc"",""id"":2121,""name"":""Sacerdote de las Sombras Allister"",""seen"":""1421:0.4402:0.4083:5C03911B3A""}]","¡Por supuesto! ¿Cómo se me ha podido olvidar?
+
+Molino Ámbar fue uno de los lugares marcados por los Kirin Tor, debido a que tiene un nodo de energía Ley inactivo. Los magos deben de estar planeando reactivar el nodo y usar sus energías para algo.
+
+No podemos permitir que esto ocurra...
+
+Para activar las energías Ley de la zona, necesitarán una gran cantidad de poder. Podemos paralizarlo todo si conseguimos los colgantes de los magos.
+
+Cuéntale esto a Allister, él decidirá lo que tenemos que hacer.",Habla con el $C de las Sombras en El Sepulcro.,,"Traes nefastas noticias, $N. Si Dalar tiene razón, y no me cabe duda de que así es, debemos movernos rápidamente.
+
+Tengo que decidir con él nuestro plan de ataque. Pero, mientras tanto, tendremos que retrasar su avance.","{""text"":2,""objective"":2,""completion"":2}",
 484,esES,Piel de crocolisco joven,22,,,,,,,,,1400,1750,,,,,,,,"[[""item"",6,""Piel de crocolisco joven""]]","[{""kind"":""npc"",""id"":2094,""name"":""James Halloran"",""seen"":""1437:0.0851:0.5567:6E445BBD6F""}]",,"Soy James Halloran, el peletero. Mis pieles curtidas de crocolisco son las más apreciadas de todas y llegan cargamentos a todos los puertos del mundo.
 
 ¿Viste a Einar? Es uno de los cazadores encargados de proporcionarme pieles de crocolisco.
@@ -771,9 +855,26 @@ Bajo los mapas hay un colgante de aspecto misterioso.>","{""text"":2,""objective
 Me estoy quedando sin las suaves pieles de crías de crocolisco.
 
 Por eso te pagaré generosamente por una pila de esas pieles. Podrás encontrar crías de crocolisco en los pantanos que están a las mismas puertas de la ciudad.",Consigue 6 pieles de cría de crocolisco para James Halloran de Puerto de Menethil.,,,"{""objective"":2,""text"":2}",
+491,esES,Una varita para Bethor,18,,,,,,,,,,1700,,,"[[3457,1],[3458,1],[3581,1]]",,"[[3425,1]]","[[3425,1]]",446,"[[""log"",1,""Lleva la varita tejida a Bethor Duroyelo en el Barrio de la Magia, en Entrañas.""]]","[{""kind"":""object"",""id"":112888,""name"":""Estantería polvorienta"",""seen"":""1421:0.653:0.2483""}]","[{""kind"":""npc"",""id"":1498,""name"":""Bethor Duroyelo"",""seen"":""1458:0.8436:0.1733:FC9E726642""}]","Una vez Thule me dijo que, mucho tiempo atrás, él y dos de sus colegas crearon una varita mágica, combinando las varitas de aprendiz que cada uno de los magos tenía. Esta varita fue un símbolo de su amistad y, aunque Thule llegó a despreciarla, no pudo deshacerse de ella, ni permitir que los otros la tuvieran. Así que robó la varita y la escondió en el Castillo de Fenris.
+
+Aquí. Lleva la varita a Bethor Duroyelo, uno de los antiguos amigos de Thule. Seguro que la quiere.","Lleva la varita tejida a Bethor Duroyelo en el Barrio de la Magia, en Entrañas.","$N, ¿has derrotado a Thule Corvozarpa?","¿Qué es esto? ¿Thule tenía nuestra varita tejida? Creí que la había perdido cuando nuestra amistad se destruyó y se alió con el rey Exánime.
+
+No ha invocado su poder porque, si lo hubiera hecho, yo lo habría sentido. Y me alegro de que no la haya usado...
+
+Es un descubrimiento maravilloso. Tienes mi gratitud, $N, y recibirás una recompensa.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 492,esES,Una nueva Peste,11,,,,,,,,,,875,,,,,"[[3460,1]]",,,"[[""log"",1,""Llévale la bebida especial de Johaan al montaraz capturado.""]]","[{""kind"":""npc"",""id"":1518,""name"":""Boticario Johann"",""seen"":""1420:0.5947:0.5232:C86D02263E""}]","[{""kind"":""npc"",""id"":2211,""name"":""Montaraz capturado"",""seen"":""1420:0.6189:0.5139:E79F4DB5BA""}]","De acuerdo con el guardia de la muerte, acaban de capturar a otro de esos insensatos enanos montaraces. El guardia de la muerte suele encerrar a los prisioneros en el sótano del Mesón La Horca hasta que pueda encargarse ""debidamente"" de ellos.
 
 ¿Por qué no vas a comprobar si al montaraz capturado le gusta la bebida especial que he preparado para él? Contiene una pequeña muestra de lo que la Dama Oscura tiene reservado para todo Azeroth.",Llévale la bebida especial de Johaan al montaraz capturado.,"Si tuviera mi rifle acabaría contigo, $C. ¡Espera a que la Brigada de los tanques de vapor me saque de aquí!","¡Ah, por fin algo que beber! Estoy seguro de que no es malta rapsódica pero en este momento mojaría el garguero con cualquier cosa.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+516,esES,El Desafío de Beren,21,,,,,,,,,,1250,,"[[5252,1]]",,,,,,"[[""monster"",6,""Esclavo Corvozarpa""],[""monster"",6,""Guardián Corvozarpa""]]","[{""kind"":""npc"",""id"":2121,""name"":""Sacerdote de las Sombras Allister"",""seen"":""1421:0.4404:0.4093:75BF40CCAC""}]",,"Me han informado sobre un grupo de no-muertos que están reagrupándose para preparar un ataque contra nosotros. Con esta información, podemos hacer algo y atacar primero, poniendo fin de un manotazo a su pequeño plan.
+
+Por desgracia, la información de la que dispongo es bastante incompleta. Se supone que están escondidos en El Desafío de Beren. Se desconoce la ubicación exacta, pero parece ser una cueva en las colinas, cerca de unos magos de Dalaran.
+
+Confío en tus recursos. Encuéntrales y acaba con ellos.","Encuentra El Desafío de Beren y, a continuación, mata 6 esclavos Corvozarpa y 6 guardianes Corvozarpa. Por último, vuelve a ver al $C de las Sombras Allister en El Sepulcro.",,,"{""objective"":2,""text"":2}",
+530,esES,La venganza de un esposo,20,,,,,,,,,1200,1550,,"[[3235,1]]",,,,,,"[[""item"",1,""Manos de Valdred""]]","[{""kind"":""npc"",""id"":2050,""name"":""Raleigh Andrean"",""seen"":""1458:0.622:0.4312:4AEA5E3EE6""}]",,"Valdred, el que una vez fue mi mejor amigo, es el asesino de mi esposa. Aunque soy incapaz de llorar su muerte, sí que anhelo venganza. Si matas a Valdred y me traes sus manos malditas, te recompensaré.
+
+La última información de que dispongo es que se encuentra en La Muralla de Cringris, al sur del Bosque de Argénteos, con intención de escapar al reino de Gilneas.","Mata a Valdred Moray.
+
+Llévale sus manos a Raleigh Andrean, que está en Entrañas.",,,"{""objective"":2,""text"":2}",
 579,esES,La biblioteca de Ventormenta,1,,,,,,,,,,,,,,,"[[3898,1]]",,,,"[{""kind"":""npc"",""id"":2504,""name"":""Donyal Tovald"",""seen"":""1453:0.7511:0.3022:FEFAD210A6""}]","[{""kind"":""npc"",""id"":2504,""name"":""Donyal Tovald"",""seen"":""1453:0.7511:0.3022:FEFAD210A6""}]",,,"El rey Anduin ha puesto mucho énfasis en el aprendizaje y, por ello, nos ha proporcionado fondos para hacer copias de varios libros y escritos y ponerlas a disponibilidad del público. Es muy sencillo. Me traes un manuscrito de la biblioteca y yo te doy una copia de uno de los libros.",,"{""progress"":2}",
 590,esES,Un trato de pícaro,5,,,,,,,,,25,110,,,,,,,,"[[""event"",1,""Derrota a Calvin Montague""]]","[{""kind"":""npc"",""id"":6784,""name"":""Calvin Montague"",""seen"":""1420:0.3825:0.5674:95F7B99217""}]","[{""kind"":""npc"",""id"":6784,""name"":""Calvin Montague"",""seen"":""1420:0.3818:0.5678:95F7B99217""}]","¿Qué?
 
@@ -799,6 +900,97 @@ Espero que seáis suficientes.
 Las tierras humanas se ven amenazadas desde el exterior y nuestras tropas están en las fronteras; por eso no tenemos protección en el interior.
 
 Esta baralla tiene muchos frentes, $N. Prepárate para una campaña muy larga.","{""text"":2,""objective"":2,""completion"":2}",
+784,esES,Vencer a los traidores,7,,,,,,,,,175,320,,,,,,,,"[[""monster"",10,""Navegante Kul Tiras""],[""monster"",8,""Marinero Kul Tiras""],[""monster"",1,""Teniente Benedict""]]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5199:0.4344:ABB5BE80EB""}]",,"Bajo el mando del almirante Valiente, los humanos de Kul Tiras invadieron Durotar, violando el pacto que el Jefe de Guerra selló con Jaina Valiente años atrás para derrotar a Archimonde.
+
+El ataque humano fue rechazado y el Fuerte de Tiragarde cayó. Pero las reservas del Almirante, comandadas por el teniente Benedicto, han retomado el fuerte y vuelven a amenazar nuestro territorio. Los humanos no tienen respeto alguno por la diplomacia.
+
+Por tu honor, viaja al sur hasta el Fuerte de Tiragarde y acaba con los invasores humanos.","Mata a 10 navegantes Kul Tiras, 8 marineros Kul Tiras y al teniente Benedicto. Luego vuelve a buscar a Gar'Thok a Cerrotajo.",,,"{""objective"":2,""text"":2}",
+791,esES,Asume tu responsabilidad,7,,,,,,,,,,320,,"[[11845,1]]",,,"[[4870,8]]",,,"[[""item"",8,""Retales de retal""]]","[{""kind"":""npc"",""id"":3147,""name"":""Furl Ceñosprecio"",""seen"":""1411:0.4987:0.4028:D155EA50D8""}]","[{""kind"":""npc"",""id"":3147,""name"":""Furl Ceñosprecio"",""seen"":""1411:0.4987:0.4028:D155EA50D8""}]","El tiempo me ha inutilizado para el combate. A mi edad, busco otras formas de ser útil.
+
+Desde este punto estratégico puedo vigilar la llegada de invasores. A medida que nuestra fuerza aquí se consolida, me encuentro dando la alarma cada vez menos.
+
+Para pasar el tiempo, creo objetos para ayudar a guerreros jóvenes y capacitados para defender nuestro hogar.
+
+A ti podría hacerte una bolsa para que lleves tus pertenencias. Si crees que te vendría bien, tráeme un retal. Sabrás lo que es... es un artículo muy normal tanto para centauros como para humanos.",Furl Ceñosprecio de la atalaya de Cerrotajo quiere 8 retales.,"Combatí con orgullo al lado del Jefe de Guerra cuando llegamos por vez primera a estas tierras. Mi piel está surcada por las cicatrices del combate.
+
+Mi hacha y mi grito de guerra defendieron el honor de la Horda en la derrota de Archimonde, cuando humanos y elfos sellaron, unidos por la necesidad, su impía alianza.
+
+Ahora, sigo sintiéndome útil en mi cargo de vigilante y oficial de suministros.",,"{""progress"":2,""text"":2,""objective"":2}",
+815,esES,Romper huevos,8,,,,,,,,,225,350,,"[[4540,5],[117,5]]",,,"[[4890,3]]",,,"[[""item"",3,""Huevo de Colazote""]]","[{""kind"":""npc"",""id"":3191,""name"":""Cocinero Torka"",""seen"":""1411:0.5115:0.4248:766C8FB540""}]","[{""kind"":""npc"",""id"":3191,""name"":""Cocinero Torka"",""seen"":""1411:0.5115:0.4248:766C8FB540""}]","¡Ay! Casi me olvido de que tengo que preparar el desayuno.
+
+$N, muévete y tráeme unos huevos de Colazote. Necesitaré por lo menos tres si quiero tener suficientes para la comida de mañana.
+
+Los Colazote Garrasangre son animales fieros y protegen sus huevos con la vida. A veces los entierran a gran profundidad y es difícil sacarlos sin correr peligro. Si te diriges a las Islas del Eco, al sureste del Poblado Sen'jin, encontrarás muchos.",Lleva 3 huevos de colazote al cocinero Torka de Cerrotajo.,"¡Desayuno, almuerzo, cena! ¿A quién le importa qué comida es? ¡Sea cual sea, alguien tiene que prepararla! Y ese alguien, soy yo.",,"{""progress"":2,""text"":2,""objective"":2}",
+832,esES,Sombras Ardientes,12,,,,,,,,,,675,,,,,"[[4903,1]]",,,"[[""log"",1,""Lleva este ojo a Neeru Hojafuego.""]]",,"[{""kind"":""npc"",""id"":3216,""name"":""Neeru Hojafuego"",""seen"":""1454:0.4948:0.5027:F9406B039C""}]","<Del colgante emanan unas palabras que se introducen en tu mente.>
+
+¿Gazz'uz?
+
+Gazz'uz... ¡informa!
+
+Hay noticias sobre tu descubrimiento en la Roca del Cráneo. ¡Debes prepararte para un ataque!
+
+¡Gazz'uz! ¡Te ordeno que hables! Habla. O me aseguraré de que llegue a Neeru Hojafuego la noticia de tu presencia y dejaré que descargue sobre ti su brutalidad.
+
+Y no creo que quieras medirte con Neeru...
+
+¿Gazz'uz? ¿Estás ahí...?",Lleva este ojo a Neeru Hojafuego.,Tienes que informar de algo importante. Puedo verlo en tus ojos.,"<Examina el Ojo de la Sombra Ardiente.>
+
+Intrigante. ¿La voz que oíste mencionó mi nombre? Todo el mundo sabe que doy caza a los enemigos de nuestro Jefe de Guerra, pero me resulta extraño que se mencione mi nombre en concreto. Y aún es más extraño que los fieles del Filo Ardiente de los que conseguiste este colgante tengan un nombre tan parecido al mío.
+
+Debo estudiar este colgante. Debo estudiarlo y ponderar el significado de este mensaje.
+
+Gracias por venir a mí, $N. Has hecho un gran servicio a tu gente.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+834,esES,Las arpías Viento Seco,9,,,,,,,,,300,390,,,,,"[[4918,5]]",,835,"[[""item"",5,""Saco de suministros""]]","[{""kind"":""npc"",""id"":3293,""name"":""Rezlak"",""seen"":""1411:0.4636:0.2286:BF6E7906AD""}]","[{""kind"":""npc"",""id"":3293,""name"":""Rezlak"",""seen"":""1411:0.4643:0.2294:BF6E7906AD""}]","Soy Rezlak, uno de los chicos de Gazlowe. El jefe me manda a ayudar a los orcos de Durotar. Las cosas han ido bien... excepto para las caravanas. ¡No consigo mantenerlas al seguro! Eso hace mi trabajo un poco más difícil, ¿sabes?
+
+El último envío –que, dicho sea de paso, prometieron que llegaría– fue robado por arpías Viento Seco de... ¿de dónde era que eran? ¿El Cañón del Ventajo?
+
+¡Y si no consigo esos suministros no podré hacer nada! Sigue el cañón hacia el sur. Encontrarás una brecha en las paredes este y oeste.",Recupera 5 sacos de suministros y llévaselos a Rezlak que está cerca de Orgrimmar.,"Hago muy bien mi trabajo, no te confundas, ¡pero esto es ridículo! ¡¿Qué se supone que tengo que hacer si no tengo con qué trabajar?!","¡Vaya, justo lo que necesitaba! Nos has traído nuestros suministros. Es genial. Así podré volver al trabajo, en cuanto encuentre a alguien que cargue con estos sacos.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+835,esES,Asegurar las rutas,11,,,,,,,,,,700,,,"[[4932,1],[4931,1],[4938,1]]",,,,,"[[""monster"",12,""Salvaje Viento Seco""],[""monster"",8,""Bruja de la Tormenta Viento Seco""]]","[{""kind"":""npc"",""id"":3293,""name"":""Rezlak"",""seen"":""1411:0.4643:0.2294:BF6E7906AD""}]","[{""kind"":""npc"",""id"":3293,""name"":""Rezlak"",""seen"":""1411:0.4641:0.2295:F2805980AA""}]","Gazlowe me dijo una vez, ""Rezlak. En la vida hay que saber una cosa: que si quieres algo bien hecho, tienes que hacerlo tú mismo.""
+
+Pues bien, como no me puedo permitir perder todas las caravanas, voy a tomar las riendas del asunto. El Barranco Árido se encuentra al otro lado de la parte oriental del Cañón del Ventajo. Si matamos a todas las arpías, las rutas serán más seguras.
+
+Y claro, Gazlowe me enseñó algo más: ""Todo tiene un precio."" Así que, ¿vas a ayudarme, $N?","Mata a 12 salvajes Viento Seco y 8 brujas de la tormenta Viento Seco para Rezlak, que está cerca del Barranco Árido.",,"Creo que ya puedo respirar tranquilo, sabiendo que las harpías no volverán a atacar a nuestras caravanas de suministros. Y justo a tiempo, además. ¡Porque en el siguiente envío me van a llegar algunos juguetitos!
+
+Se te da bien lo que haces, $N, deberías buscar a mi jefe en Trinquete. Seguro que él podrá darte más trabajo.
+
+Ah, y no te preocupes, no me he olvidado de pagarte por el favor que me has hecho.","{""text"":2,""objective"":2,""completion"":2}",
+837,esES,Invasión,10,,,,,,,,,250,380,,,,,,,,"[[""monster"",4,""Jabaespín Crines de Acero""],[""monster"",4,""Explorador Crines de Acero""],[""monster"",4,""Correpolvo Crines de Acero""],[""monster"",4,""Guardia de batalla Crines de Acero""]]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5199:0.4344:ABB5BE80EB""}]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5199:0.4344:ABB5BE80EB""}]","Cuando llegamos, los jabaespines Crines de Acero poseían gran parte de la tierra... era una espinita que teníamos clavada. Con mucho esfuerzo hemos expulsado a la mayoría, pero aún quedan algunos bien fortificados en algunas zonas.
+
+Pero esto ha durado ya demasiado. Por nuestro propio bien, no podemos permitir que haya Crines de Acero en nuestras tierras. Sus campamentos están al oeste de aquí. Busca las zarzas y los encontrarás. Hoy los echaremos de Durotar y mañana... puede que hasta de Kalimdor.","Mata a 4 jabaespines Crines de Acero, 4 rastreadores Crines de Acero, 4 correpolvos Crines de Acero y 4 guardias de batalla Crines de Acero para Gar'Thok, de Cerrotajo.",,,"{""objective"":2,""text"":2}",
+840,esES,Nuevo recluta de la Horda,12,,,,,,,,,,460,,,,,"[[4992,1]]","[[4992,1]]",842,"[[""log"",1,""Sigue la carretera occidental de Cerrotajo a Los Baldíos. Pasa el puente. \n\nDetente en la avanzada orca que hay al otro lado del puente. \n\nEntrega tu carta de reclutamiento a Kargal Marcaguerra, en la Avanzada de Los Baldíos.""]]","[{""kind"":""npc"",""id"":3336,""name"":""Takrin Abrecaminos"",""seen"":""1411:0.5089:0.4357:800DC7EE5D""}]","[{""kind"":""npc"",""id"":3337,""name"":""Kargal Marcaguerra"",""seen"":""1413:0.6229:0.1937:7CC83A8633""}]","Mmm, pareces fuerte.
+
+Escucha, mi buen amigo Kargal necesita nuevos reclutas para una misión en Los Baldíos. Sé que quieres servir bien a la Horda. Pues esta es tu oportunidad.
+
+Lleva esta carta de reclutamiento a Kargal, a ver si la firma.","Sigue la carretera occidental de Cerrotajo a Los Baldíos. Pasa el puente. 
+
+Detente en la avanzada orca que hay al otro lado del puente. 
+
+Entrega tu carta de reclutamiento a Kargal Marcaguerra, en la Avanzada de Los Baldíos.","¿Qué quieres, cachorrito? Si no estás aquí para alistarte, no tengo tiempo para ti.","¿Así que te manda Takrin? Es un rastreador excelente, no sé qué haría sin él.
+
+Firmaré tu carta de reclutamiento, pero lo que necesitamos es tener a alguien en El Cruce.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+842,esES,Servicio militar en El Cruce,12,,,,,,,,,,900,,,,,"[[4995,1]]","[[4995,1]]",844,"[[""log"",1,""Sigue la carretera occidental desde la Avanzada de Kargath . \n\nGira a la izquierda en la intersección y sigue la carretera hacia el sur.  \n\nEncuentra a Sergra Espinoscura en el cruce de carreteras que hay en El Cruce.""]]","[{""kind"":""npc"",""id"":3337,""name"":""Kargal Marcaguerra"",""seen"":""1413:0.6229:0.1937:7CC83A8633""}]","[{""kind"":""npc"",""id"":3338,""name"":""Sergra Espinoscura"",""seen"":""1413:0.5223:0.3096:B3BE402F21""}]","Lleva esta carta de reclutamiento firmada a El Cruce.
+
+Sergra Darkthorn, maldita sea su estampa, es quien está al mando allí. Es una tipa desagradable que te enredará de mala manera antes de dejarte hacer nada útil. Thrall está convencido de que es especial, pero yo no lo tengo tan claro.
+
+Tendrás que formarte tu propia opinión...","Sigue la carretera occidental desde la Avanzada de Kargath . 
+
+Gira a la izquierda en la intersección y sigue la carretera hacia el sur.  
+
+Encuentra a Sergra Espinoscura en el cruce de carreteras que hay en El Cruce.","Vaya, vaya, vaya, ¿qué tenemos aquí? ¿Kargal me considera merecedora de otro recluta?","Muy bien, $N. ¿Quieres ganarte un sustento en la Horda? Pues aquí hay mucho que hacer, así que escucha con atención lo que voy a decirte.
+
+Veo en tu mirada una insolencia que no pienso tolerar. El propio Thrall ha decretado que la Horda debe tratar a las mujeres como iguales. Si me faltas al respeto de cualquier manera, prepárate para conocer el dolor, el auténtico dolor.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+844,esES,La amenaza de los zancudos de llanura,12,,,,,,,,,500,900,,,,,,,,"[[""item"",7,""Pico de zancudo de llanura""]]","[{""kind"":""npc"",""id"":3338,""name"":""Sergra Espinoscura"",""seen"":""1413:0.5223:0.3096:B3BE402F21""}]",,"Tu primera presa será fácil.
+
+Los zancudos de llanura del este han estado acechando nuestros suministros de comida y se han convertido en un estorbo.
+
+Acaba con los zancudos de llanura y tráeme sus picos.",Reúne 7 picos de zancudos de llanura y llévaselos a Sergra Espinoscura en El Cruce.,,,"{""objective"":2,""text"":2}",
+869,esES,Los raptores ladrones,13,,,,,,,,,600,900,,,,,,,,"[[""item"",12,""Cabeza de raptor""]]","[{""kind"":""npc"",""id"":3464,""name"":""Gazrog"",""seen"":""1413:0.5195:0.3038:2B3587CF0C""}]",,"No hace mucho tiempo, robaron un cargamento de plata de nuestra torre de vigilancia. Serviría para pagar los sueldos de los guardias de El Cruce así que queremos recuperar esa plata.
+
+Lo extraño es que... atrapamos a uno de los ladrones la noche del robo. Y... ¡era un raptor! ¡Increíble!
+
+Que me aspen si sé para qué querrían los raptores la plata. Pero no me importa, solo quiero ver a esos raptores muertos ¡para que no vuelvan a robarnos!
+
+Caza a esos raptores en Los Baldíos. ¡Y tráeme sus cabezas!",Llévale 12 cabezas de raptor a Gazrog en El Cruce.,,,"{""objective"":2,""text"":2}",
 971,esES,El conocimiento de las profundidades,23,,,,81,,1,,,,6550,,"[[6743,1]]",,,,,,"[[""item"",1,""Manuscrito de Lorgalis""]]","[{""kind"":""npc"",""id"":2786,""name"":""Gerrig Agarrahueso"",""seen"":""1455:0.5057:0.0595:5F90BF294C""}]",,"Como puede que ya sepas, recopilo conocimiento. Conocimiento antiguo. Conocimiento con poder. Conocimiento que abre puertas y puede despertar a los Durmientes.
 
 Se dice que un antiguo documento, el manuscrito de Lorgalis, se halla en las Cavernas Anegadas de Vallefresno. Allí vivieron unos elfos que murieron hace mucho. Acumularon mucha sabiduría antes de que su ciudad se arruinara.
@@ -807,6 +999,14 @@ Busca el manuscrito en las Cavernas Anegadas. Nunca olvidaré este favor. Ni siq
 982,esES,"Profundo océano, mar inmenso",17,,,,,,,,,1800,1250,,,"[[15401,1],[15402,1],[270004,1]]",,,,,,"[{""kind"":""npc"",""id"":6301,""name"":""Gorbold Mano de Acero"",""seen"":""1439:0.3811:0.4124:99DB3EA20E""}]",,"En Costa Oscura, al norte de aquí, naufragaron dos barcos, el Amanecer de plata y el Halo de bruma. Hace un tiempo, los dos barcos fueron abordados por unos murlocs cuando navegaban hacia Auberdine. Ahora yacen en el fondo del océano como trofeos de esos demonios.
 
 Los capitanes no sobrevivieron y sus cuadernos de bitácora y otros efectos aún siguen en sus cajas fuertes. Me gustaría que los recuperaras para nosotros. Es importante para los miembros de la tripulación que aún están por aquí.",Recupera la caja fuerte del Amanecer de plata y la caja fuerte del Halo de bruma para Gorbold Mano de Acero de Auberdine. Ambos objetos deberían estar en los cascos de los navíos naufragados al norte de la aldea.,,,"{""objective"":2,""text"":2}",
+1013,esES,El Libro de Ur,26,,,,,,,,,,5600,,,"[[6335,1],[4534,1],[270030,1]]",,,,,,"[{""kind"":""npc"",""id"":2934,""name"":""Vigilante Bel'dugur"",""seen"":""1458:0.5373:0.5409:E31319A41B""}]",,"$N, en el Castillo de Colmillo Oscuro hay un libro que deseo para mi colección: el Libro de Ur. Ur era un gran mago de Dalaran antes de que llegara la Plaga; sus estudios sobre otros mundos son muy valiosos para... ciertas facciones entre los Renegados. 
+
+Ve al castillo y tráeme el libro. Informaré a la Dama Oscura de tus servicios...",Lleva el Libro de Ur al guardián Bel'dugur al Apothecarium de Entrañas.,,,"{""objective"":2,""text"":2}",
+1061,esES,Los espíritus del Espolón,17,,,,,,,,,,320,,,,,,,,,"[{""kind"":""npc"",""id"":4047,""name"":""Zor Soliárbol"",""seen"":""1454:0.3896:0.3797:2A0EF9FCEB 1454:0.3869:0.3846:2A0EF9FCEB""}]",,"Los espíritus de Sierra Espolón están enojados por la intrusión de los goblins y sus siervos. Por eso la tierra se ha lamentado y aquellos que aún escuchan han oído su súplica.
+
+Se envió a Seereth Rompepedras, una prometedora chamán de la Horda. Nos dijo que los goblins están deforestando la tierra a gran velocidad y pidió ayuda.
+
+Ve a Sierra Espolón a hablar con ella; su campamento está cerca de la Vega del Gran Bosque. Lo mejor será que sigas el camino hacia el oeste desde El Cruce, en Los Baldíos.",Habla con Seereth Rompepedras en Sierra Espolón.,,,"{""objective"":2,""text"":2}",
 1078,esES,Escamas cristalizadas para Mauren,26,,,,,,,,,,2100,,"[[6677,1]]",,,,,,"[[""item"",8,null]]","[{""kind"":""npc"",""id"":4078,""name"":""Collin Mauren"",""seen"":""1453:0.5287:0.8648:E1176F79C5""}]",,"Todos los viajeros siguen preguntándome por Sierra Espolón. Parece ser un lugar muy popular para aventureros... No importa si buscas dracoleones, elementales, o tienes algo que hacer con Ventura y Cía.
 
 En La Vega Carbonizada, en Espolón, solía haber una especie de basiliscos cuyas escamas, al molerlas, producían un increíble componente para alguno de los hechizos que he creado.
@@ -925,6 +1125,34 @@ Busca al clérigo oscuro Beryl en Rémol cuando estés preparado para seguir apr
 5725,esES,Poder destructivo,16,,,,81,,1,,,,2950,,,"[[15449,1],[15450,1],[15451,1]]",,,,,"[[""item"",1,""Hechizos de las Sombras""],[""item"",1,""Encantamientos desde el infierno""]]","[{""kind"":""npc"",""id"":2425,""name"":""Varimathras"",""seen"":""1458:0.5607:0.9184:168F2BDEBB""}]",,"Muchos integrantes de la Legión ofrecen regalos a sus seguidores, como seguro que ya sabes. La Dama Oscura cree que muchos de estos regalos estarían mejor en su poder que en manos de esos... que no son tan avezados.
 
 Una secta del Consejo de la Sombra, oculta en las cavernas situadas bajo Orgrimmar y conocida como Espada Abrasadora, es un excelente ejemplo. La Dama sabe que los miembros de la secta Espada Abrasadora se han hecho con dos poderosos libros de hechizos que le gustaría ""tomar prestados"". Tú serás quien los consiga para ella.","Llévale los libros Hechizos de las Sombras y Encantamientos desde el infierno a Varimathras, que está en Entrañas.",,,"{""objective"":2,""text"":2}",
+5726,esES,Enemigos ocultos,12,,,,,,,,,250,900,,,,,"[[14544,1]]",,5727,"[[""item"",1,""Insignia de Teniente""]]","[{""kind"":""npc"",""id"":4949,""name"":""Thrall"",""seen"":""1454:0.3185:0.3787:B22CC8B16E""}]","[{""kind"":""npc"",""id"":4949,""name"":""Thrall"",""seen"":""1454:0.3185:0.3779:B22CC8B16E""}]","No tolero a los traidores, $N. Pero sería necio mostrar mis cartas demasiado pronto; no eliminaría la corrupción de nuestras tierras y la infestación sería aún peor.
+
+Pero tú, joven errante, podrías ir hasta donde no llegaron mis agentes y averiguar la verdad.
+
+Si eres lo bastante valiente, ve a Roca del Cráneo, al este de Orgrimmar, consigue una insignia de general de Filo Ardiente y tráemela.",Lleva una insignia de General a Thrall a Orgrimmar.,"¿Traes la insignia, $N?
+
+La necesitamos para infiltrarnos en lo que creo que es la mayor amenaza para la Horda y conseguir la paz.
+
+Descubrirás los extremos a los que orcos y humanos pueden llegar cuando los motiva el ansia de poder y la codicia. Te encontrarás en medio de una guerra cuya existencia no sospechabas.","Que los espíritus te bendigan, $N, puede que seas tú quien vaya a librarme de mi mayor temor. Me recuerdas a mí mismo cuando tenía tu edad. Daré órdenes para que recibas la recompensa apropiada si sobrevivimos lo que se avecina.
+
+Pero ya tendremos tiempo para alabanzas; comparado con lo que te espera, aún no has hecho nada... Pero has empezado bien.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+5727,esES,Enemigos ocultos,12,,,,,,,,,,460,,,,,,,5728,"[[""monster"",1,""Observar la reacción de Neeru Hojafuego""]]","[{""kind"":""npc"",""id"":4949,""name"":""Thrall"",""seen"":""1454:0.3185:0.3779:B22CC8B16E""}]","[{""kind"":""npc"",""id"":4949,""name"":""Thrall"",""seen"":""1454:0.3183:0.379:B22CC8B16E""}]","Veamos si la insignia vale la pena el esfuerzo.
+
+En la ciudad hay un brujo que cree que aún confío en él. No sabe que he descubierto su traición: es el jefe de Filo Ardiente. Pero no te enfrentes con él ahora; podemos usarlo contra nuestros enemigos.
+
+LLévale esta insignia; está en el Circo de las Sombras, aquí en Orgrimmar. Vuelve después de hablar con él y dime si ha creído que eras de los suyos.",Lleva la insignia de General a Neeru Hojafuego. Averigua si cree que eres miembro de Filo Ardiente; luego ve a ver a Thrall a Orgrimmar.,,"¡Excelente, $C!
+
+Lo que has conseguido hoy no es más que el primer paso de un largo camino que nos llevará a destruir el Consejo de la Sombra.
+
+Cuéntame todo lo que dijo y no te dejes ni una coma; todo puede ser importante.","{""text"":2,""objective"":2,""completion"":2}",
+5728,esES,Enemigos ocultos,16,,,,81,,1,,,800,2350,,,,,,,,"[[""monster"",1,""Bazzalan""],[""monster"",1,""Jergosh el Convocador""]]","[{""kind"":""npc"",""id"":4949,""name"":""Thrall"",""seen"":""1454:0.3183:0.379:B22CC8B16E""}]",,"Así que jefes de Espada Abrasadora, ¿eh? Interesante... Si son los más cercanos a Neeru, tienen que ser nuestro primer objetivo. El sátiro Bazzalan y el otro que mencionó Neeru, creo que era un brujo, deben ser eliminados.
+
+Vuelve al Circo de las Sombras y entra en la Sima Ígnea. Liquida al sátiro y al brujo, pero que Neeru no se entere de que has sido tú. Tiene que seguir creyendo que eres de los suyos.",Mata a Bazzalan y a Jergosh el Invocador y ve a ver a Thrall a Orgrimmar.,,,"{""objective"":2,""text"":2}",
+5761,esES,Matar a la bestia,16,,,,81,,1,,,800,2350,,,,,"[[14540,1]]",,,"[[""item"",1,""Corazón de Taragaman el Hambriento""]]","[{""kind"":""npc"",""id"":3216,""name"":""Neeru Hojafuego"",""seen"":""1454:0.496:0.5036:F9406B039C""}]","[{""kind"":""npc"",""id"":3216,""name"":""Neeru Hojafuego"",""seen"":""1454:0.4948:0.5027:F9406B039C 1454:0.4965:0.5061:F9406B039C""}]","Mi trabajo principal consiste en erradicar a las criaturas responsables de la infestación demoníaca en nuestra maravillosa ciudad. Filo Ardiente es una amenaza, pero hay otras, como Espada Abrasadora, que reside en la Sima Ígnea e intenta subvertir a miembros de la Horda en secreto.
+
+Para detenerlos debemos eliminar a su jefe, un guardia maldito llamado Taragaman el Hambriento.
+
+Mátalo y entrégale su corazón a Thrall; eso lo tranquilizará.","Ve a la Sima Ígnea, mata a Taragaman el Hambriento y llévale su corazón a Neeru Hojafuego a Orgrimmar.",¿Has aniquilado ya a la bestia? Debía de ser el jefe de Espada Abrasadora en la Sima Ígnea.,,"{""progress"":2,""text"":2,""objective"":2}",
 6321,esES,Suministros para El Sepulcro,10,,,,,,,,,,210,,,,,"[[16209,1]]",,6323,"[[""log"",1,""Lleva el pedido de Podrig a Karos Razok.""]]","[{""kind"":""npc"",""id"":6389,""name"":""Guardia de la Muerte Podrig"",""seen"":""1421:0.4345:0.4158:565AEC7FBB""}]","[{""kind"":""npc"",""id"":2226,""name"":""Karos Razok"",""seen"":""1421:0.4557:0.4253:0D446CEF8F""}]","El ejecutor Hadrec me pidió que llevara parte de nuestro equipamiento hasta El Sepulcro. Con la Plaga y cosas mucho peores acechando en los bosques, no quiere que los guardias de la muerte tengan escasez de equipamiento.
 
 En general, tenemos bastantes suministros, pero necesitamos más armas para reemplazar las que perdimos en el campo de batalla.
@@ -949,6 +1177,14 @@ Marla escapó a la no-muerte, solo para morir a manos de su enajenado marido. Pe
 
 Ahora Samuel Fipps vaga por un campamento en ruinas que se encuentra en un camino al noreste de Camposanto. Acaba con él. Haz realidad el deseo de Marla. Entiérralo con ella, en la primera fila de nuestro cementerio.",Lleva los restos de Samuel Fipps a la tumba de Marla y luego vuelve con el novicio Elreth.,,"Hoy has hecho una buena acción, $N. Aunque nuestra lucha contra la Plaga continúa, esperemos que Marla y Samuel encuentren la paz, juntos, en su última morada. Como muestra de gratitud, te pido que aceptes uno de estos manuales que he encontrado.","{""text"":2,""objective"":2,""completion"":2}",
 7791,esES,Un donativo de lana,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":14722,""name"":""Clavicus Knavingham"",""seen"":""1453:0.5392:0.8146:27B422606D""}]",,,,,,,
+7826,esES,Un donativo de lana,60,,,,,,,,,,,,,,,"[[2592,60]]",,,,"[{""kind"":""npc"",""id"":14726,""name"":""Rashona Straglash"",""seen"":""1454:0.635:0.5124:25001E4760""}]","[{""kind"":""npc"",""id"":14726,""name"":""Rashona Straglash"",""seen"":""1454:0.635:0.5124:25001E4760""}]",,,"Estamos haciendo una colecta de paño de lana. Si nos das 60 piezas de paño de lana, ganarás el reconocimiento de Orgrimmar por tu generosidad. Con 60 piezas por tu parte es suficiente; conseguiremos más por otros medios.
+
+Si tienes las 60 piezas de paño de lana y las quieres donar, puedo cogerlas ahora.",,"{""progress"":2}",
+7926,esES,La Feria de la Luna Negra,60,,,,,,,,,,650,,,,,,,,"[[""log"",1,""Entrega el vale a Gelvas Roñas, que estará justo pasada la entrada de la Feria de la Luna Negra.""]]","[{""kind"":""npc"",""id"":14843,""name"":""Kruban Filoscuro"",""seen"":""1454:0.5243:0.6685:50B767576B""}]",,"¡La Feria de la Luna Negra está al caer! ¡No te la pierdas cuando visite la zona!
+
+Si tienes interés, toma este vale y canjéalo a Gelvas Roñas, dentro de la feria.
+
+Ahora mismo la feria está en Cima del Trueno, en Mulgore. ¡No te la pierdas!","Entrega el vale a Gelvas Roñas, que estará justo pasada la entrada de la Feria de la Luna Negra.",,,"{""objective"":2,""text"":2}",
 8368,esES,La batalla por Garganta Grito de Guerra,19,,,,,,,,,1100,725,,,,,,,,,"[{""kind"":""npc"",""id"":15350,""name"":""Belisario de la Horda"",""seen"":""1458:0.5829:0.9751:3CB508D7E4""}]",,"La batalla de la Garganta Grito de Guerra contra las centinelas Ala de Plata tiene una importancia vital. Con la excusa de estar protegiendo un bosque que no les pertenece, la Alianza intenta negar a la Horda una de sus principales fuentes de recursos madereros.
 
 ¡No debemos permitirlo, $N! ¡Vuelve a verme cuando puedas demostrar que has servido a la Horda dignamente!",Entrega 3 marcas de honor de Grito de Guerra a un Belisario de la Horda fuera de los campos de batalla.,,,"{""objective"":2,""text"":2}",
@@ -962,6 +1198,9 @@ El bosque forma una barrera estratégica que permite defender Vallefresno contra
 Lo que tenemos en la Cuenca de Arathi es un considerable suministro de recursos a disposición del bando que primero los reclame.
 
 Si la Alianza se alza con la victoria, tendremos más espadas y picos para nuestras tropas. Si ganara la Horda, ¡esas espadas y picos pasarían a amenazarnos! Ha llegado el momento de ayudar a la Alianza en la Cuenca de Arathi, $N.",Entrega 3 marcas de honor de la Cuenca de Arathi a un Brigadier general de la Alianza fuera de los campos de batalla.,,,"{""objective"":2,""text"":2}",
+78127,esES,El compendio de Dalaran,20,,,,,,,,,125,160,,,,,"[[209844,1]]",,,,"[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7372:0.3299:B6225640F6""}]","[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7372:0.3299:B6225640F6""}]",,,¿Traes algo que añadir a nuestra colección?,"Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.
+
+Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.","{""progress"":2,""completion"":2}",
 78142,esES,Encantamientos y embelesamientos,20,,,,,,,,,125,160,,,,,"[[209845,1]]",,,,"[{""kind"":""npc"",""id"":211033,""name"":""Garion Wendell"",""seen"":""1453:0.4912:0.8664:B42A29DBEB""}]","[{""kind"":""npc"",""id"":211033,""name"":""Garion Wendell"",""seen"":""1453:0.4912:0.8664:B42A29DBEB""}]",,,¿Traes algo que añadir a nuestra colección?,"Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.
 
 Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.","{""progress"":2,""completion"":2}",
@@ -971,6 +1210,12 @@ Entre las provisiones tiradas por ahí, encuentras una nota medio quemada>.
 
 ""No todo lo que arde se pierde. Busca la tierra gemela, encuentra el lugar"".",Los restos chamuscados de la nota son tu única guía.,,,"{""objective"":2,""text"":2}",
 79092,esES,Diario de investigación del archimago Theocritus,20,,,,,,,,,125,160,,,,,"[[203755,1]]",,,,"[{""kind"":""npc"",""id"":211033,""name"":""Garion Wendell"",""seen"":""1453:0.4912:0.8664:B42A29DBEB""}]","[{""kind"":""npc"",""id"":211033,""name"":""Garion Wendell"",""seen"":""1453:0.4912:0.8664:B42A29DBEB""}]",,,¿Traes algo que añadir a nuestra colección?,"Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.
+
+Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.","{""progress"":2,""completion"":2}",
+79095,esES,Manual de metafísica del boticario,20,,,,,,,,,125,160,,,,,"[[208185,1]]",,,,"[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7372:0.3299:B6225640F6""}]","[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7372:0.3299:B6225640F6""}]",,,¿Traes algo que añadir a nuestra colección?,"Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.
+
+Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.","{""progress"":2,""completion"":2}",
+79096,esES,Ataeric: sobre curiosidades Arcanas,20,,,,,,,,,125,160,,,,,"[[210177,1]]",,,,"[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7372:0.3299:B6225640F6""}]","[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7372:0.3299:B6225640F6""}]",,,¿Traes algo que añadir a nuestra colección?,"Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.
 
 Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.","{""progress"":2,""completion"":2}",
 86613,esES,Herramientas de excavación,18,,,,,,,,,1000,1350,,,,,"[[278398,6]]","[[278398,1]]",,"[[""item"",6,""Herramientas de excavación""]]",,"[{""kind"":""npc"",""id"":1344,""name"":""Prospector Vetaferro"",""seen"":""1432:0.6591:0.6566:FE5F87E15E""}]",Las herramientas de excavación que quedaron atrás cuando los enanos huyeron de los troggs parecen intactas en su mayoría. Serán de gran ayuda para su trabajo si se las devuelves.,Devuelve 6 herramientas de excavación a Magmar Ceñimal.,Solo tenemos que... eh... adaptar la excavación y volveremos a ponernos a trabajar.,"¡Nuestras herramientas!
@@ -1063,6 +1308,12 @@ Está obsesionado con las diferentes profesiones artesanales del Bosque de Elwyn
 Parece que se han llevado un montón de libros. Hay estanterías enteras vacías. Quizá deberías preguntarle al hermano Paxton qué quiere que hagas al respecto.
 
 Ya que estás aquí, ¿podemos hablar sobre las profesiones? Estaré encantado de ayudarte con cualquier duda que tengas o de indicarte dónde están los instructores locales.","{""text"":2,""objective"":2,""completion"":2}",
+92401,esES,Una petición aterradora,22,,,,81,,1,,,,4600,,,"[[251485,1],[251486,1]]",,,,,"[[""event"",1,""Investiga la desaparición de Edward Tejecorazón en las Ruinas de Lordaeron.""]]","[{""kind"":""npc"",""id"":250686,""name"":""Tabitha Tejecorazón"",""seen"":""1421:0.4449:0.4293:C37FDABA5B 1421:0.4446:0.4298:1D6D0BB66B""}]",,"Mi marido, Edward...
+
+No ha regresado de su viaje semanal al cementerio de las ruinas de Lordaeron. Nuestro hijo falleció cuando Arthas arrasó la ciudad, y a mi querido Edward todavía lo consumen la culpa y la pena de no haber encontrado su cuerpo. He intentado advertirle que no vaya por esas ruinas infestadas, pero se niega a rendirse. Intento no preocuparme, pero han pasado días.
+
+Allí hay cosas a las que no puedo enfrentarme. Si quieres hacerte cargo, me gustaría saber qué ha sido de mi marido.",Investiga la desaparición de Edward Tejecorazón en las Ruinas de Lordaeron.,,,"{""objective"":2,""text"":2}",
+92422,esES,La cólera de Rath'mael,22,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":251001,""name"":""Guardia de la Muerte Kristof"",""seen"":""1420:0.6522:0.6013:0B77AD5858""}]",,,,,,,
 92742,esES,Probar los pozos,12,,,,,,,,,250,270,,,,,"[[254546,1],[254547,1],[254545,1]]","[[254545,1]]",,"[[""item"",1,""Muestra de agua de la Finca de Jansen""],[""item"",1,""Muestra de agua de la Granja de Molsen""]]","[{""kind"":""npc"",""id"":253092,""name"":""Alba Lunajusta"",""seen"":""1436:0.5244:0.5303:604B77394B 1436:0.5241:0.5305:FA2BC62A59""}]","[{""kind"":""npc"",""id"":253092,""name"":""Alba Lunajusta"",""seen"":""1436:0.5241:0.5305:FA2BC62A59""}]","Debemos determinar el origen y la naturaleza del veneno que corrompe estas tierras. Comencemos con el agua subterránea de las granjas de la zona.
 
 Ve a la Finca de Jansen y a la Granja de Molsen, al norte y al noroeste de aquí respectivamente, y consigue muestras de los pozos.",Usa el equipo de muestras de agua de pozo para conseguir muestras de los pozos de la Finca de Jansen y la Granja de Molsen.,¿Has conseguido todas las muestras?,Gracias. Veamos...,"{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
@@ -1100,6 +1351,9 @@ Pero dejemos a un lado las supersticiones y los rumores, $N. Gracias por los eli
 95328,esES,Residuo de horror susurrante,13,,,,,,,,,600,900,,,,,"[[268812,1]]",,,"[[""item"",1,""Residuo de horror susurrante""]]",,"[{""kind"":""npc"",""id"":4607,""name"":""Padre Lankester"",""seen"":""1458:0.496:0.155:8DD6CAE4FE""}]","En contra de lo que te dicta el sentido común, recoges y guardas los restos viscosos de la bestia. Puede que alguien en Entrañas les encuentre algún uso.","Entrega el residuo de horror susurrante al padre Lankester en el Barrio de la Guerra, en Entrañas.","¿Tienes algo para mí, $C?","Qué espécimen más interesante. ¿Dices que proviene de las profundidades del Bosque Susurrante? Es bien sabido que ese asqueroso lugar tiene la mancha del Vacío.
 
 Agradezco la oportunidad de explorar los misterios de las Sombras, $C. Permíteme que te ofrezca un pago por tus descubrimientos.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+95981,esES,Vigilar los caminos,20,,,,,,,,,,1550,,"[[281265,1]]",,,,,,"[[""monster"",8,""Vigilante Dalaran""],[""monster"",8,""Zahorí Dalaran""]]","[{""kind"":""npc"",""id"":2121,""name"":""Sacerdote de las Sombras Allister"",""seen"":""1421:0.4402:0.4083:5C03911B3A""}]","[{""kind"":""npc"",""id"":2121,""name"":""Sacerdote de las Sombras Allister"",""seen"":""1421:0.4404:0.4093:75BF40CCAC""}]","Quitarles sus colgantes solo es el primer paso. Si de verdad los Kirin Tor han establecido un suministro estable de reliquias desde Dalaran, debemos cortarlo de raíz.
+
+Inspecciona los caminos alrededor de Molino Ámbar en busca de zahoríes y vigilantes de Dalaran. Su presencia lleva demasiado tiempo permitiendo el libre acceso a nuestras fronteras. Si logramos mermar sus filas, al menos podremos evitar que esos colgantes lleguen al Bosque de Argénteos para empezar.",Mata a 8 zahoríes de Dalaran y a 8 vigilantes de Dalaran para el $C de las Sombras Allister en El Sepulcro.,,,"{""objective"":2,""text"":2}",
 96050,esES,Acampada para novatos: pesca,6,,,,,,,,,,140,,,,[1229745],,,,"[[""object"",1,""Mejora tu habilidad en pesca al 20""]]",,,"Puede que no te lo parezca, pero tu habilidad en pesca puede ser muy útil en un campamento.
 
 Creo recordar a alguien que puede enseñarte a crear un cuenco con pescado para tu campamento. Puedes usar este objeto para que tú y tus compañeros aventureros os alegréis la vista un poco. Un aventurero feliz es un aventurero fuerte, y no me cabe duda de que tus capacidades de combate lo demostrarán.",Habla con Paxton Ganter cerca del Lago Glacial en Dun Morogh para aprender a crear un objeto de acampada para tu profesión cuando hayas demostrado tu destreza en la habilidad.,,,"{""objective"":2,""text"":2}",
@@ -1125,6 +1379,12 @@ Cocinar no solo consiste en preparar platos sabrosos; es la piedra angular de tu
 Mejora tu habilidad en cocina y quizá consigas aprender a hacer hogueras aún más grandes.
 
 Ah, ¡y también puedes aprender otras habilidades comerciales de los instructores de oficio si dominas sus habilidades!","{""text"":2,""objective"":2,""completion"":2}",
+96822,esES,Por honor,7,,,,,,,,,,240,,,,,,,,"[[""item"",1,""Arco de asaltante""],[""item"",1,""Hacha de batalla de asaltante""],[""item"",1,""Escudo de asaltante""]]","[{""kind"":""npc"",""id"":266940,""name"":""Turroc"",""seen"":""1411:0.5398:0.4262:DF5D92D49E""}]",,"Perdimos a muchos valientes guerreros de la Horda cuando saqueamos el Fuerte de Tiragarde. Ahora que los humanos han reforzado las ruinas, no podemos recuperar los restos para honrar sus muertes como es debido.
+
+Ve a las ruinas que rodean el fuerte y busca las armas que dejaron atrás nuestros hermanos caídos. Las colocaremos en un lugar de honor.","Consigue el hacha de batalla de asaltante, el arco de asaltante y el escudo de asaltante a las afueras del Fuerte de Tiragarde y devuélveselo todo a Turroc en Cerrotajo.",,,"{""objective"":2,""text"":2}",
+96825,esES,La fruta que devuelve el mordisco,6,,,,,,,,,,270,,,,,,,,"[[""item"",8,""Fruto pera espinosa""]]","[{""kind"":""npc"",""id"":3191,""name"":""Cocinero Torka"",""seen"":""1411:0.5115:0.4248:766C8FB540""}]",,"Nuestros cazadores y pescadores traen abundante comida para nuestras tropas, pero pocas veces consiguen algo dulce.
+
+He visto un cactus que produce una fruta espinosa y deliciosa. Lo malo es que solo crece en las colinas del oeste, donde los malditos jabaespines tienen sus campamentos. Ábrete paso entre los jabaespines y tráeme algunas de esas frutas. Y ten cuidado: ¡las frutas tienen tantas espinas como los propios jabaespines!",El cocinero Torka de Cerrotajo quiere que recojas 8 frutos pera espinosa en las Tierras Crines de Acero que hay al oeste de la ciudad.,,,"{""objective"":2,""text"":2}",
 96895,esES,El emisario Argenta,12,,,,,,,,,250,460,,,,,,,96897,,"[{""kind"":""npc"",""id"":1738,""name"":""Guardia de la Muerte Terrence"",""seen"":""1420:0.6147:0.5344:C166077345""}]","[{""kind"":""npc"",""id"":267009,""name"":""Hadric Harlson"",""seen"":""1420:0.6586:0.6109:DC89990E25""}]","No sé si te has enterado, pero acaban de pasar por aquí dos emisarios de El Alba Argenta. No tengo nada en contra de su facción, pero tampoco me gusta que vayan merodeando a sus anchas por Tirisfal. Los dos eran Renegados, pero eso no me tranquiliza en absoluto.
 
 Uno de ellos acaba de irse en dirección sureste. Hay un grupo de cultores de la Plaga husmeando por las afueras de la ciudad en esa dirección. Si hubieran sabido de su presencia, no hay duda de que les habría llamado la atención.",Encuentra al miembro de El Alba Argenta cerca de la entrada de Entrañas.,,"Mantente a cubierto e intenta que no te vean, $C. No podemos tomarnos a esos sectarios a la ligera.","{""text"":2,""objective"":2,""completion"":2}",
@@ -1144,6 +1404,70 @@ Si quieres conocer más detalles sobre El Alba Argenta y nuestra misión, busca 
 Cuando nos retiramos a las Tierras de la Peste, temí que cayera en el olvido... y no me faltaban razones, pero me alegro de que Danitha y sus paladines se hayan hecho cargo de ella.
 
 Incluso ha bautizado la fortaleza en honor a... a un amigo común.","{""text"":2,""objective"":2,""completion"":2}",
+97003,esES,Chol'aruk el Devorador,21,,,,1,,,,,5000,4100,,,"[[276886,1],[276887,1],[276888,1],[276889,1]]",,,,,"[[""item"",1,""Cabeza de Chol'aruk""]]","[{""kind"":""npc"",""id"":267310,""name"":""Gur'ak"",""seen"":""1413:0.5262:0.2905:186922CDF7""}]",,"Tú, $C. Necesito tu ayuda. Hay rumores sobre una bestia que tiene su guarida en las profundidades de una cueva en la Colina Espinosa, al noreste de aquí. Los Crines de Acero la llaman Chol'aruk, o ""el Devorador"". Se dice que es cinco veces más grande que un jabaespín normal y que tiene una sed de sangre insaciable.
+
+La mayoría no se cree esas historias, pero yo sí... porque ya me he enfrentado a criaturas como esa antes.
+
+Busca su guarida y acaba con Chol'aruk. Tráeme su cabeza. Pero te lo advierto: prepárate bien y no vayas a solas.
+
+Sangre y truenos, $C.",Lleva la cabeza de Chol'aruk a Gur'ak en Los Baldíos.,,,"{""objective"":2,""text"":2}",
+97242,esES,El popurrí de Yelmak,15,,,,,,,,,,110,,,,,"[[277278,2],[277279,4]]",,,"[[""item"",2,""Puñado de eneas""],[""item"",4,""Cortes de apiáceas""]]","[{""kind"":""npc"",""id"":3348,""name"":""Kor'geld"",""seen"":""1454:0.5621:0.344:D94C78D874""}]","[{""kind"":""npc"",""id"":3348,""name"":""Kor'geld"",""seen"":""1454:0.5616:0.3437:D94C78D874""}]","Yelmak no quiere que su aprendiz rompa nada. Bueno, nada más de lo que ya ha roto.
+
+Me ha dicho que el joven mezclador en prácticas es demasiado orgulloso como para pedir ayuda cuando realmente la necesita, y Yelmak quiere que prepare una receta casera en concreto.
+
+Recoge una mezcla de enea y apiácea de las plantas que crecen junto al estanque del Valle del Honor. Las recogería yo mismo, pero si saliera de la tienda, Whuut se daría cuenta de que estamos cediendo a sus caprichos.",Recoge algunos esquejes de las apiáceas y de las eneas que crecen alrededor del estanque del Valle del Honor y entrégaselos a Kor'geld en la tienda de Alquimia y pociones de Yelmak.,Descubrimos fórmulas y recetas dando a conocer ingredientes antiguos a las nuevas generaciones para que experimenten con ellos a su manera.,"Este tipo de apiácea y de enea son exclusivos de Orgrimmar. Se alimentan del agua de los manantiales de las montañas de Azshara y de sus minerales, que contiene un gran poder.
+
+Se las daré a Yelmak. Quizá con una lección práctica consiga recuperar la confianza de Whuut.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+97246,esES,A plato puesto,15,,,,,,,,,,110,,,,,,,97249,,"[{""kind"":""npc"",""id"":268701,""name"":""Thatog"",""seen"":""1454:0.557:0.7215:EB3E3DA0D6""}]","[{""kind"":""npc"",""id"":3368,""name"":""Borstan"",""seen"":""1454:0.5737:0.5331:7B78B208C6""}]","Mi hijo, Migi, se pasa todo el día fuera jugando con sus amigos. Le digo que pase a ver a Borstan a por la comida, pero sé que casi nunca lo hace, porque siempre vuelve a casa muerto de hambre. ¡Estos niños creen que sus juegos son más importantes que su propia salud!
+
+Por favor, pásate por la Fosa de lava de Borstan y dile que vas a por el almuerzo de Migi. Seguramente encuentres a mi hijo jugando detrás del Fuerte Grommash.
+
+Ojalá pudiera ir yo, pero tengo un montón de trabajo que hacer y no puedo vigilar cada una de sus comidas.",Visita la Fosa de lava de Borstan y dile que Thatog quiere que le entregues personalmente el almuerzo de Migi.,,"Claro. Los padres de Migi y yo tenemos un acuerdo para que se pase a por su comida todos los días, pero la realidad es que solo puedo asegurarme de que coma si realmente viene a recogerla.
+
+Hay semanas que se pasa días sin venir a por ella. Me pregunto de dónde saca la energía para pasarse todo el día jugando.","{""text"":2,""objective"":2,""completion"":2}",
+97249,esES,Comida favorita,15,,,,,,,,,,110,,,,,"[[277284,1]]",,,"[[""log"",1,""Llévale el almuerzo a Migi detrás del Fuerte Grommash.""]]","[{""kind"":""npc"",""id"":3368,""name"":""Borstan"",""seen"":""1454:0.5737:0.5331:7B78B208C6""}]","[{""kind"":""npc"",""id"":268682,""name"":""Migi"",""seen"":""1454:0.3686:0.2899:5A2C6CA151""}]","Ahora que sé que a sus padres les preocupa si realmente está comiendo, se me ha ocurrido una idea.
+
+Me hicieron prometer que no le prepararía la misma comida todos los días para que Migi fuera desarrollando su paladar. Pero la verdad es que solo aparece cuando preparamos los bocadillos de panceta glaseada con el ahumador. Hemos empezado a desmenuzar los trocitos crujientes glaseados que sobran para usarlos como aderezo, algo que podemos añadir a diario. 
+
+Llévale esto. ¡Quizá empiece a venir más temprano y se traiga amigos!",Llévale el almuerzo a Migi detrás del Fuerte Grommash.,Creo que podemos ganar...,"¿Carne de Borstan? ¿Para mí?
+
+¡Oh!
+
+Vaya... ¡Huele de maravilla! ¡Qué rico!
+
+Gracias por traerme la comida. Cuando mis amigos y yo pasamos de camino hacia el Fuerte Grommash, solo con los olores ya sé lo que Borstan va a servir cada día. ¡Esto sabe a mi plato favorito, la panceta glaseada! Aunque... es diferente. Da igual, ¡me encantan estas migas de sabor intenso!
+
+Si la comida va a estar igual de rica todos los días, ¡creo que nos tocará dejar de jugar para ir a zampar todos juntos!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+97275,esES,Elaboración a fuego lento,15,,,,,,,,,,800,,,"[[3385,2],[929,2]]",,"[[277566,1]]",,,"[[""log"",1,""Dale la poción de Yelmak a Whuut.""]]","[{""kind"":""npc"",""id"":3347,""name"":""Yelmak"",""seen"":""1454:0.5676:0.3333:72562CCD8C""}]","[{""kind"":""npc"",""id"":11046,""name"":""Whuut"",""seen"":""1454:0.5599:0.3304:860756AE79""}]","Whuut es un prodigio, de eso no hay duda, pero no tiene la experiencia ni la sabiduría necesarias con la vara para remover para respetar los procesos alquímicos.
+
+Está agotando los componentes más raros y exóticos que tenemos disponibles sin pararse a practicar y perfeccionar sus habilidades más básicas primero.
+
+Dale esta poción que he elaborado en un momentillo. Se replanteará todo lo que está haciendo cuando descubra que los remedios locales y trabajar con mesura son lo que de verdad hacen al maestro.",Dale la poción de Yelmak a Whuut.,"Veamos, ¿qué necesito ahora? Loto negro... Salviargenta de montaña...","¿Qué? ¿Cómo?
+
+¿Dices que Yelmak ha preparado esta poción solo utilizando apiácea y enea? No sabía que los alquimistas necesitaran estas plantas tan comunes que vemos a diario.
+
+Tal vez tenga razón. Puede que me esté perdiendo muchas cosas al centrarme primero en la flora más rara y menos estudiada.
+
+$N, elige una de estas pociones que ya tenía preparadas. Te agradezco que te hayas tomado la molestia de visitar nuestra tienda.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+97281,esES,Una tormenta inminente,11,,,,,,,,,,700,,,,,,,97282,,,"[{""kind"":""npc"",""id"":3293,""name"":""Rezlak"",""seen"":""1411:0.4641:0.2295:F2805980AA""}]","<Ante ti se encuentra un extraño orbe sin brillo. Al cogerlo, parece vibrar en su interior una pequeña corriente eléctrica. Cuando lo examinas atentamente, ves una oscura niebla que se arremolina en su interior, y, de vez en cuando, se aprecia una pequeña chispa eléctrica.
+
+Es evidente que la arpía lo estaba usando para algo. Puede que interese a Rezlak>.","Llévale el orbe de tormenta sin brillo a Rezlak, cerca del Barranco Árido.",,Guau. ¿Dónde has encontrado esta maravilla? Me recuerda a otra cosa que mi jefe Gazlowe solía decirme...,"{""text"":2,""objective"":2,""completion"":2}",
+97282,esES,Potencial tormentoso,10,,,,,,,,,,500,,,"[[281274,1],[287060,1]]",,,,,"[[""item"",5,""Órgano de truenagarto cargado""]]","[{""kind"":""npc"",""id"":3293,""name"":""Rezlak"",""seen"":""1411:0.4641:0.2295:F2805980AA""}]","[{""kind"":""npc"",""id"":3293,""name"":""Rezlak"",""seen"":""1411:0.4641:0.2295:F2805980AA""}]","""Rezlack, cuando se te presenta una oportunidad, tienes que aprovecharla"". Es otra de las perlas que me enseñó Gazlowe, y pienso ponerla en práctica.
+
+Este orbe no parece estar dañado, solo sin energía. ¡Pero tengo una idea para sobrecargarlo y devolverle todo su poder!
+
+Hay un puñado de truenagartos en un desfiladero al oeste de aquí. Sus órganos tienen una fuerte carga eléctrica que sería perfecta para esto.
+
+¡Tráeme algunos!","Llévale 5 órganos de truenagarto cargados a Rezlak, cerca del Barranco Árido.",,,"{""objective"":2,""text"":2}",
+97326,esES,Descanso rocoso,15,,,,,,,,,,550,,,"[[281269,1],[281270,1],[281271,1],[281272,1],[281273,1]]",,"[[277952,8]]",,,"[[""item"",8,""Roca suave""]]","[{""kind"":""npc"",""id"":268684,""name"":""Thra"",""seen"":""1454:0.3488:0.288:B3349CDE0B""}]","[{""kind"":""npc"",""id"":268684,""name"":""Thra"",""seen"":""1454:0.3485:0.2898:B3349CDE0B""}]","¡Oye! ¿Tienes un momento para echarnos una mano? Sé que sí, se te nota en cómo sonreías mientras nos mirabas jugar.
+
+Este sitio detrás del Fuerte Grommash está genial porque hay espacio de sobra para colocar nuestras figuritas. Pero no mola porque no tenemos suficientes piedras para hacer sillas o mesas.
+
+Eres grande y fuerte... ¿puedes traernos algunas piedras medianas y lo bastante lisas como para sentarnos en ellas para descansar?",Llévale 8 rocas suaves a Thra detrás del Fuerte Grommash.,¡Qué bien! ¡No tenemos que sentarnos en el suelo!,"¡Qué fuerte! ¿Cómo has podido cargar con tantas?
+
+Molan mogollón. ¡Y la mayoría son planas! Ahora que las has traído hasta aquí, podemos arrastrarlas para colocarlas justo donde queramos.
+
+¡Gracias, $N!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 97558,esES,Pieles para los Renegados,11,,,,,,,,,300,650,,,"[[281283,1],[281284,1],[281285,1]]",,"[[278242,8],[278243,6],[278244,3]]",,,"[[""item"",8,""Membrana de ala de murciumbrío""],[""item"",6,""Pellejo de can oscuro""],[""item"",3,""Piel de múrloc Anca Vil""]]","[{""kind"":""npc"",""id"":3549,""name"":""Shelene Rhobart"",""seen"":""1420:0.6544:0.6002:90C9D9C7FE""}]","[{""kind"":""npc"",""id"":3549,""name"":""Shelene Rhobart"",""seen"":""1420:0.654:0.6011:A01F155465""}]","Un factor de la no-muerte que a la gente se le olvida es lo que ocurre cuando nos hieren. ¿Cómo sana la piel de un $R?
 
 No lo hace.
@@ -1203,6 +1527,11 @@ Se perdieron tantas vidas...
 ¡Y es que la flota se construyó con los recursos que robaron en Khaz Modan!
 
 Por suerte, el almirante Valiente aplastó a esos bárbaros y construyó este lugar para la Alianza. ¿Y sabes qué? Todavía quedan restos de aquellos recursos en el muelle. Nos vendrían de perlas para reforzar las defensas de la ciudad ahora que los Faucedraco se han puesto en marcha.",Recupera 6 trozos de madera de Khaz Modan y 30 fragmentos de hierro de Khaz Modan del Puerto de Menethil para Valstag Quijahierro.,,,"{""objective"":2,""text"":2}",
+98248,esES,Etiqueta de envíos,60,,,,,,,,,,650,,,,,,,,"[[""item"",1,""Etiqueta de envíos""]]",,,"<En el lateral de la caja completamente llena se puede ver una etiqueta de envío rasgada. Aunque han arrancado el nombre del destinatario, aún se pueden leer los datos de su origen.
+
+""Rogamos se devuelvan los envíos dañados o las cajas vacías al puesto comercial de Suministros y Logística de Durotar, ahora convenientemente situado al oeste de El Cruce, en Los Baldíos. ¡Tu tiempo es valioso, así que te recompensaremos por los esfuerzos!"".
+
+Junto al texto hay el boceto de un mapa que muestra la zona cercana al destino mencionado>.","Entrega la etiqueta de envíos a alguien del puesto comercial de Suministros y Logística de Durotar cerca de El Cruce, en Los Baldíos.",,,"{""objective"":2,""text"":2}",
 98282,esES,Los peligros de la alquimia,22,,,,,,,,,,1750,,"[[6453,5]]",,,,,,"[[""item"",1,""Glándula de acechador sin grietas""]]","[{""kind"":""npc"",""id"":1480,""name"":""Caitlin Grassman"",""seen"":""1437:0.1191:0.5878:F00A769AEB""}]",,"Algunas recetas de alquimia requieren ingredientes que solo puedes conseguir en lugares peligrosos. ¡Y en su mayoría se trata solo de hierbas que sirven como base! ¡Con los otros ingredientes es aún peor!
 
 He de fabricar más antídoto antes de partir. El veneno recorre hasta el último rincón de esta ciénaga, así que hay que andarse con cuidado.
@@ -1238,6 +1567,9 @@ Has de dar con un goblin, de nombre Glix Xizzix, que frecuenta el Barrio del Com
 ¿Cómo? ¿Que te ha prometido una propina? ¡Tendrá jeta el tío! 
 
 Está bien; llévate lo que quieras de objetos perdidos. No sabes la de cosas raras que se dejan los Renegados cuando les cortan el pelo. La gente los llama descerebrados de guasa, pero yo me huelo que a más de uno le falta seso de verdad.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+99048,esES,La Mano desaparecida,9,,,,,,,,,,40,,,,,,,,,"[{""kind"":""npc"",""id"":3142,""name"":""Orgnil Escaralma"",""seen"":""1411:0.5228:0.4311:EA862805F3""}]",,"Una miembro de los Mano Destrozada, un grupo de combatientes más... sutil, vigilaba el Fuerte de Tiragarde desde cierta distancia. De pronto, sus informes han dejado de llegar.
+
+Dudo que los humanos la hayan capturado, así que temo que haya algo más peligroso detrás de todo esto. Intenta encontrarla. Espero que simplemente se hayan demorado los mensajes.",Busca a Heglan Ojoumbrío al norte del Fuerte de Tiragarde.,,,"{""objective"":2,""text"":2}",
 99127,esES,Desastre pesquero,7,,,,,,,,,,240,,,,,"[[286205,7]]",,99128,"[[""item"",7,""Pescado a medio comer""]]","[{""kind"":""npc"",""id"":383,""name"":""Jason Mathers"",""seen"":""1429:0.4745:0.6223:51E619C372""}]","[{""kind"":""npc"",""id"":383,""name"":""Jason Mathers"",""seen"":""1429:0.4748:0.6226:51E619C372""}]","Hoy no pican los peces. Algo raro les pasa. No lo digo solo por los anzuelos vacíos. No he visto ni una sola sardinilla en el agua.
 
 Lee colocó algunas trampas por la noche. Mira a ver si al menos ha entrado algún pez. Si encuentras algo raro, no te vayas sin enseñármelo.",Comprueba las trampas de pesca en el Lago de Cristal.,¿Alguna captura digna de mención?,¿Todas las trampas están así? Parece que nuestros nuevos y molestos vecinos causan más destrozos de lo que pensábamos. Me arruinaré si no encontramos una solución.,"{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
