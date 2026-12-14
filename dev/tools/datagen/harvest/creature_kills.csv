@@ -1016,6 +1016,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1778:1421:488:150,1778,esES,Grisoso feroz,12,,1421,0.4883,0.1507,hostile
 1778:1421:489:207,1778,esES,Grisoso feroz,12,,1421,0.4896,0.2075,hostile
 1778:1421:500:221,1778,esES,Grisoso feroz,12,,1421,0.5001,0.2217,hostile
+1778:1421:534:399,1778,esES,Grisoso feroz,11,,1421,0.5345,0.3997,hostile
 1779:1421:411:289,1779,esES,Glotón Furia Lunar,12,,1421,0.411,0.2892,hostile
 1779:1421:417:290,1779,esES,Glotón Furia Lunar,13,,1421,0.4178,0.29,hostile
 1779:1421:421:300,1779,esES,Glotón Furia Lunar,13,,1421,0.4211,0.3004,hostile
@@ -1078,7 +1079,15 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1866:1421:534:126,1866,esES,Esclavo Corvozarpa,11,,1421,0.5343,0.1269,hostile
 1866:1421:535:134,1866,esES,Esclavo Corvozarpa,11,,1421,0.5354,0.1344,hostile
 1867:1421:495:601,1867,esES,Aprendiz de Dalaran,13,,1421,0.4955,0.6015,hostile
+1867:1421:564:636,1867,esES,Aprendiz Dalaran,14,,1421,0.5645,0.6369,hostile
+1867:1421:569:659,1867,esES,Aprendiz Dalaran,13,,1421,0.5698,0.6595,hostile
+1867:1421:574:660,1867,esES,Aprendiz Dalaran,14,,1421,0.5745,0.6604,hostile
+1868:1421:512:348,1868,esES,Sirviente Corvozarpa,13,,1421,0.5127,0.3486,hostile
 1868:1421:525:310,1868,esES,Sirviente Corvozarpa,13,,1421,0.5251,0.3109,hostile
+1868:1421:531:328,1868,esES,Sirviente Corvozarpa,14,,1421,0.531,0.3281,hostile
+1869:1421:557:315,1869,esES,Campeón Corvozarpa,15,,1421,0.5575,0.3151,hostile
+1870:1421:571:357,1870,esES,Mano de Corvozarpa,15,,1421,0.5714,0.3572,hostile
+1870:1421:575:355,1870,esES,Mano de Corvozarpa,15,,1421,0.5758,0.3552,hostile
 1890:1420:310:607,1890,esES,Esqueleto armadóseo,3,3901:1,1420,0.3101,0.6079,neutral
 1890:1420:313:604,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3132,0.6042,neutral
 1890:1420:316:602,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3164,0.6021,neutral
@@ -1097,7 +1106,49 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1893:1421:471:730,1893,esES,Argos Furia Lunar,14,,1421,0.4712,0.7305,hostile
 1896:1421:455:737,1896,esES,Viejo Furia Lunar,14,,1421,0.4556,0.7373,hostile
 1896:1421:480:721,1896,esES,Viejo Furia Lunar,15,,1421,0.4805,0.721,hostile
+1912:1421:562:594,1912,esES,Protectora de Dalaran,14,,1421,0.5629,0.5942,hostile
+1912:1421:562:607,1912,esES,Protector Dalaran,14,,1421,0.5629,0.6071,hostile
+1912:1421:566:593,1912,esES,Protectora de Dalaran,14,,1421,0.5665,0.5934,hostile
+1912:1421:571:633,1912,esES,Protectora de Dalaran,14,,1421,0.5715,0.6335,hostile
+1912:1421:573:613,1912,esES,Protector Dalaran,15,,1421,0.573,0.6133,hostile
+1912:1421:574:639,1912,esES,Protectora de Dalaran,15,,1421,0.574,0.6394,hostile
+1912:1421:575:633,1912,esES,Protector Dalaran,14,,1421,0.5757,0.6339,hostile
+1912:1421:575:667,1912,esES,Protector Dalaran,15,,1421,0.575,0.667,hostile
+1912:1421:579:628,1912,esES,Protector Dalaran,15,,1421,0.5792,0.6284,hostile
+1912:1421:579:671,1912,esES,Protectora de Dalaran,14,,1421,0.5792,0.6711,hostile
+1912:1421:581:657,1912,esES,Protector Dalaran,14,,1421,0.5818,0.6577,hostile
+1912:1421:581:662,1912,esES,Protectora de Dalaran,14,,1421,0.5817,0.6626,hostile
+1912:1421:582:642,1912,esES,Protector Dalaran,15,,1421,0.5824,0.6423,hostile
+1912:1421:583:668,1912,esES,Protectora de Dalaran,15,,1421,0.5831,0.6681,hostile
+1912:1421:584:623,1912,esES,Protectora de Dalaran,14,,1421,0.5849,0.6234,hostile
+1912:1421:584:631,1912,esES,Protector Dalaran,14,,1421,0.584,0.6311,hostile
+1912:1421:587:660,1912,esES,Protector Dalaran,14,,1421,0.5877,0.6601,hostile
+1912:1421:589:622,1912,esES,Protector Dalaran,14,,1421,0.5893,0.6227,hostile
+1912:1421:594:620,1912,esES,Protectora de Dalaran,15,,1421,0.5948,0.6206,hostile
+1912:1421:595:629,1912,esES,Protector Dalaran,15,,1421,0.5956,0.6299,hostile
+1912:1421:601:627,1912,esES,Protectora de Dalaran,14,,1421,0.601,0.6276,hostile
+1912:1421:601:636,1912,esES,Protectora de Dalaran,14,,1421,0.6016,0.6364,hostile
+1912:1421:603:631,1912,esES,Protector Dalaran,15,,1421,0.6034,0.6317,hostile
+1912:1421:607:648,1912,esES,Protector Dalaran,15,,1421,0.6078,0.6484,hostile
 1913:1421:616:640,1913,esES,Pastor Dalaran,17,,1421,0.6167,0.6409,hostile
+1914:1421:582:642,1914,esES,Maga de Dalaran,15,,1421,0.5824,0.6423,hostile
+1914:1421:584:663,1914,esES,Mago Dalaran,16,,1421,0.5849,0.6639,hostile
+1914:1421:587:669,1914,esES,Mago Dalaran,16,,1421,0.5878,0.6693,hostile
+1914:1421:589:654,1914,esES,Maga de Dalaran,15,,1421,0.5899,0.6542,hostile
+1914:1421:590:666,1914,esES,Mago Dalaran,16,,1421,0.5904,0.6664,hostile
+1914:1421:591:622,1914,esES,Maga de Dalaran,16,,1421,0.5911,0.6228,hostile
+1914:1421:591:629,1914,esES,Mago Dalaran,15,,1421,0.591,0.6292,hostile
+1914:1421:591:670,1914,esES,Maga de Dalaran,16,,1421,0.591,0.6703,hostile
+1914:1421:594:624,1914,esES,Maga de Dalaran,16,,1421,0.5945,0.624,hostile
+1914:1421:595:629,1914,esES,Maga de Dalaran,15,,1421,0.5956,0.6299,hostile
+1914:1421:595:654,1914,esES,Maga de Dalaran,15,,1421,0.595,0.654,hostile
+1914:1421:601:656,1914,esES,Mago Dalaran,16,,1421,0.6011,0.6564,hostile
+1914:1421:602:662,1914,esES,Mago Dalaran,16,,1421,0.6026,0.6624,hostile
+1914:1421:603:635,1914,esES,Maga de Dalaran,16,,1421,0.6036,0.6357,hostile
+1914:1421:605:648,1914,esES,Maga de Dalaran,15,,1421,0.6053,0.6489,hostile
+1914:1421:607:636,1914,esES,Mago Dalaran,15,,1421,0.6071,0.6369,hostile
+1914:1421:608:627,1914,esES,Maga de Dalaran,15,,1421,0.6084,0.6271,hostile
+1915:1421:615:641,1915,esES,Conjuradora de Dalaran,18,,1421,0.6159,0.6418,hostile
 1919:1420:366:615,1919,esES,Samuel Fipps,5,,1420,0.3666,0.6153,neutral
 1922:1429:637:697,1922,esES,Lobo gris del bosque,7,,1429,0.6376,0.6976,
 1922:1429:640:653,1922,esES,Lobo gris del bosque,7,,1429,0.6408,0.6534,
@@ -1110,6 +1161,15 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1922:1429:744:654,1922,esES,Lobo gris del bosque,7,,1429,0.7441,0.6542,
 1935:1420:352:519,1935,esES,Mozo de labranza de Tirisfal,6,,1420,0.3522,0.5199,hostile
 1936:1420:344:522,1936,esES,Granjero Solliden,8,,1420,0.3448,0.5226,hostile
+1939:1421:657:319,1939,esES,Tosco Putrepellejo,16,,1421,0.6575,0.3198,hostile
+1939:1421:658:313,1939,esES,Tosco Putrepellejo,16,,1421,0.6581,0.3132,hostile
+1939:1421:663:260,1939,esES,Tosco Putrepellejo,17,,1421,0.6639,0.2608,hostile
+1939:1421:666:253,1939,esES,Tosco Putrepellejo,16,,1421,0.6662,0.2538,hostile
+1940:1421:653:338,1940,esES,Siembrapestes Putrepellejo,17,,1421,0.6533,0.3387,hostile
+1940:1421:658:286,1940,esES,Siembrapestes Putrepellejo,17,,1421,0.6586,0.2864,hostile
+1940:1421:666:253,1940,esES,Siembrapestes Putrepellejo,18,,1421,0.6662,0.2538,hostile
+1940:1421:671:247,1940,esES,Siembrapestes Putrepellejo,18,,1421,0.6719,0.2478,hostile
+1940:1421:677:247,1940,esES,Siembrapestes Putrepellejo,17,,1421,0.6775,0.2478,hostile
 1941:1420:558:426,1941,esES,Asaltatumbas Putrepellejo,6,358:1,1420,0.5589,0.4269,hostile
 1941:1420:558:435,1941,esES,Asaltatumbas Putrepellejo,6,358:1,1420,0.558,0.4352,hostile
 1941:1420:558:439,1941,esES,Asaltatumbas Putrepellejo,7,358:1,1420,0.5586,0.4395,hostile
@@ -1118,7 +1178,19 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1941:1420:568:447,1941,esES,Asaltatumbas Putrepellejo,7,358:1,1420,0.5686,0.4477,hostile
 1941:1420:570:410,1941,esES,Asaltatumbas Putrepellejo,6,358:1,1420,0.57,0.4109,hostile
 1941:1420:576:455,1941,esES,Asaltatumbas Putrepellejo,7,358:1,1420,0.5764,0.455,hostile
+1942:1421:651:233,1942,esES,Salvaje Putrepellejo,19,,1421,0.6512,0.2331,hostile
+1942:1421:652:248,1942,esES,Salvaje Putrepellejo,19,,1421,0.6525,0.2482,hostile
+1942:1421:653:243,1942,esES,Salvaje Putrepellejo,18,,1421,0.6533,0.2439,hostile
+1942:1421:656:238,1942,esES,Salvaje Putrepellejo,18,,1421,0.6561,0.2388,hostile
+1942:1421:657:244,1942,esES,Salvaje Putrepellejo,19,,1421,0.657,0.244,hostile
+1942:1421:657:263,1942,esES,Salvaje Putrepellejo,19,,1421,0.6579,0.2636,hostile
+1943:1421:651:233,1943,esES,Putrepellejo enfurecido,18,,1421,0.6514,0.2334,hostile
+1943:1421:651:241,1943,esES,Putrepellejo enfurecido,19,,1421,0.6516,0.2415,hostile
+1943:1421:652:237,1943,esES,Putrepellejo enfurecido,19,,1421,0.6529,0.2372,hostile
+1943:1421:653:243,1943,esES,Putrepellejo enfurecido,19,,1421,0.6538,0.2436,hostile
+1943:1421:658:237,1943,esES,Putrepellejo enfurecido,18,,1421,0.6587,0.2376,hostile
 1946:1420:667:451,1946,esES,Lillith Nefara,12,409:1,1420,0.6672,0.4512,hostile
+1947:1421:654:245,1947,esES,Thule Corvozarpa,24,,1421,0.6545,0.2457,hostile
 1971:1421:515:140,1971,esES,Ivar el Hediondo,13,,1421,0.5153,0.1408,hostile
 1972:1421:583:449,1972,esES,Grimson el Pálido,15,,1421,0.583,0.449,hostile
 1983:1421:449:212,1983,esES,Latipesadilla,14,,1421,0.4494,0.2122,hostile
@@ -1129,12 +1201,113 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 2066:1421:465:736,2066,esES,Consejero Higarth,13,,1421,0.4655,0.7366,hostile
 2103:1437:500:818,2103,esES,Explorador Faucedraco,19,455:1,1437,0.5005,0.8182,
 2103:1437:501:806,2103,esES,Explorador Faucedraco,19,455:1,1437,0.5013,0.8066,
+2540:1421:561:607,2540,esES,Serpiente Dalaran,14,,1421,0.5614,0.6075,hostile
+2540:1421:562:594,2540,esES,Serpiente Dalaran,14,,1421,0.5628,0.5948,hostile
+2540:1421:566:594,2540,esES,Serpiente Dalaran,14,,1421,0.5666,0.5946,hostile
+2540:1421:573:635,2540,esES,Serpiente Dalaran,15,,1421,0.5739,0.6354,hostile
+2540:1421:574:612,2540,esES,Serpiente Dalaran,15,,1421,0.5741,0.6127,hostile
+2540:1421:579:630,2540,esES,Serpiente Dalaran,14,,1421,0.5797,0.6302,hostile
+2540:1421:581:657,2540,esES,Serpiente Dalaran,14,,1421,0.5818,0.6577,hostile
+2540:1421:583:622,2540,esES,Serpiente Dalaran,14,,1421,0.5834,0.6229,hostile
+2540:1421:587:660,2540,esES,Serpiente Dalaran,14,,1421,0.5877,0.6601,hostile
+2540:1421:594:624,2540,esES,Serpiente Dalaran,15,,1421,0.5945,0.624,hostile
+2540:1421:595:629,2540,esES,Serpiente Dalaran,15,,1421,0.5956,0.6299,hostile
+2540:1421:601:636,2540,esES,Serpiente Dalaran,14,,1421,0.6016,0.6364,hostile
+2540:1421:602:628,2540,esES,Serpiente Dalaran,14,,1421,0.602,0.6288,hostile
+2540:1421:607:645,2540,esES,Serpiente Dalaran,15,,1421,0.6079,0.6454,hostile
+3100:1411:478:142,3100,esES,Jabalí jaspeado mayor,8,,1411,0.4784,0.1424,neutral
+3100:1411:522:110,3100,esES,Jabalí jaspeado mayor,8,,1411,0.5224,0.1102,neutral
+3113:1411:428:411,3113,esES,Correpolvo Crines de Acero,9,837:3,1411,0.4289,0.4111,hostile
+3113:1411:429:403,3113,esES,Correpolvo Crines de Acero,9,837:3,1411,0.429,0.4035,hostile
+3113:1411:436:406,3113,esES,Correpolvo Crines de Acero,8,837:3,1411,0.4367,0.4068,hostile
+3113:1411:442:411,3113,esES,Correpolvo Crines de Acero,8,837:3,1411,0.4426,0.4111,hostile
+3114:1411:429:400,3114,esES,Guardia de batalla Crines de Acero,10,837:4,1411,0.4295,0.4003,hostile
+3114:1411:429:412,3114,esES,Guardia de batalla Crines de Acero,10,837:4,1411,0.4293,0.4124,hostile
+3114:1411:443:410,3114,esES,Guardia de batalla Crines de Acero,10,837:4,1411,0.4439,0.4104,hostile
+3115:1411:492:226,3115,esES,Arpía Viento Seco,7,,1411,0.4923,0.2268,hostile
+3115:1411:494:228,3115,esES,Arpía Viento Seco,8,,1411,0.4947,0.2288,hostile
+3115:1411:497:231,3115,esES,Arpía Viento Seco,8,,1411,0.4973,0.2312,hostile
+3115:1411:498:236,3115,esES,Arpía Viento Seco,7,,1411,0.498,0.2368,hostile
+3115:1411:500:248,3115,esES,Arpía Viento Seco,8,,1411,0.5005,0.2481,hostile
+3115:1411:503:257,3115,esES,Arpía Viento Seco,8,,1411,0.5039,0.2578,hostile
+3115:1411:512:269,3115,esES,Arpía Viento Seco,8,,1411,0.5125,0.2695,hostile
+3116:1411:482:215,3116,esES,Saqueador Viento Seco,7,,1411,0.4829,0.2158,hostile
+3116:1411:487:216,3116,esES,Saqueador Viento Seco,7,,1411,0.4879,0.2162,hostile
+3116:1411:491:218,3116,esES,Saqueador Viento Seco,8,,1411,0.4915,0.2187,hostile
+3116:1411:496:219,3116,esES,Saqueador Viento Seco,7,,1411,0.4964,0.2198,hostile
+3116:1411:496:226,3116,esES,Saqueador Viento Seco,7,,1411,0.4962,0.2266,hostile
+3116:1411:496:236,3116,esES,Saqueador Viento Seco,7,,1411,0.4963,0.236,hostile
+3116:1411:499:241,3116,esES,Saqueador Viento Seco,7,,1411,0.4999,0.2419,hostile
+3116:1411:499:246,3116,esES,Saqueador Viento Seco,7,,1411,0.4996,0.2464,hostile
+3116:1411:503:265,3116,esES,Saqueador Viento Seco,7,,1411,0.5039,0.2655,hostile
+3116:1411:508:263,3116,esES,Saqueador Viento Seco,7,,1411,0.5087,0.2632,hostile
+3117:1411:518:210,3117,esES,Salvaje Viento Seco,9,835:1,1411,0.5184,0.2101,hostile
+3117:1411:522:240,3117,esES,Salvaje Viento Seco,9,835:1,1411,0.5222,0.2401,hostile
+3117:1411:524:210,3117,esES,Salvaje Viento Seco,10,835:1,1411,0.5242,0.2108,hostile
+3117:1411:526:242,3117,esES,Salvaje Viento Seco,9,835:1,1411,0.5265,0.2421,hostile
+3117:1411:532:245,3117,esES,Salvaje Viento Seco,10,835:1,1411,0.5322,0.2453,hostile
+3117:1411:535:252,3117,esES,Salvaje Viento Seco,10,835:1,1411,0.5356,0.2526,hostile
+3117:1411:535:277,3117,esES,Salvaje Viento Seco,10,835:1,1411,0.5356,0.2777,hostile
+3117:1411:537:245,3117,esES,Salvaje Viento Seco,10,835:1,1411,0.537,0.2452,hostile
+3117:1411:538:252,3117,esES,Salvaje Viento Seco,9,835:1,1411,0.5381,0.2525,hostile
+3117:1411:539:240,3117,esES,Salvaje Viento Seco,9,835:1,1411,0.5391,0.24,hostile
+3117:1411:539:277,3117,esES,Salvaje Viento Seco,9,835:1,1411,0.5394,0.2776,hostile
+3117:1411:540:271,3117,esES,Salvaje Viento Seco,9,835:1,1411,0.54,0.2716,hostile
+3118:1411:513:194,3118,esES,Bruja de la Tormenta Viento Seco,11,835:2,1411,0.5139,0.1947,hostile
+3118:1411:515:236,3118,esES,Bruja de la Tormenta Viento Seco,10,835:2,1411,0.5157,0.2365,hostile
+3118:1411:517:237,3118,esES,Bruja de la Tormenta Viento Seco,11,835:2,1411,0.5175,0.2375,hostile
+3118:1411:520:204,3118,esES,Bruja de la Tormenta Viento Seco,11,835:2,1411,0.52,0.2044,hostile
+3118:1411:540:228,3118,esES,Bruja de la Tormenta Viento Seco,10,835:2,1411,0.54,0.2285,hostile
+3127:1411:543:107,3127,esES,escórpido Venocola,9,,1411,0.5431,0.1075,hostile
+3197:1411:514:107,3197,esES,Fanática Filo Ardiente,10,,1411,0.5149,0.1073,hostile
+3197:1411:514:88,3197,esES,Fanática Filo Ardiente,10,,1411,0.514,0.0882,hostile
+3197:1411:519:108,3197,esES,Fanático Filo Ardiente,10,,1411,0.5193,0.1086,hostile
+3197:1411:522:95,3197,esES,Fanático Filo Ardiente,9,,1411,0.5229,0.0958,hostile
+3197:1411:523:110,3197,esES,Fanática Filo Ardiente,9,,1411,0.5236,0.1102,hostile
+3197:1411:523:98,3197,esES,Fanático Filo Ardiente,9,,1411,0.5237,0.0985,hostile
+3197:1411:526:82,3197,esES,Fanático Filo Ardiente,10,,1411,0.5263,0.0826,hostile
+3197:1411:530:110,3197,esES,Fanático Filo Ardiente,9,,1411,0.5306,0.1108,hostile
+3197:1411:532:108,3197,esES,Fanática Filo Ardiente,9,,1411,0.5328,0.108,hostile
+3197:1411:532:99,3197,esES,Fanático Filo Ardiente,9,,1411,0.5325,0.0994,hostile
+3197:1411:534:102,3197,esES,Fanático Filo Ardiente,10,,1411,0.5345,0.1029,hostile
+3197:1411:534:92,3197,esES,Fanática Filo Ardiente,9,,1411,0.5341,0.0923,hostile
+3197:1411:537:92,3197,esES,Fanática Filo Ardiente,9,,1411,0.537,0.0926,hostile
+3197:1411:539:93,3197,esES,Fanático Filo Ardiente,9,,1411,0.5399,0.0932,hostile
+3197:1411:542:90,3197,esES,Fanático Filo Ardiente,9,,1411,0.542,0.0901,hostile
+3198:1411:515:104,3198,esES,Aprendiz Filo Ardiente,10,,1411,0.5156,0.1043,hostile
+3198:1411:518:99,3198,esES,Aprendiz Filo Ardiente,10,,1411,0.5184,0.0999,hostile
+3198:1411:519:108,3198,esES,Aprendiz Filo Ardiente,11,,1411,0.5193,0.1086,hostile
+3198:1411:527:110,3198,esES,Aprendiz Filo Ardiente,10,,1411,0.5273,0.1109,hostile
+3198:1411:530:95,3198,esES,Aprendiz Filo Ardiente,11,,1411,0.5302,0.0954,hostile
+3198:1411:531:109,3198,esES,Aprendiz Filo Ardiente,11,,1411,0.5315,0.1099,hostile
+3198:1411:531:97,3198,esES,Aprendiz Filo Ardiente,10,,1411,0.5315,0.0978,hostile
+3198:1411:533:105,3198,esES,Aprendiz Filo Ardiente,10,,1411,0.5339,0.1055,hostile
+3198:1411:533:77,3198,esES,Aprendiz Filo Ardiente,10,,1411,0.533,0.0775,hostile
+3198:1411:536:100,3198,esES,Aprendiz Filo Ardiente,10,,1411,0.5365,0.1002,hostile
+3198:1411:536:92,3198,esES,Aprendiz Filo Ardiente,11,,1411,0.5361,0.0925,hostile
+3198:1411:543:88,3198,esES,Aprendiz Filo Ardiente,11,,1411,0.5433,0.0888,hostile
+3198:1411:547:92,3198,esES,Aprendiz Filo Ardiente,10,,1411,0.5472,0.0921,hostile
+3204:1411:514:90,3204,esES,Gazz'uz,14,,1411,0.5142,0.0908,hostile
 6250:1436:281:361,6250,esES,Reptador,11,,1436,0.2813,0.3611,hostile
 6250:1436:286:341,6250,esES,Reptador,11,,1436,0.286,0.3412,hostile
 6250:1436:294:336,6250,esES,Reptador,11,,1436,0.2947,0.3363,
 6250:1436:302:281,6250,esES,Reptador,11,,1436,0.3028,0.2813,
 6250:1436:304:286,6250,esES,Reptador,12,,1436,0.304,0.2861,
 6250:1436:313:276,6250,esES,Reptador,12,,1436,0.3131,0.2764,
+8996:1411:515:96,8996,esES,Esbirro abisario,14,,1411,0.5156,0.0965,hostile
+8996:1411:516:102,8996,esES,Esbirro abisario,10,,1411,0.516,0.1022,hostile
+8996:1411:519:81,8996,esES,Esbirro abisario,11,,1411,0.5196,0.0819,hostile
+8996:1411:521:109,8996,esES,Esbirro abisario,11,,1411,0.5217,0.1097,hostile
+8996:1411:528:111,8996,esES,Esbirro abisario,10,,1411,0.5288,0.1112,hostile
+8996:1411:529:93,8996,esES,Esbirro abisario,11,,1411,0.5293,0.0933,hostile
+8996:1411:533:101,8996,esES,Esbirro abisario,11,,1411,0.5331,0.1016,hostile
+8996:1411:534:106,8996,esES,Esbirro abisario,11,,1411,0.5341,0.1067,hostile
+8996:1411:536:100,8996,esES,Esbirro abisario,10,,1411,0.5365,0.1002,hostile
+8996:1411:536:92,8996,esES,Esbirro abisario,11,,1411,0.5361,0.0925,hostile
+8996:1411:537:88,8996,esES,Esbirro abisario,10,,1411,0.5372,0.0884,hostile
+8996:1411:547:92,8996,esES,Esbirro abisario,10,,1411,0.5472,0.0921,hostile
+8996:1421:616:641,8996,esES,Esbirro abisario,17,,1421,0.6169,0.641,hostile
+8996:1421:620:641,8996,esES,Esbirro abisario,18,,1421,0.6203,0.6416,hostile
 10358:1420:769:597,10358,esES,Sombra de Felicent,12,,1420,0.7696,0.5976,hostile
 12432:1421:539:516,12432,esES,Viejo mentovilo,14,,1421,0.5396,0.516,hostile
 248362:1429:490:284,248362,esES,Buscabrillantes Narf,3,,1429,0.4903,0.2848,
@@ -1190,6 +1363,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 275437:1420:698:651,275437,esES,Déspota oscuro,10,96897:2,1420,0.6986,0.6514,hostile
 275437:1420:698:661,275437,esES,Déspota oscuro,10,96897:2,1420,0.6988,0.6616,hostile
 276020:1420:840:444,276020,esES,Rasgallanto,13,,1420,0.8405,0.4444,hostile
+276194:1411:514:196,276194,esES,Cuidadora de huevos Viento Seco,12,,1411,0.5142,0.1968,hostile
 277730:1420:144:667,277730,esES,Lobo del bosque rabioso,9,,1420,0.144,0.6671,hostile
 277882:1421:418:219,277882,esES,Murciumbrío de las laderas,13,,1421,0.4188,0.2196,hostile
 277882:1421:536:135,277882,esES,Murciumbrío de las laderas,13,,1421,0.5363,0.1357,hostile

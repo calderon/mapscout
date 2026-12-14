@@ -18,6 +18,9 @@ pack.categories.meetingstones = function()
 			[1436] = {
 				{ "meetingstone", 4153, 7223, { 799 } },
 			},
+			[1454] = {
+				{ "meetingstone", 5129, 4917, { 798 } },
+			},
 			[1455] = {
 				{ "meetingstone", 2805, 4727, { 1984 } },
 			},
@@ -27,6 +30,7 @@ pack.categories.meetingstones = function()
 		},
 		-- [activity] = { [locale] = name }: the dungeon an activity is for
 		activities = {
+			[798] = { enUS = "Ragefire Chasm", esES = "Sima Ígnea", esMX = "Sima Ígnea" },
 			[799] = { enUS = "Deadmines", esES = "Minas de la Muerte", esMX = "Minas de la Muerte" },
 			[805] = { enUS = "Scarlet Monastery - Graveyard", esES = "Monasterio Escarlata - Cementerio", esMX = "Monasterio Escarlata - Cementerio" },
 			[827] = { enUS = "Scarlet Monastery - Armory", esES = "Monasterio Escarlata - Armería", esMX = "Monasterio Escarlata - Arsenal" },
