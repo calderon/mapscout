@@ -92,6 +92,24 @@ describe("UI/Results.lua", function()
 		assert.are.equal("@enemigo lobo", ns.Results.FoldText({ raw = "  @Enemigo   Lobo " }))
 	end)
 
+	it("says what quest wants a result in its subtitle and puts it first, from what the log wants now (#416)", function()
+		local wants = {}
+		ns.Index.SetWanted("services", function(entry) return wants[entry.id] end, 5)
+		local before = search("buzon kharanos")
+		assert.is_nil(before[2]:find(ns.L.ITEMS_FOR_QUEST:format("Cartas"), 1, true))
+		wants[4] = "Cartas"
+		ns.Index.WantedChanged("services")
+		local lines = search("buzon")
+		local found
+		for _, line in ipairs(lines) do
+			if line:find("Kharanos", 1, true) then
+				found = found or line
+			end
+		end
+		assert.matches(ns.L.ITEMS_FOR_QUEST:format("Cartas"), found, 1, true)
+		ns.Index.SetWanted("services", nil)
+	end)
+
 	it("says why an @ category has nothing yet, instead of the usual hint (#402)", function()
 		local query = { text = "@buzones", filters = { { provider = "services", category = "mail" } } }
 		local lines = ns.Results.Build({}, query, {})

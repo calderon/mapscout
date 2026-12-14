@@ -232,23 +232,32 @@ describe("Providers/Creatures.lua", function()
 		assert.are.equal(5, #search("@creature"))
 	end)
 
-	it("puts first the creatures a quest of the log asks to kill", function()
+	-- how a creature scores: QUEST_WEIGHT when a quest wants it (#416)
+	local function weight(id)
+		return ns.Index.Weight({ provider = "creatures", entry = entry(id) })
+	end
+
+	it("puts first the creatures a quest of the log asks to kill, building nothing again (#416)", function()
 		start()
-		assert.are.equal(entry(40).weight, entry(476).weight)
+		assert.are.equal(weight(40), weight(476))
+		local built = entries()
 		-- a quest the pack knows asks for it
 		log = { { id = 91723, objectives = {} } }
 		frame:Fire("QUEST_LOG_UPDATE")
 		RunTimers()
-		assert.are.equal(ns.Creatures.QUEST_WEIGHT, entry(476).weight)
-		assert.are.equal(ns.Creatures.WEIGHT, entry(40).weight)
+		assert.are.equal(built, entries()) -- the same entries: nothing built again
+		assert.are.equal(ns.Creatures.QUEST_WEIGHT, weight(476))
+		assert.are.equal(ns.Creatures.WEIGHT, weight(40))
 		local all = search("kobold")
 		assert.are.equal(476, all[1].id)
 		-- a kill objective that names it, in any of its languages
 		log = { { id = 7, objectives = { { type = "monster", text = "Kobold Miner slain: 0/10" } } } }
 		frame:Fire("QUEST_LOG_UPDATE")
 		RunTimers()
-		assert.are.equal(ns.Creatures.QUEST_WEIGHT, entry(40).weight)
-		assert.are.equal(ns.Creatures.WEIGHT, entry(476).weight)
+		assert.are.equal(ns.Creatures.QUEST_WEIGHT, weight(40))
+		assert.are.equal(ns.Creatures.WEIGHT, weight(476))
+		assert.are.equal(40, search("kobold")[1].id)
+		assert.are.equal(built, entries())
 	end)
 
 	it("builds the entries of many creatures in steps, in the same order (#420)", function()
@@ -293,6 +302,6 @@ describe("Providers/Creatures.lua", function()
 		RunTimers()
 		assert.are.same({}, entries())
 		ns.Registry.SetEnabled("creatures", true)
-		assert.are.equal(ns.Creatures.QUEST_WEIGHT, entry(476).weight)
+		assert.are.equal(ns.Creatures.QUEST_WEIGHT, weight(476))
 	end)
 end)
