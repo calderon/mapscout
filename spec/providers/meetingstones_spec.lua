@@ -40,7 +40,7 @@ describe("Providers/MeetingStones.lua", function()
 		frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "API/MapScoutAPI.lua",
 			"API/Registry.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
-			"Providers/MeetingStones.lua" }) do
+			"Providers/MeetingStones.lua", "API/Extras.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		frame:Fire("ADDON_LOADED", "MapScout")
@@ -58,6 +58,33 @@ describe("Providers/MeetingStones.lua", function()
 		end
 		return found
 	end
+
+	describe("another addon's stones, through MapScoutAPI (#423)", function()
+		local function connectorStone(id, mapID, x, y)
+			return { id = "c" .. id, name = "Roca de encuentro", subtitle = "Del conector", mapID = mapID, x = x, y = y }
+		end
+
+		it("adds them under its own source, the pack's place winning, and clears them leaving the pack's", function()
+			assert.is_true(MapScoutAPI:Covers("meetingstones", 1426, 0.4, 0.5)) -- the pack has that one
+			assert.is_false(MapScoutAPI:Covers("meetingstones", 1426, 0.9, 0.9))
+			assert.is_true(MapScoutAPI:SetExtra("meetingstones", "connector", {
+				connectorStone(1, 1426, 0.4, 0.5), -- where the pack has one: left out
+				connectorStone(2, 1426, 0.9, 0.9),
+			}))
+			assert.are.equal(3, #search("@roca"))
+			assert.is_true(MapScoutAPI:SetExtra("meetingstones", "connector", nil))
+			assert.are.equal(2, #search("@roca")) -- as it was
+		end)
+
+		it("refuses an unknown provider, a missing source and a list that isn't one", function()
+			assert.is_false(MapScoutAPI:SetExtra("nope", "connector", {}))
+			assert.is_false(MapScoutAPI:SetExtra("meetingstones", "", {}))
+			assert.is_false(MapScoutAPI:SetExtra("meetingstones", "mapscout", {})) -- the pack's own name
+			assert.is_false(MapScoutAPI:SetExtra("meetingstones", "connector", "x"))
+			assert.is_false(MapScoutAPI:SetNames("meetingstones", "connector", {})) -- no NPC names here
+			assert.are.equal(2, #search("@roca"))
+		end)
+	end)
 
 	it("is on by default, and finds each stone with the dungeons it serves", function()
 		assert.is_true(ns.Registry.Get("meetingstones").enabled)

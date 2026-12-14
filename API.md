@@ -142,6 +142,19 @@ New in MapScout 2.1. What MapScout's own connectors use from inside it, so that 
 
 **What is on**: `MapScoutAPI:IsProviderEnabled(id)`, `:IsCategoryEnabled(id, categoryID)`, `:IsMapShown()`.
 
+## Adding to MapScout's providers
+
+New in MapScout 2.1. An addon can add entries to MapScout's own providers instead of registering one of its own: its services join «Services», its creatures «Creatures», with the same options and `@` words. Each addon adds under its own source name, so clearing it (`nil`) leaves the others. MapScout's data pack still wins: where it has the same thing, the other source's is left out.
+
+| Function | Returns | What it does |
+|---|---|---|
+| `MapScoutAPI:SetExtra(providerID, source, data [, load])` | `true`/`false` | What `source` has for that provider, or `nil` to clear it. `providerID`: `services`, `trainers`, `spirithealers`, `meetingstones`, `gathering`, `creatures`, `items`, `books` or `dungeons`. `data` has the provider's own shape: a list of entries for most; `{ [npcID] = { names, shaped, rank, levels } }` for creatures; `{ [itemID] = { names, sources } }` for items, with `load(itemID)` to work out sources later. `false` for an unknown provider, a missing source (or `"mapscout"`) or data that isn't a table. |
+| `MapScoutAPI:SetNames(providerID, source, list)` | `true`/`false` | `services` and `trainers`: who gives each service where (`{ { category, mapID, x, y, name }, ... }`), so the places are named after their NPCs. |
+| `MapScoutAPI:Covers(providerID, ...)` | `true`/`false` | Whether MapScout's data pack already has that: `(services, mapID, kind)`, `(trainers, mapID)`, `(spirithealers, mapID, x, y)`, `(meetingstones, mapID, x, y)`, `(gathering, kind, mapID)`. Skip yours there. |
+| `MapScoutAPI:ItemVendorSource(npcID, name, mapID, x, y [, title])` | source | A vendor as a source of items: build it once and share it among every item it sells. |
+| `MapScoutAPI:ItemDropSource(kind, id, name [, areas [, levels]])` | source | Where items drop: `kind` `"npc"`, `"object"` or `"item"` (a container), shared among every item too. |
+| `MapScoutAPI:TrainerCategory(title [, ownClass])`, `:TrainerKind(title)` | — | A trainer by its title: its category in «Trainers», and what it teaches. |
+
 ## Example: Bridge
 
 ```lua

@@ -230,6 +230,10 @@ What the client cannot tell us at runtime (NPC services, mailboxes and other obj
 
 `API/Helpers.lua` makes public, as `MapScoutAPI` functions, what MapScout's own adapters take from inside it: the frame budget and work in steps, `Normalize`, `Words`, `LocalName`, `FindMapByName`, `Yards`, the area readers, quest difficulty and its color, origins, read-only data pack categories, and whether a provider, a category or the map is on. Each is a thin call to the same internal function (no second copy), so a connector outside MapScout (2.1: `MapScout_QuestieDB`, `MapScout_GatherMate2`) needs only the public API. Not here: adding entries to a built-in provider (#423), settings and change notices (#424); what a connector has of its own (chat, texts, events) it keeps. Listed in API.md, "Helpers for providers".
 
+## Adding to built-in providers (#423)
+
+`API/Extras.lua` makes public what the adapters did through internal calls: `MapScoutAPI:SetExtra(providerID, source, data [, load])` and `SetNames` reach the provider's own `SetExtra`/`SetNames` (`Extras.PROVIDERS` maps each id to its module and, for `Covers`, its data pack category), `Covers` asks whether our pack already has a place, and `ItemVendorSource`, `ItemDropSource`, `TrainerCategory`, `TrainerKind` build what the items and trainers providers take. Each source is named and cleared with `nil`; the provider keeps deciding (the pack wins). `"mapscout"` is refused as a source. The adapters switch to these when they move to their own addons (#425, #426).
+
 ## Performance budget
 
 Measured on Daniel's Mac in Forever (2026-12-03, #86) with every provider on, QuestieDB and GatherMate2 loaded, 12 providers and 3,670 indexed entries. Searches measured again on 2026-12-06 (#347) with QuestieDB's creatures (#301): 13 providers, 11,025 entries, 16,854 different words. The game's addon profiler (`C_AddOnProfiler`) gives MapScout's CPU time per frame; a frame of the whole game took about 10 ms.
