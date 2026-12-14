@@ -36,6 +36,8 @@ Perf.PIECES = {
 	{ "Items", "Wanted" }, { "Items", "Job" }, { "Items", "PackVendors" }, { "Items", "Entries" },
 	{ "Services", "Expand" }, { "Trainers", "Expand" },
 	{ "Packs", "Get" }, { "Geography", "Entries" }, { "Geography", "PackEntries" },
+	{ "Learned", "Push" }, { "Learned", "Split" }, { "Services", "SetNames" }, { "Trainers", "SetNames" },
+	{ "Services", "Entries" }, { "Trainers", "Entries" }, { "Gathering", "SetOpened" },
 }
 Perf.MAX_STALLS = 100
 
