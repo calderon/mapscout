@@ -98,6 +98,50 @@ New in MapScout 1.8. "Show details" in a result's menu opens its card in MapScou
 
 Each function gets its own copy of the result, as in the events, and runs safely: a function that errors is reported and its section left out, never the card.
 
+## Helpers for providers
+
+New in MapScout 2.1. What MapScout's own connectors use from inside it, so that one living in another addon needs only `MapScoutAPI`. Each one is the very function MapScout uses.
+
+**Work in steps.** Long work (building thousands of entries) shares one budget per frame with MapScout's own, so several builds at once never freeze a frame.
+
+| Function | Returns | What it does |
+|---|---|---|
+| `MapScoutAPI:FrameBudget()` | ms | How many ms of this frame's budget are left (0 or less: wait for the next frame). |
+| `MapScoutAPI:SpendFrameBudget(ms)` | — | Tells what a step used. |
+| `MapScoutAPI:RunInSteps(fn)` | job | Runs `fn` as work in steps: the first slice now, the rest in the next frames. |
+| `MapScoutAPI:StepPause()` | — | Inside `fn`, in its long loops: lets the frame go when the slice's budget is spent. Never inside a `pcall` or a sort's comparator. Outside a job it does nothing. |
+| `MapScoutAPI:StopSteps(job)` | — | Drops a job still running. |
+
+**Words and names.**
+
+| Function | Returns | What it does |
+|---|---|---|
+| `MapScoutAPI:Normalize(text)` | string | Text as the search compares it: lowercase, without accents nor punctuation. |
+| `MapScoutAPI:Words(key)` | list | The search words of one of MapScout's keys (as `"SERVICES_BANK"`): English, plus the player's language. |
+| `MapScoutAPI:LocalName(names [, locale])` | string or `nil` | From `{ [locale] = name }`: the player's language, a close one, English, or any. |
+
+**Maps and places.**
+
+| Function | Returns | What it does |
+|---|---|---|
+| `MapScoutAPI:FindMapByName(text)` | mapID, name | A continent or zone by (part of) its name. |
+| `MapScoutAPI:Yards(mapA, xa, ya, mapB, xb, yb)` | yards or `nil` | The distance between two points (0–1) of two maps; `nil` on another continent or in an instance. |
+| `MapScoutAPI:AreaMap(area)`, `:AreaSize(area)`, `:AreaPoint(area, i)`, `:AreaPoints(area)` | — | Read a place of `areas` or `spots`, compact or a table: its map, how many points, the i-th point (x, y), every point as `{ x1, y1, ... }`. |
+
+**Quests.**
+
+| Function | Returns | What it does |
+|---|---|---|
+| `MapScoutAPI:QuestDifficulty(questLevel, requiredLevel, playerLevel [, gap])` | key | How hard a quest is, as the quest log says it (`"impossible"`, `"verydifficult"`, `"difficult"`, `"standard"`, `"trivial"`). |
+| `MapScoutAPI:QuestDifficultyColor(key)` | `{ r, g, b }` | The game's color for it. |
+| `MapScoutAPI:QuestTrivialGap()` | levels | How many levels below the player a quest still gives experience. |
+
+**Where results come from** (their tooltip says it): `MapScoutAPI:WithOrigin(entries, origin)` gives every entry without an origin this one (the same tables); `MapScoutAPI:JoinOrigins(a, b)` joins two.
+
+**The data pack** (read only: never change what it gives): `MapScoutAPI:PackCategory(name)` builds a category once and returns it (or `nil` and why); `:ReleasePackCategory(name)` lets it go; `:IsPackCategoryBuilt(name)`.
+
+**What is on**: `MapScoutAPI:IsProviderEnabled(id)`, `:IsCategoryEnabled(id, categoryID)`, `:IsMapShown()`.
+
 ## Example: Bridge
 
 ```lua
