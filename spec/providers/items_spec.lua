@@ -75,7 +75,7 @@ describe("Providers/Items.lua", function()
 		for _, file in ipairs({ "Locales/enUS.lua", "Locales/esES.lua", "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua",
 			"Core/Packs.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Core/RecorderLoot.lua",
 			"API/MapScoutAPI.lua", "API/Registry.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
-			"Providers/Items.lua" }) do
+			"Providers/Items.lua", "API/Extras.lua" }) do
 			LoadAddonFile(file, ns)
 		end
 		frame:Fire("ADDON_LOADED", "MapScout")
@@ -407,6 +407,20 @@ describe("Providers/Items.lua", function()
 		part.zones = nil -- as Results.ItemByZone makes it
 		assert.is_nil(ns.Subtitle(part))
 		assert.are.equal("Dun Morogh, Forjaz", ns.Subtitle(entry(2589)))
+	end)
+
+	it("takes another addon's items through MapScoutAPI, and lets them go (#423)", function()
+		start()
+		local before = #entries()
+		local vendor = MapScoutAPI:ItemVendorSource(66, "Tharynn", 1426, 0.5, 0.5, "Suministros")
+		assert.is_true(MapScoutAPI:SetExtra("items", "connector", {
+			[8343] = { names = { esES = "Hilo grueso" }, sources = { vendor } },
+		}))
+		assert.are.equal(before + 1, #entries())
+		assert.are.equal("Tharynn", entry(8343).sources[1].name)
+		assert.is_true(MapScoutAPI:SetExtra("items", "connector", nil))
+		assert.are.equal(before, #entries())
+		assert.is_nil(entry(8343))
 	end)
 
 	it("is found by its name in any language and its zones, and with @ words", function()
