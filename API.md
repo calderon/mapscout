@@ -155,6 +155,18 @@ New in MapScout 2.1. An addon can add entries to MapScout's own providers instea
 | `MapScoutAPI:ItemDropSource(kind, id, name [, areas [, levels]])` | source | Where items drop: `kind` `"npc"`, `"object"` or `"item"` (a container), shared among every item too. |
 | `MapScoutAPI:TrainerCategory(title [, ownClass])`, `:TrainerKind(title)` | — | A trainer by its title: its category in «Trainers», and what it teaches. |
 
+## Settings and changes
+
+New in MapScout 2.1. A provider can have on/off settings of its own, shown in MapScout's options under its categories and saved by provider id (`"questiedb.lowLevel"`): keep your provider id and players keep what they chose.
+
+| Function | Returns | What it does |
+|---|---|---|
+| `MapScoutAPI:AddSettings(providerID, list)` | `true`, or `false` and why | The provider's settings, replacing those it had: `{ { id, name [, tooltip] [, default] }, ... }` (`default`: `true` or `false`, else `false`). Names already in the player's language. |
+| `MapScoutAPI:GetSetting(providerID, settingID)` | `true`/`false` | What the player chose, else its default. |
+| `MapScoutAPI:AddCategories(providerID, list)` | `true`, or `false` and why | More categories for a registered provider (`{ { id, name [, filter] [, filterAliases] }, ... }`), as a connector that brings kinds the provider didn't have. |
+| `MapScoutAPI:ListenProviders(owner, fn)` | `true`/`false` | `fn(what, providerID, ...)` on every change in providers: `"registered"`, `"toggled"` (enabled), `"entries"`, `"categories"`, `"setting"` (settingID), `"invalidate"` (mapID), `"removed"`. Unlike the `PROVIDER_TOGGLED` event, providers turned on at login are told too. One function per owner. |
+| `MapScoutAPI:UnlistenProviders(owner)` | — | Stops it. |
+
 ## Example: Bridge
 
 ```lua
