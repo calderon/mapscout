@@ -83,7 +83,33 @@ function Index.Category(item)
 	return item.entry.category
 end
 
+-- What the quest log wants (#416): a provider says which of its entries a
+-- quest asks for (fn(entry): the quest's name, or true; nil else), and they
+-- score with its weight. When that changes nothing is built again: the
+-- provider calls Index.WantedChanged and searches score anew.
+local wanted = {} -- providerID -> { fn = fn, weight = weight }
+
+function Index.SetWanted(providerID, fn, weight)
+	wanted[providerID] = fn and { fn = fn, weight = weight } or nil
+end
+
+-- The quest that wants an item (its name, or true), or nil
+function Index.Wanted(item)
+	local by = wanted[item.provider]
+	return by and by.fn(item.entry) or nil
+end
+
+function Index.WantedChanged(providerID)
+	for _, fn in ipairs(listeners) do
+		fn("wanted", providerID)
+	end
+end
+
 function Index.Weight(item)
+	local by = wanted[item.provider]
+	if by and by.fn(item.entry) then
+		return by.weight
+	end
 	local weight = item.entry.weight
 	return type(weight) == "number" and weight or 0.5
 end
