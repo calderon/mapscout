@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.0](https://github.com/calderon/mapscout/compare/v1.9.0...v2.0.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* keep the places of areas and spots as compact strings
+
+### Features
+
+* find more creatures, services, quests and what vendors sell ([06ced7e](https://github.com/calderon/mapscout/commit/06ced7ef2810ddca1a123de56cee18400e4f6aaa)), closes [#516](https://github.com/calderon/mapscout/issues/516)
+* keep the places of areas and spots as compact strings ([4786c39](https://github.com/calderon/mapscout/commit/4786c3980c7071eb245450c3995acb9e79e6808b)), closes [#418](https://github.com/calderon/mapscout/issues/418)
+* search from two letters on ([9416753](https://github.com/calderon/mapscout/commit/9416753be005744d9187b17e6b124c7759b1fab0)), closes [#503](https://github.com/calderon/mapscout/issues/503)
+* use a third less memory and never stall the game while loading or searching ([d975ab3](https://github.com/calderon/mapscout/commit/d975ab37bedfa64fa5f371e565ab2ea6f0bdf427)), closes [#526](https://github.com/calderon/mapscout/issues/526)
+
 ## [1.9.0](https://github.com/calderon/mapscout/compare/v1.8.0...v1.9.0) (2026-12-13)
 
 
