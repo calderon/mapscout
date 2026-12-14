@@ -26,7 +26,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 * **A card for each result**: right-click › *See details*. A creature shows its 3D model, level, where it is found and how many you have killed; an item, its sources; a quest, who gives it and who takes it, its objectives and rewards. Buttons on the card do what the right-click menu does.
 * **Favorites and sharing**: right-click a result to keep it as a favorite (always first) or to share it in the chat.
 * **Beside the map**: on the windowed map the search has its own panel next to it (with the quest log open, its own tab, the first one). With the box empty it shows your favorites, recent searches and suggestions, and, if you help improve its data, what is waiting to be sent.
-* **Light**: untick a whole group in the options and MapScout stops loading it.
+* **Light**: untick a whole group in the options and MapScout stops loading it. Since 2.0 it uses about a third less memory, never stalls the game while you log in, and searches stay quick as you type, from two letters on, with typos or several words.
 * **Helps improve itself**: if you want, it notes down what you discover while playing so you can send it (off by default, see below).
 
 ---
@@ -233,7 +233,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 * **Una ficha para cada resultado**: clic derecho › *Ver detalles*. Una criatura enseña su modelo 3D, su nivel, dónde se encuentra y cuántas has matado; un objeto, sus fuentes; una misión, quién la da y quién la recoge, sus objetivos y recompensas. Los botones de la ficha hacen lo mismo que el menú del clic derecho.
 * **Favoritos y compartir**: con el clic derecho guardas un resultado en favoritos (siempre arriba) o lo compartes en el chat.
 * **Junto al mapa**: con el mapa en ventana, la búsqueda tiene su propio panel al lado (con el registro de misiones abierto, su propia pestaña, la primera). Con la caja vacía enseña tus favoritos, tus búsquedas recientes y sugerencias, y, si ayudas a mejorar sus datos, lo que tienes sin enviar.
-* **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo.
+* **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo. Desde la 2.0 usa un tercio menos de memoria, no da ningún tirón al entrar al juego y las búsquedas van rápidas mientras escribes, a partir de dos letras, con erratas o con varias palabras.
 * **Ayuda a mejorarse**: si quieres, apunta lo que descubres jugando para que lo envíes (apagado por defecto, ver más abajo).
 
 ---
