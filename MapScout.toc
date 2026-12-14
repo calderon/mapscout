@@ -43,6 +43,7 @@ API/Highlight.lua
 API/Actions.lua
 API/Details.lua
 API/Utilities.lua
+API/Helpers.lua
 Search/Query.lua
 Search/Suggest.lua
 Search/Index.lua

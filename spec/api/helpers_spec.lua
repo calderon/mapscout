@@ -1,0 +1,62 @@
+-- API/Helpers.lua: what connectors outside MapScout need, through MapScoutAPI (#422)
+describe("API/Helpers.lua", function()
+	local ns
+
+	before_each(function()
+		ResetWoW()
+		ns = LoadAddonFile("Core/Init.lua")
+		local frame = FakeFrames[1]
+		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "API/MapScoutAPI.lua",
+			"API/Registry.lua", "API/Utilities.lua", "API/Helpers.lua" }) do
+			LoadAddonFile(file, ns)
+		end
+		frame:Fire("ADDON_LOADED", "MapScout")
+		frame:Fire("PLAYER_LOGIN")
+	end)
+
+	it("has every helper the adapters use", function()
+		for _, name in ipairs({ "FrameBudget", "SpendFrameBudget", "RunInSteps", "StepPause", "StopSteps",
+			"Normalize", "Words", "LocalName", "FindMapByName", "Yards", "Area", "AreaMap", "AreaSize", "AreaPoint",
+			"AreaPoints", "QuestTrivialGap", "QuestDifficulty", "QuestDifficultyColor", "WithOrigin", "JoinOrigins",
+			"PackCategory", "ReleasePackCategory", "IsPackCategoryBuilt", "IsProviderEnabled", "IsCategoryEnabled",
+			"IsMapShown" }) do
+			assert.is_function(MapScoutAPI[name], name)
+		end
+	end)
+
+	it("gives what MapScout's own functions give, with : or .", function()
+		assert.are.equal(ns.Normalize("Árbol Viejo"), MapScoutAPI:Normalize("Árbol Viejo"))
+		assert.are.equal(ns.Normalize("Forjaz"), MapScoutAPI.Normalize("Forjaz"))
+		assert.are.equal(ns.FrameBudget(), MapScoutAPI:FrameBudget())
+		local area = MapScoutAPI:Area(1429, { 0.25, 0.5, 0.75, 0.5 })
+		assert.are.same({ 1429, 2 }, { MapScoutAPI:AreaMap(area), MapScoutAPI:AreaSize(area) })
+		assert.are.same({ ns.AreaPoint(area, 2) }, { MapScoutAPI:AreaPoint(area, 2) })
+		assert.are.equal("Lobo", MapScoutAPI:LocalName({ esES = "Lobo", enUS = "Wolf" }, "esES"))
+		assert.are.equal("trivial", MapScoutAPI:QuestDifficulty(5, 1, 30)) -- the game's gap when none is given
+		assert.are.equal(ns.QuestDifficultyColor("difficult"), MapScoutAPI:QuestDifficultyColor("difficult"))
+		local list = MapScoutAPI:WithOrigin({ { id = 1 } }, "questiedb")
+		assert.are.equal("questiedb", list[1].origin)
+	end)
+
+	it("runs work in steps sharing MapScout's frame budget", function()
+		local done = false
+		local job = MapScoutAPI:RunInSteps(function()
+			MapScoutAPI:StepPause()
+			done = true
+		end)
+		assert.is_true(done)
+		assert.is_true(job.done)
+	end)
+
+	it("tells whether a provider and its categories are on", function()
+		MapScoutAPI:RegisterProvider("p", { name = "P", categories = { { id = "a", name = "A" } } })
+		assert.is_true(MapScoutAPI:IsProviderEnabled("p"))
+		assert.is_true(MapScoutAPI:IsCategoryEnabled("p", "a"))
+		ns.Registry.SetCategoryEnabled("p", "a", false)
+		assert.is_false(MapScoutAPI:IsCategoryEnabled("p", "a"))
+		ns.Registry.SetEnabled("p", false)
+		assert.is_false(MapScoutAPI:IsProviderEnabled("p"))
+		assert.is_false(MapScoutAPI:IsProviderEnabled("nope"))
+		assert.is_false(MapScoutAPI:IsMapShown())
+	end)
+end)
