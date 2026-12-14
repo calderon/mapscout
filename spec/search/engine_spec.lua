@@ -465,6 +465,42 @@ describe("Search engine", function()
 		assert.is_true(found > 20) -- the typos do find things
 	end)
 
+	it("finds the same through words of sources looking only at items named by a typed word (#509)", function()
+		local things = { "Saco", "Paño", "Bolsa", "Hilo", "Cuero", "Garra" }
+		local stuffs = { "lino", "seda", "lana", "grueso", "fino" }
+		local beasts = { "Lobo", "Jabalí", "Araña", "Oso", "Kóbold" }
+		local state = 9
+		local function random(n) -- the same numbers on every run
+			state = (state * 1103515245 + 12345) % 2147483648
+			return state % n + 1
+		end
+		local list = {}
+		for i = 1, 300 do
+			local sources = {}
+			for s = 1, random(3) do
+				sources[s] = { name = beasts[random(#beasts)] .. " " .. ({ "gris", "joven", "viejo" })[random(3)] }
+			end
+			list[i] = entry(i, things[random(#things)] .. " de " .. stuffs[random(#stuffs)] .. " " .. i,
+				{ sources = random(5) == 1 and nil or sources })
+		end
+		provider("p", list)
+		local was = Engine.SOURCE_ITEMS
+		Engine.SOURCE_ITEMS = 5 -- few: which items are looked at first matters
+		local found = 0
+		for _, text in ipairs({ "saco lobo", "lino jabali", "paño de oso", "bolsa arana joven", "seda kobold",
+			"hilo lobo gris", "garra de lana oso" }) do
+			Engine.FULL_SCAN = true
+			local expected, expectedStats = search(text, { max = 100 })
+			Engine.FULL_SCAN = nil
+			local got, stats = search(text, { max = 100 })
+			assert.are.same(expected, got, text)
+			assert.are.same(expectedStats.sourceWords ~= nil, stats.sourceWords ~= nil, text)
+			found = found + (stats.sourceWords and 1 or 0)
+		end
+		Engine.SOURCE_ITEMS = was
+		assert.is_true(found >= 3) -- the source pass did find things
+	end)
+
 	it("keeps eight fields at most per item of the index, the name's words first (#417)", function()
 		provider("p", { entry(1, "Banco de Forjaz", { keywords = { "bank", "money box" }, category = nil, weight = 0.7 }) })
 		local item = ns.Index.Items("p")[1]
