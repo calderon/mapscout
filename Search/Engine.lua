@@ -386,14 +386,32 @@ Engine.SOURCE_NAME_WORD = 3 -- the words that name the item: one at least this l
 
 -- Whether every word is the start of a word of the source's name or of the
 -- zones it is in
-local function sourceHas(source, words)
-	local text = " " .. ns.Normalize(source.name or "")
+-- A source's name and zones as searched, made once per source (#509: a
+-- creature that drops hundreds of items is one source table shared by all
+-- of them, and a source never changes; each zone once, not per area)
+local sourceTexts = setmetatable({}, { __mode = "k" })
+
+local function sourceText(source)
+	local text = sourceTexts[source]
+	if text then
+		return text
+	end
+	local parts, seen = { "", ns.Normalize(source.name or "") }, {}
 	for _, place in ipairs(ns.SourcePlaces(source)) do
 		local where = ns.MapPlace(ns.AreaMap(place))
-		if where then
-			text = text .. " " .. ns.Normalize(where.zoneName or "")
+		local zone = where and where.zoneName
+		if zone and not seen[zone] then
+			seen[zone] = true
+			parts[#parts + 1] = ns.Normalize(zone)
 		end
 	end
+	text = table.concat(parts, " ")
+	sourceTexts[source] = text
+	return text
+end
+
+local function sourceHas(source, words)
+	local text = sourceText(source)
 	for _, word in ipairs(words) do
 		if not text:find(" " .. word, 1, true) then
 			return false
@@ -409,6 +427,57 @@ Engine.SourceHas = sourceHas
 -- sources or its zone ("madeja de lino die": a creature "Diente..." drops
 -- it). Returns { [item] = { the words for its sources } }, or nil; the list
 -- shows only the sources they name (UI/Results.lua).
+-- Where each item of a list of candidates is (for one list: weak keys), so a
+-- smaller pool can keep their order
+local positions = setmetatable({}, { __mode = "k" })
+
+local function positionsOf(list)
+	local known = positions[list]
+	if not known then
+		known = {}
+		for i = 1, #list do
+			known[list[i]] = i
+		end
+		positions[list] = known
+	end
+	return known
+end
+
+-- What the source pass looks at (#509): an item it can find has a typed word
+-- of SOURCE_NAME_WORD letters or more in its words, so only those are taken
+-- from the index (Index.Lookup), not every candidate; in the candidates'
+-- order, as the pass works out the sources of at most SOURCE_ITEMS of them.
+function Engine.SourcePool(query)
+	if Engine.FULL_SCAN then
+		return candidates(query)
+	end
+	local long = {}
+	for _, word in ipairs(query.words) do
+		if #word >= Engine.SOURCE_NAME_WORD then
+			long[#long + 1] = word
+		end
+	end
+	if #long == 0 then
+		return {}
+	end
+	local pool = filtered(query, function(ids, keep)
+		local seen = {}
+		for _, word in ipairs(long) do
+			ns.Index.Lookup(word, #word <= Engine.SHORT_WORD, ids, function(item)
+				if not seen[item] then
+					seen[item] = true
+					keep(item)
+				end
+			end)
+		end
+	end)
+	local at = positionsOf(candidates(query))
+	table.sort(pool, function(a, b)
+		return (at[a] or 0) < (at[b] or 0)
+	end)
+	return pool
+end
+
 function Engine.SourcePass(query, needles, pool, top)
 	local found, loads = nil, 0
 	local words, nwords = query.words, #needles
@@ -899,7 +968,7 @@ function Engine.Search(query, opts)
 		-- "linen cloth die": an item named by some words, the others naming
 		-- some of its sources (#384)
 		if nwords >= 2 then
-			stats.sourceWords = Engine.SourcePass(query, needles, candidates(query), top)
+			stats.sourceWords = Engine.SourcePass(query, needles, Engine.SourcePool(query), top)
 			step("sources")
 		end
 
