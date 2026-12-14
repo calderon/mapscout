@@ -380,18 +380,31 @@ end
 -- it is. Pure.
 function ns.ExpandByNPC(entries, lists, near, same)
 	local limit = near * near
+	-- the NPCs by map, in the lists' order (#510: every NPC against every
+	-- entry took 17 ms; only those on the entry's map can give its service)
+	local byMap = {}
+	for _, list in ipairs(lists) do
+		for _, npc in ipairs(list) do
+			if npc.mapID then
+				local onMap = byMap[npc.mapID]
+				if not onMap then
+					onMap = {}
+					byMap[npc.mapID] = onMap
+				end
+				onMap[#onMap + 1] = npc
+			end
+		end
+	end
 	local out = {}
 	for _, entry in ipairs(entries) do
 		local named, seen = {}, {}
 		if entry.byService then
-			for _, list in ipairs(lists) do
-				for _, npc in ipairs(list) do
-					if npc.mapID == entry.mapID and npc.name and not seen[npc.name] and same(entry, npc) then
-						local dx, dy = npc.x - entry.x, npc.y - entry.y
-						if dx * dx + dy * dy <= limit then
-							seen[npc.name] = true
-							named[#named + 1] = npc.name
-						end
+			for _, npc in ipairs(byMap[entry.mapID] or {}) do
+				if npc.name and not seen[npc.name] and same(entry, npc) then
+					local dx, dy = npc.x - entry.x, npc.y - entry.y
+					if dx * dx + dy * dy <= limit then
+						seen[npc.name] = true
+						named[#named + 1] = npc.name
 					end
 				end
 			end
