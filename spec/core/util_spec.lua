@@ -205,6 +205,80 @@ describe("Core/Util.lua", function()
 		end)
 	end)
 
+	describe("ExpandByNPC (#510)", function()
+		-- 1.x's way: every NPC of every list against every entry
+		local function reference(entries, lists, near, same)
+			local limit, out = near * near, {}
+			for _, entry in ipairs(entries) do
+				local named, seen = {}, {}
+				if entry.byService then
+					for _, list in ipairs(lists) do
+						for _, npc in ipairs(list) do
+							if npc.mapID == entry.mapID and npc.name and not seen[npc.name] and same(entry, npc) then
+								local dx, dy = npc.x - entry.x, npc.y - entry.y
+								if dx * dx + dy * dy <= limit then
+									seen[npc.name] = true
+									named[#named + 1] = npc.name
+								end
+							end
+						end
+					end
+				end
+				if #named == 0 then
+					out[#out + 1] = entry
+				else
+					table.sort(named)
+					for _, name in ipairs(named) do
+						local copy = {}
+						for key, value in pairs(entry) do
+							copy[key] = value
+						end
+						copy.id = tostring(entry.id) .. ":" .. name
+						copy.name = name
+						copy.subtitle = entry.subtitle and (entry.name .. " · " .. entry.subtitle) or entry.name
+						copy.byService = nil
+						local keywords = {}
+						for i, word in ipairs(entry.keywords or {}) do
+							keywords[i] = word
+						end
+						keywords[#keywords + 1] = entry.name:lower()
+						copy.keywords = keywords
+						out[#out + 1] = copy
+					end
+				end
+			end
+			return out
+		end
+
+		it("names the same entries after the same NPCs as comparing every NPC", function()
+			local state = 13
+			local function random(n) -- the same numbers on every run
+				state = (state * 1103515245 + 12345) % 2147483648
+				return state % n + 1
+			end
+			local kinds = { "bank", "inn", "mail" }
+			local entries = {}
+			for i = 1, 120 do
+				entries[i] = { id = i, name = "Servicio " .. i, category = kinds[random(3)], byService = random(4) > 1,
+					mapID = 1450 + random(4), x = random(100) / 100, y = random(100) / 100,
+					subtitle = random(2) == 1 and "Forjaz" or nil, keywords = { "k" .. i } }
+			end
+			local lists = {}
+			for l = 1, 3 do
+				local list = {}
+				for i = 1, 200 do
+					list[i] = { name = "PNJ " .. random(150), category = kinds[random(3)], mapID = random(10) == 1 and nil
+						or 1450 + random(4), x = random(100) / 100, y = random(100) / 100 }
+				end
+				lists[l] = list
+			end
+			local function same(entry, npc)
+				return npc.category == entry.category
+			end
+			assert.are.same(reference(entries, lists, 0.05, same), ns.ExpandByNPC(entries, lists, 0.05, same))
+		end)
+	end)
+
 	describe("DropNear (#492)", function()
 		-- 1.x's way: every entry against every one kept
 		local function reference(list, near, keep)
