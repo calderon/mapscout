@@ -29,6 +29,14 @@ describe("API/Callbacks.lua", function()
 		assert.are.equal("Mailbox", result.name) -- the listener changed its copy only
 	end)
 
+	it("gives other addons a subtitle worked out when shown as plain text (#419)", function()
+		load()
+		local entry = { id = 1, name = "Lobo", describe = function() return "Élite · Elwynn", "Élite" end }
+		local copy = ns.PublicResult({ item = { provider = "creatures", key = "creatures:1", entry = entry } })
+		assert.are.same({ "Élite · Elwynn", "Élite" }, { copy.subtitle, copy.subtitlePrefix })
+		assert.is_nil(copy.describe)
+	end)
+
 	it("keeps one function per owner and event: registering again replaces it", function()
 		local Callbacks = load()
 		local calls = {}

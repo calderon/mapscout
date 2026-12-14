@@ -90,7 +90,7 @@ function Preview.PointTooltip(owner, label, at)
 		mapID = at and at.mapID or label.mapID, x = at and at.x or label.x, y = at and at.y or label.y }
 	local yards = ns.DistanceToPlayer(entry.mapID, entry.x, entry.y)
 	tooltip:SetOwner(owner, "ANCHOR_RIGHT")
-	Preview.FillTooltip(tooltip, { item = { entry = entry } }, entry.subtitle, yards and ns.FormatDistance(yards))
+	Preview.FillTooltip(tooltip, { item = { entry = entry } }, ns.Subtitle(entry), yards and ns.FormatDistance(yards))
 	Preview.AddOrigin(tooltip, entry)
 	tooltip:Show()
 end
