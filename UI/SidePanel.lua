@@ -304,7 +304,11 @@ end
 local function fillBody()
 	local results = ns.Results
 	local listed = results and results.lines and #results.lines > 0
+	-- the text of the last search run: one letter doesn't search (#503), so
+	-- the start page or the list there was stays
+	local last = ns.SearchBar.last
 	local hasText = ns.SearchBar.box and ns.SearchBar.box:GetText() ~= ""
+		and (last == nil or last.text ~= "" or not ns.Query.TooShort(ns.Query.Parse(ns.SearchBar.box:GetText())))
 	local suggesting = ns.Suggestions and ns.Suggestions.IsShown() -- its list drops over the note
 	local idle = not details and not (listed and hasText) and not suggesting
 	local page = ns.StartPage.Show(idle and not hasText and mode ~= "maximized")

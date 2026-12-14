@@ -789,6 +789,9 @@ end
 -- searches again when they are (Index.Listen "built")
 function Engine.Search(query, opts)
 	ns.KeepPlaces(ns.Index.version) -- an item's places: kept while the index is the same (#384, #496)
+	if ns.Query.TooShort(query) then -- one letter: no search (#503)
+		return {}, { candidates = 0, results = 0, tooShort = true }
+	end
 	opts = opts or {}
 	ns.Index.ReadyOnly(opts.ready)
 	local max = opts.max or (ns.db and ns.db.options.maxResults) or Engine.DEFAULT_MAX

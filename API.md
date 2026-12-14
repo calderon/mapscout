@@ -38,7 +38,7 @@ New in MapScout 1.2. Before `READY` they do nothing (`Search` gives an empty lis
 
 | Function | Returns | What it does |
 |---|---|---|
-| `MapScoutAPI:Search(text [, opts])` | list of results | The same search as the bar: the player's kinds turned on or off, `@` words, typos and typed coordinates. Each result is a copy, like the events' (`provider`, `key` and the entry's fields). `opts.mapID`: results in that map (or inside it) come first and have `inZone = true`, as the bar does with the open map. `opts.max`: how many (by default, the player's option). |
+| `MapScoutAPI:Search(text [, opts])` | list of results | The same search as the bar: the player's kinds turned on or off, `@` words, typos and typed coordinates. From two letters on, as the bar (MapScout 2.0): one letter with no `@` word nor coordinates gives an empty list. Each result is a copy, like the events' (`provider`, `key` and the entry's fields). `opts.mapID`: results in that map (or inside it) come first and have `inZone = true`, as the bar does with the open map. `opts.max`: how many (by default, the player's option). |
 | `MapScoutAPI:ShowResult(result)` | `true`/`false` | Goes to a result as a click does: opens the world map on its map and shows the place (and the pins the player turned on). It isn't the player's choice: it isn't remembered and `RESULT_CHOSEN` isn't told. `result` is one from `Search` or an event (found again by its `key`), or any table with `mapID`, `x`, `y` (and `name`). `false` without a place, or in combat with the map closed (the game doesn't let addons open it then). |
 | `MapScoutAPI:Open([text])` | `true`/`false` | Opens the world map with the search box focused; with `text`, it is put in the box and searched. `false` in combat with the map closed. |
 
