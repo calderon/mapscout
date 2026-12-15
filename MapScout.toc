@@ -87,6 +87,7 @@ UI/ResultDetails.lua
 UI/CopyWindow.lua
 UI/ContributeWindow.lua
 UI/ContributeView.lua
+UI/ChatLinks.lua
 UI/ContributeAsk.lua
 Options/Panel.lua
 Options/Contribute.lua
