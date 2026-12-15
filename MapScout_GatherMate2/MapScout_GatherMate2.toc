@@ -5,7 +5,7 @@
 ## Notes-esMX: Añade las vetas, hierbas, cofres y bancos de peces de GatherMate2 al buscador de MapScout. Solo se carga con GatherMate2.
 ## Author: Daniel Calderón
 # x-release-please-start-version
-## Version: 2.1.0
+## Version: 2.2.0
 # x-release-please-end
 ## Category: Map
 ## IconTexture: Interface\AddOns\MapScout\Media\icon
