@@ -27,6 +27,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 * **Favorites and sharing**: right-click a result to keep it as a favorite (always first) or to share it in the chat.
 * **Beside the map**: on the windowed map the search has its own panel next to it (with the quest log open, its own tab, the first one). With the box empty it shows your favorites, recent searches and suggestions, and, if you help improve its data, what is waiting to be sent.
 * **Light**: untick a whole group in the options and MapScout stops loading it. Since 2.0 it uses about a third less memory, never stalls the game while you log in, and searches stay quick as you type, from two letters on, with typos or several words.
+* **Works with QuestieDB and GatherMate2, only if you have them**: since 2.1 each one has its own small connector, already in the download. Without the addon, its connector doesn't even load.
 * **Helps improve itself**: if you want, it notes down what you discover while playing so you can send it (off by default, see below).
 
 ---
@@ -236,6 +237,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 * **Favoritos y compartir**: con el clic derecho guardas un resultado en favoritos (siempre arriba) o lo compartes en el chat.
 * **Junto al mapa**: con el mapa en ventana, la búsqueda tiene su propio panel al lado (con el registro de misiones abierto, su propia pestaña, la primera). Con la caja vacía enseña tus favoritos, tus búsquedas recientes y sugerencias, y, si ayudas a mejorar sus datos, lo que tienes sin enviar.
 * **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo. Desde la 2.0 usa un tercio menos de memoria, no da ningún tirón al entrar al juego y las búsquedas van rápidas mientras escribes, a partir de dos letras, con erratas o con varias palabras.
+* **Funciona con QuestieDB y GatherMate2, solo si los tienes**: desde la 2.1 cada uno tiene su pequeño conector, que ya viene en la descarga. Sin el addon, su conector ni se carga.
 * **Ayuda a mejorarse**: si quieres, apunta lo que descubres jugando para que lo envíes (apagado por defecto, ver más abajo).
 
 ---
