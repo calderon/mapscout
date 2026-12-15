@@ -1,9 +1,10 @@
 # BigWigs Packager: how the release zip is built (MapScout-vX.Y.Z.zip with MapScout/ inside)
 package-as: MapScout
 
-# LoadOnDemand modules shipped in the same zip, each as its own addon folder
+# Data pack and connectors shipped in the same zip, each as its own addon folder
 move-folders:
   MapScout/MapScout_Data_Forever: MapScout_Data_Forever
+  MapScout/MapScout_QuestieDB: MapScout_QuestieDB
 
 manual-changelog:
   filename: CHANGELOG.md

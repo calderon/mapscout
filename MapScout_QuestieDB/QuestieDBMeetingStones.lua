@@ -7,15 +7,14 @@
 -- there is left out: each stone recorded moves to our data by itself.
 -- QuestieDB doesn't say which dungeon a stone is for: it is named after the
 -- nearest dungeon entrance of our pack (within DUNGEON_YARDS).
--- Needs Adapters/QuestieDB.lua (loaded first): without QuestieDB it does
+-- Needs QuestieDB.lua (loaded first): without QuestieDB it does
 -- nothing. Built in small steps while Meeting stones is on.
 
 local _, ns = ...
 local L = ns.L
 
 local Adapter = ns.QuestieAdapter
-local Own = ns.MeetingStones
-if not (Own and Adapter and Adapter.db and Adapter.db.Object and Adapter.db.Object.GetAllIds
+if not (Adapter and Adapter.db and Adapter.db.Object and Adapter.db.Object.GetAllIds
 	and Adapter.db.Object.name and Adapter.db.Object.spawns) then
 	return -- no QuestieDB, or one we can't read
 end
@@ -91,7 +90,7 @@ function Stones.EntriesFor(objectID, who, into)
 				x, y = x / 100, y / 100
 				if not (who.covered and who.covered(mapID, x, y)) then
 					local dungeon, english = Stones.NearestDungeon(who.dungeons, mapID, x, y)
-					local entry = Own.Entry(("q:%d:%d:%d"):format(objectID, areaID, i), mapID, x, y,
+					local entry = MapScoutAPI:ExtraEntry("meetingstones", ("q:%d:%d:%d"):format(objectID, areaID, i), mapID, x, y,
 						dungeon and { dungeon } or nil, who.keywords, english and english ~= dungeon and { english } or nil)
 					entry.objectID = objectID
 					into[#into + 1] = entry
@@ -106,8 +105,7 @@ local building
 Stones.stats = {}
 
 local function isOn()
-	local record = ns.Registry.Get("meetingstones")
-	return record ~= nil and record.enabled == true
+	return ns.IsOn("meetingstones") == true
 end
 
 local step
@@ -143,16 +141,15 @@ step = function(build)
 	building = nil
 	Stones.stats = { objects = #build.ids, stones = #build.entries, ms = debugprofilestop() - build.start }
 	if isOn() then
-		Own.SetExtra("questiedb", build.entries)
+		MapScoutAPI:SetExtra("meetingstones", "questiedb", build.entries)
 	end
 end
 
 function Stones.Build()
 	local who = { names = stoneNames(), keywords = ns.Words("MEETING_STONE") } -- read once, not per spawn
-	local data = ns.Packs.Get("meetingstones")
-	if data then
+	if ns.Packs.Get("meetingstones") then
 		who.covered = function(mapID, x, y)
-			return Own.Covers(data, mapID, x, y)
+			return MapScoutAPI:Covers("meetingstones", mapID, x, y)
 		end
 	end
 	-- the dungeons' entrances, for the names: kept here while building; the
@@ -171,7 +168,7 @@ end
 
 -- Meeting stones turned on or off: build, or let go of what was built
 local pending = false
-ns.Registry.Listen(function(what, id)
+ns.ListenProviders(function(what, id)
 	if what == "toggled" and id == "meetingstones" and not pending then
 		pending = true
 		C_Timer.After(0, function()
@@ -180,7 +177,7 @@ ns.Registry.Listen(function(what, id)
 				Stones.Build()
 			else
 				building = nil
-				Own.SetExtra("questiedb", nil)
+				MapScoutAPI:SetExtra("meetingstones", "questiedb", nil)
 			end
 		end)
 	end

@@ -15,6 +15,21 @@ function NewNamespace()
 	return ns
 end
 
+-- A connector (an addon of its own next to MapScout, #426): its language
+-- files and Init.lua, then the files given, in a namespace of its own, so it
+-- can only reach MapScout through MapScoutAPI, as in the game
+function LoadConnector(folder, files)
+	local cns = { TESTS = true }
+	local list = { "Locales/enUS.lua", "Locales/esES.lua", "Init.lua" }
+	for _, file in ipairs(files) do
+		list[#list + 1] = file
+	end
+	for _, file in ipairs(list) do
+		assert(loadfile(folder .. "/" .. file))(folder, cns)
+	end
+	return cns
+end
+
 -- Places of areas or spots (#418: a string of ns.Area, or a table) as
 -- { mapID, points } with points rounded to 4 decimals, to compare with what a
 -- test expects whatever form they were kept in

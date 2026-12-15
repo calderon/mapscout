@@ -103,3 +103,14 @@ end)
 API.Define("IsMapShown", function()
 	return ns.Map ~= nil and ns.Map.IsShown() == true
 end)
+
+-- Developer checks ----------------------------------------------------------------
+
+-- /ms debug <name>: fn(args) when typed; help in the list /ms debug prints
+API.Define("AddDebugTopic", function(name, fn, help)
+	if type(name) ~= "string" or name == "" or type(fn) ~= "function" then
+		return false
+	end
+	ns.RegisterDebug(name, fn, type(help) == "string" and help or nil)
+	return true
+end)

@@ -1,6 +1,7 @@
--- Adapters/QuestieDBSpiritHealers.lua: spirit healers from QuestieDB's NPC flags
-describe("Adapters/QuestieDBSpiritHealers.lua", function()
+-- MapScout_QuestieDB/QuestieDBSpiritHealers.lua: spirit healers from QuestieDB's NPC flags
+describe("MapScout_QuestieDB/QuestieDBSpiritHealers.lua", function()
 	local ns
+	local q -- the connector's own namespace
 	local MAPS = dofile("spec/fixtures/maps.lua")
 	local FLAGS = { VENDOR = 4, TRAINER = 16, SPIRIT_HEALER = 32, BANKER = 256 }
 	local AREAS = { [1537] = "Forjaz", [1] = "Dun Morogh" }
@@ -78,11 +79,13 @@ describe("Adapters/QuestieDBSpiritHealers.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		local frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "API/MapScoutAPI.lua",
-			"API/Registry.lua", "API/Lookups.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
-			"Providers/SpiritHealers.lua", "Adapters/QuestieDB.lua", "Adapters/QuestieDBSpiritHealers.lua",
+			"API/Registry.lua", "API/Lookups.lua", "API/Callbacks.lua", "API/Utilities.lua",
+			"API/Helpers.lua", "API/Extras.lua", "API/Settings.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
+			"Providers/SpiritHealers.lua",
 			"UI/Map.lua" }) do
 			LoadAddonFile(file, ns)
 		end
+		q = LoadConnector("MapScout_QuestieDB", { "QuestieDB.lua", "QuestieDBSpiritHealers.lua" })
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
 		for _ = 1, 20 do
@@ -119,7 +122,7 @@ describe("Adapters/QuestieDBSpiritHealers.lua", function()
 
 	it("does nothing without QuestieDB: the option is ours, with our data only", function()
 		load(false, true)
-		assert.is_nil(ns.QuestieSpiritHealers)
+		assert.is_nil(q.QuestieSpiritHealers)
 		assert.are.same({ "Dun Morogh 1426 0.47 0.52", "Dun Morogh 1426 0.80 0.80" }, search("cementerio"))
 	end)
 

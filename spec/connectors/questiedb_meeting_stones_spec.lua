@@ -1,6 +1,7 @@
--- Adapters/QuestieDBMeetingStones.lua: meeting stones from QuestieDB's objects
-describe("Adapters/QuestieDBMeetingStones.lua", function()
+-- MapScout_QuestieDB/QuestieDBMeetingStones.lua: meeting stones from QuestieDB's objects
+describe("MapScout_QuestieDB/QuestieDBMeetingStones.lua", function()
 	local ns
+	local q -- the connector's own namespace
 	local MAPS = dofile("spec/fixtures/maps.lua")
 	local AREAS = { [1537] = "Forjaz", [1] = "Dun Morogh" }
 	local OBJECTS = {
@@ -80,11 +81,13 @@ describe("Adapters/QuestieDBMeetingStones.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		local frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "API/MapScoutAPI.lua",
-			"API/Registry.lua", "API/Lookups.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
-			"Providers/MeetingStones.lua", "Adapters/QuestieDB.lua", "Adapters/QuestieDBMeetingStones.lua",
+			"API/Registry.lua", "API/Lookups.lua", "API/Callbacks.lua", "API/Utilities.lua",
+			"API/Helpers.lua", "API/Extras.lua", "API/Settings.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
+			"Providers/MeetingStones.lua",
 			"UI/Map.lua" }) do
 			LoadAddonFile(file, ns)
 		end
+		q = LoadConnector("MapScout_QuestieDB", { "QuestieDB.lua", "QuestieDBMeetingStones.lua" })
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
 		for _ = 1, 20 do
@@ -118,7 +121,7 @@ describe("Adapters/QuestieDBMeetingStones.lua", function()
 
 	it("does nothing without QuestieDB: the option is ours, with our data only", function()
 		load(false, true)
-		assert.is_nil(ns.QuestieMeetingStones)
+		assert.is_nil(q.QuestieMeetingStones)
 		assert.are.same({ "Minas de la Muerte 1426 0.47 0.52" }, search("@roca"))
 	end)
 

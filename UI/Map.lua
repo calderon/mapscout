@@ -25,9 +25,14 @@ function Map.Listen(fn)
 	listeners[#listeners + 1] = fn
 end
 
+local PUBLIC = { shown = "MAP_SHOWN", hidden = "MAP_HIDDEN" } -- what other addons hear (#426)
+
 local function notify(what, ...)
 	for _, fn in ipairs(listeners) do
 		ns.API.SafeCall(fn, what, ...)
+	end
+	if PUBLIC[what] and ns.Callbacks then
+		ns.Callbacks.Fire(PUBLIC[what])
 	end
 end
 

@@ -17,8 +17,8 @@ ns.Extras = Extras
 Extras.PROVIDERS = {
 	services = { module = "Services", pack = "services", names = true },
 	trainers = { module = "Trainers", pack = "trainers", names = true },
-	spirithealers = { module = "SpiritHealers", pack = "spirithealers" },
-	meetingstones = { module = "MeetingStones", pack = "meetingstones" },
+	spirithealers = { module = "SpiritHealers", pack = "spirithealers", entry = true },
+	meetingstones = { module = "MeetingStones", pack = "meetingstones", entry = true },
 	gathering = { module = "Gathering", pack = "gathering" },
 	creatures = { module = "Creatures" },
 	items = { module = "Items" },
@@ -73,7 +73,19 @@ function Extras.Covers(providerID, ...)
 	return data ~= nil and module.Covers(data, ...) == true
 end
 
+-- One entry as the provider makes its own (spirit healers: id, mapID, x, y,
+-- keywords; meeting stones: id, mapID, x, y, dungeons, keywords, also), so
+-- another source's look the same; nil for a provider that doesn't
+function Extras.Entry(providerID, ...)
+	local module, known = moduleOf(providerID, "Entry")
+	if not (module and known.entry) then
+		return nil
+	end
+	return module.Entry(...)
+end
+
 API.Define("SetExtra", Extras.SetExtra)
+API.Define("ExtraEntry", Extras.Entry)
 API.Define("SetNames", Extras.SetNames)
 API.Define("Covers", Extras.Covers)
 
@@ -93,4 +105,19 @@ API.Define("TrainerCategory", function(title, ownClass)
 end)
 API.Define("TrainerKind", function(title)
 	return ns.Trainers.WhatOf(title)
+end)
+-- A service's name in the player's language ("bank": "Banker"), or nil
+API.Define("ServiceName", function(id)
+	local name = type(id) == "string" and rawget(ns.L, "SERVICE_" .. id)
+	return type(name) == "string" and name or nil
+end)
+-- A trainer category's icon and weight ("class": the player's own, first)
+API.Define("TrainerStyle", function(category)
+	local trainers = ns.Trainers
+	if not (trainers and category) then
+		return nil
+	end
+	local weight = (category == "class" and trainers.OWN_WEIGHT) or (category == "otherclass" and trainers.OTHER_WEIGHT)
+		or nil
+	return trainers.ICONS[category == "otherclass" and "class" or category], weight
 end)

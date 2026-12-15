@@ -1,6 +1,7 @@
--- Adapters/QuestieDBVendors.lua: where to buy an item, from QuestieDB's items
-describe("Adapters/QuestieDBVendors.lua", function()
+-- MapScout_QuestieDB/QuestieDBVendors.lua: where to buy an item, from QuestieDB's items
+describe("MapScout_QuestieDB/QuestieDBVendors.lua", function()
 	local ns
+	local q -- the connector's own namespace
 	local MAPS = dofile("spec/fixtures/maps.lua")
 	local HERE = { [1537] = { { 30, 60 } } }
 	local NPCS = {
@@ -94,10 +95,12 @@ describe("Adapters/QuestieDBVendors.lua", function()
 		local frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Locales/enUS.lua", "Locales/esES.lua", "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua",
 			"Core/Packs.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Core/RecorderLoot.lua",
-			"API/MapScoutAPI.lua", "API/Registry.lua", "API/Lookups.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
-			"Providers/Items.lua", "Adapters/QuestieDB.lua", "Adapters/QuestieDBVendors.lua" }) do
+			"API/MapScoutAPI.lua", "API/Registry.lua", "API/Lookups.lua", "API/Callbacks.lua", "API/Utilities.lua",
+			"API/Helpers.lua", "API/Extras.lua", "API/Settings.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
+			"Providers/Items.lua" }) do
 			LoadAddonFile(file, ns)
 		end
+		q = LoadConnector("MapScout_QuestieDB", { "QuestieDB.lua", "QuestieDBVendors.lua" })
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
 		for _ = 1, 20 do
@@ -136,11 +139,11 @@ describe("Adapters/QuestieDBVendors.lua", function()
 	it("adds where an item drops: its creatures (areas shared), objects and containers, the pack's winning", function()
 		load(true)
 		local wolf = { names = { esES = "Lobo" }, shaped = { { mapID = 1426, points = { 0.2, 0.2 } } } }
-		ns.QuestieCreatures = { -- 40: can't be fought
+		q.QuestieCreatures = { -- 40: can't be fought
 			Get = function(id) return id == 41 and wolf or nil end,
 			Zones = function(id) return id == 41 and { 1426 } or nil end,
 		}
-		local list = ns.QuestieVendors.SourcesOf(5000)
+		local list = q.QuestieVendors.SourcesOf(5000)
 		local ids = {}
 		for i, source in ipairs(list) do
 			ids[i] = source.id
@@ -154,34 +157,34 @@ describe("Adapters/QuestieDBVendors.lua", function()
 			assert.are.equal("questiedb", source.origin) -- for its tooltip (#412)
 		end
 		-- worked out again (another search): the same tables
-		assert.are.equal(list[1], ns.QuestieVendors.SourcesOf(5000)[1])
+		assert.are.equal(list[1], q.QuestieVendors.SourcesOf(5000)[1])
 		-- a creature the pack has as a source of that item is the pack's
 		local linen = ns.Items.Entry(PACK, 2589, PACK.items[2589], "esES", nil, "Alliance",
 			{ names = { esES = "Paño de lino" }, sources = { ns.Items.DropSource("npc", 40, "Minero", wolf.shaped) } }, {})
 		assert.are.equal(1, #linen.sources)
-		ns.QuestieCreatures = nil
+		q.QuestieCreatures = nil
 	end)
 
 	it("keeps of each item only its names and the maps of its sources (#384)", function()
 		load(true)
-		ns.QuestieCreatures = { Zones = function(id) return id == 41 and { 1426 } or nil end }
+		q.QuestieCreatures = { Zones = function(id) return id == 41 and { 1426 } or nil end }
 		local who = { locale = "esES", faction = "A" }
 		local cache = { npcs = {}, creatures = {}, objects = {}, containers = {}, lists = {} }
-		local fang = ns.QuestieVendors.ItemFor(5000, who, cache)
+		local fang = q.QuestieVendors.ItemFor(5000, who, cache)
 		assert.are.same({ names = { esES = "Colmillo", enUS = "Fang" }, zones = { 1426, 1455 } }, fang)
 		-- the same maps: the same list, shared
-		assert.are.equal(ns.QuestieVendors.ItemFor(2321, who, cache).zones, ns.QuestieVendors.ItemFor(8343, who, cache).zones)
-		assert.is_nil(ns.QuestieVendors.ItemFor(9999, who, cache)) -- only the other faction sells it
-		assert.is_nil(ns.QuestieVendors.ItemFor(2589, who, cache)) -- nothing of it
+		assert.are.equal(q.QuestieVendors.ItemFor(2321, who, cache).zones, q.QuestieVendors.ItemFor(8343, who, cache).zones)
+		assert.is_nil(q.QuestieVendors.ItemFor(9999, who, cache)) -- only the other faction sells it
+		assert.is_nil(q.QuestieVendors.ItemFor(2589, who, cache)) -- nothing of it
 		-- the result keeps no sources: they are worked out when a search needs them
 		assert.is_nil(entry(8343).sources)
 		assert.are.same({ 1455 }, entry(8343).zones)
-		ns.QuestieCreatures = nil
+		q.QuestieCreatures = nil
 	end)
 
 	it("does nothing without QuestieDB", function()
 		load(false)
-		assert.is_nil(ns.QuestieVendors)
+		assert.is_nil(q.QuestieVendors)
 		assert.is_nil(entry(8343))
 	end)
 
@@ -237,7 +240,7 @@ describe("Adapters/QuestieDBVendors.lua", function()
 		ns.Registry.SetEnabled("items", true)
 		settle()
 		assert.are.same({ 66 }, vendorsOf(8343))
-		assert.are.equal(5, ns.QuestieVendors.stats.items)
-		assert.are.equal(3, ns.QuestieVendors.stats.sold) -- sold or dropped (the fang drops from a chest)
+		assert.are.equal(5, q.QuestieVendors.stats.items)
+		assert.are.equal(3, q.QuestieVendors.stats.sold) -- sold or dropped (the fang drops from a chest)
 	end)
 end)

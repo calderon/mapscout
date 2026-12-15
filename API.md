@@ -21,6 +21,7 @@ This page covers following and driving the results list, searching and showing r
 | `RESULT_SHARED` | `result`, `place`, `channel`, `target` | The player shared a result with "Share with" in its menu and the chat message went out. `place` is what was sent, `{ name, mapID, x, y }` (for a result at many places, the one nearest to the player); `channel` is `SendChatMessage`'s (`"PARTY"`, `"RAID"`, `"INSTANCE_CHAT"`, `"GUILD"`, `"WHISPER"`); `target` is the player whispered, else `nil`. Use it to send your own data along. New in MapScout 1.2: older versions return `false` when you register it. |
 | `PROVIDER_TOGGLED` | `id`, `enabled` | A provider was turned on or off (by the player in the options, or off after failing). Only after `READY`: the ones turned on at login aren't told one by one. New in 1.2. |
 | `READY` | — | MapScout is ready: saved data loaded and the calls made before login done. Told once per session, at login. If you register later, `MapScoutAPI:IsReady()` already says `true`. New in 1.2. |
+| `MAP_SHOWN`, `MAP_HIDDEN` | — | The world map opened or closed. New in 2.1. |
 
 `result` is the result's entry (`id`, `name`, `mapID`, `x`, `y` and the other fields its provider gave, such as `spots`) plus `provider` (the provider's id) and `key`.
 
@@ -142,6 +143,8 @@ New in MapScout 2.1. What MapScout's own connectors use from inside it, so that 
 
 **What is on**: `MapScoutAPI:IsProviderEnabled(id)`, `:IsCategoryEnabled(id, categoryID)`, `:IsMapShown()`.
 
+**Developer checks**: `MapScoutAPI:AddDebugTopic(name, fn [, help])` adds `/ms debug <name>` (`fn(args)`), listed by `/ms debug`. New in 2.1.
+
 ## Adding to MapScout's providers
 
 New in MapScout 2.1. An addon can add entries to MapScout's own providers instead of registering one of its own: its services join «Services», its creatures «Creatures», with the same options and `@` words. Each addon adds under its own source name, so clearing it (`nil`) leaves the others. MapScout's data pack still wins: where it has the same thing, the other source's is left out.
@@ -154,6 +157,9 @@ New in MapScout 2.1. An addon can add entries to MapScout's own providers instea
 | `MapScoutAPI:ItemVendorSource(npcID, name, mapID, x, y [, title])` | source | A vendor as a source of items: build it once and share it among every item it sells. |
 | `MapScoutAPI:ItemDropSource(kind, id, name [, areas [, levels]])` | source | Where items drop: `kind` `"npc"`, `"object"` or `"item"` (a container), shared among every item too. |
 | `MapScoutAPI:TrainerCategory(title [, ownClass])`, `:TrainerKind(title)` | — | A trainer by its title: its category in «Trainers», and what it teaches. |
+| `MapScoutAPI:TrainerStyle(category)` | icon, weight | How «Trainers» shows that category (`"class"`: the player's own, first). |
+| `MapScoutAPI:ServiceName(id)` | text or `nil` | A service's name in the player's language (`"bank"`, `"inn"`, `"vendor"`...). |
+| `MapScoutAPI:ExtraEntry(providerID, ...)` | entry or `nil` | One entry made as the provider makes its own, so yours look the same: `spirithealers` (`id, mapID, x, y [, keywords]`), `meetingstones` (`id, mapID, x, y [, dungeons [, keywords [, also]]]`). |
 
 ## Settings and changes
 

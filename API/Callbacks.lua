@@ -41,6 +41,8 @@ Callbacks.EVENTS = {
 	RESULT_SHARED = true,
 	PROVIDER_TOGGLED = true,
 	READY = true,
+	MAP_SHOWN = true, -- the world map opened (UI/Map.lua tells it, #426)
+	MAP_HIDDEN = true,
 }
 
 local started = false -- READY told: from then on, providers turned on/off are told

@@ -21,6 +21,13 @@
 
 local _, ns = ...
 
+-- The QuestieDB connector's modules (#426: an addon of its own; it leaves
+-- its namespace in MapScoutQuestieDB for these development checks only)
+local function connector(name)
+	local q = rawget(_G, "MapScoutQuestieDB")
+	return type(q) == "table" and q[name] or nil
+end
+
 local Perf = {}
 ns.Perf = Perf
 
@@ -93,10 +100,12 @@ local function profiler()
 	if not (P and metrics and P.GetAddOnMetric) then
 		return nil
 	end
-	local out = { enabled = P.IsEnabled and P.IsEnabled() or nil, addon = {}, overall = {}, app = {} }
+	local out = { enabled = P.IsEnabled and P.IsEnabled() or nil, addon = {}, connector = {}, overall = {}, app = {} }
 	for name, metric in pairs(metrics) do
 		local ok, value = pcall(P.GetAddOnMetric, "MapScout", metric)
 		out.addon[name] = ok and value or nil
+		ok, value = pcall(P.GetAddOnMetric, "MapScout_QuestieDB", metric) -- its own addon since #426
+		out.connector[name] = ok and value or nil
 		if P.GetOverallMetric then
 			ok, value = pcall(P.GetOverallMetric, metric)
 			out.overall[name] = ok and value or nil
@@ -117,7 +126,7 @@ local function memory()
 	end
 	local out = { lua = collectgarbage("count") }
 	if get then
-		for _, addon in ipairs({ "MapScout", "MapScout_Data_Forever" }) do
+		for _, addon in ipairs({ "MapScout", "MapScout_Data_Forever", "MapScout_QuestieDB" }) do
 			local ok, kb = pcall(get, addon)
 			out[addon] = ok and kb or nil
 		end
@@ -349,7 +358,7 @@ function Perf.Stop()
 	session.adapters = {}
 	for _, name in ipairs({ "QuestieAdapter", "QuestieServices", "QuestieSpiritHealers", "QuestieCreatures",
 		"QuestieVendors", "QuestieMeetingStones", "GatherMateAdapter" }) do
-		local module = ns[name]
+		local module = ns[name] or connector(name)
 		if module and module.stats then
 			session.adapters[name] = ns.CopyTable(module.stats)
 		end
@@ -399,13 +408,15 @@ end
 -- Memory each provider costs: turned off one after another (each one's
 -- memory goes away with it), with a full collection before each reading;
 -- what is left at the end is MapScout without providers. Then the ones that
--- were on are turned on again (their saved choice stays the same).
+-- were on are turned on again (their saved choice stays the same). The
+-- QuestieDB connector (its own addon since #426) counts as MapScout, as before.
 local function used()
 	collectgarbage("collect")
 	local update = (C_AddOns and C_AddOns.UpdateAddOnMemoryUsage) or UpdateAddOnMemoryUsage
 	local get = (C_AddOns and C_AddOns.GetAddOnMemoryUsage) or GetAddOnMemoryUsage
 	update()
-	return get("MapScout"), get("MapScout_Data_Forever")
+	local ok, questie = pcall(get, "MapScout_QuestieDB")
+	return get("MapScout") + (ok and questie or 0), get("MapScout_Data_Forever")
 end
 
 -- Rough size of a table and all it holds, in KB (Lua 5.1, 64 bits: a table
@@ -465,13 +476,14 @@ function Perf.Breakdown()
 		measure(id .. " index", ns.Index.Items(id))
 		measure(id .. " words", ns.Index.WordsOf(id))
 	end
-	local QC = ns.QuestieCreatures
+	local QC = connector("QuestieCreatures")
 	measure("QuestieDB creatures (shared)", QC and QC.Shared and QC.Shared())
 	local held = ns.Items and ns.Items.Held and ns.Items.Held() or {}
 	for _, key in ipairs({ "pack", "extra", "made", "job" }) do
 		measure("Items " .. key, held[key])
 	end
-	local vendors = ns.QuestieVendors and ns.QuestieVendors.Held and ns.QuestieVendors.Held() or {}
+	local QV = connector("QuestieVendors")
+	local vendors = QV and QV.Held and QV.Held() or {}
 	for _, kind in ipairs({ "npc", "object", "item", "vendor" }) do
 		measure("vendors sources." .. kind, vendors.sources and vendors.sources[kind])
 	end
@@ -542,12 +554,10 @@ local function finishMemory(result, on)
 	end
 	result.savedChar = type(MapScoutCharDB) == "table" and Perf.Size(MapScoutCharDB) or nil
 	-- with every provider off: what each module of MapScout still holds
-	-- (rough; a table shared by two modules counts in both; the QuestieDB
-	-- adapter points at QuestieDB's own database, which is not ours)
+	-- (rough; a table shared by two modules counts in both)
 	result.modules = {}
 	for key, value in pairs(ns) do
-		if type(value) == "table" and type(rawget(value, 0)) ~= "userdata" and key ~= "db" and key ~= "Perf"
-			and key ~= "QuestieAdapter" then
+		if type(value) == "table" and type(rawget(value, 0)) ~= "userdata" and key ~= "db" and key ~= "Perf" then
 			result.modules[key] = Perf.Size(value)
 		end
 	end
@@ -606,7 +616,7 @@ function Perf.Memory()
 	on[#on + 1] = last.items and "items" or nil
 	ns.Print(("perf: midiendo %d proveedores, espera unos segundos…"):format(#on))
 	local result = { date = date("%Y-%m-%d %H:%M"), version = ns.VERSION, providers = {} }
-	local QC = ns.QuestieCreatures
+	local QC = connector("QuestieCreatures")
 	if QC and QC.Shared and last.creatures and last.items then
 		result.sharedKB = Perf.Size(QC.Shared())
 	end
@@ -682,7 +692,7 @@ end
 Perf.SLOW_NPC_MS = 4
 
 function Perf.Creatures()
-	local QC, Adapter = ns.QuestieCreatures, ns.QuestieAdapter
+	local QC, Adapter = connector("QuestieCreatures"), connector("QuestieAdapter")
 	local DB = Adapter and Adapter.db
 	if not (QC and QC.SpawnsByMap and DB and DB.Npc and DB.Npc.GetAllIds) then
 		ns.Print("perf: sin QuestieDB")
@@ -760,7 +770,7 @@ local function allAreas()
 			end
 		end
 	end
-	local QC = ns.QuestieCreatures
+	local QC = connector("QuestieCreatures")
 	for _, creature in pairs(QC and QC.Shared and QC.Shared() or {}) do
 		if creature then
 			keep(creature.shaped)
