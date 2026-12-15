@@ -34,6 +34,8 @@
 --     (Recorder.AddDrop)
 --   * stock: what vendors sell, by NPC ID, every item any look showed
 --     (Recorder.AddStock)
+--   * training: what trainers teach, by NPC ID, every spell any look showed
+--     (Recorder.AddTraining, #541)
 
 local _, ns = ...
 
@@ -199,6 +201,20 @@ function keep.drop(record)
 	end
 end
 
+function keep.training(record)
+	local data = store()
+	data.training = data.training or {}
+	local entry, changed, new = Recorder.AddTraining(data.training, record)
+	if changed > 0 then
+		local n = 0
+		for _ in pairs(entry.services) do
+			n = n + 1
+		end
+		ns.Print(("harvest: instructor «%s» %s (npc %d, %d hechizos, %d nuevos o cambiados)"):format(
+			tostring(record.name), new and "guardado" or "actualizado", record.npc, n, changed))
+	end
+end
+
 function keep.stock(record)
 	local data = store()
 	data.stock = data.stock or {}
@@ -272,11 +288,11 @@ ns.RegisterCommand("harvest", function(args)
 		store().on = on
 	end
 	local data = store()
-	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d raros, %d objetos abiertos, %d botines, %d vendedores"):format(
+	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d raros, %d objetos abiertos, %d botines, %d vendedores, %d instructores"):format(
 		data.on and "|cff00ff00ON|r" or "OFF", count(data.entrances), count(data.npcs), count(data.objects),
 		count(data.directions or {}), count(data.graveyards), count(data.quests or {}), count(data.questitems or {}),
 		count(data.kills or {}), count(data.sightings or {}), count(data.opened or {}), count(data.drops or {}),
-		count(data.stock or {})))
+		count(data.stock or {}), count(data.training or {})))
 end)
 
 ns.RegisterEvent("PLAYER_LOGIN", "Harvest", function()
@@ -293,3 +309,4 @@ ns.RegisterDebug("ask", function()
 		Ask.Show()
 	end
 end, "show the question to help improve the data, as the first time")
+

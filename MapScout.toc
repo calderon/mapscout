@@ -31,6 +31,7 @@ Core/RecorderKills.lua
 Core/RecorderSightings.lua
 Core/RecorderOpened.lua
 Core/RecorderStock.lua
+Core/RecorderTraining.lua
 Core/PackCheck.lua
 Core/Contribute.lua
 Core/ContributeExport.lua

@@ -68,6 +68,10 @@ read_globals = {
 	"UnitCreatureType", "UnitCanAttack", "UnitIsPlayer", "UnitPlayerControlled", "issecretvalue",
 	-- vendor windows (Core/RecorderStock.lua)
 	"C_MerchantFrame", "GetMerchantItemInfo", "GetMerchantItemID", "GetMerchantItemLink", "GetMerchantNumItems",
+	-- trainer windows (Core/RecorderTraining.lua)
+	"GetTrainerServiceInfo", "GetTrainerServiceSkillReq", "GetTrainerServiceItemLink", "GetTrainerServiceLevelReq",
+	"GetTrainerServiceCost", "GetTrainerServiceTypeFilter", "SetTrainerServiceTypeFilter", "GetTrainerSelectionIndex",
+	"SelectTrainerService",
 	-- Frames and UI
 	"UIParent", "WorldFrame", "WorldMapFrame", "GameTooltip", "MenuUtil", "Settings", "UiMapPoint",
 	"ChatFrame_OpenChat", "OpenWorldMap", "ToggleWorldMap", "SendChatMessage", "IsInGroup", "IsInRaid", "IsInGuild", "IsInInstance",

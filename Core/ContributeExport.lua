@@ -67,6 +67,12 @@
 --     what a vendor sells, as far as seen: items space-separated
 --     "item:price:quantity:limited:extended" (price in copper, the highest
 --     seen; limited and extended 1 or empty)
+--   training  npc  locale  name  skill  spells
+--     what a trainer teaches, as far as seen (#541): spells space-separated
+--     "spell:level:rank:cost:item:state" (level and rank needed, 0 none;
+--     cost in copper; item what a recipe makes, empty for none; state
+--     available, unavailable or used, for the player who saw it); skill the
+--     skill line it teaches (empty for a class trainer)
 -- A reader skips the kinds of lines it does not know: a new kind of line
 -- (stock came after 1.0) is not a new format.
 -- What is copied (Export.Wrap) has marks around it, so a cut copy is noticed:
@@ -142,6 +148,22 @@ local function stockText(items)
 		local item = items[id]
 		list[i] = ("%s:%s:%s:%s:%s"):format(field(id), field(item.price), field(item.quantity), field(flag(item.limited)),
 			field(flag(item.extended)))
+	end
+	return table.concat(list, " ")
+end
+
+-- A trainer's spells, by spell ID: "spell:level:rank:cost:item:state"
+local function trainingText(services)
+	local ids = {}
+	for id in pairs(services or {}) do
+		ids[#ids + 1] = id
+	end
+	table.sort(ids)
+	local list = {}
+	for i, id in ipairs(ids) do
+		local s = services[id]
+		list[i] = ("%s:%s:%s:%s:%s:%s"):format(field(id), field(s.level), field(s.rank), field(s.cost), field(s.item),
+			field(s.state))
 	end
 	return table.concat(list, " ")
 end
@@ -244,6 +266,9 @@ local ROWS = {
 	end },
 	{ "stock", "stock", function(e)
 		return { e.npc, e.locale, e.name, stockText(e.items) }, 4
+	end },
+	{ "training", "training", function(e)
+		return { e.npc, e.locale, e.name, e.skill, trainingText(e.services) }, 5
 	end },
 }
 

@@ -79,7 +79,7 @@ describe("Core/Contribute.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "Core/Recorder.lua",
-			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/RecorderSightings.lua", "Core/RecorderOpened.lua", "Core/RecorderStock.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
+			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/RecorderSightings.lua", "Core/RecorderOpened.lua", "Core/RecorderStock.lua", "Core/RecorderTraining.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
 			"UI/ContributeView.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -1517,6 +1517,48 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal(1, counts.stock)
 			assert.matches("\nstock\t1247\tenUS\tInnkeeper Farley\t159:20:1:1: 4540:25:1:: 29434:0:1::1$", text)
 			assert.are.same({ "Innkeeper Farley · 3 items on sale" }, viewGroup("stock").lines)
+		end)
+	end)
+
+	describe("trainers' spells (#541)", function()
+		local function training(services, name)
+			return { npc = 3175, name = name or "Krunn", locale = "enUS", skill = "Mining", services = services, at = 7 }
+		end
+		local APPRENTICE = { level = 0, rank = 0, cost = 10, state = "used" }
+		local TIN = { level = 0, rank = 65, cost = 50, item = 3576, state = "unavailable" }
+
+		it("adds up what each look showed, is new again when a spell is added, and holds at most MAX.training", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local before = #ChatLog
+			ns.Contribute.Keep("training", training({ [2575] = APPRENTICE }))
+			local entry = _G.MapScoutDB.contribution.training[3175]
+			assert.is_nil(entry.at)
+			assert.are.equal(before, #ChatLog)
+			entry.sent = true
+			ns.Contribute.Keep("training", training({ [2575] = APPRENTICE })) -- nothing new
+			assert.is_true(entry.sent)
+			ns.Contribute.Keep("training", training({ [3304] = TIN }))
+			assert.is_nil(entry.sent)
+			assert.is_not_nil(entry.services[2575])
+			assert.is_not_nil(entry.services[3304])
+			local saved = ns.Contribute.MAX.training
+			ns.Contribute.MAX.training = 1
+			ns.Contribute.Keep("training", { npc = 5, name = "Other", locale = "enUS", services = { [1] = TIN } })
+			assert.is_nil(_G.MapScoutDB.contribution.training[5])
+			ns.Contribute.MAX.training = saved
+		end)
+
+		it("sends a line of its own, counts it and shows it", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("training", training({ [2575] = APPRENTICE, [3304] = TIN }))
+			local text, n, counts = ns.Contribute.Export.Collect()
+			assert.are.equal(1, n)
+			assert.are.equal(1, counts.training)
+			assert.matches("\ntraining\t3175\tenUS\tKrunn\tMining\t2575:0:0:10::used 3304:0:65:50:3576:unavailable$",
+				text)
+			assert.are.same({ "Krunn · 2 spells taught" }, viewGroup("training").lines)
 		end)
 	end)
 end)
