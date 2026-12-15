@@ -76,6 +76,7 @@ Lighting up a result does not fire `RESULT_HOVER`: only the player's own hover d
 | `IsAvailable` | `function(result)`: return `true` to show it. Shown for every result when missing. |
 | `order` | Lower first; 100 by default. |
 | `provider` | A provider's id: the action is hidden while that provider is turned off. |
+| `icon` | A texture path, file ID or atlas name (MapScout 2.3). On a result's card, an action with `order` 10 or less is shown as this icon at the right of the top bar, its text in the tooltip; without it, the game's waypoint pin. |
 
 Each function gets its own copy of the result, as in the events, and runs safely. A row of an item's source (a vendor, a drop) gives `source = true` and `parent`, the item's result.
 

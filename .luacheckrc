@@ -68,6 +68,8 @@ read_globals = {
 	"UnitCreatureType", "UnitCanAttack", "UnitIsPlayer", "UnitPlayerControlled", "issecretvalue",
 	-- vendor windows (Core/RecorderStock.lua)
 	"C_MerchantFrame", "GetMerchantItemInfo", "GetMerchantItemID", "GetMerchantItemLink", "GetMerchantNumItems",
+	-- the quest log's actions (UI/QuestActions.lua)
+	"QuestLogPushQuest",
 	-- spells and recipes (Providers/Spells.lua)
 	"C_Spell", "GetSpellInfo", "GetSpellSubtext", "GetItemInfo", "IsPlayerSpell", "IsSpellKnown",
 	-- trainer windows (Core/RecorderTraining.lua)

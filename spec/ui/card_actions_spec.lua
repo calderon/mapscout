@@ -22,12 +22,14 @@ describe("UI/CardActions.lua", function()
 		return { item = { entry = { id = 1, name = "Rane Yorick" }, provider = "questiedb", key = "questiedb:1" } }
 	end
 
-	it("shows the result's actions in the menu's order, without 'Show details'", function()
+	it("shows the result's actions in the menu's order, without 'Show details', favorites apart as an icon", function()
 		local texts = {}
-		for i, item in ipairs(ns.CardActions.Items(result())) do
+		local list, _, icons = ns.CardActions.Items(result())
+		for i, item in ipairs(list) do
 			texts[i] = item.text
 		end
-		assert.are.same({ "Set route", "Add to favorites", "Share with" }, texts)
+		assert.are.same({ "Set route", "Share with" }, texts)
+		assert.are.equal("Add to favorites", icons.favorite.text)
 	end)
 
 	it("puts the main action in the top bar and the rest at the bottom, two per row", function()
@@ -35,16 +37,45 @@ describe("UI/CardActions.lua", function()
 		local card = CreateFrame("Frame")
 		card:SetWidth(300)
 		local height = ns.CardActions.Layout(card, result())
-		assert.are.equal(8 + 22 + 4, height) -- one row: favorites and share
+		assert.are.equal(8 + 22 + 4, height) -- one row: share
 		local buttons = ns.CardActions.Buttons(card)
 		assert.are.equal("Set route", buttons.main.text)
 		assert.are.same({ "TOPRIGHT", card, "TOPRIGHT", -11, -11 }, buttons.main.points[1])
-		assert.are.equal("Add to favorites", buttons[1].text)
-		assert.are.equal("Share", buttons[2].text) -- shorter on a card
+		assert.are.equal("Share location", buttons[1].text) -- clearer on a card: a quest's has its own Share
 		assert.are.same({ "BOTTOMLEFT", card, "BOTTOMLEFT", 8, 8 }, buttons[1].points[1])
+		-- favorites: a star after "Back", greyed while it isn't one
+		local star = buttons.icons.favorite
+		assert.is_true(star:IsShown())
+		assert.are.same({ "TOPRIGHT", card, "TOPRIGHT", -11 - 22 - 6, -11 }, star.points[1]) -- left of the route
 		buttons.main:Run("OnClick")
-		buttons[2]:Run("OnClick")
-		assert.are.same({ "route", "share" }, ran)
+		buttons[1]:Run("OnClick")
+		star:Run("OnClick")
+		assert.are.same({ "route", "share", "favorite" }, ran)
+	end)
+
+	it("puts the game's row at the very bottom, in its order, greyed when it can't be used", function()
+		ns.SearchBar = { Search = function() end }
+		ns.Menu.Add({ id = "questtrack", order = 16, cardRow = 3, text = "Track", cardText = function() return "Seguir" end,
+			OnClick = function() end })
+		ns.Menu.Add({ id = "questshare", order = 17, cardRow = 2, text = "Share with the party",
+			IsEnabled = function() return false end, OnClick = function() end })
+		ns.Menu.Add({ id = "questabandon", order = 90, cardRow = 1, text = "Abandon", OnClick = function() end })
+		local card = CreateFrame("Frame")
+		card:SetWidth(300)
+		local height = ns.CardActions.Layout(card, result())
+		assert.are.equal(8 + 22 + 4, height) -- the game's row only: its Share stands for ours, favorites a star
+		local buttons = ns.CardActions.Buttons(card)
+		assert.are.same({ "Abandon", "Share with the party", "Seguir" }, { buttons[1].text, buttons[2].text,
+			buttons[3].text })
+		assert.are.same({ "BOTTOMLEFT", card, "BOTTOMLEFT", 8, 8 }, buttons[1].points[1])
+		assert.is_false(buttons[2]:IsEnabled())
+		assert.is_true(buttons[4] == nil or not buttons[4]:IsShown())
+		-- in the menu, what can't be used now is left out
+		local texts = {}
+		for i, item in ipairs(ns.Menu.For(result())) do
+			texts[i] = item.text
+		end
+		assert.is_nil(table.concat(texts, ","):find("Share with the party", 1, true))
 	end)
 
 	it("takes no room without actions", function()
