@@ -67,6 +67,7 @@ Providers/Creatures.lua
 Providers/Items.lua
 Providers/Spells.lua
 Providers/Quests.lua
+Providers/KnownQuests.lua
 Adapters/Learned.lua
 UI/Map.lua
 UI/SearchBar.lua

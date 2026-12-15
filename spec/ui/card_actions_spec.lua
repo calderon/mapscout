@@ -37,12 +37,12 @@ describe("UI/CardActions.lua", function()
 		local card = CreateFrame("Frame")
 		card:SetWidth(300)
 		local height = ns.CardActions.Layout(card, result())
-		assert.are.equal(8 + 22 + 4, height) -- one row: share
+		assert.are.equal(5 + 22 + 3, height) -- one row: share
 		local buttons = ns.CardActions.Buttons(card)
 		assert.are.equal("Set route", buttons.main.text)
 		assert.are.same({ "TOPRIGHT", card, "TOPRIGHT", -11, -11 }, buttons.main.points[1])
 		assert.are.equal("Share location", buttons[1].text) -- clearer on a card: a quest's has its own Share
-		assert.are.same({ "BOTTOMLEFT", card, "BOTTOMLEFT", 8, 8 }, buttons[1].points[1])
+		assert.are.same({ "BOTTOMLEFT", card, "BOTTOMLEFT", 8, 5 }, buttons[1].points[1])
 		-- favorites: a star after "Back", greyed while it isn't one
 		local star = buttons.icons.favorite
 		assert.is_true(star:IsShown())
@@ -63,11 +63,11 @@ describe("UI/CardActions.lua", function()
 		local card = CreateFrame("Frame")
 		card:SetWidth(300)
 		local height = ns.CardActions.Layout(card, result())
-		assert.are.equal(8 + 22 + 4, height) -- the game's row only: its Share stands for ours, favorites a star
+		assert.are.equal(5 + 22 + 3, height) -- the game's row only: its Share stands for ours, favorites a star
 		local buttons = ns.CardActions.Buttons(card)
 		assert.are.same({ "Abandon", "Share with the party", "Seguir" }, { buttons[1].text, buttons[2].text,
 			buttons[3].text })
-		assert.are.same({ "BOTTOMLEFT", card, "BOTTOMLEFT", 8, 8 }, buttons[1].points[1])
+		assert.are.same({ "BOTTOMLEFT", card, "BOTTOMLEFT", 8, 5 }, buttons[1].points[1])
 		assert.is_false(buttons[2]:IsEnabled())
 		assert.is_true(buttons[4] == nil or not buttons[4]:IsShown())
 		-- in the menu, what can't be used now is left out

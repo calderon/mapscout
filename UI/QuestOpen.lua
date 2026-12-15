@@ -21,13 +21,25 @@ ns.QuestOpen = QuestOpen
 QuestOpen.RECENT = 1.5 -- seconds: a map shown this soon after a quest was selected opened on it
 
 local lastQuest, lastAt
+local current -- the quest someone else last selected (a new one: another click)
 
--- Someone selected a quest (not MapScout itself)
+-- Someone selected a quest (not MapScout itself). With the map already
+-- open, a new one (another click in a tracker) is shown at once, as when
+-- the map opens on it; with it closed, MapShown does when it opens.
 function QuestOpen.Selected(questID)
 	if ns.ownSelection or type(questID) ~= "number" or questID <= 0 then
 		return
 	end
 	lastQuest, lastAt = questID, GetTime()
+	local changed = questID ~= current
+	current = questID
+	if changed and ns.Map and ns.Map.IsShown() then
+		C_Timer.After(0, function() -- after whoever selected it has done the rest (the details)
+			if ns.Map.IsShown() then
+				QuestOpen.MapShown()
+			end
+		end)
+	end
 end
 
 -- The quest the map was just opened on, or nil
@@ -71,7 +83,8 @@ function QuestOpen.ShowInMapScout(questID)
 	ns.QuestWindow.Open(info, result)
 end
 
--- The map has opened and laid out its quest panel
+-- The map has opened and laid out its quest panel, or a quest was chosen
+-- with it open
 function QuestOpen.MapShown()
 	local what, questID = QuestOpen.Decide(ns.db and ns.db.options)
 	QuestOpen.Forget()

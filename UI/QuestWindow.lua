@@ -70,6 +70,25 @@ function QuestWindow.Wheel(text, page, delta)
 	end
 end
 
+-- The strip behind the buttons: a grey stone of its own, with a fine light
+-- line on top, as the game's quest panel has under its buttons (none of
+-- its pieces gives that grey alone: it comes from the map's frame)
+QuestWindow.BAND_COLOR = { 0.2, 0.19, 0.18 }
+QuestWindow.BAND_EDGE = { 0.45, 0.42, 0.37 }
+function QuestWindow.Band(band, height)
+	if not band then
+		return
+	end
+	if height <= 0 then
+		band:Hide()
+		band.Edge:Hide()
+		return
+	end
+	band:SetHeight(height)
+	band:Show()
+	band.Edge:Show()
+end
+
 QuestWindow.WATCH_EVENTS = { "QUEST_WATCH_LIST_CHANGED" } -- the quests tracked changed
 local panel, current, currentResult
 local clickable -- defined below
@@ -316,6 +335,7 @@ local function render(info)
 	-- game's panel)
 	local buttons = ns.CardActions and ns.CardActions.Layout(panel, QuestWindow.Target(info, currentResult)) or 0
 	local below = buttons > 0 and buttons - 4 or 0
+	QuestWindow.Band(panel.Band, below > 0 and below + 4 or 0)
 	local content = panel.Content
 	layout.y = -5
 	-- the header, as the other cards (UI/ResultDetails.lua): its icon, the
@@ -386,13 +406,14 @@ local function render(info)
 		line(content, L.QUEST_WINDOW_DESCRIPTION, "QuestTitleFont", HEADER_INK, 18)
 		line(content, fill(info.text), "QuestFont", INK, 5)
 	end
-	local textHeight = -layout.y + 10
-	-- where its data comes from: at the bottom right, over the buttons
+	-- where its data comes from: the last line of the parchment, small and
+	-- soft, in the text's own color
 	local origin = ns.OriginText({ origin = info.origins })
-	panel.Origin:SetShown(origin ~= nil)
-	panel.Origin:SetText(origin and L.PREVIEW_ORIGIN:format(origin) or "")
-	panel.Origin:ClearAllPoints()
-	panel.Origin:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -18, below > 0 and below + 6 or 12)
+	if origin then
+		line(content, L.PREVIEW_ORIGIN:format(origin), "QuestFontNormalSmall", NOTE_INK, 14)
+	end
+	panel.Origin:Hide()
+	local textHeight = -layout.y + 10
 	for i = layout.nLines + 1, #lines do
 		lines[i]:Hide()
 	end
@@ -405,25 +426,39 @@ local function render(info)
 
 	-- the page: the text's box, then the rewards; as the game's quest
 	-- details, the text keeps most of the room and the rewards start under
-	-- it (#553); the wheel scrolls the text first, then the page
+	-- it (#553); the wheel scrolls the text first, then the page. The page
+	-- stops over the buttons, which stand on the game's stone (QuestWindow.Band).
 	local page, scroll, pageContent = panel.Page, panel.Scroll, panel.PageContent
-	page:ClearAllPoints()
-	page:SetPoint("TOPLEFT", 5, -43)
-	-- to the card's right edge, so the rewards' banner reaches it; its bar
-	-- lies over the page's right side (the text's box leaves it room)
-	page:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -QuestWindow.PAGE_RIGHT,
-		(below > 0 and below + 4 or 8) + (origin and 18 or 0))
 	content:SetHeight(math.max(1, textHeight))
 	local banner = panel.Rewards
 	banner:SetParent(pageContent)
 	local rewardsHeight = rewards(info)
+	local reserve = 0
+	local bottom = below > 0 and below + 4 or 8
+	page:ClearAllPoints()
+	page:SetPoint("TOPLEFT", 5, -43)
+	-- to the card's right edge, so the rewards' banner reaches it; its bar
+	-- lies over the page's right side (the text's box leaves it room)
+	page:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -QuestWindow.PAGE_RIGHT, bottom)
+	if page.ScrollBar then -- over the page, never over the buttons
+		local barX, barY = (panel.thinBar and 6 or -4) - (15 - QuestWindow.PAGE_RIGHT), panel.thinBar and 0 or 16
+		page.ScrollBar:ClearAllPoints()
+		page.ScrollBar:SetPoint("TOPLEFT", page, "TOPRIGHT", barX, -barY)
+		page.ScrollBar:SetPoint("BOTTOMLEFT", page, "BOTTOMRIGHT", barX, barY)
+	end
 	local visible = page:GetHeight() or 0
 	if visible <= 0 then -- not laid out yet (the first time): from the panel's own height
-		visible = (panel:GetHeight() or 0) - 43 - ((below > 0 and below + 4 or 8) + (origin and 18 or 0))
+		visible = (panel:GetHeight() or 0) - 43 - bottom
 	end
+	local room = visible - reserve -- what the buttons leave of the page
 	local box = textHeight
-	if visible > 0 then
-		box = math.min(textHeight, rewardsHeight > 0 and math.floor(visible * QuestWindow.TEXT_SHARE) or visible)
+	if room > 0 then
+		if rewardsHeight > 0 and textHeight + 8 + rewardsHeight > room then
+			-- not all fits: the text keeps its share, or all the room the rewards leave if more
+			box = math.min(textHeight, math.max(math.floor(room * QuestWindow.TEXT_SHARE), room - 8 - rewardsHeight))
+		else
+			box = math.min(textHeight, room) -- all fits (or no rewards): no scrolling inside
+		end
 	end
 	box = math.max(1, box)
 	scroll:ClearAllPoints()
@@ -438,6 +473,11 @@ local function render(info)
 	banner:ClearAllPoints()
 	banner:SetPoint("TOPLEFT", pageContent, "TOPLEFT", 0, -box - 8)
 	banner:SetPoint("TOPRIGHT", pageContent, "TOPRIGHT", 0, -box - 8)
+	if rewardsHeight > 0 then
+		-- the buttons' room at its foot, and down to the bottom when there is room left
+		rewardsHeight = math.max(rewardsHeight + reserve, visible - box - 8)
+		banner:SetHeight(rewardsHeight)
+	end
 	local height = box + (rewardsHeight > 0 and rewardsHeight + 8 or 0)
 	pageContent:SetHeight(height)
 	if page.ScrollBar then
@@ -541,13 +581,22 @@ local function build()
 	origin:SetTextColor(NOTE_INK[1], NOTE_INK[2], NOTE_INK[3])
 	origin:SetJustifyH("RIGHT")
 	panel.Origin = origin
-	if page.ScrollBar then
-		page.ScrollBar:ClearAllPoints()
-		-- where it was when the page ended 15 short of the edge: now inside it
-		local x, y = (thin and 6 or -4) - (15 - QuestWindow.PAGE_RIGHT), thin and 0 or 16
-		page.ScrollBar:SetPoint("TOPLEFT", page, "TOPRIGHT", x, -y)
-		page.ScrollBar:SetPoint("BOTTOMLEFT", page, "BOTTOMRIGHT", x, y)
-	end
+	panel.thinBar = thin -- the bar's place is set with the page's (render)
+
+	-- the grey strip behind the buttons (QuestWindow.Band)
+	local band = panel:CreateTexture(nil, "BORDER")
+	band:SetPoint("BOTTOMLEFT", 0, 0)
+	band:SetPoint("BOTTOMRIGHT", -1, 0)
+	band:SetColorTexture(QuestWindow.BAND_COLOR[1], QuestWindow.BAND_COLOR[2], QuestWindow.BAND_COLOR[3], 1)
+	band:Hide()
+	local edge = panel:CreateTexture(nil, "BORDER", nil, 1)
+	edge:SetPoint("BOTTOMLEFT", band, "TOPLEFT", 0, -1)
+	edge:SetPoint("BOTTOMRIGHT", band, "TOPRIGHT", 0, -1)
+	edge:SetHeight(1)
+	edge:SetColorTexture(QuestWindow.BAND_EDGE[1], QuestWindow.BAND_EDGE[2], QuestWindow.BAND_EDGE[3], 0.8)
+	edge:Hide()
+	band.Edge = edge
+	panel.Band = band
 
 	local banner = CreateFrame("Frame", nil, panel)
 	banner:SetPoint("BOTTOMLEFT", 0, 0)

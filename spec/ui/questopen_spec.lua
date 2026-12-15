@@ -1,10 +1,10 @@
 -- UI/QuestOpen.lua: a map opened on a quest's details (#550)
 describe("UI/QuestOpen.lua", function()
-	local ns, QO, hooked, now, selectedTab, opened, box
+	local ns, QO, hooked, now, selectedTab, opened, box, mapOpen
 
 	before_each(function()
 		ResetWoW()
-		now, selectedTab, opened = 100, nil, nil
+		now, selectedTab, opened, mapOpen = 100, nil, nil, false
 		box = { SetText = function(self, t) self.text = t end, SetCursorPosition = function() end }
 		StubGlobals({
 			GetTime = function() return now end,
@@ -18,6 +18,7 @@ describe("UI/QuestOpen.lua", function()
 		ns = NewNamespace()
 		ns.db = { options = {} }
 		ns.SidePanel = { Select = function(on) selectedTab = on end }
+		ns.Map = { IsShown = function() return mapOpen end }
 		ns.QuestDetails = { InLog = function() return true end }
 		ns.QuestInfo = { FromLog = function(id) return { questID = id, title = "Chol'aruk el Devorador" } end }
 		ns.QuestWindow = { Open = function(info, result) opened = { info = info, result = result } end }
@@ -61,6 +62,21 @@ describe("UI/QuestOpen.lua", function()
 		assert.are.equal(850, opened.result.item.entry.questID)
 		assert.are.equal("Chol'aruk el Devorador", box.text)
 		assert.is_nil(selectedTab)
+	end)
+
+	it("with the map open, shows another quest chosen in a tracker at once, not the same one again", function()
+		ns.db.options.questDetailsInMapScout = true
+		mapOpen = true
+		hooked(850)
+		RunTimers()
+		assert.are.equal(850, opened.info.questID)
+		opened = nil
+		hooked(850) -- the game selecting it again
+		RunTimers()
+		assert.is_nil(opened)
+		hooked(851)
+		RunTimers()
+		assert.are.equal(851, opened.info.questID)
 	end)
 
 	it("does nothing when the map opened without a quest (M, a chat link)", function()

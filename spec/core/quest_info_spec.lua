@@ -50,6 +50,25 @@ describe("Core/QuestInfo.lua", function()
 		assert.are.same({ "mapscout", "questiedb" }, info.origins)
 	end)
 
+	it("reads the player's own record when the pack lacks the quest (#519)", function()
+		ns.db = { contribution = { quests = { [831] = { id = 831, title = "Informa a Orgnil", locale = "esES", level = 7,
+			text = "Ve a ver a Orgnil.", objective = "Habla con Orgnil.", xp = 160, rewards = { { id = 2589, count = 2 } },
+			objectives = { { type = "log", amount = 1, text = "Orgnil" } },
+			givers = { ["npc:3188"] = { kind = "npc", id = 3188, name = "Master Gadrin" } },
+			enders = { ["npc:3142"] = { kind = "npc", id = 3142, name = "Orgnil Escaralma" } } } } } }
+		local info = ns.QuestInfo.Get(831, "?", "esES", {}, false)
+		assert.are.same({ "Informa a Orgnil", 7, "Ve a ver a Orgnil.", 160, true },
+			{ info.title, info.level, info.text, info.xp, info.known })
+		assert.are.same({ { id = 2589, count = 2 } }, info.rewards)
+		assert.are.same({ "pending" }, info.origins)
+		local who = ns.QuestInfo.Who(831, "esES", {}, nil, ns.QuestInfo.OwnRecord(831))
+		assert.are.same({ { name = "Master Gadrin", kind = "npc", id = 3188 } }, who.givers)
+		assert.are.equal("Orgnil Escaralma", who.enders[1].name)
+		-- another language: its title, no texts
+		local en = ns.QuestInfo.Get(831, "?", "enUS", {}, false)
+		assert.are.same({ "Informa a Orgnil", nil }, { en.title, en.text })
+	end)
+
 	it("says when nothing is known, with the result's name", function()
 		local info = ns.QuestInfo.Get(99, "Una misión", "esES", {}, false)
 		assert.are.equal("Una misión", info.title)
