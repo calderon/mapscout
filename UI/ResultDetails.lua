@@ -23,6 +23,10 @@ local ResultDetails = {}
 ns.ResultDetails = ResultDetails
 
 ResultDetails.MAX_SOURCES = 10 -- source lines, then "Show N more"
+-- Dropped items whose name was asked for this session (asked once each), and
+-- those the game said it hasn't (not in Forever's client: QuestieDB knows
+-- more items than it has); neither is shown until its name comes (#560)
+ResultDetails.asked, ResultDetails.missing = {}, {}
 ResultDetails.MODEL_DISTANCE = 1.3 -- the model's camera, farther than the game's default
 ResultDetails.LEVEL = 2 -- as the quest card: over the side panel, under the @ suggestions
 
@@ -43,8 +47,9 @@ local function collector()
 	return into
 end
 
--- Every zone it is in, "Zone › Continent", in order, each once
-local function zoneLines(entry)
+-- Every zone it is in, in order, each once: { { zone, zoneID, continent,
+-- continentID }, ... } (a click on either opens that map)
+function ResultDetails.Zones(entry)
 	local maps, seen = {}, {}
 	local function add(mapID)
 		if mapID and not seen[mapID] then
@@ -63,24 +68,24 @@ local function zoneLines(entry)
 	local lines, named = {}, {}
 	for _, mapID in ipairs(maps) do
 		local place = ns.MapPlace(mapID)
-		if place then
-			local zone = place.zoneName or place.name
-			local text = place.continentName and (zone .. " › " .. place.continentName) or zone
-			if text and not named[text] then
-				named[text] = true
-				lines[#lines + 1] = text
-			end
+		local zone = place and (place.zoneName or place.name)
+		local key = zone and ((place.zoneID or mapID) .. "")
+		if key and not named[key] then
+			named[key] = true
+			lines[#lines + 1] = { zone = zone, zoneID = place.zoneID or mapID,
+				continent = place.continentName, continentID = place.continentID }
 		end
 	end
 	return lines
 end
 
--- How to read its place: any of its spots, around its areas, or a point
+-- How to read its place: any of its spots, or a point (around its areas
+-- needs no words: its zones say it)
 local function zoneNote(entry)
 	if entry.spots then
 		return L.PREVIEW_SPOTS
 	elseif entry.areas then
-		return L.PREVIEW_AREAS
+		return nil
 	elseif entry.x and entry.y and not entry.points then
 		return L.PREVIEW_COORDS:format(entry.x * 100, entry.y * 100)
 	end
@@ -103,6 +108,119 @@ local function sourceLines(entry, all)
 			text = text .. " · " .. source.subtitle
 		end
 		lines[#lines + 1] = { text = text, search = source.name }
+	end
+	return lines
+end
+
+-- What a creature drops (#560): { [itemID] = { quest = true|nil } } and the
+-- items in the order found: our pack's items that drop from it first, then
+-- another source's (API/Lookups.lua "creatureDrops", a connector's), each
+-- once. Worked out when the card opens; nothing kept per creature.
+function ResultDetails.Drops(npcID)
+	local found, order = {}, {}
+	local function add(itemID, quest)
+		if not found[itemID] then
+			found[itemID] = {}
+			order[#order + 1] = itemID
+		end
+		if quest then
+			found[itemID].quest = true
+		end
+	end
+	local packs = ns.Packs
+	local data = packs and packs.IsBuilt and packs.IsBuilt("items") and packs.Get("items")
+	for itemID, item in pairs(data and data.items or {}) do
+		for _, row in ipairs(item.sources or {}) do
+			if row[1] == "npc" and row[2] == npcID then
+				add(itemID, item.quests and #item.quests > 0)
+				break
+			end
+		end
+	end
+	local other = ns.Lookups and ns.Lookups.Ask("creatureDrops", npcID)
+	for _, itemID in ipairs(type(other) == "table" and other or {}) do
+		if type(itemID) == "number" then
+			add(itemID)
+		end
+	end
+	return found, order, data
+end
+
+local function itemInfo(itemID, data)
+	local item = data and data.items and data.items[itemID]
+	local name = item and ns.LocalName(item.names, GetLocale())
+	local C = C_Item
+	local fromGame = false
+	if not name and C and C.GetItemNameByID then
+		name = C.GetItemNameByID(itemID)
+		fromGame = name ~= nil
+	end
+	if not name and C and C.RequestLoadItemDataByID and not ResultDetails.missing[itemID] then
+		if not ResultDetails.asked[itemID] then
+			ResultDetails.asked[itemID] = true
+			C.RequestLoadItemDataByID(itemID) -- its name comes later: the card is drawn again then
+		end
+		ResultDetails.waiting = true
+	end
+	local quality = C and C.GetItemQualityByID and C.GetItemQualityByID(itemID) or nil
+	local icon = C and C.GetItemIconByID and C.GetItemIconByID(itemID) or nil
+	local class = C and C.GetItemInfoInstant and select(6, C.GetItemInfoInstant(itemID)) or nil
+	return name, quality, icon, class, fromGame
+end
+
+-- The card's lines of what a creature drops: icon and name in its quality's
+-- color, a click searches for it (only one the search finds); quest items
+-- first, then by name; the first MAX_SOURCES, then "Show N more" (all: every one)
+function ResultDetails.DropLines(npcID, all)
+	local found, order, data = ResultDetails.Drops(npcID)
+	-- their results in the search, in one pass over its items (not one per drop)
+	local wanted, indexed = {}, {}
+	for _, itemID in ipairs(order) do
+		wanted["items:" .. itemID] = true
+	end
+	for _, item in ipairs(ns.Index and ns.Index.Items and ns.Index.Items("items") or {}) do
+		if wanted[item.key] then
+			indexed[item.entry.id] = item.entry
+		end
+	end
+	local rows = {}
+	for _, itemID in ipairs(order) do
+		local name, quality, icon, class, fromGame = itemInfo(itemID, data)
+		local entry = indexed[itemID]
+		-- a click searches for it only when the search finds it, by the name
+		-- it has there; the game's name in the player's language, shown here,
+		-- becomes that name (QuestieDB's may be English only, #560)
+		local searched = entry and entry.name
+		if searched and fromGame and name ~= searched and ns.Items and ns.Items.Learn
+			and ns.Items.Learn(itemID, name) then
+			searched = name
+		end
+		name = name or searched -- the game's not here yet: the search's (QuestieDB's) meanwhile
+		if name then -- one nobody names is left out (added if the game's comes)
+			rows[#rows + 1] = { id = itemID, name = name, quality = quality or 1, icon = icon,
+				quest = found[itemID].quest or class == 12, searched = searched }
+		end
+	end
+	table.sort(rows, function(a, b)
+		if a.quest ~= b.quest then
+			return a.quest
+		end
+		return a.name < b.name -- not by quality: it comes from the game bit by bit (the list would move)
+	end)
+	local lines = {}
+	for i, row in ipairs(rows) do
+		if i > ResultDetails.MAX_SOURCES and not all then
+			lines[#lines + 1] = { text = L.DETAILS_MORE:format(#rows - ResultDetails.MAX_SOURCES), more = true }
+			break
+		end
+		local colors = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[row.quality]
+		local name = row.name
+		if colors and colors.hex then
+			name = colors.hex .. name .. "|r"
+		end
+		local text = (row.icon and ("|T%s:14:14:0:0|t "):format(row.icon) or "") .. name
+		local searched = row.searched
+		lines[#lines + 1] = searched and { text = text, search = searched } or text
 	end
 	return lines
 end
@@ -143,7 +261,7 @@ function ResultDetails.Build(result, opts)
 		card.killedYou = ns.Kills.KilledYouText and ns.Kills.KilledYouText(mine) -- #458
 	end
 	if #sources == 0 then -- an item's sources say where it is: its first point would mislead
-		card.zones, card.zoneNote = zoneLines(entry), zoneNote(entry)
+		card.zones, card.zoneNote = ResultDetails.Zones(entry), zoneNote(entry)
 	else
 		card.zones = {}
 	end
@@ -166,6 +284,9 @@ function ResultDetails.Build(result, opts)
 	end
 	add(L.DETAILS_SOURCES, sources)
 	add(L.DETAILS_QUESTS, questLines(result))
+	if creature and type(entry.id) == "number" then
+		add(L.DETAILS_DROPS, ResultDetails.DropLines(entry.id, opts and opts.allSources))
+	end
 	for _, section in ipairs(ns.Details and ns.Details.For(result) or {}) do
 		add(section.title, section.lines)
 	end
@@ -256,8 +377,11 @@ local function text(i)
 	return fs
 end
 
--- A creature's model in the card's header (the game draws no model inside a
--- scrolling frame): the header's new bottom, or y when there is none
+-- A creature's model, first in the scrolling part: the game draws no model
+-- inside a scrolling frame, so it hangs over the card on a slot of the
+-- content (frame.ModelSlot), follows it as it scrolls, and is cut where it
+-- goes out of the scroll's sight (ResultDetails.ClipModel). The content's
+-- y under it, or y when there is none.
 local function showModel(result, y)
 	local model = frame.Model
 	local entry = result.item.entry
@@ -277,9 +401,12 @@ local function showModel(result, y)
 	if model.SetCamDistanceScale then
 		model:SetCamDistanceScale(ResultDetails.MODEL_DISTANCE) -- a bit farther: the head isn't cut
 	end
+	local slot = frame.ModelSlot
+	slot:ClearAllPoints()
+	slot:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 10, y - 6)
+	slot:SetSize(TEXT_WIDTH, MODEL_HEIGHT)
 	model:ClearAllPoints()
-	model:SetPoint("TOPLEFT", frame, "TOPLEFT", 15, y - 6)
-	model:SetSize(TEXT_WIDTH, MODEL_HEIGHT)
+	model:SetAllPoints(slot)
 	model:SetFrameStrata(frame:GetFrameStrata() or "HIGH")
 	model:SetFrameLevel((frame:GetFrameLevel() or 0) + 20)
 	frame.wantsModel = true
@@ -294,7 +421,39 @@ local function showModel(result, y)
 			ResultDetails.Render(frame.result)
 		end
 	end)
+	C_Timer.After(0, ResultDetails.ClipModel) -- once laid out
 	return y - MODEL_HEIGHT - 10
+end
+
+-- The model's part out of the scroll's sight is cut (its view insets, in
+-- the screen's pixels), and it hides once all of it is out. While cut it
+-- takes no mouse: its frame still covers the cut part ("Back", the bar).
+function ResultDetails.ClipModel()
+	local model, slot, scroll = frame and frame.Model, frame and frame.ModelSlot, frame and frame.Scroll
+	if not (model and slot and scroll and frame.wantsModel and frame:IsShown()) then
+		return
+	end
+	local top, bottom = slot:GetTop(), slot:GetBottom()
+	local viewTop, viewBottom = scroll:GetTop(), scroll:GetBottom()
+	if not (top and bottom and viewTop and viewBottom) then
+		return
+	end
+	local over, under = math.max(0, top - viewTop), math.max(0, viewBottom - bottom)
+	if over + under >= top - bottom then
+		model:Hide()
+		return
+	end
+	model:Show()
+	local cut = over + under > 0
+	model:EnableMouse(not cut)
+	if model.EnableMouseWheel then
+		model:EnableMouseWheel(not cut)
+	end
+	if model.SetViewInsets then
+		local _, height = (rawget(_G, "GetPhysicalScreenSize") or function() return 0, 768 end)()
+		local scale = (slot:GetEffectiveScale() or 1) * ((height and height > 0) and height / 768 or 1)
+		pcall(model.SetViewInsets, model, 0, 0, over * scale, under * scale)
+	end
 end
 
 -- One line of the card: a font string in parent at y; the y under it
@@ -311,8 +470,30 @@ local function place(fs, parent, x, y, value, font, fallback, color, gap)
 end
 
 function ResultDetails.Render(result)
+	ResultDetails.waiting = nil
 	local card = ResultDetails.Build(result, { allSources = frame.allSources })
 	frame.card, frame.result = card, result
+	-- a dropped item's name not loaded yet: drawn again when it comes (#560)
+	frame:UnregisterEvent("GET_ITEM_INFO_RECEIVED")
+	if ResultDetails.waiting then
+		frame:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+		frame:SetScript("OnEvent", function(self, _, itemID, success)
+			if success == false and itemID then
+				ResultDetails.missing[itemID] = true -- the game hasn't it: no redraw for it
+				return
+			end
+			if self.redraw then
+				return
+			end
+			self.redraw = true
+			C_Timer.After(0.2, function()
+				self.redraw = nil
+				if self:IsShown() and self.result then
+					ResultDetails.Render(self.result)
+				end
+			end)
+		end)
+	end
 	-- the header, fixed: (an item's icon) title, what it is, the model
 	local x = 15
 	frame.Icon:SetShown(card.icon ~= nil)
@@ -329,20 +510,14 @@ function ResultDetails.Render(result)
 	if card.icon then
 		top = math.min(top, -48 - ICON_SIZE)
 	end
-	top = showModel(result, top)
-	-- the result's actions at the bottom (UI/CardActions.lua); where its data
-	-- comes from over them, at the right
+	-- the result's actions at the bottom (UI/CardActions.lua)
 	local actions = ns.CardActions and ns.CardActions.Layout(frame, result) or 0
-	local origin = frame.Origin
-	origin:SetShown(card.origin ~= nil)
-	origin:SetText(card.origin or "")
-	origin:ClearAllPoints()
-	origin:SetPoint("BOTTOMRIGHT", -18, actions > 0 and actions + 2 or 12)
+	frame.Origin:Hide() -- where its data comes from: the text's last line (below)
 	frame.Scroll:ClearAllPoints()
 	frame.Scroll:SetPoint("TOPLEFT", 5, top - 4)
-	frame.Scroll:SetPoint("BOTTOMRIGHT", -15, (actions > 0 and actions or 8) + (card.origin and 18 or 0))
-	-- the rest, scrolling
-	local n, y, clicks = 0, 0, 0
+	frame.Scroll:SetPoint("BOTTOMRIGHT", -15, actions > 0 and actions or 8)
+	-- the rest, scrolling: the model first (a creature's)
+	local n, y, clicks = 0, showModel(result, 0), 0
 	local function put(value, font, fallback, color, gap)
 		n = n + 1
 		y = place(text(n), frame.Content, 10, y, value, font, fallback, color, gap)
@@ -360,8 +535,29 @@ function ResultDetails.Render(result)
 	end
 	if #card.zones > 0 then
 		put(L.DETAILS_WHERE, "QuestTitleFont", "GameFontNormalLarge", HEADER_INK, 4)
+		-- "Zone › Continent": each opens its map
 		for _, zone in ipairs(card.zones) do
-			put(zone, "QuestFont", "GameFontHighlight", PLACE_INK, 4)
+			local fs = put(zone.zone, "QuestFont", "GameFontHighlight", PLACE_INK, 4)
+			fs:SetWidth(math.min(TEXT_WIDTH, (fs:GetStringWidth() or 0) + 2))
+			clickable(fs, function()
+				ResultDetails.OpenMap(zone.zoneID)
+			end, L.DETAILS_MAP_HINT)
+			if zone.continent then
+				local across = put(" › ", "QuestFont", "GameFontHighlight", NOTE_INK, 0)
+				across:SetWidth((across:GetStringWidth() or 10) + 2)
+				across:ClearAllPoints()
+				across:SetPoint("TOPLEFT", fs, "TOPRIGHT", 0, 0)
+				local continent = put(zone.continent, "QuestFont", "GameFontHighlight", PLACE_INK, 0)
+				continent:SetWidth(math.min(TEXT_WIDTH, (continent:GetStringWidth() or 0) + 2))
+				continent:ClearAllPoints()
+				continent:SetPoint("TOPLEFT", across, "TOPRIGHT", 0, 0)
+				y = y + (fs:GetStringHeight() or 12) * 2 -- the same line: put went down twice
+				if zone.continentID then
+					clickable(continent, function()
+						ResultDetails.OpenMap(zone.continentID)
+					end, L.DETAILS_MAP_HINT)
+				end
+			end
 		end
 		if card.zoneNote then
 			put(card.zoneNote, "QuestFontNormalSmall", "GameFontNormalSmall", NOTE_INK, 4)
@@ -409,6 +605,9 @@ function ResultDetails.Render(result)
 				put(line, "QuestFont", "GameFontHighlight", INK, 4)
 			end
 		end
+	end
+	if card.origin then -- the last line, small and soft, as the quest card's
+		put(card.origin, "QuestFontNormalSmall", "GameFontNormalSmall", NOTE_INK, 14)
 	end
 	for i = n + 1, #strings do
 		strings[i]:Hide()
@@ -471,6 +670,10 @@ local function build()
 	content:SetSize(TEXT_WIDTH + 20, 1)
 	scroll:SetScrollChild(content)
 	frame.Scroll, frame.Content = scroll, content
+	frame.ModelSlot = CreateFrame("Frame", nil, content) -- where the model hangs (showModel)
+	scroll:HookScript("OnVerticalScroll", function()
+		ResultDetails.ClipModel()
+	end)
 	if scroll.ScrollBar then
 		scroll.ScrollBar:ClearAllPoints()
 		local x, y = thin and 6 or -4, thin and 0 or 16
@@ -551,6 +754,19 @@ local function build()
 		end
 	end)
 	frame.Model = model
+	-- the wheel over the model scrolls the card, as over the text
+	if model.EnableMouseWheel then
+		model:EnableMouseWheel(true)
+		model:SetScript("OnMouseWheel", function(_, delta)
+			local onWheel = scroll:GetScript("OnMouseWheel")
+			if onWheel then
+				onWheel(scroll, delta)
+			else
+				local range = scroll:GetVerticalScrollRange() or 0
+				scroll:SetVerticalScroll(math.max(0, math.min(range, (scroll:GetVerticalScroll() or 0) - delta * 30)))
+			end
+		end)
+	end
 
 	frame:SetScript("OnShow", function()
 		if frame.wantsModel then
@@ -607,6 +823,14 @@ function ResultDetails.Search(name)
 	ResultDetails.Close()
 	if ns.Results and ns.Results.UseSuggestion then
 		ns.Results.UseSuggestion({ text = name })
+	end
+end
+
+-- A zone or continent of its "Locations": the world map opens it (the card
+-- stays: it is beside the map, not over it)
+function ResultDetails.OpenMap(mapID)
+	if mapID and WorldMapFrame and WorldMapFrame.SetMapID and WorldMapFrame:GetMapID() ~= mapID then
+		WorldMapFrame:SetMapID(mapID)
 	end
 end
 

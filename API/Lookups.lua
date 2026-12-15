@@ -26,6 +26,7 @@ Lookups.NAMES = {
 	npcTitle = "string",
 	npcLevels = "table",
 	npcSpot = "table",
+	creatureDrops = "table", -- { itemID, ... } that drop from a creature (#560)
 }
 
 local sources = {} -- in order: { source, answers = { name -> fn } }

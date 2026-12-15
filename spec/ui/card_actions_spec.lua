@@ -41,7 +41,7 @@ describe("UI/CardActions.lua", function()
 		local buttons = ns.CardActions.Buttons(card)
 		assert.are.equal("Set route", buttons.main.text)
 		assert.are.same({ "TOPRIGHT", card, "TOPRIGHT", -11, -11 }, buttons.main.points[1])
-		assert.are.equal("Share location", buttons[1].text) -- clearer on a card: a quest's has its own Share
+		assert.are.equal("Share", buttons[1].text) -- shorter on a card
 		assert.are.same({ "BOTTOMLEFT", card, "BOTTOMLEFT", 8, 5 }, buttons[1].points[1])
 		-- favorites: a star after "Back", greyed while it isn't one
 		local star = buttons.icons.favorite

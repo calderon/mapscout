@@ -174,6 +174,24 @@ describe("Providers/Items.lua", function()
 		assert.are.equal("Dun Morogh", ns.Subtitle(residue))
 	end)
 
+	it("takes the game's name in the player's language when a source has only English (#560)", function()
+		start()
+		local data = { items = {} }
+		local english = { names = { esES = "Quick Strike Ring", enUS = "Quick Strike Ring" }, zones = { 1426 },
+			load = function() end }
+		assert.are.equal("Quick Strike Ring", ns.Items.Entry(data, 6000, nil, "esES", nil, nil, english).name)
+		StubGlobals({ C_Item = { GetItemNameByID = function(id) return id == 6000 and "Anillo de golpe rápido" or nil end } })
+		local ring = ns.Items.Entry(data, 6000, nil, "esES", nil, nil, english)
+		assert.are.equal("Anillo de golpe rápido", ring.name)
+		assert.is_truthy(table.concat(ring.keywords, "|"):find("quick strike ring", 1, true)) -- still found in English
+		local own = { names = { esES = "Paño de lino", enUS = "Linen Cloth" }, zones = { 1426 }, load = function() end }
+		assert.are.equal("Paño de lino", ns.Items.Entry(data, 6000, nil, "esES", nil, nil, own).name) -- its own Spanish
+		StubGlobals({ C_Item = {} })
+		ns.Items.gameNames[6000] = "Anillo de golpe rápido" -- learned on a card
+		assert.are.equal("Anillo de golpe rápido", ns.Items.Entry(data, 6000, nil, "esES", nil, nil, english).name)
+		assert.are.equal("Quick Strike Ring", ns.Items.Entry(data, 6000, nil, "enUS", nil, nil, english).name)
+	end)
+
 	it("gives no place to a container the pack doesn't know, and stops at a loop", function()
 		start()
 		local data = { items = {
