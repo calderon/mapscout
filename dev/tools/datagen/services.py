@@ -10,6 +10,8 @@ they come from our harvest mode (Debug/Harvest.lua), measured in the game:
   building), named as the game names it, in the language of the client that
   asked.
 - npcs.csv: the NPCs a player talked to, with the services they offered.
+  Each one is also kept by name (npcs()): the addon names our places after
+  the NPCs who give that service there (#400), with or without QuestieDB.
 - objects.csv: the mailboxes a player opened, and the anvils and forges noted
   with /ms harvest here.
 
@@ -148,13 +150,26 @@ def points(folder, roaming=frozenset()):
         for service in row["services"].split():
             kind = NPC_SERVICES.get(service)
             if kind and (ui_map, kind) not in from_guards:
-                point = (ui_map, kind, float(row["x"]), float(row["y"]), _faction(row["faction"]),
-                         row.get("locale") or DEFAULT_LOCALE, row["name"], "")
+                # no place name: the NPC's own (npcs()) names it in the game (#400)
+                point = (ui_map, kind, float(row["x"]), float(row["y"]), _faction(row["faction"]), "", "", "")
                 found.append(point + (True,) if int(row["npc"]) in roaming else point)
     for row in _read(folder, "objects"):
         if row["service"] in OBJECTS:
             found.append((int(row["uiMap"]), row["service"], float(row["x"]), float(row["y"]), "", "", "", ""))
     return found, sorted(set(unknown))
+
+
+def npcs(folder):
+    """[(kind, uiMap, x, y, locale, name)]: who gives each service where, in
+    the language they were recorded in (#400). Sorted."""
+    out = set()
+    for row in _read(folder, "npcs"):
+        for service in row["services"].split():
+            kind = NPC_SERVICES.get(service)
+            if kind and row["name"]:
+                out.add((kind, int(row["uiMap"]), to_int(float(row["x"])), to_int(float(row["y"])),
+                         row.get("locale") or DEFAULT_LOCALE, row["name"]))
+    return sorted(out, key=lambda n: (n[1], KINDS.index(n[0]), n[4], n[5], n[2], n[3]))
 
 
 def manual(path):
@@ -197,8 +212,9 @@ def merge(found):
     return sorted(out, key=lambda p: (p[0], KINDS.index(p[1]), p[7], p[2], p[3]))
 
 
-def write(path, version, date, found):
-    """Writes Services.lua; names are numbered in their order of appearance."""
+def write(path, version, date, found, who=()):
+    """Writes Services.lua (who: npcs()); names are numbered in their order
+    of appearance."""
     names, index = {}, {}
     rows = {}
     for point in found:
@@ -241,6 +257,12 @@ def write(path, version, date, found):
         for row in rows[ui_map]:
             lines_out.append("\t\t\t\t%s," % lua.row(row))
         lines_out.append("\t\t\t},")
+    lines_out.append("\t\t},")
+    lines_out.append("\t\t-- { service, uiMapID, x, y, locale, name }, ...: the NPCs who give each service, by")
+    lines_out.append("\t\t-- their name in that language: places near them are named after them")
+    lines_out.append("\t\tnpcs = {")
+    for npc in who:
+        lines_out.append("\t\t\t%s," % lua.row(list(npc)))
     lines_out.append("\t\t},")
     lines_out.append("\t\tnames = {")
     for locale in sorted(names):

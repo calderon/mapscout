@@ -376,8 +376,8 @@ end
 -- Results named after a service ("Bank", "Mage trainer") turned into one per
 -- NPC of other sources' lists ({ { mapID, x, y, name, ... }, ... }) who gives
 -- that service near them (same(entry, npc)), named after the NPC, the service
--- and place in the subtitle (#392). An entry with none, or not byService, as
--- it is. Pure.
+-- and place in the subtitle (#392); an NPC near several, only at the nearest.
+-- An entry with none, or not byService, as it is. Pure.
 function ns.ExpandByNPC(entries, lists, near, same)
 	local limit = near * near
 	-- the NPCs by map, in the lists' order (#510: every NPC against every
@@ -395,17 +395,32 @@ function ns.ExpandByNPC(entries, lists, near, same)
 			end
 		end
 	end
+	-- each NPC names only the nearest of the places they are near (#400: a
+	-- banker by our bank and by the player's record of it is one result)
+	local nearest = {} -- map, category and name -> { index of the entry, distance }
+	for i, entry in ipairs(entries) do
+		if entry.byService then
+			for _, npc in ipairs(byMap[entry.mapID] or {}) do
+				if npc.name and same(entry, npc) then
+					local dx, dy = npc.x - entry.x, npc.y - entry.y
+					local d = dx * dx + dy * dy
+					local key = tostring(entry.mapID) .. "\0" .. tostring(entry.category) .. "\0" .. npc.name
+					if d <= limit and (not nearest[key] or d < nearest[key][2]) then
+						nearest[key] = { i, d }
+					end
+				end
+			end
+		end
+	end
 	local out = {}
-	for _, entry in ipairs(entries) do
+	for i, entry in ipairs(entries) do
 		local named, seen = {}, {}
 		if entry.byService then
 			for _, npc in ipairs(byMap[entry.mapID] or {}) do
-				if npc.name and not seen[npc.name] and same(entry, npc) then
-					local dx, dy = npc.x - entry.x, npc.y - entry.y
-					if dx * dx + dy * dy <= limit then
-						seen[npc.name] = true
-						named[#named + 1] = npc.name
-					end
+				local key = npc.name and tostring(entry.mapID) .. "\0" .. tostring(entry.category) .. "\0" .. npc.name
+				if key and not seen[npc.name] and nearest[key] and nearest[key][1] == i and same(entry, npc) then
+					seen[npc.name] = true
+					named[#named + 1] = npc.name
 				end
 			end
 		end
@@ -421,11 +436,14 @@ function ns.ExpandByNPC(entries, lists, near, same)
 				copy.id = tostring(entry.id) .. ":" .. name
 				copy.name = name
 				local own = ns.Subtitle(entry)
+				if own == name then
+					own = nil -- the guard's place was named after this NPC (a battlemaster): once is enough
+				end
 				copy.subtitle = own and (entry.name .. " · " .. own) or entry.name
 				copy.byService = nil
 				local keywords = {}
-				for i, word in ipairs(entry.keywords or {}) do
-					keywords[i] = word
+				for k, word in ipairs(entry.keywords or {}) do
+					keywords[k] = word
 				end
 				keywords[#keywords + 1] = entry.name:lower() -- "banco" still finds it by its service
 				copy.keywords = keywords
