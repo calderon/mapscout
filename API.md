@@ -128,6 +128,8 @@ New in MapScout 2.1. What MapScout's own connectors use from inside it, so that 
 |---|---|---|
 | `MapScoutAPI:FindMapByName(text)` | mapID, name | A continent or zone by (part of) its name. |
 | `MapScoutAPI:Yards(mapA, xa, ya, mapB, xb, yb)` | yards or `nil` | The distance between two points (0–1) of two maps; `nil` on another continent or in an instance. |
+| `MapScoutAPI:HasNear(name, mapID, x, y, yards [, except])` | `true`/`false` | Whether a provider turned on (other than `except`, your own id) already has a result of that name (compared without case nor accents) within `yards` of the point: leave yours out to show the place once. New in 2.3. |
+| `MapScoutAPI:ResultNear(mapID, x, y, yards [, except [, only]])` | `true`/`false` | Whether a provider turned on (other than `except`; only `only`, when given) has a place, whatever its name, within `yards` of the point: the same place named another way. Places only: results at one point (not a creature's or an item's areas, nodes' spots nor quests). Fast (a grid per map, made again when results change). New in 2.3. |
 | `MapScoutAPI:AreaMap(area)`, `:AreaSize(area)`, `:AreaPoint(area, i)`, `:AreaPoints(area)` | — | Read a place of `areas` or `spots`, compact or a table: its map, how many points, the i-th point (x, y), every point as `{ x1, y1, ... }`. |
 
 **Quests.**
