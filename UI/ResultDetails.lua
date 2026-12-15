@@ -231,7 +231,7 @@ function ResultDetails.DropLines(npcID, all)
 		end
 		local text = (row.icon and ("|T%s:14:14:0:0|t "):format(row.icon) or "") .. name
 		local searched = row.searched
-		lines[#lines + 1] = searched and { text = text, search = searched } or text
+		lines[#lines + 1] = { text = text, search = searched, itemID = row.id } -- its tooltip, always
 	end
 	return lines
 end
@@ -349,7 +349,17 @@ local function clickButton(i)
 			end
 		end)
 		button:SetScript("OnEnter", function(self)
-			if self.hint then
+			-- a dropped item: the game's own tooltip of it, no hint (a click
+			-- searching for it needs no words)
+			if self.itemID then
+				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+				if GameTooltip.SetItemByID then
+					GameTooltip:SetItemByID(self.itemID)
+				else
+					GameTooltip:SetHyperlink("item:" .. self.itemID)
+				end
+				GameTooltip:Show()
+			elseif self.hint then
 				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 				GameTooltip:SetText(self.hint, 1, 1, 1)
 				GameTooltip:Show()
@@ -533,14 +543,15 @@ function ResultDetails.Render(result)
 		y = place(text(n), frame.Content, 10, y, value, font, fallback, color, gap)
 		return strings[n]
 	end
-	-- a line a click acts on: a source searched for, or "Show N more"
-	local function clickable(fs, onClick, hint)
+	-- a line a click acts on (a source searched for, "Show N more"), or a
+	-- dropped item, with its tooltip (itemID)
+	local function clickable(fs, onClick, hint, itemID)
 		clicks = clicks + 1
 		local button = clickButton(clicks)
 		button:ClearAllPoints()
 		button:SetPoint("TOPLEFT", fs, "TOPLEFT", -4, 2)
 		button:SetPoint("BOTTOMRIGHT", fs, "BOTTOMRIGHT", 4, -2)
-		button.onClick, button.hint = onClick, hint
+		button.onClick, button.hint, button.itemID = onClick, hint, itemID
 		button:Show()
 	end
 	if #card.zones > 0 then
@@ -614,11 +625,11 @@ function ResultDetails.Render(result)
 						frame.allSources = true
 						ResultDetails.Render(frame.result)
 					end)
-				elseif line.search then
+				elseif line.search or line.itemID then
 					local name = line.search
-					clickable(fs, function()
+					clickable(fs, name and function()
 						ResultDetails.Search(name)
-					end, L.DETAILS_SEARCH_HINT)
+					end or nil, not line.itemID and L.DETAILS_SEARCH_HINT or nil, line.itemID)
 				end
 			else
 				put(line, "QuestFont", "GameFontHighlight", INK, 4)
