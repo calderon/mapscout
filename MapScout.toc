@@ -83,6 +83,7 @@ UI/SidePanel.lua
 UI/CardActions.lua
 UI/QuestWindow.lua
 UI/QuestDetails.lua
+UI/QuestActions.lua
 UI/ResultDetails.lua
 UI/CopyWindow.lua
 UI/ContributeWindow.lua

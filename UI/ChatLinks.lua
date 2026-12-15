@@ -147,9 +147,13 @@ end
 -- for that quest, not to what was there before
 function ChatLinks.ShowQuest(questID, title)
 	ChatLinks.WithMap(function()
-		local result = ChatLinks.QuestResult(questID)
-		local info = ns.QuestDetails.InLog(questID) and ns.QuestInfo.FromLog(questID)
+		local inLog = ns.QuestDetails.InLog(questID)
+		local info = inLog and ns.QuestInfo.FromLog(questID)
 		info = info or ns.QuestInfo.Get(questID, title)
+		-- a quest of the log no provider has as a result: one of its own, so
+		-- the window gets the log's actions (track, share, abandon: #553)
+		local result = ChatLinks.QuestResult(questID)
+			or (inLog and { item = { entry = { id = questID, questID = questID, name = info.title } } }) or nil
 		searchFor(info.title or title or "")
 		ns.QuestWindow.Open(info, result)
 	end)

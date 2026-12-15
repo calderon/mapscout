@@ -13,23 +13,65 @@ ns.CardActions = CardActions
 
 CardActions.SKIP = { questdetails = true, details = true } -- the card is already open
 CardActions.PRIMARY_ORDER = 10 -- an action this early (Bridge's "Set route") goes in the top bar, at the right
-CardActions.TOP_WIDTH = 130
 -- Shorter names on a card's buttons
 CardActions.LABELS = { share = "CARD_SHARE" }
+-- Actions shown as an icon in the card's top bar, at the right, beside the
+-- main one, not as a button: favorites, a star lit when it is one
+CardActions.ICONS = {
+	favorite = { texture = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_1",
+		IsOn = function(result) return ns.Favorites and ns.Favorites.Is(result) end },
+}
+CardActions.ICON_SIZE = 22
+-- The main action (Bridge's "Set route") is an icon too, at the right of
+-- the top bar: its own (action.icon, a texture or an atlas), else the
+-- game's waypoint pin
+CardActions.MAIN_ATLAS = "Waypoint-MapPin-Untracked"
+CardActions.MAIN_TEXTURE = "Interface\\Minimap\\Tracking\\Target"
+-- Left out of a card that has the game's row (a quest of the log): its
+-- Share is the quest's; the place's stays in the menu
+CardActions.WITH_ROW_SKIP = { share = true }
 CardActions.PER_ROW = 2
 CardActions.HEIGHT = 22
 CardActions.GAP = 4
 CardActions.EDGE = 8 -- from the card's sides and bottom
 
--- The actions a card shows for a result, in order (Menu.For, without "Show details")
+-- The actions a card shows for a result, in order (Menu.For, without "Show
+-- details"), and apart those of the game's own row (action.cardRow: its
+-- place in it, as the game's quest panel has Abandon, Share, Track: #553),
+-- shown even when they can't be used now (greyed)
 function CardActions.Items(result)
-	local list = {}
-	for _, item in ipairs(ns.Menu.For(result)) do
-		if not CardActions.SKIP[item.action.id] then
+	local list, row, icons = {}, {}, {}
+	for _, item in ipairs(ns.Menu.For(result, true)) do
+		local id = item.action.id
+		if CardActions.ICONS[id] then
+			icons[id] = not item.disabled and item or nil
+		elseif item.action.cardRow and not CardActions.SKIP[id] then
+			row[#row + 1] = item
+		elseif not (item.disabled or CardActions.SKIP[id]) then
 			list[#list + 1] = item
 		end
 	end
-	return list
+	table.sort(row, function(a, b) return a.action.cardRow < b.action.cardRow end)
+	-- with the game's row, its Share stands for ours (the place's, still in the menu)
+	for i = #list, 1, -1 do
+		if #row > 0 and CardActions.WITH_ROW_SKIP[list[i].action.id] then
+			table.remove(list, i)
+		end
+	end
+	return list, row, icons
+end
+
+-- A button's text: the action's own for a card (cardText), a shorter name
+-- (LABELS), or the menu's
+local function labelOf(item, result)
+	if type(item.action.cardText) == "function" then
+		local ok, text = pcall(item.action.cardText, result)
+		if ok and type(text) == "string" and text ~= "" then
+			return text
+		end
+	end
+	local label = CardActions.LABELS[item.action.id]
+	return label and ns.L[label] or item.text
 end
 
 -- An action with a submenu: its entries under the button
@@ -80,9 +122,83 @@ local function button(card, i)
 end
 
 -- Lays the buttons out at the bottom of card, the main one (PRIMARY_ORDER)
--- in its top bar at the right; the height the bottom ones take
+-- as an icon in its top bar at the right, the other icons beside it; the
+-- height the bottom ones take
+local function hasAtlas(name)
+	return C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(name) ~= nil
+end
+
+-- An icon button of the top bar, its tooltip the action's text
+local function iconButton(card)
+	local each = CreateFrame("Button", nil, card)
+	each:SetSize(CardActions.ICON_SIZE, CardActions.ICON_SIZE)
+	each.Icon = each:CreateTexture(nil, "ARTWORK")
+	each.Icon:SetAllPoints()
+	each:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+	each:SetScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+		GameTooltip:SetText(self.item and self.item.text or "")
+		GameTooltip:Show()
+	end)
+	each:SetScript("OnLeave", function()
+		GameTooltip:Hide()
+	end)
+	return each
+end
+
+local function setIcon(texture, icon)
+	if type(icon) == "string" and hasAtlas(icon) then
+		texture:SetAtlas(icon)
+	elseif icon ~= nil then
+		texture:SetTexture(icon)
+	elseif hasAtlas(CardActions.MAIN_ATLAS) then
+		texture:SetAtlas(CardActions.MAIN_ATLAS)
+	else
+		texture:SetTexture(CardActions.MAIN_TEXTURE)
+	end
+end
+
+-- The top bar's icons (CardActions.ICONS), from right (x: the first one's
+-- offset from the card's right edge) to left
+local function layoutIcons(card, result, icons, x)
+	local pool = CardActions.Buttons(card)
+	pool.icons = pool.icons or {}
+	for id, spec in pairs(CardActions.ICONS) do
+		local each = pool.icons[id]
+		local item = icons[id]
+		if item and not each then
+			each = iconButton(card)
+			each.Icon:SetTexture(spec.texture)
+			each:SetScript("OnClick", function(self)
+				ns.Menu.Run(self.item, self.result)
+				if card:IsShown() then
+					CardActions.Layout(card, self.result) -- lit or not now
+				end
+			end)
+			pool.icons[id] = each
+		end
+		if each then
+			if item then
+				local on = spec.IsOn(result) and true or false
+				each.item, each.result = item, result
+				each.Icon:SetDesaturated(not on)
+				each.Icon:SetAlpha(on and 1 or 0.6)
+				each:ClearAllPoints()
+				each:SetPoint("TOPRIGHT", card, "TOPRIGHT", x, -11)
+				each:Show()
+				x = x - CardActions.ICON_SIZE - 6
+			else
+				each:Hide()
+			end
+		end
+	end
+end
+
 function CardActions.Layout(card, result)
-	local items = result and CardActions.Items(result) or {}
+	local items, row, icons = {}, {}, {}
+	if result then
+		items, row, icons = CardActions.Items(result)
+	end
 	local top = items[1] and (tonumber(items[1].action.order) or 100) <= CardActions.PRIMARY_ORDER and items[1]
 	if top then
 		table.remove(items, 1)
@@ -90,8 +206,7 @@ function CardActions.Layout(card, result)
 	local main = CardActions.Buttons(card).main
 	if top then
 		if not main then
-			main = CreateFrame("Button", nil, card, "UIPanelButtonTemplate")
-			main:SetSize(CardActions.TOP_WIDTH, CardActions.HEIGHT)
+			main = iconButton(card)
 			main:SetPoint("TOPRIGHT", card, "TOPRIGHT", -11, -11)
 			main:SetScript("OnClick", function(self)
 				ns.Menu.Run(self.item, self.result)
@@ -99,30 +214,57 @@ function CardActions.Layout(card, result)
 			CardActions.Buttons(card).main = main
 		end
 		main.item, main.result = top, result
-		main:SetText(top.text)
+		main.text = top.text -- its tooltip's (and what tests read)
+		setIcon(main.Icon, top.action.icon)
 		main:Show()
 	elseif main then
 		main:Hide()
 	end
+	-- the other icons (favorites) beside it, to its left
+	layoutIcons(card, result, icons, top and -11 - CardActions.ICON_SIZE - 6 or -11)
 	local per, gap, edge = CardActions.PER_ROW, CardActions.GAP, CardActions.EDGE
+	local full = (card:GetWidth() or 300) - 2 * edge
+	-- the game's row at the very bottom, its buttons sharing the width
+	local bottom = #row > 0 and 1 or 0
+	local used = 0
+	if #row > 0 then
+		local width = (full - (#row - 1) * gap) / #row
+		for i, item in ipairs(row) do
+			used = used + 1
+			local each = button(card, used)
+			each.item, each.result = item, result
+			each:SetText(labelOf(item, result))
+			if item.disabled then
+				each:Disable() -- can't be used now: greyed, as the game's
+			else
+				each:Enable()
+			end
+			each:SetWidth(width)
+			each:ClearAllPoints()
+			each:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", edge + (i - 1) * (width + gap), edge)
+			each:Show()
+		end
+	end
 	local rows = math.ceil(#items / per)
-	local width = ((card:GetWidth() or 300) - 2 * edge - (per - 1) * gap) / per
+	local width = (full - (per - 1) * gap) / per
 	for i, item in ipairs(items) do
-		local each = button(card, i)
-		local row, column = math.floor((i - 1) / per), (i - 1) % per
+		used = used + 1
+		local each = button(card, used)
+		local line, column = math.floor((i - 1) / per), (i - 1) % per
 		each.item, each.result = item, result
-		local label = CardActions.LABELS[item.action.id]
-		each:SetText(label and ns.L[label] or item.text)
+		each:SetText(labelOf(item, result))
+		each:Enable()
 		each:SetWidth(width)
 		each:ClearAllPoints()
 		each:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", edge + column * (width + gap),
-			edge + (rows - 1 - row) * (CardActions.HEIGHT + gap))
+			edge + (rows - 1 - line + bottom) * (CardActions.HEIGHT + gap))
 		each:Show()
 	end
 	local pool = CardActions.Buttons(card)
-	for i = #items + 1, #pool do
+	for i = used + 1, #pool do
 		pool[i]:Hide()
 	end
+	rows = rows + bottom
 	if rows == 0 then
 		return 0
 	end

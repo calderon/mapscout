@@ -33,4 +33,24 @@ describe("UI/QuestWindow.lua", function()
 		assert.are.same({ 1421, 0.5346, 0.1343 }, { entry.mapID, entry.x, entry.y })
 		assert.are.equal("Ivar el Hediondo", entry.name)
 	end)
+	it("scrolls the text first and then the page going down, the page first going up", function()
+		local function frame(range)
+			return { y = 0, range = range,
+				GetVerticalScroll = function(self) return self.y end,
+				GetVerticalScrollRange = function(self) return self.range end,
+				SetVerticalScroll = function(self, y) self.y = y end }
+		end
+		local text, page = frame(40), frame(100)
+		local wheel = ns.QuestWindow.Wheel
+		wheel(text, page, -1)
+		assert.are.same({ 30, 0 }, { text.y, page.y })
+		wheel(text, page, -1)
+		assert.are.same({ 40, 0 }, { text.y, page.y }) -- the text's end
+		wheel(text, page, -1)
+		assert.are.same({ 40, 30 }, { text.y, page.y }) -- then the page
+		wheel(text, page, 1)
+		assert.are.same({ 40, 0 }, { text.y, page.y }) -- up: the page first
+		wheel(text, page, 1)
+		assert.are.same({ 10, 0 }, { text.y, page.y }) -- then the text
+	end)
 end)

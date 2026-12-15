@@ -96,6 +96,15 @@ describe("API/Actions.lua", function()
 		assert.same({}, texts(ns.Menu.For(result(nil, "bridge"))))
 	end)
 
+	it("keeps an action's icon for the cards, and refuses one that is not a texture", function()
+		MapScoutAPI:RegisterResultAction("set-route", { text = "Set route", order = 10, Run = function() end,
+			icon = "Interface\\AddOns\\Bridge\\Media\\pin" })
+		assert.are.equal("Interface\\AddOns\\Bridge\\Media\\pin", ns.Menu.For(result())[1].action.icon)
+		assert.has_error(function()
+			MapScoutAPI:RegisterResultAction("bad", { text = "Bad", Run = function() end, icon = {} })
+		end)
+	end)
+
 	it("gives a source row its parent", function()
 		local got
 		MapScoutAPI:RegisterResultAction("a", { text = "A", Run = function(r) got = r end })

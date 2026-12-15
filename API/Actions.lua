@@ -9,6 +9,10 @@
 --   IsAvailable  function(result) -> true to show it (shown when missing)
 --   order        lower first (MapScout's "Go there" is 10; 100 by default)
 --   provider     a provider's id: hidden while that provider is off
+--   icon         a texture path, file ID or atlas name: on a result's card,
+--                an early action (order 10 or less) is this icon in the top
+--                bar, its text in the tooltip (MapScout's waypoint pin
+--                without it)
 -- result is a copy of the row's result (ns.PublicResult): its fields, provider
 -- and key, and for a source row (an item's vendor) source and parent. Each of
 -- your functions gets its own copy and runs safely (an error is reported,
@@ -46,11 +50,14 @@ local function check(id, spec)
 	if spec.provider ~= nil and type(spec.provider) ~= "string" then
 		error("RegisterResultAction: spec.provider must be a provider's id", 3)
 	end
+	if spec.icon ~= nil and type(spec.icon) ~= "string" and type(spec.icon) ~= "number" then
+		error("RegisterResultAction: spec.icon must be a texture path, file ID or atlas name", 3)
+	end
 end
 
 function Actions.Register(id, spec)
 	check(id, spec)
-	local action = { id = PREFIX .. id, order = tonumber(spec.order), provider = spec.provider }
+	local action = { id = PREFIX .. id, order = tonumber(spec.order), provider = spec.provider, icon = spec.icon }
 	local text = spec.text
 	if type(text) == "function" then
 		action.text = function(result)

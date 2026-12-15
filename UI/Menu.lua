@@ -70,8 +70,11 @@ local function providerOn(action)
 	return record ~= nil and record.enabled == true
 end
 
--- The actions that apply to a result, in order: { { action, text, children }, ... }
-function Menu.For(result)
+-- The actions that apply to a result, in order: { { action, text, children,
+-- disabled }, ... }. An action may say it applies but can't be used now
+-- (IsEnabled: a quest's share out of a group): left out, unless withDisabled
+-- (a card shows it greyed, as the game's quest panel does)
+function Menu.For(result, withDisabled)
 	local list = {}
 	for _, action in pairs(actions) do
 		local available = providerOn(action)
@@ -87,8 +90,9 @@ function Menu.For(result)
 			children = submenu(action, result)
 			available = children ~= nil
 		end
-		if available and type(text) == "string" and text ~= "" then
-			list[#list + 1] = { action = action, text = text, children = children,
+		local disabled = available and action.IsEnabled ~= nil and ask(action.IsEnabled, result) ~= true or nil
+		if available and type(text) == "string" and text ~= "" and (withDisabled or not disabled) then
+			list[#list + 1] = { action = action, text = text, children = children, disabled = disabled,
 				order = tonumber(action.order) or Menu.DEFAULT_ORDER }
 		end
 	end

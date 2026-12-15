@@ -46,6 +46,30 @@ local XP_ICON = 894556
 local MONEY_ICON = 133784
 local UNKNOWN_ICON = "Interface\\Icons\\INV_Misc_QuestionMark"
 
+QuestWindow.TEXT_SHARE = 0.66 -- of the page the text's box takes when there are rewards under it
+QuestWindow.WHEEL_STEP = 30 -- pixels per notch of the wheel
+
+-- The wheel over the page: down, the text's box first and then the page
+-- (the rewards come up); up, the page first and then the text (as the
+-- game's quest details). Pure but for the two frames' scroll.
+function QuestWindow.Wheel(text, page, delta)
+	local step = QuestWindow.WHEEL_STEP
+	local inner, innerMax = text:GetVerticalScroll() or 0, text:GetVerticalScrollRange() or 0
+	local outer, outerMax = page:GetVerticalScroll() or 0, page:GetVerticalScrollRange() or 0
+	if delta < 0 then
+		if inner < innerMax then
+			text:SetVerticalScroll(math.min(innerMax, inner + step))
+		elseif outer < outerMax then
+			page:SetVerticalScroll(math.min(outerMax, outer + step))
+		end
+	elseif outer > 0 then
+		page:SetVerticalScroll(math.max(0, outer - step))
+	elseif inner > 0 then
+		text:SetVerticalScroll(math.max(0, inner - step))
+	end
+end
+
+QuestWindow.WATCH_EVENTS = { "QUEST_WATCH_LIST_CHANGED" } -- the quests tracked changed
 local panel, current, currentResult
 local clickable -- defined below
 local lines, items = {}, {} -- reused widgets: font strings and item buttons
@@ -244,7 +268,7 @@ local function grid(parent, list)
 	end
 end
 
--- The rewards banner at the bottom; its height, or 0 without rewards
+-- The rewards banner (in the scroll, under the text); its height, or 0 without rewards
 local function rewards(info)
 	local frame = panel.Rewards
 	local also, big = {}, rawget(_G, "BreakUpLargeNumbers")
@@ -286,13 +310,11 @@ local function render(info)
 	layout = { y = 0, nLines = 0, nItems = 0, nClicks = 0 }
 	waiting = false
 
-	-- the result's actions at the bottom (UI/CardActions.lua), the rewards over them
+	-- the result's actions at the bottom (UI/CardActions.lua); the rewards
+	-- scroll with the text, under it (#553: the text gets the room, as in the
+	-- game's panel)
 	local buttons = ns.CardActions and ns.CardActions.Layout(panel, QuestWindow.Target(info, currentResult)) or 0
-	panel.Rewards:ClearAllPoints()
-	panel.Rewards:SetPoint("BOTTOMLEFT", 0, buttons)
-	panel.Rewards:SetPoint("BOTTOMRIGHT", -1, buttons)
-	local below = rewards(info)
-	below = below > 0 and below + buttons or (buttons > 0 and buttons - 4 or 0)
+	local below = buttons > 0 and buttons - 4 or 0
 	local content = panel.Content
 	layout.y = -5
 	-- the header, as the other cards (UI/ResultDetails.lua): its icon, the
@@ -363,7 +385,8 @@ local function render(info)
 		line(content, L.QUEST_WINDOW_DESCRIPTION, "QuestTitleFont", HEADER_INK, 18)
 		line(content, fill(info.text), "QuestFont", INK, 5)
 	end
-	-- where its data comes from: at the bottom right, over the rewards
+	local textHeight = -layout.y + 10
+	-- where its data comes from: at the bottom right, over the buttons
 	local origin = ns.OriginText({ origin = info.origins })
 	panel.Origin:SetShown(origin ~= nil)
 	panel.Origin:SetText(origin and L.PREVIEW_ORIGIN:format(origin) or "")
@@ -379,14 +402,42 @@ local function render(info)
 		clicks[i]:Hide()
 	end
 
-	local scroll = panel.Scroll
+	-- the page: the text's box, then the rewards; as the game's quest
+	-- details, the text keeps most of the room and the rewards start under
+	-- it (#553); the wheel scrolls the text first, then the page
+	local page, scroll, pageContent = panel.Page, panel.Scroll, panel.PageContent
+	page:ClearAllPoints()
+	page:SetPoint("TOPLEFT", 5, -43)
+	page:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -15, (below > 0 and below + 4 or 8) + (origin and 18 or 0))
+	content:SetHeight(math.max(1, textHeight))
+	local banner = panel.Rewards
+	banner:SetParent(pageContent)
+	local rewardsHeight = rewards(info)
+	local visible = page:GetHeight() or 0
+	if visible <= 0 then -- not laid out yet (the first time): from the panel's own height
+		visible = (panel:GetHeight() or 0) - 43 - ((below > 0 and below + 4 or 8) + (origin and 18 or 0))
+	end
+	local box = textHeight
+	if visible > 0 then
+		box = math.min(textHeight, rewardsHeight > 0 and math.floor(visible * QuestWindow.TEXT_SHARE) or visible)
+	end
+	box = math.max(1, box)
 	scroll:ClearAllPoints()
-	scroll:SetPoint("TOPLEFT", 5, -43)
-	scroll:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -15, (below > 0 and below + 4 or 8) + (origin and 18 or 0))
-	local height = -layout.y + 10
-	content:SetHeight(math.max(1, height))
-	if scroll.ScrollBar then
-		scroll.ScrollBar:SetShown(height > scroll:GetHeight())
+	scroll:SetPoint("TOPLEFT", pageContent, "TOPLEFT", 0, 0)
+	scroll:SetSize(TEXT_WIDTH + 10, box)
+	-- the page's content as wide as the page, so the rewards' banner reaches its edge
+	local pageWidth = page:GetWidth() or 0
+	if pageWidth <= 0 then
+		pageWidth = (panel:GetWidth() or 0) - 5 - 15
+	end
+	pageContent:SetWidth(math.max(TEXT_WIDTH + 10, pageWidth))
+	banner:ClearAllPoints()
+	banner:SetPoint("TOPLEFT", pageContent, "TOPLEFT", 0, -box - 8)
+	banner:SetPoint("TOPRIGHT", pageContent, "TOPRIGHT", 0, -box - 8)
+	local height = box + (rewardsHeight > 0 and rewardsHeight + 8 or 0)
+	pageContent:SetHeight(height)
+	if page.ScrollBar then
+		page.ScrollBar:SetShown(height > visible + 1 or textHeight > box + 1)
 	end
 	panel:UnregisterAllEvents()
 	if waiting then
@@ -396,6 +447,11 @@ local function render(info)
 	if info.fromLog then
 		panel:RegisterEvent("QUEST_LOG_UPDATE") -- the player's progress, live
 		panel:RegisterEvent("QUEST_DATA_LOAD_RESULT") -- its rewards, when the client hadn't them
+		for _, event in ipairs(QuestWindow.WATCH_EVENTS) do -- tracked or not: its buttons (#553)
+			if not (C_EventUtils and C_EventUtils.IsEventValid) or C_EventUtils.IsEventValid(event) then
+				panel:RegisterEvent(event)
+			end
+		end
 	end
 end
 
@@ -449,16 +505,29 @@ local function build()
 	back:SetText(L.QUEST_WINDOW_BACK)
 	back:SetScript("OnClick", QuestWindow.Close)
 
-	-- The game's thin scroll bar (as its quest details), else the old one
-	local ok, scroll = pcall(CreateFrame, "ScrollFrame", nil, panel, "ScrollFrameTemplate")
-	local thin = ok and scroll ~= nil
+	-- The page (the text's box, then the rewards), with the game's thin
+	-- scroll bar (as its quest details), else the old one
+	local ok, page = pcall(CreateFrame, "ScrollFrame", nil, panel, "ScrollFrameTemplate")
+	local thin = ok and page ~= nil
 	if not thin then
-		scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
+		page = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
 	end
+	local pageContent = CreateFrame("Frame", nil, page)
+	pageContent:SetSize(TEXT_WIDTH + 10, 1)
+	page:SetScrollChild(pageContent)
+	-- the text's own box, scrolled first by the wheel
+	local scroll = CreateFrame("ScrollFrame", nil, pageContent)
 	local content = CreateFrame("Frame", nil, scroll)
 	content:SetSize(TEXT_WIDTH + 10, 1)
 	scroll:SetScrollChild(content)
-	panel.Scroll, panel.Content = scroll, content
+	panel.Page, panel.PageContent, panel.Scroll, panel.Content = page, pageContent, scroll, content
+	local function wheel(_, delta)
+		QuestWindow.Wheel(scroll, page, delta)
+	end
+	for _, frame in ipairs({ scroll, page }) do
+		frame:EnableMouseWheel(true)
+		frame:SetScript("OnMouseWheel", wheel) -- our own frames
+	end
 	local icon = content:CreateTexture(nil, "ARTWORK")
 	icon:SetSize(QUEST_ICON, QUEST_ICON)
 	icon:Hide()
@@ -468,11 +537,11 @@ local function build()
 	origin:SetTextColor(NOTE_INK[1], NOTE_INK[2], NOTE_INK[3])
 	origin:SetJustifyH("RIGHT")
 	panel.Origin = origin
-	if scroll.ScrollBar then
-		scroll.ScrollBar:ClearAllPoints()
+	if page.ScrollBar then
+		page.ScrollBar:ClearAllPoints()
 		local x, y = thin and 6 or -4, thin and 0 or 16
-		scroll.ScrollBar:SetPoint("TOPLEFT", scroll, "TOPRIGHT", x, -y)
-		scroll.ScrollBar:SetPoint("BOTTOMLEFT", scroll, "BOTTOMRIGHT", x, y)
+		page.ScrollBar:SetPoint("TOPLEFT", page, "TOPRIGHT", x, -y)
+		page.ScrollBar:SetPoint("BOTTOMLEFT", page, "BOTTOMRIGHT", x, y)
 	end
 
 	local banner = CreateFrame("Frame", nil, panel)
@@ -573,6 +642,7 @@ function QuestWindow.Open(info, result)
 	panel:Show()
 	render(current)
 	panel.Scroll:SetVerticalScroll(0)
+	panel.Page:SetVerticalScroll(0)
 end
 
 function QuestWindow.Close()
