@@ -15,7 +15,7 @@
 -- From the static data pack (Core/Packs.lua, category "creatures"), made from
 -- where kills were recorded in the game (#241). The pack is only loaded, and
 -- the quest log only listened to, while this provider is on.
--- Other sources (an adapter, Creatures.SetExtra: QuestieDB's, #301) add
+-- Other sources (a connector, Creatures.SetExtra, #301) add
 -- creatures in the pack's own shape; where the pack has a creature on a map,
 -- theirs is left out there, so each map recorded moves to our data by itself.
 
@@ -197,7 +197,7 @@ function Creatures.Wanted(data, questIDs, objectives)
 				end
 			end
 		end
-		ns.StepPause() -- thousands with QuestieDB's: in steps when asked so (lookWanted)
+		ns.StepPause() -- thousands with a connector's: in steps when asked so (lookWanted)
 	end
 	return wanted
 end
@@ -333,7 +333,7 @@ local function lookWanted()
 		return
 	end
 	ns.StopSteps(looking)
-	looking = ns.RunInSteps(function() -- up to 18 ms at once with QuestieDB's creatures
+	looking = ns.RunInSteps(function() -- up to 18 ms at once with a connector's creatures
 		local wanted = Creatures.Wanted(data, logQuests(), ns.Recorder.KillObjectives())
 		local key = keyOf(wanted)
 		if key ~= wantedKey and provider:IsEnabled() then
@@ -359,7 +359,7 @@ local function push()
 		provider:SetEntries(Creatures.Entries(data, locale), { frozen = true })
 		return
 	end
-	-- thousands (with QuestieDB's): a few each frame, so the game never
+	-- thousands (with a connector's): a few each frame, so the game never
 	-- stalls (#420: 81 ms in one frame at login)
 	local build = { npcs = npcs, creatures = data.creatures, index = 1, entries = {} }
 	building = build

@@ -6,15 +6,9 @@ describe("UI/QuestWindow.lua", function()
 		ResetWoW()
 		ns = LoadAddonFile("Core/Init.lua")
 		LoadAddonFile("UI/QuestWindow.lua", ns)
-		ns.QuestieAdapter = {
-			db = { Npc = { spawns = function(id) return id == 1950 and { [130] = { { 53.46, 13.43 } } } or nil end } },
-			FirstSpawn = function(spawns)
-				local point = spawns and spawns[130] and spawns[130][1]
-				if point then
-					return 1421, point[1] / 100, point[2] / 100
-				end
-			end,
-		}
+		ns.Lookups = { Ask = function(name, id) -- a connector knows where Rane Yorick stands
+			return name == "npcSpot" and id == 1950 and { 1421, 0.5346, 0.1343 } or nil
+		end }
 	end)
 
 	local function result(fields)

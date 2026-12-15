@@ -80,7 +80,7 @@ describe("Adapters/QuestieDBMeetingStones.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		local frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "API/MapScoutAPI.lua",
-			"API/Registry.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
+			"API/Registry.lua", "API/Lookups.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
 			"Providers/MeetingStones.lua", "Adapters/QuestieDB.lua", "Adapters/QuestieDBMeetingStones.lua",
 			"UI/Map.lua" }) do
 			LoadAddonFile(file, ns)

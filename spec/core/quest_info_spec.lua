@@ -41,7 +41,7 @@ describe("Core/QuestInfo.lua", function()
 
 	it("keeps rewards but no texts in another language, and asks QuestieDB for those", function()
 		local info = ns.QuestInfo.Get(13, "From the result", "enUS", PACK,
-			{ title = "Riverpaw Gnoll Bounty", level = 10, lines = { "Kill gnolls.", "Bring paws." } })
+			{ title = "Riverpaw Gnoll Bounty", level = 10, lines = { "Kill gnolls.", "Bring paws." }, origin = "questiedb" })
 		assert.are.equal("Riverpaw Gnoll Bounty", info.title)
 		assert.are.equal(14, info.level) -- the pack's wins
 		assert.are.equal("Kill gnolls.\nBring paws.", info.objective)
@@ -107,33 +107,29 @@ describe("Core/QuestInfo.lua", function()
 			npcs = { [233] = { esMX = "Granjero Saldean" } }, -- esES and esMX share their names
 			objects = { [47] = { esES = "Se busca: Teniente Fangore" } },
 		}
-		local DB = {
-			Quest = {
-				startedBy = function(id) return id == 14 and { { 7 }, nil, { 300 } } or nil end,
-				finishedBy = function(id) return id == 14 and { { 8 } } or nil end,
-				requiredLevel = function(id) return id == 14 and 10 or 0 end,
-			},
-			Npc = { name = function(id) return ({ [7] = "Rane Yorick", [8] = "Dalar Tejalba" })[id] end },
-			Object = { name = function() return nil end },
-			Item = { name = function(id) return id == 300 and "Una carta manchada" or nil end },
+		local OTHER = { -- another source's answer for quest 14 (API/Lookups.lua "questWho")
+			givers = { { name = "Rane Yorick", kind = "npc", id = 7 }, { name = "Una carta manchada", kind = "item", id = 300 },
+				{ name = "", kind = "npc", id = 9 }, { name = "Bad kind", kind = "spell", id = 1 } },
+			enders = { { name = "Dalar Tejalba", kind = "npc", id = 8 } },
+			requiredLevel = 10,
 		}
 
 		it("takes our pack's givers and enders, named in the player's language", function()
-			local who = ns.QuestInfo.Who(13, "esES", DATA, DB)
+			local who = ns.QuestInfo.Who(13, "esES", DATA, nil)
 			assert.are.same({ { name = "Granjero Saldean", kind = "npc", id = 233 } }, who.givers)
 			assert.are.same({ { name = "Se busca: Teniente Fangore", kind = "object", id = 47 } }, who.enders) -- 999 has no name
 			assert.is_nil(who.requiredLevel)
 		end)
 
-		it("asks QuestieDB for what our pack doesn't know, and the level it needs", function()
-			local who = ns.QuestInfo.Who(14, "esES", DATA, DB)
+		it("takes another source's for what our pack doesn't know, and the level it needs", function()
+			local who = ns.QuestInfo.Who(14, "esES", DATA, OTHER)
 			assert.are.same({ { name = "Rane Yorick", kind = "npc", id = 7 },
 				{ name = "Una carta manchada", kind = "item", id = 300 } }, who.givers)
 			assert.are.same({ { name = "Dalar Tejalba", kind = "npc", id = 8 } }, who.enders)
 			assert.are.equal(10, who.requiredLevel)
 		end)
 
-		it("knows nobody without a pack or QuestieDB", function()
+		it("knows nobody without a pack or another source", function()
 			assert.are.same({ givers = {}, enders = {} }, ns.QuestInfo.Who(13, "esES", nil, nil))
 		end)
 	end)

@@ -533,27 +533,22 @@ end
 -- it was opened from, as its menu does (#456). A quest of the log already
 -- sits where the game puts it: its objective area while it is still to do,
 -- its turn-in once complete (Providers/Quests.lua). Only one with no place
--- leads to its turn-in NPC's spot (QuestieDB).
+-- leads to its turn-in NPC's spot (another source's, API/Lookups.lua).
 function QuestWindow.Target(info, result)
 	if not (result and info and info.fromLog) or result.item.entry.mapID then
 		return result
 	end
-	local adapter = ns.QuestieAdapter
-	local DB = adapter and adapter.db
 	for _, ender in ipairs(info.enders or {}) do
-		if ender.kind == "npc" and DB and DB.Npc and DB.Npc.spawns and adapter.FirstSpawn then
-			local ok, mapID, x, y = pcall(function()
-				return adapter.FirstSpawn(DB.Npc.spawns(ender.id))
-			end)
-			if ok and mapID then
-				local entry = {}
-				for k, v in pairs(result.item.entry) do
-					entry[k] = v
-				end
-				entry.mapID, entry.x, entry.y = mapID, x, y
-				entry.spots, entry.areas, entry.points, entry.route = nil, nil, nil, nil
-				return { item = { entry = entry, provider = result.item.provider, key = result.item.key } }
+		local spot = ender.kind == "npc" and ns.Lookups and ns.Lookups.Ask("npcSpot", ender.id)
+		local mapID, x, y = spot and spot[1], spot and spot[2], spot and spot[3]
+		if type(mapID) == "number" and type(x) == "number" and type(y) == "number" then
+			local entry = {}
+			for k, v in pairs(result.item.entry) do
+				entry[k] = v
 			end
+			entry.mapID, entry.x, entry.y = mapID, x, y
+			entry.spots, entry.areas, entry.points, entry.route = nil, nil, nil, nil
+			return { item = { entry = entry, provider = result.item.provider, key = result.item.key } }
 		end
 	end
 	return result

@@ -109,7 +109,7 @@ describe("Adapters/QuestieDB.lua", function()
 		local before = #FakeFrames
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[before + 1]
-		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "API/MapScoutAPI.lua", "API/Registry.lua",
+		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "API/MapScoutAPI.lua", "API/Registry.lua", "API/Lookups.lua",
 			"Search/Query.lua", "Search/Index.lua", "Search/Engine.lua", "Adapters/QuestieDB.lua", "UI/Map.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -151,6 +151,24 @@ describe("Adapters/QuestieDB.lua", function()
 		assert.are.same({ { 6, "MapScout" } }, asked)
 		assert.are.equal(db, ns.QuestieAdapter.db)
 		assert.is_not_nil(ns.Registry.Get("questiedb"))
+	end)
+
+	it("answers MapScout's questions through the public API (#425)", function()
+		load(nil, function() return fakeDB(6) end)
+		local info, source = ns.Lookups.Ask("questInfo", 1)
+		assert.are.equal("questiedb", source)
+		assert.are.same({ title = "Lista", level = 5, lines = { "Habla con Brann" } }, info)
+		assert.is_nil(ns.Lookups.Ask("questInfo", 999)) -- not a quest it knows
+		local who = ns.Lookups.Ask("questWho", 21)
+		assert.are.same({ { name = "Brann", kind = "npc", id = 100 }, { name = "Cartel de se busca", kind = "object", id = 300 } },
+			who.givers)
+		assert.are.same({ { name = "Grunt", kind = "npc", id = 200 } }, who.enders)
+		assert.are.equal(1, who.requiredLevel)
+		local spot = ns.Lookups.Ask("npcSpot", 100)
+		assert.are.same({ 0.3, 0.6 }, { spot[2], spot[3] })
+		assert.is_number(spot[1])
+		assert.is_nil(ns.Lookups.Ask("npcTitle", 100)) -- this QuestieDB has no titles
+		assert.is_nil(ns.Lookups.Ask("objectQuests", 300))
 	end)
 
 	it("never reads the global when QuestieDB has GetLibQuestieDB, and stops when it refuses", function()

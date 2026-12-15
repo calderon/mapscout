@@ -11,7 +11,7 @@
 -- in the game, like the city services (Providers/Services.lua). Trainers only
 -- the other faction can use are left out. The pack is only loaded when this
 -- provider is on, and its table is let go when it is turned off.
--- Other sources of ours (Adapters/QuestieDBServices.lua) add their entries
+-- Other sources (a connector) add their entries
 -- to these (Trainers.SetExtra), as with the services.
 
 local _, ns = ...
@@ -173,7 +173,7 @@ function Trainers.WhatOf(title)
 end
 
 -- Whether the pack has a trainer on this map (for either faction): there, our
--- own data replaces other sources (Adapters/QuestieDBServices.lua)
+-- own data replaces other sources (a connector)
 function Trainers.Covers(data, mapID)
 	local rows = data and data.maps and data.maps[mapID]
 	return rows ~= nil and #rows > 0

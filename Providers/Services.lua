@@ -11,13 +11,13 @@
 -- the game: the client has neither the NPCs nor the mailboxes. Services only
 -- the other faction can use are left out. The pack is only loaded when this
 -- provider is on, and its table is let go when it is turned off.
--- Other sources of MapScout's own (Adapters/QuestieDBServices.lua, a stopgap)
+-- Other sources of MapScout's own (a connector, a stopgap)
 -- add their entries to these (Services.SetExtra): the player sees one
 -- Services, and its toggles work for every source.
 -- A service an NPC gives is named after the NPC (#392): "Morg Tuerzarbol",
 -- subtitle "Repairs · Darkshire". Our places (from city guards, which don't
 -- say who) take the names of the NPCs other sources know of that service
--- there (Services.SetNames: QuestieDB's, the player's own records), one
+-- there (Services.SetNames: a connector's, the player's own records), one
 -- result each; with none known, it keeps the service's name. Objects
 -- (mailbox, anvil, forge) keep it always.
 
@@ -103,7 +103,7 @@ function Services.Entries(data)
 end
 
 -- Whether the pack has this service on this map (for either faction): there,
--- our own data replaces other sources (Adapters/QuestieDBServices.lua)
+-- our own data replaces other sources (a connector)
 function Services.Covers(data, mapID, kindID)
 	for _, row in ipairs(data and data.maps and data.maps[mapID] or {}) do
 		if row[1] == kindID then

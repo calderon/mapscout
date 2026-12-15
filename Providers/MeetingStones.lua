@@ -9,7 +9,7 @@
 -- activities it opens, named in every language from the client's table.
 -- Every stone is for both factions. The pack is only loaded while this
 -- provider is on, and let go when it is turned off.
--- Until our data covers the world, other sources (QuestieDB) fill the gaps
+-- Until our data covers the world, other sources (a connector) fill the gaps
 -- through MeetingStones.SetExtra: a stone of ours replaces theirs there.
 
 local _, ns = ...

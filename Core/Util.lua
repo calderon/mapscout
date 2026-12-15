@@ -227,7 +227,7 @@ end
 -- #212), then the rest by name. An entry of another source with the same
 -- name and category within near (0-1 map units) of one already kept, on the
 -- same map, is left out, also of its own source (ns.DropNear): the player's
--- record and QuestieDB's of the same banker are one, and so are the two
+-- record and a connector's of the same banker are one, and so are the two
 -- records of one graveyard (where the player died and where they talked to
 -- its spirit healer). Two bankers at one bank are two.
 ns.SOURCE_ORDER = { mapscout = 0, pending = 1, learned = 2 }
@@ -291,7 +291,7 @@ end
 -- part of MapScout's name ("MapScout (discovered by you)")
 local OWN = { pending = true, learned = true }
 
--- What the tooltip says of an entry's origins ("MapScout, QuestieDB",
+-- What the tooltip says of an entry's origins ("MapScout, <a connector>",
 -- "MapScout (pending contribution)", "MapScout (also discovered by you)"),
 -- or nil
 function ns.OriginText(entry)
@@ -785,7 +785,7 @@ function ns.LocalName(names, locale)
 end
 
 -- An item's sources (#384): what it drops from and who sells it. Those of
--- another source (QuestieDB: hundreds of creatures drop a cloth) are not kept
+-- another source (a connector: hundreds of creatures drop a cloth) are not kept
 -- in the item: entry.loadSources(entry) works them out when a search needs
 -- them, and they are kept while nothing searched changes (ns.KeepPlaces), so
 -- the list's distances, clicks and map, and the next searches, don't build

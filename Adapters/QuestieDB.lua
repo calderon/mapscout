@@ -144,6 +144,71 @@ function QuestieAdapter.AllSpawns(spawns)
 	return list
 end
 
+-- What MapScout asks of other sources (API/Lookups.lua): items, books and
+-- quest cards learn from QuestieDB through the public API, never reading it
+do
+	local function read(fn, ...)
+		if type(fn) ~= "function" then
+			return nil
+		end
+		local ok, value = pcall(fn, ...)
+		return ok and value or nil
+	end
+
+	-- QuestieDB's starters or finishers ({ npcs, objects, items }) named
+	local KINDS = { { "npc", "Npc" }, { "object", "Object" }, { "item", "Item" } }
+	local function named(list)
+		local out = {}
+		for i, kind in ipairs(KINDS) do
+			local entity = DB[kind[2]]
+			for _, id in ipairs(type(list) == "table" and type(list[i]) == "table" and list[i] or {}) do
+				local name = entity and read(entity.name, id)
+				if type(name) == "string" and name ~= "" then
+					out[#out + 1] = { name = name, kind = kind[1], id = id }
+				end
+			end
+		end
+		return out
+	end
+
+	QuestieAdapter.LOOKUPS = {
+		questInfo = function(questID)
+			local found = { title = read(DB.Quest.name, questID), level = read(DB.Quest.questLevel, questID),
+				lines = read(DB.Quest.objectivesText, questID) }
+			return (found.title or found.level or found.lines) and found or nil
+		end,
+		questWho = function(questID)
+			return {
+				givers = named(read(DB.Quest.startedBy, questID)),
+				enders = named(read(DB.Quest.finishedBy, questID)),
+				requiredLevel = read(DB.Quest.requiredLevel, questID),
+			}
+		end,
+		objectQuests = function(objectID)
+			local starts = DB.Object and read(DB.Object.questStarts, objectID)
+			return type(starts) == "table" and starts or nil
+		end,
+		npcTitle = function(npcID)
+			local title = read(DB.Npc.subName, npcID)
+			return type(title) == "string" and title ~= "" and title or nil
+		end,
+		npcLevels = function(npcID)
+			local low = read(DB.Npc.minLevel, npcID)
+			if type(low) ~= "number" then
+				return nil
+			end
+			return { low, read(DB.Npc.maxLevel, npcID) }
+		end,
+		npcSpot = function(npcID)
+			local mapID, x, y = QuestieAdapter.FirstSpawn(read(DB.Npc.spawns, npcID))
+			return mapID and { mapID, x, y } or nil
+		end,
+	}
+	for name, fn in pairs(QuestieAdapter.LOOKUPS) do
+		MapScoutAPI:SetLookup("questiedb", name, fn)
+	end
+end
+
 -- The maps of a spawn list with a position on them, each once, sorted (no
 -- point tables made: what @item keeps of each item at login, #384)
 function QuestieAdapter.SpawnMaps(spawns)

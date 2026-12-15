@@ -9,8 +9,8 @@
 -- harvested in the game: Forever's client has no graveyard data. Every spirit
 -- healer is for both factions. The pack is only loaded while this provider is
 -- on, and let go when it is turned off.
--- Until our data covers the world, QuestieDB fills the gaps
--- (Adapters/QuestieDBSpiritHealers.lua, through SpiritHealers.SetExtra): a
+-- Until our data covers the world, another source fills the gaps
+-- (a connector, through SpiritHealers.SetExtra): a
 -- graveyard of ours replaces its spirit healer there.
 
 local _, ns = ...

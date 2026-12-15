@@ -1,7 +1,7 @@
 -- MapScout: what is known about a quest, for its details window (#370).
 -- Our data pack first (its quests category, recorded in the game); what it
--- lacks, from QuestieDB when installed (title, level and objective lines:
--- it has no texts nor rewards); what nobody knows is left out, and a quest
+-- lacks, from another source (a connector, through API/Lookups.lua: title,
+-- level and objective lines); what nobody knows is left out, and a quest
 -- nobody knows says so ("No data yet").
 -- Texts are the player's language's (es: esES or esMX, whichever was
 -- recorded); the rest (level, rewards, money, XP) is the same in any. Texts
@@ -30,22 +30,17 @@ local function packEntry(questID)
 	return pack and pack.quests and pack.quests[questID] or nil
 end
 
--- QuestieDB's title, level and objective lines (nil without it)
-local function questie(questID)
-	local DB = ns.QuestieAdapter and ns.QuestieAdapter.db
-	local Q = DB and DB.Quest
-	if not (Q and Q.name) then
+-- Another source's title, level and objective lines, with its name in
+-- origin (nil when nobody knows)
+local function fromOther(questID)
+	local found, source = nil, nil
+	if ns.Lookups then
+		found, source = ns.Lookups.Ask("questInfo", questID)
+	end
+	if not (found and (found.title or found.level or found.lines)) then
 		return nil
 	end
-	local function read(field)
-		local ok, value = pcall(Q[field], questID)
-		return ok and value or nil
-	end
-	local found = { title = read("name"), level = read("questLevel"), lines = read("objectivesText") }
-	if not (found.title or found.level or found.lines) then
-		return nil
-	end
-	return found
+	return { title = found.title, level = found.level, lines = found.lines, origin = source }
 end
 
 local function copyPairs(list)
@@ -58,10 +53,11 @@ end
 
 -- What is known of a quest: { questID, title, level, text, objective,
 -- progress, completion, objectives = { { text, amount } }, rewards, choices
--- = { { id, count } }, money, xp, origins = { "mapscout", "questiedb" },
--- known }. name: the result's, when no source has a title. pack and
--- fromQuestie are for the tests (default: the real ones).
-function QuestInfo.Get(questID, name, locale, pack, fromQuestie)
+-- = { { id, count } }, money, xp, origins = { "mapscout", <other source> },
+-- known }. name: the result's, when no source has a title. pack and other
+-- ({ title, level, lines, origin }, false: none) are for the tests (default:
+-- the real ones).
+function QuestInfo.Get(questID, name, locale, pack, otherInfo)
 	locale = locale or GetLocale()
 	local entry
 	if pack ~= nil then
@@ -70,10 +66,10 @@ function QuestInfo.Get(questID, name, locale, pack, fromQuestie)
 		entry = packEntry(questID)
 	end
 	local other
-	if fromQuestie ~= nil then
-		other = fromQuestie or nil
+	if otherInfo ~= nil then
+		other = otherInfo or nil
 	else
-		other = questie(questID)
+		other = fromOther(questID)
 	end
 	local info = { questID = questID, objectives = {}, rewards = {}, choices = {}, origins = {} }
 	local texts = QuestInfo.TextsFor(entry, locale)
@@ -92,17 +88,17 @@ function QuestInfo.Get(questID, name, locale, pack, fromQuestie)
 	end
 	if other then
 		local used = false
-		if not info.title and other.title then
+		if not info.title and type(other.title) == "string" then
 			info.title, used = other.title, true
 		end
-		if not info.level and other.level and other.level > 0 then
+		if not info.level and type(other.level) == "number" and other.level > 0 then
 			info.level, used = other.level, true
 		end
 		if not info.objective and type(other.lines) == "table" and #other.lines > 0 then
 			info.objective, used = table.concat(other.lines, "\n"), true
 		end
 		if used then
-			info.origins[#info.origins + 1] = "questiedb"
+			info.origins[#info.origins + 1] = other.origin or "other"
 		end
 	end
 	info.known = info.text ~= nil or info.objective ~= nil or #info.objectives > 0 or #info.rewards > 0
@@ -115,9 +111,9 @@ end
 -- { givers = { { name, kind, id } }, enders = { ... }, requiredLevel }.
 -- kind: "npc", "object" or "item" (an item that starts it). Our pack first
 -- (its quests category: givers, enders and their names in the player's
--- language), then QuestieDB (startedBy, finishedBy, requiredLevel, and its
--- names). packData: the pack's category table ({ quests, npcs, objects });
--- DB: QuestieDB's library. Both nil: none of them.
+-- language), then another source's (API/Lookups.lua "questWho"). packData:
+-- the pack's category table ({ quests, npcs, objects }); other: that
+-- source's answer ({ givers, enders, requiredLevel }). Both nil: none.
 local function packName(data, kind, id, locale)
 	local names = data and data[kind == "object" and "objects" or "npcs"]
 	local byLocale = names and names[id]
@@ -139,56 +135,43 @@ local function fromPack(data, list, locale)
 	return out
 end
 
-local function fromQuestie(DB, starters)
+-- Only the well-made ones of another source's list
+local KINDS = { npc = true, object = true, item = true }
+local function fromOtherList(list)
 	local out = {}
-	if type(starters) ~= "table" then
-		return out
-	end
-	local kinds = { { "npc", DB.Npc }, { "object", DB.Object }, { "item", DB.Item } }
-	for i, kind in ipairs(kinds) do
-		local entity = kind[2]
-		for _, id in ipairs(type(starters[i]) == "table" and starters[i] or {}) do
-			local ok, name = pcall(entity and entity.name or error, id)
-			if ok and type(name) == "string" and name ~= "" then
-				out[#out + 1] = { name = name, kind = kind[1], id = id }
-			end
+	for _, one in ipairs(type(list) == "table" and list or {}) do
+		if type(one) == "table" and type(one.name) == "string" and one.name ~= "" and KINDS[one.kind] then
+			out[#out + 1] = { name = one.name, kind = one.kind, id = one.id }
 		end
 	end
 	return out
 end
 
-function QuestInfo.Who(questID, locale, packData, DB)
+function QuestInfo.Who(questID, locale, packData, other)
 	local who = { givers = {}, enders = {} }
 	local entry = packData and packData.quests and packData.quests[questID]
 	if entry then
 		who.givers = fromPack(packData, entry.givers, locale)
 		who.enders = fromPack(packData, entry.enders, locale)
 	end
-	local Q = DB and DB.Quest
-	if Q then
-		local function read(field)
-			if type(Q[field]) ~= "function" then
-				return nil
-			end
-			local ok, value = pcall(Q[field], questID)
-			return ok and value or nil
-		end
+	if type(other) == "table" then
 		if #who.givers == 0 then
-			who.givers = fromQuestie(DB, read("startedBy"))
+			who.givers = fromOtherList(other.givers)
 		end
 		if #who.enders == 0 then
-			who.enders = fromQuestie(DB, read("finishedBy"))
+			who.enders = fromOtherList(other.enders)
 		end
-		local required = read("requiredLevel")
+		local required = other.requiredLevel
 		who.requiredLevel = type(required) == "number" and required > 0 and required or nil
 	end
 	return who
 end
 
--- Who: from the real pack and QuestieDB, added to info
+-- Who: from the real pack and another source, added to info
 local function addWho(info, locale)
 	local data = ns.Packs and ns.Packs.Get("quests")
-	local who = QuestInfo.Who(info.questID, locale or GetLocale(), data, ns.QuestieAdapter and ns.QuestieAdapter.db)
+	local other = ns.Lookups and ns.Lookups.Ask("questWho", info.questID)
+	local who = QuestInfo.Who(info.questID, locale or GetLocale(), data, other)
 	info.givers, info.enders, info.requiredLevel = who.givers, who.enders, who.requiredLevel
 	return info
 end

@@ -2,7 +2,7 @@
 -- #387): the ones players open, such as Westfall's "Spell Book".
 --   @book (@libro)
 -- A book is also where a "book quest" starts (one handed in to an NPC, #195):
--- while this provider is on, QuestieDB's adapter gives its book quests here
+-- while this provider is on, a connector gives its book quests here
 -- as books (Books.SetExtra) instead of listing them as available quests, so
 -- each book is one result, ours first (#390).
 -- One result per book ("Spell Book", subtitle its zones). A book never moves
@@ -41,17 +41,16 @@ function Books.ItemName(data, itemID, locale)
 	return name
 end
 
--- The quests that start at a book: the pack's, and QuestieDB's while it is
--- installed (read now, nothing kept)
+-- The quests that start at a book: the pack's, and another source's
+-- (API/Lookups.lua; read now, nothing kept)
 function Books.Quests(entry)
 	local list, seen = {}, {}
 	for _, questID in ipairs(entry.bookQuests or {}) do
 		seen[questID] = true
 		list[#list + 1] = questID
 	end
-	local DB = ns.QuestieAdapter and ns.QuestieAdapter.db
-	local starts = DB and DB.Object and DB.Object.questStarts and DB.Object.questStarts(entry.id)
-	for _, questID in ipairs(type(starts) == "table" and starts or {}) do
+	local starts = ns.Lookups and ns.Lookups.Ask("objectQuests", entry.id)
+	for _, questID in ipairs(starts or {}) do
 		if not seen[questID] then
 			seen[questID] = true
 			list[#list + 1] = questID
@@ -83,19 +82,18 @@ function Books.Status(entry)
 	return nil
 end
 
--- Who a book's quest is handed in to: the first NPC QuestieDB knows as its
--- finisher, or nil (read now)
+-- Who a book's quest is handed in to: the first NPC another source knows
+-- as its finisher, or nil (read now)
 function Books.HandIn(entry)
-	local DB = ns.QuestieAdapter and ns.QuestieAdapter.db
-	if not (DB and DB.Quest and DB.Quest.finishedBy and DB.Npc) then
+	if not (ns.Lookups and ns.Lookups.Has("questWho")) then
 		return nil
 	end
 	for _, questID in ipairs(Books.Quests(entry)) do
-		local finishers = DB.Quest.finishedBy(questID)
-		local npcID = finishers and finishers[1] and finishers[1][1]
-		local name = npcID and DB.Npc.name(npcID)
-		if name then
-			return name
+		local who = ns.Lookups.Ask("questWho", questID)
+		for _, ender in ipairs(who and who.enders or {}) do
+			if ender.kind == "npc" and type(ender.name) == "string" and ender.name ~= "" then
+				return ender.name
+			end
 		end
 	end
 	return nil
@@ -117,7 +115,7 @@ function Books.AddStatus(tooltip, entry)
 	end
 end
 
--- The books: the pack's, then other sources' (QuestieDB's, Books.SetExtra:
+-- The books: the pack's, then other sources' (Books.SetExtra:
 -- { [objectID] = { name, title, places, quests } }) for objects the pack
 -- hasn't. One result per object, with its places on every map.
 function Books.Entries(data, locale, extra, opened)
