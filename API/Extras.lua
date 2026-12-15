@@ -19,7 +19,7 @@ Extras.PROVIDERS = {
 	trainers = { module = "Trainers", pack = "trainers", names = true },
 	spirithealers = { module = "SpiritHealers", pack = "spirithealers", entry = true },
 	meetingstones = { module = "MeetingStones", pack = "meetingstones", entry = true },
-	gathering = { module = "Gathering", pack = "gathering" },
+	gathering = { module = "Gathering", pack = "gathering", entry = true },
 	creatures = { module = "Creatures" },
 	items = { module = "Items" },
 	books = { module = "Books" },

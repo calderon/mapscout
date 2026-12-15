@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: MapScout GatherMate2
+## Notes: Adds GatherMate2's mining veins, herbs, chests and fishing pools to MapScout's search. Loads only with GatherMate2.
+## Notes-esES: Añade las vetas, hierbas, cofres y bancos de peces de GatherMate2 al buscador de MapScout. Solo se carga con GatherMate2.
+## Notes-esMX: Añade las vetas, hierbas, cofres y bancos de peces de GatherMate2 al buscador de MapScout. Solo se carga con GatherMate2.
+## Author: Daniel Calderón
+# x-release-please-start-version
+## Version: 2.0.0
+# x-release-please-end
+## Category: Map
+## IconTexture: Interface\AddOns\MapScout\Media\icon
+## Dependencies: MapScout, GatherMate2
+
+Locales/enUS.lua
+Locales/esES.lua
+Init.lua
+GatherMate2.lua

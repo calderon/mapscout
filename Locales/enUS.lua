@@ -245,8 +245,6 @@ local EN = {
 	DEBUG_ITEMS_RESULT = "%d items (data pack: %s)",
 	DEBUG_GATHERING = "gathering nodes",
 	DEBUG_GATHERING_RESULT = "%d results from other sources (data pack: %s)",
-	DEBUG_GATHERMATE = "GatherMate2 adapter",
-	DEBUG_GATHERMATE_RESULT = "%d maps read, %d results, %.0f ms",
 
 	-- Trainers (our data pack)
 	TRAINERS_NAME = "Trainers",

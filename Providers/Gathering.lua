@@ -10,7 +10,7 @@
 -- of them, and moves, so choosing the result shows all of them, not a pin.
 -- Our own data comes from the pack (category "gathering", #252: recorded in
 -- the game; treasure chests first). The GatherMate2 adapter fills the gaps
--- (Adapters/GatherMate2.lua, through Gathering.SetExtra), and leaves out a
+-- (MapScout_GatherMate2, through Gathering.SetExtra), and leaves out a
 -- kind of node on a map where our pack has that kind.
 -- Pack format: { names = { [objectID] = { [locale] = name } },
 --   maps = { [mapID] = { [kind] = { [objectID] = { x1, y1, ... } } } } }
