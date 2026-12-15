@@ -44,7 +44,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 
 > `MapScout_Data_Forever` holds MapScout's data (dungeons, services, trainers…). It is loaded only when a search needs it: keep it enabled in the addon list.
 >
-> `MapScout_QuestieDB` and `MapScout_GatherMate2` connect MapScout with those addons (see *Synergies*). The game loads each one only when its addon is installed: without it, the addon list shows it as missing a dependency, and that's fine.
+> `MapScout_QuestieDB` and `MapScout_GatherMate2` connect MapScout with those addons (see *Synergies*). The game loads each one only when its addon is installed: without it, the addon list shows it as missing a dependency, and that's fine. If you turn QuestieDB or GatherMate2 off and later on again, tick its connector again in the addon list too: the game unticks it.
 
 ---
 
@@ -253,7 +253,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 
 > `MapScout_Data_Forever` guarda los datos de MapScout (mazmorras, servicios, instructores…). Solo se carga cuando una búsqueda lo necesita: déjalo activado en la lista de addons.
 >
-> `MapScout_QuestieDB` y `MapScout_GatherMate2` conectan MapScout con esos addons (mira *Sinergias*). El juego carga cada uno solo si su addon está instalado: si no, la lista de addons dice que le falta una dependencia, y no pasa nada.
+> `MapScout_QuestieDB` y `MapScout_GatherMate2` conectan MapScout con esos addons (mira *Sinergias*). El juego carga cada uno solo si su addon está instalado: si no, la lista de addons dice que le falta una dependencia, y no pasa nada. Si desactivas QuestieDB o GatherMate2 y luego lo vuelves a activar, marca también su conector en la lista de addons: el juego lo desmarca.
 
 ---
 
