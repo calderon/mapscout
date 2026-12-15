@@ -27,6 +27,8 @@ ResultDetails.MAX_SOURCES = 10 -- source lines, then "Show N more"
 -- those the game said it hasn't (not in Forever's client: QuestieDB knows
 -- more items than it has); neither is shown until its name comes (#560)
 ResultDetails.asked, ResultDetails.missing = {}, {}
+-- The icon the game gives an item it doesn't know (the question mark)
+ResultDetails.UNKNOWN_ICONS = { [134400] = true, ["Interface\\Icons\\INV_Misc_QuestionMark"] = true }
 ResultDetails.MODEL_DISTANCE = 1.3 -- the model's camera, farther than the game's default
 ResultDetails.LEVEL = 2 -- as the quest card: over the side panel, under the @ suggestions
 
@@ -155,17 +157,21 @@ local function itemInfo(itemID, data)
 		name = C.GetItemNameByID(itemID)
 		fromGame = name ~= nil
 	end
-	if not name and C and C.RequestLoadItemDataByID and not ResultDetails.missing[itemID] then
+	local quality = C and C.GetItemQualityByID and C.GetItemQualityByID(itemID) or nil
+	local icon = C and C.GetItemIconByID and C.GetItemIconByID(itemID) or nil
+	local class = C and C.GetItemInfoInstant and select(6, C.GetItemInfoInstant(itemID)) or nil
+	-- the client's own list of items hasn't it: the question mark for an icon
+	-- (checked 15/12/2026: QuestieDB's later phases' items), or nothing at all
+	local unknown = ResultDetails.UNKNOWN_ICONS[icon or false] == true
+		or (C and C.GetItemInfoInstant and C.GetItemInfoInstant(itemID) == nil) or false
+	if not name and not unknown and C and C.RequestLoadItemDataByID and not ResultDetails.missing[itemID] then
 		if not ResultDetails.asked[itemID] then
 			ResultDetails.asked[itemID] = true
 			C.RequestLoadItemDataByID(itemID) -- its name comes later: the card is drawn again then
 		end
 		ResultDetails.waiting = true
 	end
-	local quality = C and C.GetItemQualityByID and C.GetItemQualityByID(itemID) or nil
-	local icon = C and C.GetItemIconByID and C.GetItemIconByID(itemID) or nil
-	local class = C and C.GetItemInfoInstant and select(6, C.GetItemInfoInstant(itemID)) or nil
-	return name, quality, icon, class, fromGame
+	return name, quality, icon, class, fromGame, unknown
 end
 
 -- The card's lines of what a creature drops: icon and name in its quality's
@@ -185,7 +191,7 @@ function ResultDetails.DropLines(npcID, all)
 	end
 	local rows = {}
 	for _, itemID in ipairs(order) do
-		local name, quality, icon, class, fromGame = itemInfo(itemID, data)
+		local name, quality, icon, class, fromGame, unknown = itemInfo(itemID, data)
 		local entry = indexed[itemID]
 		-- a click searches for it only when the search finds it, by the name
 		-- it has there; the game's name in the player's language, shown here,
@@ -195,7 +201,12 @@ function ResultDetails.DropLines(npcID, all)
 			and ns.Items.Learn(itemID, name) then
 			searched = name
 		end
-		name = name or searched -- the game's not here yet: the search's (QuestieDB's) meanwhile
+		-- the game's not here yet: the search's (QuestieDB's) meanwhile; one
+		-- the game said it hasn't, or doesn't know at all (not in Forever yet),
+		-- can't drop here: left out
+		if not name and not ResultDetails.missing[itemID] and not unknown then
+			name = searched
+		end
 		if name then -- one nobody names is left out (added if the game's comes)
 			rows[#rows + 1] = { id = itemID, name = name, quality = quality or 1, icon = icon,
 				quest = found[itemID].quest or class == 12, searched = searched }
@@ -479,8 +490,7 @@ function ResultDetails.Render(result)
 		frame:RegisterEvent("GET_ITEM_INFO_RECEIVED")
 		frame:SetScript("OnEvent", function(self, _, itemID, success)
 			if success == false and itemID then
-				ResultDetails.missing[itemID] = true -- the game hasn't it: no redraw for it
-				return
+				ResultDetails.missing[itemID] = true -- the game hasn't it: drawn again without it
 			end
 			if self.redraw then
 				return
