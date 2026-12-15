@@ -1215,8 +1215,21 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 2540:1421:601:636,2540,esES,Serpiente Dalaran,14,,1421,0.6016,0.6364,hostile
 2540:1421:602:628,2540,esES,Serpiente Dalaran,14,,1421,0.602,0.6288,hostile
 2540:1421:607:645,2540,esES,Serpiente Dalaran,15,,1421,0.6079,0.6454,hostile
+3099:1411:425:304,3099,esES,Jabalí jaspeado feroz,7,,1411,0.4258,0.3041,neutral
+3099:1411:546:342,3099,esES,Jabalí jaspeado feroz,7,,1411,0.5464,0.3427,neutral
 3100:1411:478:142,3100,esES,Jabalí jaspeado mayor,8,,1411,0.4784,0.1424,neutral
 3100:1411:522:110,3100,esES,Jabalí jaspeado mayor,8,,1411,0.5224,0.1102,neutral
+3100:1411:548:192,3100,esES,Jabalí jaspeado mayor,9,,1411,0.5485,0.1928,neutral
+3100:1411:557:208,3100,esES,Jabalí jaspeado mayor,8,,1411,0.5574,0.2089,neutral
+3105:1411:600:192,3105,esES,Quebrador Makrura,9,,1411,0.6008,0.1926,hostile
+3110:1411:360:233,3110,esES,Crocolisco Fauzatroz,11,,1411,0.3603,0.2334,hostile
+3110:1411:367:224,3110,esES,Crocolisco Fauzatroz,11,,1411,0.3671,0.2246,hostile
+3111:1411:464:484,3111,esES,Jabaespín Crines de Acero,7,837:1,1411,0.464,0.4848,hostile
+3111:1411:465:491,3111,esES,Jabaespín Crines de Acero,6,837:1,1411,0.4652,0.4914,hostile
+3111:1411:469:494,3111,esES,Jabaespín Crines de Acero,7,837:1,1411,0.4695,0.4948,hostile
+3111:1411:471:491,3111,esES,Jabaespín Crines de Acero,7,837:1,1411,0.4718,0.4913,hostile
+3112:1411:469:493,3112,esES,Explorador Crines de Acero,7,837:2,1411,0.4695,0.493,hostile
+3112:1411:470:496,3112,esES,Explorador Crines de Acero,8,837:2,1411,0.4705,0.4967,hostile
 3113:1411:428:411,3113,esES,Correpolvo Crines de Acero,9,837:3,1411,0.4289,0.4111,hostile
 3113:1411:429:403,3113,esES,Correpolvo Crines de Acero,9,837:3,1411,0.429,0.4035,hostile
 3113:1411:436:406,3113,esES,Correpolvo Crines de Acero,8,837:3,1411,0.4367,0.4068,hostile
@@ -1258,7 +1271,63 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3118:1411:517:237,3118,esES,Bruja de la Tormenta Viento Seco,11,835:2,1411,0.5175,0.2375,hostile
 3118:1411:520:204,3118,esES,Bruja de la Tormenta Viento Seco,11,835:2,1411,0.52,0.2044,hostile
 3118:1411:540:228,3118,esES,Bruja de la Tormenta Viento Seco,10,835:2,1411,0.54,0.2285,hostile
+3122:1411:456:356,3122,esES,Colazote Garrasangre,6,,1411,0.456,0.3562,hostile
+3122:1411:551:336,3122,esES,Colazote Garrasangre,6,,1411,0.5514,0.3363,hostile
+3122:1411:562:288,3122,esES,Colazote Garrasangre,7,,1411,0.5627,0.2885,hostile
+3122:1411:565:273,3122,esES,Colazote Garrasangre,8,,1411,0.565,0.2733,hostile
+3122:1411:586:270,3122,esES,Colazote Garrasangre,7,,1411,0.5864,0.2707,hostile
+3123:1411:546:188,3123,esES,Garrasangre Rojomorro,10,,1411,0.5461,0.1884,hostile
+3125:1411:553:450,3125,esES,Escórpido castañeante,5,,1411,0.553,0.4501,hostile
+3125:1411:571:420,3125,esES,Escórpido castañeante,5,,1411,0.5714,0.4202,hostile
+3125:1411:574:458,3125,esES,Escórpido castañeante,6,,1411,0.5749,0.458,hostile
+3126:1411:445:261,3126,esES,Escórpido acorazado,8,,1411,0.4456,0.2619,hostile
+3126:1411:561:294,3126,esES,Escórpido acorazado,8,,1411,0.5617,0.2944,hostile
+3126:1411:564:299,3126,esES,Escórpido acorazado,7,,1411,0.5641,0.2999,hostile
+3126:1411:565:273,3126,esES,Escórpido acorazado,8,,1411,0.565,0.2733,hostile
+3127:1411:415:186,3127,esES,escórpido Venocola,9,,1411,0.4157,0.1864,hostile
+3127:1411:420:179,3127,esES,escórpido Venocola,10,,1411,0.4204,0.1797,hostile
+3127:1411:422:175,3127,esES,escórpido Venocola,9,,1411,0.4221,0.1754,hostile
+3127:1411:424:197,3127,esES,escórpido Venocola,10,,1411,0.424,0.1973,hostile
+3127:1411:438:174,3127,esES,escórpido Venocola,9,,1411,0.4386,0.1747,hostile
+3127:1411:445:169,3127,esES,escórpido Venocola,9,,1411,0.4456,0.169,hostile
+3127:1411:447:208,3127,esES,escórpido Venocola,10,,1411,0.4471,0.2082,hostile
 3127:1411:543:107,3127,esES,escórpido Venocola,9,,1411,0.5431,0.1075,hostile
+3128:1411:556:512,3128,esES,Navegante Kul Tiras,5,784:1,1411,0.5564,0.5129,hostile
+3128:1411:561:510,3128,esES,Navegante Kul Tiras,5,784:1,1411,0.5618,0.5108,hostile
+3128:1411:566:511,3128,esES,Navegante Kul Tiras,5,784:1,1411,0.5669,0.5113,hostile
+3128:1411:576:563,3128,esES,Navegante Kul Tiras,5,784:1,1411,0.5768,0.5634,hostile
+3128:1411:585:579,3128,esES,Navegante Kul Tiras,5,784:1,1411,0.585,0.5791,hostile
+3128:1411:587:583,3128,esES,Navegante Kul Tiras,5,784:1,1411,0.587,0.5839,hostile
+3128:1411:590:570,3128,esES,Navegante Kul Tiras,5,784:1,1411,0.5901,0.5705,hostile
+3128:1411:593:567,3128,esES,Navegante Kul Tiras,5,784:1,1411,0.5937,0.5674,hostile
+3128:1411:594:589,3128,esES,Navegante Kul Tiras,6,784:1,1411,0.5943,0.5893,hostile
+3129:1411:574:524,3129,esES,Marinera Kul Tiras,7,,1411,0.5749,0.5245,hostile
+3129:1411:578:557,3129,esES,Marinera Kul Tiras,6,,1411,0.5786,0.5574,hostile
+3129:1411:580:533,3129,esES,Marinera Kul Tiras,6,,1411,0.5805,0.5331,hostile
+3129:1411:581:563,3129,esES,Marinera Kul Tiras,6,,1411,0.5812,0.5636,hostile
+3129:1411:582:536,3129,esES,Marinero Kul Tiras,7,784:2,1411,0.5822,0.5365,hostile
+3129:1411:585:560,3129,esES,Marinero Kul Tiras,6,784:2,1411,0.5853,0.5604,hostile
+3129:1411:591:563,3129,esES,Marinera Kul Tiras,7,,1411,0.591,0.5634,hostile
+3129:1411:591:579,3129,esES,Marinera Kul Tiras,7,,1411,0.5919,0.5796,hostile
+3129:1411:592:583,3129,esES,Marinera Kul Tiras,6,,1411,0.5923,0.5832,hostile
+3129:1411:593:577,3129,esES,Marinero Kul Tiras,7,784:2,1411,0.5935,0.5777,hostile
+3129:1411:595:588,3129,esES,Marinera Kul Tiras,6,784:2,1411,0.5955,0.5885,hostile
+3129:1411:596:562,3129,esES,Marinero Kul Tiras,6,784:2,1411,0.5962,0.5629,hostile
+3130:1411:396:236,3130,esES,Truenagarto,10,,1411,0.3964,0.2367,hostile
+3130:1411:401:240,3130,esES,Truenagarto,9,,1411,0.4013,0.2405,hostile
+3130:1411:403:287,3130,esES,Truenagarto,10,,1411,0.4039,0.2873,hostile
+3130:1411:404:291,3130,esES,Truenagarto,10,,1411,0.4042,0.291,hostile
+3131:1411:396:236,3131,esES,Lomorrayo,11,,1411,0.3964,0.2367,hostile
+3131:1411:408:243,3131,esES,Lomorrayo,11,,1411,0.4084,0.2436,hostile
+3131:1411:413:243,3131,esES,Lomorrayo,11,,1411,0.4132,0.2431,hostile
+3131:1411:418:237,3131,esES,Lomorrayo,10,,1411,0.418,0.2374,hostile
+3131:1411:418:243,3131,esES,Lomorrayo,11,,1411,0.4189,0.2433,hostile
+3131:1411:422:242,3131,esES,Lomorrayo,11,,1411,0.4223,0.242,hostile
+3131:1411:425:239,3131,esES,Lomorrayo,11,,1411,0.425,0.2395,hostile
+3131:1411:428:239,3131,esES,Lomorrayo,10,,1411,0.4282,0.2395,hostile
+3131:1411:431:241,3131,esES,Lomorrayo,10,,1411,0.4312,0.2413,hostile
+3192:1411:592:583,3192,esES,Teniente Benedict,8,784:3,1411,0.5923,0.5832,hostile
+3192:1411:594:581,3192,esES,Teniente Benedict,8,784:3,1411,0.5948,0.5817,hostile
 3197:1411:514:107,3197,esES,Fanática Filo Ardiente,10,,1411,0.5149,0.1073,hostile
 3197:1411:514:88,3197,esES,Fanática Filo Ardiente,10,,1411,0.514,0.0882,hostile
 3197:1411:519:108,3197,esES,Fanático Filo Ardiente,10,,1411,0.5193,0.1086,hostile
@@ -1288,6 +1357,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3198:1411:543:88,3198,esES,Aprendiz Filo Ardiente,11,,1411,0.5433,0.0888,hostile
 3198:1411:547:92,3198,esES,Aprendiz Filo Ardiente,10,,1411,0.5472,0.0921,hostile
 3204:1411:514:90,3204,esES,Gazz'uz,14,,1411,0.5142,0.0908,hostile
+5826:1411:470:496,5826,esES,Geoseñor motas,9,,1411,0.4701,0.4967,hostile
 6250:1436:281:361,6250,esES,Reptador,11,,1436,0.2813,0.3611,hostile
 6250:1436:286:341,6250,esES,Reptador,11,,1436,0.286,0.3412,hostile
 6250:1436:294:336,6250,esES,Reptador,11,,1436,0.2947,0.3363,
@@ -1346,6 +1416,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 260431:1420:93:626,260431,esES,Rondador sombravalle,11,,1420,0.0935,0.6263,hostile
 260432:1420:92:621,260432,esES,Místico sombravalle,11,,1420,0.0923,0.6218,hostile
 260432:1420:95:626,260432,esES,Místico sombravalle,11,,1420,0.0953,0.626,hostile
+266852:1411:405:293,266852,esES,Halikor,12,,1411,0.405,0.293,hostile
 267006:1420:674:642,267006,esES,Neófita oscura,11,,1420,0.6748,0.6421,hostile
 267006:1420:677:640,267006,esES,Neófito oscuro,12,96897:1,1420,0.677,0.6408,hostile
 267006:1420:682:625,267006,esES,Neófito oscuro,11,96897:1,1420,0.6826,0.6258,hostile
@@ -1362,6 +1433,31 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 275437:1420:692:656,275437,esES,Déspota oscuro,11,96897:2,1420,0.6923,0.6568,hostile
 275437:1420:698:651,275437,esES,Déspota oscuro,10,96897:2,1420,0.6986,0.6514,hostile
 275437:1420:698:661,275437,esES,Déspota oscuro,10,96897:2,1420,0.6988,0.6616,hostile
+275662:1411:585:277,275662,esES,Explorador Látigo de Ira,10,,1411,0.5851,0.277,hostile
+275662:1411:585:282,275662,esES,Explorador Látigo de Ira,10,,1411,0.585,0.2822,hostile
+275662:1411:586:269,275662,esES,Explorador Látigo de Ira,10,,1411,0.5865,0.2696,hostile
+275662:1411:587:264,275662,esES,Explorador Látigo de Ira,9,,1411,0.5871,0.2648,hostile
+275662:1411:588:252,275662,esES,Explorador Látigo de Ira,10,,1411,0.5882,0.2527,hostile
+275662:1411:589:234,275662,esES,Explorador Látigo de Ira,9,,1411,0.5896,0.2342,hostile
+275662:1411:589:259,275662,esES,Explorador Látigo de Ira,10,,1411,0.5896,0.2596,hostile
+275662:1411:589:300,275662,esES,Explorador Látigo de Ira,9,,1411,0.5897,0.3001,hostile
+275662:1411:590:246,275662,esES,Explorador Látigo de Ira,9,,1411,0.5901,0.2463,hostile
+275662:1411:591:248,275662,esES,Explorador Látigo de Ira,10,,1411,0.5913,0.2488,hostile
+275662:1411:592:232,275662,esES,Explorador Látigo de Ira,10,,1411,0.5925,0.2323,hostile
+275662:1411:593:226,275662,esES,Explorador Látigo de Ira,9,,1411,0.5931,0.2268,hostile
+275662:1411:594:235,275662,esES,Explorador Látigo de Ira,9,,1411,0.5946,0.2358,hostile
+275663:1411:584:285,275663,esES,Ayudante Látigo de Ira,11,,1411,0.5842,0.2852,hostile
+275663:1411:586:269,275663,esES,Ayudante Látigo de Ira,10,,1411,0.5865,0.2696,hostile
+275663:1411:587:253,275663,esES,Ayudante Látigo de Ira,10,,1411,0.5874,0.2536,hostile
+275663:1411:588:228,275663,esES,Ayudante Látigo de Ira,11,,1411,0.5882,0.228,hostile
+275663:1411:590:235,275663,esES,Ayudante Látigo de Ira,10,,1411,0.5906,0.2356,hostile
+275663:1411:590:247,275663,esES,Ayudante Látigo de Ira,10,,1411,0.5903,0.2478,hostile
+275663:1411:590:257,275663,esES,Ayudante Látigo de Ira,10,,1411,0.5905,0.2576,hostile
+275663:1411:591:226,275663,esES,Ayudante Látigo de Ira,11,,1411,0.5917,0.2267,hostile
+275663:1411:591:237,275663,esES,Ayudante Látigo de Ira,11,,1411,0.5918,0.2378,hostile
+275663:1411:593:227,275663,esES,Ayudante Látigo de Ira,10,,1411,0.5938,0.2278,hostile
+275663:1411:596:238,275663,esES,Ayudante Látigo de Ira,11,,1411,0.5961,0.2382,hostile
+275666:1411:598:177,275666,esES,Aggor el Joven,11,,1411,0.5986,0.1778,hostile
 276020:1420:840:444,276020,esES,Rasgallanto,13,,1420,0.8405,0.4444,hostile
 276194:1411:514:196,276194,esES,Cuidadora de huevos Viento Seco,12,,1411,0.5142,0.1968,hostile
 277730:1420:144:667,277730,esES,Lobo del bosque rabioso,9,,1420,0.144,0.6671,hostile

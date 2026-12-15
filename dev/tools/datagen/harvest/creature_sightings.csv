@@ -8,6 +8,7 @@ key,npc,locale,name,level,rank,reaction,uiMap,x,y,radius
 2425:1458:567:941,2425,esES,Varimathras,,worldboss,,1458,0.5674,0.9413,
 2784:1455:443:497,2784,esES,Rey Magni Barbabronce,,worldboss,,1455,0.4431,0.4972,
 4949:1454:334:384,4949,esES,Thrall,,worldboss,neutral,1454,0.3345,0.3847,
+5826:1411:469:491,5826,esES,Geoseñor motas,9,rare,hostile,1411,0.469,0.4913,
 10181:1458:572:921,10181,esES,Lady Sylvanas Brisaveloz,,worldboss,,1458,0.5723,0.921,
 10358:1420:768:597,10358,esES,Sombra de Felicent,12,rare,hostile,1420,0.7689,0.5974,
 12432:1421:539:516,12432,esES,Viejo mentovilo,14,rare,hostile,1421,0.5396,0.516,
