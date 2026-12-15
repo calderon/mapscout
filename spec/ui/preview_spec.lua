@@ -243,7 +243,7 @@ describe("UI/Preview.lua", function()
 		s.hits[1]:Run("OnEnter")
 		assert.are.equal("Cofre maltrecho", GameTooltip:GetText())
 		-- as its row's in the list, for that point: what it is, where, its coordinates
-		assert.are.same({ "Objeto", "Forjaz › Reinos del Este", "50.0, 50.0" }, GameTooltip.lines)
+		assert.are.same({ "Objeto", "Reinos del Este › Forjaz", "50.0, 50.0" }, GameTooltip.lines)
 		-- a vein's spots: the result's own name
 		ns.Preview.Show({ name = "Filón de cobre", mapID = 1455, x = 0.1, y = 0.1,
 			spots = { { mapID = 1455, points = { 0.1, 0.1 } } } })
@@ -462,7 +462,7 @@ describe("UI/Preview.lua", function()
 		local result = { item = { entry = { name = "Buzón del museo", mapID = 9001, x = 0.452, y = 0.678 } } }
 		ns.Preview.FillTooltip(tooltip, result, "Buzones", "120 m")
 		assert.are.equal("Buzón del museo", tooltip:GetText())
-		assert.are.same({ "Buzones", "Sala de los Expedicionarios, Forjaz › Reinos del Este", "45.2, 67.8",
+		assert.are.same({ "Buzones", "Reinos del Este › Forjaz › Sala de los Expedicionarios", "45.2, 67.8",
 			"120 m away" }, tooltip.lines)
 	end)
 

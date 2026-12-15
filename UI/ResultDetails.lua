@@ -535,28 +535,37 @@ function ResultDetails.Render(result)
 	end
 	if #card.zones > 0 then
 		put(L.DETAILS_WHERE, "QuestTitleFont", "GameFontNormalLarge", HEADER_INK, 4)
-		-- "Zone › Continent": each opens its map
+		-- "Continent › Zone", from the bigger to the smaller: each opens its map
 		for _, zone in ipairs(card.zones) do
-			local fs = put(zone.zone, "QuestFont", "GameFontHighlight", PLACE_INK, 4)
-			fs:SetWidth(math.min(TEXT_WIDTH, (fs:GetStringWidth() or 0) + 2))
-			clickable(fs, function()
-				ResultDetails.OpenMap(zone.zoneID)
-			end, L.DETAILS_MAP_HINT)
+			local parts = {}
 			if zone.continent then
-				local across = put(" › ", "QuestFont", "GameFontHighlight", NOTE_INK, 0)
-				across:SetWidth((across:GetStringWidth() or 10) + 2)
-				across:ClearAllPoints()
-				across:SetPoint("TOPLEFT", fs, "TOPRIGHT", 0, 0)
-				local continent = put(zone.continent, "QuestFont", "GameFontHighlight", PLACE_INK, 0)
-				continent:SetWidth(math.min(TEXT_WIDTH, (continent:GetStringWidth() or 0) + 2))
-				continent:ClearAllPoints()
-				continent:SetPoint("TOPLEFT", across, "TOPRIGHT", 0, 0)
-				y = y + (fs:GetStringHeight() or 12) * 2 -- the same line: put went down twice
-				if zone.continentID then
-					clickable(continent, function()
-						ResultDetails.OpenMap(zone.continentID)
+				parts[1] = { zone.continent, zone.continentID }
+			end
+			parts[#parts + 1] = { zone.zone, zone.zoneID }
+			local last
+			for i, part in ipairs(parts) do
+				if last then
+					local across = put(" › ", "QuestFont", "GameFontHighlight", NOTE_INK, 0)
+					across:SetWidth((across:GetStringWidth() or 10) + 2)
+					across:ClearAllPoints()
+					across:SetPoint("TOPLEFT", last, "TOPRIGHT", 0, 0)
+					y = y + (across:GetStringHeight() or 12) -- the same line: put went down
+					last = across
+				end
+				local fs = put(part[1], "QuestFont", "GameFontHighlight", PLACE_INK, i == 1 and 4 or 0)
+				fs:SetWidth(math.min(TEXT_WIDTH, (fs:GetStringWidth() or 0) + 2))
+				if last then
+					fs:ClearAllPoints()
+					fs:SetPoint("TOPLEFT", last, "TOPRIGHT", 0, 0)
+					y = y + (fs:GetStringHeight() or 12)
+				end
+				local mapID = part[2]
+				if mapID then
+					clickable(fs, function()
+						ResultDetails.OpenMap(mapID)
 					end, L.DETAILS_MAP_HINT)
 				end
+				last = fs
 			end
 		end
 		if card.zoneNote then
