@@ -15,8 +15,10 @@ describe("UI/ResultDetails.lua", function()
 			LoadAddonFile(file, ns)
 		end
 		ns.MapPlace = function(mapID)
-			local places = { [1429] = { name = "Bosque de Elwynn", zoneName = "Bosque de Elwynn", continentName = "Reinos del Este" },
-				[1420] = { name = "Claros de Tirisfal", zoneName = "Claros de Tirisfal", continentName = "Reinos del Este" } }
+			local places = { [1429] = { name = "Bosque de Elwynn", zoneName = "Bosque de Elwynn", zoneID = 1429,
+				continentName = "Reinos del Este", continentID = 1415 },
+				[1420] = { name = "Claros de Tirisfal", zoneName = "Claros de Tirisfal", zoneID = 1420,
+				continentName = "Reinos del Este", continentID = 1415 } }
 			return places[mapID]
 		end
 		ns.Kills = { Of = function(npc) return npc == 116 and { count = 9 } or nil end,
@@ -53,8 +55,11 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.equal("Nivel 9", card.what)
 		assert.are.equal("Killed: 9", card.kills)
 		assert.are.equal("Killed you: 1", card.killedYou) -- #458
-		assert.are.same({ "Bosque de Elwynn › Reinos del Este", "Claros de Tirisfal › Reinos del Este" }, card.zones)
-		assert.are.equal(ns.L.PREVIEW_AREAS, card.zoneNote)
+		assert.are.same({ -- each a map a click opens
+			{ zone = "Bosque de Elwynn", zoneID = 1429, continent = "Reinos del Este", continentID = 1415 },
+			{ zone = "Claros de Tirisfal", zoneID = 1420, continent = "Reinos del Este", continentID = 1415 },
+		}, card.zones)
+		assert.is_nil(card.zoneNote) -- its zones say it
 		assert.are.same({}, card.sections)
 		assert.is_nil(card.origin)
 	end)
@@ -65,7 +70,8 @@ describe("UI/ResultDetails.lua", function()
 		local card = ns.ResultDetails.Build(bank)
 		assert.are.equal("Servicio", card.what)
 		assert.is_nil(card.kills) -- only creatures
-		assert.are.same({ "Bosque de Elwynn › Reinos del Este" }, card.zones)
+		assert.are.same({ { zone = "Bosque de Elwynn", zoneID = 1429, continent = "Reinos del Este", continentID = 1415 } },
+			card.zones)
 		assert.are.equal(ns.L.PREVIEW_COORDS:format(50, 50), card.zoneNote)
 		assert.are.same({ "Abre de día", "Lo tienes" }, card.notes)
 	end)
@@ -94,6 +100,66 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.same({ "Las Milicias del Pueblo" }, card.sections[1].lines)
 		-- not for what isn't a creature
 		assert.are.same({}, ns.ResultDetails.Build(result({}, "services")).sections)
+	end)
+
+	it("lists what a creature drops: ours and a connector's once, quest items first, then by name (#560)", function()
+		local NAMES = { [2589] = "Paño de lino", [1] = "Gema", [3] = "Espada rara" }
+		StubGlobals({
+			C_Item = {
+				GetItemNameByID = function(id) return NAMES[id] end,
+				GetItemQualityByID = function(id) return ({ [2589] = 1, [1] = 2, [3] = 3, [884] = 1, [7] = 1 })[id] end,
+				GetItemIconByID = function() return 134400 end,
+				GetItemInfoInstant = function(id) return id, nil, nil, nil, nil, id == 884 and 12 or 7 end,
+				RequestLoadItemDataByID = function() end,
+			},
+			ITEM_QUALITY_COLORS = { [1] = { hex = "|cffffffff" }, [2] = { hex = "|cff1eff00" }, [3] = { hex = "|cff0070dd" } },
+		})
+		ns.Packs = { IsBuilt = function() return true end, Get = function() return { items = {
+			[2589] = { names = { esES = "Paño de lino" }, sources = { { "npc", 116 }, { "npc", 40 } } },
+			[884] = { names = { esES = "Pañuelo rojo" }, quests = { 12 }, sources = { { "npc", 116 } } },
+			[50] = { names = { esES = "Otra" }, sources = { { "npc", 40 } } }, -- another creature's
+		} } end }
+		ns.Lookups = { Ask = function(name, npc)
+			return name == "creatureDrops" and npc == 116 and { 2589, 1, 3, 7, 9 } or nil -- 2589 already ours; 7, 9: no name yet
+		end }
+		ns.Index = { Items = function(id) -- the search finds all but the sword; 7 and 8 by QuestieDB's name
+			local list = {}
+			for _, itemID in ipairs({ 2589, 884, 1, 7, 8, 50 }) do
+				local name = ({ [1] = "Gem", [7] = "Ring" })[itemID] or NAMES[itemID] or ("Item " .. itemID)
+				list[#list + 1] = { key = id .. ":" .. itemID, entry = { id = itemID, name = name } }
+			end
+			return list
+		end }
+		local learned = {}
+		ns.Items = { Learn = function(id, name) -- the gem: QuestieDB's English name, the game's Spanish one
+			learned[#learned + 1] = id .. "=" .. name
+			return true
+		end }
+		local card = ns.ResultDetails.Build(result())
+		local drops
+		for _, section in ipairs(card.sections) do
+			if section.title == ns.L.DETAILS_DROPS then
+				drops = section.lines
+			end
+		end
+		local texts = {}
+		for i, line in ipairs(drops) do
+			texts[i] = type(line) == "table" and line.text or line
+		end
+		assert.are.same({ "|T134400:14:14:0:0|t |cffffffffPañuelo rojo|r", "|T134400:14:14:0:0|t |cff0070ddEspada rara|r",
+			"|T134400:14:14:0:0|t |cff1eff00Gema|r", "|T134400:14:14:0:0|t |cffffffffPaño de lino|r",
+			"|T134400:14:14:0:0|t |cffffffffRing|r" }, texts) -- 7 by the search's name meanwhile; 9: nobody names it
+		assert.are.equal("Item 884", drops[1].search) -- a click searches for it, by the search's name
+		assert.are.equal("string", type(drops[2])) -- the sword: the search doesn't find it, no click
+		assert.are.equal("Gema", drops[3].search) -- the game's name, now the search's too
+		assert.are.same({ "1=Gema" }, learned) -- not the pack's own names
+		assert.is_true(ns.ResultDetails.waiting) -- drawn again when it comes
+		assert.is_true(ns.ResultDetails.asked[7]) -- asked once
+		assert.are.equal("Ring", drops[5].search)
+		ns.ResultDetails.missing[7], ns.ResultDetails.missing[9] = true, true -- the game hasn't them
+		ns.ResultDetails.waiting = nil -- as Render does
+		ns.ResultDetails.Build(result())
+		assert.is_nil(ns.ResultDetails.waiting) -- nothing left to wait for
 	end)
 
 	it("says where its data comes from", function()

@@ -127,6 +127,22 @@ describe("UI/Share.lua", function()
 		assert.truthy(ChatLog[#ChatLog]:find("shared: Banco de Forjaz", 1, true))
 	end)
 
+	it("a creature that roams areas sends its name and zones, no pin, and other addons aren't told", function()
+		group.guild = true
+		local got = 0
+		MapScoutAPI:RegisterCallback("Bridge", "RESULT_SHARED", function() got = got + 1 end)
+		ns.ResultDetails = { Zones = function()
+			return { { zone = "Durotar" }, { zone = "Los Baldíos" }, { zone = "Vallefresno" }, { zone = "Desolace" },
+				{ zone = "Feralas" } }
+		end }
+		local infernal = result({ name = "Infernal", areas = { { mapID = 1411, points = {} } } })
+		assert.are.equal("Infernal: Durotar, Los Baldíos, Vallefresno and 2 more", ns.Share.Text(infernal))
+		ns.Menu.For(infernal)[1].children[1].OnClick()
+		assert.are.equal("Infernal: Durotar, Los Baldíos, Vallefresno and 2 more", sent[1].text)
+		assert.is_nil(pin) -- no map pin set for it
+		assert.are.equal(0, got)
+	end)
+
 	it("tells other addons what was shared, where and to whom", function()
 		local got = {}
 		assert.is_true(MapScoutAPI:RegisterCallback("Bridge", "RESULT_SHARED", function(...)

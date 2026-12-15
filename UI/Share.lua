@@ -9,7 +9,9 @@
 -- place for a moment, its link read, and the pin left as it was (Bridge does
 -- the same). Where the game can't give one, the text goes without it. A
 -- result at many places (spots, areas) shares the one nearest to the player;
--- a source or point row, its own place.
+-- a source or point row, its own place. One found around areas (a creature
+-- that roams) has no point worth a pin: its name and zones go instead
+-- ("Infernal: Durotar, The Barrens and 14 more").
 -- Other addons are told (RESULT_SHARED, API/Callbacks.lua) with the result,
 -- the place sent, the channel and the target: so they can send their own
 -- data along (Bridge: the place as a stop for whoever has Bridge).
@@ -30,6 +32,33 @@ function Share.PlaceOf(result)
 		return ns.Waypoint.SpotFor(entry)
 	end
 	return { name = entry.name, mapID = entry.mapID, x = entry.x, y = entry.y }
+end
+
+Share.MAX_ZONES = 3 -- zones named in an areas' message, then "and N more"
+
+-- The message for a result found around areas: its name and zones, or nil
+-- when it isn't one
+function Share.AreasText(result)
+	local entry = result and result.item and result.item.entry
+	if not (entry and entry.areas and not entry.spots and ns.ResultDetails) then
+		return nil
+	end
+	local names = {}
+	for _, zone in ipairs(ns.ResultDetails.Zones(entry)) do
+		names[#names + 1] = zone.zone
+	end
+	if #names == 0 then
+		return nil
+	end
+	local shown = {}
+	for i = 1, math.min(#names, Share.MAX_ZONES) do
+		shown[i] = names[i]
+	end
+	local zones = table.concat(shown, ", ")
+	if #names > Share.MAX_ZONES then
+		zones = L.SHARE_MORE_ZONES:format(zones, #names - Share.MAX_ZONES)
+	end
+	return (entry.name or "?") .. ": " .. zones
 end
 
 -- The game's map pin link for a point, or nil. The player's own pin, if any,
@@ -68,22 +97,30 @@ end
 
 -- The message for a result, or nil when it has no place
 function Share.Text(result)
+	local areas = Share.AreasText(result)
+	if areas then
+		return areas
+	end
 	local place = Share.PlaceOf(result)
 	return place and Share.TextFor(place) or nil
 end
 
 -- Sends a result's place to a channel (target: who, for a whisper)
 function Share.Send(result, channel, target)
+	local areas = Share.AreasText(result)
 	local place = Share.PlaceOf(result)
-	if not (place and SendChatMessage) then
+	if not ((areas or place) and SendChatMessage) then
 		return false
 	end
-	local text = Share.TextFor(place)
+	local text = areas or Share.TextFor(place)
 	if not pcall(SendChatMessage, text, channel, nil, target) and channel == "INSTANCE_CHAT" then
 		channel = "BATTLEGROUND" -- older clients
 		pcall(SendChatMessage, text, channel)
 	end
-	ns.Print(L.SHARE_SENT:format(place.name or "?"))
+	ns.Print(L.SHARE_SENT:format(areas and (result.item.entry.name or "?") or place.name or "?"))
+	if areas then
+		return true -- no place sent: other addons (Bridge's stops) aren't told
+	end
 	if ns.Callbacks and ns.Callbacks.Has("RESULT_SHARED") then
 		ns.Callbacks.Fire("RESULT_SHARED", ns.PublicResult(result),
 			{ name = place.name, mapID = place.mapID, x = place.x, y = place.y }, channel, target)

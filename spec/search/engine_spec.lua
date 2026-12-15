@@ -74,6 +74,22 @@ describe("Search engine", function()
 			assert.are.same({ "Buzón" }, search("correo"))
 		end)
 
+		it("renames an entry in place: found by both names (#560)", function()
+			local p = provider("p", { entry(1, "Quick Strike Ring"), entry(2, "Anillo de plata") })
+			p:SetEntries({ entry(1, "Quick Strike Ring"), entry(2, "Anillo de plata") }, { frozen = true })
+			assert.are.same({ "Anillo de plata" }, search("anillo"))
+			local version = ns.Index.version
+			assert.is_true(ns.Index.Rename("p:1", "Anillo de golpe rápido"))
+			assert.is_true(ns.Index.version > version)
+			local both = search("anillo")
+			table.sort(both)
+			assert.are.same({ "Anillo de golpe rápido", "Anillo de plata" }, both)
+			assert.are.same({ "Anillo de golpe rápido" }, search("golpe rapido"))
+			assert.are.same({ "Anillo de golpe rápido" }, search("quick strike"))
+			assert.is_false(ns.Index.Rename("p:1", "Anillo de golpe rápido")) -- the same name
+			assert.is_false(ns.Index.Rename("p:9", "Nada")) -- not indexed
+		end)
+
 		it("uses the entry's weight to break close scores", function()
 			provider("p", { entry(1, "Posada A", { weight = 0 }), entry(2, "Posada B", { weight = 1 }) })
 			assert.are.same({ "Posada B", "Posada A" }, search("posada"))

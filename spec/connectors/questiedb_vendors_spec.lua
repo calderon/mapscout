@@ -182,6 +182,18 @@ describe("MapScout_QuestieDB/QuestieDBVendors.lua", function()
 		q.QuestieCreatures = nil
 	end)
 
+	it("tells what a creature drops, noted while the items are walked (#560)", function()
+		load(true)
+		q.QuestieVendors.drops = {}
+		local who = { locale = "esES", faction = "A" }
+		local cache = { npcs = {}, creatures = {}, objects = {}, containers = {}, lists = {} }
+		q.QuestieVendors.ItemFor(5000, who, cache)
+		assert.are.same({ 5000 }, ns.Lookups.Ask("creatureDrops", 40))
+		assert.are.same({ 5000 }, ns.Lookups.Ask("creatureDrops", 41))
+		assert.is_nil(ns.Lookups.Ask("creatureDrops", 99))
+		assert.are.equal("string", type(q.QuestieVendors.drops[40])) -- kept as a string, not a table
+	end)
+
 	it("does nothing without QuestieDB", function()
 		load(false)
 		assert.is_nil(q.QuestieVendors)

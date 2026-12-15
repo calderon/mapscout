@@ -352,6 +352,35 @@ local function packedOf(item)
 	return packed
 end
 
+-- The game's names of items, in the player's language, as it sends them
+-- this session (Items.Learn)
+Items.gameNames = {}
+
+-- An item's name in the player's language from the game, when its names
+-- lack that language (none, or the same as the English one), or nil
+function Items.GameName(itemID, names, locale)
+	if locale == "enUS" or locale == "enGB" or not names then
+		return nil
+	end
+	local own = names[locale]
+	if own and own ~= names.enUS then
+		return nil
+	end
+	local name = Items.gameNames[itemID] or clientItem("GetItemNameByID", itemID)
+	return type(name) == "string" and name ~= "" and name or nil
+end
+
+-- The game sent an item's name in the player's language (a creature's card
+-- asked for it): its result takes it, kept for the next builds (#560).
+-- true when the result was renamed.
+function Items.Learn(itemID, name)
+	if type(name) ~= "string" or name == "" or GetLocale() == "enUS" or GetLocale() == "enGB" then
+		return false
+	end
+	Items.gameNames[itemID] = name
+	return ns.Index ~= nil and ns.Index.Rename("items:" .. itemID, name)
+end
+
 -- One result for an item. item: the pack's (or nil); more: what another
 -- source knows of it (Items.SetExtra: { names, sources } with its vendors, or
 -- { names, zones } with the maps of sources it works out later, more.load:
@@ -372,6 +401,9 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known, mo
 		return nil
 	end
 	local sources, words, maps, seen = {}, {}, {}, {}
+	-- a source without the player's language (QuestieDB's English): the game's
+	-- name, when it has it; the English one is still a word below (#560)
+	name = Items.GameName(itemID, names, locale) or name
 	local looted = {} -- the areas of what it drops from in the pack: their zones are search words
 	local function onMap(mapID)
 		if mapID and not seen[mapID] then

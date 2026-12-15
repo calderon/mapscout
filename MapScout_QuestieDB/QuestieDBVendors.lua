@@ -156,8 +156,17 @@ function Vendors.ItemFor(itemID, who, cache)
 		end
 	end
 	local creatures = ns.QuestieCreatures
+	local droppers = DB.Item.npcDrops and DB.Item.npcDrops(itemID)
+	if type(droppers) == "table" then -- what each creature drops, the other way round (#560)
+		local drops = Vendors.drops
+		for _, npcID in ipairs(droppers) do
+			if type(npcID) == "number" then
+				drops[npcID] = drops[npcID] and (drops[npcID] .. "," .. itemID) or tostring(itemID)
+			end
+		end
+	end
 	if creatures and DB.Item.npcDrops then
-		eachOf(DB.Item.npcDrops(itemID), cache.creatures, function(id)
+		eachOf(droppers, cache.creatures, function(id)
 			return creatures.Zones(id, who)
 		end, add)
 	end
@@ -194,6 +203,26 @@ function Vendors.ItemFor(itemID, who, cache)
 	end
 	return { names = names, zones = zones }
 end
+
+-- What each creature drops, by QuestieDB (DB.Item.npcDrops the other way
+-- round, noted while the items are walked): { [npcID] = "itemID,itemID" },
+-- a string each rather than a table (thousands of creatures). Answered to
+-- MapScout's "creatureDrops" (a creature's card, #560).
+Vendors.drops = {}
+
+function Vendors.CreatureDrops(npcID)
+	local text = Vendors.drops[npcID]
+	if not text then
+		return nil
+	end
+	local list = {}
+	for id in text:gmatch("%d+") do
+		list[#list + 1] = tonumber(id)
+	end
+	return list
+end
+
+MapScoutAPI:SetLookup("questiedb", "creatureDrops", Vendors.CreatureDrops)
 
 -- The sources of the session: one table per creature, object, container and
 -- vendor, shared by every item (made when a search first needs them)
@@ -289,6 +318,7 @@ step = function(build)
 end
 
 function Vendors.Build()
+	Vendors.drops = {}
 	local who = Adapter.Player()
 	who.locale = GetLocale()
 	player = who

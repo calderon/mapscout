@@ -190,6 +190,7 @@ The first source to answer wins, in the order they were given; our data pack sti
 | `npcTitle` | `npcID` | Its title, `"Tailoring Supplies"` |
 | `npcLevels` | `npcID` | `{ lowest, highest }` |
 | `npcSpot` | `npcID` | `{ mapID, x, y }` (0–1): one place where it stands |
+| `creatureDrops` | `npcID` | `{ itemID, ... }`: the items it drops (a creature's card; new in 2.3) |
 
 Answer `nil` when you don't know. Keep the functions quick: they are called while a tooltip or card is shown.
 

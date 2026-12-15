@@ -70,25 +70,6 @@ function QuestWindow.Wheel(text, page, delta)
 	end
 end
 
--- The strip behind the buttons: a grey stone of its own, with a fine light
--- line on top, as the game's quest panel has under its buttons (none of
--- its pieces gives that grey alone: it comes from the map's frame)
-QuestWindow.BAND_COLOR = { 0.2, 0.19, 0.18 }
-QuestWindow.BAND_EDGE = { 0.45, 0.42, 0.37 }
-function QuestWindow.Band(band, height)
-	if not band then
-		return
-	end
-	if height <= 0 then
-		band:Hide()
-		band.Edge:Hide()
-		return
-	end
-	band:SetHeight(height)
-	band:Show()
-	band.Edge:Show()
-end
-
 QuestWindow.WATCH_EVENTS = { "QUEST_WATCH_LIST_CHANGED" } -- the quests tracked changed
 local panel, current, currentResult
 local clickable -- defined below
@@ -335,7 +316,6 @@ local function render(info)
 	-- game's panel)
 	local buttons = ns.CardActions and ns.CardActions.Layout(panel, QuestWindow.Target(info, currentResult)) or 0
 	local below = buttons > 0 and buttons - 4 or 0
-	QuestWindow.Band(panel.Band, below > 0 and below + 4 or 0)
 	local content = panel.Content
 	layout.y = -5
 	-- the header, as the other cards (UI/ResultDetails.lua): its icon, the
@@ -427,7 +407,7 @@ local function render(info)
 	-- the page: the text's box, then the rewards; as the game's quest
 	-- details, the text keeps most of the room and the rewards start under
 	-- it (#553); the wheel scrolls the text first, then the page. The page
-	-- stops over the buttons, which stand on the game's stone (QuestWindow.Band).
+	-- stops over the buttons, which stand on a grey strip (UI/CardActions.lua).
 	local page, scroll, pageContent = panel.Page, panel.Scroll, panel.PageContent
 	content:SetHeight(math.max(1, textHeight))
 	local banner = panel.Rewards
@@ -583,20 +563,6 @@ local function build()
 	panel.Origin = origin
 	panel.thinBar = thin -- the bar's place is set with the page's (render)
 
-	-- the grey strip behind the buttons (QuestWindow.Band)
-	local band = panel:CreateTexture(nil, "BORDER")
-	band:SetPoint("BOTTOMLEFT", 0, 0)
-	band:SetPoint("BOTTOMRIGHT", -1, 0)
-	band:SetColorTexture(QuestWindow.BAND_COLOR[1], QuestWindow.BAND_COLOR[2], QuestWindow.BAND_COLOR[3], 1)
-	band:Hide()
-	local edge = panel:CreateTexture(nil, "BORDER", nil, 1)
-	edge:SetPoint("BOTTOMLEFT", band, "TOPLEFT", 0, -1)
-	edge:SetPoint("BOTTOMRIGHT", band, "TOPRIGHT", 0, -1)
-	edge:SetHeight(1)
-	edge:SetColorTexture(QuestWindow.BAND_EDGE[1], QuestWindow.BAND_EDGE[2], QuestWindow.BAND_EDGE[3], 0.8)
-	edge:Hide()
-	band.Edge = edge
-	panel.Band = band
 
 	local banner = CreateFrame("Frame", nil, panel)
 	banner:SetPoint("BOTTOMLEFT", 0, 0)

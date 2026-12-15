@@ -30,6 +30,11 @@ CardActions.MAIN_TEXTURE = "Interface\\Minimap\\Tracking\\Target"
 -- Left out of a card that has the game's row (a quest of the log): its
 -- Share is the quest's; the place's stays in the menu
 CardActions.WITH_ROW_SKIP = { share = true }
+-- The grey strip behind a card's buttons, with a fine light line on top, as
+-- the game's quest panel has under its buttons (#553: none of its pieces
+-- gives that grey alone; it comes from the map's frame)
+CardActions.BAND_COLOR = { 0.2, 0.19, 0.18 }
+CardActions.BAND_EDGE = { 0.45, 0.42, 0.37 }
 CardActions.LEVEL = 10 -- the buttons over the card's own frames (a quest's page runs under them)
 CardActions.DIVIDER = "UI-Frame-BtnDivMiddle" -- between the game's row's buttons, as its quest panel
 CardActions.PER_ROW = 2
@@ -199,6 +204,32 @@ local function layoutIcons(card, result, icons, x)
 	end
 end
 
+-- The strip behind the buttons, as tall as they take (0: none)
+local function band(card, height)
+	local pool = CardActions.Buttons(card)
+	local strip = pool.band
+	if not strip and height > 0 then
+		strip = card:CreateTexture(nil, "BORDER")
+		strip:SetPoint("BOTTOMLEFT", 0, 0)
+		strip:SetPoint("BOTTOMRIGHT", -1, 0)
+		strip:SetColorTexture(CardActions.BAND_COLOR[1], CardActions.BAND_COLOR[2], CardActions.BAND_COLOR[3], 1)
+		local edge = card:CreateTexture(nil, "BORDER", nil, 1)
+		edge:SetPoint("BOTTOMLEFT", strip, "TOPLEFT", 0, -1)
+		edge:SetPoint("BOTTOMRIGHT", strip, "TOPRIGHT", 0, -1)
+		edge:SetHeight(1)
+		edge:SetColorTexture(CardActions.BAND_EDGE[1], CardActions.BAND_EDGE[2], CardActions.BAND_EDGE[3], 0.8)
+		strip.Edge = edge
+		pool.band = strip
+	end
+	if strip then
+		strip:SetShown(height > 0)
+		strip.Edge:SetShown(height > 0)
+		if height > 0 then
+			strip:SetHeight(height)
+		end
+	end
+end
+
 function CardActions.Layout(card, result)
 	local items, row, icons = {}, {}, {}
 	if result then
@@ -296,8 +327,7 @@ function CardActions.Layout(card, result)
 		pool[i]:Hide()
 	end
 	rows = rows + bottom
-	if rows == 0 then
-		return 0
-	end
-	return CardActions.FOOT + rows * CardActions.HEIGHT + (rows - 1) * gap + CardActions.HEAD
+	local height = rows == 0 and 0 or CardActions.FOOT + rows * CardActions.HEIGHT + (rows - 1) * gap + CardActions.HEAD
+	band(card, height)
+	return height
 end

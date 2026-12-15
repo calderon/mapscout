@@ -71,7 +71,7 @@ read_globals = {
 	-- the quest log's actions (UI/QuestActions.lua)
 	"QuestLogPushQuest",
 	-- spells and recipes (Providers/Spells.lua)
-	"C_Spell", "GetSpellInfo", "GetSpellSubtext", "GetItemInfo", "IsPlayerSpell", "IsSpellKnown",
+	"C_Spell", "GetSpellInfo", "GetSpellSubtext", "GetItemInfo", "IsPlayerSpell", "IsSpellKnown", "ITEM_QUALITY_COLORS",
 	-- trainer windows (Core/RecorderTraining.lua)
 	"GetTrainerServiceInfo", "GetTrainerServiceSkillReq", "GetTrainerServiceItemLink", "GetTrainerServiceLevelReq",
 	"GetTrainerServiceCost", "GetTrainerServiceTypeFilter", "SetTrainerServiceTypeFilter", "GetTrainerSelectionIndex",

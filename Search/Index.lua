@@ -286,6 +286,50 @@ function Index.Find(key)
 	return nil
 end
 
+-- A new name for an indexed entry, its old one kept as a keyword (both find
+-- it), without building its part again (#560: an item's name in the player's
+-- language, known only once the game sends it). Only for a provider's own
+-- entries (Providers/Items.lua: frozen, its tables). false when it isn't
+-- indexed or already has that name.
+function Index.Rename(key, name)
+	local item = Index.Find(key)
+	local entry = item and item.entry
+	if not entry or type(name) ~= "string" or name == "" or entry.name == name then
+		return false
+	end
+	local keywords = type(entry.keywords) == "table" and entry.keywords or {}
+	keywords[#keywords + 1] = entry.name
+	entry.keywords, entry.name = keywords, name
+	local made = makeItem(item.provider, entry)
+	item.name, item.words, item.nameCount, item.haystack = made.name, made.words, made.nameCount, made.haystack
+	local vocab = vocabs[item.provider]
+	if vocab then
+		local first, more, added = vocab.first, vocab.more, {}
+		for _, word in ipairs(item.words) do
+			local owner = first[word]
+			if not owner then
+				first[word] = item
+				added[#added + 1] = word
+			elseif owner ~= item then
+				local others = more[word] or {}
+				more[word] = others
+				local already = false
+				for _, other in ipairs(others) do
+					already = already or other == item
+				end
+				if not already then
+					others[#others + 1] = item
+				end
+			end
+		end
+		if #added > 0 then
+			vocab.text = vocab.text .. table.concat(added, " ") .. " "
+		end
+	end
+	Index.version = Index.version + 1
+	return true
+end
+
 -- Warming: builds the parts not built yet in small steps (sharing the frame
 -- budget with other background work), so neither opening the map nor the
 -- first letter typed pays for a whole part at once. A part whose entries
