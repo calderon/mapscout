@@ -254,13 +254,13 @@ function QuestInfo.FromLog(questID)
 	end
 	if GetQuestLogQuestText and log.SetSelectedQuest then
 		local old = call(log.GetSelectedQuest)
-		call(log.SetSelectedQuest, questID)
+		ns.SelectQuest(questID)
 		local text, objective = call(GetQuestLogQuestText, index)
 		info.money = positive(call(GetQuestLogRewardMoney, questID))
 		info.xp = positive(call(GetQuestLogRewardXP, questID))
 		info.rewards = logItems(call(GetNumQuestLogRewards, questID), GetQuestLogRewardInfo, questID)
 		info.choices = logItems(call(GetNumQuestLogChoices, questID), GetQuestLogChoiceInfo, questID)
-		call(log.SetSelectedQuest, old or 0)
+		ns.SelectQuest(old or 0)
 		info.text = text ~= "" and text or nil
 		info.objective = objective ~= "" and objective or nil
 	end

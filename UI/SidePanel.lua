@@ -615,7 +615,14 @@ ns.Map.Listen(function(what)
 			ns.RegisterEvent("GLOBAL_MOUSE_DOWN", "SidePanel", clicked)
 		end
 		SidePanel.Update(true)
-		C_Timer.After(0, SidePanel.Update) -- once the map has laid out its quest panel
+		C_Timer.After(0, function() -- once the map has laid out its quest panel
+			SidePanel.Update()
+			-- opened on a quest's details (Questie's tracker...): the game's
+			-- log in front, or our window for it (#550, UI/QuestOpen.lua)
+			if ns.QuestOpen then
+				ns.QuestOpen.MapShown()
+			end
+		end)
 	elseif what == "hidden" then
 		ns.UnregisterEvent("GLOBAL_MOUSE_DOWN", "SidePanel")
 		details = false

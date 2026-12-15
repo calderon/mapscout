@@ -46,6 +46,7 @@ local XP_ICON = 894556
 local MONEY_ICON = 133784
 local UNKNOWN_ICON = "Interface\\Icons\\INV_Misc_QuestionMark"
 
+QuestWindow.PAGE_RIGHT = 1 -- the page's gap to the card's right edge (its bar lies over it)
 QuestWindow.TEXT_SHARE = 0.66 -- of the page the text's box takes when there are rewards under it
 QuestWindow.WHEEL_STEP = 30 -- pixels per notch of the wheel
 
@@ -408,7 +409,10 @@ local function render(info)
 	local page, scroll, pageContent = panel.Page, panel.Scroll, panel.PageContent
 	page:ClearAllPoints()
 	page:SetPoint("TOPLEFT", 5, -43)
-	page:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -15, (below > 0 and below + 4 or 8) + (origin and 18 or 0))
+	-- to the card's right edge, so the rewards' banner reaches it; its bar
+	-- lies over the page's right side (the text's box leaves it room)
+	page:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -QuestWindow.PAGE_RIGHT,
+		(below > 0 and below + 4 or 8) + (origin and 18 or 0))
 	content:SetHeight(math.max(1, textHeight))
 	local banner = panel.Rewards
 	banner:SetParent(pageContent)
@@ -428,7 +432,7 @@ local function render(info)
 	-- the page's content as wide as the page, so the rewards' banner reaches its edge
 	local pageWidth = page:GetWidth() or 0
 	if pageWidth <= 0 then
-		pageWidth = (panel:GetWidth() or 0) - 5 - 15
+		pageWidth = (panel:GetWidth() or 0) - 5 - QuestWindow.PAGE_RIGHT
 	end
 	pageContent:SetWidth(math.max(TEXT_WIDTH + 10, pageWidth))
 	banner:ClearAllPoints()
@@ -539,7 +543,8 @@ local function build()
 	panel.Origin = origin
 	if page.ScrollBar then
 		page.ScrollBar:ClearAllPoints()
-		local x, y = thin and 6 or -4, thin and 0 or 16
+		-- where it was when the page ended 15 short of the edge: now inside it
+		local x, y = (thin and 6 or -4) - (15 - QuestWindow.PAGE_RIGHT), thin and 0 or 16
 		page.ScrollBar:SetPoint("TOPLEFT", page, "TOPRIGHT", x, -y)
 		page.ScrollBar:SetPoint("BOTTOMLEFT", page, "BOTTOMRIGHT", x, y)
 	end

@@ -65,6 +65,22 @@ function ns.Normalize(text)
 	return (text:match("^ ?(.-) ?$"))
 end
 
+-- Selects a quest of the log for MapScout's own reading (its text, sharing
+-- it, abandoning it): the game's selection changes, so ns.ownSelection
+-- says it is ours while it does, for whoever hooks it (UI/QuestOpen.lua,
+-- #550: a quest selected by another addon opens the map on its details).
+-- Returns what the game's call returns.
+function ns.SelectQuest(questID)
+	local log = C_QuestLog
+	if not (log and log.SetSelectedQuest) then
+		return nil
+	end
+	ns.ownSelection = true
+	local ok, result = pcall(log.SetSelectedQuest, questID)
+	ns.ownSelection = nil
+	return ok and result or nil
+end
+
 -- Deep copy of a table (other values are returned as they are). Used for the
 -- defaults of the saved data and for every table handed to other addons.
 function ns.CopyTable(value)

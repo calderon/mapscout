@@ -39,6 +39,7 @@ describe("UI/QuestActions.lua", function()
 		ns.L = setmetatable({ QUEST_ABANDON_CONFIRM = "¿Abandonar «%s»?" }, { __index = function(_, k) return k end })
 		ns.Menu = { Add = function(action) actions[action.id] = action end }
 		ns.QuestDetails = { InLog = function(id) return inLog[id] == true end }
+		ns.SelectQuest = function(id) return C_QuestLog.SetSelectedQuest(id) end
 		LoadAddonFile("UI/QuestActions.lua", ns)
 
 	end)

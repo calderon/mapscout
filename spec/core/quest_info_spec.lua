@@ -5,6 +5,7 @@ describe("Core/QuestInfo.lua", function()
 	before_each(function()
 		ResetWoW()
 		ns = LoadAddonFile("Core/Init.lua")
+		ns.SelectQuest = function(id) return C_QuestLog.SetSelectedQuest(id) end -- Core/Util.lua's, without the rest
 		LoadAddonFile("Core/QuestInfo.lua", ns)
 	end)
 

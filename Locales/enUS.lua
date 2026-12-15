@@ -311,6 +311,7 @@ local EN = {
 	OPTIONS_HISTORY_HELP = "Click the empty search box to see the last %d places you chose with this character. Enter goes there again; Tab puts what you typed back in the box.",
 	OPTIONS_MAP_TITLE = "Map",
 	OPTIONS_OPEN_ON_SEARCH = "Open the map on the search, over the quest log (untick it to open on the quest log)",
+	OPTIONS_QUEST_DETAILS = "Show a quest's details in MapScout when the map opens on a quest (from the objective tracker, for example)",
 	HISTORY_CLEAR = "Clear recent searches",
 	MENU_FAVORITE_ADD = "Add to favorites",
 	MENU_FAVORITE_REMOVE = "Remove from favorites",
