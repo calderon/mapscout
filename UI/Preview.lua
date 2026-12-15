@@ -924,9 +924,10 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 	local place = not ns.Preview.OnSeveralMaps(entry.spots or entry.areas or ns.PointsAsSpots(entry.points))
 		and ns.MapPlace(entry.mapID) or nil
 	if place then
-		local where = place.continentName and (place.zoneName .. " › " .. place.continentName) or place.zoneName
+		-- from the bigger to the smaller: "Kalimdor › Durotar › Orgrimmar"
+		local where = place.continentName and (place.continentName .. " › " .. place.zoneName) or place.zoneName
 		if place.name ~= place.zoneName then
-			where = place.name .. ", " .. where
+			where = where .. " › " .. place.name
 		end
 		tooltip:AddLine(where, 1, 0.82, 0)
 	end
