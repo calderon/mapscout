@@ -40,6 +40,10 @@ class TrainerSpells(unittest.TestCase):
             rows = trainerspells.read(folder)
         self.assertEqual(4, len(rows))
         self.assertEqual(("250", "2841"), (rows[(3175, 2659)]["cost"], rows[(3175, 2659)]["item"]))
+        with tempfile.TemporaryDirectory() as folder:
+            trainerspells.import_saved(folder, {1: {"npc": 1, "services": {7: {"level": 20, "rank": 0, "cost": 5}}}})
+            trainerspells.import_saved(folder, {1: {"npc": 1, "services": {7: {"level": 0, "rank": 0, "cost": 5}}}})
+            self.assertEqual("20", trainerspells.read(folder)[(1, 7)]["level"])  # a later 0: already met
 
 
 if __name__ == "__main__":

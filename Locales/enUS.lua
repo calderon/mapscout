@@ -243,6 +243,17 @@ local EN = {
 	RESULTS_MORE_SOURCES = "… and %d more",
 	DEBUG_ITEMS = "items",
 	DEBUG_ITEMS_RESULT = "%d items (data pack: %s)",
+	SPELLS_NAME = "Spells and recipes",
+	SPELLS_DESCRIPTION = "Where to learn a spell or a recipe: the trainers who teach it, and the vendors of a recipe",
+	SPELLS_recipe = "Recipes",
+	SPELLS_ability = "Spells",
+	SPELLS_SKILL = "skill %d",
+	SPELLS_LEVEL = "level %d",
+	SPELLS_KNOWN = "You know it",
+	SPELLS_SOURCE_trainer = "Trainer",
+	SPELLS_SOURCE_vendor = "Vendor",
+	DEBUG_SPELLS = "spells and recipes",
+	DEBUG_SPELLS_RESULT = "%d spells in the pack, %d results (data pack: %s)",
 	DEBUG_GATHERING = "gathering nodes",
 	DEBUG_GATHERING_RESULT = "%d results from other sources (data pack: %s)",
 
@@ -610,6 +621,9 @@ local WORDS = {
 	CREATURES_RARES = { "rare", "rares" },
 	CREATURES_WORLDBOSSES = { "boss", "worldboss", "bosses", "worldbosses" },
 	ITEMS = { "item", "loot", "drop", "items" },
+	SPELLS = { "spell", "spells", "learn" },
+	SPELLS_RECIPE = { "recipe", "recipes", "pattern", "patterns" },
+	SPELLS_ABILITY = { "ability", "abilities" },
 }
 
 ns.L_EN = EN

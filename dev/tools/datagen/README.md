@@ -276,6 +276,11 @@ game (`ns.PlaceOnMap`).
   tells from the title what they teach (as with the player's own records),
   names the places near them after them, and adds a place of its own for one
   with none near.
+- `Spells.lua`: each spell a trainer was seen teaching (`spells.py`, #542):
+  the item a recipe makes, its trainers with the level, skill rank and cost
+  they ask, and the vendors that sell an item teaching it (client tables
+  `ItemEffect` and `ItemXItemEffect`), with those NPCs' points, factions,
+  names and titles. No spell names: the client has them.
 - `SpiritHealers.lua`: one spirit healer per graveyard, per map (`graveyards.py`).
 - `MeetingStones.lua`: one point per meeting stone, per map, with the group finder activities it opens (`meetingstones.py`; clicks within 0.01 of each other are one stone, their average).
   Records on the same map within 0.02 of each other are one graveyard; its

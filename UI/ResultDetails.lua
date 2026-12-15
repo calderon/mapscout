@@ -134,8 +134,8 @@ function ResultDetails.Build(result, opts)
 	local entry, creature = result.item.entry, result.item.provider == "creatures"
 	local card = { title = entry.name, what = ns.SubtitlePrefix(entry) or ns.Subtitle(entry), sections = {}, notes = {} }
 	local sources = sourceLines(entry, opts and opts.allSources)
-	if result.item.provider == "items" then
-		card.icon = entry.icon -- no model for an item: its icon
+	if result.item.provider == "items" or result.item.provider == "spells" then
+		card.icon = entry.icon -- no model for an item or a spell: its icon
 	end
 	if creature and ns.Kills then
 		local mine = ns.Kills.Of(entry.id)
