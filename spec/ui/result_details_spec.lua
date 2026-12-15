@@ -108,7 +108,7 @@ describe("UI/ResultDetails.lua", function()
 			C_Item = {
 				GetItemNameByID = function(id) return NAMES[id] end,
 				GetItemQualityByID = function(id) return ({ [2589] = 1, [1] = 2, [3] = 3, [884] = 1, [7] = 1 })[id] end,
-				GetItemIconByID = function() return 134400 end,
+				GetItemIconByID = function(id) return id == 8 and 134400 or 133000 end, -- 8: unknown to the client
 				GetItemInfoInstant = function(id) return id, nil, nil, nil, nil, id == 884 and 12 or 7 end,
 				RequestLoadItemDataByID = function() end,
 			},
@@ -120,7 +120,7 @@ describe("UI/ResultDetails.lua", function()
 			[50] = { names = { esES = "Otra" }, sources = { { "npc", 40 } } }, -- another creature's
 		} } end }
 		ns.Lookups = { Ask = function(name, npc)
-			return name == "creatureDrops" and npc == 116 and { 2589, 1, 3, 7, 9 } or nil -- 2589 already ours; 7, 9: no name yet
+			return name == "creatureDrops" and npc == 116 and { 2589, 1, 3, 7, 9, 8 } or nil -- 2589 already ours; 7, 9, 8: no name yet
 		end }
 		ns.Index = { Items = function(id) -- the search finds all but the sword; 7 and 8 by QuestieDB's name
 			local list = {}
@@ -146,9 +146,9 @@ describe("UI/ResultDetails.lua", function()
 		for i, line in ipairs(drops) do
 			texts[i] = type(line) == "table" and line.text or line
 		end
-		assert.are.same({ "|T134400:14:14:0:0|t |cffffffffPañuelo rojo|r", "|T134400:14:14:0:0|t |cff0070ddEspada rara|r",
-			"|T134400:14:14:0:0|t |cff1eff00Gema|r", "|T134400:14:14:0:0|t |cffffffffPaño de lino|r",
-			"|T134400:14:14:0:0|t |cffffffffRing|r" }, texts) -- 7 by the search's name meanwhile; 9: nobody names it
+		assert.are.same({ "|T133000:14:14:0:0|t |cffffffffPañuelo rojo|r", "|T133000:14:14:0:0|t |cff0070ddEspada rara|r",
+			"|T133000:14:14:0:0|t |cff1eff00Gema|r", "|T133000:14:14:0:0|t |cffffffffPaño de lino|r",
+			"|T133000:14:14:0:0|t |cffffffffRing|r" }, texts) -- 7 by the search's name meanwhile; 9: nobody names it; 8: the game knows no such item
 		assert.are.equal("Item 884", drops[1].search) -- a click searches for it, by the search's name
 		assert.are.equal("string", type(drops[2])) -- the sword: the search doesn't find it, no click
 		assert.are.equal("Gema", drops[3].search) -- the game's name, now the search's too
@@ -158,8 +158,10 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.equal("Ring", drops[5].search)
 		ns.ResultDetails.missing[7], ns.ResultDetails.missing[9] = true, true -- the game hasn't them
 		ns.ResultDetails.waiting = nil -- as Render does
-		ns.ResultDetails.Build(result())
+		card = ns.ResultDetails.Build(result())
 		assert.is_nil(ns.ResultDetails.waiting) -- nothing left to wait for
+		local last = card.sections[#card.sections].lines
+		assert.are.equal(4, #last) -- the ring is gone: the game hasn't it, it can't drop here
 	end)
 
 	it("says where its data comes from", function()
