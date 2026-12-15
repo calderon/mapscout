@@ -30,10 +30,14 @@ CardActions.MAIN_TEXTURE = "Interface\\Minimap\\Tracking\\Target"
 -- Left out of a card that has the game's row (a quest of the log): its
 -- Share is the quest's; the place's stays in the menu
 CardActions.WITH_ROW_SKIP = { share = true }
+CardActions.LEVEL = 10 -- the buttons over the card's own frames (a quest's page runs under them)
+CardActions.DIVIDER = "UI-Frame-BtnDivMiddle" -- between the game's row's buttons, as its quest panel
 CardActions.PER_ROW = 2
 CardActions.HEIGHT = 22
 CardActions.GAP = 4
-CardActions.EDGE = 8 -- from the card's sides and bottom
+CardActions.EDGE = 8 -- from the card's sides
+CardActions.FOOT = 5 -- from the card's bottom to the lowest row
+CardActions.HEAD = 3 -- over the highest row (where the grey strip behind them ends)
 
 -- The actions a card shows for a result, in order (Menu.For, without "Show
 -- details"), and apart those of the game's own row (action.cardRow: its
@@ -102,6 +106,7 @@ local function button(card, i)
 	if not each then
 		each = CreateFrame("Button", nil, card, "UIPanelButtonTemplate")
 		each:SetHeight(CardActions.HEIGHT)
+		each:SetFrameLevel(card:GetFrameLevel() + CardActions.LEVEL) -- over the card's page (its rewards' foot)
 		each:SetScript("OnClick", function(self)
 			local item, result = self.item, self.result
 			if not item then
@@ -241,8 +246,34 @@ function CardActions.Layout(card, result)
 			end
 			each:SetWidth(width)
 			each:ClearAllPoints()
-			each:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", edge + (i - 1) * (width + gap), edge)
+			each:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", edge + (i - 1) * (width + gap), CardActions.FOOT)
 			each:Show()
+		end
+	end
+	-- the game's dividers between its row's buttons
+	local pool0 = CardActions.Buttons(card)
+	pool0.dividers = pool0.dividers or {}
+	for i = 1, math.max(#row - 1, #pool0.dividers) do
+		local divider = pool0.dividers[i]
+		if i < #row then
+			if not divider then
+				pool0.over = pool0.over or CreateFrame("Frame", nil, card)
+				pool0.over:SetAllPoints(card)
+				pool0.over:SetFrameLevel(card:GetFrameLevel() + CardActions.LEVEL + 1)
+				divider = pool0.over:CreateTexture(nil, "OVERLAY")
+				divider:SetSize(13, 25)
+				if C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(CardActions.DIVIDER) then
+					divider:SetAtlas(CardActions.DIVIDER)
+				end
+				pool0.dividers[i] = divider
+			end
+			local rowWidth = (full - (#row - 1) * gap) / #row
+			divider:ClearAllPoints()
+			divider:SetPoint("CENTER", card, "BOTTOMLEFT", edge + i * (rowWidth + gap) - gap / 2,
+				CardActions.FOOT + CardActions.HEIGHT / 2)
+			divider:Show()
+		elseif divider then
+			divider:Hide()
 		end
 	end
 	local rows = math.ceil(#items / per)
@@ -257,7 +288,7 @@ function CardActions.Layout(card, result)
 		each:SetWidth(width)
 		each:ClearAllPoints()
 		each:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", edge + column * (width + gap),
-			edge + (rows - 1 - line + bottom) * (CardActions.HEIGHT + gap))
+			CardActions.FOOT + (rows - 1 - line + bottom) * (CardActions.HEIGHT + gap))
 		each:Show()
 	end
 	local pool = CardActions.Buttons(card)
@@ -268,5 +299,5 @@ function CardActions.Layout(card, result)
 	if rows == 0 then
 		return 0
 	end
-	return edge + rows * CardActions.HEIGHT + (rows - 1) * gap + 4
+	return CardActions.FOOT + rows * CardActions.HEIGHT + (rows - 1) * gap + CardActions.HEAD
 end

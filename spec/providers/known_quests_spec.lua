@@ -1,0 +1,149 @@
+-- Providers/KnownQuests.lua: any other quest we know of, by its title (#519)
+describe("Providers/KnownQuests.lua", function()
+	local ns, frame, completed, logged, level, spots, who
+	local MAPS = dofile("spec/fixtures/maps.lua")
+
+	local PACK = {
+		quests = {
+			[6] = { level = 5, givers = { { "npc", 823 } },
+				texts = { esES = { title = "La recompensa por Garrick Piesuaves" }, enUS = { title = "Bounty on Garrick Padfoot" } } },
+			[7] = { level = 2, givers = { { "npc", 197 } }, texts = { esES = { title = "Kobolds excavadores" } } },
+			[8] = { level = 30, givers = { { "object", 55 } }, texts = { esES = { title = "Un pergamino rúnico" } } },
+			[9] = { level = 1, texts = {} }, -- no title in any language
+		},
+	}
+
+	before_each(function()
+		ResetWoW()
+		rawset(_G, "MapScoutDataForever", nil)
+		completed, logged, level, spots, who = {}, {}, 10, { [823] = { 1429, 0.4, 0.5 } }, {}
+		StubGlobals({
+			WOW_PROJECT_ID = 18,
+			GetLocale = function() return "esES" end,
+			UnitLevel = function() return level end,
+			C_QuestLog = { IsQuestFlaggedCompleted = function(id) return completed[id] == true end },
+			C_Map = {
+				GetMapInfo = function(id)
+					return MAPS[id] or { mapID = id, name = "?", mapType = 3, parentMapID = 1415 }
+				end,
+				GetMapChildrenInfo = function() return {} end,
+			},
+			C_XMLUtil = { GetTemplateInfo = function() return {} end },
+			C_AddOns = {
+				LoadAddOn = function()
+					rawset(_G, "MapScoutDataForever", { categories = { quests = function() return PACK end } })
+					return true
+				end,
+				IsAddOnLoadOnDemand = function() return true end,
+				GetAddOnMetadata = function() end,
+			},
+		})
+	end)
+
+	local function start()
+		local before = #FakeFrames
+		ns = LoadAddonFile("Core/Init.lua")
+		frame = FakeFrames[before + 1]
+		for _, file in ipairs({ "Locales/enUS.lua", "Locales/esES.lua", "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua",
+			"Core/Packs.lua", "API/MapScoutAPI.lua", "API/Registry.lua", "API/Lookups.lua", "Search/Query.lua",
+			"Search/Index.lua", "Search/Engine.lua", "Providers/KnownQuests.lua" }) do
+			LoadAddonFile(file, ns)
+		end
+		ns.QuestDetails = { InLog = function(id) return logged[id] == true end }
+		ns.Lookups.Set("questiedb", "npcSpot", function(id) return spots[id] end)
+		ns.Lookups.Set("questiedb", "questWho", function(id) return who[id] end)
+		frame:Fire("ADDON_LOADED", "MapScout")
+		frame:Fire("PLAYER_LOGIN")
+	end
+
+	after_each(function()
+		rawset(_G, "MapScoutDataForever", nil)
+	end)
+
+	local function settle()
+		while PendingTimers() > 0 do
+			RunTimers()
+		end
+	end
+
+	local function entry(id)
+		settle()
+		for _, e in ipairs(ns.Registry.Get("knownquests").entries) do
+			if e.id == id then
+				return e
+			end
+		end
+	end
+
+	it("finds each quest of the pack by its title in the player's language, and by its others", function()
+		start()
+		local bounty = entry(6)
+		assert.are.equal("La recompensa por Garrick Piesuaves", bounty.name)
+		assert.are.same({ "bounty on garrick padfoot" }, bounty.keywords)
+		assert.are.equal(6, bounty.questID)
+		assert.is_true(bounty.weight < 0.5) -- below the log's
+		assert.is_nil(entry(9)) -- no title
+		assert.is_false(ns.Packs.IsBuilt("quests")) -- let go once built
+	end)
+
+	it("stands where its giver does when a connector knows, else leads nowhere", function()
+		start()
+		assert.are.same({ 1429, 0.4, 0.5 }, { entry(6).mapID, entry(6).x, entry(6).y })
+		assert.is_nil(entry(7).mapID)
+		assert.is_nil(entry(8).mapID) -- an object
+	end)
+
+	it("says why it can't be taken: done, the level it needs, else its level", function()
+		completed[6] = true
+		who[8] = { requiredLevel = 25 }
+		start()
+		assert.are.equal("Hecha", ns.Subtitle(entry(6)))
+		assert.are.equal("Requiere nivel 25", ns.Subtitle(entry(8)))
+		assert.are.equal("Nivel 2", ns.Subtitle(entry(7)))
+		level = 30
+		assert.are.equal("Nivel 30", ns.Subtitle(entry(8)))
+	end)
+
+	it("leaves out a quest in the log or that another provider of quests finds", function()
+		logged[7] = true
+		start()
+		assert.is_nil(entry(7))
+		local elsewhere = ns.KnownQuests.Entries(PACK, "esES", { [6] = true })
+		local ids = {}
+		for i, e in ipairs(elsewhere) do
+			ids[i] = e.id
+		end
+		assert.are.same({ 8 }, ids)
+	end)
+
+	it("adds the quests the player saw that the pack lacks, where their giver was", function()
+		start()
+		ns.KnownQuests.SetOwn("learned", {
+			{ questID = 831, title = "Informa a Orgnil", level = 7, mapID = 1411, x = 0.523, y = 0.431, origin = "pending" },
+			{ questID = 6, title = "Otro título", origin = "pending" }, -- the pack has it: the pack's
+		})
+		local orgnil = entry(831)
+		assert.are.equal("Informa a Orgnil", orgnil.name)
+		assert.are.same({ 1411, 0.523, 0.431, "pending" }, { orgnil.mapID, orgnil.x, orgnil.y, orgnil.origin })
+		assert.are.equal("La recompensa por Garrick Piesuaves", entry(6).name)
+		completed[831] = true
+		assert.are.equal("Hecha", ns.Subtitle(entry(831)))
+		ns.KnownQuests.SetOwn("learned", nil)
+		assert.is_nil(entry(831))
+	end)
+
+	it("is found by @mision and by its own @ word", function()
+		start()
+		settle()
+		local found = {}
+		for i, r in ipairs((ns.Engine.Search(ns.Query.Parse("@mision garrick")))) do
+			found[i] = r.item.entry.id
+		end
+		assert.are.same({ 6 }, found)
+		found = {}
+		for i, r in ipairs((ns.Engine.Search(ns.Query.Parse("@conocida kobolds")))) do
+			found[i] = r.item.entry.id
+		end
+		assert.are.same({ 7 }, found)
+	end)
+end)

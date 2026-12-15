@@ -8,7 +8,8 @@
 -- spirit healers (graveyards); since #401, trainers (named after the NPC, as
 -- services), chests and books opened (a new place of an object the pack
 -- knows joins that object's result: Gathering.SetOpened) and dungeon
--- entrances (where the pack has no checked point: Dungeons.SetExtra).
+-- entrances (where the pack has no checked point: Dungeons.SetExtra);
+-- since #519, quests seen (KnownQuests.SetOwn: found by their title).
 -- Later: creatures and items.
 -- It listens to nothing of its own: the contribution mode tells when it is
 -- turned on or off and when its records change. Off, it shows nothing.
@@ -123,7 +124,7 @@ end
 
 -- The records split by where they stand (Learned.OriginOf): { pending =
 -- data, learned = data }, each with only its records of every kind
-Learned.KINDS = { "npcs", "objects", "graveyards", "opened", "entrances" }
+Learned.KINDS = { "npcs", "objects", "graveyards", "opened", "entrances", "quests" }
 function Learned.Split(data)
 	local parts = { pending = {}, learned = {} }
 	for _, kind in ipairs(Learned.KINDS) do
@@ -136,6 +137,30 @@ function Learned.Split(data)
 end
 
 -- The objects opened (chests, books): { { object, map, x, y, origin }, ... }
+-- The quests the player saw (their records: offered, accepted, handed in,
+-- read from the log), for any other known quest found by its title (#519):
+-- { { questID, title, locale, level, mapID, x, y, origin }, ... }, placed
+-- where their giver was talked to, when it was
+function Learned.Quests(data)
+	local list = {}
+	for questID, record in pairs(data.quests or {}) do
+		if record.title and record.title ~= "" then
+			local quest = { questID = tonumber(record.id) or questID, title = record.title, locale = record.locale,
+				level = record.level, origin = Learned.OriginOf(record) }
+			for _, who in pairs(record.givers or {}) do
+				local spot = who.seen and who.seen[1]
+				if spot and spot[1] and spot[2] and spot[3] then
+					quest.mapID, quest.x, quest.y = spot[1], spot[2], spot[3]
+					break
+				end
+			end
+			list[#list + 1] = quest
+		end
+	end
+	table.sort(list, function(a, b) return a.questID < b.questID end)
+	return list
+end
+
 function Learned.Opened(data)
 	local list = {}
 	for _, record in pairs(data.opened or {}) do
@@ -251,6 +276,9 @@ function Learned.Push(data)
 	end
 	if ns.Dungeons and ns.Dungeons.SetExtra then
 		ns.Dungeons.SetExtra(Learned.SOURCE, on and Learned.Entrances(data) or nil)
+	end
+	if ns.KnownQuests and ns.KnownQuests.SetOwn then -- a quest just seen is found by its title at once (#519)
+		ns.KnownQuests.SetOwn(Learned.SOURCE, on and Learned.Quests(data) or nil)
 	end
 end
 

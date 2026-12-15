@@ -1,0 +1,271 @@
+-- MapScout: any other quest we know of, found by its title (built-in
+-- provider, through MapScoutAPI, #519). The quests of the player's log
+-- (Providers/Quests.lua) and the available ones (a connector's) are found
+-- already; any other one never was: done, above the player's level, or
+-- missing a prerequisite. These are the quests of our data pack (category
+-- "quests", recorded in the game), each found by its title in every
+-- language the pack has, ranked below the log's and the available ones,
+-- one result each (a quest in the log or available is left out here).
+-- Its subtitle says why it can't be taken when we know (done; the level it
+-- needs, from a connector's answer), else its level. It stands where its
+-- giver does when a connector knows where that NPC is (API/Lookups.lua
+-- "npcSpot"); otherwise it is found but leads nowhere, as a log quest with
+-- no place. The player's own quest records add those the pack lacks yet
+-- (KnownQuests.SetOwn, from Adapters/Learned.lua), placed where their giver
+-- was talked to: a quest just handed in is found at once. "Show details" opens MapScout's quest window, as for any quest.
+-- Same checkbox as the other quests (group "quests"), and @quest/@mision
+-- find them. The pack is loaded while building and let go after: only the
+-- titles stay.
+
+local _, ns = ...
+local L = ns.L
+
+local KnownQuests = {}
+ns.KnownQuests = KnownQuests
+
+KnownQuests.WEIGHT = 0.2 -- below the log's (0.5) and the available ones
+KnownQuests.ICON = "Interface\\GossipFrame\\IncompleteQuestIcon"
+KnownQuests.THROTTLE = 1 -- seconds after the log or the available quests change
+KnownQuests.EVENTS = { "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }
+
+-- esES and esMX share their texts
+local SPANISH = { esES = true, esMX = true }
+
+-- A quest's title in the player's language (the other Spanish, English, or
+-- any), and its titles in the other languages
+function KnownQuests.Titles(texts, locale)
+	local title
+	local order = { locale }
+	if SPANISH[locale] then
+		order[#order + 1] = locale == "esES" and "esMX" or "esES"
+	end
+	order[#order + 1] = "enUS"
+	for _, each in ipairs(order) do
+		local t = texts and texts[each]
+		if t and t.title and t.title ~= "" then
+			title = t.title
+			break
+		end
+	end
+	local others = {}
+	for _, t in pairs(texts or {}) do
+		if t.title and t.title ~= "" then
+			title = title or t.title
+			if t.title ~= title then
+				others[#others + 1] = t.title:lower()
+			end
+		end
+	end
+	table.sort(others)
+	return title, others
+end
+
+local function inLog(questID)
+	return ns.QuestDetails and ns.QuestDetails.InLog(questID) or false
+end
+
+-- The quests another provider of the group already finds (the available
+-- ones): { [questID] = true }
+function KnownQuests.Elsewhere()
+	local found = {}
+	for _, record in ipairs(ns.Registry.List()) do
+		if record.id ~= "knownquests" and record.id ~= "quests" and record.spec.group == "quests" and record.enabled then
+			for _, item in ipairs(ns.Index.Items(record.id)) do
+				local questID = item.entry and item.entry.questID
+				if questID then
+					found[questID] = true
+				end
+			end
+		end
+	end
+	return found
+end
+
+local function done(questID)
+	return C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted and C_QuestLog.IsQuestFlaggedCompleted(questID) == true
+end
+
+-- Why it can't be taken, worked out when shown: done, the level it needs
+-- (a connector's answer), else its level
+function KnownQuests.Describe(entry)
+	if done(entry.questID) then
+		return L.KNOWNQUESTS_DONE
+	end
+	local who = ns.Lookups and ns.Lookups.Ask("questWho", entry.questID)
+	local need = who and who.requiredLevel
+	local level = UnitLevel and UnitLevel("player") or 1
+	if type(need) == "number" and need > level then
+		return L.KNOWNQUESTS_NEEDS:format(need)
+	end
+	return entry.level and L.KNOWNQUESTS_LEVEL:format(entry.level) or nil
+end
+
+-- One result for a quest of the pack, or nil (no title, or found elsewhere)
+function KnownQuests.Entry(questID, quest, locale, elsewhere)
+	if elsewhere[questID] or inLog(questID) then
+		return nil
+	end
+	local title, others = KnownQuests.Titles(quest.texts, locale)
+	if not title then
+		return nil
+	end
+	local entry = {
+		id = questID,
+		name = title,
+		questID = questID,
+		level = quest.level,
+		describe = KnownQuests.Describe,
+		keywords = others,
+		icon = KnownQuests.ICON,
+		weight = KnownQuests.WEIGHT,
+		origin = "mapscout",
+	}
+	-- where its giver stands, when a connector knows
+	for _, giver in ipairs(quest.givers or {}) do
+		local spot = giver[1] == "npc" and ns.Lookups and ns.Lookups.Ask("npcSpot", giver[2])
+		if spot and type(spot[1]) == "number" and type(spot[2]) == "number" and type(spot[3]) == "number" then
+			entry.mapID, entry.x, entry.y = spot[1], spot[2], spot[3]
+			break
+		end
+	end
+	return entry
+end
+
+-- One result for a quest the player saw (another source's: their own
+-- records, KnownQuests.SetOwn), or nil (found elsewhere)
+function KnownQuests.OwnEntry(quest, elsewhere)
+	if elsewhere[quest.questID] or inLog(quest.questID) then
+		return nil
+	end
+	return {
+		id = quest.questID,
+		name = quest.title,
+		questID = quest.questID,
+		level = quest.level,
+		describe = KnownQuests.Describe,
+		keywords = {},
+		icon = KnownQuests.ICON,
+		weight = KnownQuests.WEIGHT,
+		origin = quest.origin,
+		mapID = quest.mapID,
+		x = quest.x,
+		y = quest.y,
+	}
+end
+
+-- Every result (built in steps by the provider; whole here): the pack's,
+-- then the player's own quests the pack lacks (own: lists of
+-- KnownQuests.SetOwn)
+function KnownQuests.Entries(data, locale, elsewhere, own)
+	elsewhere = elsewhere or {}
+	local entries, seen = {}, {}
+	local ids = {}
+	for questID in pairs(data and data.quests or {}) do
+		ids[#ids + 1] = questID
+	end
+	table.sort(ids)
+	for _, questID in ipairs(ids) do
+		seen[questID] = true
+		entries[#entries + 1] = KnownQuests.Entry(questID, data.quests[questID], locale, elsewhere)
+		ns.StepPause()
+	end
+	for _, list in ipairs(own or {}) do
+		for _, quest in ipairs(list) do
+			if not seen[quest.questID] then
+				seen[quest.questID] = true
+				entries[#entries + 1] = KnownQuests.OwnEntry(quest, elsewhere)
+			end
+		end
+		ns.StepPause()
+	end
+	return entries
+end
+
+local provider
+local job, timer
+local own = {} -- source -> the quests the player saw (KnownQuests.SetOwn)
+
+local function build()
+	if timer then
+		timer:Cancel()
+		timer = nil
+	end
+	if not (provider and provider:IsEnabled()) then
+		return
+	end
+	ns.StopSteps(job)
+	job = ns.RunInSteps(function()
+		local data = ns.Packs.Get("quests")
+		local lists = {}
+		for _, list in pairs(own) do
+			lists[#lists + 1] = list
+		end
+		local entries = KnownQuests.Entries(data, GetLocale(), KnownQuests.Elsewhere(), lists)
+		ns.Packs.Release("quests") -- only the titles stay (the quest window loads it again)
+		if provider:IsEnabled() then
+			provider:SetEntries(entries, { frozen = true })
+		end
+	end)
+end
+KnownQuests.Build = build
+
+-- The log or the available quests changed: build again after a pause
+local function changed()
+	if provider and provider:IsEnabled() and not timer then
+		timer = C_Timer.NewTimer(KnownQuests.THROTTLE, build)
+	end
+end
+
+-- The available quests were rebuilt (another provider of the group): ours
+-- leave theirs out, so build again
+ns.Registry.Listen(function(what, id)
+	if what ~= "entries" or id == "knownquests" or id == "quests" then
+		return
+	end
+	local record = ns.Registry.Get(id)
+	if record and record.spec.group == "quests" then
+		changed()
+	end
+end)
+
+-- The quests a source of the player's own saw ({ { questID, title, locale,
+-- level, mapID, x, y, origin }, ... }, nil to drop them): those the pack
+-- lacks are found too, at once (Adapters/Learned.lua)
+function KnownQuests.SetOwn(source, list)
+	own[source] = list
+	changed()
+end
+
+local aliases = ns.Words("KNOWNQUESTS")
+for _, word in ipairs(ns.Words("QUESTS")) do
+	aliases[#aliases + 1] = word -- found with @mision / @quest too
+end
+aliases[#aliases + 1] = "quest"
+
+ns.Registry.Trust("knownquests") -- our own: only the quick checks in the game
+provider = MapScoutAPI:RegisterProvider("knownquests", {
+	name = L.KNOWNQUESTS_NAME,
+	description = L.KNOWNQUESTS_DESCRIPTION,
+	icon = KnownQuests.ICON,
+	group = "quests",
+	groupName = L.GROUP_QUESTS,
+	filter = table.remove(aliases, 1), -- the main @ word (English, singular)
+	filterAliases = aliases,
+	OnEnable = function()
+		build()
+		for _, event in ipairs(KnownQuests.EVENTS) do
+			ns.RegisterEvent(event, "KnownQuests", changed)
+		end
+	end,
+	OnDisable = function()
+		for _, event in ipairs(KnownQuests.EVENTS) do
+			ns.UnregisterEvent(event, "KnownQuests")
+		end
+		ns.StopSteps(job)
+		job = nil
+		if timer then
+			timer:Cancel()
+			timer = nil
+		end
+	end,
+})

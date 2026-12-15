@@ -43,6 +43,33 @@ local function fromOther(questID)
 	return { title = found.title, level = found.level, lines = found.lines, origin = source }
 end
 
+-- The player's own record of a quest (the contribution mode's, else the
+-- harvest's: what they saw in the game, #519), or nil
+local function ownRecord(questID)
+	local db = ns.db
+	for _, store in ipairs({ db and db.contribution, db and db.harvest }) do
+		local record = store and store.quests and store.quests[questID]
+		if type(record) == "table" then
+			return record
+		end
+	end
+	return nil
+end
+QuestInfo.OwnRecord = ownRecord
+
+local SPANISH = { esES = true, esMX = true }
+local function sameLanguage(a, b)
+	return a == b or (SPANISH[a] and SPANISH[b]) or false
+end
+
+local function copyItems(list)
+	local out = {}
+	for i, item in ipairs(type(list) == "table" and list or {}) do
+		out[i] = { id = item.id, count = item.count or 1 }
+	end
+	return out
+end
+
 local function copyPairs(list)
 	local out = {}
 	for i, pair in ipairs(list or {}) do
@@ -73,6 +100,24 @@ function QuestInfo.Get(questID, name, locale, pack, otherInfo)
 	end
 	local info = { questID = questID, objectives = {}, rewards = {}, choices = {}, origins = {} }
 	local texts = QuestInfo.TextsFor(entry, locale)
+	-- what the player saw themselves, when the pack lacks it (#519): its
+	-- texts only in their language
+	local own = not entry and ownRecord(questID)
+	if own then
+		info.origins[#info.origins + 1] = own.sent and "learned" or "pending"
+		info.level, info.money, info.xp = own.level, own.money, own.xp
+		info.rewards, info.choices = copyItems(own.rewards), copyItems(own.choices)
+		local same = not own.locale or sameLanguage(own.locale, locale)
+		for i, objective in ipairs(type(own.objectives) == "table" and own.objectives or {}) do
+			info.objectives[i] = { text = same and objective.text ~= "" and objective.text or nil, amount = objective.amount }
+		end
+		if same then
+			texts = { title = own.title, text = own.text, objective = own.objective, progress = own.progress,
+				completion = own.completion }
+		else
+			info.title = own.title
+		end
+	end
 	if entry then
 		info.origins[#info.origins + 1] = "mapscout"
 		info.level, info.money, info.xp = entry.level, entry.money, entry.xp
@@ -147,12 +192,33 @@ local function fromOtherList(list)
 	return out
 end
 
-function QuestInfo.Who(questID, locale, packData, other)
+-- The givers or enders of the player's own record ({ [key] = { kind, id,
+-- name, seen } }), by name
+local function fromOwn(list)
+	local out = {}
+	for _, one in pairs(type(list) == "table" and list or {}) do
+		if type(one) == "table" and type(one.name) == "string" and one.name ~= "" and KINDS[one.kind] then
+			out[#out + 1] = { name = one.name, kind = one.kind, id = one.id }
+		end
+	end
+	table.sort(out, function(a, b) return a.name < b.name end)
+	return out
+end
+
+function QuestInfo.Who(questID, locale, packData, other, own)
 	local who = { givers = {}, enders = {} }
 	local entry = packData and packData.quests and packData.quests[questID]
 	if entry then
 		who.givers = fromPack(packData, entry.givers, locale)
 		who.enders = fromPack(packData, entry.enders, locale)
+	end
+	if type(own) == "table" then -- what the player saw, where the pack says nothing (#519)
+		if #who.givers == 0 then
+			who.givers = fromOwn(own.givers)
+		end
+		if #who.enders == 0 then
+			who.enders = fromOwn(own.enders)
+		end
 	end
 	if type(other) == "table" then
 		if #who.givers == 0 then
@@ -171,7 +237,7 @@ end
 local function addWho(info, locale)
 	local data = ns.Packs and ns.Packs.Get("quests")
 	local other = ns.Lookups and ns.Lookups.Ask("questWho", info.questID)
-	local who = QuestInfo.Who(info.questID, locale or GetLocale(), data, other)
+	local who = QuestInfo.Who(info.questID, locale or GetLocale(), data, other, ownRecord(info.questID))
 	info.givers, info.enders, info.requiredLevel = who.givers, who.enders, who.requiredLevel
 	return info
 end

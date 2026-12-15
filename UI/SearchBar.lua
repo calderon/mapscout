@@ -322,6 +322,14 @@ function SearchBar.Create()
 			ns.MenuKeys.Close() -- typing: back to searching
 		end
 		if userInput then
+			-- typing: a card in the side panel (a quest's, a result's) steps
+			-- aside so its results show (text MapScout puts in keeps it)
+			if ns.QuestWindow and ns.QuestWindow.IsShown() then
+				ns.QuestWindow.Close()
+			end
+			if ns.ResultDetails and ns.ResultDetails.IsShown() then
+				ns.ResultDetails.Close()
+			end
 			schedule()
 			suggest()
 		end

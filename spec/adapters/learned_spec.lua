@@ -18,6 +18,11 @@ describe("Adapters/Learned.lua", function()
 		},
 		graveyards = { ["death:1429:400:500"] = { map = 1429, x = 0.4, y = 0.5, how = "death" } },
 		opened = { ["19019:1436:265:727"] = { object = 19019, map = 1436, x = 0.2653, y = 0.7276 } },
+		quests = {
+			[831] = { id = 831, title = "Informa a Orgnil", locale = "esES", level = 7,
+				givers = { ["npc:3142"] = { kind = "npc", id = 3142, name = "Orgnil", seen = { { 1411, 0.523, 0.431 } } } } },
+			[832] = { id = 832, title = "Oscuras tormentas", level = 9 }, -- read from the log: no giver
+		},
 		entrances = {
 			["48:1440:140:140"] = { instance = 48, map = 1440, x = 0.14, y = 0.14, name = "Cavernas de Brazanegra" },
 		},
@@ -89,6 +94,7 @@ describe("Adapters/Learned.lua", function()
 		}
 		ns.Gathering = { SetOpened = sink("opened") }
 		ns.Dungeons = { SetExtra = sink("entrances") }
+		ns.KnownQuests = { SetOwn = sink("quests") }
 		LoadAddonFile("Adapters/Learned.lua", ns)
 	end)
 
@@ -129,6 +135,18 @@ describe("Adapters/Learned.lua", function()
 		assert.is_nil(given.trainers.entries)
 		assert.is_nil(given.opened.entries)
 		assert.is_nil(given.entrances.entries)
+	end)
+
+	it("hands the quests the player saw to the known quests, placed at their giver (#519)", function()
+		listen(true)
+		assert.are.same({
+			{ questID = 831, title = "Informa a Orgnil", locale = "esES", level = 7, mapID = 1411, x = 0.523, y = 0.431,
+				origin = "pending" },
+			{ questID = 832, title = "Oscuras tormentas", level = 9, origin = "pending" },
+		}, given.quests.entries)
+		on = false
+		listen(false)
+		assert.is_nil(given.quests.entries)
 	end)
 
 	it("tells what is sent from what isn't, and builds again when something is sent (#412)", function()

@@ -309,5 +309,3 @@ ns.RegisterDebug("ask", function()
 		Ask.Show()
 	end
 end, "show the question to help improve the data, as the first time")
-
-
