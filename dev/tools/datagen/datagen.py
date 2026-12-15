@@ -201,15 +201,23 @@ def main(argv=None):
     print("Creatures.lua: %d creatures" % count)
 
     found_opened = opened.points(HARVEST)
-    object_kinds = opened.manual(os.path.join(MANUAL, "objects.csv"))
+    object_loot = opened.contents(HARVEST)
+    object_kinds = opened.classify(found_opened, object_loot,
+                                   opened.item_info(tables.rows("Item"), tables.rows("ItemSparse")),
+                                   opened.manual(os.path.join(MANUAL, "objects.csv")))
     object_names = opened.names(HARVEST)
-    gathering = opened.pack(found_opened, object_kinds, object_names, opened.contents(HARVEST),
-                            opened.quests_started(HARVEST))
+    gathering = opened.pack(found_opened, object_kinds, object_names, object_loot, opened.quests_started(HARVEST))
     pool_count = pools.add_to_pack(gathering, pools.spots(HARVEST, maps))
     count = opened.write_pack(os.path.join(OUT, "Gathering.lua"), args.build, date, gathering)
     print("Gathering.lua: %d chests, books, veins, herbs and pools (%d fishing pools)" % (count, pool_count))
-    for obj, looted, name in opened.pending(found_opened, object_kinds, object_names):
-        print("objects: %d (%s) looted at %d places is not in manual/objects.csv" % (obj, name or "no name", looted))
+    left = opened.undecided(found_opened, object_kinds, object_names)
+    if left:
+        print("objects: %d of %d looted not classified by their loot (left out; manual/objects.csv decides): %s" % (
+            len(left), len(found_opened), ", ".join("%d %s" % (obj, name or "?") for obj, _, name in left)))
+    nameless = opened.unnamed(object_kinds, object_names)
+    if nameless:
+        print("objects: %d classified with no name recorded (left out until one is): %s" % (
+            len(nameless), ", ".join(str(obj) for obj in nameless)))
 
     found_areas, unknown = drops.areas(HARVEST, maps)
     for ui_map in unknown:

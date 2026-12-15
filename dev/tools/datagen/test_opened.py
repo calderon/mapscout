@@ -57,7 +57,46 @@ class Opened(unittest.TestCase):
         self.assertEqual({106319: {"esES": "Cofre maltrecho", "enUS": "Battered Chest"},
                           409562: {"esES": "Libro de hechizos", "enUS": "Spell Book"}}, data["names"])
         self.assertEqual({1436: {"treasure": {106319: [4840, 6084]}, "book": {409562: [4500, 7000]}}}, data["maps"])
-        self.assertEqual([(2724, 1, "")], opened.pending(found, kinds, names))
+        self.assertEqual([(2724, 1, "")], opened.undecided(found, kinds, names))
+        # a manual name in the recorded language corrects it (the tooltip of something else next to it)
+        kinds[106319] = ("chest", "Cofre viejo", "esES")
+        self.assertEqual({"esES": "Cofre viejo"}, opened.pack(found, kinds, names)["names"][106319])
+
+    def test_what_an_object_is_by_its_loot(self):
+        info = {
+            1: (12, 0, 4),  # a quest item
+            2: (12, 0, 1),  # a quest item bound on pickup
+            3: (5, 0, 1),  # a bound book
+            4: (7, 9, 0),  # an herb
+            5: (7, 7, 0),  # ore
+            6: (3, 0, 0),  # a gem
+            7: (0, 5, 0),  # food
+            8: (0, 1, 0),  # a potion
+            9: (7, 5, 0),  # cloth
+        }
+        self.assertEqual("skip", opened.kind_of({1: {}, 2: {}}, info))
+        self.assertEqual("book", opened.kind_of({3: {}}, info))
+        self.assertEqual("herb", opened.kind_of({4: {}}, info))
+        self.assertEqual("ore", opened.kind_of({5: {}, 6: {}}, info))
+        self.assertEqual("chest", opened.kind_of({5: {}, 7: {}, 8: {}, 9: {}}, info))
+        self.assertIsNone(opened.kind_of({7: {}}, info))  # one ordinary item: a food crate? undecided
+        self.assertIsNone(opened.kind_of({7: {}, 8: {}}, info))  # two: too few for a chest
+        self.assertIsNone(opened.kind_of({1: {}, 7: {}, 8: {}, 9: {}}, info))  # quest and not: undecided
+        self.assertIsNone(opened.kind_of({}, info))  # nothing recorded
+        self.assertIsNone(opened.kind_of({99: {}}, info))  # an item the client doesn't know
+
+    def test_manual_rows_win_over_the_loot(self):
+        found = {10: {}, 11: {}, 12: {}, 13: {}}
+        loot = {10: {1: {}}, 11: {3: {}}, 12: {7: {}}}
+        info = {1: (12, 0, 4), 3: (5, 0, 1), 7: (0, 5, 0)}
+        kinds = opened.classify(found, loot, info, {11: ("skip", "Not a book", "enUS"), 12: ("chest", "Crate", "enUS")})
+        self.assertEqual({10: ("skip", "", "enUS"), 11: ("skip", "Not a book", "enUS"),
+                          12: ("chest", "Crate", "enUS")}, kinds)
+        self.assertEqual([(13, 0, "")], opened.undecided(found, kinds, {}))
+        self.assertEqual([], opened.unnamed(kinds, {}))
+        self.assertEqual([14], opened.unnamed({14: ("book", "", "enUS")}, {}))
+        self.assertEqual({1: (12, 0, 4)}, opened.item_info([{"ID": "1", "ClassID": "12", "SubclassID": "0"}],
+                                                           [{"ID": "1", "Bonding": "4"}]))
 
     def test_veins_herbs_and_pools_go_to_their_own_kinds(self):
         self.save(chest(1618, 0.661, 0.506, name="Flor de paz", ui_map=1420),

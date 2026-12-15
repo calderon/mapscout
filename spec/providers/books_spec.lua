@@ -136,6 +136,9 @@ describe("Providers/Books.lua", function()
 			end
 		end
 		assert.are.same({ [1426] = { "mapscout", "pending" }, [1455] = { "pending", "learned" } }, origins)
+		-- a spot the pack already has, once a pack takes the player's record in: not twice (#545)
+		ns.Gathering.SetOpened("learned", { { object = 106319, map = 1426, x = 0.1002, y = 0.0999 } })
+		assert.are.same({ "1426:1" }, chests())
 	end)
 
 	it("makes a book found once a single point, with no list of places", function()

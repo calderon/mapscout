@@ -156,6 +156,8 @@ function Gathering.KindsOf(data)
 	return kinds
 end
 
+Gathering.SAME_SPOT = 30 -- 0-10000 map units (the generator's NEAR): spots this close are one
+
 -- The pack's rows with the spots of opened objects added (#401): a copy of
 -- data.maps where something is added ({ [mapID] = { [kind] = { [objectID] =
 -- { x1, y1, ... } } } }, 0-10000), the pack's own tables elsewhere. opened:
@@ -201,8 +203,20 @@ function Gathering.WithOpened(data, opened, wanted, origins)
 			if origins then
 				origins[row] = ns.JoinOrigins(origins[row], record.origin or "learned")
 			end
-			row[#row + 1] = math.floor(record.x * 10000 + 0.5)
-			row[#row + 1] = math.floor(record.y * 10000 + 0.5)
+			-- a spot the row already has (the pack's, once a pack takes the
+			-- player's record in) is not added again (#545)
+			local x, y = math.floor(record.x * 10000 + 0.5), math.floor(record.y * 10000 + 0.5)
+			local same = false
+			for i = 1, #row - 1, 2 do
+				if math.abs(row[i] - x) <= Gathering.SAME_SPOT and math.abs(row[i + 1] - y) <= Gathering.SAME_SPOT then
+					same = true
+					break
+				end
+			end
+			if not same then
+				row[#row + 1] = x
+				row[#row + 1] = y
+			end
 		end
 	end
 	return copy
