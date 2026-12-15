@@ -1,6 +1,7 @@
--- Adapters/QuestieDBCreatures.lua: where creatures are found, from QuestieDB's NPCs
-describe("Adapters/QuestieDBCreatures.lua", function()
+-- MapScout_QuestieDB/QuestieDBCreatures.lua: where creatures are found, from QuestieDB's NPCs
+describe("MapScout_QuestieDB/QuestieDBCreatures.lua", function()
 	local ns
+	local q -- the connector's own namespace
 	local MAPS = dofile("spec/fixtures/maps.lua")
 	local NPCS = {
 		[40] = { name = "Minero kóbold", raw = "Kobold Miner", spawns = { [1] = { { 10, 10 }, { 12, 10 } } } },
@@ -72,10 +73,12 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		local frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Locales/enUS.lua", "Locales/esES.lua", "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua",
 			"Core/Packs.lua", "Core/Recorder.lua", "Core/RecorderQuests.lua", "Core/RecorderKills.lua",
-			"API/MapScoutAPI.lua", "API/Registry.lua", "API/Lookups.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
-			"Providers/Creatures.lua", "Adapters/QuestieDB.lua", "Adapters/QuestieDBCreatures.lua" }) do
+			"API/MapScoutAPI.lua", "API/Registry.lua", "API/Lookups.lua", "API/Callbacks.lua", "API/Utilities.lua",
+			"API/Helpers.lua", "API/Extras.lua", "API/Settings.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
+			"Providers/Creatures.lua" }) do
 			LoadAddonFile(file, ns)
 		end
+		q = LoadConnector("MapScout_QuestieDB", { "QuestieDB.lua", "QuestieDBCreatures.lua" })
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
 		for _ = 1, 30 do
@@ -94,7 +97,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 
 	it("tells a real name from QuestieDB's placeholders", function()
 		load(true)
-		local real = ns.QuestieAdapter.RealName
+		local real = q.QuestieAdapter.RealName
 		assert.is_true(real("Lobo joven"))
 		assert.is_false(real("Unknown"))
 		assert.is_false(real("Unknown Entity")) -- #477
@@ -108,7 +111,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 
 	it("does nothing without QuestieDB", function()
 		load(false)
-		assert.is_nil(ns.QuestieCreatures)
+		assert.is_nil(q.QuestieCreatures)
 		assert.is_nil(byID()[299])
 	end)
 
@@ -150,7 +153,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		before_each(function() load(true) end)
 
 		it("makes an outline of 3+ spawns close in a chain, and points of the rest", function()
-			local Q = ns.QuestieCreatures
+			local Q = q.QuestieCreatures
 			-- a 1000 x 1000 yards map: 0.03 is 30 yards
 			local spawns = { { 0.10, 0.10 }, { 0.13, 0.10 }, { 0.16, 0.10 }, { 0.80, 0.80 }, { 0.50, 0.50 }, { 0.52, 0.50 },
 				{ 0.522, 0.50 } } -- 2 yards from the one before: the same spawn
@@ -170,15 +173,15 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 				local angle = 2 * math.pi * k / 32
 				corners[#corners + 1] = { 0.5 + math.cos(angle) * 0.05, 0.5 + math.sin(angle) * 0.05 }
 			end
-			assert.equal(64, #ns.QuestieCreatures.Simplify(corners, 1000, 1000))
-			ns.QuestieCreatures.MIN_EDGE_YARDS = 15
-			local flat = ns.QuestieCreatures.Simplify(corners, 1000, 1000)
+			assert.equal(64, #q.QuestieCreatures.Simplify(corners, 1000, 1000))
+			q.QuestieCreatures.MIN_EDGE_YARDS = 15
+			local flat = q.QuestieCreatures.Simplify(corners, 1000, 1000)
 			assert.equal(32, #flat) -- every other corner
 		end)
 
 		it("keeps every spawn as a dot on a map of unknown size", function()
 			local areas = {}
-			ns.QuestieCreatures.Shapes(1426, { { 0.1, 0.1 }, { 0.1, 0.1 }, { 0.1, 0.1 } }, nil, nil, areas)
+			q.QuestieCreatures.Shapes(1426, { { 0.1, 0.1 }, { 0.1, 0.1 }, { 0.1, 0.1 } }, nil, nil, areas)
 			assert.equal(3, #areas)
 		end)
 
@@ -197,7 +200,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		end
 
 		it("groups through a grid as comparing every pair does", function()
-			local Q = ns.QuestieCreatures
+			local Q = q.QuestieCreatures
 			for seed = 1, 5 do
 				local pts = cloud(seed, 300, 0.12)
 				local expected = Q.Groups(pts, function(a, b)
@@ -209,7 +212,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		end)
 
 		it("outlines from the corners of the points' hull as from circles around every point", function()
-			local Q = ns.QuestieCreatures
+			local Q = q.QuestieCreatures
 			for seed = 1, 5 do
 				local pts = cloud(seed, 200, 0.04)
 				local around = {}
@@ -225,7 +228,7 @@ describe("Adapters/QuestieDBCreatures.lua", function()
 		end)
 
 		it("finds the convex hull of points", function()
-			local hull = ns.QuestieCreatures.Hull({ { 0, 0 }, { 1, 0 }, { 0.5, 0.5 }, { 1, 1 }, { 0, 1 } })
+			local hull = q.QuestieCreatures.Hull({ { 0, 0 }, { 1, 0 }, { 0.5, 0.5 }, { 1, 1 }, { 0, 1 } })
 			assert.equal(4, #hull)
 		end)
 	end)

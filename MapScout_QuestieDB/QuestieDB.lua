@@ -268,7 +268,7 @@ end
 function QuestieAdapter.Shown()
 	local show = {}
 	for _, id in ipairs(QuestieAdapter.SETTINGS) do
-		show[id] = ns.Registry.GetSetting("questiedb", id) == true
+		show[id] = MapScoutAPI:GetSetting("questiedb", id) == true
 	end
 	return show
 end
@@ -647,9 +647,7 @@ step = function(build)
 	}
 	if provider and provider:IsEnabled() then
 		provider:SetEntries(ns.WithOrigin(build.entries, "questiedb"), { frozen = true })
-		if ns.Books then
-			ns.Books.SetExtra("questiedb", build.books)
-		end
+		MapScoutAPI:SetExtra("books", "questiedb", build.books)
 	end
 end
 
@@ -663,8 +661,7 @@ function QuestieAdapter.Build()
 		ids = DB.Quest.GetAllIds() or {}, index = 1, entries = {}, unplaced = 0,
 		-- with Books on, book quests are books there, not available quests
 		books = (function()
-			local record = ns.Registry.Get("books")
-			return record and record.enabled and {} or nil
+			return ns.IsOn("books") and {} or nil
 		end)(),
 		who = QuestieAdapter.Player(), inLog = questsInLog(), start = debugprofilestop(),
 	}
@@ -707,7 +704,6 @@ for _, word in ipairs(ns.Words("QUESTS")) do
 end
 aliases[#aliases + 1] = "quest"
 
-ns.Registry.Trust("questiedb") -- our own: only the quick checks in the game
 provider = MapScoutAPI:RegisterProvider("questiedb", {
 	name = L.AVAILABLE_NAME,
 	description = L.AVAILABLE_DESCRIPTION,
@@ -725,9 +721,7 @@ provider = MapScoutAPI:RegisterProvider("questiedb", {
 	end,
 	OnDisable = function()
 		building = nil
-		if ns.Books then
-			ns.Books.SetExtra("questiedb", nil) -- its books go with it
-		end
+		MapScoutAPI:SetExtra("books", "questiedb", nil) -- its books go with it
 		for _, event in ipairs(EVENTS) do
 			ns.UnregisterEvent(event, "QuestieAdapter")
 		end
@@ -743,11 +737,11 @@ for _, id in ipairs(QuestieAdapter.SETTINGS) do
 	local key = "AVAILABLE_SHOW_" .. id:upper()
 	settings[#settings + 1] = { id = id, name = L[key], tooltip = L[key .. "_TIP"], default = false }
 end
-ns.Registry.AddSettings("questiedb", settings)
+MapScoutAPI:AddSettings("questiedb", settings)
 
 -- A setting changed in the options (or all restored), or Books turned on or
 -- off (book quests go there or come back here): build again
-ns.Registry.Listen(function(what, id)
+ns.ListenProviders(function(what, id)
 	if ((what == "setting" and id == "questiedb") or (what == "toggled" and id == "books")) and provider:IsEnabled() then
 		QuestieAdapter.Build()
 	end

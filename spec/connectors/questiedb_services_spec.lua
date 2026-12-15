@@ -1,6 +1,7 @@
--- Adapters/QuestieDBServices.lua: services from QuestieDB's NPC flags
-describe("Adapters/QuestieDBServices.lua", function()
+-- MapScout_QuestieDB/QuestieDBServices.lua: services from QuestieDB's NPC flags
+describe("MapScout_QuestieDB/QuestieDBServices.lua", function()
 	local ns
+	local q -- the connector's own namespace
 	local MAPS = dofile("spec/fixtures/maps.lua")
 	local FLAGS = { VENDOR = 4, FLIGHT_MASTER = 8, TRAINER = 16, INNKEEPER = 128, BANKER = 256, PETITIONER = 512,
 		TABARD_DESIGNER = 1024, BATTLEMASTER = 2048, AUCTIONEER = 4096, STABLEMASTER = 8192, REPAIR = 16384 }
@@ -83,15 +84,15 @@ describe("Adapters/QuestieDBServices.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		local frame = FakeFrames[before + 1]
 		local files = { "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "API/MapScoutAPI.lua",
-			"API/Registry.lua", "API/Lookups.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua" }
+			"API/Registry.lua", "API/Lookups.lua", "API/Callbacks.lua", "API/Utilities.lua",
+			"API/Helpers.lua", "API/Extras.lua", "API/Settings.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua" }
 		files[#files + 1] = "Providers/Services.lua"
 		files[#files + 1] = "Providers/Trainers.lua"
-		for _, file in ipairs({ "Adapters/QuestieDB.lua", "Adapters/QuestieDBServices.lua", "UI/Map.lua" }) do
-			files[#files + 1] = file
-		end
+		files[#files + 1] = "UI/Map.lua"
 		for _, file in ipairs(files) do
 			LoadAddonFile(file, ns)
 		end
+		q = LoadConnector("MapScout_QuestieDB", { "QuestieDB.lua", "QuestieDBServices.lua" })
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
 		for _ = 1, 20 do
@@ -139,7 +140,7 @@ describe("Adapters/QuestieDBServices.lua", function()
 
 	it("does nothing without QuestieDB", function()
 		load(false)
-		assert.is_nil(ns.QuestieServices)
+		assert.is_nil(q.QuestieServices)
 		assert.are.same({}, byName())
 		assert.is_false(ns.Registry.Get("services").categoryIDs.vendor or false)
 	end)
@@ -194,7 +195,7 @@ describe("Adapters/QuestieDBServices.lua", function()
 
 	it("puts each trainer in the Trainers category its title names", function()
 		load(true)
-		local T = ns.QuestieServices.TrainerCategory
+		local T = q.QuestieServices.TrainerCategory
 		assert.are.equal("profession", byName().Bixi.category)
 		assert.are.equal("profession", T("Instructora de herrería"))
 		assert.are.equal("profession", T("Alchemy Trainer"))
@@ -214,7 +215,7 @@ describe("Adapters/QuestieDBServices.lua", function()
 		assert.are.same({ "Bixi", "Herrero Rudo", "Hulfdan", "Olthran", "Tabernero Brebefuego", "Vendedora" },
 			(function() local n = {} for k in pairs(list) do n[#n + 1] = k end table.sort(n) return n end)())
 		assert.are.same({ 1455, 0.3, 0.6 }, { list.Olthran.mapID, list.Olthran.x, list.Olthran.y })
-		assert.are.equal(6, ns.QuestieServices.stats.services)
+		assert.are.equal(6, q.QuestieServices.stats.services)
 	end)
 
 	it("puts each NPC in its first service, named by its subname or the service", function()
@@ -236,8 +237,8 @@ describe("Adapters/QuestieDBServices.lua", function()
 		assert.are.same({ "Hulfdan" }, search("@intendente"))
 		assert.are.same({ "Hulfdan" }, search("@quartermaster"))
 		assert.are.equal("vendor", list.Vendedora.category)
-		assert.is_true(ns.QuestieServices.IsQuartermaster("Quartermaster of the Argent Dawn"))
-		assert.is_false(ns.QuestieServices.IsQuartermaster("Banquero"))
+		assert.is_true(q.QuestieServices.IsQuartermaster("Quartermaster of the Argent Dawn"))
+		assert.is_false(q.QuestieServices.IsQuartermaster("Banquero"))
 	end)
 
 	it("is found with the service @ words, and by typing any of its services", function()

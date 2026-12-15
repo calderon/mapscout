@@ -4,7 +4,7 @@
 -- (nothing copied) they tell @item where to buy an item before our own vendor
 -- data (#261) covers the world; our data stays needed for players without
 -- QuestieDB and for what QuestieDB doesn't give (price, limited stock, tokens).
--- Needs Adapters/QuestieDB.lua (loaded first): without QuestieDB it does nothing.
+-- Needs QuestieDB.lua (loaded first): without QuestieDB it does nothing.
 --
 -- Not a provider of its own: its vendors go into MapScout's Items
 -- (Providers/Items.lua, Items.SetExtra), so @item's option turns both sources
@@ -60,7 +60,7 @@ function Vendors.Npc(npcID, who)
 	end
 	-- what it sells, as its title says ("Tailoring Supplies"), when it has one
 	local title = DB.Npc.subName and DB.Npc.subName(npcID)
-	return fromQuestie(ns.Items.VendorSource(npcID, name, mapID, x, y,
+	return fromQuestie(MapScoutAPI:ItemVendorSource(npcID, name, mapID, x, y,
 		type(title) == "string" and title ~= "" and title or nil))
 end
 
@@ -86,7 +86,7 @@ function Vendors.DropNpc(npcID, who)
 	if not (creature and creature.shaped and #creature.shaped > 0) then
 		return false
 	end
-	return fromQuestie(ns.Items.DropSource("npc", npcID, ns.LocalName(creature.names, who.locale), creature.shaped,
+	return fromQuestie(MapScoutAPI:ItemDropSource("npc", npcID, ns.LocalName(creature.names, who.locale), creature.shaped,
 		creature.levels))
 end
 
@@ -102,7 +102,7 @@ function Vendors.DropObject(objectID)
 	if #places == 0 then
 		return false
 	end
-	return fromQuestie(ns.Items.DropSource("object", objectID, name, places))
+	return fromQuestie(MapScoutAPI:ItemDropSource("object", objectID, name, places))
 end
 
 -- A container opened from the bags: its source, or false
@@ -111,7 +111,7 @@ function Vendors.DropItem(containerID)
 	if not name or name == "" then
 		return false
 	end
-	return fromQuestie(ns.Items.DropSource("item", containerID, name))
+	return fromQuestie(MapScoutAPI:ItemDropSource("item", containerID, name))
 end
 
 -- Each ID of a list through make, once per ID (cache: { [id] = value or false })
@@ -237,8 +237,7 @@ function Vendors.Held()
 end
 
 local function isOn()
-	local record = ns.Registry.Get("items")
-	return record ~= nil and record.enabled == true
+	return ns.IsOn("items") == true
 end
 
 local step
@@ -284,8 +283,8 @@ step = function(build)
 		end
 	end
 	Vendors.stats = { items = #build.ids, sold = build.count, vendors = vendors, ms = debugprofilestop() - build.start }
-	if ns.Items and isOn() then
-		ns.Items.SetExtra("questiedb", build.items, Vendors.SourcesOf)
+	if isOn() then
+		MapScoutAPI:SetExtra("items", "questiedb", build.items, Vendors.SourcesOf)
 	end
 end
 
@@ -305,7 +304,7 @@ function Vendors.Build()
 	end)
 end
 
-ns.Registry.Listen(function(what, id)
+ns.ListenProviders(function(what, id)
 	if what ~= "toggled" or id ~= "items" then
 		return
 	end
@@ -314,11 +313,8 @@ ns.Registry.Listen(function(what, id)
 	else
 		building, player = nil, nil
 		sources = { npc = {}, object = {}, item = {}, vendor = {} }
-		if ns.Items then
-			ns.Items.SetExtra("questiedb", nil)
-		end
-		local creatures = ns.Registry.Get("creatures")
-		if ns.QuestieCreatures and not (creatures and creatures.enabled) then
+		MapScoutAPI:SetExtra("items", "questiedb", nil)
+		if ns.QuestieCreatures and not ns.IsOn("creatures") then
 			ns.QuestieCreatures.Forget()
 		end
 	end

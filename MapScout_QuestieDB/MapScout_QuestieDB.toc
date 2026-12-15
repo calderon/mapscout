@@ -1,0 +1,22 @@
+## Interface: 16001
+## Title: MapScout QuestieDB
+## Notes: Adds QuestieDB's quests, NPCs, creatures and vendors to MapScout's search. Loads only with QuestieDB.
+## Notes-esES: Añade las misiones, PNJ, criaturas y vendedores de QuestieDB al buscador de MapScout. Solo se carga con QuestieDB.
+## Notes-esMX: Añade las misiones, PNJ, criaturas y vendedores de QuestieDB al buscador de MapScout. Solo se carga con QuestieDB.
+## Author: Daniel Calderón
+# x-release-please-start-version
+## Version: 2.0.0
+# x-release-please-end
+## Category: Map
+## IconTexture: Interface\AddOns\MapScout\Media\icon
+## Dependencies: MapScout, QuestieDB
+
+Locales/enUS.lua
+Locales/esES.lua
+Init.lua
+QuestieDB.lua
+QuestieDBServices.lua
+QuestieDBVendors.lua
+QuestieDBCreatures.lua
+QuestieDBSpiritHealers.lua
+QuestieDBMeetingStones.lua

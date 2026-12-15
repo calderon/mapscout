@@ -6,15 +6,14 @@
 -- Where our pack has a graveyard, QuestieDB's spirit healer there is left out:
 -- each graveyard harvested moves to our data by itself.
 -- One NPC can stand at many graveyards: one result per spawn.
--- Needs Adapters/QuestieDB.lua (loaded first): without QuestieDB it does
+-- Needs QuestieDB.lua (loaded first): without QuestieDB it does
 -- nothing. Built in small steps while Spirit healers is on.
 
 local _, ns = ...
 local L = ns.L
 
 local Adapter = ns.QuestieAdapter
-local Own = ns.SpiritHealers
-if not (Own and Adapter and Adapter.db and Adapter.db.Npc and Adapter.db.Npc.GetAllIds) then
+if not (Adapter and Adapter.db and Adapter.db.Npc and Adapter.db.Npc.GetAllIds) then
 	return -- no QuestieDB, or one we can't read
 end
 local DB = Adapter.db
@@ -53,7 +52,7 @@ function Healers.EntriesFor(npcID, who, into)
 			if x and y and x >= 0 and y >= 0 then
 				x, y = x / 100, y / 100
 				if not (who.covered and who.covered(mapID, x, y)) then
-					local entry = Own.Entry(("q:%d:%d:%d"):format(npcID, areaID, i), mapID, x, y, who.keywords)
+					local entry = MapScoutAPI:ExtraEntry("spirithealers", ("q:%d:%d:%d"):format(npcID, areaID, i), mapID, x, y, who.keywords)
 					entry.npcID = npcID
 					into[#into + 1] = entry
 				end
@@ -67,8 +66,7 @@ local building
 Healers.stats = {}
 
 local function isOn()
-	local record = ns.Registry.Get("spirithealers")
-	return record ~= nil and record.enabled == true
+	return ns.IsOn("spirithealers") == true
 end
 
 local step
@@ -104,17 +102,16 @@ step = function(build)
 	building = nil
 	Healers.stats = { npcs = #build.ids, healers = #build.entries, ms = debugprofilestop() - build.start }
 	if isOn() then
-		Own.SetExtra("questiedb", build.entries)
+		MapScoutAPI:SetExtra("spirithealers", "questiedb", build.entries)
 	end
 end
 
 function Healers.Build()
 	local who = Adapter.Player()
 	who.keywords = ns.Words("SPIRIT_HEALER") -- read once, not per spawn
-	local data = ns.Packs.Get("spirithealers")
-	if data then
+	if ns.Packs.Get("spirithealers") then
 		who.covered = function(mapID, x, y)
-			return Own.Covers(data, mapID, x, y)
+			return MapScoutAPI:Covers("spirithealers", mapID, x, y)
 		end
 	end
 	local build = { ids = DB.Npc.GetAllIds() or {}, index = 1, entries = {}, who = who, start = debugprofilestop() }
@@ -126,7 +123,7 @@ end
 
 -- Spirit healers turned on or off: build, or let go of what was built
 local pending = false
-ns.Registry.Listen(function(what, id)
+ns.ListenProviders(function(what, id)
 	if what == "toggled" and id == "spirithealers" and not pending then
 		pending = true
 		C_Timer.After(0, function()
@@ -135,7 +132,7 @@ ns.Registry.Listen(function(what, id)
 				Healers.Build()
 			else
 				building = nil
-				Own.SetExtra("questiedb", nil)
+				MapScoutAPI:SetExtra("spirithealers", "questiedb", nil)
 			end
 		end)
 	end

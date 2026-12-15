@@ -2,7 +2,7 @@
 -- QuestieDB's NPCs carry the game's NPC flags; read at runtime (nothing
 -- copied) they give the services of the world before MapScout has its own data
 -- packs, which stay needed for players without QuestieDB.
--- Needs Adapters/QuestieDB.lua (loaded first): without QuestieDB it does nothing.
+-- Needs QuestieDB.lua (loaded first): without QuestieDB it does nothing.
 --
 -- Not a provider of its own: where a service comes from is MapScout's
 -- business, not the player's. Its services go into MapScout's Services
@@ -81,11 +81,11 @@ end
 -- What a trainer teaches, by its title: Providers/Trainers.lua's (shared
 -- with the player's own records, #401)
 function Services.TrainerCategory(title, ownClass)
-	return ns.Trainers.CategoryOf(title, ownClass)
+	return MapScoutAPI:TrainerCategory(title, ownClass)
 end
 
 function Services.TrainerWhat(title)
-	return ns.Trainers.WhatOf(title)
+	return MapScoutAPI:TrainerKind(title)
 end
 
 local function has(flags, mask)
@@ -145,7 +145,7 @@ function Services.EntryFor(npcID, who)
 	local entry = {
 		id = npcID,
 		name = DB.Npc.name(npcID) or ("#" .. npcID),
-		subtitle = (subName and subName ~= "") and subName or L["SERVICE_" .. main.id],
+		subtitle = (subName and subName ~= "") and subName or MapScoutAPI:ServiceName(main.id),
 		category = main.id,
 		keywords = keywords,
 		icon = main.icon,
@@ -159,14 +159,9 @@ function Services.EntryFor(npcID, who)
 	if main.id == "trainer" then
 		entry.trainer = true -- goes to Trainers, in the category its title names
 		entry.category = Services.TrainerCategory(subName, who.class)
-		local trainers = ns.Trainers
-		if trainers and entry.category then
-			entry.icon = trainers.ICONS[entry.category == "otherclass" and "class" or entry.category] or entry.icon
-			if entry.category == "class" then
-				entry.weight = trainers.OWN_WEIGHT
-			elseif entry.category == "otherclass" then
-				entry.weight = trainers.OTHER_WEIGHT
-			end
+		if entry.category then
+			local icon, weight = MapScoutAPI:TrainerStyle(entry.category)
+			entry.icon, entry.weight = icon or entry.icon, weight or entry.weight
 		end
 	end
 	return entry, named
@@ -178,8 +173,7 @@ Services.stats = {}
 
 -- Whether one of MapScout's providers is on
 local function isOn(id)
-	local record = ns.Registry.Get(id)
-	return record ~= nil and record.enabled == true
+	return ns.IsOn(id) == true
 end
 
 -- Hands the list to Services and Trainers (nil: takes it back)
@@ -192,12 +186,8 @@ local function share(entries)
 			into[#into + 1] = entry
 		end
 	end
-	if ns.Services then
-		ns.Services.SetExtra("questiedb", services)
-	end
-	if ns.Trainers then
-		ns.Trainers.SetExtra("questiedb", trainers)
-	end
+	MapScoutAPI:SetExtra("services", "questiedb", services)
+	MapScoutAPI:SetExtra("trainers", "questiedb", trainers)
 end
 
 local step
@@ -240,18 +230,14 @@ step = function(build)
 	built = build.entries
 	Services.stats = { npcs = #build.ids, services = #build.entries, ms = debugprofilestop() - build.start }
 	share(built)
-	if ns.Services and ns.Services.SetNames then
-		ns.Services.SetNames("questiedb", build.names)
-	end
-	if ns.Trainers and ns.Trainers.SetNames then
-		ns.Trainers.SetNames("questiedb", build.trainerNames)
-	end
+	MapScoutAPI:SetNames("services", "questiedb", build.names)
+	MapScoutAPI:SetNames("trainers", "questiedb", build.trainerNames)
 end
 
 -- The pack data of one of MapScout's own providers, or nil when it is off
 -- (or has no data)
-local function ownData(id, module)
-	if not (isOn(id) and module) then
+local function ownData(id)
+	if not isOn(id) then
 		return nil
 	end
 	return ns.Packs.Get(id)
@@ -260,15 +246,15 @@ end
 -- What MapScout's own services and trainers cover: fn(mapID, service), or nil
 -- when both are off (or have no data)
 local function ownCoverage()
-	local services, trainers = ownData("services", ns.Services), ownData("trainers", ns.Trainers)
+	local services, trainers = ownData("services"), ownData("trainers")
 	if not (services or trainers) then
 		return nil
 	end
 	return function(mapID, kind)
 		if kind == "trainer" then
-			return trainers ~= nil and ns.Trainers.Covers(trainers, mapID)
+			return trainers ~= nil and MapScoutAPI:Covers("trainers", mapID)
 		end
-		return services ~= nil and ns.Services.Covers(services, mapID, kind)
+		return services ~= nil and MapScoutAPI:Covers("services", mapID, kind)
 	end
 end
 
@@ -296,12 +282,8 @@ local function rebuild()
 	else
 		building, built = nil, nil
 		share(nil)
-		if ns.Services and ns.Services.SetNames then
-			ns.Services.SetNames("questiedb", nil)
-		end
-		if ns.Trainers and ns.Trainers.SetNames then
-			ns.Trainers.SetNames("questiedb", nil)
-		end
+		MapScoutAPI:SetNames("services", "questiedb", nil)
+		MapScoutAPI:SetNames("trainers", "questiedb", nil)
 	end
 end
 
@@ -312,15 +294,15 @@ for _, service in ipairs(Services.SERVICES) do
 		local words = ns.Words(service.words)
 		extraKinds[#extraKinds + 1] = {
 			id = service.id,
-			name = L["SERVICE_" .. service.id],
+			name = MapScoutAPI:ServiceName(service.id),
 			filter = table.remove(words, 1), -- the main @ word (English, singular)
 			filterAliases = words,
 		}
 	end
 end
-ns.Registry.AddCategories("services", extraKinds)
+MapScoutAPI:AddCategories("services", extraKinds)
 
-ns.Registry.Listen(function(what, id)
+ns.ListenProviders(function(what, id)
 	if what == "toggled" and (id == "services" or id == "trainers") and not pending then
 		pending = true -- both turned on at login: one build
 		C_Timer.After(0, rebuild)

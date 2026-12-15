@@ -2,7 +2,7 @@
 -- Our creature data comes from kills recorded in the game (#241), so it covers
 -- few zones yet. QuestieDB's NPC spawns, read at runtime (nothing copied nor
 -- packed), fill the gaps while it is installed.
--- Needs Adapters/QuestieDB.lua (loaded first): without QuestieDB it does nothing.
+-- Needs QuestieDB.lua (loaded first): without QuestieDB it does nothing.
 --
 -- Not a provider of its own: its creatures go into MapScout's Creatures
 -- (Providers/Creatures.lua, Creatures.SetExtra), so @creature's option turns
@@ -432,8 +432,7 @@ local building
 QCreatures.stats = {}
 
 local function isOn()
-	local record = ns.Registry.Get("creatures")
-	return record ~= nil and record.enabled == true
+	return ns.IsOn("creatures") == true
 end
 
 local step
@@ -482,8 +481,8 @@ step = function(build)
 	building = nil
 	QCreatures.stats = { npcs = #build.ids, creatures = build.count, outlines = build.outlines,
 		corners = build.corners, dots = build.dots, ms = debugprofilestop() - build.start }
-	if ns.Creatures and isOn() then
-		ns.Creatures.SetExtra("questiedb", build.creatures)
+	if isOn() then
+		MapScoutAPI:SetExtra("creatures", "questiedb", build.creatures)
 	end
 end
 
@@ -501,7 +500,7 @@ function QCreatures.Build()
 	end)
 end
 
-ns.Registry.Listen(function(what, id)
+ns.ListenProviders(function(what, id)
 	if what ~= "toggled" or id ~= "creatures" then
 		return
 	end
@@ -509,11 +508,8 @@ ns.Registry.Listen(function(what, id)
 		QCreatures.Build()
 	else
 		building = nil
-		if ns.Creatures then
-			ns.Creatures.SetExtra("questiedb", nil)
-		end
-		local items = ns.Registry.Get("items")
-		if not (items and items.enabled) then
+		MapScoutAPI:SetExtra("creatures", "questiedb", nil)
+		if not ns.IsOn("items") then
 			QCreatures.Forget()
 		end
 	end

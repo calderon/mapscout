@@ -1,6 +1,7 @@
--- Adapters/QuestieDB.lua: available quests read from QuestieDB at runtime
-describe("Adapters/QuestieDB.lua", function()
+-- MapScout_QuestieDB/QuestieDB.lua: available quests read from QuestieDB at runtime
+describe("MapScout_QuestieDB/QuestieDB.lua", function()
 	local ns, frame, map
+	local q, qframe -- the connector's own namespace and event frame
 	local MAPS = dofile("spec/fixtures/maps.lua")
 	local AREAS = { [1537] = "Forjaz", [1] = "Dun Morogh", [9999] = "Un sitio sin mapa" }
 
@@ -109,10 +110,14 @@ describe("Adapters/QuestieDB.lua", function()
 		local before = #FakeFrames
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[before + 1]
-		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "API/MapScoutAPI.lua", "API/Registry.lua", "API/Lookups.lua",
-			"Search/Query.lua", "Search/Index.lua", "Search/Engine.lua", "Adapters/QuestieDB.lua", "UI/Map.lua" }) do
+		for _, file in ipairs({ "Core/Util.lua", "Core/DB.lua", "API/MapScoutAPI.lua", "API/Registry.lua", "API/Lookups.lua", "API/Callbacks.lua", "API/Utilities.lua",
+			"API/Helpers.lua", "API/Extras.lua", "API/Settings.lua",
+			"Search/Query.lua", "Search/Index.lua", "Search/Engine.lua", "UI/Map.lua" }) do
 			LoadAddonFile(file, ns)
 		end
+		local made = #FakeFrames
+		q = LoadConnector("MapScout_QuestieDB", { "QuestieDB.lua" })
+		qframe = FakeFrames[made + 1]
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
 	end
@@ -148,8 +153,8 @@ describe("Adapters/QuestieDB.lua", function()
 			asked[#asked + 1] = { contract, name }
 			return db
 		end)
-		assert.are.same({ { 6, "MapScout" } }, asked)
-		assert.are.equal(db, ns.QuestieAdapter.db)
+		assert.are.same({ { 6, "MapScout_QuestieDB" } }, asked)
+		assert.are.equal(db, q.QuestieAdapter.db)
 		assert.is_not_nil(ns.Registry.Get("questiedb"))
 	end)
 
@@ -173,7 +178,7 @@ describe("Adapters/QuestieDB.lua", function()
 
 	it("never reads the global when QuestieDB has GetLibQuestieDB, and stops when it refuses", function()
 		load(fakeDB(4), function() return nil, "QuestieDB contract mismatch" end)
-		assert.is_nil(ns.QuestieAdapter.db)
+		assert.is_nil(q.QuestieAdapter.db)
 		assert.is_nil(ns.Registry.Get("questiedb"))
 		load(fakeDB(4), function() error("boom") end)
 		assert.is_nil(ns.Registry.Get("questiedb"))
@@ -185,7 +190,7 @@ describe("Adapters/QuestieDB.lua", function()
 		-- not "De temporada" nor "De Halloween" (seasonal), "Muy alta" (11 above) nor "Gris" (9 below);
 		-- "Algo alta" (10 above) is still in
 		assert.are.same({ "Algo alta", "Con cartel", "De un objeto", "Libro", "Lista", "Previa hecha" }, names())
-		local stats = ns.QuestieAdapter.stats
+		local stats = q.QuestieAdapter.stats
 		assert.are.equal(21, stats.quests) -- "Sin nivel" (level 0) and "Repetible" are left out too
 		assert.are.equal(2, stats.unplaced) -- the Horde giver and the one with no known map
 	end)
@@ -215,8 +220,8 @@ describe("Adapters/QuestieDB.lua", function()
 		ns.Registry.SetSetting("questiedb", "seasonal", true)
 		build()
 		assert.are.same(base, names()) -- no holiday on
-		ns.QuestieAdapter.ActiveHolidays = function() return { HALLOWS_END = true, SEASONAL = true } end
-		ns.QuestieAdapter.Build()
+		q.QuestieAdapter.ActiveHolidays = function() return { HALLOWS_END = true, SEASONAL = true } end
+		q.QuestieAdapter.Build()
 		build()
 		-- "De temporada" (no known holiday) never shows
 		assert.are.same(with("De Halloween"), names())
@@ -244,11 +249,11 @@ describe("Adapters/QuestieDB.lua", function()
 				GetDayEvent = function(_, _, i) return events[i] end,
 			},
 		})
-		assert.are.same({ HALLOWS_END = true }, ns.QuestieAdapter.ActiveHolidays()) -- the faire opens at 10:00
+		assert.are.same({ HALLOWS_END = true }, q.QuestieAdapter.ActiveHolidays()) -- the faire opens at 10:00
 		assert.are.equal(1, opened)
-		ns.QuestieAdapter.ActiveHolidays()
+		q.QuestieAdapter.ActiveHolidays()
 		assert.are.equal(1, opened) -- asked once
-		local isOn = ns.QuestieAdapter.EventIsOn
+		local isOn = q.QuestieAdapter.EventIsOn
 		assert.is_true(isOn({ sequenceType = "START", startTime = { hour = 9, minute = 30 } }, { hour = 9, minute = 30 }))
 		assert.is_true(isOn({ sequenceType = "END", endTime = { hour = 10, minute = 0 } }, { hour = 9, minute = 59 }))
 		assert.is_false(isOn({ sequenceType = "END", endTime = { hour = 10, minute = 0 } }, { hour = 10, minute = 0 }))
@@ -256,7 +261,7 @@ describe("Adapters/QuestieDB.lua", function()
 
 	it("has no holidays without a calendar", function()
 		load(fakeDB(4))
-		assert.are.same({}, ns.QuestieAdapter.ActiveHolidays())
+		assert.are.same({}, q.QuestieAdapter.ActiveHolidays())
 	end)
 
 	it("says the level a quest needs when the character can't take it yet", function()
@@ -285,9 +290,9 @@ describe("Adapters/QuestieDB.lua", function()
 		assert.are.equal(C.trivial, byName["Gris"].iconColor)
 		assert.are.equal(C.impossible, byName["Demasiado alta"].iconColor)
 		assert.is_nil(byName["Lista"].color) -- the name keeps its color
-		assert.are.equal(ns.QuestieAdapter.REPEATABLE_ICON, byName["Repetible"].icon)
+		assert.are.equal(q.QuestieAdapter.REPEATABLE_ICON, byName["Repetible"].icon)
 		assert.is_nil(byName["Repetible"].iconColor)
-		assert.are.equal(ns.QuestieAdapter.ICON, byName["Lista"].icon)
+		assert.are.equal(q.QuestieAdapter.ICON, byName["Lista"].icon)
 	end)
 
 	it("places each quest where its giver is, on the matching zone", function()
@@ -304,8 +309,8 @@ describe("Adapters/QuestieDB.lua", function()
 		load(fakeDB(4))
 		build()
 		local route = { { mapID = 1455, points = { 0.2, 0.2, 0.3, 0.2, 0.3, 0.4 } } }
-		assert.are.same(route, ns.QuestieAdapter.Route(100))
-		assert.is_nil(ns.QuestieAdapter.Route(200))
+		assert.are.same(route, q.QuestieAdapter.Route(100))
+		assert.is_nil(q.QuestieAdapter.Route(200))
 		local byName = {}
 		for _, entry in ipairs(ns.Registry.Get("questiedb").entries) do
 			byName[entry.name] = entry
@@ -363,21 +368,21 @@ describe("Adapters/QuestieDB.lua", function()
 	it("prefers the game's title in the player's language", function()
 		load(fakeDB(4))
 		_G.C_QuestLog.GetTitleForQuestID = function(id) return id == 1 and "Lista (del juego)" or nil end
-		ns.QuestieAdapter.Build()
+		q.QuestieAdapter.Build()
 		build()
 		assert.are.same({ "Algo alta", "Con cartel", "De un objeto", "Libro", "Lista (del juego)", "Previa hecha" }, names())
 	end)
 
 	it("builds in steps without freezing", function()
 		load(fakeDB(4))
-		ns.QuestieAdapter.STEP = 3
-		ns.QuestieAdapter.Build() -- replaces the build started at login
+		q.QuestieAdapter.STEP = 3
+		q.QuestieAdapter.Build() -- replaces the build started at login
 		local steps = 0
 		while PendingTimers() > 0 do
 			RunTimers()
 			steps = steps + 1
 		end
-		ns.QuestieAdapter.STEP = 200
+		q.QuestieAdapter.STEP = 200
 		assert.is_true(steps >= 7) -- 21 quests, 3 per step
 		assert.are.equal(6, #ns.Registry.Get("questiedb").entries)
 	end)
@@ -399,13 +404,13 @@ describe("Adapters/QuestieDB.lua", function()
 	it("rebuilds when something changes, waiting for the map if it is closed", function()
 		load(fakeDB(4))
 		build()
-		frame:Fire("QUEST_ACCEPTED")
+		qframe:Fire("QUEST_ACCEPTED")
 		assert.are.equal(0, PendingTimers()) -- map closed: later
 		map:Show()
 		assert.is_true(PendingTimers() > 0) -- building again
 		build()
 		map:Show()
-		frame:Fire("PLAYER_LEVEL_UP")
+		qframe:Fire("PLAYER_LEVEL_UP")
 		assert.are.equal(1, PendingTimers()) -- the pause before rebuilding
 	end)
 end)
