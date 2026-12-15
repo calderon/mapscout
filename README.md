@@ -38,11 +38,13 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 **By hand:**
 
 1. Close the game.
-2. Download the zip from the CurseForge page. It has **two folders**, `MapScout` and `MapScout_Data_Forever`: copy both into `World of Warcraft/<your version>/Interface/AddOns/`. *(On WoW Forever, `<your version>` is the Forever folder, for example `_forever_`).*
+2. Download the zip from the CurseForge page. It has **four folders**, `MapScout`, `MapScout_Data_Forever`, `MapScout_QuestieDB` and `MapScout_GatherMate2`: copy all of them into `World of Warcraft/<your version>/Interface/AddOns/`. *(On WoW Forever, `<your version>` is the Forever folder, for example `_forever_`).*
    * **On Mac**, the folder is usually in `/Applications/World of Warcraft/`. If you can't find it: Battle.net app → game's gear icon → **Show in Finder**.
 3. Start the game. The chat should show: `MapScout: v… loaded`.
 
 > `MapScout_Data_Forever` holds MapScout's data (dungeons, services, trainers…). It is loaded only when a search needs it: keep it enabled in the addon list.
+>
+> `MapScout_QuestieDB` and `MapScout_GatherMate2` connect MapScout with those addons (see *Synergies*). The game loads each one only when its addon is installed: without it, the addon list shows it as missing a dependency, and that's fine.
 
 ---
 
@@ -127,7 +129,7 @@ Almost everything is done from the map. `/mapscout` works the same as `/ms`.
 
 ### 🤝 Synergies
 
-MapScout works on its own, and it gets better with these addons. When they are installed, MapScout uses them by itself:
+MapScout works on its own, and it gets better with these addons. When they are installed, MapScout uses them by itself (through its connectors, already in the download):
 
 * **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: quests you can take now (`@available`), creatures all over the world, vendors, quartermasters, spirit healers, meeting stones and more services.
 * **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (both needed): mining veins and herbs, even if you don't have the profession. Import its data once: `/gathermate` › *Import* › *GatherMate2Data*. It also notes each treasure chest you open and each fishing pool you fish from, and MapScout finds those too.
@@ -180,7 +182,7 @@ English @ words always work, whatever the game's language.
 
 ### 🧩 For developers
 
-* **API**: any addon can add its own results and actions to the search through the public API, `MapScoutAPI`. How MapScout is built: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md).
+* **API**: any addon can add its own results and actions to the search through the public API, `MapScoutAPI`. The QuestieDB and GatherMate2 connectors use nothing else: they are examples of how. How MapScout is built: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md).
 * **Diagnostics**: `/ms diag` shows the game version, what this client can do and MapScout's memory; `/ms debug` lists developer checks.
 * **Saved data**: `World of Warcraft/<your version>/WTF/Account/<ACCOUNT>/SavedVariables/MapScout.lua` (options and contributions) and `…/WTF/Account/<ACCOUNT>/<realm>/<character>/SavedVariables/MapScout.lua` (recent searches, known flight paths, your kill counts). The game writes them when you reload (`/reload`) or log out.
 * **License**: MapScout and its data pack are *All Rights Reserved*: their code and data may not be copied, modified or re-uploaded without permission. Using the public API from your own addon is free and needs no permission.
@@ -245,11 +247,13 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 **A mano:**
 
 1. Cierra el juego.
-2. Descarga el zip de la página de CurseForge. Trae **dos carpetas**, `MapScout` y `MapScout_Data_Forever`: copia las dos en `World of Warcraft/<tu versión>/Interface/AddOns/`. *(En WoW Forever, `<tu versión>` es la carpeta de Forever, por ejemplo `_forever_`).*
+2. Descarga el zip de la página de CurseForge. Trae **cuatro carpetas**, `MapScout`, `MapScout_Data_Forever`, `MapScout_QuestieDB` y `MapScout_GatherMate2`: cópialas todas en `World of Warcraft/<tu versión>/Interface/AddOns/`. *(En WoW Forever, `<tu versión>` es la carpeta de Forever, por ejemplo `_forever_`).*
    * **En Mac**, la carpeta suele estar en `/Aplicaciones/World of Warcraft/`. Si no la encuentras: aplicación de Battle.net → rueda dentada del juego → **Mostrar en el Finder**.
 3. Arranca el juego. En el chat debe salir: `MapScout: v… cargada`.
 
 > `MapScout_Data_Forever` guarda los datos de MapScout (mazmorras, servicios, instructores…). Solo se carga cuando una búsqueda lo necesita: déjalo activado en la lista de addons.
+>
+> `MapScout_QuestieDB` y `MapScout_GatherMate2` conectan MapScout con esos addons (mira *Sinergias*). El juego carga cada uno solo si su addon está instalado: si no, la lista de addons dice que le falta una dependencia, y no pasa nada.
 
 ---
 
@@ -334,7 +338,7 @@ Casi todo se hace desde el mapa. `/mapscout` funciona igual que `/ms`.
 
 ### 🤝 Sinergias
 
-MapScout funciona solo, y mejora con estos addons. Si están instalados, MapScout los usa por sí mismo:
+MapScout funciona solo, y mejora con estos addons. Si están instalados, MapScout los usa por sí mismo (con sus conectores, que ya vienen en la descarga):
 
 * **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: misiones que puedes coger ya (`@disponible`), criaturas de todo el mundo, vendedores, intendentes, ángeles de la resurrección, rocas de encuentro y más servicios.
 * **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (hacen falta los dos): menas y hierbas, aunque no tengas la profesión. Importa sus datos una vez: `/gathermate` › *Importar* › *GatherMate2Data*. También apunta cada cofre que abres y cada banco de peces en el que pescas, y MapScout los encuentra.
@@ -387,7 +391,7 @@ Las palabras @ en inglés funcionan siempre, esté el juego en el idioma que est
 
 ### 🧩 Para desarrolladores
 
-* **API**: cualquier addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`. Cómo está hecho MapScout: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md) (en inglés).
+* **API**: cualquier addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`. Los conectores de QuestieDB y GatherMate2 no usan nada más: sirven de ejemplo. Cómo está hecho MapScout: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md) (en inglés).
 * **Diagnóstico**: `/ms diag` enseña la versión del juego, lo que puede hacer este cliente y la memoria de MapScout; `/ms debug` lista las comprobaciones para desarrolladores.
 * **Datos guardados**: `World of Warcraft/<tu versión>/WTF/Account/<CUENTA>/SavedVariables/MapScout.lua` (opciones y contribuciones) y `…/WTF/Account/<CUENTA>/<reino>/<personaje>/SavedVariables/MapScout.lua` (búsquedas recientes, maestros de vuelo conocidos, lo que has matado). El juego los escribe al recargar (`/reload`) o al salir.
 * **Licencia**: MapScout y su paquete de datos son *Todos los derechos reservados*: no se puede copiar, modificar ni volver a subir su código ni sus datos sin permiso. Usar la API pública desde tu propio addon es libre y no necesita permiso.
