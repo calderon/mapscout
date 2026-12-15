@@ -9,10 +9,18 @@ looting it (a few steps from it):
     its tooltip just before opening it;
   * harvest/item_drop_points.csv: the loot of an object (source "object"),
     recorded before #252, without a name.
-Nothing in them says what an object is: manual/objects.csv does, by hand, one
-row per object ID (kind "chest", "book", "ore", "herb", "fishing", or "skip" for what is none), its
-name (in English, or in the row's locale) and who checked it. Objects not in that list are listed when generating, to be
-classified.
+Nothing in them says what an object is, but what its loot gave does
+(classify(), #545), from the client's item data (Item and ItemSparse):
+  * only quest items (class 12, or bonding 4): a quest object, left out
+  * one bind-on-pickup item and nothing else: a book
+  * only herbs (class 7, subclass 9): an herb
+  * only ore, stone and gems (class 7, subclass 7; class 3): a mining vein
+  * at least CHEST_ITEMS different items, none for a quest: a chest
+manual/objects.csv corrects or confirms them, by hand, one row per object ID
+(kind "chest", "book", "ore", "herb", "fishing", or "skip" for what is none),
+its name (in English, or in the row's locale) and who checked it: a manual
+row always wins. Objects no rule decides (one ordinary item, nothing
+recorded) are left out and counted when generating (undecided()).
 
 opened_objects.csv: one row per object and place, as the game keeps them.
   key            the recorder's key ("106319:1436:484:608")
@@ -43,6 +51,7 @@ OPENED = ["key", "object", "locale", "name", "uiMap", "x", "y"]
 # and pools: Providers/Gathering.lua's categories, #402)
 KINDS = {"chest": "treasure", "book": "book", "ore": "ore", "herb": "herb", "fishing": "fishing"}
 NEAR = 0.003  # map units: points of one object closer than this are one
+CHEST_ITEMS = 3  # different items, none for a quest: a chest (fewer: food crates, bolts, fish...)
 
 
 def _num(value):
@@ -180,15 +189,70 @@ def quests_started(folder):
     return {obj: sorted(quests) for obj, quests in out.items()}
 
 
-def pending(found, kinds, object_names):
-    """[(object, places, name)] of the objects looted that manual/objects.csv
-    doesn't classify yet, the most looted first."""
+def item_info(items, sparse):
+    """{item: (class, subclass, bonding)} from the client's Item and
+    ItemSparse rows."""
+    bonding = {int(r["ID"]): int(r.get("Bonding") or 0) for r in sparse}
+    return {int(r["ID"]): (int(r.get("ClassID") or 0), int(r.get("SubclassID") or 0), bonding.get(int(r["ID"]), 0))
+            for r in items}
+
+
+def _quest(info):
+    return info[0] == 12 or info[2] == 4
+
+
+def kind_of(gave, info):
+    """What an object is ("chest", "book", "ore", "herb", "skip" for a quest
+    object) by the items it gave ({item: ...}), or None when no rule says."""
+    known = [info[item] for item in gave if item in info]
+    if not known or len(known) < len(gave):
+        return None
+    if all(_quest(i) for i in known):
+        return "skip"
+    if any(_quest(i) for i in known):
+        return None
+    if len(known) == 1 and known[0][2] == 1:
+        return "book"
+    if all(i[:2] == (7, 9) for i in known):
+        return "herb"
+    if all(i[:2] == (7, 7) or i[0] == 3 for i in known):
+        return "ore"
+    if len(known) >= CHEST_ITEMS:
+        return "chest"
+    return None
+
+
+def classify(found, loot, info, hand):
+    """{object: (kind, name, locale)} of every object looted (found): the
+    manual row (hand: manual()) when there is one, else what its loot says
+    (kind_of(); no name, the recorded ones are used)."""
+    out = {}
+    for obj in found:
+        if obj in hand:
+            out[obj] = hand[obj]
+        else:
+            kind = kind_of((loot or {}).get(obj, {}), info)
+            if kind:
+                out[obj] = (kind, "", "enUS")
+    return out
+
+
+def undecided(found, kinds, object_names):
+    """[(object, places, name)] of the objects looted that neither their loot
+    nor manual/objects.csv classify, the most looted first."""
     out = []
     for obj, maps in found.items():
         if obj not in kinds:
             name = next(iter(sorted(object_names.get(obj, {}).values())), "")
             out.append((obj, sum(len(s) for s in maps.values()), name))
     return sorted(out, key=lambda p: (-p[1], p[0]))
+
+
+def unnamed(kinds, object_names):
+    """[object, ...] classified for the pack but with no name recorded nor
+    given by hand: left out until one is."""
+    return sorted(obj for obj, k in kinds.items()
+                  if KINDS.get(k[0]) and not k[1] and not object_names.get(obj))
 
 
 def pack(found, kinds, object_names, loot=None, started=None):
@@ -204,8 +268,8 @@ def pack(found, kinds, object_names, loot=None, started=None):
         manual_name = kinds[obj][1]
         manual_locale = kinds[obj][2] if len(kinds[obj]) > 2 else "enUS"
         name = dict(object_names.get(obj) or {})
-        if manual_name and manual_locale not in name:
-            name[manual_locale] = manual_name
+        if manual_name:
+            name[manual_locale] = manual_name  # by hand: it also corrects a recorded one (a stale tooltip)
         if not name:
             continue
         out["names"][obj] = dict(name)

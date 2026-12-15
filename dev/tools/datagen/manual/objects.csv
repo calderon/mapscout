@@ -1,4 +1,6 @@
 # What each object opened in the world is (#252, #387, #402): one row per object ID.
+# The generator tells most of them from what their loot gave (#545, opened.py);
+# a row here only corrects or confirms it, and always wins (its name too).
 # kind: chest (Treasure chests), book (Books), ore (mining veins), herb (herbs),
 # fishing (fishing pools) or skip (none of them).
 # name: in English, or in locale when the row gives one; checked: who saw it
@@ -9,3 +11,4 @@ object,kind,name,locale,checked
 1618,herb,Peacebloom,enUS,Daniel 2026-12-11 (Tirisfal, tooltip Flor de paz)
 405879,book,Manual de la Sociedad de Boticarios,esES,Daniel 2026-12-13 (opened by hand, a book)
 409501,book,Compendio de Dalaran,esES,Daniel 2026-12-13 (opened by hand, a book)
+106318,chest,Cofre maltrecho,esES,Daniel 2026-12-15 (Durotar and Tirisfal; recorded tooltip was a quest item next to it)
