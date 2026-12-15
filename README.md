@@ -27,7 +27,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 * **Favorites and sharing**: right-click a result to keep it as a favorite (always first) or to share it in the chat.
 * **Beside the map**: on the windowed map the search has its own panel next to it (with the quest log open, its own tab, the first one). With the box empty it shows your favorites, recent searches and suggestions, and, if you help improve its data, what is waiting to be sent.
 * **Light**: untick a whole group in the options and MapScout stops loading it. Since 2.0 it uses about a third less memory, never stalls the game while you log in, and searches stay quick as you type, from two letters on, with typos or several words.
-* **Works with QuestieDB and GatherMate2, only if you have them**: since 2.1 each one has its own small connector, already in the download. Without the addon, its connector doesn't even load.
+* **Works with QuestieDB, GatherMate2 and HandyNotes, only if you have them**: each one has its own small connector, already in the download. Without the addon, its connector doesn't even load.
 * **Helps improve itself**: if you want, it notes down what you discover while playing so you can send it (off by default, see below).
 
 ---
@@ -39,13 +39,13 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 **By hand:**
 
 1. Close the game.
-2. Download the zip from the CurseForge page. It has **four folders**, `MapScout`, `MapScout_Data_Forever`, `MapScout_QuestieDB` and `MapScout_GatherMate2`: copy all of them into `World of Warcraft/<your version>/Interface/AddOns/`. *(On WoW Forever, `<your version>` is the Forever folder, for example `_forever_`).*
+2. Download the zip from the CurseForge page. It has **five folders**, `MapScout`, `MapScout_Data_Forever`, `MapScout_QuestieDB`, `MapScout_GatherMate2` and `MapScout_HandyNotes`: copy all of them into `World of Warcraft/<your version>/Interface/AddOns/`. *(On WoW Forever, `<your version>` is the Forever folder, for example `_forever_`).*
    * **On Mac**, the folder is usually in `/Applications/World of Warcraft/`. If you can't find it: Battle.net app → game's gear icon → **Show in Finder**.
 3. Start the game. The chat should show: `MapScout: v… loaded`.
 
 > `MapScout_Data_Forever` holds MapScout's data (dungeons, services, trainers…). It is loaded only when a search needs it: keep it enabled in the addon list.
 >
-> `MapScout_QuestieDB` and `MapScout_GatherMate2` connect MapScout with those addons (see *Synergies*). The game loads each one only when its addon is installed: without it, the addon list shows it as missing a dependency, and that's fine. If you turn QuestieDB or GatherMate2 off and later on again, tick its connector again in the addon list too: the game unticks it.
+> `MapScout_QuestieDB`, `MapScout_GatherMate2` and `MapScout_HandyNotes` connect MapScout with those addons (see *Synergies*). The game loads each one only when its addon is installed: without it, the addon list shows it as missing a dependency, and that's fine. If you turn QuestieDB, GatherMate2 or HandyNotes off and later on again, tick its connector again in the addon list too: the game unticks it.
 
 ---
 
@@ -134,6 +134,7 @@ MapScout works on its own, and it gets better with these addons. When they are i
 
 * **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: quests you can take now (`@available`), creatures all over the world, vendors, quartermasters, spirit healers, meeting stones and more services.
 * **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (both needed): mining veins and herbs, even if you don't have the profession. Import its data once: `/gathermate` › *Import* › *GatherMate2Data*. It also notes each treasure chest you open and each fishing pool you fish from, and MapScout finds those too.
+* **[HandyNotes](https://www.curseforge.com/wow/addons/handynotes)**: the pins of its plugins turned on (and your own notes) are found by their names, each plugin with its own toggle. A pin MapScout already knows shows once.
 * **[Bridge](https://www.curseforge.com/wow/addons/bridge)** (routes of stops on the map): MapScout finds the place, Bridge takes you there. Search for it, click the result and **Alt + click** (**⌥ Option + click** on Mac) on the golden halo to add it as a stop. MapScout puts no pins of its own on the map, so the two never get in each other's way.
 
 ![Copper veins in Loch Modan](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/mena.jpg)
@@ -183,7 +184,7 @@ English @ words always work, whatever the game's language.
 
 ### 🧩 For developers
 
-* **API**: any addon can add its own results and actions to the search through the public API, `MapScoutAPI`. The QuestieDB and GatherMate2 connectors use nothing else: they are examples of how. How MapScout is built: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md).
+* **API**: any addon can add its own results and actions to the search through the public API, `MapScoutAPI`. The QuestieDB, GatherMate2 and HandyNotes connectors use nothing else: they are examples of how. How MapScout is built: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md).
 * **Diagnostics**: `/ms diag` shows the game version, what this client can do and MapScout's memory; `/ms debug` lists developer checks.
 * **Saved data**: `World of Warcraft/<your version>/WTF/Account/<ACCOUNT>/SavedVariables/MapScout.lua` (options and contributions) and `…/WTF/Account/<ACCOUNT>/<realm>/<character>/SavedVariables/MapScout.lua` (recent searches, known flight paths, your kill counts). The game writes them when you reload (`/reload`) or log out.
 * **License**: MapScout and its data pack are *All Rights Reserved*: their code and data may not be copied, modified or re-uploaded without permission. Using the public API from your own addon is free and needs no permission.
@@ -237,7 +238,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 * **Favoritos y compartir**: con el clic derecho guardas un resultado en favoritos (siempre arriba) o lo compartes en el chat.
 * **Junto al mapa**: con el mapa en ventana, la búsqueda tiene su propio panel al lado (con el registro de misiones abierto, su propia pestaña, la primera). Con la caja vacía enseña tus favoritos, tus búsquedas recientes y sugerencias, y, si ayudas a mejorar sus datos, lo que tienes sin enviar.
 * **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo. Desde la 2.0 usa un tercio menos de memoria, no da ningún tirón al entrar al juego y las búsquedas van rápidas mientras escribes, a partir de dos letras, con erratas o con varias palabras.
-* **Funciona con QuestieDB y GatherMate2, solo si los tienes**: desde la 2.1 cada uno tiene su pequeño conector, que ya viene en la descarga. Sin el addon, su conector ni se carga.
+* **Funciona con QuestieDB, GatherMate2 y HandyNotes, solo si los tienes**: cada uno tiene su pequeño conector, que ya viene en la descarga. Sin el addon, su conector ni se carga.
 * **Ayuda a mejorarse**: si quieres, apunta lo que descubres jugando para que lo envíes (apagado por defecto, ver más abajo).
 
 ---
@@ -249,13 +250,13 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 **A mano:**
 
 1. Cierra el juego.
-2. Descarga el zip de la página de CurseForge. Trae **cuatro carpetas**, `MapScout`, `MapScout_Data_Forever`, `MapScout_QuestieDB` y `MapScout_GatherMate2`: cópialas todas en `World of Warcraft/<tu versión>/Interface/AddOns/`. *(En WoW Forever, `<tu versión>` es la carpeta de Forever, por ejemplo `_forever_`).*
+2. Descarga el zip de la página de CurseForge. Trae **cinco carpetas**, `MapScout`, `MapScout_Data_Forever`, `MapScout_QuestieDB`, `MapScout_GatherMate2` y `MapScout_HandyNotes`: cópialas todas en `World of Warcraft/<tu versión>/Interface/AddOns/`. *(En WoW Forever, `<tu versión>` es la carpeta de Forever, por ejemplo `_forever_`).*
    * **En Mac**, la carpeta suele estar en `/Aplicaciones/World of Warcraft/`. Si no la encuentras: aplicación de Battle.net → rueda dentada del juego → **Mostrar en el Finder**.
 3. Arranca el juego. En el chat debe salir: `MapScout: v… cargada`.
 
 > `MapScout_Data_Forever` guarda los datos de MapScout (mazmorras, servicios, instructores…). Solo se carga cuando una búsqueda lo necesita: déjalo activado en la lista de addons.
 >
-> `MapScout_QuestieDB` y `MapScout_GatherMate2` conectan MapScout con esos addons (mira *Sinergias*). El juego carga cada uno solo si su addon está instalado: si no, la lista de addons dice que le falta una dependencia, y no pasa nada. Si desactivas QuestieDB o GatherMate2 y luego lo vuelves a activar, marca también su conector en la lista de addons: el juego lo desmarca.
+> `MapScout_QuestieDB`, `MapScout_GatherMate2` y `MapScout_HandyNotes` conectan MapScout con esos addons (mira *Sinergias*). El juego carga cada uno solo si su addon está instalado: si no, la lista de addons dice que le falta una dependencia, y no pasa nada. Si desactivas QuestieDB, GatherMate2 o HandyNotes y luego lo vuelves a activar, marca también su conector en la lista de addons: el juego lo desmarca.
 
 ---
 
@@ -344,6 +345,7 @@ MapScout funciona solo, y mejora con estos addons. Si están instalados, MapScou
 
 * **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: misiones que puedes coger ya (`@disponible`), criaturas de todo el mundo, vendedores, intendentes, ángeles de la resurrección, rocas de encuentro y más servicios.
 * **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (hacen falta los dos): menas y hierbas, aunque no tengas la profesión. Importa sus datos una vez: `/gathermate` › *Importar* › *GatherMate2Data*. También apunta cada cofre que abres y cada banco de peces en el que pescas, y MapScout los encuentra.
+* **[HandyNotes](https://www.curseforge.com/wow/addons/handynotes)**: los puntos de sus plugins activados (y tus propias notas) se encuentran por su nombre, cada plugin con su casilla. Un punto que MapScout ya conoce sale una sola vez.
 * **[Bridge](https://www.curseforge.com/wow/addons/bridge)** (rutas de paradas en el mapa): MapScout encuentra el sitio y Bridge te lleva. Búscalo, pulsa el resultado y haz **Alt + clic** (**⌥ Opción + clic** en Mac) sobre el halo dorado para añadirlo como parada. MapScout no pone chinchetas propias en el mapa, así que no se estorban.
 
 ![Filones de cobre en Loch Modan](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/mena.jpg)
@@ -393,7 +395,7 @@ Las palabras @ en inglés funcionan siempre, esté el juego en el idioma que est
 
 ### 🧩 Para desarrolladores
 
-* **API**: cualquier addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`. Los conectores de QuestieDB y GatherMate2 no usan nada más: sirven de ejemplo. Cómo está hecho MapScout: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md) (en inglés).
+* **API**: cualquier addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`. Los conectores de QuestieDB, GatherMate2 y HandyNotes no usan nada más: sirven de ejemplo. Cómo está hecho MapScout: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md) (en inglés).
 * **Diagnóstico**: `/ms diag` enseña la versión del juego, lo que puede hacer este cliente y la memoria de MapScout; `/ms debug` lista las comprobaciones para desarrolladores.
 * **Datos guardados**: `World of Warcraft/<tu versión>/WTF/Account/<CUENTA>/SavedVariables/MapScout.lua` (opciones y contribuciones) y `…/WTF/Account/<CUENTA>/<reino>/<personaje>/SavedVariables/MapScout.lua` (búsquedas recientes, maestros de vuelo conocidos, lo que has matado). El juego los escribe al recargar (`/reload`) o al salir.
 * **Licencia**: MapScout y su paquete de datos son *Todos los derechos reservados*: no se puede copiar, modificar ni volver a subir su código ni sus datos sin permiso. Usar la API pública desde tu propio addon es libre y no necesita permiso.

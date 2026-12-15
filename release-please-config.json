@@ -19,6 +19,7 @@
         { "type": "generic", "path": "MapScout_Data_Forever/MapScout_Data_Forever.toc" },
         { "type": "generic", "path": "MapScout_QuestieDB/MapScout_QuestieDB.toc" },
         { "type": "generic", "path": "MapScout_GatherMate2/MapScout_GatherMate2.toc" },
+        { "type": "generic", "path": "MapScout_HandyNotes/MapScout_HandyNotes.toc" },
         { "type": "generic", "path": "Core/Init.lua" }
       ]
     }

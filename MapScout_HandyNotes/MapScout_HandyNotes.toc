@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: MapScout HandyNotes
+## Notes: Adds the pins of HandyNotes and its plugins to MapScout's search. Loads only with HandyNotes.
+## Notes-esES: Añade los puntos de HandyNotes y sus plugins al buscador de MapScout. Solo se carga con HandyNotes.
+## Notes-esMX: Añade los puntos de HandyNotes y sus plugins al buscador de MapScout. Solo se carga con HandyNotes.
+## Author: Daniel Calderón
+# x-release-please-start-version
+## Version: 2.2.0
+# x-release-please-end
+## Category: Map
+## IconTexture: Interface\AddOns\MapScout\Media\icon
+## Dependencies: MapScout, HandyNotes
+
+Locales/enUS.lua
+Locales/esES.lua
+Init.lua
+HandyNotes.lua

@@ -24,7 +24,7 @@ local _, ns = ...
 -- The connectors' modules (#426, #427: addons of their own; each leaves its
 -- namespace in a global for these development checks only)
 local function connector(name)
-	for _, global in ipairs({ "MapScoutQuestieDB", "MapScoutGatherMate2" }) do
+	for _, global in ipairs({ "MapScoutQuestieDB", "MapScoutGatherMate2", "MapScoutHandyNotes" }) do
 		local space = rawget(_G, global)
 		if type(space) == "table" and space[name] ~= nil then
 			return space[name]
@@ -109,7 +109,7 @@ local function profiler()
 	for name, metric in pairs(metrics) do
 		local ok, value = pcall(P.GetAddOnMetric, "MapScout", metric)
 		out.addon[name] = ok and value or nil
-		for _, connectorName in ipairs({ "MapScout_QuestieDB", "MapScout_GatherMate2" }) do -- addons of their own (#426)
+		for _, connectorName in ipairs({ "MapScout_QuestieDB", "MapScout_GatherMate2", "MapScout_HandyNotes" }) do -- addons of their own (#426)
 			ok, value = pcall(P.GetAddOnMetric, connectorName, metric)
 			out.connector[name] = (out.connector[name] or 0) + (ok and type(value) == "number" and value or 0)
 		end
@@ -133,7 +133,7 @@ local function memory()
 	end
 	local out = { lua = collectgarbage("count") }
 	if get then
-		for _, addon in ipairs({ "MapScout", "MapScout_Data_Forever", "MapScout_QuestieDB", "MapScout_GatherMate2" }) do
+		for _, addon in ipairs({ "MapScout", "MapScout_Data_Forever", "MapScout_QuestieDB", "MapScout_GatherMate2", "MapScout_HandyNotes" }) do
 			local ok, kb = pcall(get, addon)
 			out[addon] = ok and kb or nil
 		end
@@ -423,7 +423,7 @@ local function used()
 	local get = (C_AddOns and C_AddOns.GetAddOnMemoryUsage) or GetAddOnMemoryUsage
 	update()
 	local own = get("MapScout")
-	for _, connectorName in ipairs({ "MapScout_QuestieDB", "MapScout_GatherMate2" }) do
+	for _, connectorName in ipairs({ "MapScout_QuestieDB", "MapScout_GatherMate2", "MapScout_HandyNotes" }) do
 		local ok, kb = pcall(get, connectorName)
 		own = own + (ok and type(kb) == "number" and kb or 0)
 	end
