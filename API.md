@@ -159,7 +159,7 @@ New in MapScout 2.1. An addon can add entries to MapScout's own providers instea
 | `MapScoutAPI:TrainerCategory(title [, ownClass])`, `:TrainerKind(title)` | — | A trainer by its title: its category in «Trainers», and what it teaches. |
 | `MapScoutAPI:TrainerStyle(category)` | icon, weight | How «Trainers» shows that category (`"class"`: the player's own, first). |
 | `MapScoutAPI:ServiceName(id)` | text or `nil` | A service's name in the player's language (`"bank"`, `"inn"`, `"vendor"`...). |
-| `MapScoutAPI:ExtraEntry(providerID, ...)` | entry or `nil` | One entry made as the provider makes its own, so yours look the same: `spirithealers` (`id, mapID, x, y [, keywords]`), `meetingstones` (`id, mapID, x, y [, dungeons [, keywords [, also]]]`). |
+| `MapScoutAPI:ExtraEntry(providerID, ...)` | entry or `nil` | One entry made as the provider makes its own, so yours look the same: `spirithealers` (`id, mapID, x, y [, keywords]`), `meetingstones` (`id, mapID, x, y [, dungeons [, keywords [, also]]]`), `gathering` (`id, kind, mapID, name, points [, english [, icon]]`). |
 
 ## Settings and changes
 

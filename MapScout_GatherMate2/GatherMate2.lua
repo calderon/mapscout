@@ -1,10 +1,10 @@
--- MapScout adapter: mining veins, herbs, treasure chests and fishing pools from
+-- MapScout connector: mining veins, herbs, treasure chests and fishing pools from
 -- GatherMate2.
 -- A stopgap until our own data (harvested in the game, #252) covers the
 -- world: the nodes GatherMate2 has (imported from its data addon or gathered
 -- by the player), read at runtime through its own functions (nothing copied,
 -- and its data addon is never loaded by us), handed to MapScout's Gathering
--- (Providers/Gathering.lua, Gathering.SetExtra).
+-- (MapScoutAPI:SetExtra("gathering", ...)).
 -- One result per kind of node and map, with all its points.
 -- Where our pack has a kind of node on a map, GatherMate2's are left out there.
 -- Without GatherMate2 it does nothing. Built in small steps while Gathering is
@@ -15,11 +15,6 @@
 
 local _, ns = ...
 local L = ns.L
-
-local Own = ns.Gathering
-if not Own then
-	return
-end
 
 local Adapter = {}
 ns.GatherMateAdapter = Adapter
@@ -121,7 +116,7 @@ function Adapter.EntriesFor(gm, kind, dbType, mapID, into)
 		local icon = icons[nodeID]
 		local name = gm:GetNameForNode(dbType, nodeID)
 		if type(name) == "string" and name ~= "" then
-			into[#into + 1] = Own.Entry(("gm:%s:%d:%d"):format(kind, mapID, nodeID), kind, mapID, name, byNode[nodeID],
+			into[#into + 1] = MapScoutAPI:ExtraEntry("gathering", ("gm:%s:%d:%d"):format(kind, mapID, nodeID), kind, mapID, name, byNode[nodeID],
 				english[name], type(icon) == "string" and icon or nil)
 		end
 	end
@@ -132,8 +127,7 @@ local building
 Adapter.stats = {}
 
 local function isOn()
-	local record = ns.Registry.Get("gathering")
-	return record ~= nil and record.enabled == true
+	return ns.IsOn("gathering") == true
 end
 
 local step
@@ -169,7 +163,7 @@ step = function(build)
 	building = nil
 	Adapter.stats = { maps = #build.jobs, results = #build.entries, ms = debugprofilestop() - build.start }
 	if isOn() then
-		Own.SetExtra("gathermate2", build.entries)
+		MapScoutAPI:SetExtra("gathering", "gathermate2", build.entries)
 	end
 end
 
@@ -177,15 +171,14 @@ function Adapter.Build()
 	local gm = Adapter.Addon()
 	if not gm then
 		building = nil
-		Own.SetExtra("gathermate2", nil)
+		MapScoutAPI:SetExtra("gathering", "gathermate2", nil)
 		return
 	end
-	local data = ns.Packs.Get("gathering")
 	local jobs = {}
 	for _, kind in ipairs(Adapter.TYPES) do
-		local maps = ns.Registry.IsCategoryEnabled("gathering", kind.kind) and Adapter.Maps(gm, kind.db) or {}
+		local maps = ns.IsCategoryOn("gathering", kind.kind) and Adapter.Maps(gm, kind.db) or {}
 		for _, mapID in ipairs(maps) do
-			if not Own.Covers(data, kind.kind, mapID) then
+			if not MapScoutAPI:Covers("gathering", kind.kind, mapID) then
 				jobs[#jobs + 1] = { kind = kind.kind, db = kind.db, mapID = mapID }
 			end
 		end
@@ -231,7 +224,7 @@ end
 -- Gathering or one of its categories turned on or off (all of them back to
 -- their defaults: no id): build, or let go of what was built
 local pending = false
-ns.Registry.Listen(function(what, id)
+ns.ListenProviders(function(what, id)
 	if (what == "toggled" or what == "categories") and (id == "gathering" or (what == "categories" and id == nil))
 		and not pending then
 		pending = true
@@ -243,7 +236,7 @@ ns.Registry.Listen(function(what, id)
 			else
 				listen(false)
 				building = nil
-				Own.SetExtra("gathermate2", nil)
+				MapScoutAPI:SetExtra("gathering", "gathermate2", nil)
 			end
 		end)
 	end

@@ -1,6 +1,6 @@
--- Adapters/GatherMate2.lua and Providers/Gathering.lua: mining veins, herbs and
+-- MapScout_GatherMate2/GatherMate2.lua and Providers/Gathering.lua: mining veins, herbs and
 -- treasure chests
-describe("Adapters/GatherMate2.lua", function()
+describe("MapScout_GatherMate2/GatherMate2.lua", function()
 	local ns, gm, messages
 	local MAPS = dofile("spec/fixtures/maps.lua")
 
@@ -92,10 +92,12 @@ describe("Adapters/GatherMate2.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		local frame = FakeFrames[before + 1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "API/MapScoutAPI.lua",
-			"API/Registry.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
-			"Providers/Gathering.lua", "Adapters/GatherMate2.lua", "UI/Map.lua" }) do
+			"API/Registry.lua", "API/Lookups.lua", "API/Callbacks.lua", "API/Utilities.lua", "API/Helpers.lua",
+			"API/Extras.lua", "API/Settings.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua",
+			"Providers/Gathering.lua", "UI/Map.lua" }) do
 			LoadAddonFile(file, ns)
 		end
+		LoadConnector("MapScout_GatherMate2", { "GatherMate2.lua" }) -- in a namespace of its own
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
 		for _ = 1, 30 do

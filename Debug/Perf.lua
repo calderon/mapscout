@@ -21,11 +21,16 @@
 
 local _, ns = ...
 
--- The QuestieDB connector's modules (#426: an addon of its own; it leaves
--- its namespace in MapScoutQuestieDB for these development checks only)
+-- The connectors' modules (#426, #427: addons of their own; each leaves its
+-- namespace in a global for these development checks only)
 local function connector(name)
-	local q = rawget(_G, "MapScoutQuestieDB")
-	return type(q) == "table" and q[name] or nil
+	for _, global in ipairs({ "MapScoutQuestieDB", "MapScoutGatherMate2" }) do
+		local space = rawget(_G, global)
+		if type(space) == "table" and space[name] ~= nil then
+			return space[name]
+		end
+	end
+	return nil
 end
 
 local Perf = {}
@@ -104,8 +109,10 @@ local function profiler()
 	for name, metric in pairs(metrics) do
 		local ok, value = pcall(P.GetAddOnMetric, "MapScout", metric)
 		out.addon[name] = ok and value or nil
-		ok, value = pcall(P.GetAddOnMetric, "MapScout_QuestieDB", metric) -- its own addon since #426
-		out.connector[name] = ok and value or nil
+		for _, connectorName in ipairs({ "MapScout_QuestieDB", "MapScout_GatherMate2" }) do -- addons of their own (#426)
+			ok, value = pcall(P.GetAddOnMetric, connectorName, metric)
+			out.connector[name] = (out.connector[name] or 0) + (ok and type(value) == "number" and value or 0)
+		end
 		if P.GetOverallMetric then
 			ok, value = pcall(P.GetOverallMetric, metric)
 			out.overall[name] = ok and value or nil
@@ -126,7 +133,7 @@ local function memory()
 	end
 	local out = { lua = collectgarbage("count") }
 	if get then
-		for _, addon in ipairs({ "MapScout", "MapScout_Data_Forever", "MapScout_QuestieDB" }) do
+		for _, addon in ipairs({ "MapScout", "MapScout_Data_Forever", "MapScout_QuestieDB", "MapScout_GatherMate2" }) do
 			local ok, kb = pcall(get, addon)
 			out[addon] = ok and kb or nil
 		end
@@ -409,14 +416,18 @@ end
 -- memory goes away with it), with a full collection before each reading;
 -- what is left at the end is MapScout without providers. Then the ones that
 -- were on are turned on again (their saved choice stays the same). The
--- QuestieDB connector (its own addon since #426) counts as MapScout, as before.
+-- connectors (addons of their own since #426, #427) count as MapScout, as before.
 local function used()
 	collectgarbage("collect")
 	local update = (C_AddOns and C_AddOns.UpdateAddOnMemoryUsage) or UpdateAddOnMemoryUsage
 	local get = (C_AddOns and C_AddOns.GetAddOnMemoryUsage) or GetAddOnMemoryUsage
 	update()
-	local ok, questie = pcall(get, "MapScout_QuestieDB")
-	return get("MapScout") + (ok and questie or 0), get("MapScout_Data_Forever")
+	local own = get("MapScout")
+	for _, connectorName in ipairs({ "MapScout_QuestieDB", "MapScout_GatherMate2" }) do
+		local ok, kb = pcall(get, connectorName)
+		own = own + (ok and type(kb) == "number" and kb or 0)
+	end
+	return own, get("MapScout_Data_Forever")
 end
 
 -- Rough size of a table and all it holds, in KB (Lua 5.1, 64 bits: a table
