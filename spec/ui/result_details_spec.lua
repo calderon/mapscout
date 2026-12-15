@@ -150,7 +150,8 @@ describe("UI/ResultDetails.lua", function()
 			"|T133000:14:14:0:0|t |cff1eff00Gema|r", "|T133000:14:14:0:0|t |cffffffffPaño de lino|r",
 			"|T133000:14:14:0:0|t |cffffffffRing|r" }, texts) -- 7 by the search's name meanwhile; 9: nobody names it; 8: the game knows no such item
 		assert.are.equal("Item 884", drops[1].search) -- a click searches for it, by the search's name
-		assert.are.equal("string", type(drops[2])) -- the sword: the search doesn't find it, no click
+		assert.is_nil(drops[2].search) -- the sword: the search doesn't find it, no click...
+		assert.are.equal(3, drops[2].itemID) -- ...but its tooltip, as every drop's
 		assert.are.equal("Gema", drops[3].search) -- the game's name, now the search's too
 		assert.are.same({ "1=Gema" }, learned) -- not the pack's own names
 		assert.is_true(ns.ResultDetails.waiting) -- drawn again when it comes
