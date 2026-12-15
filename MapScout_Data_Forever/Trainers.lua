@@ -46,11 +46,11 @@ pack.categories.trainers = function()
 		-- name and title in that language: MapScout tells what they teach from the title, names
 		-- the places near them after them, and adds them where there is none
 		npcs = {
-			{ 1411, 5204, 4067, "esES", "Dwukk", "Oficial herrero", "Horde" },
-			{ 1411, 5186, 4091, "esES", "Krunn", "Minero", "Horde" },
-			{ 1411, 5218, 4079, "esES", "Mukdrak", "Oficial de ingeniería", "Horde" },
-			{ 1411, 5414, 4198, "esES", "Rawrk", "Instructor de primeros auxilios", "Horde" },
-			{ 1411, 5424, 4287, "esES", "Tai'jin", "Instructor de sacerdotes", "Horde" },
+			{ 1411, 5203, 4085, "esES", "Dwukk", "Oficial herrero", "Horde" },
+			{ 1411, 5187, 4093, "esES", "Krunn", "Minero", "Horde" },
+			{ 1411, 5221, 4073, "esES", "Mukdrak", "Oficial de ingeniería", "Horde" },
+			{ 1411, 5422, 4200, "esES", "Rawrk", "Instructor de primeros auxilios", "Horde" },
+			{ 1411, 5428, 4281, "esES", "Tai'jin", "Instructor de sacerdotes", "Horde" },
 			{ 1420, 2113, 4577, "esES", "Angus Manomartillo", "Herrero", "Horde" },
 			{ 1420, 5259, 5560, "esES", "Bowen Brisboise", "Oficial de sastrería", "Horde" },
 			{ 1420, 5946, 5229, "esES", "Carolai Anise", "Oficial alquimista", "Horde" },

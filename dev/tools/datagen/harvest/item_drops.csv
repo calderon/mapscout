@@ -751,6 +751,7 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 4536,npc,476,1429,point,1,0.611:0.4926,
 4536,npc,3111,1411,point,1,0.4652:0.4914,
 4536,npc,3112,1411,point,1,0.4703:0.4913,
+4536,object,3719,1411,point,1,0.5422:0.4285,
 4540,object,2843,1429,point,1,0.5296:0.4757,
 4540,object,106318,1411,point,1,0.5147:0.1083,
 4541,object,106319,1436,point,1,0.484:0.6084,

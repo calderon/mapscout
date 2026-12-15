@@ -910,6 +910,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 4536:npc:476:1429:611:492,4536,esES,Manzana roja lustrosa,npc,476,1429,0.611,0.4926,,
 4536:npc:3111:1411:465:491,4536,esES,Manzana roja lustrosa,npc,3111,1411,0.4652,0.4914,,
 4536:npc:3112:1411:470:491,4536,esES,Manzana roja lustrosa,npc,3112,1411,0.4703,0.4913,,
+4536:object:3719:1411:542:428,4536,esES,Manzana roja lustrosa,object,3719,1411,0.5422,0.4285,,
 4540:object:2843:1429:529:475,4540,esES,Mendrugo de pan duro,object,2843,1429,0.5296,0.4757,,
 4540:object:106318:1411:514:108,4540,esES,Mendrugo de pan duro,object,106318,1411,0.5147,0.1083,,
 4541:object:106319:1436:484:608,4541,esES,Pan recién horneado,object,106319,1436,0.484,0.6084,,

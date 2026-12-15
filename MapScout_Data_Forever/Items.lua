@@ -3521,6 +3521,7 @@ pack.categories.items = function()
 					{ "npc", 476, points = { { 1429, 6110, 4926 } } },
 					{ "npc", 3111, points = { { 1411, 4652, 4914 } } },
 					{ "npc", 3112, points = { { 1411, 4703, 4913 } } },
+					{ "object", 3719, points = { { 1411, 5422, 4285 } } },
 					{ "vendor", 66, points = { { 1429, 4179, 6713 } }, price = 25, quantity = 5, faction = "Alliance" },
 					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 23, quantity = 5, faction = "Alliance" },
 					{ "vendor", 2118, points = { { 1420, 6099, 5244 } }, price = 25, quantity = 5, faction = "Horde" },
