@@ -12,7 +12,10 @@
 -- the other faction can use are left out. The pack is only loaded when this
 -- provider is on, and its table is let go when it is turned off.
 -- Other sources (a connector) add their entries
--- to these (Trainers.SetExtra), as with the services.
+-- to these (Trainers.SetExtra), as with the services. Our places are named
+-- after the trainers who teach there, as the services are: first those our
+-- pack has (data.npcs, #400), then the player's own records and a
+-- connector's (Trainers.SetNames).
 
 local _, ns = ...
 local L = ns.L
@@ -67,44 +70,69 @@ function Trainers.Entries(data)
 	local locale, names = GetLocale(), data.names or {}
 	local faction = UnitFactionGroup("player")
 	local _, ownClass = UnitClass("player")
+	local function add(id, mapID, kind, what, x, y, place, roams)
+		local category, weight = kind, nil
+		if kind == "class" then
+			if ownClass and what ~= ownClass then
+				category, weight = "otherclass", Trainers.OTHER_WEIGHT
+			else
+				weight = Trainers.OWN_WEIGHT
+			end
+		end
+		local keywords = words("TRAINER", {})
+		words("TRAINER_" .. kind:upper(), keywords)
+		if what ~= "" then
+			words("TRAINER_" .. what:upper(), keywords)
+		end
+		if place then
+			keywords[#keywords + 1] = place:lower()
+		end
+		local map = ns.MapPlace(mapID)
+		entries[#entries + 1] = {
+			id = id,
+			name = L[nameKey(kind, what)],
+			byService = true, -- named after its NPCs when others know them (#392)
+			trainerKind = kind,
+			trainerWhat = what,
+			subtitle = place or (map and map.name) or nil,
+			category = category,
+			keywords = keywords,
+			weight = weight,
+			mapID = mapID,
+			x = x,
+			y = y,
+			roams = roams,
+			icon = Trainers.ICONS[kind],
+		}
+	end
 	for mapID, rows in pairs(data.maps) do
 		for i, row in ipairs(rows) do
 			local kind, what, side = row[1], row[2], row[5]
 			if Trainers.ICONS[kind] and (side == "" or not faction or side == faction) then
 				local place = row[7] > 0 and sameLanguage(row[6], locale) and names[row[6]] and names[row[6]][row[7]]
-				local category, weight = kind, nil
-				if kind == "class" then
-					if ownClass and what ~= ownClass then
-						category, weight = "otherclass", Trainers.OTHER_WEIGHT
-					else
-						weight = Trainers.OWN_WEIGHT
-					end
+				add(("%s:%s:%d:%d"):format(kind, what, mapID, i), mapID, kind, what, row[3] / 10000, row[4] / 10000,
+					place or nil, row[8] == true or nil) -- roams: an NPC who walks a route
+			end
+		end
+	end
+	-- the trainers our pack has by name (data.npcs, #400) with no place of
+	-- ours teaching the same near them: a place of their own, named after them
+	local limit = Trainers.WHO_NEAR * Trainers.WHO_NEAR
+	for i, npc in ipairs(data.npcs or {}) do
+		local side = npc[7] or ""
+		if sameLanguage(npc[4], locale) and (side == "" or not faction or side == faction) then
+			local kind, what = Trainers.WhatOf(npc[6])
+			local mapID, x, y = npc[1], npc[2] / 10000, npc[3] / 10000
+			local near = false
+			for _, row in ipairs(kind and data.maps[mapID] or {}) do
+				local dx, dy = row[3] / 10000 - x, row[4] / 10000 - y
+				if row[1] == kind and row[2] == what and dx * dx + dy * dy <= limit then
+					near = true
+					break
 				end
-				local keywords = words("TRAINER", {})
-				words("TRAINER_" .. kind:upper(), keywords)
-				if what ~= "" then
-					words("TRAINER_" .. what:upper(), keywords)
-				end
-				if place then
-					keywords[#keywords + 1] = place:lower()
-				end
-				local map = ns.MapPlace(mapID)
-				entries[#entries + 1] = {
-					id = ("%s:%s:%d:%d"):format(kind, what, mapID, i),
-					name = L[nameKey(kind, what)],
-					byService = true, -- named after its NPCs when others know them (#392)
-					trainerKind = kind,
-					trainerWhat = what,
-					subtitle = place or (map and map.name) or nil,
-					category = category,
-					keywords = keywords,
-					weight = weight,
-					mapID = mapID,
-					x = row[3] / 10000,
-					y = row[4] / 10000,
-					roams = row[8] == true or nil, -- an NPC who walks a route
-					icon = Trainers.ICONS[kind],
-				}
+			end
+			if kind and not near then
+				add(("%s:%s:%d:npc%d"):format(kind, what, mapID, i), mapID, kind, what, x, y)
 			end
 		end
 	end
@@ -172,6 +200,24 @@ function Trainers.WhatOf(title)
 	return nil
 end
 
+-- Who trains what where, from our pack (data.npcs): { { kind, what, mapID,
+-- x, y, name }, ... }, only those recorded in the player's language and
+-- whose title says what they teach (Trainers.WhatOf) (#400). Those with no
+-- place of ours near them have their own (Trainers.Entries).
+function Trainers.Who(data)
+	local list, locale = {}, GetLocale()
+	for _, npc in ipairs(data and data.npcs or {}) do
+		if sameLanguage(npc[4], locale) then
+			local kind, what = Trainers.WhatOf(npc[6])
+			if kind then
+				list[#list + 1] = { kind = kind, what = what, mapID = npc[1], x = npc[2] / 10000, y = npc[3] / 10000,
+					name = npc[5] }
+			end
+		end
+	end
+	return list
+end
+
 -- Whether the pack has a trainer on this map (for either faction): there, our
 -- own data replaces other sources (a connector)
 function Trainers.Covers(data, mapID)
@@ -205,6 +251,7 @@ end
 
 local provider
 local own -- our pack's entries, while on
+local ownWho -- our pack's trainers (Trainers.Who), while on
 local extra = {} -- source -> its entries (Trainers.SetExtra)
 local who = {} -- source -> who trains what where (Trainers.SetNames)
 
@@ -212,8 +259,9 @@ local function push()
 	if not (provider and provider:IsEnabled()) then
 		return
 	end
-	-- our places named after their NPCs (#392), then one per NPC and place
-	local lists = {}
+	-- our places named after their NPCs (#392), then one per NPC and place:
+	-- our pack's first (#400), then the player's own records and a connector's
+	local lists = { ownWho }
 	for _, source in ipairs({ "learned", "questiedb" }) do
 		lists[#lists + 1] = who[source]
 	end
@@ -254,11 +302,12 @@ provider = MapScoutAPI:RegisterProvider("trainers", {
 	filterAliases = aliases,
 	categories = categories,
 	OnEnable = function()
-		own = Trainers.Entries((ns.Packs.Get("trainers")))
+		local data = ns.Packs.Get("trainers")
+		own, ownWho = Trainers.Entries(data), Trainers.Who(data)
 		push()
 	end,
 	OnDisable = function()
-		own = nil
+		own, ownWho = nil, nil
 		ns.Packs.Release("trainers")
 	end,
 })

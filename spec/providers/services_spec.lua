@@ -63,6 +63,7 @@ describe("Providers/Services.lua", function()
 
 	after_each(function()
 		rawset(_G, "MapScoutDataForever", nil)
+		PACK.npcs = nil
 	end)
 
 	local function entries()
@@ -106,6 +107,40 @@ describe("Providers/Services.lua", function()
 		assert.are_not.equal(out[1].id, out[2].id)
 		-- with no NPC known there, it keeps the service's name
 		assert.are.equal("Banco", ns.Services.Expand({ bank }, {}, 0.015)[1].name)
+	end)
+
+	it("names our places after the NPCs our pack has, in the language they were recorded in (#400)", function()
+		PACK.npcs = {
+			{ "bank", 1455, 3520, 6110, "esES", "Barnum" }, -- by Las Arcas
+			{ "bank", 1455, 3510, 6120, "enUS", "Barnum (en)" }, -- recorded in another language
+			{ "inn", 1455, 3515, 6116, "esES", "Posadera" }, -- another service
+		}
+		start()
+		local names = {}
+		for _, e in ipairs(entries()) do
+			if e.category == "bank" and e.mapID == 1455 then
+				names[#names + 1] = e.name .. " | " .. tostring(e.subtitle)
+			end
+		end
+		assert.are.same({ "Barnum | Banco · Las Arcas" }, names)
+		assert.are.equal(1, #search("barnum"))
+		assert.are.same({ { category = "bank", mapID = 1455, x = 0.352, y = 0.611, name = "Barnum" } },
+			ns.Services.Who({ npcs = { PACK.npcs[1], PACK.npcs[2] } }))
+		assert.are.same({}, ns.Services.Who(nil))
+		-- a place the guard named after the NPC: the name once
+		local battle = { id = "battle:1455:5", name = "Maestro de batalla", subtitle = "Glordrum", category = "battle",
+			mapID = 1455, x = 0.5, y = 0.5, keywords = {}, byService = true }
+		local out = ns.Services.Expand({ battle }, { { { category = "battle", mapID = 1455, x = 0.5, y = 0.5,
+			name = "Glordrum" } } }, 0.015)
+		assert.are.same({ "Glordrum", "Maestro de batalla" }, { out[1].name, out[1].subtitle })
+		-- an NPC near two places of one service: only at the nearest (#400)
+		local mine = { id = "bank:1458:1", name = "Banco", category = "bank", mapID = 1458, x = 0.652, y = 0.44,
+			keywords = {}, byService = true }
+		local theirs = { id = "bank:1458:x", name = "Banco", category = "bank", mapID = 1458, x = 0.666, y = 0.441,
+			keywords = {}, byService = true }
+		out = ns.Services.Expand({ mine, theirs }, { { { category = "bank", mapID = 1458, x = 0.6663, y = 0.4414,
+			name = "Mortimer" }, { category = "bank", mapID = 1458, x = 0.6524, y = 0.4395, name = "Ofelia" } } }, 0.015)
+		assert.are.same({ "Ofelia", "Mortimer" }, { out[1].name, out[2].name })
 	end)
 
 	it("names each result after its service, with the place the game gave it", function()

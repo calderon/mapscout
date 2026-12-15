@@ -69,13 +69,32 @@ class TrainersTest(unittest.TestCase):
         self.assertEqual(unknown, ["Instructor de clases > Monje"])
         merged = trainers.merge(found)
         self.assertEqual([(p[0], p[1], p[2], p[7]) for p in merged], [
-            (1426, "riding", "", "Ultham Hierrocuerno"),
+            (1426, "riding", "", ""),  # an NPC: named after them in the game (#400)
             (1455, "class", "MAGE", "Sala de los Misterios"),
             (1455, "class", "PALADIN", "Sala de los Misterios"),
             (1455, "profession", "blacksmithing", "La Gran Fundición"),
             (1455, "weapon", "", "Bixi y Buliwyf"),
         ])
         self.assertEqual(merged[1][5:7], ("Alliance", "esES"))  # the guard's faction
+
+    def test_npcs_by_name(self):
+        rows = [dict(row, title="") for row in NPCS]
+        rows[1]["title"] = "Instructor de equitación"
+        with tempfile.TemporaryDirectory() as folder:
+            write_csv(folder, "npcs", rows)
+            who = trainers.npcs(folder)
+        self.assertEqual(who, [
+            (1426, 6382, 5011, "esES", "Ultham Hierrocuerno", "Instructor de equitación", "Alliance"),
+            (1455, 5000, 4200, "esES", "Grumnus Aceroforma", "", "Alliance"),  # by the guard's place: named after them
+            (1455, 2700, 1100, "esES", "Nittlebur", "", "Alliance"),  # a class trainer too: its title says what
+        ])
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "Trainers.lua")
+            trainers.write(path, "1.2.3.4", "2026-01-01", [], who)
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
+        self.assertIn('npcs = {\n\t\t\t{ 1426, 6382, 5011, "esES", "Ultham Hierrocuerno", '
+                      '"Instructor de equitación", "Alliance" },', text)
 
     def test_an_npc_who_walks_a_route(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -89,7 +108,7 @@ class TrainersTest(unittest.TestCase):
             path = os.path.join(folder, "Trainers.lua")
             trainers.write(path, "1.2.3.4", "2026-01-01", [riding])
             with open(path, encoding="utf-8") as source:
-                self.assertIn(", 1, true },", source.read())
+                self.assertIn(", \"\", 0, true },", source.read())
 
     def test_write(self):
         found = [(1455, "class", "MAGE", 0.2692, 0.1095, "Alliance", "esES", "Sala de los Misterios"),

@@ -159,13 +159,15 @@ def main(argv=None):
     for asked in unknown:
         print("services: unknown guard answer %r (add its words to services.py)" % asked)
     found_services = services.with_manual(found_services, services.manual(os.path.join(MANUAL, "services.csv")))
-    count = services.write(os.path.join(OUT, "Services.lua"), args.build, date, services.merge(found_services))
+    count = services.write(os.path.join(OUT, "Services.lua"), args.build, date, services.merge(found_services),
+                           services.npcs(HARVEST))
     print("Services.lua: %d places" % count)
 
     found_trainers, unknown = trainers.points(HARVEST, roaming)
     for asked in unknown:
         print("trainers: unknown guard answer %r (add its words to trainers.py)" % asked)
-    count = trainers.write(os.path.join(OUT, "Trainers.lua"), args.build, date, trainers.merge(found_trainers))
+    count = trainers.write(os.path.join(OUT, "Trainers.lua"), args.build, date, trainers.merge(found_trainers),
+                           trainers.npcs(HARVEST))
     print("Trainers.lua: %d trainers" % count)
 
     count = graveyards.write(os.path.join(OUT, "SpiritHealers.lua"), args.build, date, graveyards.points(HARVEST))

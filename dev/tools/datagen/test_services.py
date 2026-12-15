@@ -83,11 +83,11 @@ class ServicesTest(unittest.TestCase):
         merged = services.merge(found)
         kinds = [(p[0], p[1], p[6], p[7]) for p in merged]
         self.assertEqual(kinds, [
-            (1454, "bank", "Banquera", ""),  # no guard there: the NPC
+            (1454, "bank", "", ""),  # no guard there: the NPC (named after them in the game, #400)
             (1455, "bank", "Las Arcas", ""),  # the guard's bank, not Barnum
             (1455, "mailbox", "Buzón de Forjaz", ""),  # the opened one at the same place is the same
             (1455, "mailbox", "", ""),
-            (1455, "repair", "Herrero", ""),
+            (1455, "repair", "", ""),
             (1455, "barber", "Peluquería de Forjaz", ""),
             (1455, "battle", "Glordrum", "alterac"),  # one point per battleground
             (1455, "battle", "Donal", "arathi"),
@@ -103,7 +103,7 @@ class ServicesTest(unittest.TestCase):
             write_csv(folder, "npcs", NPCS)
             found, _ = services.points(folder, {9, 2460})
         repair = [p for p in found if p[1] == "repair"][0]
-        self.assertEqual(repair[6:], ("Herrero", "", True))
+        self.assertEqual(repair[5:], ("", "", "", True))
         bank = [p for p in found if p[1] == "bank" and p[0] == 1454][0]
         self.assertEqual(len(bank), 8)  # stands still
         with tempfile.TemporaryDirectory() as folder:
@@ -111,8 +111,29 @@ class ServicesTest(unittest.TestCase):
             services.write(path, "1.2.3.4", "2026-01-01", services.merge(found))
             with open(path, encoding="utf-8") as source:
                 text = source.read()
-        self.assertIn('{ "repair", 5000, 5000, "Alliance", "esES", 3, "", true },', text)
-        self.assertIn('{ "bank", 4000, 4000, "Horde", "esES", 1 },', text)
+        self.assertIn('{ "repair", 5000, 5000, "Alliance", "", 0, "", true },', text)
+        self.assertIn('{ "bank", 4000, 4000, "Horde", "", 0 },', text)
+
+    def test_npcs_by_name(self):
+        with tempfile.TemporaryDirectory() as folder:
+            write_csv(folder, "npcs", NPCS + [
+                {"npc": "2460", "name": "Barnum", "faction": "Alliance", "services": "bank", "uiMap": "1455",
+                 "x": "0.3452", "y": "0.5893"},  # the same NPC twice: once
+                {"npc": "11", "name": "", "faction": "Alliance", "services": "bank", "uiMap": "1455",
+                 "x": "0.1", "y": "0.1"},  # no name: nothing to name a place after
+            ])
+            who = services.npcs(folder)
+        self.assertEqual(who, [
+            ("bank", 1454, 4000, 4000, "esES", "Banquera"),
+            ("bank", 1455, 3452, 5893, "esES", "Barnum"),  # where the guard's bank is too: it is named after them
+            ("repair", 1455, 5000, 5000, "esES", "Herrero"),
+        ])
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "Services.lua")
+            services.write(path, "1.2.3.4", "2026-01-01", [], who)
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
+        self.assertIn('npcs = {\n\t\t\t{ "bank", 1454, 4000, 4000, "esES", "Banquera" },', text)
 
     def test_manual_only_where_not_harvested(self):
         with tempfile.TemporaryDirectory() as folder:

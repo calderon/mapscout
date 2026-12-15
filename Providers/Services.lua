@@ -16,10 +16,11 @@
 -- Services, and its toggles work for every source.
 -- A service an NPC gives is named after the NPC (#392): "Morg Tuerzarbol",
 -- subtitle "Repairs · Darkshire". Our places (from city guards, which don't
--- say who) take the names of the NPCs other sources know of that service
--- there (Services.SetNames: a connector's, the player's own records), one
--- result each; with none known, it keeps the service's name. Objects
--- (mailbox, anvil, forge) keep it always.
+-- say who) take the names of the NPCs who give that service there: first
+-- those our pack has (data.npcs, recorded in the game, #400), then those
+-- other sources know of (Services.SetNames: the player's own records, a
+-- connector's), one result each; with none known, it keeps the service's
+-- name. Objects (mailbox, anvil, forge) keep it always.
 
 local _, ns = ...
 local L = ns.L
@@ -102,6 +103,18 @@ function Services.Entries(data)
 	return entries
 end
 
+-- Who gives each service, from our pack (data.npcs): { { category, mapID, x,
+-- y, name }, ... }, only those recorded in the player's language (#400)
+function Services.Who(data)
+	local list, locale = {}, GetLocale()
+	for _, npc in ipairs(data and data.npcs or {}) do
+		if BY_ID[npc[1]] and sameLanguage(npc[5], locale) then
+			list[#list + 1] = { category = npc[1], mapID = npc[2], x = npc[3] / 10000, y = npc[4] / 10000, name = npc[6] }
+		end
+	end
+	return list
+end
+
 -- Whether the pack has this service on this map (for either faction): there,
 -- our own data replaces other sources (a connector)
 function Services.Covers(data, mapID, kindID)
@@ -139,6 +152,7 @@ end
 
 local provider
 local own -- our pack's entries, while on
+local ownWho -- our pack's NPCs (Services.Who), while on
 local extra = {} -- source -> its entries (Services.SetExtra)
 local who = {} -- source -> { { category, mapID, x, y, name }, ... } (Services.SetNames)
 
@@ -155,9 +169,9 @@ local function push()
 	if not (provider and provider:IsEnabled()) then
 		return
 	end
-	-- named after their NPCs, then one per NPC and place: the player's own
-	-- records (#212) win over other sources
-	local lists, sources = {}, {}
+	-- named after their NPCs, then one per NPC and place: our pack's first
+	-- (#400), then the player's own records (#212), then other sources
+	local lists, sources = { ownWho }, {}
 	for source in pairs(who) do
 		sources[#sources + 1] = source
 	end
@@ -194,11 +208,12 @@ provider = MapScoutAPI:RegisterProvider("services", {
 	filterAliases = ns.Words("SERVICES"),
 	categories = categories,
 	OnEnable = function()
-		own = Services.Entries((ns.Packs.Get("services")))
+		local data = ns.Packs.Get("services")
+		own, ownWho = Services.Entries(data), Services.Who(data)
 		push()
 	end,
 	OnDisable = function()
-		own = nil
+		own, ownWho = nil, nil
 		ns.Packs.Release("services")
 	end,
 })

@@ -62,6 +62,7 @@ describe("Providers/Trainers.lua", function()
 
 	after_each(function()
 		rawset(_G, "MapScoutDataForever", nil)
+		PACK.npcs = nil
 	end)
 
 	local function entries()
@@ -95,6 +96,47 @@ describe("Providers/Trainers.lua", function()
 		} }, 0.015)
 		assert.are.equal(1, #out)
 		assert.are.same({ "Jennea", "Instructor de magos · Ventormenta" }, { out[1].name, out[1].subtitle })
+	end)
+
+	it("names our places after the trainers our pack has, by what their title says they teach (#400)", function()
+		PACK.npcs = {
+			{ 1455, 2700, 1100, "esES", "Jennea Cannon", "Instructora de magos" }, -- by Sala de los Misterios
+			{ 1455, 2690, 1090, "esES", "Maginor Dumas", "Mago maestro" }, -- by it too
+			{ 1455, 2695, 1095, "esES", "Pescador", "Pescador" }, -- the title doesn't say what
+			{ 1455, 5020, 4320, "enUS", "Grumnus", "Blacksmithing Trainer" }, -- recorded in another language
+		}
+		start()
+		local names = {}
+		for _, e in ipairs(entries()) do
+			if e.mapID == 1455 and e.trainerWhat ~= "WARRIOR" and e.trainerKind ~= "weapon" then
+				names[#names + 1] = e.name .. " | " .. tostring(e.subtitle)
+			end
+		end
+		table.sort(names)
+		assert.are.same({ "Instructor de herrería | La Gran Fundición",
+			"Jennea Cannon | Instructor de magos · Sala de los Misterios",
+			"Maginor Dumas | Instructor de magos · Sala de los Misterios" }, names)
+		assert.are.same({ { kind = "class", what = "MAGE", mapID = 1455, x = 0.27, y = 0.11, name = "Jennea Cannon" } },
+			ns.Trainers.Who({ npcs = { PACK.npcs[1], PACK.npcs[3] } }))
+	end)
+
+	it("adds the trainers our pack has with no place of ours near them, named after them (#400)", function()
+		PACK.npcs = {
+			{ 1453, 4960, 8590, "esES", "Jennea Cannon", "Instructor de magos", "Alliance" },
+			{ 1453, 4914, 8759, "esES", "Maginor Dumas", "Mago maestro", "Alliance" },
+			{ 1458, 4919, 1826, "esES", "Aelthalyste", "Instructor de sacerdotes", "Horde" }, -- the other faction's
+			{ 1453, 5000, 5000, "esES", "Warg", "Pescador", "" }, -- the title doesn't say what
+		}
+		start()
+		local names = {}
+		for _, e in ipairs(entries()) do
+			if e.mapID ~= 1455 and e.mapID ~= 1454 then
+				names[#names + 1] = e.name .. " | " .. tostring(e.subtitle) .. " | " .. e.category
+			end
+		end
+		table.sort(names)
+		assert.are.same({ "Jennea Cannon | Instructor de magos · Ciudad de Ventormenta | class",
+			"Maginor Dumas | Instructor de magos · Ciudad de Ventormenta | class" }, names)
 	end)
 
 	it("names each result after what it teaches, with the place the game gave it", function()

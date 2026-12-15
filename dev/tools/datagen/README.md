@@ -265,10 +265,17 @@ game (`ns.PlaceOnMap`).
   say their battleground (the guard's submenu, `BATTLEGROUNDS` in
   `services.py`), one point each. For one service on one map, the places a
   guard gave win over the NPCs talked to (they stand inside); every mailbox
-  opened adds up.
+  opened adds up. `npcs` keeps every service NPC talked to by name, in the
+  language recorded (#400): MapScout names the places near them after them,
+  with or without QuestieDB. A place found by talking to its NPC has no place
+  name of its own: the NPC's names it.
 - `Trainers.lua`: class, profession, riding and weapon trainers, per map, with
   what they teach (class token or profession), the faction and the place's
   name, as in `Services.lua`. The guard's place wins over the NPC talked to.
+  `npcs` keeps every trainer talked to by name, title and faction: MapScout
+  tells from the title what they teach (as with the player's own records),
+  names the places near them after them, and adds a place of its own for one
+  with none near.
 - `SpiritHealers.lua`: one spirit healer per graveyard, per map (`graveyards.py`).
 - `MeetingStones.lua`: one point per meeting stone, per map, with the group finder activities it opens (`meetingstones.py`; clicks within 0.01 of each other are one stone, their average).
   Records on the same map within 0.02 of each other are one graveyard; its

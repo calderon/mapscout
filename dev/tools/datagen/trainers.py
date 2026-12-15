@@ -9,6 +9,8 @@ from our harvest mode (Debug/Harvest.lua), measured in the game:
 - npcs.csv: the trainers a player talked to (service "trainer"), with the skill
   their window teaches ("Riding"). Only riding and professions are told apart
   this way: a class trainer teaches its class's schools ("Fire"), not its class.
+  Every trainer is also kept by name and title (npcs()): the addon tells
+  from the title what they teach and names our places after them (#400).
 
 For one trainer on one map, the guard's places win (the trainer stands in the
 building the guard points to). Each trainer is a kind ("class", "profession",
@@ -126,10 +128,23 @@ def points(folder, roaming=frozenset()):
         trainer = npc_trainer(row.get("skill", ""))
         ui_map = int(row["uiMap"])
         if trainer and (ui_map,) + trainer not in from_guards:
+            # no place name: the NPC's own (npcs()) names it in the game (#400)
             point = (ui_map, trainer[0], trainer[1], float(row["x"]), float(row["y"]),
-                     services._faction(row["faction"]), row.get("locale") or services.DEFAULT_LOCALE, row["name"])
+                     services._faction(row["faction"]), "", "")
             found.append(point + (True,) if int(row["npc"]) in roaming else point)
     return found, sorted(set(unknown))
+
+
+def npcs(folder):
+    """[(uiMap, x, y, locale, name, title, faction)]: the trainers talked to,
+    in the language they were recorded in (#400). Sorted."""
+    out = set()
+    for row in services._read(folder, "npcs"):
+        if "trainer" in row["services"].split() and row["name"]:
+            out.add((int(row["uiMap"]), to_int(float(row["x"])), to_int(float(row["y"])),
+                     row.get("locale") or services.DEFAULT_LOCALE, row["name"], row.get("title") or "",
+                     services._faction(row["faction"])))
+    return sorted(out, key=lambda n: (n[0], n[3], n[4], n[1], n[2]))
 
 
 def merge(found):
@@ -144,8 +159,9 @@ def merge(found):
     return sorted(out, key=lambda p: (p[0], KINDS.index(p[1]), p[2], p[3], p[4]))
 
 
-def write(path, version, date, found):
-    """Writes Trainers.lua; names are numbered in their order of appearance."""
+def write(path, version, date, found, who=()):
+    """Writes Trainers.lua (who: npcs()); names are numbered in their order
+    of appearance."""
     names, index, rows = {}, {}, {}
     for point in found:
         ui_map, kind, what, x, y, faction, locale, name = point[:8]
@@ -181,6 +197,13 @@ def write(path, version, date, found):
         for row in rows[ui_map]:
             out.append("\t\t\t\t%s," % lua.row(row))
         out.append("\t\t\t},")
+    out.append("\t\t},")
+    out.append("\t\t-- { uiMapID, x, y, locale, name, title, faction }, ...: the trainers talked to, by their")
+    out.append("\t\t-- name and title in that language: MapScout tells what they teach from the title, names")
+    out.append("\t\t-- the places near them after them, and adds them where there is none")
+    out.append("\t\tnpcs = {")
+    for npc in who:
+        out.append("\t\t\t%s," % lua.row(list(npc)))
     out.append("\t\t},")
     out.append("\t\tnames = {")
     for locale in sorted(names):
