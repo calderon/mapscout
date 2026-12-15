@@ -16,6 +16,7 @@
 --   pools      fishing pools fished in (#462)
 --   drops      where items drop, and from what
 --   stock      what vendors sell (how many items)
+--   training   what trainers teach (how many spells)
 -- Each group says how many it has and how many are not sent yet, and one line
 -- per record with what will be sent of it (name, what it is, where); a sent
 -- one says so. Opened from the options and the link in /ms contribute status
@@ -32,7 +33,7 @@ local LINK_COLOR = "ff71d5ff" -- as the game's links
 local View = {}
 Contribute.View = View
 
-View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "opened", "pools", "drops", "stock" }
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "opened", "pools", "drops", "stock", "training" }
 
 -- Which group a kept record is in (kind as in Contribute.KINDS)
 local function groupOf(kind, entry)
@@ -193,6 +194,14 @@ function LINE.stock(e)
 		n = n + 1
 	end
 	return ("%s · %s"):format(e.name or "?", n == 1 and L.CONTRIBUTE_STOCK_ONE or L.CONTRIBUTE_STOCK:format(n))
+end
+
+function LINE.training(e)
+	local n = 0
+	for _ in pairs(e.services or {}) do
+		n = n + 1
+	end
+	return ("%s · %s"):format(e.name or "?", n == 1 and L.CONTRIBUTE_TRAINING_ONE or L.CONTRIBUTE_TRAINING:format(n))
 end
 
 function LINE.kills(e)

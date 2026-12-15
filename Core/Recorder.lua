@@ -43,6 +43,8 @@
 --     (#432)
 --   "stock": what a vendor sells, when its window opens
 --     (Core/RecorderStock.lua)
+--   "training": what a trainer teaches, when its window opens
+--     (Core/RecorderTraining.lua, #541)
 -- When an entrance or a death happened but gave no place, record is nil and
 -- why says what there was: entrance { name, kind, instance, age, noPosition },
 -- death { map, continent }.

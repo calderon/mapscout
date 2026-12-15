@@ -52,6 +52,9 @@
 --        source and place (Recorder.AddDrop, within PackCheck.YARDS.drops)
 --   stock  what vendors sell, by NPC ID: every item any look showed
 --        (Recorder.AddStock); sent again when an item was added
+--   training  what trainers teach, by NPC ID: every spell any look showed
+--        (Recorder.AddTraining, #541); sent again when one was added or
+--        changed
 --   pack the data pack's version the records were last checked against
 --   quiet true when the chat should not say each location saved
 --   noremind  true when the chat should not remind to send
@@ -59,7 +62,8 @@
 --   ask  the answer to the question asked the first time (Core/ContributeAsk.lua)
 -- Only what the data pack lacks is kept (Core/PackCheck.lua): a service, a
 -- mailbox, an entrance or a graveyard the pack has near that place is not;
--- quests and vendors' stock are not in the pack yet, so all are kept.
+-- quests, vendors' stock and trainers' spells are not in the pack yet, so all
+-- are kept.
 -- When the pack changes version, what it has gained is dropped, sent or not.
 -- Each kind holds at most MAX records (vendors apart from the other NPCs,
 -- MAX.vendors); when full, a sent one makes room.
@@ -77,9 +81,10 @@ local Contribute = {}
 ns.Contribute = Contribute
 
 Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills",
-	"sightings", "opened", "pools", "drops", "stock" }
+	"sightings", "opened", "pools", "drops", "stock", "training" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
-	quests = 150, questitems = 150, kills = 150, sightings = 100, opened = 100, pools = 100, drops = 200, stock = 100 }
+	quests = 150, questitems = 150, kills = 150, sightings = 100, opened = 100, pools = 100, drops = 200, stock = 100,
+	training = 100 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -420,6 +425,20 @@ function keep.stock(record)
 		return nil
 	end
 	local entry, changed = Recorder.AddStock(stock, timeless(record))
+	if changed > 0 then
+		entry.sent = nil
+	end
+	return nil
+end
+
+-- What a trainer teaches: a new or changed spell makes it new again (not
+-- sent yet). Kept without a chat line, like a vendor's stock.
+function keep.training(record)
+	local training = store().training
+	if not training[record.npc] and not fits("training", false) then
+		return nil
+	end
+	local entry, changed = Recorder.AddTraining(training, timeless(record))
 	if changed > 0 then
 		entry.sent = nil
 	end
