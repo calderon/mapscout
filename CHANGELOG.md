@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.2.0](https://github.com/calderon/mapscout/compare/v2.1.0...v2.2.0) (2026-12-15)
+
+
+### Features
+
+* find where to learn a spell or recipe ([aad0348](https://github.com/calderon/mapscout/commit/aad03485bceb913c24d69bda6fb31fa1843f2439)), refs [#542](https://github.com/calderon/mapscout/issues/542)
+* name services and trainers after their recorded NPCs without QuestieDB ([5388d9c](https://github.com/calderon/mapscout/commit/5388d9cf43cc0e58ff7f5b7e2b02e6c85e210887)), refs [#400](https://github.com/calderon/mapscout/issues/400)
+* record what trainers teach ([b6d46a5](https://github.com/calderon/mapscout/commit/b6d46a58fbe50116572b97d37a4532d247d2f01d)), refs [#541](https://github.com/calderon/mapscout/issues/541)
+
 ## [2.1.0](https://github.com/calderon/mapscout/compare/v2.0.0...v2.1.0) (2026-12-15)
 
 
