@@ -88,9 +88,9 @@ function QuestActions.Share(result)
 	end
 	local L_ = log()
 	local old = L_.GetSelectedQuest and L_.GetSelectedQuest()
-	L_.SetSelectedQuest(questID)
+	ns.SelectQuest(questID)
 	QuestLogPushQuest()
-	L_.SetSelectedQuest(old or 0)
+	ns.SelectQuest(old or 0)
 end
 
 function QuestActions.CanAbandon(result)
@@ -107,11 +107,11 @@ function QuestActions.AbandonNow(questID)
 		return false
 	end
 	local old = L_.GetSelectedQuest and L_.GetSelectedQuest()
-	L_.SetSelectedQuest(questID)
+	ns.SelectQuest(questID)
 	L_.SetAbandonQuest()
 	L_.AbandonQuest()
 	if old and old ~= questID then
-		L_.SetSelectedQuest(old)
+		ns.SelectQuest(old)
 	end
 	return true
 end

@@ -303,12 +303,12 @@ local function logText(questID, index, record, rewards)
 		return nil
 	end
 	local old = call(log.GetSelectedQuest)
-	log.SetSelectedQuest(questID)
+	ns.SelectQuest(questID)
 	local text, objective = GetQuestLogQuestText(index)
 	if rewards then
 		logRewards(record, questID)
 	end
-	log.SetSelectedQuest(old or 0)
+	ns.SelectQuest(old or 0)
 	return text, objective
 end
 
