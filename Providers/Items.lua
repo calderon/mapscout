@@ -12,10 +12,10 @@
 -- ("Aldren Córdono · Stormwind · 10s 12c"), "limited" when it has only some
 -- in stock, and the tokens it asks for instead of a price. An item only sold
 -- is found the same way. Vendors of the other faction are left out.
--- Other sources (an adapter, Items.SetExtra: QuestieDB's, #263) add vendors
+-- Other sources (a connector, Items.SetExtra, #263) add vendors
 -- without a price; a vendor whose stock the pack knows comes only from the
 -- pack, and an item only they know is a result too.
--- QuestieDB knows where thousands of items drop (#384): of those, the result
+-- A connector knows where thousands of items drop (#384): of those, the result
 -- keeps only the item's names and the maps of its sources (entry.zones); the
 -- sources are worked out when a search finds it (entry.loadSources, read
 -- through ns.SourcesOf), never kept in the item. The list shows an item once
@@ -209,16 +209,15 @@ function Items.Source(data, itemID, row, locale)
 	return source
 end
 
--- An NPC's title ("Tailoring Supplies"), from QuestieDB, or nil
+-- An NPC's title ("Tailoring Supplies"), from another source (a connector:
+-- API/Lookups.lua), or nil
 function Items.NpcTitle(npcID)
-	local adapter = ns.QuestieAdapter
-	local npc = adapter and adapter.db and adapter.db.Npc
-	local title = npc and npc.subName and npc.subName(npcID)
-	return type(title) == "string" and title ~= "" and title or nil
+	local title = ns.Lookups and ns.Lookups.Ask("npcTitle", npcID)
+	return title ~= "" and title or nil
 end
 
 -- A creature's levels { lowest, highest }: our pack's when its creatures are
--- loaded (@creature on), else QuestieDB's, else nil
+-- loaded (@creature on), else another source's, else nil
 function Items.CreatureLevels(npcID)
 	local packs = ns.Packs
 	if packs.IsBuilt("creatures") then
@@ -228,14 +227,10 @@ function Items.CreatureLevels(npcID)
 			return creature.levels
 		end
 	end
-	local adapter = ns.QuestieAdapter
-	local npc = adapter and adapter.db and adapter.db.Npc
-	if npc and npc.minLevel then
-		local low = npc.minLevel(npcID)
-		local high = npc.maxLevel and npc.maxLevel(npcID)
-		if type(low) == "number" and low > 0 then
-			return { low, type(high) == "number" and high >= low and high or low }
-		end
+	local levels = ns.Lookups and ns.Lookups.Ask("npcLevels", npcID)
+	local low, high = levels and levels[1], levels and levels[2]
+	if type(low) == "number" and low > 0 then
+		return { low, type(high) == "number" and high >= low and high or low }
 	end
 	return nil
 end
@@ -443,7 +438,7 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known, mo
 		icon = clientItem("GetItemIconByID", itemID) or Items.ICON,
 		weight = quest and Items.QUEST_WEIGHT or nil,
 		forQuest = quest, -- its subtitle says so, also in each zone (UI/Results.lua)
-		zones = (later and #sources == 0 and more.zones) or maps, -- QuestieDB's own list: shared by many items
+		zones = (later and #sources == 0 and more.zones) or maps, -- the other source's own list: shared by many items
 		origin = origin,
 	}
 	if later then

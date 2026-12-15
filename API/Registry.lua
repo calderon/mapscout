@@ -681,8 +681,8 @@ function Registry.SetCategoryEnabled(id, categoryID, on)
 	notify("categories", id, categoryID)
 end
 
--- More categories for a provider already registered, after its own (for
--- MapScout's own providers, not in the public API): the QuestieDB adapter
+-- More categories for a provider already registered, after its own
+-- (public as MapScoutAPI:AddCategories, API/Settings.lua): a connector
 -- adds the kinds of service only it gives to our services. Before its
 -- entries are pushed (they are checked against its categories).
 -- list: { { id, name, filter, filterAliases }, ... }; ids it has are skipped.

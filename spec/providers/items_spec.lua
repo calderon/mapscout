@@ -143,16 +143,15 @@ describe("Providers/Items.lua", function()
 	it("says a creature source's level when known: ours, else QuestieDB's (#406)", function()
 		start()
 		LoadAddonFile("Providers/Creatures.lua", ns)
-		ns.QuestieAdapter = { db = { Npc = {
-			minLevel = function(id) return id == 40 and 5 or nil end,
-			maxLevel = function(id) return id == 40 and 7 or nil end,
-		} } }
+		ns.Lookups = { Ask = function(name, id) -- a connector knows its levels
+			return name == "npcLevels" and id == 40 and { 5, 7 } or nil
+		end }
 		local data = PACK
 		local miner = ns.Items.Source(data, 2589, data.items[2589].sources[1], "esES")
 		assert.are.equal("Nivel 5–7", miner.subtitle)
 		local other = ns.Items.Source(data, 2589, data.items[2589].sources[2], "esES")
 		assert.are.equal("Criatura", other.subtitle) -- not known
-		ns.QuestieAdapter = nil
+		ns.Lookups = nil
 	end)
 
 	it("calls what was fished Fishing, where players fished, with the rod's icon (#462)", function()
@@ -239,12 +238,14 @@ describe("Providers/Items.lua", function()
 
 		it("say what the vendor sells, as its title, before the price (#404)", function()
 			start()
-			ns.QuestieAdapter = { db = { Npc = { subName = function(id) return id == 1214 and "Suministros de sastrería" or nil end } } }
+			ns.Lookups = { Ask = function(name, id)
+				return name == "npcTitle" and id == 1214 and "Suministros de sastrería" or nil
+			end }
 			local thread = ns.Items.Entry(DATA, 2321, DATA.items[2321], "esES", nil, "Alliance")
 			assert.are.equal("Suministros de sastrería · 10" .. SILVER .. " 12" .. COPPER, thread.sources[1].subtitle)
 			assert.are.equal("Tharynn", ns.Items.VendorSource(66, "Tharynn", 1455, 0.5, 0.5, "Suministros").name)
 			assert.are.equal("Suministros", ns.Items.VendorSource(66, "Tharynn", 1455, 0.5, 0.5, "Suministros").subtitle)
-			ns.QuestieAdapter = nil
+			ns.Lookups = nil
 		end)
 
 		it("leave an item out when only the other faction sells it; neutral ones stay", function()

@@ -83,7 +83,7 @@ describe("Adapters/QuestieDBServices.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		local frame = FakeFrames[before + 1]
 		local files = { "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "API/MapScoutAPI.lua",
-			"API/Registry.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua" }
+			"API/Registry.lua", "API/Lookups.lua", "Search/Query.lua", "Search/Index.lua", "Search/Engine.lua" }
 		files[#files + 1] = "Providers/Services.lua"
 		files[#files + 1] = "Providers/Trainers.lua"
 		for _, file in ipairs({ "Adapters/QuestieDB.lua", "Adapters/QuestieDBServices.lua", "UI/Map.lua" }) do

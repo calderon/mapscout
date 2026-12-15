@@ -373,7 +373,7 @@ function Results.ItemByZone(entry, openMapID, words)
 		end
 		-- here: its zone is the open map or inside it, or the open map is inside
 		-- that zone (a cave); never a whole continent the open zone is in (a
-		-- QuestieDB spawn on no zone: "Eastern Kingdoms" while in Loch Modan)
+		-- a connector's spawn on no zone: "Eastern Kingdoms" while in Loch Modan)
 		local open = ns.MapPlace(openMapID)
 		local inZone = zoneID ~= nil and open ~= nil
 			and (ns.IsMapInside(zoneID, openMapID) or open.zoneID == zoneID)

@@ -2,7 +2,7 @@
 -- Opens MapScout's quest panel (UI/QuestWindow.lua) with what is known of
 -- the quest (Core/QuestInfo.lua): a quest in the player's log from the game,
 -- live, with the player's progress (#369); any other from our data pack,
--- then QuestieDB (#370). Forever's own quest details live only in the world
+-- then a connector's (#370). Forever's own quest details live only in the world
 -- map's quest panel, and opening them from an addon leaves the map tainted,
 -- so MapScout never does. Any result with a questID gets it, whichever
 -- provider made it.

@@ -180,11 +180,13 @@ describe("Providers/Books.lua", function()
 
 	it("says who to hand it in to, from QuestieDB, until it is handed in", function()
 		pack.books = { [409562] = { items = { 209845 }, quests = { 79001 } } }
-		ns.QuestieAdapter = { db = {
-			Quest = { finishedBy = function() return { { 7 } } end },
-			Npc = { name = function(id) return id == 7 and "Garion Wendell" or nil end },
-			Object = { questStarts = function() return nil end },
-		} }
+		ns.Lookups = { -- a connector knows who takes it back
+			Has = function(name) return name == "questWho" end,
+			Ask = function(name)
+				return name == "questWho" and { givers = {}, enders = { { name = "Garion Wendell", kind = "npc", id = 7 } } }
+					or nil
+			end,
+		}
 		local book = reload()
 		local lines = {}
 		local tooltip = { AddLine = function(_, text) lines[#lines + 1] = text end }
@@ -194,7 +196,7 @@ describe("Providers/Books.lua", function()
 		lines = {}
 		ns.Books.AddStatus(tooltip, book)
 		assert.are.same({ ns.L.BOOKS_DONE }, lines) -- handed in: no need to say where
-		ns.QuestieAdapter = nil
+		ns.Lookups = nil
 	end)
 
 	it("adds another source's books where the pack has none, named after their quest", function()

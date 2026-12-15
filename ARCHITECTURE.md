@@ -238,6 +238,10 @@ What the client cannot tell us at runtime (NPC services, mailboxes and other obj
 
 `API/Settings.lua` makes public `Registry.AddSettings`, `GetSetting`, `AddCategories` and `Listen`: `MapScoutAPI:AddSettings` and `AddCategories` check the lists first and say what is wrong; `GetSetting` gives a boolean; `ListenProviders(owner, fn)` passes every registry change to the owner's function (safely), login turn-ons included, which `PROVIDER_TOGGLED` leaves out on purpose (#488). The options already list any provider's settings (`Options/Categories.lua`), and they are saved as `"providerID.settingID"`, so a connector keeping its provider id keeps what players chose.
 
+## Questions another addon answers (#425)
+
+`API/Lookups.lua`: items (an NPC's title and levels), books (the quests that start at one, who takes them back) and quest cards (title, level, objective lines, givers, enders, the turn-in NPC's spot) ask `ns.Lookups.Ask(question, ...)` instead of reading QuestieDB. Sources answer with `MapScoutAPI:SetLookup(source, question, fn)`; the first to answer wins, in the order they came, and a failure or wrong type is "not known". The QuestieDB adapter answers all six (`QuestieAdapter.LOOKUPS`), so nothing outside the connector reads QuestieDB any more; `Debug/Perf.lua` (development only, not in the zip) still measures the adapter's tables and goes with it in #426.
+
 ## Performance budget
 
 Measured on Daniel's Mac in Forever (2026-12-03, #86) with every provider on, QuestieDB and GatherMate2 loaded, 12 providers and 3,670 indexed entries. Searches measured again on 2026-12-06 (#347) with QuestieDB's creatures (#301): 13 providers, 11,025 entries, 16,854 different words. The game's addon profiler (`C_AddOnProfiler`) gives MapScout's CPU time per frame; a frame of the whole game took about 10 ms.

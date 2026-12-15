@@ -167,6 +167,23 @@ New in MapScout 2.1. A provider can have on/off settings of its own, shown in Ma
 | `MapScoutAPI:ListenProviders(owner, fn)` | `true`/`false` | `fn(what, providerID, ...)` on every change in providers: `"registered"`, `"toggled"` (enabled), `"entries"`, `"categories"`, `"setting"` (settingID), `"invalidate"` (mapID), `"removed"`. Unlike the `PROVIDER_TOGGLED` event, providers turned on at login are told too. One function per owner. |
 | `MapScoutAPI:UnlistenProviders(owner)` | — | Stops it. |
 
+## Answering MapScout's questions
+
+New in MapScout 2.1. Some things MapScout shows come from whoever knows them: an NPC's title under a vendor, a creature's levels, who gives and takes back a quest on its card, which quests start at a book. MapScout asks; any addon can answer with `MapScoutAPI:SetLookup(source, question, fn)` (`fn` nil: stops answering). Returns `true`, or `false` for an unknown question, an empty source or `"mapscout"`.
+
+The first source to answer wins, in the order they were given; our data pack still goes first where it has the answer. A function that fails, or answers with the wrong type, counts as not knowing. `source` is also the result's origin in its tooltip.
+
+| Question | `fn(...)` | Answer |
+|---|---|---|
+| `questInfo` | `questID` | `{ title, level, lines = { objective lines } }` |
+| `questWho` | `questID` | `{ givers = { { name, kind, id } }, enders = { ... }, requiredLevel }`; `kind`: `"npc"`, `"object"` or `"item"` |
+| `objectQuests` | `objectID` | `{ questID, ... }`: the quests that start at that object |
+| `npcTitle` | `npcID` | Its title, `"Tailoring Supplies"` |
+| `npcLevels` | `npcID` | `{ lowest, highest }` |
+| `npcSpot` | `npcID` | `{ mapID, x, y }` (0–1): one place where it stands |
+
+Answer `nil` when you don't know. Keep the functions quick: they are called while a tooltip or card is shown.
+
 ## Example: Bridge
 
 ```lua
