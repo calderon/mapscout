@@ -65,6 +65,7 @@ Providers/Books.lua
 Providers/Gathering.lua
 Providers/Creatures.lua
 Providers/Items.lua
+Providers/Spells.lua
 Providers/Quests.lua
 Adapters/Learned.lua
 UI/Map.lua

@@ -22,5 +22,6 @@ SpiritHealers.lua
 MeetingStones.lua
 Creatures.lua
 Items.lua
+Spells.lua
 Gathering.lua
 Quests.lua

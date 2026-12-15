@@ -203,6 +203,11 @@ describe("Core/RecorderTraining.lua", function()
 				[2576] = { level = 0, rank = 50, cost = 600, state = "unavailable" } } })
 			assert.are.equal(1, dearer)
 			assert.are.equal(600, training[3175].services[2576].cost)
+			-- a player who already meets it sees 0 (Forever): the highest seen stays
+			local _, met = Recorder.AddTraining(training, { npc = 3175, services = {
+				[2576] = { level = 0, rank = 0, cost = 600, state = "available" } } })
+			assert.are.equal(0, met)
+			assert.are.equal(50, training[3175].services[2576].rank)
 		end)
 	end)
 end)

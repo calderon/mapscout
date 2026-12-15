@@ -10,8 +10,9 @@
 --   name      its name, as the game wrote it (the client's language)
 --   skill     the skill line it teaches ("Minería"), or nil (a class trainer)
 --   services  spell ID -> { level, rank, cost, item, state }
---     level  the character level it needs (0: none)
---     rank   the skill rank it needs (a profession's; 0: none)
+--     level  the character level it needs (0: none, or the player already
+--            has it: Forever gives 0 then, seen 15/12/2026)
+--     rank   the skill rank it needs (a profession's; 0: none or already had)
 --     cost   in copper
 --     item   what a recipe makes (its item ID), or nil
 --     state  "available", "unavailable" or "used" (already known) for this
@@ -222,8 +223,9 @@ Recorder.Listen("TRAINER_SHOW", function() Recorder.RecordTraining() end)
 -- Keeping training (pure, for whoever stores it) ---------------------------
 
 -- Adds a "training" record to training (NPC ID -> what is known it
--- teaches): the services it did not have, and the newest level, rank, cost,
--- item and state of one it had. Returns the entry, how many services were
+-- teaches): the services it did not have, and for one it had the newest
+-- cost, item and state, and the highest level and rank seen (the game gives
+-- 0 for what the player already meets). Returns the entry, how many services were
 -- new or changed (the state apart: it only says what this player knows), and
 -- whether the trainer is new.
 function Recorder.AddTraining(training, record)
@@ -237,13 +239,18 @@ function Recorder.AddTraining(training, record)
 	entry.skill = record.skill or entry.skill
 	local changed = 0
 	for spell, service in pairs(record.services or {}) do
-		local old = entry.services[spell]
-		if not old or old.level ~= service.level or old.rank ~= service.rank or old.cost ~= service.cost
-			or old.item ~= service.item then
+		local old = entry.services[spell] or {}
+		local kept = {
+			level = math.max(service.level or 0, old.level or 0),
+			rank = math.max(service.rank or 0, old.rank or 0),
+			cost = service.cost,
+			item = service.item or old.item,
+			state = service.state,
+		}
+		if kept.level ~= old.level or kept.rank ~= old.rank or kept.cost ~= old.cost or kept.item ~= old.item then
 			changed = changed + 1
 		end
-		entry.services[spell] = { level = service.level, rank = service.rank, cost = service.cost, item = service.item,
-			state = service.state }
+		entry.services[spell] = kept
 	end
 	return entry, changed, new
 end

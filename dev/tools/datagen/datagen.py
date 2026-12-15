@@ -36,6 +36,7 @@ import services  # noqa: E402
 import terrain  # noqa: E402
 import trainers  # noqa: E402
 import transport  # noqa: E402
+import spells  # noqa: E402
 import trainerspells  # noqa: E402
 import vendors  # noqa: E402
 from geo import Maps  # noqa: E402
@@ -243,6 +244,13 @@ def main(argv=None):
                              found_names)
     print("Items.lua: %d items (%d sold by %d vendors)" % (
         count, len(vendor_sources), len({s["id"] for found in vendor_sources.values() for s in found})))
+
+    found_spells, spell_npcs, unplaced = spells.pack(HARVEST, spells.taught_by(tables.rows("ItemEffect"),
+                                                                            tables.rows("ItemXItemEffect")))
+    for npc in unplaced:
+        print("spells: NPC %d has no place in harvest/npcs.csv: what it teaches or sells is left out" % npc)
+    count = spells.write_pack(os.path.join(OUT, "Spells.lua"), args.build, date, found_spells, spell_npcs)
+    print("Spells.lua: %d spells (%d recipes)" % (count, sum(1 for s in found_spells.values() if s["item"])))
 
     known_quests = list(quests.read(HARVEST).values())
     quest_entries, quest_names = quests.pack(known_quests)

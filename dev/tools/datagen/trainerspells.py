@@ -12,8 +12,9 @@ who saw it knew (the record's state).
 trainer_spells.csv: one row per NPC and spell.
   npc    the trainer's NPC ID (its name, title and place are in npcs.csv)
   spell  the spell's ID
-  level  the character level it needs (0: none)
-  rank   the skill rank it needs (a profession's; 0: none)
+  level  the character level it needs (0: none or not seen: the game gives 0
+         to a player who already meets it; the highest seen is kept)
+  rank   the skill rank it needs (a profession's; 0 as level)
   cost   in copper (the newest seen)
   item   what a recipe makes (its item ID), empty for none
 """
@@ -74,13 +75,19 @@ def write(folder, rows):
 
 def import_saved(folder, saved):
     """Adds the harvest's training to harvest/trainer_spells.csv: (added,
-    updated). A known row takes the newest values (an item now known stays)."""
+    updated). A known row takes the newest cost, keeps an item now known, and
+    the highest level and rank seen (the game gives 0 for what the player
+    already meets)."""
     rows = read(folder)
     added = updated = 0
     for key, row in from_saved(saved).items():
         old = rows.get(key)
-        if old is not None and not row["item"]:
-            row["item"] = old.get("item", "")
+        if old is not None:
+            if not row["item"]:
+                row["item"] = old.get("item", "")
+            # the game gives 0 for what the player already meets: the highest seen stays
+            for field in ("level", "rank"):
+                row[field] = max(row[field], _int(old.get(field)))
         if old is None:
             added += 1
         elif {k: str(v) for k, v in row.items()} != {k: str(old.get(k, "")) for k in COLUMNS}:

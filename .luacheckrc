@@ -68,6 +68,8 @@ read_globals = {
 	"UnitCreatureType", "UnitCanAttack", "UnitIsPlayer", "UnitPlayerControlled", "issecretvalue",
 	-- vendor windows (Core/RecorderStock.lua)
 	"C_MerchantFrame", "GetMerchantItemInfo", "GetMerchantItemID", "GetMerchantItemLink", "GetMerchantNumItems",
+	-- spells and recipes (Providers/Spells.lua)
+	"C_Spell", "GetSpellInfo", "GetSpellSubtext", "GetItemInfo", "IsPlayerSpell", "IsSpellKnown",
 	-- trainer windows (Core/RecorderTraining.lua)
 	"GetTrainerServiceInfo", "GetTrainerServiceSkillReq", "GetTrainerServiceItemLink", "GetTrainerServiceLevelReq",
 	"GetTrainerServiceCost", "GetTrainerServiceTypeFilter", "SetTrainerServiceTypeFilter", "GetTrainerSelectionIndex",
