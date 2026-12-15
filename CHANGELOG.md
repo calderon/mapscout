@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.0](https://github.com/calderon/mapscout/compare/v2.0.0...v2.1.0) (2026-12-15)
+
+
+### Features
+
+* find more creatures, items, quests and services ([0e03874](https://github.com/calderon/mapscout/commit/0e03874dad5eea0046cfe3b06b44151eb11e5d6a)), refs [#511](https://github.com/calderon/mapscout/issues/511)
+* load the QuestieDB and GatherMate2 connectors only when those addons are installed ([3d02349](https://github.com/calderon/mapscout/commit/3d02349c3536ba16dda7b959f6f579e2f3427e6a)), refs [#539](https://github.com/calderon/mapscout/issues/539)
+
 ## [2.0.0](https://github.com/calderon/mapscout/compare/v1.9.0...v2.0.0) (2026-12-14)
 
 
