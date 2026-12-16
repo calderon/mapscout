@@ -208,6 +208,45 @@ describe("UI/SearchBar.lua", function()
 		assert.are.equal(0, PendingTimers()) -- the pending search was cancelled
 	end)
 
+	describe("the Search the map key (#586)", function()
+		local shown, opened, combat, chosen
+
+		before_each(function()
+			shown, opened, combat, chosen = false, 0, false, false
+			ns.Map.IsShown = function() return shown end
+			ns.Utilities = { OpenMap = function()
+				opened = opened + 1
+				shown = true
+				return true
+			end }
+			ns.SidePanel = { Mode = function() return "tab" end, IsSelected = function() return chosen end,
+				Select = function(on) chosen = on end }
+			StubGlobals({ InCombatLockdown = function() return combat end })
+		end)
+
+		it("opens the map on MapScout's tab with the cursor in the box", function()
+			assert.are.equal("MapScout", BINDING_HEADER_MAPSCOUT)
+			assert.are.equal(ns.L.BINDING_SEARCH, BINDING_NAME_MAPSCOUT_SEARCH)
+			MapScout_SearchKey()
+			RunTimers()
+			assert.are.same({ 1, true, true }, { opened, chosen, box:HasFocus() == true })
+		end)
+
+		it("with the map open, only puts the cursor in the box", function()
+			shown = true
+			assert.is_true(ns.SearchBar.Key())
+			RunTimers()
+			assert.are.same({ 0, true }, { opened, box:HasFocus() == true })
+		end)
+
+		it("says to open the map with M in combat", function()
+			combat = true
+			assert.is_false(ns.SearchBar.Key())
+			assert.are.equal(0, opened)
+			assert.truthy(ChatLog[#ChatLog]:find(ns.L.BINDING_SEARCH_COMBAT, 1, true))
+		end)
+	end)
+
 	it("Esc clears the text first, then leaves the box", function()
 		box:SetFocus()
 		type("ban")
