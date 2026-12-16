@@ -75,6 +75,22 @@ describe("Options/Categories.lua", function()
 		assert.are.equal("Bancos y posadas", row("Servicios").tooltip)
 	end)
 
+	it("says why a provider was turned off for errors, in its row's tooltip (#51)", function()
+		MapScoutAPI:RegisterProvider("bad", { name = "Malo", description = "De otro addon", Collect = function() error("boom") end })
+		local record = ns.Registry.Get("bad")
+		for _ = 1, 3 do
+			ns.Registry.Call(record, "Collect")
+		end
+		ns.Options.frame:Hide()
+		ns.Options.frame:Show()
+		local bad = row("Malo")
+		assert.is_false(bad:IsEnabled())
+		assert.matches("De otro addon", bad.tooltip, 1, true)
+		assert.matches(ns.L.PROVIDER_FAILED_WHY:format(3, record.lastError), bad.tooltip, 1, true)
+		assert.matches("boom", bad.tooltip, 1, true)
+		assert.matches(ns.L.PROVIDER_FAILED_RELOAD, bad.tooltip, 1, true)
+	end)
+
 	it("turns a category off: left out of the results, saved", function()
 		assert.are.equal(2, found("forjaz"))
 		row("Banco"):Run("OnClick")

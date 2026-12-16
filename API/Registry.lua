@@ -322,8 +322,20 @@ end
 
 local disable -- defined below
 
+-- An error's text, short, for the options (#51): without the path to the
+-- AddOns folder, at most ERROR_TEXT characters
+Registry.ERROR_TEXT = 160
+function Registry.ShortError(err)
+	local text = tostring(err or ""):gsub("^.-[Ii]nterface[/\\][Aa]dd[Oo]ns[/\\]", "")
+	if #text > Registry.ERROR_TEXT then
+		text = text:sub(1, Registry.ERROR_TEXT - 3) .. "..."
+	end
+	return text
+end
+
 -- Calls one of the provider's functions safely. After MAX_ERRORS failures the
--- provider is turned off for this session (not saved) with one chat message.
+-- provider is turned off for this session (not saved) with one chat message;
+-- its last error stays in record.lastError (its options row says it, #51).
 local function callProvider(record, field, ...)
 	local fn = record.spec[field]
 	if not fn then
@@ -332,8 +344,13 @@ local function callProvider(record, field, ...)
 	if record.failed then
 		return false -- turned off after errors: its code doesn't run again this session
 	end
-	local results = { API.SafeCall(fn, ...) }
+	local caught
+	local results = { xpcall(fn, function(err)
+		caught = err
+		return geterrorhandler()(err) -- reported as any error (BugSack...)
+	end, ...) }
 	if not results[1] then
+		record.lastError = Registry.ShortError(caught)
 		record.errors = record.errors + 1
 		if record.errors >= MAX_ERRORS and not record.failed then
 			record.failed = true

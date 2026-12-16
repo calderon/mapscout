@@ -489,6 +489,15 @@ describe("API/Registry.lua", function()
 			assert.is_nil(MapScoutDB.options.providers.bad) -- not saved: back after a reload
 			Registry.SetEnabled("bad", true)
 			assert.is_false(record.enabled) -- stays off this session
+			assert.matches("boom", record.lastError, 1, true) -- its last error, for its options row (#51)
+		end)
+
+		it("keeps an error short, without the path to the AddOns folder", function()
+			load()
+			local long = "Interface/AddOns/Other/Core.lua:12: " .. string.rep("x", 300)
+			local short = Registry.ShortError(long)
+			assert.are.equal("Other/Core.lua:12: ", short:sub(1, 19))
+			assert.are.equal(Registry.ERROR_TEXT, #short)
 		end)
 
 		it("survives an error in OnEnable", function()
