@@ -109,7 +109,7 @@ New in MapScout 2.1. What MapScout's own connectors use from inside it, so that 
 | Function | Returns | What it does |
 |---|---|---|
 | `MapScoutAPI:FrameBudget()` | ms | How many ms of this frame's budget are left (0 or less: wait for the next frame). |
-| `MapScoutAPI:SpendFrameBudget(ms)` | — | Tells what a step used. |
+| `MapScoutAPI:SpendFrameBudget(ms[, who])` | — | Tells what a step used. `who`: the connector's name ("QuestieDB"); while its steps run, the results list says "Loading data from other addons…" on top, and about 2 s after its last step it is taken as finished (#569). |
 | `MapScoutAPI:RunInSteps(fn)` | job | Runs `fn` as work in steps: the first slice now, the rest in the next frames. |
 | `MapScoutAPI:StepPause()` | — | Inside `fn`, in its long loops: lets the frame go when the slice's budget is spent. Never inside a `pcall` or a sort's comparator. Outside a job it does nothing. |
 | `MapScoutAPI:StopSteps(job)` | — | Drops a job still running. |

@@ -652,9 +652,11 @@ function Results.Build(results, query, stats)
 		local off = disabledFilters(stats and stats.disabledByText or (query and query.filters))
 		if #off > 0 then
 			lines[1] = { kind = "empty", text = L.RESULTS_DISABLED:format(table.concat(off, ", ")) }
-		elseif query and (query.text ~= "" or #query.filters > 0) and stats and stats.partial then
-			-- part of the index still being built (#565): not "No results" yet
-			lines[1] = { kind = "empty", text = L.RESULTS_LOADING }
+		elseif query and (query.text ~= "" or #query.filters > 0) and Results.LoadingText(stats and stats.partial) then
+			-- part of the index still being built (#565) or a connector still
+			-- loading (#569): not "No results" yet
+			lines[1] = { kind = "hint", loading = true,
+				text = Results.LoadingText(stats and stats.partial, L.RESULTS_LOADING) }
 		elseif query and (query.text ~= "" or #query.filters > 0) then
 			lines[1] = { kind = "empty", text = L.RESULTS_NONE }
 			local suggestion = stats and stats.didYouMean
@@ -674,8 +676,9 @@ function Results.Build(results, query, stats)
 		return lines
 	end
 
-	if stats and stats.partial then -- more still being built: on top (#565)
-		lines[#lines + 1] = { kind = "hint", loading = true, text = L.RESULTS_LOADING_MORE }
+	local loading = Results.LoadingText(stats and stats.partial) -- more still coming: on top (#565, #569)
+	if loading then
+		lines[#lines + 1] = { kind = "hint", loading = true, text = loading }
 	end
 	if stats and stats.widened then
 		lines[#lines + 1] = { kind = "hint", text = widenedNote(stats.widened) }
@@ -1895,20 +1898,45 @@ function Results.HasResults()
 	return false
 end
 
--- The list on show, kept while more is built: "Loading more results…" on
--- top, once
-function Results.ShowLoading()
-	local first = Results.lines[1]
-	if (first and first.loading) or not (Results.IsShown() or ns.SearchBar.placement == "panel") then
-		return -- already says so, or the list is closed: a quiet search doesn't open it
+-- What the notice on top says while more is coming, or nil: a connector
+-- still loading ("Loading data from other addons…", #569: which one doesn't
+-- matter to the player), else, when a search went without a part of the
+-- index, partialText (by default "Loading more results…", #565)
+function Results.LoadingText(partial, partialText)
+	local names = ns.Loading and ns.Loading() or {}
+	if #names > 0 then
+		return L.RESULTS_LOADING_ADDONS
 	end
-	local lines = { { kind = "hint", loading = true, text = L.RESULTS_LOADING_MORE } }
-	for _, line in ipairs(Results.lines) do
-		lines[#lines + 1] = line
+	return partial and (partialText or L.RESULTS_LOADING_MORE) or nil
+end
+
+-- The list on show, kept while more is coming: the notice on top says so
+-- (text), once; with no text, the notice goes
+function Results.ShowLoading(text)
+	local first = Results.lines[1]
+	local has = first and first.loading
+	if not (Results.IsShown() or ns.SearchBar.placement == "panel") then
+		return -- the list is closed: a quiet search doesn't open it
+	end
+	if (has and first.text == text) or (not has and not text) then
+		return
+	end
+	local lines = {}
+	local shift = text and (has and 0 or 1) or -1 -- the selected row moves with it
+	if text then
+		lines[1] = { kind = "hint", loading = true, text = text }
+	end
+	for i, line in ipairs(Results.lines) do
+		if not (i == 1 and has) then
+			lines[#lines + 1] = line
+		end
+	end
+	if #lines == 0 then
+		return
 	end
 	local selected = Results.selected
 	Results.Show(lines, true)
-	Results.selected = selected and selected + 1 or nil -- the same row, one lower
+	Results.selected = selected and math.max(1, selected + shift) or nil -- the same row
 end
 
 -- A quiet search (nobody used the box: something changed in what can be
@@ -1928,7 +1956,7 @@ ns.SearchBar.Listen(function(results, query, stats)
 	-- (the same text, by what started it) always keeps it.
 	local text = ns.SearchBar.last and ns.SearchBar.last.text
 	if stats and stats.partial and Results.HasResults() and (stats.quiet or text == Results.shownText) then
-		Results.ShowLoading()
+		Results.ShowLoading(Results.LoadingText(true))
 		return
 	end
 	if stats and stats.quiet and not Results.IsShown() and not inPanel then
@@ -1940,6 +1968,18 @@ ns.SearchBar.Listen(function(results, query, stats)
 	Results.shownText = text -- what the list on show is the results of
 	Results.Show(Results.Build(results, query, stats))
 end)
+
+-- A connector started or finished loading (#569): the notice on top of
+-- the list on show follows (its results come with the search it starts)
+if ns.ListenLoading then
+	ns.ListenLoading(function()
+		if not Results.HasResults() then
+			return -- a message alone: the next search says what it must
+		end
+		local last = ns.SearchBar.last
+		Results.ShowLoading(Results.LoadingText(last and last.stats and last.stats.partial))
+	end)
+end
 
 -- Another addon lights line i (API/Highlight.lua): its row as if hovered,
 -- its place on the map. Only one at a time.

@@ -1064,8 +1064,66 @@ function ns.FrameBudget()
 	return ns.FRAME_BUDGET_MS - budgetUsed
 end
 
-function ns.SpendFrameBudget(ms)
+-- Who is loading (#569): a connector's steps say who they are when they
+-- spend the budget (MapScoutAPI:SpendFrameBudget(ms, "QuestieDB")); one that
+-- hasn't for LOADING_CHECKS checks in a row (every LOADING_CHECK seconds:
+-- about 2 s) has finished. Nothing to start or stop: a build cut short
+-- can't leave it "loading". Counted in checks, not clock time.
+ns.LOADING_CHECK, ns.LOADING_CHECKS = 0.5, 4
+local working, loadingListeners, loadingTicker = {}, {}, nil -- name -> checks since its last step
+
+function ns.Loading()
+	local names = {}
+	for name in pairs(working) do
+		names[#names + 1] = name
+	end
+	table.sort(names)
+	return names
+end
+
+function ns.ListenLoading(fn)
+	loadingListeners[#loadingListeners + 1] = fn
+end
+
+local function tellLoading()
+	local names = ns.Loading()
+	for _, fn in ipairs(loadingListeners) do
+		xpcall(fn, geterrorhandler(), names)
+	end
+end
+
+-- One more check: those quiet for LOADING_CHECKS of them have finished
+function ns.CheckLoading()
+	local gone = false
+	for name, checks in pairs(working) do
+		if checks + 1 >= ns.LOADING_CHECKS then
+			working[name], gone = nil, true
+		else
+			working[name] = checks + 1
+		end
+	end
+	if next(working) == nil and loadingTicker then
+		loadingTicker:Cancel()
+		loadingTicker = nil
+	end
+	if gone then
+		tellLoading()
+	end
+end
+
+function ns.SpendFrameBudget(ms, who)
 	budgetUsed = budgetUsed + ms
+	if type(who) ~= "string" or who == "" then
+		return
+	end
+	local fresh = working[who] == nil
+	working[who] = 0
+	if fresh then
+		if not loadingTicker and C_Timer and C_Timer.NewTicker then
+			loadingTicker = C_Timer.NewTicker(ns.LOADING_CHECK, ns.CheckLoading)
+		end
+		tellLoading()
+	end
 end
 
 -- Work done in steps through a coroutine (#488): ns.RunInSteps(fn) runs fn

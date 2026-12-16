@@ -61,7 +61,10 @@ local function call(name)
 end
 
 ns.FrameBudget = call("FrameBudget")
-ns.SpendFrameBudget = call("SpendFrameBudget")
+-- with its name: the results say QuestieDB is still loading while it works (#569)
+ns.SpendFrameBudget = function(ms)
+	return API.SpendFrameBudget(ms, "QuestieDB")
+end
 ns.Words = call("Words")
 ns.Normalize = call("Normalize")
 ns.LocalName = call("LocalName")
