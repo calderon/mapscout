@@ -29,7 +29,32 @@ ResultDetails.MAX_SOURCES = 10 -- source lines, then "Show N more"
 ResultDetails.asked, ResultDetails.missing = {}, {}
 -- The icon the game gives an item it doesn't know (the question mark)
 ResultDetails.UNKNOWN_ICONS = { [134400] = true, ["Interface\\Icons\\INV_Misc_QuestionMark"] = true }
-ResultDetails.MODEL_DISTANCE = 1.3 -- the model's camera, farther than the game's default
+ResultDetails.MODEL_WAIT, ResultDetails.MODEL_TRIES = 0.3, 8 -- a model not loaded yet: asked again (2.4 s in all)
+ResultDetails.MODEL_DISTANCE = 1.3 -- the model's camera, farther than the game's default, until it loads
+-- Once loaded, each model's own (#561): the game's camera looks at the
+-- model's middle (its target's height) from a distance; how tall it looks is
+-- that height over the distance. A centaur (0.66 from 4.3) needs the camera
+-- farther than an infernal (1.1 from 13): the camera's scale is that times
+-- MODEL_FIT, between MODEL_MIN and MODEL_MAX (probe, 16/12/2026)
+ResultDetails.MODEL_FIT, ResultDetails.MODEL_MIN, ResultDetails.MODEL_MAX = 12.5, 0.7, 2.4
+
+-- The camera's scale for a loaded model, from where the game put its camera
+function ResultDetails.CameraScale(model)
+	if not (model.GetCameraPosition and model.GetCameraTarget) then
+		return ResultDetails.MODEL_DISTANCE
+	end
+	local ok, px, py, pz = pcall(model.GetCameraPosition, model)
+	local ok2, tx, ty, tz = pcall(model.GetCameraTarget, model)
+	if not (ok and ok2 and px and tx and tz) then
+		return ResultDetails.MODEL_DISTANCE
+	end
+	local distance = math.sqrt((px - tx) ^ 2 + (py - ty) ^ 2 + (pz - tz) ^ 2)
+	if distance <= 0 or tz <= 0 then
+		return ResultDetails.MODEL_DISTANCE
+	end
+	local scale = ResultDetails.MODEL_FIT * tz / distance
+	return math.max(ResultDetails.MODEL_MIN, math.min(ResultDetails.MODEL_MAX, scale))
+end
 ResultDetails.LEVEL = 2 -- as the quest card: over the side panel, under the @ suggestions
 
 -- Building the card ------------------------------------------------------------
@@ -411,39 +436,96 @@ local function showModel(result, y)
 	if frame.noModel or not (model.SetCreature and result.item.provider == "creatures" and type(entry.id) == "number") then
 		return y
 	end
-	if model.ClearModel then
-		model:ClearModel()
-	end
-	local ok = pcall(model.SetCreature, model, entry.id)
-	if not ok then
-		return y
-	end
-	model:SetFacing(0.4)
-	if model.SetCamDistanceScale then
-		model:SetCamDistanceScale(ResultDetails.MODEL_DISTANCE) -- a bit farther: the head isn't cut
+	-- a new creature: unseen (alpha 0) until its own model is there: the
+	-- game's look (display) has changed from the last creature's and the
+	-- model is loaded. A creature the client hasn't loaded (or one asked for
+	-- while hidden) would leave the last one's model there, and the game also
+	-- says "loaded" for that one when shown again. The same creature drawn
+	-- again (the card redrawn) stays as it is.
+	local fresh = model.readyFor ~= entry.id
+	if fresh then
+		model.staleDisplay = ResultDetails.Display(model)
+		model.readyFor, model.waitingFor = nil, entry.id
+		model:SetAlpha(0)
+		if model.ClearModel then
+			model:ClearModel()
+		end
 	end
 	local slot = frame.ModelSlot
 	slot:ClearAllPoints()
-	slot:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 10, y - 6)
-	slot:SetSize(TEXT_WIDTH, MODEL_HEIGHT)
+	-- the card's whole width, not the text's: the model in its middle
+	local width = frame.Scroll and frame.Scroll:GetWidth() or 0
+	width = width > TEXT_WIDTH and width or TEXT_WIDTH + 20
+	slot:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 0, y - 6)
+	slot:SetSize(width, MODEL_HEIGHT)
 	model:ClearAllPoints()
 	model:SetAllPoints(slot)
 	model:SetFrameStrata(frame:GetFrameStrata() or "HIGH")
 	model:SetFrameLevel((frame:GetFrameLevel() or 0) + 20)
 	frame.wantsModel = true
 	model:Show()
-	-- a creature the client doesn't know loads nothing: its place goes back
-	C_Timer.After(0.3, function()
-		local file = model.GetModelFileID and model:GetModelFileID()
-		if model:IsShown() and not file and frame.card then
+	if fresh then -- asked for once shown: a hidden model may ignore it
+		if not pcall(model.SetCreature, model, entry.id) then
+			model.waitingFor = nil
 			model:Hide()
+			frame.wantsModel = false
+			return y
+		end
+		model:SetFacing(0.4)
+		if model.SetCamDistanceScale then
+			model:SetCamDistanceScale(ResultDetails.MODEL_DISTANCE) -- a bit farther: the head isn't cut
+		end
+	end
+	-- a creature the client doesn't know loads nothing: its place goes back.
+	-- One not cached yet (the first time it is seen) takes a while: asked
+	-- again every MODEL_WAIT seconds, MODEL_TRIES times, before giving up
+	local shown, tries = result, 0
+	local function check()
+		if frame.result ~= shown or not model:IsShown() or model.readyFor == entry.id then
+			return -- another card, closed, or loaded
+		end
+		local file = model.GetModelFileID and model:GetModelFileID()
+		if file and ResultDetails.ModelReady(model) then
+			return
+		end
+		tries = tries + 1
+		if tries < ResultDetails.MODEL_TRIES then
+			pcall(model.SetCreature, model, entry.id)
+			C_Timer.After(ResultDetails.MODEL_WAIT, check)
+		elseif frame.card then
+			model:Hide()
+			model.waitingFor = nil
 			frame.wantsModel = false
 			frame.noModel = true
 			ResultDetails.Render(frame.result)
 		end
-	end)
+	end
+	C_Timer.After(ResultDetails.MODEL_WAIT, check)
 	C_Timer.After(0, ResultDetails.ClipModel) -- once laid out
 	return y - MODEL_HEIGHT - 10
+end
+
+-- The model's look (the game's display ID), or nil
+function ResultDetails.Display(model)
+	local ok, display = pcall(function()
+		return model.GetDisplayInfo and model:GetDisplayInfo()
+	end)
+	return ok and display ~= 0 and display or nil
+end
+
+-- The creature asked for has its own model (its look isn't the last
+-- creature's): it shows. true when it does.
+function ResultDetails.ModelReady(model)
+	if not model.waitingFor then
+		return model.readyFor ~= nil
+	end
+	local display = ResultDetails.Display(model)
+	if display == nil or display == model.staleDisplay then
+		return false -- still the last one's
+	end
+	model.readyFor, model.waitingFor = model.waitingFor, nil
+	model:SetAlpha(1)
+	return true
 end
 
 -- The model's part out of the scroll's sight is cut (its view insets, in
@@ -770,7 +852,9 @@ local function build()
 	end)
 	if model.SetCamDistanceScale then
 		model:SetScript("OnModelLoaded", function(self)
-			self:SetCamDistanceScale(ResultDetails.MODEL_DISTANCE) -- loading puts the camera back
+			self:SetCamDistanceScale(1) -- loading puts the camera back: measured at the game's own
+			self:SetCamDistanceScale(ResultDetails.CameraScale(self))
+			ResultDetails.ModelReady(self)
 		end)
 	end
 	model:SetScript("OnMouseUp", function(self)
