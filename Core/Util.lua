@@ -94,6 +94,55 @@ function ns.CopyTable(value)
 	return result
 end
 
+-- Fields many entries hold alike, kept once (#574): those of `fields` go to
+-- a table the entry's metatable reads, one per set of values (thousands of
+-- creatures and items share a handful). A field read still gives its
+-- value; ns.CopyEntry copies them too. Returns a new table with the other
+-- fields: Lua never shrinks a table whose fields are set to nil, so taking
+-- them out of the given one would save nothing (measured, 16/12/2026).
+local sharedEntries = {}
+function ns.ShareFields(entry, fields)
+	local parts, isShared = {}, {}
+	for i, field in ipairs(fields) do
+		parts[i] = field .. "=" .. tostring(entry[field])
+		isShared[field] = true
+	end
+	local key = table.concat(parts, "\0")
+	local meta = sharedEntries[key]
+	if not meta then
+		local shared = {}
+		for _, field in ipairs(fields) do
+			shared[field] = entry[field]
+		end
+		meta = { __index = shared }
+		sharedEntries[key] = meta
+	end
+	local own = {}
+	for field, value in pairs(entry) do
+		if not isShared[field] then
+			own[field] = value
+		end
+	end
+	return setmetatable(own, meta)
+end
+
+-- A shallow copy of an entry, its shared fields (ns.ShareFields, a
+-- metatable's) included: a copy that changes some of them doesn't change
+-- the others
+function ns.CopyEntry(entry)
+	local copy = {}
+	local meta = getmetatable(entry)
+	if meta and type(meta.__index) == "table" then
+		for key, value in pairs(meta.__index) do
+			copy[key] = value
+		end
+	end
+	for key, value in pairs(entry) do
+		copy[key] = value
+	end
+	return copy
+end
+
 -- Splits a normalized text into its words.
 function ns.SplitWords(normalized)
 	local words = {}
@@ -445,10 +494,7 @@ function ns.ExpandByNPC(entries, lists, near, same)
 		else
 			table.sort(named)
 			for _, name in ipairs(named) do
-				local copy = {}
-				for key, value in pairs(entry) do
-					copy[key] = value
-				end
+				local copy = ns.CopyEntry(entry)
 				copy.id = tostring(entry.id) .. ":" .. name
 				copy.name = name
 				local own = ns.Subtitle(entry)

@@ -381,6 +381,9 @@ function Items.Learn(itemID, name)
 	return ns.Index ~= nil and ns.Index.Rename("items:" .. itemID, name)
 end
 
+-- What items hold alike, kept once for all (ns.ShareFields, #574)
+Items.SHARED = { "describe", "weight", "origin", "loadSources", "load" }
+
 -- One result for an item. item: the pack's (or nil); more: what another
 -- source knows of it (Items.SetExtra: { names, sources } with its vendors, or
 -- { names, zones } with the maps of sources it works out later, more.load:
@@ -490,7 +493,7 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known, mo
 	if not entry.mapID and maps[1] then
 		entry.mapID, entry.x, entry.y = maps[1], 0.5, 0.5
 	end
-	return entry
+	return ns.ShareFields(entry, Items.SHARED) -- #574: thousands of items
 end
 
 -- What the last build was made from: { data, known } (the pack's items and
