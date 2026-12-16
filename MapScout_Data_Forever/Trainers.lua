@@ -47,10 +47,17 @@ pack.categories.trainers = function()
 		-- the places near them after them, and adds them where there is none
 		npcs = {
 			{ 1411, 5203, 4085, "esES", "Dwukk", "Oficial herrero", "Horde" },
+			{ 1411, 4079, 6792, "esES", "Kagil", "Instructor novato de desuello", "Horde" },
+			{ 1411, 4241, 6883, "esES", "Ken'jai", "Instructor de sacerdotes", "Horde" },
 			{ 1411, 5187, 4093, "esES", "Krunn", "Minero", "Horde" },
+			{ 1411, 5321, 8156, "esES", "Lau'Tiki", "Pescador", "Horde" },
 			{ 1411, 5221, 4073, "esES", "Mukdrak", "Oficial de ingeniería", "Horde" },
+			{ 1411, 4058, 6812, "esES", "Norzsh", "Instructor novato de minería", "Horde" },
+			{ 1411, 5664, 7374, "esES", "Pa'zula", "Oficial encantadora", "Horde" },
 			{ 1411, 5422, 4200, "esES", "Rawrk", "Instructor de primeros auxilios", "Horde" },
 			{ 1411, 5428, 4281, "esES", "Tai'jin", "Instructor de sacerdotes", "Horde" },
+			{ 1411, 4270, 6740, "esES", "Zor'la", "Instructora novata de herboristería", "Horde" },
+			{ 1413, 5220, 3176, "esES", "Kil'hala", "Oficial de sastrería", "Horde" },
 			{ 1420, 2113, 4577, "esES", "Angus Manomartillo", "Herrero", "Horde" },
 			{ 1420, 5259, 5560, "esES", "Bowen Brisboise", "Oficial de sastrería", "Horde" },
 			{ 1420, 5946, 5229, "esES", "Carolai Anise", "Oficial alquimista", "Horde" },
