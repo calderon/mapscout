@@ -151,6 +151,17 @@ describe("UI/SidePanel.lua", function()
 			assert.are.equal(map, SidePanel.Frame().points[1][2]) -- over the quest panel, as tall as the map
 		end)
 
+		it("stays chosen when its tab is clicked again, as the game's tabs (#564)", function()
+			ns.db.options.openOnSearch = false -- the quest log first
+			questPanel(true)
+			openMap()
+			SidePanel.Tab():Run("OnClick")
+			assert.is_true(SidePanel.IsSelected())
+			SidePanel.Tab():Run("OnClick") -- again
+			assert.is_true(SidePanel.IsSelected())
+			assert.is_true(SidePanel.Frame():IsShown())
+		end)
+
 		it("puts the quest panel back with Esc in an empty box", function()
 			questPanel(true)
 			openMap()
