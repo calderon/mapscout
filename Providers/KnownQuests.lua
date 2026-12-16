@@ -13,6 +13,11 @@
 -- no place. The player's own quest records add those the pack lacks yet
 -- (KnownQuests.SetOwn, from Adapters/Learned.lua), placed where their giver
 -- was talked to: a quest just handed in is found at once. "Show details" opens MapScout's quest window, as for any quest.
+-- Another source's quests (KnownQuests.SetExtra, #556: QuestieDB's, those
+-- neither in the log nor available) come last, a quest of ours or the
+-- player's left out of them: only their titles are kept; why each can't be
+-- taken (a connector's "questBlocked") and where its giver stands are worked
+-- out when the result is shown (KnownQuests.Describe).
 -- Same checkbox as the other quests (group "quests"), and @quest/@mision
 -- find them. The pack is loaded while building and let go after: only the
 -- titles stay.
@@ -85,19 +90,64 @@ local function done(questID)
 	return C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted and C_QuestLog.IsQuestFlaggedCompleted(questID) == true
 end
 
--- Why it can't be taken, worked out when shown: done, the level it needs
--- (a connector's answer), else its level
+-- Where another source's quest is given (#556), worked out once, when it
+-- is first shown: its first giver NPC's spot, by a connector
+function KnownQuests.Locate(entry)
+	if not entry.locate or entry.located then
+		return
+	end
+	entry.located = true
+	local who = ns.Lookups and ns.Lookups.Ask("questWho", entry.questID)
+	for _, giver in ipairs(who and who.givers or {}) do
+		local spot = giver.kind == "npc" and ns.Lookups.Ask("npcSpot", giver.id)
+		if spot and type(spot[1]) == "number" and type(spot[2]) == "number" and type(spot[3]) == "number" then
+			entry.mapID, entry.x, entry.y = spot[1], spot[2], spot[3]
+			return
+		end
+	end
+end
+
+-- Why a connector says it can't be taken (#556): { reason = "level", level
+-- = N } | { reason = "prerequisite" } | { reason = "race" } | { reason =
+-- "class" }; its text, or nil
+local BLOCKED = {
+	prerequisite = "KNOWNQUESTS_PREREQUISITE", race = "KNOWNQUESTS_RACE", class = "KNOWNQUESTS_CLASS",
+}
+local function blocked(questID)
+	local why = ns.Lookups and ns.Lookups.Ask("questBlocked", questID)
+	if type(why) ~= "table" then
+		return nil
+	end
+	if why.reason == "level" and type(why.level) == "number" then
+		return L.KNOWNQUESTS_NEEDS:format(why.level)
+	end
+	return BLOCKED[why.reason] and L[BLOCKED[why.reason]] or nil
+end
+
+-- Why it can't be taken, worked out when shown: done, what a connector says
+-- blocks it, the level it needs (a connector's answer), else its level.
+-- Another source's quest is placed then too (KnownQuests.Locate).
 function KnownQuests.Describe(entry)
+	KnownQuests.Locate(entry)
 	if done(entry.questID) then
 		return L.KNOWNQUESTS_DONE
 	end
+	local why = blocked(entry.questID)
+	if why then
+		return why
+	end
 	local who = ns.Lookups and ns.Lookups.Ask("questWho", entry.questID)
 	local need = who and who.requiredLevel
-	local level = UnitLevel and UnitLevel("player") or 1
-	if type(need) == "number" and need > level then
+	local playerLevel = UnitLevel and UnitLevel("player") or 1
+	if type(need) == "number" and need > playerLevel then
 		return L.KNOWNQUESTS_NEEDS:format(need)
 	end
-	return entry.level and L.KNOWNQUESTS_LEVEL:format(entry.level) or nil
+	local level = entry.level
+	if not level and entry.locate then -- another source's: its level from it
+		local info = ns.Lookups and ns.Lookups.Ask("questInfo", entry.questID)
+		level = info and type(info.level) == "number" and info.level > 0 and info.level or nil
+	end
+	return level and L.KNOWNQUESTS_LEVEL:format(level) or nil
 end
 
 -- One result for a quest of the pack, or nil (no title, or found elsewhere)
@@ -153,10 +203,36 @@ function KnownQuests.OwnEntry(quest, elsewhere)
 	}
 end
 
+-- What every result of another source's quests shares, once per source
+-- (#556: thousands of them; each holds only its ID and title)
+local shared = {}
+local function sharedOf(origin)
+	if not shared[origin] then
+		shared[origin] = { __index = {
+			describe = KnownQuests.Describe,
+			icon = KnownQuests.ICON,
+			weight = KnownQuests.WEIGHT,
+			origin = origin,
+			locate = true, -- where: when shown (KnownQuests.Locate)
+		} }
+	end
+	return shared[origin]
+end
+
+-- One result for another source's quest ({ questID, title }, KnownQuests.
+-- SetExtra), or nil (found elsewhere): its title only (no other language: a
+-- word per quest costs MBs), the rest shared and worked out when shown
+function KnownQuests.ExtraEntry(quest, origin, elsewhere)
+	if elsewhere[quest[1]] or inLog(quest[1]) then
+		return nil
+	end
+	return setmetatable({ id = quest[1], name = quest[2], questID = quest[1] }, sharedOf(origin))
+end
+
 -- Every result (built in steps by the provider; whole here): the pack's,
 -- then the player's own quests the pack lacks (own: lists of
--- KnownQuests.SetOwn)
-function KnownQuests.Entries(data, locale, elsewhere, own)
+-- KnownQuests.SetOwn), then other sources' (extra: { [source] = list })
+function KnownQuests.Entries(data, locale, elsewhere, own, extra)
 	elsewhere = elsewhere or {}
 	local entries, seen = {}, {}
 	local ids = {}
@@ -178,12 +254,30 @@ function KnownQuests.Entries(data, locale, elsewhere, own)
 		end
 		ns.StepPause()
 	end
+	local sources = {}
+	for source in pairs(extra or {}) do
+		sources[#sources + 1] = source
+	end
+	table.sort(sources)
+	for _, source in ipairs(sources) do
+		for i, quest in ipairs(extra[source]) do
+			if type(quest) == "table" and type(quest[1]) == "number" and type(quest[2]) == "string"
+				and not seen[quest[1]] then
+				seen[quest[1]] = true
+				entries[#entries + 1] = KnownQuests.ExtraEntry(quest, source, elsewhere)
+			end
+			if i % 200 == 0 then
+				ns.StepPause()
+			end
+		end
+	end
 	return entries
 end
 
 local provider
 local job, timer
 local own = {} -- source -> the quests the player saw (KnownQuests.SetOwn)
+local extra = {} -- source -> another source's quests (KnownQuests.SetExtra)
 
 local function build()
 	if timer then
@@ -200,7 +294,7 @@ local function build()
 		for _, list in pairs(own) do
 			lists[#lists + 1] = list
 		end
-		local entries = KnownQuests.Entries(data, GetLocale(), KnownQuests.Elsewhere(), lists)
+		local entries = KnownQuests.Entries(data, GetLocale(), KnownQuests.Elsewhere(), lists, extra)
 		ns.Packs.Release("quests") -- only the titles stay (the quest window loads it again)
 		if provider:IsEnabled() then
 			provider:SetEntries(entries, { frozen = true })
@@ -233,6 +327,14 @@ end)
 -- lacks are found too, at once (Adapters/Learned.lua)
 function KnownQuests.SetOwn(source, list)
 	own[source] = list
+	changed()
+end
+
+-- Another source's quests, neither in the log nor available (#556): { {
+-- questID, title }, ... } (nil drops them). Ours win: a quest
+-- of the pack or the player's is left out of them.
+function KnownQuests.SetExtra(source, list)
+	extra[source] = list
 	changed()
 end
 

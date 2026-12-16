@@ -27,6 +27,7 @@ Lookups.NAMES = {
 	npcLevels = "table",
 	npcSpot = "table",
 	creatureDrops = "table", -- { itemID, ... } that drop from a creature (#560)
+	questBlocked = "table", -- why the character can't take a quest: { reason, level } (#556)
 }
 
 local sources = {} -- in order: { source, answers = { name -> fn } }

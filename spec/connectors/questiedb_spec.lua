@@ -365,6 +365,35 @@ describe("MapScout_QuestieDB/QuestieDB.lua", function()
 		ns.Books = nil
 	end)
 
+	it("gives the quests it knows that the character can't take to other known quests, titles only (#556)", function()
+		load(fakeDB(4))
+		local given
+		ns.KnownQuests = { SetExtra = function(source, list) given = { source, list } end }
+		MapScoutAPI:RegisterProvider("knownquests", { name = "Conocidas" }) -- on by default
+		build()
+		assert.are.equal("questiedb", given[1])
+		local byID = {}
+		for _, quest in ipairs(given[2]) do
+			byID[quest[1]] = quest
+		end
+		assert.are.same({ 2, "Demasiado alta" }, { byID[2][1], byID[2][2] }) -- only the title
+		assert.is_not_nil(byID[4]) -- done
+		assert.is_nil(byID[1]) -- available: found there
+		assert.is_nil(byID[5]) -- in the log
+		assert.is_nil(byID[17]) -- no level: QuestieDB hardly knows it
+		local who = q.QuestieAdapter.Player()
+		assert.are.same({ reason = "level", level = 45 }, q.QuestieAdapter.Blocked(2, who))
+		assert.are.same({ reason = "class" }, q.QuestieAdapter.Blocked(3, who))
+		assert.are.same({ reason = "prerequisite" }, q.QuestieAdapter.Blocked(6, who))
+		assert.is_nil(q.QuestieAdapter.Blocked(4, who)) -- done: MapScout tells that itself
+		assert.are.same({ reason = "class" }, ns.Lookups.Ask("questBlocked", 3))
+		ns.Registry.SetEnabled("knownquests", false)
+		given = nil
+		build()
+		assert.are.same({ "questiedb" }, given) -- off: none gathered, theirs cleared
+		ns.KnownQuests = nil
+	end)
+
 	it("prefers the game's title in the player's language", function()
 		load(fakeDB(4))
 		_G.C_QuestLog.GetTitleForQuestID = function(id) return id == 1 and "Lista (del juego)" or nil end

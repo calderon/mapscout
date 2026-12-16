@@ -24,6 +24,7 @@ Extras.PROVIDERS = {
 	items = { module = "Items" },
 	books = { module = "Books" },
 	dungeons = { module = "Dungeons" },
+	knownquests = { module = "KnownQuests" }, -- #556
 }
 
 local function moduleOf(providerID, field)
