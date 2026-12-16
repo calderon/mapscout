@@ -161,6 +161,7 @@ local EN = {
 	KNOWNQUESTS_DONE = "Done",
 	KNOWNQUESTS_NEEDS = "Needs level %d",
 	KNOWNQUESTS_LEVEL = "Level %d",
+	KNOWNQUESTS_LEVEL_AND = "Level %d · %s",
 	KNOWNQUESTS_PREREQUISITE = "Needs an earlier quest",
 	KNOWNQUESTS_RACE = "For another race or faction",
 	KNOWNQUESTS_CLASS = "For another class",

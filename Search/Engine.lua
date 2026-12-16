@@ -1058,6 +1058,14 @@ function Engine.Search(query, opts)
 		end
 		results[#results + 1] = result
 	end
+	-- A result whose place is worked out only when found (other known
+	-- quests, #556) gets it now, before the list groups the results by place
+	for _, result in ipairs(results) do
+		local entry = result.item and result.item.entry
+		if entry and type(entry.locate) == "function" then
+			entry.locate(entry)
+		end
+	end
 	-- Coordinates typed: going to that point comes first
 	local point = ns.Coordinates and ns.Coordinates.Result(query, zoneMapID)
 	if point then
