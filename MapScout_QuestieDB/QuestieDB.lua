@@ -199,6 +199,10 @@ do
 			end
 			return { low, read(DB.Npc.maxLevel, npcID) }
 		end,
+		questBlocked = function(questID) -- #556
+			local ok, why = pcall(QuestieAdapter.Blocked, questID, QuestieAdapter.Player())
+			return ok and why or nil
+		end,
 		npcSpot = function(npcID)
 			local mapID, x, y = QuestieAdapter.FirstSpawn(read(DB.Npc.spawns, npcID))
 			return mapID and { mapID, x, y } or nil
@@ -433,6 +437,42 @@ function QuestieAdapter.IsAvailable(questID, who, inLog)
 	return true
 end
 
+-- Why the character can't take this quest, as far as QuestieDB tells (#556):
+-- { reason = "race" | "class" | "level" (with level) | "prerequisite" }, or
+-- nil (nothing it knows of)
+function QuestieAdapter.Blocked(questID, who)
+	local Q = DB.Quest
+	if not allowed(Q.requiredRaces(questID), who.raceMask) then
+		return { reason = "race" }
+	end
+	if not allowed(Q.requiredClasses(questID), who.classMask) then
+		return { reason = "class" }
+	end
+	local need = Q.requiredLevel(questID) or 0
+	if need > who.level then
+		return { reason = "level", level = need }
+	end
+	local single = Q.preQuestSingle(questID)
+	if not allDone(Q.preQuestGroup(questID)) or (single and #single > 0 and not anyDone(single)) then
+		return { reason = "prerequisite" }
+	end
+	return nil
+end
+
+-- A quest neither in the log nor available, for MapScout's other known
+-- quests (#556): { questID, title }, its title only (in the player's
+-- language as QuestieDB has it); nil for one QuestieDB hardly knows (no
+-- level: system quests, missing data)
+function QuestieAdapter.Known(questID)
+	local Q = DB.Quest
+	local level = Q.questLevel(questID)
+	local title = Q.name(questID)
+	if not (level and level > 0 and type(title) == "string" and title ~= "") then
+		return nil
+	end
+	return { questID, title }
+end
+
 -- True when the NPC also finishes the quest
 local function finishes(questID, npcID)
 	local finishers = DB.Quest.finishedBy and DB.Quest.finishedBy(questID)
@@ -626,6 +666,8 @@ step = function(build)
 			else
 				build.unplaced = build.unplaced + 1
 			end
+		elseif build.known and not build.inLog[questID] then -- found by its title only (#556)
+			build.known[#build.known + 1] = QuestieAdapter.Known(questID)
 		end
 		i = i + 1
 		if debugprofilestop() - started > budget then
@@ -642,12 +684,13 @@ step = function(build)
 	end
 	building = nil
 	QuestieAdapter.stats = {
-		quests = #build.ids, available = #build.entries, unplaced = build.unplaced,
+		quests = #build.ids, available = #build.entries, unplaced = build.unplaced, known = build.known and #build.known or 0,
 		ms = debugprofilestop() - build.start,
 	}
 	if provider and provider:IsEnabled() then
 		provider:SetEntries(ns.WithOrigin(build.entries, "questiedb"), { frozen = true })
 		MapScoutAPI:SetExtra("books", "questiedb", build.books)
+		MapScoutAPI:SetExtra("knownquests", "questiedb", build.known)
 	end
 end
 
@@ -659,6 +702,8 @@ function QuestieAdapter.Build()
 	outOfDate = false
 	local build = {
 		ids = DB.Quest.GetAllIds() or {}, index = 1, entries = {}, unplaced = 0,
+		-- with other known quests on, the rest are found by their titles (#556)
+		known = ns.IsOn("knownquests") and {} or nil,
 		-- with Books on, book quests are books there, not available quests
 		books = (function()
 			return ns.IsOn("books") and {} or nil
@@ -722,6 +767,7 @@ provider = MapScoutAPI:RegisterProvider("questiedb", {
 	OnDisable = function()
 		building = nil
 		MapScoutAPI:SetExtra("books", "questiedb", nil) -- its books go with it
+		MapScoutAPI:SetExtra("knownquests", "questiedb", nil) -- and its other quests
 		for _, event in ipairs(EVENTS) do
 			ns.UnregisterEvent(event, "QuestieAdapter")
 		end
@@ -739,10 +785,12 @@ for _, id in ipairs(QuestieAdapter.SETTINGS) do
 end
 MapScoutAPI:AddSettings("questiedb", settings)
 
--- A setting changed in the options (or all restored), or Books turned on or
--- off (book quests go there or come back here): build again
+-- A setting changed in the options (or all restored), Books turned on or
+-- off (book quests go there or come back here), or other known quests (the
+-- titles they take, #556): build again
+local REBUILD_ON = { books = true, knownquests = true }
 ns.ListenProviders(function(what, id)
-	if ((what == "setting" and id == "questiedb") or (what == "toggled" and id == "books")) and provider:IsEnabled() then
+	if ((what == "setting" and id == "questiedb") or (what == "toggled" and REBUILD_ON[id])) and provider:IsEnabled() then
 		QuestieAdapter.Build()
 	end
 end)

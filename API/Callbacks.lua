@@ -59,6 +59,15 @@ function ns.PublicResult(result)
 	for k, v in pairs(item.entry) do
 		copy[k] = v
 	end
+	-- what it shares with others of its kind (a metatable's, #556) too
+	local meta = getmetatable(item.entry)
+	if meta and type(meta.__index) == "table" then
+		for k, v in pairs(meta.__index) do
+			if copy[k] == nil then
+				copy[k] = v
+			end
+		end
+	end
 	copy.provider, copy.key = item.provider, item.key
 	-- a subtitle worked out when shown (#419): other addons get the text
 	if copy.describe then

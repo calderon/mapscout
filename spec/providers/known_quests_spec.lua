@@ -132,6 +132,59 @@ describe("Providers/KnownQuests.lua", function()
 		assert.is_nil(entry(831))
 	end)
 
+	describe("another source's quests (#556)", function()
+		local blocked, info
+
+		local function withExtra(list)
+			start()
+			blocked, info = {}, {}
+			ns.Lookups.Set("questiedb", "questBlocked", function(id) return blocked[id] end)
+			ns.Lookups.Set("questiedb", "questInfo", function(id) return info[id] end)
+			ns.KnownQuests.SetExtra("questiedb", list)
+		end
+
+		it("finds them by their titles, ours left out of them, each holding only its ID and title", function()
+			withExtra({
+				{ 900, "La caza del jabalí" },
+				{ 6, "Bounty on Garrick Padfoot" }, -- the pack has it: ours
+			})
+			local hunt = entry(900)
+			assert.are.same({ "La caza del jabalí", "questiedb", 900 }, { hunt.name, hunt.origin, hunt.questID })
+			local own = {}
+			for key in pairs(hunt) do
+				own[#own + 1] = key
+			end
+			table.sort(own)
+			assert.are.same({ "id", "name", "questID" }, own) -- the rest shared (memory, #556)
+			assert.is_nil(hunt.mapID) -- where: only when shown
+			assert.are.equal("La recompensa por Garrick Piesuaves", entry(6).name)
+			local found = {}
+			for i, r in ipairs((ns.Engine.Search(ns.Query.Parse("caza jabali")))) do
+				found[i] = r.item.entry.id
+			end
+			assert.are.same({ 900 }, found)
+			ns.KnownQuests.SetExtra("questiedb", nil)
+			assert.is_nil(entry(900))
+		end)
+
+		it("works out why it can't be taken and where its giver is when shown", function()
+			withExtra({ { 900, "La caza" }, { 901, "Otra" }, { 902, "De orco" }, { 903, "Libre" } })
+			blocked[900] = { reason = "level", level = 20 }
+			blocked[901] = { reason = "prerequisite" }
+			blocked[902] = { reason = "race" }
+			info[903] = { level = 12 }
+			who[900] = { givers = { { kind = "object", id = 5 }, { kind = "npc", id = 823 } } }
+			local hunt = entry(900)
+			assert.are.equal("Requiere nivel 20", ns.Subtitle(hunt))
+			assert.are.same({ 1429, 0.4, 0.5 }, { hunt.mapID, hunt.x, hunt.y }) -- its NPC giver's spot
+			assert.are.equal("Requiere una misión previa", ns.Subtitle(entry(901)))
+			assert.are.equal("De otra raza o facción", ns.Subtitle(entry(902)))
+			assert.are.equal("Nivel 12", ns.Subtitle(entry(903)))
+			completed[903] = true
+			assert.are.equal("Hecha", ns.Subtitle(entry(903)))
+		end)
+	end)
+
 	it("is found by @mision and by its own @ word", function()
 		start()
 		settle()

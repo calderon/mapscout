@@ -154,7 +154,7 @@ New in MapScout 2.1. An addon can add entries to MapScout's own providers instea
 
 | Function | Returns | What it does |
 |---|---|---|
-| `MapScoutAPI:SetExtra(providerID, source, data [, load])` | `true`/`false` | What `source` has for that provider, or `nil` to clear it. `providerID`: `services`, `trainers`, `spirithealers`, `meetingstones`, `gathering`, `creatures`, `items`, `books` or `dungeons`. `data` has the provider's own shape: a list of entries for most; `{ [npcID] = { names, shaped, rank, levels } }` for creatures; `{ [itemID] = { names, sources } }` for items, with `load(itemID)` to work out sources later. `false` for an unknown provider, a missing source (or `"mapscout"`) or data that isn't a table. |
+| `MapScoutAPI:SetExtra(providerID, source, data [, load])` | `true`/`false` | What `source` has for that provider, or `nil` to clear it. `providerID`: `services`, `trainers`, `spirithealers`, `meetingstones`, `gathering`, `creatures`, `items`, `books`, `dungeons` or `knownquests`. `data` has the provider's own shape: a list of entries for most; `{ [npcID] = { names, shaped, rank, levels } }` for creatures; `{ [itemID] = { names, sources } }` for items, with `load(itemID)` to work out sources later; `{ { questID, title }, ... }` for knownquests (titles only: the rest is asked when shown, #556). `false` for an unknown provider, a missing source (or `"mapscout"`) or data that isn't a table. |
 | `MapScoutAPI:SetNames(providerID, source, list)` | `true`/`false` | `services` and `trainers`: who gives each service where (`{ { category, mapID, x, y, name }, ... }`), so the places are named after their NPCs. |
 | `MapScoutAPI:Covers(providerID, ...)` | `true`/`false` | Whether MapScout's data pack already has that: `(services, mapID, kind)`, `(trainers, mapID)`, `(spirithealers, mapID, x, y)`, `(meetingstones, mapID, x, y)`, `(gathering, kind, mapID)`. Skip yours there. |
 | `MapScoutAPI:ItemVendorSource(npcID, name, mapID, x, y [, title])` | source | A vendor as a source of items: build it once and share it among every item it sells. |
@@ -191,6 +191,7 @@ The first source to answer wins, in the order they were given; our data pack sti
 | `npcLevels` | `npcID` | `{ lowest, highest }` |
 | `npcSpot` | `npcID` | `{ mapID, x, y }` (0–1): one place where it stands |
 | `creatureDrops` | `npcID` | `{ itemID, ... }`: the items it drops (a creature's card; new in 2.3) |
+| `questBlocked` | `questID` | `{ reason = "race" \| "class" \| "level" \| "prerequisite", level = N }`: why the character can't take it, or nil (other known quests; new in 2.3) |
 
 Answer `nil` when you don't know. Keep the functions quick: they are called while a tooltip or card is shown.
 
