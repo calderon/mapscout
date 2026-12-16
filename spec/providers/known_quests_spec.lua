@@ -185,6 +185,32 @@ describe("Providers/KnownQuests.lua", function()
 		end)
 	end)
 
+	describe("a quest started by an item, or a chain with one title (#577)", function()
+		it("stands where the item it starts from is found, once a search finds it", function()
+			start()
+			who[7] = { givers = { { kind = "item", id = 4926 } } } -- the pack's 7 has no giver it can place
+			ns.Index.Find = function(key)
+				return key == "items:4926" and { entry = { id = 4926, mapID = 1413, x = 0.5475, y = 0.3718 } } or nil
+			end
+			settle()
+			assert.is_nil(entry(7).mapID) -- not yet: only once found
+			ns.Engine.Search(ns.Query.Parse("kobolds excavadores"))
+			assert.are.same({ 1413, 0.5475, 0.3718 }, { entry(7).mapID, entry(7).x, entry(7).y })
+		end)
+
+		it("says its level before why it can't be taken, and a connector's level when ours is missing", function()
+			start()
+			local blocked = {}
+			ns.Lookups.Set("questiedb", "questBlocked", function(id) return blocked[id] end)
+			ns.Lookups.Set("questiedb", "questInfo", function(id) return id == 900 and { level = 24 } or nil end)
+			ns.KnownQuests.SetExtra("questiedb", { { 900, "El barril vacío de Chen" } })
+			blocked[900] = { reason = "prerequisite" }
+			assert.are.equal("Nivel 24 · Requiere una misión previa", ns.Subtitle(entry(900)))
+			blocked[900] = { reason = "level", level = 20 }
+			assert.are.equal("Requiere nivel 20", ns.Subtitle(entry(900))) -- the level it needs says enough
+		end)
+	end)
+
 	it("is found by @mision and by its own @ word", function()
 		start()
 		settle()

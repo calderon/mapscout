@@ -159,6 +159,7 @@ L.KNOWNQUESTS_DESCRIPTION = "Cualquier otra misión que conocemos, por su nombre
 L.KNOWNQUESTS_DONE = "Hecha"
 L.KNOWNQUESTS_NEEDS = "Requiere nivel %d"
 L.KNOWNQUESTS_LEVEL = "Nivel %d"
+L.KNOWNQUESTS_LEVEL_AND = "Nivel %d · %s"
 L.KNOWNQUESTS_PREREQUISITE = "Requiere una misión previa"
 L.KNOWNQUESTS_RACE = "De otra raza o facción"
 L.KNOWNQUESTS_CLASS = "De otra clase"

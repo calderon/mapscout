@@ -90,19 +90,41 @@ local function done(questID)
 	return C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted and C_QuestLog.IsQuestFlaggedCompleted(questID) == true
 end
 
--- Where another source's quest is given (#556), worked out once, when it
--- is first shown: its first giver NPC's spot, by a connector
+-- Where a quest with no place yet is given (#556), worked out once, when
+-- a search finds it (the engine calls entry.locate before the list groups
+-- its results by place, #577): its first giver NPC's spot, by a connector,
+-- else, for a quest started by using an item, where that item is found
+-- (its result's first place: "El barril vacío de Chen" at its barrel)
+local function spotOf(giver)
+	if giver.kind == "npc" then
+		local spot = ns.Lookups.Ask("npcSpot", giver.id)
+		if spot and type(spot[1]) == "number" and type(spot[2]) == "number" and type(spot[3]) == "number" then
+			return spot[1], spot[2], spot[3]
+		end
+	elseif giver.kind == "item" and ns.Index and ns.Index.Find then
+		local item = ns.Index.Find("items:" .. giver.id)
+		local found = item and item.entry
+		if found and found.mapID and found.x and found.y then
+			return found.mapID, found.x, found.y
+		end
+	end
+end
+
 function KnownQuests.Locate(entry)
-	if not entry.locate or entry.located then
+	if entry.located or entry.mapID then
 		return
 	end
 	entry.located = true
 	local who = ns.Lookups and ns.Lookups.Ask("questWho", entry.questID)
-	for _, giver in ipairs(who and who.givers or {}) do
-		local spot = giver.kind == "npc" and ns.Lookups.Ask("npcSpot", giver.id)
-		if spot and type(spot[1]) == "number" and type(spot[2]) == "number" and type(spot[3]) == "number" then
-			entry.mapID, entry.x, entry.y = spot[1], spot[2], spot[3]
-			return
+	for _, kind in ipairs({ "npc", "item" }) do -- an NPC first
+		for _, giver in ipairs(who and who.givers or {}) do
+			if giver.kind == kind then
+				local mapID, x, y = spotOf(giver)
+				if mapID then
+					entry.mapID, entry.x, entry.y = mapID, x, y
+					return
+				end
+			end
 		end
 	end
 end
@@ -119,22 +141,34 @@ local function blocked(questID)
 		return nil
 	end
 	if why.reason == "level" and type(why.level) == "number" then
-		return L.KNOWNQUESTS_NEEDS:format(why.level)
+		return L.KNOWNQUESTS_NEEDS:format(why.level), true
 	end
 	return BLOCKED[why.reason] and L[BLOCKED[why.reason]] or nil
+end
+
+-- Its level: ours, else a connector's (#577: one recorded without it)
+local function levelOf(entry)
+	if entry.level then
+		return entry.level
+	end
+	local info = ns.Lookups and ns.Lookups.Ask("questInfo", entry.questID)
+	return info and type(info.level) == "number" and info.level > 0 and info.level or nil
 end
 
 -- Why it can't be taken, worked out when shown: done, what a connector says
 -- blocks it, the level it needs (a connector's answer), else its level.
 -- Another source's quest is placed then too (KnownQuests.Locate).
+-- A quest's level goes first, so a chain of quests with the same title
+-- ("El barril vacío de Chen": 15, 15, 24) can be told apart (#577)
 function KnownQuests.Describe(entry)
 	KnownQuests.Locate(entry)
 	if done(entry.questID) then
 		return L.KNOWNQUESTS_DONE
 	end
-	local why = blocked(entry.questID)
+	local why, isLevel = blocked(entry.questID)
 	if why then
-		return why
+		local level = not isLevel and levelOf(entry)
+		return level and L.KNOWNQUESTS_LEVEL_AND:format(level, why) or why
 	end
 	local who = ns.Lookups and ns.Lookups.Ask("questWho", entry.questID)
 	local need = who and who.requiredLevel
@@ -142,11 +176,7 @@ function KnownQuests.Describe(entry)
 	if type(need) == "number" and need > playerLevel then
 		return L.KNOWNQUESTS_NEEDS:format(need)
 	end
-	local level = entry.level
-	if not level and entry.locate then -- another source's: its level from it
-		local info = ns.Lookups and ns.Lookups.Ask("questInfo", entry.questID)
-		level = info and type(info.level) == "number" and info.level > 0 and info.level or nil
-	end
+	local level = levelOf(entry)
 	return level and L.KNOWNQUESTS_LEVEL:format(level) or nil
 end
 
@@ -178,6 +208,9 @@ function KnownQuests.Entry(questID, quest, locale, elsewhere)
 			break
 		end
 	end
+	if not entry.mapID then
+		entry.locate = KnownQuests.Locate -- a connector may know (an item it starts from, #577)
+	end
 	return entry
 end
 
@@ -200,6 +233,7 @@ function KnownQuests.OwnEntry(quest, elsewhere)
 		mapID = quest.mapID,
 		x = quest.x,
 		y = quest.y,
+		locate = not quest.mapID and KnownQuests.Locate or nil, -- a connector may know where
 	}
 end
 
@@ -213,7 +247,7 @@ local function sharedOf(origin)
 			icon = KnownQuests.ICON,
 			weight = KnownQuests.WEIGHT,
 			origin = origin,
-			locate = true, -- where: when shown (KnownQuests.Locate)
+			locate = KnownQuests.Locate, -- where: when a search finds it
 		} }
 	end
 	return shared[origin]
