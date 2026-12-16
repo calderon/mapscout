@@ -1,5 +1,37 @@
 # Changelog
 
+## [2.3.0](https://github.com/calderon/mapscout/compare/v2.2.0...v2.3.0) (2026-12-16)
+
+
+### Features
+
+* abandon, share and track quests from MapScout's quest window ([853df4c](https://github.com/calderon/mapscout/commit/853df4c08f6fcfa2c9b96fd01518559560d7bae3)), refs [#553](https://github.com/calderon/mapscout/issues/553)
+* alt-click a quest, item or map link in chat to open it in MapScout ([b4c214e](https://github.com/calderon/mapscout/commit/b4c214e86e7b6a5dd909f2dd61ebc00deac3dc24)), refs [#507](https://github.com/calderon/mapscout/issues/507)
+* find any known quest by its name ([bbf8780](https://github.com/calderon/mapscout/commit/bbf87802a41bf7b04ca5dc13e67451ba05eb6b9a)), refs [#519](https://github.com/calderon/mapscout/issues/519)
+* find more creatures, items, quests and what vendors sell ([0c08cb9](https://github.com/calderon/mapscout/commit/0c08cb9053983212a99af223a6369a7f1b1e40f4)), refs [#515](https://github.com/calderon/mapscout/issues/515)
+* find QuestieDB's quests by name ([e8c2662](https://github.com/calderon/mapscout/commit/e8c2662d44fe6c23f7ee0a7dde3cc976eed25ec0)), refs [#556](https://github.com/calderon/mapscout/issues/556)
+* keep a quest's details in front when the map opens on them ([297243f](https://github.com/calderon/mapscout/commit/297243fb9d0535a8738cef451ba3b55473304738)), refs [#550](https://github.com/calderon/mapscout/issues/550)
+* leave out drops the game doesn't have ([6478594](https://github.com/calderon/mapscout/commit/6478594fb541315a8163b5fe15308c04b0c8d1ab)), refs [#560](https://github.com/calderon/mapscout/issues/560)
+* let connectors tell whether MapScout already finds a place ([c4d1065](https://github.com/calderon/mapscout/commit/c4d1065eae5fda2ef975d67b093c76730345e770)), refs [#558](https://github.com/calderon/mapscout/issues/558)
+* read locations from the continent down ([f75e312](https://github.com/calderon/mapscout/commit/f75e3127427c193a0ba02ec7dc6091288531834d)), refs [#560](https://github.com/calderon/mapscout/issues/560)
+* share results with the game's links and a clickable MapScout link ([cdde0b1](https://github.com/calderon/mapscout/commit/cdde0b19ee39ed16100b73f6876acdeaa06e8af7)), refs [#561](https://github.com/calderon/mapscout/issues/561)
+* show a dropped item's tooltip on a creature's card ([120c550](https://github.com/calderon/mapscout/commit/120c5506a6af9e63f22555bcf7ec1d5f67cab9a3)), refs [#560](https://github.com/calderon/mapscout/issues/560)
+* show a notice above the results while other addons load ([f77bc85](https://github.com/calderon/mapscout/commit/f77bc8503dbf8314fbdfdcf91e8fb0bceb0225ab)), refs [#569](https://github.com/calderon/mapscout/issues/569)
+* show what a creature drops on its card ([5ba7c6a](https://github.com/calderon/mapscout/commit/5ba7c6aa4364db1466716a012a5ffc99047a7af5)), refs [#560](https://github.com/calderon/mapscout/issues/560)
+
+
+### Bug Fixes
+
+* keep MapScout's side tab chosen when clicked again ([b20781c](https://github.com/calderon/mapscout/commit/b20781c4e5853a2a53179a73e6a6b699ad9b4ee4)), refs [#564](https://github.com/calderon/mapscout/issues/564)
+* keep the results shown while providers load ([d3a04c8](https://github.com/calderon/mapscout/commit/d3a04c84440a4ff13d6ada7925a71942f008fcaa)), refs [#565](https://github.com/calderon/mapscout/issues/565)
+* leave MapScout's empty box with Esc, keeping its tab chosen ([a286ccf](https://github.com/calderon/mapscout/commit/a286ccfdfe80d0820ccaebfac7852cfd54a96be2)), refs [#572](https://github.com/calderon/mapscout/issues/572)
+* name the objects items come from as they were opened ([35ba913](https://github.com/calderon/mapscout/commit/35ba91395e5a7c76c55e49cfc07a31f1a3627fa2)), refs [#577](https://github.com/calderon/mapscout/issues/577)
+* offer a whisper to a player targeted after a card opened ([2b4d98a](https://github.com/calderon/mapscout/commit/2b4d98a3b8fd36a8302703e8783b752208f0e9ee)), refs [#567](https://github.com/calderon/mapscout/issues/567)
+* open a creature's card from one of its points ([19d5d74](https://github.com/calderon/mapscout/commit/19d5d74a1837a15ea87dfd88a673df8d971ef097)), refs [#567](https://github.com/calderon/mapscout/issues/567)
+* place quests started by an item and tell same-named quests apart ([4809bd0](https://github.com/calderon/mapscout/commit/4809bd0b8b067025ed9732c5cc1829dbfa8a6679)), refs [#577](https://github.com/calderon/mapscout/issues/577)
+* say why a result has no place instead of "Unknown place" ([574d386](https://github.com/calderon/mapscout/commit/574d3861c64f40539fc1eb25e032f03a0b247947)), refs [#579](https://github.com/calderon/mapscout/issues/579)
+* show a creature's whole model, centered, never another creature's ([3a2fa86](https://github.com/calderon/mapscout/commit/3a2fa86b3d919d34cb9f228d55464730f804eafb)), refs [#567](https://github.com/calderon/mapscout/issues/567)
+
 ## [2.2.0](https://github.com/calderon/mapscout/compare/v2.1.0...v2.2.0) (2026-12-15)
 
 
