@@ -652,6 +652,9 @@ function Results.Build(results, query, stats)
 		local off = disabledFilters(stats and stats.disabledByText or (query and query.filters))
 		if #off > 0 then
 			lines[1] = { kind = "empty", text = L.RESULTS_DISABLED:format(table.concat(off, ", ")) }
+		elseif query and (query.text ~= "" or #query.filters > 0) and stats and stats.partial then
+			-- part of the index still being built (#565): not "No results" yet
+			lines[1] = { kind = "empty", text = L.RESULTS_LOADING }
 		elseif query and (query.text ~= "" or #query.filters > 0) then
 			lines[1] = { kind = "empty", text = L.RESULTS_NONE }
 			local suggestion = stats and stats.didYouMean
@@ -671,6 +674,9 @@ function Results.Build(results, query, stats)
 		return lines
 	end
 
+	if stats and stats.partial then -- more still being built: on top (#565)
+		lines[#lines + 1] = { kind = "hint", loading = true, text = L.RESULTS_LOADING_MORE }
+	end
 	if stats and stats.widened then
 		lines[#lines + 1] = { kind = "hint", text = widenedNote(stats.widened) }
 	end
@@ -908,6 +914,9 @@ local function setIcon(texture, icon)
 	end
 end
 
+Results.NOTICE_COLOR = { 0.35, 0.65, 1, 0.22 } -- a notice's band: light blue
+Results.NOTICE_TEXT = { 0.75, 0.88, 1 }
+
 local function createRow(parent, index)
 	local row = CreateFrame("Button", nil, parent)
 	row:SetHeight(Results.ROW_HEIGHT)
@@ -933,6 +942,13 @@ local function createRow(parent, index)
 	row.Selected:SetAllPoints()
 	row.Selected:SetColorTexture(1, 0.82, 0, 0.18) -- the game's gold, faint
 	row.Selected:Hide()
+	-- "Loading more results…" (#565): a light blue band behind it
+	row.Notice = row:CreateTexture(nil, "BACKGROUND")
+	row.Notice:SetPoint("TOPLEFT", 0, -1)
+	row.Notice:SetPoint("BOTTOMRIGHT", 0, 1)
+	row.Notice:SetColorTexture(Results.NOTICE_COLOR[1], Results.NOTICE_COLOR[2], Results.NOTICE_COLOR[3],
+		Results.NOTICE_COLOR[4])
+	row.Notice:Hide()
 	row.Fold = row:CreateTexture(nil, "ARTWORK")
 	row.Fold:SetSize(Results.FOLD_SIZE, Results.FOLD_SIZE)
 	row.Fold:SetPoint("RIGHT", -4, 0)
@@ -1050,6 +1066,8 @@ local function fillRow(row, line, height)
 	row.line = line
 	local isResult = line.kind == "result"
 	row.Selected:SetShown(Results.lines[Results.selected or 0] == line) -- any row the keyboard reaches (#465)
+	row.Notice:SetShown(line.loading == true)
+	row.Name:SetJustifyH(line.loading and "CENTER" or "LEFT") -- a row once the notice is left-aligned again
 	if isResult and line == highlighted then -- lit by another addon, as a hover
 		row:LockHighlight()
 	else
@@ -1102,7 +1120,11 @@ local function fillRow(row, line, height)
 		-- notes wrap onto more lines when they don't fit (the row grows)
 		row.Name:SetPoint("TOPLEFT", 4, -3)
 		row.Name:SetPoint("RIGHT", row, "RIGHT", -4, 0)
-		row.Name:SetTextColor(HEADER_COLOR[1], HEADER_COLOR[2], HEADER_COLOR[3])
+		if line.loading then -- on its light blue band, in the middle
+			row.Name:SetTextColor(Results.NOTICE_TEXT[1], Results.NOTICE_TEXT[2], Results.NOTICE_TEXT[3])
+		else
+			row.Name:SetTextColor(HEADER_COLOR[1], HEADER_COLOR[2], HEADER_COLOR[3])
+		end
 	elseif line.kind == "showmore" then -- a link, over the results' (or sources') names
 		row.Name:SetPoint("LEFT", 4 + 16 + 4 + (line.source and Results.SOURCE_INDENT or 0) + treeIndent(line), 0)
 		row.Name:SetTextColor(SUGGESTION_COLOR[1], SUGGESTION_COLOR[2], SUGGESTION_COLOR[3])
@@ -1861,6 +1883,34 @@ ns.Map.Listen(function(what)
 	end
 end)
 
+-- Whether the list on show has results, folded ones too (a continent's,
+-- a group's), not only a message
+local MESSAGES = { empty = true, hint = true, didyoumean = true }
+function Results.HasResults()
+	for _, line in ipairs(Results.lines or {}) do
+		if not MESSAGES[line.kind] then
+			return true
+		end
+	end
+	return false
+end
+
+-- The list on show, kept while more is built: "Loading more results…" on
+-- top, once
+function Results.ShowLoading()
+	local first = Results.lines[1]
+	if (first and first.loading) or not (Results.IsShown() or ns.SearchBar.placement == "panel") then
+		return -- already says so, or the list is closed: a quiet search doesn't open it
+	end
+	local lines = { { kind = "hint", loading = true, text = L.RESULTS_LOADING_MORE } }
+	for _, line in ipairs(Results.lines) do
+		lines[#lines + 1] = line
+	end
+	local selected = Results.selected
+	Results.Show(lines, true)
+	Results.selected = selected and selected + 1 or nil -- the same row, one lower
+end
+
 -- A quiet search (nobody used the box: something changed in what can be
 -- found) only refreshes a list already open or a box in use; it never opens it.
 ns.SearchBar.Listen(function(results, query, stats)
@@ -1872,12 +1922,22 @@ ns.SearchBar.Listen(function(results, query, stats)
 	if stats and stats.quiet and inPanel and ns.SidePanel.IsShowingDetails() then
 		return -- the list behind a result's details stays as the player left it
 	end
+	-- a search that went without a part of the index still being built (a
+	-- connector's new entries, #565) keeps the list on show when it has that
+	-- same text's results: it runs again once that part is built. A quiet one
+	-- (the same text, by what started it) always keeps it.
+	local text = ns.SearchBar.last and ns.SearchBar.last.text
+	if stats and stats.partial and Results.HasResults() and (stats.quiet or text == Results.shownText) then
+		Results.ShowLoading()
+		return
+	end
 	if stats and stats.quiet and not Results.IsShown() and not inPanel then
 		local box = ns.SearchBar.box
 		if not (box and box:HasFocus()) then
 			return
 		end
 	end
+	Results.shownText = text -- what the list on show is the results of
 	Results.Show(Results.Build(results, query, stats))
 end)
 

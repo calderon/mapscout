@@ -120,6 +120,53 @@ describe("UI/Results.lua", function()
 		assert.are.equal(cleared, #ns.Results.lines)
 	end)
 
+	describe("while part of the index is still being built (#565)", function()
+		it("a quiet search that went without it keeps the list on show", function()
+			search("buzon")
+			assert.is_true(ns.Results.HasResults())
+			local shown = ns.Results.lines
+			local real = ns.Engine.Search
+			ns.Engine.Search = function() return {}, { partial = true } end -- a connector's part left out
+			ns.SearchBar.Search(true)
+			assert.are.equal(ns.L.RESULTS_LOADING_MORE, ns.Results.lines[1].text) -- on top, once
+			assert.are.equal(#shown + 1, #ns.Results.lines)
+			assert.are.equal(shown[1], ns.Results.lines[2])
+			ns.SearchBar.Search(true)
+			assert.are.equal(#shown + 1, #ns.Results.lines)
+			ns.Engine.Search = function() return {}, {} end -- all built: nothing matches now
+			ns.SearchBar.Search(true)
+			assert.are.equal(ns.L.RESULTS_NONE, ns.Results.lines[1].text)
+			ns.Engine.Search = real
+		end)
+
+		it("keeps a list of folded results (continents) too, and a typed search of the same text", function()
+			search("buzon", true) -- folded by continent: no result row on show
+			assert.is_true(ns.Results.HasResults())
+			local shown = ns.Results.lines
+			local real = ns.Engine.Search
+			ns.Engine.Search = function() return {}, { partial = true } end
+			ns.SearchBar.Search() -- typed again, the same text
+			assert.are.equal(shown[1], ns.Results.lines[2])
+			ns.SearchBar.box:SetText("lobo") -- another text: nothing to keep
+			ns.SearchBar.Search()
+			assert.are.equal(ns.L.RESULTS_LOADING, ns.Results.lines[1].text)
+			ns.Engine.Search = real
+		end)
+
+		it("a list with some results so far says more are loading, on top", function()
+			local results = ns.Engine.Search(ns.Query.Parse("buzon"), { zoneMapID = 1455 })
+			local lines = ns.Results.Build(results, ns.Query.Parse("buzon"), { partial = true })
+			assert.are.same({ "hint", ns.L.RESULTS_LOADING_MORE }, { lines[1].kind, lines[1].text })
+			assert.is_nil(ns.Results.Build(results, ns.Query.Parse("buzon"), {})[1].loading)
+		end)
+
+		it("a search with nothing found yet says it is still loading, not 'No results'", function()
+			local query = { text = "lobo", filters = {} }
+			assert.are.equal(ns.L.RESULTS_LOADING, ns.Results.Build({}, query, { partial = true })[1].text)
+			assert.are.equal(ns.L.RESULTS_NONE, ns.Results.Build({}, query, {})[1].text)
+		end)
+	end)
+
 	it("says why an @ category has nothing yet, instead of the usual hint (#402)", function()
 		local query = { text = "@buzones", filters = { { provider = "services", category = "mail" } } }
 		local lines = ns.Results.Build({}, query, {})
