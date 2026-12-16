@@ -24,6 +24,28 @@ describe("API/Helpers.lua", function()
 		end
 	end)
 
+	it("knows which connectors are loading while their steps spend the budget, and when they stop (#569)", function()
+		local heard = {}
+		ns.ListenLoading(function(names) heard[#heard + 1] = table.concat(names, ",") end)
+		MapScoutAPI:SpendFrameBudget(1, "QuestieDB")
+		MapScoutAPI.SpendFrameBudget(1, "GatherMate2")
+		MapScoutAPI:SpendFrameBudget(1) -- MapScout's own: no name
+		assert.are.same({ "GatherMate2", "QuestieDB" }, ns.Loading())
+		assert.are.same({ "QuestieDB", "GatherMate2,QuestieDB" }, heard)
+		for _ = 1, ns.LOADING_CHECKS - 1 do
+			RunTimers()
+			MapScoutAPI:SpendFrameBudget(1, "QuestieDB") -- still working
+		end
+		RunTimers()
+		assert.are.same({ "QuestieDB" }, ns.Loading()) -- GatherMate2 has been quiet: done
+		for _ = 1, ns.LOADING_CHECKS do
+			RunTimers()
+		end
+		assert.are.same({}, ns.Loading())
+		assert.are.equal("", heard[#heard])
+		assert.are.equal(0, PendingTimers()) -- nothing left ticking
+	end)
+
 	it("gives what MapScout's own functions give, with : or .", function()
 		assert.are.equal(ns.Normalize("Árbol Viejo"), MapScoutAPI:Normalize("Árbol Viejo"))
 		assert.are.equal(ns.Normalize("Forjaz"), MapScoutAPI.Normalize("Forjaz"))

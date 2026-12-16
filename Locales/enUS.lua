@@ -61,6 +61,7 @@ local EN = {
 	RESULTS_NONE = "No results",
 	RESULTS_LOADING = "Still loading…",
 	RESULTS_LOADING_MORE = "Loading more results…",
+	RESULTS_LOADING_ADDONS = "Loading data from other addons…",
 	RESULTS_HINT = "Try @ or coordinates (45 67)",
 	RESULTS_DID_YOU_MEAN = "Did you mean «%s»?",
 	RESULTS_RIGHT_CLICK = "Right-click or Shift+Enter: more options",

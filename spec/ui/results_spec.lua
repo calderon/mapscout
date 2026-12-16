@@ -160,6 +160,19 @@ describe("UI/Results.lua", function()
 			assert.is_nil(ns.Results.Build(results, ns.Query.Parse("buzon"), {})[1].loading)
 		end)
 
+		it("says other addons are still loading on top, and follows them (#569)", function()
+			local loading = { "QuestieDB" }
+			ns.Loading = function() return loading end
+			search("buzon")
+			assert.are.equal(ns.L.RESULTS_LOADING_ADDONS, ns.Results.lines[1].text)
+			assert.is_true(ns.Results.lines[1].loading)
+			assert.are.equal(ns.L.RESULTS_LOADING_ADDONS,
+				ns.Results.Build({}, ns.Query.Parse("lobo"), {})[1].text) -- nothing yet: not "No results"
+			loading = {}
+			ns.Results.ShowLoading(ns.Results.LoadingText(false)) -- it finished: the notice goes
+			assert.is_nil(ns.Results.lines[1].loading)
+		end)
+
 		it("a search with nothing found yet says it is still loading, not 'No results'", function()
 			local query = { text = "lobo", filters = {} }
 			assert.are.equal(ns.L.RESULTS_LOADING, ns.Results.Build({}, query, { partial = true })[1].text)

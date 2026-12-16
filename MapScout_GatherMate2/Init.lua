@@ -21,7 +21,10 @@ local function call(name)
 end
 
 ns.FrameBudget = call("FrameBudget")
-ns.SpendFrameBudget = call("SpendFrameBudget")
+-- with its name: the results say GatherMate2 is still loading while it works (#569)
+ns.SpendFrameBudget = function(ms)
+	return API.SpendFrameBudget(ms, "GatherMate2")
+end
 ns.IsOn = call("IsProviderEnabled")
 ns.IsCategoryOn = call("IsCategoryEnabled")
 

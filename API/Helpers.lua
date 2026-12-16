@@ -12,8 +12,10 @@ local API = ns.API
 API.Define("FrameBudget", function()
 	return ns.FrameBudget()
 end)
-API.Define("SpendFrameBudget", function(ms)
-	ns.SpendFrameBudget(ms)
+-- who: the connector's name ("QuestieDB"), so the results say it is still
+-- loading while its steps run (#569)
+API.Define("SpendFrameBudget", function(ms, who)
+	ns.SpendFrameBudget(ms, who)
 end)
 API.Define("RunInSteps", function(fn)
 	return ns.RunInSteps(fn)
