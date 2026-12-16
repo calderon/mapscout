@@ -10,6 +10,9 @@ pack.categories.spirithealers = function()
 		build = "1.60.1.71139",
 		-- [uiMapID] = { { x, y }, ... }: one spirit healer per graveyard, x, y 0-10000 on the map
 		maps = {
+			[1413] = {
+				{ 5079, 3264 },
+			},
 			[1420] = {
 				{ 1761, 6776 },
 				{ 5624, 4942 },

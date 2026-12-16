@@ -907,6 +907,34 @@ El ataque humano fue rechazado y el Fuerte de Tiragarde cayó. Pero las reservas
 Por tu honor, viaja al sur hasta el Fuerte de Tiragarde y acaba con los invasores humanos.","Mata a 10 navegantes Kul Tiras, 8 marineros Kul Tiras y al teniente Benedicto. Luego vuelve a buscar a Gar'Thok a Cerrotajo.","Ya tienes tus órdenes, $N. La seguridad de Durotar peligra. Completa tu misión o ensarta tu cabeza deshonrada en una lanza.
 
 Cumple tu misión con honor: derrota a los humanos del Fuerte de Tiragarde.","Los relatos de tu valor viajan raudos, $C. Los de tu victoria en el Fuerte de Tiragarde serán anunciados en Orgrimmar.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+786,esES,Frustrar la los planes kolkar,8,,,,,,,,,,350,,,"[[4933,1],[6062,1]]",,,,,"[[""object"",1,""Plan de ataque: Valle de los Retos destruido""],[""object"",1,""Plan de ataque: Poblado Sen'jin destruido""],[""object"",1,""Plan de ataque: Orgrimmar destruido""]]","[{""kind"":""npc"",""id"":3140,""name"":""Lar Prowltusk"",""seen"":""1411:0.5446:0.7425:B9C254C5E1""}]","[{""kind"":""npc"",""id"":3140,""name"":""Lar Prowltusk"",""seen"":""1411:0.5407:0.7624:01DF8EC780""}]","Baja la voz, $C. Los centauros Kolkar están justo al otro lado de este promontorio, al oeste, en el Risco Kolkar.
+
+La otra noche, cuando estaban fuera, en una de sus batidas, me colé en su poblado y descubrí que esas bestias inmundas tienen planeado un ataque en tres oleadas contra los trols y orcos de Durotar.
+
+Debemos frustrar sus planes de invasión. Quizás tú puedas reunir la fuerza necesaria para infiltrarte en el Risco Kolkar y destruir sus planes.
+
+Lo último que vi es que los habían repartido entre tres de sus líderes.","Lar Prowltusk, de las afueras del Poblado Sen'jin, quiere que destruyas los 3 planes de ataque de Risco Kolkar.",,"Si los centauros Kolkar atacaran, a buen seguro, la Horda prevalecería. Pero impidiendo la eventualidad de un ataque, hemos evitado un inútil derramamiento de la sangre de nuestros poderosos guerreros.
+
+Pero sabemos, como sabemos que hay arena en el Desierto de Tanaris, que antes de que estos atroces tiempos queden atrás, se derramará sangre.
+
+Has servido bien a tu gente, $C.","{""text"":2,""objective"":2,""completion"":2}",
+788,esES,Dientes afilados,2,,,,,,,,,,85,,,"[[4915,1],[4914,1]]",,,,789,"[[""monster"",10,""Jabalí jaspeado""]]","[{""kind"":""npc"",""id"":3143,""name"":""Gornek"",""seen"":""1411:0.4212:0.6836:4FF0183135""}]","[{""kind"":""npc"",""id"":3143,""name"":""Gornek"",""seen"":""1411:0.4212:0.6836:4FF0183135""}]","El primer punto del día será fortalecer un poco tu espalda. Te podría enviar a Los Baldíos, a cazar kodos, pero, sinceramente, nos eres más útil vivo que muerto.
+
+Creo que lo mejor será que empieces por los jabalíes jaspeados que encontrarás al norte de aquí.",Mata a 10 jabalíes jaspeados y vuelve con Gornek en El Cubil.,,"Umm... no está mal, $N. Pero que no se te suba a la cabeza... tendrás que luchar con cosas mucho más duras que un jabalí en tu carrera.
+
+Sin embargo, has mostrado tu valía, y tu siguiente prueba será contra un adversario mucho más peligroso, necesitarás algo más de protección.","{""text"":2,""objective"":2,""completion"":2}",
+789,esES,Aguijón de escórpido,3,,,,,,,,,,130,,,"[[4919,1],[4920,1]]",,"[[4862,10]]",,,"[[""item"",10,""Cola de escórpido obrero""]]","[{""kind"":""npc"",""id"":3143,""name"":""Gornek"",""seen"":""1411:0.4205:0.6842:4FF0183135""}]","[{""kind"":""npc"",""id"":3143,""name"":""Gornek"",""seen"":""1411:0.4207:0.6842:4FF0183135""}]","El poderoso guerrero y el torpe novicio... todos han caído bajo la venenosa picadura del escórpido. Encontrarás un gran número de escórpidos al noroeste de aquí. Tráeme 10 de sus colas como prueba de tu destreza y valor en la batalla.
+
+El antídoto para sus picaduras se hace a base del veneno extraído de sus aguijones. Conservamos a mano grandes cantidades de antídoto para el veneno de escórpido con las que curar sangres jóvenes como la tuya...
+
+Pero seguro que a ti no te hace ninguna falta, ¿no es cierto?",Consigue 10 colas de trabajador escórpido para Gornek en El Cubil.,"El caparazón de un escórpido no es tan resistente como para disuadir la fuerza y determinación de un guerrero. Golpea fuerte y sin dudas, y los escórpidos serán una presa fácil.","De tus luchas con los escórpidos debes sacar una lección importante. Tanto el menor como el mayor de tus oponentes pueden enviarte directo al infierno. En el combate cualquier cosa y en cualquier número o tamaño puede llevarte a la perdición.
+
+No tengo nada más que enseñarte, $N. Te has portado bien y seguiré con mucho interés tus progresos.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+790,esES,Sarkoth,5,,,,,,,,,,230,,,,,"[[4905,1]]",,804,"[[""item"",1,""Garra destrozada de Sarkoth""]]","[{""kind"":""npc"",""id"":3287,""name"":""Hana'zua"",""seen"":""1411:0.4064:0.6269:EA6C33B5BD""}]","[{""kind"":""npc"",""id"":3287,""name"":""Hana'zua"",""seen"":""1411:0.406:0.6265:EA6C33B5BD""}]","¡$C! Creía que iba morir ahí fuera sin que nadie se enterara. Cuando estaba cazando los escórpidos del Valle me crucé con uno que tenía un aspecto especialmente atroz. Me lancé contra él y conseguí asestarle un enorme golpe antes de se enrollara en mi pierna.
+
+Pero no estaba listo para su aguijón, y consiguió deslizarse en mi peto, desgarrando y penetrando en mi piel y derramando mi sangre. Por favor, ¡debes matar a ese escórpido! ¡Hay que defender mi honor! Combatí con él en la meseta que está al Sur.",Mata a Sarkoth y llévale su zarpa a Hana'zua.,"Ahhh... mi padre siempre decía que nunca llegaría demasiado lejos y estando aquí, bajo un árbol viendo cómo mi vida se desvanece, parece que estaba en lo cierto.
+
+Al menos me gustaría morir sabiendo que mi último enemigo ha muerto.","Mis golpes no bastaron para matarle, pero cuando pienso en el daño que le hice siento algo de orgullo. Ese orgullo será todo lo que tenga si muero y, desde esa perspectiva, me enfurezco al pensar en las pocas cosas que he terminado en mi vida.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 791,esES,Asume tu responsabilidad,7,,,,,,,,,,320,,"[[11845,1]]",,,"[[4870,8]]",,,"[[""item"",8,""Retales de retal""]]","[{""kind"":""npc"",""id"":3147,""name"":""Furl Ceñosprecio"",""seen"":""1411:0.4987:0.4028:D155EA50D8""}]","[{""kind"":""npc"",""id"":3147,""name"":""Furl Ceñosprecio"",""seen"":""1411:0.4987:0.4028:D155EA50D8 1411:0.4981:0.4044:5A467B8D30""}]","El tiempo me ha inutilizado para el combate. A mi edad, busco otras formas de ser útil.
 
 Desde este punto estratégico puedo vigilar la llegada de invasores. A medida que nuestra fuerza aquí se consolida, me encuentro dando la alarma cada vez menos.
@@ -920,6 +948,67 @@ Mi hacha y mi grito de guerra defendieron el honor de la Horda en la derrota de 
 Ahora, sigo sintiéndome útil en mi cargo de vigilante y oficial de suministros.","Excelente, $N. Esta bolsa resultará muy útil en el campo de batalla.
 
 ¡Aplaudo tu vigor y tu disposición para morir en nombre de la Horda!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+792,esES,Familiares viles,4,,,,,,,,,,220,,,"[[4924,1],[4925,1],[4923,1],[5778,1]]",,,,794,"[[""monster"",12,""Familiar vil""]]","[{""kind"":""npc"",""id"":3145,""name"":""Vistalonga"",""seen"":""1411:0.4282:0.6912:33BE766C32""}]","[{""kind"":""npc"",""id"":3145,""name"":""Vistalonga"",""seen"":""1411:0.4284:0.6908:33BE766C32""}]","Estoy segura de que aprenderás mucho en el Valle de los Retos, joven $C.
+
+Fui enviada al Valle para guiarte, pero aquí he descubierto una creciente corrupción...
+
+Un grupo que se llama a sí mismo el Filo Ardiente tiene un aquelarre aquí mismo, en el Valle de los Retos. Se esconden en una cueva al Noreste, y sus familiares viles se han esparcido desde la boca de la cueva sembrando el caos y la confusión.
+
+Te ofrezco tu primera tarea contra el Filo Ardiente: derrotar a esos familiares. Aniquila a tantos como puedas y, si sobrevives, vuelve a verme.","Mata a 12 familiares viles.
+
+Vuelve con Zureetha Vistalonga a las puertas de El Cubil.",,"Muy bien hecho, $N.
+
+Aunque los familiares viles no son más que mascotas de los poderes oscuros del Filo Ardiente, tu victoria presagia grandes hazañas.","{""text"":2,""objective"":2,""completion"":2}",
+794,esES,El medallón del Filo Ardiente,5,,,,,,,,,,340,,"[[118,1]]","[[4921,1],[4922,1],[6713,1]]",,"[[4859,1]]",,805,"[[""item"",1,""Medallón de hoja ardiente""]]","[{""kind"":""npc"",""id"":3145,""name"":""Vistalonga"",""seen"":""1411:0.4284:0.6908:33BE766C32""}]","[{""kind"":""npc"",""id"":3145,""name"":""Vistalonga"",""seen"":""1411:0.4286:0.6905:33BE766C32""}]","Mis adivinaciones me traen visiones de un objeto lleno de poder, oculto en las profundidades del Aquelarre del Filo Ardiente y custodiado por bestias y magia negra.
+
+Es el llamado Medallón del Filo Ardiente y tu siguiente tarea es sacarlo del Aquelarre.
+
+Pero ten mucha cautela, el Medallón puede estar en posesión de un agente del Filo Ardiente y su poder podría ser mayor que el del resto de los familiares con los que te hayas encontrado.
+
+Vete, $N. Encontrarás el Aquelarre en una cueva, al Norte y al Oeste.","Lleva el Medallón del Filo Ardiente a Zureetha Vistalonga, a las puertas de El Cubil.","¿Has terminado tu tarea, $N? ¿Tienes el Medallón del Filo Ardiente?","¡Lo has recuperado! ¡Bien hecho!
+
+Tus esfuerzos en el Aquelarre del Filo Ardiente son fundamentales para erradicar ese culto del Valle de los Retos. No obstante, temo que tienen más planes en esta tierra.
+
+Aún no hemos visto su final.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+804,esES,Sarkoth,5,,,,,,,,,,55,,,"[[4916,1],[4917,1]]",,,,,,"[{""kind"":""npc"",""id"":3287,""name"":""Hana'zua"",""seen"":""1411:0.406:0.6265:EA6C33B5BD""}]","[{""kind"":""npc"",""id"":3143,""name"":""Gornek"",""seen"":""1411:0.4207:0.6842:4FF0183135""}]","La hazaña que has hecho por mí llena de valor mi corazón. ¡No puedo caer tan fácilmente! ¡Debo resistir!
+
+Pero lo cierto es que no puedo hacer el camino de vuelta a El Cubil sin ayuda. Por favor, $N, vuelve a El Cubil e informa a Gornek de mi situación. Quizás él pueda ayudarme.",Informa de la situación de Hana'zua a Gornek en El Cubil.,,"Según tu descripción de la bestia creo que estás hablando de Sarkoth. No me extraña que pudiera con Hana'zua. Le prestaremos ayuda inmediatamente, ya no necesitas seguir preocupándote por su situación.
+
+Pero hay una cosa que debo decir, me ha impresionado saber que acabaste con la vida de Sarkoth. Es una hazaña de la que estar orgulloso, $N. Además, el haber luchado por el honor de un desconocido, dejando a un lado tus propias tareas, es, sin duda alguna, todo un signo de honor por tu parte.","{""text"":2,""objective"":2,""completion"":2}",
+805,esES,Preséntate en el poblado Sen'jin,5,,,,,,,,,,110,,,,,,,808,,"[{""kind"":""npc"",""id"":3145,""name"":""Vistalonga"",""seen"":""1411:0.4286:0.6905:33BE766C32""}]","[{""kind"":""npc"",""id"":3188,""name"":""Maestro Gadrin"",""seen"":""1411:0.5594:0.7466:25ACEEB1E2""}]","Tus retos contra el Filo Ardiente han terminado... aquí, en el Valle. Pero quiero que informes sobre todo lo que has descubierto.
+
+Ve al Poblado trol Sen'jin y busca al maestro Gadrin. Poblado Sen'jin está al este del valle, y a la derecha cuando llegues al cruce.
+
+Informa a Gadrin sobre el Filo Ardiente y dile que han alcanzado el Valle de los Retos. Con él, averigua si también han llegado a Sen'jin.
+
+En marcha, $N, y sé rápido. Temo que el mal del Aquelarre del Filo Ardiente solo sea el heraldo de una mayor amenaza...",Habla con el maestro Gadrin en Poblado Sen'jin.,,"Ummm... tu informe llega en mal momento. El Filo Ardiente no ha sido visto por aquí, en Poblado Sen'jin, pero su mal se ha arraigado en la costa, en las Islas del Eco.
+
+Los orcos son amigos de los trols Lanza Negra. Amigos honorables. Queremos ayudar a los orcos, pero... nosotros también necesitamos ayuda.","{""text"":2,""objective"":2,""completion"":2}",
+806,esES,Oscuras tormentas,12,,,,,,,,,,725,,"[[4942,1]]",,,"[[4869,1]]",,828,"[[""item"",1,""Garra de Fizzle""]]","[{""kind"":""npc"",""id"":3142,""name"":""Orgnil Escaralma"",""seen"":""1411:0.5227:0.4312:1F6DD8C0A0""}]","[{""kind"":""npc"",""id"":3142,""name"":""Orgnil Escaralma"",""seen"":""1411:0.522:0.4312:1F6DD8C0A0""}]","¡No podemos permitir que el Filo Ardiente se establezca en Durotar! ¡Debemos destruirlo antes de que extienda su maldad!
+
+Yo conduje mi propia investigación y averigüé que un brujo del Filo Ardiente, un goblin llamado Fizzle Darkstorm, ha acampado en el Monte del Trueno, al noroeste. Ahí es donde están propagando el caos él y sus esbirros.
+
+Encuentra a Fizzle y acaba con él. ¡Y tráeme una zarpa suya!",Lleva la zarpa de Fizzle a Orgnil Escaralma a Cerrotajo.,"¿Encontraste a Fizzle, $N? ¡Él y el resto del Filo Ardiente deben ser expulsados de nuestras tierras!","¡Ajá! ¡Lo encontraste!
+
+Tu clan se enorgullece de ti, $N. Y gracias a ti, Durotar se ha librado de un gran mal.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+808,esES,La calavera de Minshina,9,,,,,,,,,,390,,"[[4945,1]]",,,"[[4864,1]]",,,"[[""item"",1,""Calavera de Minshina""]]","[{""kind"":""npc"",""id"":3188,""name"":""Maestro Gadrin"",""seen"":""1411:0.5594:0.7466:25ACEEB1E2""}]","[{""kind"":""npc"",""id"":3188,""name"":""Maestro Gadrin"",""seen"":""1411:0.5594:0.7466:25ACEEB1E2 1411:0.5593:0.7467:82C79CDEFC""}]","En mis sueños oigo la voz de mi hermano Minshina llamándome.
+
+Se lo llevó Zalazane, el brujo de las Islas del Eco que hay al este. Y ahora está muerto.
+
+Pero la muerte no lo ha liberado. Zalazane utilizó su magia para encerrar el espíritu de Minshina en su propia calavera. En mi sueño, lo veo con otras calaveras, en un círculo de poder que está en la más grande de las Islas del Eco. Mientras siga allí, el alma de mi hermano estará maldita.
+
+Te lo ruego, $N. Encuentra el círculo y recupera la calavera de Minshina. Luego tráemela.
+
+¡Libera a mi hermano!","Recupera la calavera de Minshina del círculo de poder de las Islas del Eco. 
+
+Llévasela al maestro Gadrin al Poblado Sen'jin.","¿Tienes la calavera de mi hermano, $N? ¿Está libre al fin?","Gracias, $N. Has salvado a Minshina. ¡Has salvado al espíritu de mi hermano de la esclavitud!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+809,esES,Ak'Zeloth,13,,,,,,,,,,460,,,,,,,924,,"[{""kind"":""npc"",""id"":3216,""name"":""Neeru Hojafuego"",""seen"":""1454:0.4985:0.5061:9F21E0B49B""}]","[{""kind"":""npc"",""id"":3521,""name"":""Ak'Zeloth"",""seen"":""1413:0.6236:0.2005:7831298B9C""}]","Desde la última Gran Guerra, aquella en la que la Legión Ardiente fue derrotada, he buscado fuentes de corrupción demoníaca entre los orcos. El collar que me has traído confirma mis temores.
+
+Pertenece al Filo Ardiente, un culto que adora un objeto de gran poder demoníaco. Se llama Semilla del Demonio y se encuentra en Los Baldíos, en la Cima Calígine. ¡Debe ser destruida!
+
+Ve a la Avanzada del Puente, en la frontera oeste de Los Baldíos y habla con mi ayudante, Ak'Zeloth. Él te guiará.",Habla con Ak'Zeloth en Los Baldíos.,,"Neeru quiere ver destruida la Semilla del Demonio, ¿no es así? Extraño...
+
+Muy bien. Si quiere que desaparezca, te diré qué hay que hacer.","{""text"":2,""objective"":2,""completion"":2}",
 812,esES,Se necesita un remedio,9,,,,,,,,1,,490,,,"[[4937,1],[4929,1]]",,"[[4904,1]]",,,"[[""item"",1,""Antídoto Venocola""]]","[{""kind"":""npc"",""id"":3190,""name"":""Rhinag"",""seen"":""1411:0.4157:0.1864:EAB99E7F25 1411:0.4159:0.1865:65E6984512""}]","[{""kind"":""npc"",""id"":3190,""name"":""Rhinag"",""seen"":""1411:0.4158:0.1861:65E6984512""}]","$N... llegas en el momento perfecto. Solo espero poder alabar tu velocidad también.
 
 Tuve un descuido combatiendo con unos venocolas aquí cerca y uno de ellos me picó. Siento que su veneno me debilita por momentos. A este paso, calculo que me queda una hora de vida. Voy a necesitar tu ayuda...
@@ -932,11 +1021,13 @@ Por favor, acepta esto. Espero que te ayude en tus viajes y, si no es así, quiz
 Tráeme unas cuantas glándulas de veneno de cualquiera de los ejemplares de venocola que encontrarás en la entrada de Orgrimmar y yo prepararé el antídoto.
 
 Y date prisa, $N. Uno de los nuestros necesita nuestra ayuda.",Lleva 4 glándulas de veneno de venocola a Kor'ghan a Orgrimmar.,"Recuerda que, sea cual sea la criatura que desees cazar, debes estudiar y entender su comportamiento. Ese conocimiento podría salvarte la vida.","Aquí tienes el antídoto, $N. Llévaselo a Rhinag tan aprisa como puedas. Y sé prudente.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-815,esES,Romper huevos,8,,,,,,,,,225,350,,"[[4540,5],[117,5]]",,,"[[4890,3]]",,,"[[""item"",3,""Huevo de Colazote""]]","[{""kind"":""npc"",""id"":3191,""name"":""Cocinero Torka"",""seen"":""1411:0.5115:0.4248:766C8FB540""}]","[{""kind"":""npc"",""id"":3191,""name"":""Cocinero Torka"",""seen"":""1411:0.5115:0.4248:766C8FB540 1411:0.5118:0.4245:C44F65FC16""}]","¡Ay! Casi me olvido de que tengo que preparar el desayuno.
+815,esES,Romper huevos,8,,,,,,,,,225,350,,"[[4540,5],[117,5]]",,,"[[4890,3]]",,,"[[""item"",3,""Huevo de Colazote""]]","[{""kind"":""npc"",""id"":3191,""name"":""Cocinero Torka"",""seen"":""1411:0.5115:0.4248:766C8FB540""}]","[{""kind"":""npc"",""id"":3191,""name"":""Cocinero Torka"",""seen"":""1411:0.5115:0.4248:766C8FB540 1411:0.5118:0.4245:C44F65FC16 1411:0.5118:0.4246:6219E63E58""}]","¡Ay! Casi me olvido de que tengo que preparar el desayuno.
 
 $N, muévete y tráeme unos huevos de Colazote. Necesitaré por lo menos tres si quiero tener suficientes para la comida de mañana.
 
-Los Colazote Garrasangre son animales fieros y protegen sus huevos con la vida. A veces los entierran a gran profundidad y es difícil sacarlos sin correr peligro. Si te diriges a las Islas del Eco, al sureste del Poblado Sen'jin, encontrarás muchos.",Lleva 3 huevos de colazote al cocinero Torka de Cerrotajo.,"¡Desayuno, almuerzo, cena! ¿A quién le importa qué comida es? ¡Sea cual sea, alguien tiene que prepararla! Y ese alguien, soy yo.",,"{""objective"":2,""text"":2,""progress"":2}",
+Los Colazote Garrasangre son animales fieros y protegen sus huevos con la vida. A veces los entierran a gran profundidad y es difícil sacarlos sin correr peligro. Si te diriges a las Islas del Eco, al sureste del Poblado Sen'jin, encontrarás muchos.",Lleva 3 huevos de colazote al cocinero Torka de Cerrotajo.,"¡Desayuno, almuerzo, cena! ¿A quién le importa qué comida es? ¡Sea cual sea, alguien tiene que prepararla! Y ese alguien, soy yo.","Quizás seas débil, pero desde luego, no eres torpe, $N.
+
+Ten, coge esto y quítate de mi vista. Tengo que cocinar.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 816,esES,"Perdido, pero no olvidado",11,,,,,,,,,,700,,"[[4944,1]]",,,"[[4891,1]]",,,"[[""item"",1,""Amuleto de Kron""]]","[{""kind"":""npc"",""id"":3193,""name"":""Misha Tor'kren"",""seen"":""1411:0.4312:0.3028:708AF0FE90""}]","[{""kind"":""npc"",""id"":3193,""name"":""Misha Tor'kren"",""seen"":""1411:0.4312:0.3034:708AF0FE90""}]","$N, por favor, ¿podrías ayudarme? Mi hijo Kron fue a cazar hace días y aún no ha regresado. Fue hacia el oeste, hacia Los Baldíos, a cazar crocoliscos en el Río Furia del Sur. Temo lo peor.
 
 Es muy fuerte pero su orgullo le mete siempre en líos. Yo le advertí de que los crocoliscos son fuertes y aviesos. Pero solo conseguí que se fuera enfadado.
@@ -946,21 +1037,93 @@ Si no puedes encontrarlo, al menos tráeme algún indicio de su suerte... aunque
 Me he atormentado constantemente desde que se fue, pues no tenía noticias de su suerte. Ahora que sé lo que le ocurrió, quizás pueda empezar a llorarlo.
 
 Gracias, $N. Y ten, acepta esto. Iba a dárselo a Kron como regalo, cuando volviera triunfante. Pero ahora que sé que está muerto, no puedo ni mirarlo.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-825,esES,Los restos del naufragio…,8,,,,,,,,,,350,,,"[[4936,1],[4928,1],[4935,1]]",,,,,"[[""item"",3,""Herramientas gnómicas""]]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5197:0.4358:DDFB4328DA""}]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5197:0.4358:DDFB4328DA""}]","Uno de mis mejores rastreadores me ha informado de que los restos de la flota naufragada de Valiente aún están en la costa de Durotar, al este del Fuerte de Tiragarde.
+817,esES,Presa práctica,8,,,,,,,,,225,350,,,,,"[[4892,4]]",,,"[[""item"",4,""Pelaje de tigre de Durotar""]]","[{""kind"":""npc"",""id"":3194,""name"":""Colmillo Vel'rin"",""seen"":""1411:0.5593:0.7398:10CA61DE45""}]","[{""kind"":""npc"",""id"":3194,""name"":""Colmillo Vel'rin"",""seen"":""1411:0.5593:0.7398:10CA61DE45 1411:0.559:0.74:9DE89EA5F4""}]","Muchas de las pieles que usamos provienen de tigres de Durotar, $N. Mantas, armaduras, tiendas... tenemos muchos motivos para cazar a esas bestias y muchos también para dejar que proliferen.
+
+Pero ha llegado el momento de hacer una selección en la manada, por decirlo de algún modo. Nuestros números crecen y nuestras necesidades empiezan a superar nuestras reservas. Necesito más pieles para preparar los bienes que nuestra gente necesita.
+
+Tráeme 4 pieles de tigres de Durotar. Te recompensaré. Puedes encontrarlos en las islas que hay al sur de aquí.",Lleva 4 pieles de tigres de Durotar a Colmillo Vel'rin al Poblado Sen'jin.,"Aún recuerdo la primera vez que cacé un tigre. Elegí cazar en la más grande de las Islas del Eco. Me senté entre el follaje y esperé y esperé... casi un día entero.
+
+Tenía los músculos en tensión y preparados para atacar. Y por fin un tigre mordió el anzuelo... fue una de mis mayores victorias.","Estoy satisfecho, $N. Con tu ayuda, nuestra gente estará protegida y no pasará frío cuando cambie la estación.
+
+Gracias.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+818,esES,Un espíritu responsable,7,,,,,,,,,175,320,,"[[4941,10]]",,,"[[4887,4],[4888,8]]",,,"[[""item"",4,""Ojo de makrura intacto""],[""item"",8,""Mucosidad de reptador""]]","[{""kind"":""npc"",""id"":3304,""name"":""Maestro Vornal"",""seen"":""1411:0.5591:0.7433:FC3C28EA3C""}]","[{""kind"":""npc"",""id"":3304,""name"":""Maestro Vornal"",""seen"":""1411:0.5591:0.7433:FC3C28EA3C 1411:0.559:0.7434:EBEA3F9164""}]","Mis ojos empiezan a fallarme, pero aún veo con claridad. Y a menudo tengo que utilizar mis habilidades alquímicas para ayudarme en hechizos que antes me salían con facilidad. Pero me niego a adoptar un aprendiz. No he encontrado ningún trol ni orco merecedor de serlo.
+
+¿Tú crees valer lo suficiente? Sí, claro... Es evidente que lo crees.
+
+Necesito unas cosillas. ¿Crees que podrás conseguírmelas?
+
+Necesito ojos de makrura intactos y frascos de moco de reptador. Puedes conseguirlos de cualquier makrura o reptador de Durotar. Volveremos a hablar pronto.",Lleva 4 ojos de makrura intactos y 8 viales de moco de reptador al maestro Vornal al Poblado Sen'jin.,"El tiempo es quien realmente pondrá a prueba tu fuerza y tu voluntad. Si pierdes la paciencia o cedes a la debilidad, se revelará tu auténtico yo.","Bien hecho, joven. Bien hecho.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+819,esES,El barril vacío de Chen,,,,,,,,,,,1050,,,,,,,,,,,"Un cartelito en uno de los extremos del barril reza,
+
+""Brebaje del trueno de Chen-
+
+Que tu ánimo se levante y con tu copa siempre brindes.""",Encuentra a alguien que sepa algo sobre el barril vacío de Chen.,,,"{""objective"":2,""text"":2}",
+823,esES,Informa a Orgnil,7,,,,,,,,,,160,,,,,,,806,,"[{""kind"":""npc"",""id"":3188,""name"":""Maestro Gadrin"",""seen"":""1411:0.5594:0.7466:25ACEEB1E2""}]","[{""kind"":""npc"",""id"":3142,""name"":""Orgnil Escaralma"",""seen"":""1411:0.5227:0.4312:1F6DD8C0A0""}]","En el Poblado Sen'jin no nos faltan problemas, pero te agradecemos tu ayuda. Claro que las noticias que traes del Filo Ardiente podrían significar más problemas para todo el mundo.
+
+En Cerrotajo hay un orco llamado Orgnil Soulscar que se encarga de librar Durotar de males como el que representa el Filo Ardiente. Busca a Orgnil y háblale de nuestra situación. Cuéntale también las noticias que traes del Valle de los Retos. Querrá saber esas cosas.
+
+Cerrotajo se encuentra al norte.",Habla con Orgnil Escaralma de Cerrotajo.,,"¿Sí? ¿Tienes algún informe? ¡Pues adelante, informa!","{""text"":2,""objective"":2,""completion"":2}",
+825,esES,Los restos del naufragio…,8,,,,,,,,,,350,,,"[[4936,1],[4928,1],[4935,1]]",,"[[4863,3]]",,,"[[""item"",3,""Herramientas gnómicas""]]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5197:0.4358:DDFB4328DA""}]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5197:0.4358:DDFB4328DA 1411:0.5196:0.4358:B64A5CBFFE""}]","Uno de mis mejores rastreadores me ha informado de que los restos de la flota naufragada de Valiente aún están en la costa de Durotar, al este del Fuerte de Tiragarde.
 
 No es un secreto que los humanos, aliados con esas mínimas criaturas llamadas enanos, han desarrollado sus conocimientos de mecánica. Debemos estudiar a fondo a todos nuestros enemigos potenciales. Y nosotros también nos beneficiaremos de sus conocimientos.
 
-Nada entre los restos del naufragio, $N y recupera las herramientas de la Alianza.",Gar'Thok de Cerrotajo quiere que recuperes 3 herramientas gnómicas de los restos de naufragio de la costa.,,,"{""objective"":2,""text"":2}",
+Nada entre los restos del naufragio, $N y recupera las herramientas de la Alianza.",Gar'Thok de Cerrotajo quiere que recuperes 3 herramientas gnómicas de los restos de naufragio de la costa.,"Cuando sepamos cómo funciona la extraña maquinaria de los humanos, tendremos más posibilidades de derrotarlos en futuras batallas.
+
+Una vez adquirido ese conocimiento, a la Horda solo le queda aumentar su fuerza.","Tu misión ha sido un éxito, $C. Me aseguraré de que estas herramientas lleguen a Orgrimmar en la primera caravana.
+
+Buen trabajo.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+826,esES,Zalazane,10,,,,,,,,,,500,,,"[[4946,1],[4940,1]]",,"[[4866,1]]",,,"[[""monster"",8,""Trol maléfico""],[""monster"",8,""Trol de vudú""],[""item"",1,""Cabeza de Zalazane""]]","[{""kind"":""npc"",""id"":3188,""name"":""Maestro Gadrin"",""seen"":""1411:0.5594:0.7466:25ACEEB1E2""}]","[{""kind"":""npc"",""id"":3188,""name"":""Maestro Gadrin"",""seen"":""1411:0.5594:0.7466:25ACEEB1E2 1411:0.5593:0.7467:82C79CDEFC""}]","Zalazane, el curandero brujo, vive en las Islas del Eco, hacia el este. En otro tiempo, esas islas eran nuestro hogar.
+
+Desde ellas, Zalazane envía a sus trols a la península, a maldecir a nuestra gente y a esclavizarnos bajo su dominio.
+
+Hay que detenerle.
+
+Derrota a Zalazane y a sus esbirros, aquellos que fueron trols Lanza Negra. Tráeme su cabeza. Así sabré que su demoníaco reinado ha llegado a su fin.","Derrota a Zalazane. 
+
+Mata a 8 trols de vudú y 8 trols maléficos. 
+
+Lleva la cabeza de Zalazane a Gadrin.","¿Has derrotado a Zalazane, $N?","Con Zalazane derrotado, nuestra tribu puede volver a dormir en paz.
+
+Gracias, $N. La tribu Lanza Negra está en deuda contigo. Si sufres alguna dolencia, visita a mi ayudante Bom'bay. Está detrás de mí. Domina el vudú...","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+827,esES,Roca del Cráneo,12,,,,,,,,,,725,,,"[[4947,1],[4939,1],[4948,1]]",,"[[4871,6]]",,829,"[[""item"",6,""Collar abrasador""]]","[{""kind"":""npc"",""id"":3208,""name"":""Margoz"",""seen"":""1411:0.5635:0.2007:91D1D07C90""}]","[{""kind"":""npc"",""id"":3208,""name"":""Margoz"",""seen"":""1411:0.5635:0.2007:2150E97206""}]","$N, el Filo Ardiente ha infestado la cueva que hay al este de Orgrimmar, Roca del Cráneo. En esa cueva celebran sus inmundos rituales y queman su propia carne con collares ardientes.
+
+Creo que usando esos collares, los adeptos entran en sintonía con los poderes demoníacos. Pero para confirmarlo, necesito estudiar esos collares.
+
+Ve a Roca del Cráneo y recoge los collares ardientes que lleven los adeptos. Tráemelos y yo descubriré su secreto.","Recoge los collares ardientes de los fieles de Roca del Cráneo. 
+
+Llévaselos a Margoz a su campamento.","¿Ya has entrado en la Roca del Cráneo, $N? ¿Tienes los collares ardientes?",Bien. Estos collares contienen el secreto que esconde el Filo Ardiente. Y yo sacaré a la luz ese secreto...,"{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+828,esES,Margoz,12,,,,,,,,,,70,,,,,,,827,,"[{""kind"":""npc"",""id"":3142,""name"":""Orgnil Escaralma"",""seen"":""1411:0.522:0.4312:1F6DD8C0A0""}]","[{""kind"":""npc"",""id"":3208,""name"":""Margoz"",""seen"":""1411:0.5635:0.2007:91D1D07C90""}]","Uno de nuestros chamanes, Margoz, sabe más sobre la corrupción del Filo Ardiente. Habla de una cueva de las montañas llamada Roca del Cráneo... ¡justo a las afueras de Orgrimmar! Esa cueva proporciona refugio a una banda de adeptos del Filo Ardiente.
+
+Antes de ir a Roca del Cráneo, habla con Margoz. Es sabio y su consejo es valioso.
+
+Está acampado hacia el noreste, entre la costa y el Barranco Árido.
+
+Sigue su consejo pero, diga lo que diga Margoz, $N, ¡aún quiero que aplastes a esos adeptos!",Habla con Margoz.,,"Bienvenido, $N. Fui informado de tu llegada y de tus hazañas en Durotar.
+
+Estás desarrollando tus habilidades... Te estás haciendo un nombre en este mundo, $C.
+
+Mantente en el camino de la pureza y tendrás un gran futuro.","{""text"":2,""objective"":2,""completion"":2}",
+829,esES,Neeru Hojafuego,12,,,,,,,,,,360,,,,,"[[6658,1]]","[[6658,1]]",809,"[[""log"",1,""Lleva un collar de muestra a Neeru Hojafuego a Orgrimmar.""]]","[{""kind"":""npc"",""id"":3208,""name"":""Margoz"",""seen"":""1411:0.564:0.2016:2150E97206""}]","[{""kind"":""npc"",""id"":3216,""name"":""Neeru Hojafuego"",""seen"":""1454:0.4985:0.5061:9F21E0B49B""}]","Los collares ardientes que me trajiste son potentes instrumentos demoníacos. Pero me temo que discernir su origen está más allá de mis habilidades chamánicas. Necesitamos que los estudie un brujo.
+
+Lleva un collar ardiente a Neeru Hojafuego. Es un brujo muy capacitado que dice que utiliza sus poderes contra los demonios. Asegura que sus investigaciones de lo oculto son beneficiosas. Sea esto cierto o no, creo que necesitaremos su ayuda para luchar contra el culto demoníaco de Durotar.
+
+Encontrarás a Neeru en Orgrimmar, en el Circo de las Sombras.",Lleva un collar de muestra a Neeru Hojafuego a Orgrimmar.,"Mis más humildes saludos, $C. ¿En qué puedo ayudar a mi hermano en un día como hoy?","¿De dónde has sacado esto? El buen Margoz de Cerrotajo te envió a mí, ¿verdad?
+
+Bien, bien, deja que eche un vistazo...","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 830,esES,Las órdenes del almirante,7,,,,,,,,,,320,,,,,"[[4883,1]]","[[4883,1]]",831,"[[""log"",1,""Lleva las órdenes del almirante Valiente a Gar'Thok a Cerrotajo.""]]",,"[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5197:0.4358:DDFB4328DA""}]","Abres el viejo y desgastado sobre y descubres un documento que parece oficial. Reconoces el sello del almirante Valiente.
 
 Parece importante. Gar'Thok, el comandante de Cerrotajo, podría estar interesado en esta información.",Lleva las órdenes del almirante Valiente a Gar'Thok a Cerrotajo.,"Pareces preocupado, $C. ¿Qué tienes ahí?",Esto no presagia nada bueno. Ha sido muy inteligente llamar mi atención sobre esta información.,"{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-831,esES,Las órdenes del almirante,7,,,,,,,,,175,320,,,,,,"[[4883,1]]",,"[[""log"",1,""Entrega las órdenes del almirante Valiente a Nazgrel, que está en la Cámara de Thrall en Orgrimmar.""]]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5197:0.4358:DDFB4328DA""}]",,"Los humanos no son de fiar. Combatimos a su lado con el corazón encogido, sabiendo que un día nos traicionarían.
+831,esES,Las órdenes del almirante,7,,,,,,,,,175,320,,,,,"[[4883,1]]","[[4883,1]]",,"[[""log"",1,""Entrega las órdenes del almirante Valiente a Nazgrel, que está en la Cámara de Thrall en Orgrimmar.""]]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5197:0.4358:DDFB4328DA""}]","[{""kind"":""npc"",""id"":3230,""name"":""Nazgrel"",""seen"":""1454:0.3251:0.3585:5D6A511BC3""}]","Los humanos no son de fiar. Combatimos a su lado con el corazón encogido, sabiendo que un día nos traicionarían.
 
 La muerte del almirante Valiente no acabó con su legado de engaños. Los despreciables humanos tenían sus planes bien definidos incluso antes de su muerte.
 
 Parece que el reinado de Benedicto no morirá con él. Quién sabe cuánto tiempo pasará antes de que los hombres de Valiente vuelvan a nuestras costas.
 
-¡Necesitamos hacer llegar estas órdenes a Nazgrel a Orgrimmar de inmediato! Lo encontrarás en la cámara de Thrall.","Entrega las órdenes del almirante Valiente a Nazgrel, que está en la Cámara de Thrall en Orgrimmar.",,,"{""objective"":2,""text"":2}",
+¡Necesitamos hacer llegar estas órdenes a Nazgrel a Orgrimmar de inmediato! Lo encontrarás en la cámara de Thrall.","Entrega las órdenes del almirante Valiente a Nazgrel, que está en la Cámara de Thrall en Orgrimmar.",¿No ves que estoy ocupado? Espero que sea importante...,"Fueron innumerables las veces que exhorté al Jefe de Guerra que no confiara en los humanos... Pero aquí no está en juego el orgullo personal.
+
+Has servido con honor a la Horda, joven $C.
+
+Ahora debes perdonarme, pero he de consultar estos asuntos con Thrall de inmediato...","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 832,esES,Sombras Ardientes,12,,,,,,,,,,675,,,,,"[[4903,1]]",,,"[[""log"",1,""Lleva este ojo a Neeru Hojafuego.""]]",,"[{""kind"":""npc"",""id"":3216,""name"":""Neeru Hojafuego"",""seen"":""1454:0.4948:0.5027:F9406B039C""}]","<Del colgante emanan unas palabras que se introducen en tu mente.>
 
 ¿Gazz'uz?
@@ -1019,19 +1182,51 @@ Gira a la izquierda en la intersección y sigue la carretera hacia el sur.
 Encuentra a Sergra Espinoscura en el cruce de carreteras que hay en El Cruce.","Vaya, vaya, vaya, ¿qué tenemos aquí? ¿Kargal me considera merecedora de otro recluta?","Muy bien, $N. ¿Quieres ganarte un sustento en la Horda? Pues aquí hay mucho que hacer, así que escucha con atención lo que voy a decirte.
 
 Veo en tu mirada una insolencia que no pienso tolerar. El propio Thrall ha decretado que la Horda debe tratar a las mujeres como iguales. Si me faltas al respeto de cualquier manera, prepárate para conocer el dolor, el auténtico dolor.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-844,esES,La amenaza de los zancudos de llanura,12,,,,,,,,,500,900,,,,,,,,"[[""item"",7,""Pico de zancudo de llanura""]]","[{""kind"":""npc"",""id"":3338,""name"":""Sergra Espinoscura"",""seen"":""1413:0.5223:0.3096:B3BE402F21""}]",,"Tu primera presa será fácil.
+844,esES,La amenaza de los zancudos de llanura,12,,,,,,,,,500,900,,,,,"[[5087,7]]",,845,"[[""item"",7,""Pico de zancudo de llanura""]]","[{""kind"":""npc"",""id"":3338,""name"":""Sergra Espinoscura"",""seen"":""1413:0.5223:0.3096:B3BE402F21""}]","[{""kind"":""npc"",""id"":3338,""name"":""Sergra Espinoscura"",""seen"":""1413:0.522:0.31:E0345F26F2""}]","Tu primera presa será fácil.
 
 Los zancudos de llanura del este han estado acechando nuestros suministros de comida y se han convertido en un estorbo.
 
-Acaba con los zancudos de llanura y tráeme sus picos.",Reúne 7 picos de zancudos de llanura y llévaselos a Sergra Espinoscura en El Cruce.,,,"{""objective"":2,""text"":2}",
-848,esES,Esporas de hongos,15,,,,,,,,,700,1050,,,,,,,,"[[""item"",4,""Esporas fungales""]]","[{""kind"":""npc"",""id"":3390,""name"":""Boticario Helbrim"",""seen"":""1413:0.5147:0.3016:F13B6A8AA4""}]","[{""kind"":""npc"",""id"":3390,""name"":""Boticario Helbrim"",""seen"":""1413:0.5147:0.3016:F13B6A8AA4""}]","Los oasis de Los Baldíos ocultan un misterio. La energía de la vida fluye por sus aguas, revitalizando a las plantas y a los animales que las beben.
+Acaba con los zancudos de llanura y tráeme sus picos.",Reúne 7 picos de zancudos de llanura y llévaselos a Sergra Espinoscura en El Cruce.,¿Has conseguido los picos de los zancudos de llanura?,"Muy bien, $N. Ahora que ya no están los zancudos de llanura, será más fácil mantener la línea de suministros. Y espero que hayas aprendido unos cuantos trucos en Los Baldíos porque tu próxima presa es un hueso más duro de roer que los zancudos de llanura...","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+845,esES,El astacebra,13,,,,,,,,,600,900,,,,,,,,"[[""item"",4,""Pezuñas de astacebra""]]","[{""kind"":""npc"",""id"":3338,""name"":""Sergra Espinoscura"",""seen"":""1413:0.522:0.31:E0345F26F2""}]",,"El astacebra, aunque no sea la más feroz de las fieras de Los Baldíos, te dará algo más de trabajo que los zancudos de llanura. No te preocupes, ya te enviaremos a por presas más grandes en su justo momento, pero por ahora tendrás que hincarle el diente a algo.
+
+Caza el astacebra al norte y al sur y recoge sus pezuñas. Tráemelas y quizás la próxima vez te enviemos a enfrentarte a algo más difícil de cazar.",Mata a corredores astacebras para reunir 4 pezuñas de astacebra para Sergra Espinoscura en El Cruce.,,,"{""objective"":2,""text"":2}",
+848,esES,Esporas de hongos,15,,,,,,,,,700,1050,,,,,"[[5012,4]]",,,"[[""item"",4,""Esporas fungales""]]","[{""kind"":""npc"",""id"":3390,""name"":""Boticario Helbrim"",""seen"":""1413:0.5147:0.3016:F13B6A8AA4""}]","[{""kind"":""npc"",""id"":3390,""name"":""Boticario Helbrim"",""seen"":""1413:0.5147:0.3016:F13B6A8AA4 1413:0.5143:0.301:A106BE5031""}]","Los oasis de Los Baldíos ocultan un misterio. La energía de la vida fluye por sus aguas, revitalizando a las plantas y a los animales que las beben.
 
 Revitalizando… y alterando.
 
 Cerca de esos oasis crece un tipo de champiñón. Sus esporas tienen unas propiedades que nosotros, los boticarios de Lordaeron, encontramos útiles.
 
-Tráeme esas esporas y te ganarás nuestra gratitud.",Llévale las 4 esporas de hongos al boticario Helbrim en El Cruce.,,,"{""objective"":2,""text"":2}",
-868,esES,¡A cazar huevos!,,,,,,,,,,,1750,,,"[[6503,1],[6502,1]]",,,,,,"[{""kind"":""npc"",""id"":3428,""name"":""Korran"",""seen"":""1413:0.5108:0.296:94396DBB3A""}]",,"Hola, $N. Mis maestros de Orgrimmar me han enviado a El Cruce para patrullar por estas tierras e informar de los acontecimientos.
+Tráeme esas esporas y te ganarás nuestra gratitud.",Llévale las 4 esporas de hongos al boticario Helbrim en El Cruce.,"¿Tienes las esporas, $N? Debo enviarle un preparado a mi socio de Cima del Trueno, para el que necesito las esporas...","Ah, sí. Son buenos ejemplares. Potentes.
+
+Soy un Renegado y siempre cumplimos nuestros contratos. Aquí tienes tu recompensa, $N.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+850,esES,Los jefes de Kolkar,16,,,,,,,,,800,875,,,,,"[[5022,1]]",,851,"[[""item"",1,""Cabeza de Aterrakodos""]]","[{""kind"":""npc"",""id"":3389,""name"":""Regthar Portamorta"",""seen"":""1413:0.4532:0.2837:CE3404C27B""}]","[{""kind"":""npc"",""id"":3389,""name"":""Regthar Portamorta"",""seen"":""1413:0.4532:0.2837:CE3404C27B""}]","Los centauros han acosado a los tauren durante años. Y recientemente, los centauros Kolkar de Los Baldíos se han convertido en una auténtica amenaza. No solían estar organizados pero han surgido nuevos jefes entre ellos. Y se han unido.
+
+Para mantener nuestras propiedades, hay que destruir a estos jefes de los centauros.
+
+Tráeme la cabeza de Barak Aterrakodos. Su campamento está cerca de Las Charcas del Olvido hacia el norte.
+
+Derrótalo y vuelve aquí.","Llévale la cabeza de Barak a Regthar Portamorta, al oeste de El Cruce.","Hola, $N. ¿Me traes la cabeza de Barak?","Muy bien, $N. Los centauros son criaturas bajas y primarias pero algunos son listos y tienen visión para erigirse en líderes. Y estos son los más peligrosos.
+
+Barak era uno de estos centauros. Está muy bien que haya muerto.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+851,esES,Verog el Derviche,18,,,,,,,,,1000,1000,,,,,,,,"[[""item"",1,""Cabeza de Verog""]]","[{""kind"":""npc"",""id"":3389,""name"":""Regthar Portamorta"",""seen"":""1413:0.4532:0.2837:CE3404C27B""}]",,"El centauro Verog el Derviche deambula por Los Baldíos y no será fácil encontrarlo. Pero sabemos que su base está en la tienda de mando de los centauros en El Oasis Estancado hacia el sureste. Es posible que consigas atraerlo hacia ti.
+
+Ve hasta El Oasis Estancado al sureste y ataca a centauros cerca de la tienda de mando. Será peligroso pero si matas a suficientes centauros, darán la alarma y Verog acudirá.
+
+Tráeme su cabeza y la colocaré junto a la de Barak Aterrakodos.","Llévale la cabeza de Verog a Regthar Portamorta, al oeste de El Cruce.",,,"{""objective"":2,""text"":2}",
+855,esES,Los brazales de centauro,14,,,,,,,,,,1250,,,,,,,,"[[""item"",15,""Brazales centauro""]]","[{""kind"":""npc"",""id"":3389,""name"":""Regthar Portamorta"",""seen"":""1413:0.4532:0.2837:CE3404C27B""}]","[{""kind"":""npc"",""id"":3389,""name"":""Regthar Portamorta"",""seen"":""1413:0.4532:0.2837:CE3404C27B""}]","Los Kolkar son una amenaza para las pretensiones de la Horda en Los Baldíos; debemos reducir sus efectivos. Por eso, tengo una misión con recompensa para ti.
+
+Ve al territorio de los Kolkar, ejecuta a sus guerreros y reúne brazales de centauro. Vuelve cuando tengas una pila de brazales y la Horda te recompensará como te mereces.","Llévale 15 brazales de centauro a Regthar Portamorta, al oeste de El Cruce.",,,"{""objective"":2,""text"":2}",
+865,esES,Los cuernos de raptor,18,,,,,,,,,,1350,,"[[5342,5],[5343,1]]",,,,,,"[[""item"",5,""Cuerno de raptor intacto""]]","[{""kind"":""npc"",""id"":3446,""name"":""Mebok Mizzyrix"",""seen"":""1413:0.624:0.3762:E308109F20""}]","[{""kind"":""npc"",""id"":3446,""name"":""Mebok Mizzyrix"",""seen"":""1413:0.624:0.3762:E308109F20""}]","Los raptores de Los Baldíos son más inteligentes que los de cualquier otro sitio, y creo que se debe precisamente a sus cuernos. Si es así, quizás podría moler algunos para fabricar ""bebidas de inteligencia"". ¡Podría amasar fortunas!
+
+Ahí entras tú: busca cuernos intactos de raptores segadores solescama. Se encuentran por los Baldíos del Sur y en la parte norte, cerca de la frontera con Vallefresno.",Recolecta 5 cuernos de raptor intactos de los segadores solescama y llévaselos a Mebok Mizzyrix en Trinquete.,,,"{""objective"":2,""text"":2}",
+867,esES,Arpías saqueadoras,15,,,,,,,,,700,1050,,,,,,,,"[[""item"",8,""Talón ala de bruja""]]","[{""kind"":""npc"",""id"":3449,""name"":""Darsok Movedaga"",""seen"":""1413:0.5166:0.3093:B894DAA721""}]",,"Las malditas arpías han estado saqueando los suministros de nuestras caravanas demasiado tiempo. Es hora de rebanarles la garganta y acabar con unas cuantas.
+
+He estado husmeando por sus nidos y me he enterado de quién manda a quién. El ataque más devastador destruirá una buena parte de su cadena inferior de mando y entonces podemos seguir hacia arriba.
+
+Empezarás poquito a poco, ve a por las arpías Alabruja y las Malapluma Alabruja hacia el noroeste y tráeme 8 garras Alabruja. No debería estar mal para empezar...","Reúne 8 talones de Alabruja.
+
+Vuelve junto a Darsok Movedaga en El Cruce.",,,"{""objective"":2,""text"":2}",
+868,esES,¡A cazar huevos!,22,,,,,,,,,,1750,,,"[[6503,1],[6502,1]]",,,,,"[[""item"",12,""Huevo de silítido""]]","[{""kind"":""npc"",""id"":3428,""name"":""Korran"",""seen"":""1413:0.5108:0.296:94396DBB3A 1413:0.5109:0.2962:CC4FB6E381""}]",,"Hola, $N. Mis maestros de Orgrimmar me han enviado a El Cruce para patrullar por estas tierras e informar de los acontecimientos.
 
 Uno de los objetos de mis pesquisas son esos insectoides que se encuentran al sur de la Tierra de Gigantes. No sabemos mucho de estas criaturas, así que me he propuesto averiguar más. Parecen tener inteligencia, una inteligencia superior a la de los animales corrientes.
 
@@ -1043,12 +1238,66 @@ Lo extraño es que... atrapamos a uno de los ladrones la noche del robo. Y... ¡
 Que me aspen si sé para qué querrían los raptores la plata. Pero no me importa, solo quiero ver a esos raptores muertos ¡para que no vuelvan a robarnos!
 
 Caza a esos raptores en Los Baldíos. ¡Y tráeme sus cabezas!",Llévale 12 cabezas de raptor a Gazrog en El Cruce.,,,"{""objective"":2,""text"":2}",
-887,esES,Los filibusteros del Mar del Sur,,,,,,,,,,500,750,,,,,,,,,"[{""kind"":""npc"",""id"":3391,""name"":""Gazlowe"",""seen"":""1413:0.6268:0.3628:A9B636D3FD""}]",,"Por supuesto que me gustaría que el vicealmirante Grezzlik hiciera mejor su trabajo de mantener los mares seguros para nuestros navíos. Con todo el oro que los grandes comerciantes transportan en la flota mercante, se me llevan los demonios de ver a tanto pirata escaparse alegremente después de abordar mis barcos y robarme la mercancía!
+870,esES,Las Charcas del Olvido,13,,,,,,,,,,675,,,,,,,877,"[[""event"",1,""Busca en las aguas de Las Charcas del Olvido""]]","[{""kind"":""npc"",""id"":3448,""name"":""Tonga Runatótem"",""seen"":""1413:0.5224:0.319:729B08F82F""}]","[{""kind"":""npc"",""id"":3448,""name"":""Tonga Runatótem"",""seen"":""1413:0.522:0.3194:D9053FA259""}]","Antaño, Los Baldíos era un lugar exuberante, rebosante de vida. Pero la guerra y los cataclismos asolaron esa tierra, abrasándola y dejándola como una cáscara seca. Así son las cosas y siento gran pesadumbre en el corazón.
 
-Ha llegado a mis oídos que los filibusteros del Mar del Sur han establecido un campamento justo al sur de aquí. Han sido una verdadera espina clavada y si Grezzlik no se ocupa del asunto, bueno, quizás tú puedas ayudarme a librarme de ellos.",Mata a 12 brigadieres del Mar del Sur y a 6 cañoneros del Mar del Sur para Gazlowe en Trinquete.,,,"{""objective"":2,""text"":2}",
-896,esES,La fortuna de un minero,18,,,,,,,,,,1700,,"[[5335,1]]",,,,,,,"[{""kind"":""npc"",""id"":3453,""name"":""Maestro de muelles Vertipeluca"",""seen"":""1413:0.6333:0.3844:4E558BD487""}]",,"Como maestro de los muelles de un puerto tan activo como Trinquete, estoy al tanto de cualquier información. Lo sé todo del intercambio de mercancía y dinero entre este lugar y Bahía del Botín.
+Pero en los últimos años, se han formado nuevos oasis en Los Baldíos y la vida vuelve a despertar. En lo más hondo, nosotros, los druidas, sentimos que se está filtrando una energía hacia la superficie.
+
+Debemos encontrar la fuente. Dirígete a Las Charcas del Olvido, al noroeste de El Cruce. Busca en sus aguas una fuente de energía y entonces vuelve aquí.",Informa a Tonga Runatótem con tus hallazgos.,,"¿Has encontrado una grieta en la tierra?... ¿y salían gases burbujeantes? ¡Qué extraño! Esto podría ser la respuesta a nuestras preguntas pero aún no podemos estar seguros.
+
+Aunque es una pista. Y te agradezco que la encontraras.","{""text"":2,""objective"":2,""completion"":2}",
+871,esES,Acabar con los ataques de los Crines de Acero,12,,,,,,,,,,725,,,,,,,,"[[""monster"",8,""Buscaqua Crines de Acero""],[""monster"",8,""Tejespina Crines de Acero""],[""monster"",3,""Cazador Crines de Acero""]]","[{""kind"":""npc"",""id"":3429,""name"":""Thork"",""seen"":""1413:0.5152:0.3085:8FE377C332""}]","[{""kind"":""npc"",""id"":3429,""name"":""Thork"",""seen"":""1413:0.5152:0.3085:8FE377C332""}]","Todos los jabaespines son nuestros enemigos, $N. Es solo que unos son aún más molestos que otros.
+
+La tribu de los Crines de Acero ha estado atacando nuestras líneas de suministros procedentes de Durotar, causando un problema tras otro. Tengo a rastreadores buscando al jefe de estos asaltos pero hasta que lo logren, cualquier baja que podamos infligirles a esos malditos hombres jabalí nos vendrá bien.
+
+Empieza por el noreste hacia Durotar. Reconocerás sus guaridas por las enormes vides con espinas que brotan de la tierra. Búscalos y ejecútalos.","De la tribu Crines de Acero, mata a 8 buscaquas, 8 tejespinas y 3 cazadores y vuelve junto a Thork en El Cruce.",,,"{""objective"":2,""text"":2}",
+877,esES,El Oasis Estancado,16,,,,,,,,,,1150,,,,,,"[[5068,1]]",,"[[""object"",1,""Prueba las semillas secas""]]","[{""kind"":""npc"",""id"":3448,""name"":""Tonga Runatótem"",""seen"":""1413:0.522:0.3194:D9053FA259""}]",,"Como la que encontraste en Las Charcas del Olvido, puede que haya más grietas en los otros oasis de Los Baldíos. En tal caso, a lo mejor tales grietas son la fuente de vida de los oasis.
+
+Debemos hacer una prueba.
+
+Aquí tienes unas semillas. Están muertas y no son fértiles pero llévalas a El Oasis Estancado hacia el sureste. Si allí también hay una grieta, coloca las semillas en su interior… y observa..",Vuelve junto a Tonga en El Cruce después de investigar El Oasis Estancado.,,,"{""objective"":2,""text"":2}",
+887,esES,Los filibusteros del Mar del Sur,14,,,,,,,,,500,750,,,,,,,,"[[""monster"",12,""Brigadier del Mar del Sur""],[""monster"",6,""Cañonero del Mar del Sur""]]","[{""kind"":""npc"",""id"":3391,""name"":""Gazlowe"",""seen"":""1413:0.6268:0.3628:A9B636D3FD 1413:0.6267:0.363:3544846A35""}]","[{""kind"":""npc"",""id"":3391,""name"":""Gazlowe"",""seen"":""1413:0.6267:0.363:3544846A35""}]","Por supuesto que me gustaría que el vicealmirante Grezzlik hiciera mejor su trabajo de mantener los mares seguros para nuestros navíos. Con todo el oro que los grandes comerciantes transportan en la flota mercante, se me llevan los demonios de ver a tanto pirata escaparse alegremente después de abordar mis barcos y robarme la mercancía!
+
+Ha llegado a mis oídos que los filibusteros del Mar del Sur han establecido un campamento justo al sur de aquí. Han sido una verdadera espina clavada y si Grezzlik no se ocupa del asunto, bueno, quizás tú puedas ayudarme a librarme de ellos.",Mata a 12 brigadieres del Mar del Sur y a 6 cañoneros del Mar del Sur para Gazlowe en Trinquete.,"No quiero ni pensar en el dinero que he perdido por las incursiones piratas ¡¿y ahora montan un campamento en mi puerta?! Esto se nos está yendo de las manos, Villabajo tiene que hacer algo.",,"{""progress"":2,""text"":2,""objective"":2}",
+891,esES,Las armas del Fuerte del Norte,20,,,,,,,,,,1550,,,"[[5309,1],[5310,1]]",,,,,"[[""monster"",1,""Capitán Justamonta""],[""monster"",1,""Cañonero Whessan""],[""monster"",1,""Cañonero Smythe""],[""item"",10,""Medalla de Theramore""]]","[{""kind"":""npc"",""id"":3339,""name"":""Capitán Thalo'thas Solbrillante"",""seen"":""1413:0.6227:0.3907:122EE04232""}]",,"¡Ahí va otro barco perdido por culpa de esos aplicadísimos humanos de Fuerte del Norte!
+
+Hay que ocuparse de esos malnacidos. Su paranoia los tiene exaltados. Con el gatillo fácil, esos imprudentes patanes disparan a todo lo que se les cruza por delante.
+
+Dirígete al sur por La Costa Mercante hacia el bastión y sitia a sus tropas. Tráeme las medallas de sus soldados como prueba. Y por el amor de mi flota, ¡ejecuta a esa capitán Justamonta y a los fanáticos de sus cañoneros!","El capitán Thalo'thas Solbrillante de Trinquete quiere que le consigas 10 medallasTheramore y que ejecutes a la capitán Justamonta, al cañonero Whessan y al cañonero Smythe.",,,"{""objective"":2,""text"":2}",
+894,esES,El churumbele,14,,,,,,,,,,750,,,,,,"[[5088,1]]",,,"[{""kind"":""npc"",""id"":3442,""name"":""Petardol"",""seen"":""1413:0.6298:0.3717:C53CFE2229""}]",,"Ventura y Cía. ha montado un pequeño centro de investigación muy hacia el norte desde aquí, al suroeste de El Fangal. No tengo muy claro qué hacen allí pero logré descubrir que están haciendo pruebas con algo llamado ""churumbele"".
+
+Y digo yo, ¿qué leches es un churumbele? Bueno, sea lo que sea, quiero examinarlo, así necesito que alguien me lo consiga.
+
+Conseguí una copia de su manual de instrucciones del sistema de control, gracias al cual deberías poder encontrar la forma de desconectar el churumbele.",Accede a la consola de control del laboratorio de investigación de Ventura y Cía..,,,"{""objective"":2,""text"":2}",
+895,esES,SE BUSCA: Barón Longavera,16,,,,,,,,,800,1150,,,,,,,,"[[""item"",1,""Cabeza del barón Longavera""]]","[{""kind"":""object"",""id"":3972,""name"":""SE BUSCA"",""seen"":""1413:0.6262:0.375""}]",,"SE BUSCA
+
+Barón Longavera, capitán de El Temerario
+
+El capitán Longavera de Gilneas está al mando de los buques de los filibusteros del Mar del Sur y se le imputan cargos de piratería. ¡Los restos deben estar en condición de ser identificados!
+
+-- Gazlowe",Llévale la cabeza del barón Longavera a Gazlowe en Trinquete.,,,"{""objective"":2,""text"":2}",
+896,esES,La fortuna de un minero,18,,,,,,,,,,1700,,"[[5335,1]]",,,,,,"[[""item"",1,""Esmeralda ojo de gato""]]","[{""kind"":""npc"",""id"":3453,""name"":""Maestro de muelles Vertipeluca"",""seen"":""1413:0.6333:0.3844:4E558BD487 1413:0.6334:0.3843:512F55AE36""}]",,"Como maestro de los muelles de un puerto tan activo como Trinquete, estoy al tanto de cualquier información. Lo sé todo del intercambio de mercancía y dinero entre este lugar y Bahía del Botín.
 
 Lo último que he oído es sobre Mina Pedrusco de Ventura y Cía. al noreste de El Fangal. Uno de los mineros descubrió una esmeralda del tamaño de tu puño. Sé de unos cuantos compradores que estarían interesados en ponerle las manos encima y no me importaría ir a medias en la venta.","Recupera la esmeralda de ojo felino de un vigía de Ventura y Cía. o de uno de sus gorilas para Vertipeluca, el maestro de muelles, en Trinquete.",,,"{""objective"":2,""text"":2}",
+899,esES,Consumido por el odio,20,,,,,,,,,,1950,,,"[[5314,1],[6477,1]]",,,,,"[[""item"",60,""Colmillo de jabaespín Lomopelo""]]","[{""kind"":""npc"",""id"":3432,""name"":""Mankrik"",""seen"":""1413:0.5197:0.3155:F82965A753""}]",,"Quizás conozcas la aflicción que la duda causa, o quizás no, $C. Pero ten esto por seguro: aquí estoy cada día, desde que el sol nace hasta que se pone, escudriñando el horizonte en busca de monstruos. He matado a cada hombre jabalí que se me ha cruzado pero mi sed de su sangre está lejos de estar saciada. Quizás debería haberme dirigido hacia Taurajo en lugar de hacia El Cruce.
+
+Tú, $C, tú podrías ayudarme.
+
+Mátalos. Mata a tantos como puedas. Tráeme sus colmillos y celebraremos juntos su muerte.",Llévale 60 colmillos de jabaespín Lomopelo a Mankrik en El Cruce.,,,"{""objective"":2,""text"":2}",
+924,esES,La Semilla del Demonio,14,,,,,,,,,,1250,,"[[5420,1]]",,,,,,"[[""object"",1,""Destruye la Semilla del Demonio""]]","[{""kind"":""npc"",""id"":3521,""name"":""Ak'Zeloth"",""seen"":""1413:0.6236:0.2005:7831298B9C""}]","[{""kind"":""npc"",""id"":3521,""name"":""Ak'Zeloth"",""seen"":""1413:0.6236:0.2003:7831298B9C""}]","La Semilla del Demonio es una poderosa herramienta para la Legión Ardiente. Se encuentra en una caverna en la Cima Calígine, sobre un altar de fuego demoníaco.
+
+He preparado piedras de energía que cuando se colocan cerca de la semilla interfieren en su conexión con la Legión.
+
+Llévate una piedra de la mesa y llévala al altar de fuego en lo más alto de la Cima Calígine. Dirígete hacia el oeste, luego hacia el norte en la bifurcación. Verás la montaña a tu izquierda La cara norte es la más segura de escalar.
+
+Y apúrate, la energía de la piedra se va agotando sola con el tiempo.",Coge 1 piedra de energía imperfecta. Llévalo al Altar de Fuego antes de caduque la piedra y vuelve entonces junto a Ak'Zeloth.,La Semilla del Demonio aún existe. Puedo sentir su poder...,,"{""progress"":2,""text"":2,""objective"":2}",
+926,esES,La piedra de energía imperfecta,,,,,,,,,,,,,"[[4986,1]]",,,,,,,,"[{""kind"":""object"",""id"":5621,""name"":""Piedras de energía imperfectas"",""seen"":""1413:0.6236:0.2003""}]",,,,"Estas piedras están imbuidas de energía mágica pero dañada a propósito. Son muy inestables y una vez las movamos de la mesa, se autoconsumirán rápidamente.","{""completion"":2}",
+959,esES,¡A por la botella!,18,,,,81,,1,,,1000,2650,,,,,,,,"[[""item"",1,""Puerto con 99 años de antigüedad""]]","[{""kind"":""npc"",""id"":3665,""name"":""Operador de grúa Pelardo"",""seen"":""1413:0.6306:0.376:54498A78DD""}]",,"¡Vaya!
+
+¡He tenido un pequeño percance, como puedes ver! El envío del carguero de la mañana de Bahía del Botín era enorme. ¡Lo que se dice enorme de verdad! Nunca había visto tantas cajas. Bueno, estaba intentando acelerar las cosas, así que empecé a descargar un poco más de lo que podía manejar. Y ahí es cuando todo se vino abajo.
+
+Antes de que me pudiera dar cuenta, vi que esa amenaza de Loco Magglish salía corriendo con una botella de porto de 99 años. Lo perseguí hasta las Cuevas de los Lamentos. Pero ni hablar de meterme en ellas.
+
+¿Eres suficientemente valiente para encontrarlo?",El operador de grúa Pelardo de Trinquete quiere que le consigas una botella de porto de 99 años de Magglish el Loco que se esconde en las Cuevas de los Lamentos.,,,"{""objective"":2,""text"":2}",
 971,esES,El conocimiento de las profundidades,23,,,,81,,1,,,,6550,,"[[6743,1]]",,,,,,"[[""item"",1,""Manuscrito de Lorgalis""]]","[{""kind"":""npc"",""id"":2786,""name"":""Gerrig Agarrahueso"",""seen"":""1455:0.5057:0.0595:5F90BF294C""}]",,"Como puede que ya sepas, recopilo conocimiento. Conocimiento antiguo. Conocimiento con poder. Conocimiento que abre puertas y puede despertar a los Durmientes.
 
 Se dice que un antiguo documento, el manuscrito de Lorgalis, se halla en las Cavernas Anegadas de Vallefresno. Allí vivieron unos elfos que murieron hace mucho. Acumularon mucha sabiduría antes de que su ciudad se arruinara.
@@ -1065,6 +1314,15 @@ Ve al castillo y tráeme el libro. Informaré a la Dama Oscura de tus servicios.
 Se envió a Seereth Rompepedras, una prometedora chamán de la Horda. Nos dijo que los goblins están deforestando la tierra a gran velocidad y pidió ayuda.
 
 Ve a Sierra Espolón a hablar con ella; su campamento está cerca de la Vega del Gran Bosque. Lo mejor será que sigas el camino hacia el oeste desde El Cruce, en Los Baldíos.",Habla con Seereth Rompepedras en Sierra Espolón.,,,"{""objective"":2,""text"":2}",
+1069,esES,Huevos de arañas musgondo,20,,,,,,,,,2500,1950,,,,,,,,"[[""item"",15,""Huevo Musgondo""]]","[{""kind"":""npc"",""id"":3446,""name"":""Mebok Mizzyrix"",""seen"":""1413:0.624:0.3762:E308109F20""}]","[{""kind"":""npc"",""id"":3446,""name"":""Mebok Mizzyrix"",""seen"":""1413:0.624:0.3762:E308109F20""}]","¡Las tortillas de huevos de araña están causando furor en Bahía del Botín! Solo hay un problema... no hay huevos en Bahía del Botín.
+
+¡Puedo oler la oportunidad!
+
+La araña musgondo vive en el Risco Cortaviento y en el Cañón Sishir, en Sierra Espolón hacia el noroeste. Tráeme sus huevos ¡y te pagaré un dineral!
+
+En el Risco Cortaviento, los huevos estarán cerca de lo que quede de arboleda.
+
+En el Cañón Sishir... bueno si no tienes un estómago a prueba de bomba, quizás debas limitarte a recolectar los huevos en el Risco Cortaviento...",Llévale 15 huevos de Musgondo a Mebok Mizzyrix en Trinquete,,,"{""objective"":2,""text"":2}",
 1078,esES,Escamas cristalizadas para Mauren,26,,,,,,,,,,2100,,"[[6677,1]]",,,,,,"[[""item"",8,null]]","[{""kind"":""npc"",""id"":4078,""name"":""Collin Mauren"",""seen"":""1453:0.5287:0.8648:E1176F79C5""}]",,"Todos los viajeros siguen preguntándome por Sierra Espolón. Parece ser un lugar muy popular para aventureros... No importa si buscas dracoleones, elementales, o tienes algo que hacer con Ventura y Cía.
 
 En La Vega Carbonizada, en Espolón, solía haber una especie de basiliscos cuyas escamas, al molerlas, producían un increíble componente para alguno de los hechizos que he creado.
@@ -1080,6 +1338,11 @@ Te agradezco mucho la entrega, $N. Te mereces tu recompensa.","{""progress"":2,"
 1359,esES,Una entrega de Zinge,15,,,,,,,,,,110,,,,,"[[10283,1]]",,1358,"[[""log"",1,""Lleva las muestras de corazón de lobo al boticario Zinge en Entrañas.""]]","[{""kind"":""npc"",""id"":1937,""name"":""Boticario Renferrel"",""seen"":""1421:0.4292:0.4087:A16D41B7A4""}]","[{""kind"":""npc"",""id"":5204,""name"":""Boticaria Zinge"",""seen"":""1458:0.5009:0.6838:A628116FD2""}]","Los corazones de lobo que conseguiste, poseen una calidad nunca vista antes en especímenes similares. Tienen tal grado de toxicidad que deberían ser mortales incluso para los lobos en los que laten esos corazones.
 
 Es bastante impresionante, y debemos estudiarlo en profundidad. He guardado algunas muestras de los corazones. Llévaselas a mi colega, la boticaria Zinge. La encontrarás en nuestro puesto de mando, en Entrañas.",Lleva las muestras de corazón de lobo al boticario Zinge en Entrañas.,¿Tienes algo para mí?,"Ah, sí, las muestras de corazón de las que habló Renferrel. Me muero por experimentar con esto... encontrar nuevas formas de toxinas siempre resulta de gran interés para la Sociedad Real de Boticarios.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+1483,esES,Ziz Fizziks,21,,,,,,,,,,420,,,,,,,,,"[{""kind"":""npc"",""id"":3442,""name"":""Petardol"",""seen"":""1413:0.6298:0.3717:C53CFE2229""}]",,"Ventura y Cía. se quedó con muchos de los cerebros goblins más brillantes pero de vez en cuando, conseguimos robarle alguno.
+
+Hace algún tiempo, la delegación de Ventura y Cía. en Sierra Espolón contrató a Gerenzo Silbillave, ¡un gnomo! Esto afectó tanto a su otro ingeniero, Ziz Fizziks, que me rogó que le encontrara un nuevo empleo con el sindicato de manitas. Le asigné unas tareas pero puede que necesite ayuda.
+
+¿Podrías ir a ver cómo le va por mí? Se encuentra en el extremo occidental del Risco Cortaviento.",Habla con Ziz Fizziks en Risco Cortaviento.,,,"{""objective"":2,""text"":2}",
 1492,esES,"Vertipeluca, el maestro de muelles",11,,,,,,,,,,350,,,,,"[[6462,1]]","[[6462,1]]",896,"[[""log"",1,""Llévale el cajón de seguridad a Vertipeluca, el maestro de muelles, en Trinquete.""]]","[{""kind"":""npc"",""id"":3390,""name"":""Boticario Helbrim"",""seen"":""1413:0.5147:0.3016:F13B6A8AA4""}]","[{""kind"":""npc"",""id"":3453,""name"":""Maestro de muelles Vertipeluca"",""seen"":""1413:0.6333:0.3844:4E558BD487""}]","Necesito enviar una caja de pociones, componentes y otras cosas a mis socios del Viejo Mundo. Apenas tengo tiempo de llevarlos al embarcadero de Trinquete y la última caravana ya ha salido.
 
 Si puedes, lleva esto al maestro de los muelles Vertipeluca. Se asegurará de que sale en el primer barco hacia Cala Aguasnegras.","Llévale el cajón de seguridad a Vertipeluca, el maestro de muelles, en Trinquete.",¿Buscas pasaje en el barco siguiente o quieres enviar algo a bordo?,"Una caja lo suficientemente pequeña. Sí, debería encontrar un hueco a bordo para esto. Zarpa con la próxima marea, suficientemente pronto, ¿verdad? Fantástico. Permite que lo registre en mi libro de contabilidad.
@@ -1101,6 +1364,17 @@ Mi mejor amigo, el posadero Farley, lleva la Posada Orgullo de León. Si le dice
 Para encontrar la Posada Orgullo de León, viaja al sur por el camino que sale de aquí, ¡no tiene pérdida!",Habla con el tabernero Farley de la Posada Orgullo de León.,,"¡Descanso y relax para quien no puede más! ¡Ese es nuestro lema! Por favor, toma asiento cerca del fuego y da un respiro a tus cansados huesos.
 
 ¿Te gustaría probar una selección de nuestra excelente comida y bebida?","{""text"":2,""objective"":2,""completion"":2}",
+2161,esES,Un cargamento de peón,5,,,,,,,,,,55,,,"[[4540,5],[159,5]]",,"[[7629,1]]",,,"[[""log"",1,""Lleva el cargamento de Ukor al tabernero Grosk a Cerrotajo.""]]","[{""kind"":""npc"",""id"":6786,""name"":""Ukor"",""seen"":""1411:0.5206:0.6825:CFC0666FA7""}]","[{""kind"":""npc"",""id"":6928,""name"":""Tabernero Grosk"",""seen"":""1411:0.5152:0.417:878BAC880D""}]","Perdón... ¿Puedes ayudarme?
+
+Tengo un montón de comida aquí. ¡Y por el camino he tenido que afrontar escórpidos y arañas y cosas peores! Traje la comida al Valle de los Retos porque pensaba que la necesitarían y quería ayudar. ¡Pero no necesitan comida! Y ahora tengo que llevármela de vuelta a Cerrotajo y tengo miedo de las bestias que pueda encontrarme por el camino...
+
+¿Podrías llevarla tú por mí? Yo soy una criatura insignificante y tú, sin embargo, eres un ser aguerrido. ¡No temes a nada!
+
+Llévaselo al tabernero Grosk de la posada de Cerrotajo. ¡Gracias!",Lleva el cargamento de Ukor al tabernero Grosk a Cerrotajo.,¡Bienvenido a Cerrotajo!,"Ah, esta es la comida que Ukor llevó al Valle de los Retos. ¿No les hacía falta? Pues será que les gusta matar a los héroes de hambre mientras los entrenan. ¡Fortalece el espíritu, según dicen!
+
+Gracias por traerme la comida. La pondré de nuevo en las estanterías... ¡Pero primero deja que te ofrezca un tentempié!
+
+Y no olvides ir a descansar a la posada. Seguro que estás deseando comerte el mundo, pero si te falta energía, no podrás hacer gran cosa, ni por ti ni por la Horda.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 2922,esES,¡Salva el cerebro de Techrobot!,,,,,,,,,,2000,4750,,,,,,,,,"[{""kind"":""npc"",""id"":7944,""name"":""Maestro manitas Sobrechispa"",""seen"":""1455:0.6934:0.5072:D7C46DF1F7""}]",,"Supongo que mi pobre techrobot recibió algún chispazo perdido cuando cayó nuestra amada Gnomeregan. Antes nos era muy útil gracias a sus incontables funciones y su capacidad ilimitada de almacenaje de información, pero su cerebro positrónico se ha polarizado. Ahora es negatrónico y la conducta del techrobot se ha invertido. ¡Anda descontrolado por Gnomeregan!
 
 Pero quizás podamos recuperarlo. Si me trajeras el procesador central de memoria del techrobot, podría descubrir la causa de la polarización y repararlo.
@@ -1159,6 +1433,45 @@ Está en el campanario de la abadía; le gusta sentarse allí a probar el vino."
 Oh, has salvado la uva; me preocupé cuando me habló de esos villanos en los viñedos. Por suerte, nunca perdí la fe en la Luz.
 
 Y ahora, gracias a tu valor, podremos hacer vino. Que la Luz te acompañe y te proteja, $N.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+4402,esES,Sorpresa de manzanas de cactus de Galgar,3,,,,,,,,,50,190,,"[[11584,10]]","[[247840,1],[247841,1],[247846,1]]",,"[[11583,10]]",,,"[[""item"",10,""Manzana de cactus""]]","[{""kind"":""npc"",""id"":9796,""name"":""Galgar"",""seen"":""1411:0.4274:0.6732:83D7DCD816""}]","[{""kind"":""npc"",""id"":9796,""name"":""Galgar"",""seen"":""1411:0.4274:0.6728:83D7DCD816""}]","Qué calor hace en el Valle de los Retos.
+
+<Galgar se seca la frente>.
+
+Si tuviera manzanas de cactus, ¡podría preparar mi famosa receta de sorpresa de manzana de cactus! No hay nada más refrescante que un bocado de ese manjar.
+
+Te propongo algo, $N. Si me traes 10 manzanas de cactus, te haré algunas raciones de sorpresa de manzana de cactus para que te las lleves en tus aventuras, y también te regalaré un manual de entrenamiento. Si te interesa, las manzanas de cactus crecen cerca de los cactus de la zona.",Lleva a Galgar 10 manzanas de cactus. Recuerdas haberle oído decir que se encuentran junto a los cactus.,¿Has terminado de recoger manzanas de cactus?,"¡Fantástico, $N! Como te prometí, toma una sorpresa de manzana de cactus. Llévate también un manual de entrenamiento ya que estás, que yo tengo de sobra.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+4641,esES,Tu lugar en el mundo,1,,,,,,,,,,20,,,,,,,788,,"[{""kind"":""npc"",""id"":10176,""name"":""Kaltunk"",""seen"":""1411:0.4334:0.6858:46EE335517""}]","[{""kind"":""npc"",""id"":3143,""name"":""Gornek"",""seen"":""1411:0.4212:0.6836:4FF0183135""}]","Por fin ha llegado el momento, $N... el momento de que combatas en nombre de la Horda. Conquistarás por la gloria de nuestro Jefe de Guerra.
+
+Sí...
+
+<Kaltunk te examina.>
+
+Lo harás bien.
+
+Supongo que estarás deseando encontrar un dragón o un demonio enorme para estrangularlo con las manos, pero quizás sería más inteligente empezar por algo menos... peligroso.
+
+<Kaltunk se ríe.>
+
+Busca a Gornek. Él podrá asignarte una tarea adecuada para ti, joven $C. Lo encontrarás en El Cubil, al oeste.","Habla con Gornek. Recuerda que Kaltunk marcó en tu mapa su ubicación y que te mencionó que Gornek reside en El Cubil, un edificio que está al oeste.",,"Otro de los reclutas de Kaltunk, ¿eh?
+
+Pues sí que están mal las cosas, si esto es lo mejor que puede ofrecer la Horda. No importa. Para cuando te llegue el momento de salir del Valle, serás un guerrero digno de la Horda.","{""text"":2,""objective"":2,""completion"":2}",
+4921,esES,Perdida en la batalla,20,,,,,,,,,900,1150,,,,,,,,"[[""monster"",1,""Encuentra a la esposa de Mankrik""]]","[{""kind"":""npc"",""id"":3432,""name"":""Mankrik"",""seen"":""1413:0.5197:0.3155:F82965A753""}]","[{""kind"":""npc"",""id"":3432,""name"":""Mankrik"",""seen"":""1413:0.5197:0.3155:F82965A753""}]","Luchábamos juntos en un pequeño campamento tauren cuando nos separaron, ella solita le estaba plantando cara a tres Erizapúas. Pero la diferencia de efectivos empezó a desbordarnos. Estaba alejando a unos cuantos cuando la vi superada por los refuerzos. Ciego de ira, volví para enfrentarme a mis enemigos pero no tardaron en dominarme fácilmente con sus ingentes efectivos.
+
+Cuando me desperté, un druida tauren estaba curando mis heridas, se había topado conmigo en el Camino del Oro donde caí.
+
+Te lo ruego, $C, encuentra alguna pista sobre mi esposa.",Encuentra a la esposa de Mankrik y llévala a El Cruce.,,,"{""objective"":2,""text"":2}",
+5041,esES,Suministros para El Cruce,14,,,,,,,,,600,975,,,,,,,,"[[""item"",1,""Cajones de suministros del cruce""]]","[{""kind"":""npc"",""id"":3429,""name"":""Thork"",""seen"":""1413:0.5152:0.3085:8FE377C332""}]","[{""kind"":""npc"",""id"":3429,""name"":""Thork"",""seen"":""1413:0.5152:0.3085:8FE377C332""}]","Esa caravana que han asaltado transportaba suministros que necesitábamos desesperadamente.
+
+Hasta ahora has demostrado el valor necesario para enfrentarte a la tribu Crines de Acero así que te pido que lo hagas una vez más, solo que esta vez tendrás que abrir bien los ojos por si ves nuestros suministros perdidos. Probablemente los encuentres por todos sus campamentos, los jabaespines estarán poniéndose las botas gracias a sus actos deshonestos.
+
+El pueblo de El Cruce estará en deuda contigo.",Encuentra los cajones de suministros de El Cruce y devuélveselos a Thork en Los Baldíos.,,,"{""objective"":2,""text"":2}",
+5441,esES,Peones vagos,4,,,,,,,,,,220,,,,,"[[16114,1]]","[[16114,1]]",6394,"[[""monster"",5,""Has despertado a los peones""]]","[{""kind"":""npc"",""id"":11378,""name"":""Supervisor Thazz'ril"",""seen"":""1411:0.4468:0.6867:5A5AB0862D""}]","[{""kind"":""npc"",""id"":11378,""name"":""Supervisor Thazz'ril"",""seen"":""1411:0.4459:0.6867:5A5AB0862D""}]","¡Malditos peones! Trabajan muy duro recogiendo madera de los árboles del valle, ¡pero siempre se están echando siestas! Necesito a alguien que me ayude a mantener firmes a esos peones.
+
+Pareces el $R adecuado para esta tarea. Toma, coge esta cachiporra y utilízala con los perezosos peones que encontrarás durmiendo por ahí durante el trabajo. ¡Un buen golpe y volverán al trabajo! Devuélveme la cachiporra cuando hayas terminado.
+
+Qué vagos y flojos son estos peones...",Utiliza la Cachiporra del supervisor con los peones vagos que estén durmiendo. Despierta a 5 peones y devuélvele la cachiporra al supervisor Thazz'ril en el Valle de los Retos.,"Vaya holgazanes...
+
+¿Eh? ¿Tienes mi cachiporra? ¡¿Pillaste a algún peón durmiendo durante el trabajo?!","Bien, bien. ¡Quizás la próxima vez se lo piensen dos veces antes de ponerse a hacer el vago! ¡Gracias por la ayuda!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 5481,esES,La tarea de Gordo,5,,,,,,,,,,230,,,,,"[[12737,3]]",,5482,"[[""item"",3,""Hierba luminiscente""]]","[{""kind"":""npc"",""id"":10666,""name"":""Gordo"",""seen"":""1420:0.5161:0.5574:26FBEA27A9""}]","[{""kind"":""npc"",""id"":10665,""name"":""Boticario de segunda Holland"",""seen"":""1420:0.5763:0.489:FB14AD887A""}]","Maestro querer hierbas. Nosotros manos grandes y no poder recoger. Si tú ayudas nosotros no hacer daño. Nosotros necesitar hierba luminiscente. Haber muchas por aquí y cerca de camino.
 
 Cuando tú tener hierba luminiscente, llevar a maestro Holland a cementerio de Rémol.",Recoge 3 hierbas luminiscentes y entrégaselas al boticario de segunda Holland en el cementerio de Rémol.,"¿Dónde está esa bestia inútil? Si no tienes lo que necesito, es mejor que vayas a buscarlo.","¿Qué es eso? ¡¿Hierba luminiscente?! ¡No necesito hierba luminiscente! Esa bestia inútil está recogiendo margaritas y convenciendo a la Dama sabe cuántos inocentones como tú para que hagan lo mismo. No pasa nada.
@@ -1213,7 +1526,7 @@ Cuéntame todo lo que dijo y no te dejes ni una coma; todo puede ser importante.
 5728,esES,Enemigos ocultos,16,,,,81,,1,,,800,2350,,,,,,,,"[[""monster"",1,""Bazzalan""],[""monster"",1,""Jergosh el Convocador""]]","[{""kind"":""npc"",""id"":4949,""name"":""Thrall"",""seen"":""1454:0.3183:0.379:B22CC8B16E""}]",,"Así que jefes de Espada Abrasadora, ¿eh? Interesante... Si son los más cercanos a Neeru, tienen que ser nuestro primer objetivo. El sátiro Bazzalan y el otro que mencionó Neeru, creo que era un brujo, deben ser eliminados.
 
 Vuelve al Circo de las Sombras y entra en la Sima Ígnea. Liquida al sátiro y al brujo, pero que Neeru no se entere de que has sido tú. Tiene que seguir creyendo que eres de los suyos.",Mata a Bazzalan y a Jergosh el Invocador y ve a ver a Thrall a Orgrimmar.,,,"{""objective"":2,""text"":2}",
-5761,esES,Matar a la bestia,16,,,,81,,1,,,800,2350,,,,,"[[14540,1]]",,,"[[""item"",1,""Corazón de Taragaman el Hambriento""]]","[{""kind"":""npc"",""id"":3216,""name"":""Neeru Hojafuego"",""seen"":""1454:0.496:0.5036:F9406B039C""}]","[{""kind"":""npc"",""id"":3216,""name"":""Neeru Hojafuego"",""seen"":""1454:0.4948:0.5027:F9406B039C 1454:0.4965:0.5061:F9406B039C""}]","Mi trabajo principal consiste en erradicar a las criaturas responsables de la infestación demoníaca en nuestra maravillosa ciudad. Filo Ardiente es una amenaza, pero hay otras, como Espada Abrasadora, que reside en la Sima Ígnea e intenta subvertir a miembros de la Horda en secreto.
+5761,esES,Matar a la bestia,16,,,,81,,1,,,800,2350,,,,,"[[14540,1]]",,,"[[""item"",1,""Corazón de Taragaman el Hambriento""]]","[{""kind"":""npc"",""id"":3216,""name"":""Neeru Hojafuego"",""seen"":""1454:0.496:0.5036:F9406B039C""}]","[{""kind"":""npc"",""id"":3216,""name"":""Neeru Hojafuego"",""seen"":""1454:0.4948:0.5027:F9406B039C 1454:0.4965:0.5061:F9406B039C 1454:0.4985:0.5061:9F21E0B49B""}]","Mi trabajo principal consiste en erradicar a las criaturas responsables de la infestación demoníaca en nuestra maravillosa ciudad. Filo Ardiente es una amenaza, pero hay otras, como Espada Abrasadora, que reside en la Sima Ígnea e intenta subvertir a miembros de la Horda en secreto.
 
 Para detenerlos debemos eliminar a su jefe, un guardia maldito llamado Taragaman el Hambriento.
 
@@ -1236,11 +1549,34 @@ Nuestros murciélagos siempre vuelan por Entrañas, pero para realizar viajes m�
 Ya has conocido a Karos en El Sepulcro, así que ahora, puedes volar en un murciélago hasta allí. Vuelve a hablar conmigo cuando estés listo.",Compra un viaje en murciélago a El Sepulcro al maestro de murciélagos Michael Garrett. Después lleva la caja de Gordon al guardia de la muerte Podrig en El Sepulcro.,"$N, has vuelto. ¿Tienes nuestros suministros de Entrañas?","Buen trabajo, $N. Estas armas asegurarán que nuestros Guardias de la Muerte no sean cogidos sin estar preparados.
 
 Has hecho un gran servicio a nuestra Dama Oscura.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+6394,esES,Pico de Thazz'ril,4,,,,,,,,,150,220,,,,,"[[16332,1]]",,,"[[""item"",1,""Pico de Thazz'ril""]]","[{""kind"":""npc"",""id"":11378,""name"":""Supervisor Thazz'ril"",""seen"":""1411:0.4459:0.6867:5A5AB0862D""}]","[{""kind"":""npc"",""id"":11378,""name"":""Supervisor Thazz'ril"",""seen"":""1411:0.4461:0.686:5A5AB0862D""}]","$N, se puede confiar en ti. ¿Puedo contar contigo para otra tarea?
+
+Hace algún tiempo estaba inspeccionando la cueva del Norte en busca de minerales y olvidé allí mi pico favorito. ¡Pero cuando volví a recuperarlo descubrí que la cueva estaba plagada de despiadadas criaturas! ¿Irás a la cueva, el Aquelarre del Filo Ardiente, para recuperar mi pico?
+
+Lo dejé en una caverna con cascadas. El pico tiene un hechizo que te permitirá verlo en la oscuridad, así que no tienes que preocuparte mucho por encontrarlo... ¡solo por lo que lo esté custodiando!",Lleva el pico de Thazz'ril al supervisor Thazz'ril.,"¿Entraste en el Aquelarre del Filo Ardiente, $N? ¿Encontraste mi pico?","¡Genial, lo conseguiste! Muchas gracias, $N. ¡Es mi pico favorito! Ahora, y si mis peones terminan de talar esos árboles de una vez, tal vez encuentre una bonita cueva para excavar.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 6395,esES,El útimo deseo de Marla,5,,,,,,,,,,450,,,"[[247840,1],[247841,1],[247846,1]]",,,,,"[[""object"",1,""Restos de Samuel enterrados""]]","[{""kind"":""npc"",""id"":1661,""name"":""Novicio Elreth"",""seen"":""1420:0.3093:0.6608:FBF511CC1B""}]","[{""kind"":""npc"",""id"":1661,""name"":""Novicio Elreth"",""seen"":""1420:0.3093:0.6611:FBF511CC1B""}]","Mi amiga Marla Fipps vivía con su marido Samuel. Cuando llegó la plaga, Samuel sucumbió a ella y se unió a las filas de la Plaga.
 
 Marla escapó a la no-muerte, solo para morir a manos de su enajenado marido. Pero su amor era tan fuerte que su último deseo fue ser enterrada con su amado Samuel.
 
 Ahora Samuel Fipps vaga por un campamento en ruinas que se encuentra en un camino al noreste de Camposanto. Acaba con él. Haz realidad el deseo de Marla. Entiérralo con ella, en la primera fila de nuestro cementerio.",Lleva los restos de Samuel Fipps a la tumba de Marla y luego vuelve con el novicio Elreth.,,"Hoy has hecho una buena acción, $N. Aunque nuestra lucha contra la Plaga continúa, esperemos que Marla y Samuel encuentren la paz, juntos, en su última morada. Como muestra de gratitud, te pido que aceptes uno de estos manuales que he encontrado.","{""text"":2,""objective"":2,""completion"":2}",
+6541,esES,Preséntate ante Kadrak,19,,,,,,,,,,150,,,,,,,,,"[{""kind"":""npc"",""id"":3429,""name"":""Thork"",""seen"":""1413:0.5152:0.3085:8FE377C332""}]",,"¿Alguna vez has estado en Vallefresno, hacia el norte? La Horda ha montado recientemente una avanzada en La Ensenada de Zoram y siempre nos viene bien incorporar nuevos reclutas para defender los nuevos frentes.
+
+Si crees que te puede interesar, ve a ver a Kadrak en Los Baldíos del norte, está en la torre de vigilancia. Se dirige a la campaña de Vallefresno y te dará más detalles.",Preséntate ante Kadrak en la torre de vigilancia en los Baldíos del Norte.,,,"{""objective"":2,""text"":2}",
+6962,esES,Papá Invierno,60,,,,,,,,,,1650,,"[[17727,1]]",,,"[[17197,5],[1179,1]]",,,"[[""item"",5,""Galleta de jengibre""],[""item"",1,""Leche fría como el hielo""]]","[{""kind"":""npc"",""id"":13445,""name"":""Gran Padre Invierno"",""seen"":""1454:0.5263:0.6897:FD34430329""}]","[{""kind"":""npc"",""id"":13445,""name"":""Gran Padre Invierno"",""seen"":""1454:0.5251:0.6881:FD34430329""}]","¿Puedes hacerle un favor Papá Invierno, chico?
+
+No es que me guste hablar de mí mismo en tercera persona, pero Papá Invierno ha trabajado todo el día y se merece un regalito. Unas galletitas de gengibre y un vaso de leche fresquita me irían de perlas. Pórtate bien y tráeme eso, anda.",Lleva 5 galletas de gengibre y leche fría Papá Invierno a Orgrimmar.,"Tanto hablar de regalitos me ha dado hambre. Mmm, me encantarían unas galletas de jengibre y un vaso de leche...","Muchas gracias, $N. Te deseo un feliz Festival de Invierno.
+
+Ten, una cosita para agradecerte el favor.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+6964,esES,El espíritu de esta fiesta,60,,,,,,,,,,650,,,,,,,7061,,"[{""kind"":""npc"",""id"":9550,""name"":""Furmund"",""seen"":""1454:0.5103:0.6545:6611D2A36F""}]","[{""kind"":""npc"",""id"":13417,""name"":""Sagorne Zancresta"",""seen"":""1454:0.3873:0.3636:2FBCD9CC07""}]","Regalos, golosinas, felicitaciones... ¡Bah!
+
+Esos goblins ensucian el verdadero sentido del Festival de Invierno. Es una época de renovación, en la que la tierra descansa bajo el manto de nieve tendido por Papá Invierno, ¡que NO es ese idiota del trajecito rojo!
+
+Si quieres saber el verdadero significado de la fiesta, ve a hablar con el historiador Karnik en la Liga de Exploradores. Seguro que le sorprende que alguien se interese por la historia en vez de por los regalos.",Habla con Sagorne Montacresta en el Valle de la Sabiduría sobre el Festival de Invierno.,,"¿El Festival de Invierno? Por desgracia, con el tiempo ha ido perdiendo significado para los tauren.
+
+Debo decir que comparto el disgusto de Furmund; para él y su grupo, el pasado es como un pendón de guerra. A mí me parece bien que haya festejos, pero sin olvidar el verdadero espíritu del Festival.","{""text"":2,""objective"":2,""completion"":2}",
+7061,esES,El Festival de Invierno,60,,,,,,,,,,650,,,,,,,,"[[""log"",1,""Lee el libro \""El Festival de Invierno\"" si quieres saber más sobre esta fiesta.  Cuando termines, entrégaselo a Cairne Pezuña de Sangre en Cima del Trueno.""]]","[{""kind"":""npc"",""id"":13417,""name"":""Sagorne Zancresta"",""seen"":""1454:0.3873:0.3636:2FBCD9CC07""}]",,"Ten; si quieres saber más sobre esta fiesta, lee este libro. Opino que nuestro punto de vista es el apropiado, pero comprendo que es mejor que toda la información esté recopilada en una única fuente.
+
+Cuando termines, llévale el libro a Cairne Pezuña de Sangre a Cima del Trueno. Le gustará saber que hay otros interesados en las antiguas leyendas.","Lee el libro ""El Festival de Invierno"" si quieres saber más sobre esta fiesta.  Cuando termines, entrégaselo a Cairne Pezuña de Sangre en Cima del Trueno.",,,"{""objective"":2,""text"":2}",
 7791,esES,Un donativo de lana,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":14722,""name"":""Clavicus Knavingham"",""seen"":""1453:0.5392:0.8146:27B422606D""}]",,,,,,,
 7826,esES,Un donativo de lana,60,,,,,,,,,,,,,,,"[[2592,60]]",,,,"[{""kind"":""npc"",""id"":14726,""name"":""Rashona Straglash"",""seen"":""1454:0.635:0.5124:25001E4760""}]","[{""kind"":""npc"",""id"":14726,""name"":""Rashona Straglash"",""seen"":""1454:0.635:0.5124:25001E4760""}]",,,"Estamos haciendo una colecta de paño de lana. Si nos das 60 piezas de paño de lana, ganarás el reconocimiento de Orgrimmar por tu generosidad. Con 60 piezas por tu parte es suficiente; conseguiremos más por otros medios.
 
@@ -1382,6 +1718,13 @@ No ha regresado de su viaje semanal al cementerio de las ruinas de Lordaeron. Nu
 
 Allí hay cosas a las que no puedo enfrentarme. Si quieres hacerte cargo, me gustaría saber qué ha sido de mi marido.",Investiga la desaparición de Edward Tejecorazón en las Ruinas de Lordaeron.,,,"{""objective"":2,""text"":2}",
 92422,esES,La cólera de Rath'mael,22,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":251001,""name"":""Guardia de la Muerte Kristof"",""seen"":""1420:0.6522:0.6013:0B77AD5858""}]",,,,,,,
+92706,esES,SE BUSCA: Bruuz,20,,,,1,,,,,2500,1950,,,,,"[[253710,1]]",,887,"[[""item"",1,""Aleta dorsal de Bruuz""]]",,"[{""kind"":""npc"",""id"":3391,""name"":""Gazlowe"",""seen"":""1413:0.6267:0.363:3544846A35""}]","¡Atención, pescadores!
+
+Un tiburón gigante ha estado rondando las aguas del muelle de carga y ha atacado a marineros y barcos pequeños. Los estibadores lo han llamado Bruuz. ¡Se otorgará una generosa recompensa a quienquiera que me traiga su aleta!
+
+- Gazlowe",Llévale la aleta dorsal de Bruuz a Gazlowe en Trinquete.,"¿Qué puedo hacer por ti, $R?","¡Por fin alguien ha acabado con esa cosa! ¿Sabes lo difícil que es conseguir que una tripulación se meta en el agua cuando todo el pueblo no para de gritar ""¡tiburón!"" a todas horas?
+
+Quizá prepare una sopa con la aleta de ese monstruo para cenar. Solo para reír el último, ya sabes.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 92742,esES,Probar los pozos,12,,,,,,,,,250,270,,,,,"[[254546,1],[254547,1],[254545,1]]","[[254545,1]]",,"[[""item"",1,""Muestra de agua de la Finca de Jansen""],[""item"",1,""Muestra de agua de la Granja de Molsen""]]","[{""kind"":""npc"",""id"":253092,""name"":""Alba Lunajusta"",""seen"":""1436:0.5244:0.5303:604B77394B 1436:0.5241:0.5305:FA2BC62A59""}]","[{""kind"":""npc"",""id"":253092,""name"":""Alba Lunajusta"",""seen"":""1436:0.5241:0.5305:FA2BC62A59""}]","Debemos determinar el origen y la naturaleza del veneno que corrompe estas tierras. Comencemos con el agua subterránea de las granjas de la zona.
 
 Ve a la Finca de Jansen y a la Granja de Molsen, al norte y al noroeste de aquí respectivamente, y consigue muestras de los pozos.",Usa el equipo de muestras de agua de pozo para conseguir muestras de los pozos de la Finca de Jansen y la Granja de Molsen.,¿Has conseguido todas las muestras?,Gracias. Veamos...,"{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
@@ -1447,12 +1790,19 @@ Cocinar no solo consiste en preparar platos sabrosos; es la piedra angular de tu
 Mejora tu habilidad en cocina y quizá consigas aprender a hacer hogueras aún más grandes.
 
 Ah, ¡y también puedes aprender otras habilidades comerciales de los instructores de oficio si dominas sus habilidades!","{""text"":2,""objective"":2,""completion"":2}",
+96821,esES,"Pies, para qué os quiero",6,,,,,,,,,,270,,,,,,,,"[[""monster"",6,""Trepador crestasombra""],[""monster"",6,""Rondador crestasombra""]]","[{""kind"":""npc"",""id"":3194,""name"":""Colmillo Vel'rin"",""seen"":""1411:0.5593:0.7398:10CA61DE45""}]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5189:0.4352:812DAE7CED""}]","Cada vez vemos a menos viajeros de Cerrotajo. Los escórpidos nunca han sido especialmente agradables, pero ahora tengo entendido que hay arañas haciendo sus nidos junto a la carretera.
+
+Si tus viajes te llevan al norte, acaba con algunas de esas arañas por el camino. Después, informa en Cerrotajo de que la ruta es un poco más segura.","Mata a 6 trepadores crestasombra y a 6 rondadores crestasombra en la parte sur de Durotar. Después, informa a Gar'thok en Cerrotajo.",,"Hace tiempo que los peones tienen miedo a viajar al sur, $N. Ahora que has despejado un poco el camino, creo que podemos volver al trabajo.","{""text"":2,""objective"":2,""completion"":2}",
 96822,esES,Por honor,7,,,,,,,,,,240,,,,,"[[275713,1],[275716,1],[275717,1]]",,,"[[""item"",1,""Arco de asaltante""],[""item"",1,""Hacha de batalla de asaltante""],[""item"",1,""Escudo de asaltante""]]","[{""kind"":""npc"",""id"":266940,""name"":""Turroc"",""seen"":""1411:0.5398:0.4262:DF5D92D49E""}]","[{""kind"":""npc"",""id"":266940,""name"":""Turroc"",""seen"":""1411:0.54:0.427:59D4ED78BF""}]","Perdimos a muchos valientes guerreros de la Horda cuando saqueamos el Fuerte de Tiragarde. Ahora que los humanos han reforzado las ruinas, no podemos recuperar los restos para honrar sus muertes como es debido.
 
 Ve a las ruinas que rodean el fuerte y busca las armas que dejaron atrás nuestros hermanos caídos. Las colocaremos en un lugar de honor.","Consigue el hacha de batalla de asaltante, el arco de asaltante y el escudo de asaltante a las afueras del Fuerte de Tiragarde y devuélveselo todo a Turroc en Cerrotajo.",¿Has hecho lo que te pedí?,"Siempre recordaremos a estos guerreros, $N. Tú te has encargado de ello.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 96825,esES,La fruta que devuelve el mordisco,6,,,,,,,,,,270,,,,,"[[275718,8]]",,,"[[""item"",8,""Fruto pera espinosa""]]","[{""kind"":""npc"",""id"":3191,""name"":""Cocinero Torka"",""seen"":""1411:0.5115:0.4248:766C8FB540""}]","[{""kind"":""npc"",""id"":3191,""name"":""Cocinero Torka"",""seen"":""1411:0.5118:0.4245:C44F65FC16""}]","Nuestros cazadores y pescadores traen abundante comida para nuestras tropas, pero pocas veces consiguen algo dulce.
 
 He visto un cactus que produce una fruta espinosa y deliciosa. Lo malo es que solo crece en las colinas del oeste, donde los malditos jabaespines tienen sus campamentos. Ábrete paso entre los jabaespines y tráeme algunas de esas frutas. Y ten cuidado: ¡las frutas tienen tantas espinas como los propios jabaespines!",El cocinero Torka de Cerrotajo quiere que recojas 8 frutos pera espinosa en las Tierras Crines de Acero que hay al oeste de la ciudad.,¿Has encontrado las frutas?,Las usaré para preparar algo sabroso y guardaré las semillas para plantarlas. ¡Algún día tendremos peras espinosas por todo Orgrimmar!,"{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+96873,esES,Dolor cervical,8,,,,,,,,,110,270,,,,,"[[247884,3]]",,,"[[""item"",3,""Residuo luminoso""]]","[{""kind"":""npc"",""id"":266881,""name"":""Pa'zula"",""seen"":""1411:0.5666:0.7374:CA0E749685""}]","[{""kind"":""npc"",""id"":266881,""name"":""Pa'zula"",""seen"":""1411:0.5666:0.7374:CA0E749685 1411:0.5664:0.7374:EB7B1734DA""}]","Loh trolh que hay al ehte han perdido su voluntad a manoh del médico brujo Zalazane. Usa muchah magiah crueleh pa mantener el control sobre la mente de suh prisioneroh, pero uno de suh trucoh preferidoh eh ponerleh colgantes envueltoh en hechizoh de sometimiento malignoh.
+
+Practica tuh habilidadeh de encantamiento eliminando la magia de ehtoh colganteh y tráeme lo que quede. ¡Y no te pongah uno por accidente si valorah tu libertad!","Pa'zula, en el Poblado Sen'jin, quiere que reúnas 3 de residuo luminoso. Se puede obtener residuo luminoso desencantando los colgantes embrujados que dejan caer los trols en las Islas del Eco.","¿Qué tieneh pa mí, $N?","Buen trabajo. Eh una pena matar trolh, pero podrán dehcansar en paz ahora que loh hechizoh de sometimiento se han disipado.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+96876,esES,Bolsa perdida de Ukor,8,,,,1,,,,,110,440,,,,,"[[275722,1]]",,2161,"[[""log"",1,""Devuélvele la bolsa a Ukor en la parte sur de Durotar.""]]",,"[{""kind"":""npc"",""id"":6786,""name"":""Ukor"",""seen"":""1411:0.5206:0.6825:CFC0666FA7""}]","El nombre ""Ukor"" está cosido de forma rudimentaria en la solapa de la bolsa.",Devuélvele la bolsa a Ukor en la parte sur de Durotar.,¿Hay que hacer algo?,"¡Mi bolsa! Cuando la dejé caer para salir huyendo de esa enorme araña, pensé que no volvería a verla. ¡Eres un héroe!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 96877,esES,Pezuña de Halikor,12,,,,,,,,,250,1150,,,,,"[[275723,1]]",,,"[[""log"",1,""Entrega la pezuña de Halikor en Orgrimmar.""]]",,"[{""kind"":""npc"",""id"":5811,""name"":""Kamari"",""seen"":""1454:0.6315:0.4488:923B5A6420""}]",La enorme pezuña es la prueba de tu victoria contra el poderoso lagarto.,Entrega la pezuña de Halikor en Orgrimmar.,¿Sí?,"¡Menudo trofeo, $C! ¡La batalla debió de ser impresionante!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 96895,esES,El emisario Argenta,12,,,,,,,,,250,460,,,,,,,96897,,"[{""kind"":""npc"",""id"":1738,""name"":""Guardia de la Muerte Terrence"",""seen"":""1420:0.6147:0.5344:C166077345""}]","[{""kind"":""npc"",""id"":267009,""name"":""Hadric Harlson"",""seen"":""1420:0.6586:0.6109:DC89990E25""}]","No sé si te has enterado, pero acaban de pasar por aquí dos emisarios de El Alba Argenta. No tengo nada en contra de su facción, pero tampoco me gusta que vayan merodeando a sus anchas por Tirisfal. Los dos eran Renegados, pero eso no me tranquiliza en absoluto.
 
@@ -1480,6 +1830,24 @@ La mayoría no se cree esas historias, pero yo sí... porque ya me he enfrentado
 Busca su guarida y acaba con Chol'aruk. Tráeme su cabeza. Pero te lo advierto: prepárate bien y no vayas a solas.
 
 Sangre y truenos, $C.",Lleva la cabeza de Chol'aruk a Gur'ak en Los Baldíos.,,,"{""objective"":2,""text"":2}",
+97223,esES,Matriarca Garrasangre,9,,,,,,,,,,390,,"[[281267,1]]",,,"[[277128,1]]",,,"[[""item"",1,""Huevos de matriarca Garrasangre""]]","[{""kind"":""npc"",""id"":7953,""name"":""Xar'Ti"",""seen"":""1411:0.552:0.7555:D745854229""}]","[{""kind"":""npc"",""id"":7953,""name"":""Xar'Ti"",""seen"":""1411:0.5521:0.7559:3B23BB185A""}]","He entrenado a todos los raptores que tienes delante. Proceden de todas partes de Kalimdor, pero algunos de los mejores vienen de los Garrasangre de las islas cercanas a nuestra costa.
+
+Uno de ellos, la matriarca Garrasangre, es especialmente salvaje y ha matado a muchos de nuestros aldeanos. Es un peligro demasiado grande, no podemos dejar que continúe en nuestros territorios. Si consigues matarla, tráenos sus huevos para que podamos criar aliados en lugar de enemigos.","Llévale los huevos de la matriarca Garrasangre a Xar'Ti, en el Poblado Sen'jin.","Los Garrasangre son conocidos por su astucia y rapidez, y son muy buenos compañeros cuando los crías desde que salen del cascarón.
+
+Desgraciadamente, son muy difíciles de adiestrar de adultos. He intentado capturar a la matriarca en más de una ocasión, pero se ha vuelto demasiado peligrosa.
+
+Conservo la esperanza de poder mantener vivo su legado criando a sus crías como compañeras aquí, en Sen'jin.","Gracias, $N. Me alegra poder conservar su linaje y criarlos como aliados. Has ayudado mucho a nuestra tribu.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+97225,esES,Ídolos loa olvidados,9,,,,,,,,,,390,,"[[281268,1]]",,,"[[277135,8]]",,,"[[""item"",8,""Ídolo loa olvidado""]]","[{""kind"":""npc"",""id"":3304,""name"":""Maestro Vornal"",""seen"":""1411:0.5591:0.7433:FC3C28EA3C""}]","[{""kind"":""npc"",""id"":3188,""name"":""Maestro Gadrin"",""seen"":""1411:0.5593:0.7467:82C79CDEFC""}]","Cuando huimos de las islas en las que ahora habitan Zalazane y los suyos, dejamos atrás muchos ídolos que nos ayudaban a entrar en comunión con los espíritus a los que veneramos: los loa. Son de gran importancia para nuestra tribu.
+
+Los seguidores de Zalazane no muestran ningún respeto por nuestros loa y los han esparcido por la isla más grande.
+
+Si no conseguimos recuperarlos, se sabrá, y las ofensas contra un loa son actos de enorme gravedad.
+
+Encuentra tantos ídolos loa como puedas y tráemelos.",Reúne 8 ídolos loa olvidados en las Islas del Eco. Llévaselos a maese Gadrin al Poblado Sen'jin.,"¿Has encontrado nuestros ídolos loa, $N? Pronto comenzaremos nuestros rituales.","Hoy has ayudado mucho a nuestra tribu.
+
+A diferencia de otras tribus, nuestra relación con los loa es de veneración y respeto, y les debemos mucho.
+
+No me gustaría que los Lanza Negra perdiesen su favor.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 97242,esES,El popurrí de Yelmak,15,,,,,,,,,,110,,,,,"[[277278,2],[277279,4]]",,,"[[""item"",2,""Puñado de eneas""],[""item"",4,""Cortes de apiáceas""]]","[{""kind"":""npc"",""id"":3348,""name"":""Kor'geld"",""seen"":""1454:0.5621:0.344:D94C78D874""}]","[{""kind"":""npc"",""id"":3348,""name"":""Kor'geld"",""seen"":""1454:0.5616:0.3437:D94C78D874""}]","Yelmak no quiere que su aprendiz rompa nada. Bueno, nada más de lo que ya ha roto.
 
 Me ha dicho que el joven mezclador en prácticas es demasiado orgulloso como para pedir ayuda cuando realmente la necesita, y Yelmak quiere que prepare una receta casera en concreto.
@@ -1507,6 +1875,11 @@ Vaya... ¡Huele de maravilla! ¡Qué rico!
 Gracias por traerme la comida. Cuando mis amigos y yo pasamos de camino hacia el Fuerte Grommash, solo con los olores ya sé lo que Borstan va a servir cada día. ¡Esto sabe a mi plato favorito, la panceta glaseada! Aunque... es diferente. Da igual, ¡me encantan estas migas de sabor intenso!
 
 Si la comida va a estar igual de rica todos los días, ¡creo que nos tocará dejar de jugar para ir a zampar todos juntos!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+97253,esES,Volver con piezas de una pieza,15,,,,,,,,,700,1050,,"[[277332,1]]",,,,,,"[[""item"",5,""Puñado de piezas complicadas""]]","[{""kind"":""npc"",""id"":7161,""name"":""Desdio el Desdichado"",""seen"":""1413:0.6306:0.3636:9116FE7E1F""}]",,"Oye, ¿tienes un segundo?
+
+Aparentemente, nadie de los que he enviado a lidiar con el reciente problema de los piratas ha vuelto con vida. Después de cinco o seis intentos, pensé ""¿y si mejor envío una máquina?"". Resulta que las cimitarras también sirven como destornilladores si hace falta y, antes de poder redirigirla de vuelta, ¡ya estaba desarmada y desperdigada por su campamento!
+
+Necesito las piezas y, como se trata solo de una misión rápida de recuperación, apuesto a que es muchísimo más probable que sobrevivas. ¿Qué me dices?",Consigue 5 puñados de piezas complicadas del campamento pirata superior que hay al sur de Trinquete y luego vuelve con Desdio el Desdichado en Trinquete.,,,"{""objective"":2,""text"":2}",
 97275,esES,Elaboración a fuego lento,15,,,,,,,,,,800,,,"[[3385,2],[929,2]]",,"[[277566,1]]",,,"[[""log"",1,""Dale la poción de Yelmak a Whuut.""]]","[{""kind"":""npc"",""id"":3347,""name"":""Yelmak"",""seen"":""1454:0.5676:0.3333:72562CCD8C""}]","[{""kind"":""npc"",""id"":11046,""name"":""Whuut"",""seen"":""1454:0.5599:0.3304:860756AE79""}]","Whuut es un prodigio, de eso no hay duda, pero no tiene la experiencia ni la sabiduría necesarias con la vara para remover para respetar los procesos alquímicos.
 
 Está agotando los componentes más raros y exóticos que tenemos disponibles sin pararse a practicar y perfeccionar sus habilidades más básicas primero.
@@ -1518,6 +1891,11 @@ Dale esta poción que he elaborado en un momentillo. Se replanteará todo lo que
 Tal vez tenga razón. Puede que me esté perdiendo muchas cosas al centrarme primero en la flora más rara y menos estudiada.
 
 $N, elige una de estas pociones que ya tenía preparadas. Te agradezco que te hayas tomado la molestia de visitar nuestra tienda.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+97279,esES,Armas extraviadas,2,,,,,,,,,,85,,,,,"[[277653,6]]",,,"[[""item"",6,""Arma de entrenamiento abandonada""]]","[{""kind"":""npc"",""id"":3143,""name"":""Gornek"",""seen"":""1411:0.4212:0.6836:4FF0183135""}]","[{""kind"":""npc"",""id"":3159,""name"":""Kzan Latispina"",""seen"":""1411:0.4053:0.6801:11C8742CA7""}]","Ahora que hay tantos reclutas nuevos como tú, nos es complicado mantener el arsenal abastecido. Nuestro forjador de armas, Kzan, se está quedando sin armas de entrenamiento, y a mí me gustaría ver tus habilidades para hacerme una idea de lo que puedes ofrecer. Por suerte para ti, tengo una solución para ambas cosas.
+
+Cuando salgas ahí fuera a practicar tus artes con los jabalíes, recupera seis armas de entrenamiento abandonadas. Los reclutas que han resultado ser una decepción las dejaron tiradas por ahí. Cuando lo hayas hecho, llévaselas al forjador de armas Kzan, que está detrás de mí en El Cubil.",Recoge 6 armas de entrenamiento abandonadas y llévaselas a Kzan Trallafusta en El Cubil.,"Throm'ka, $C. Gorak me dijo que vendrías a verme. ¡Me alegra verte de una pieza!
+
+¿Has conseguido las armas de entrenamiento que solicité?","Gracias por recuperar estas armas, $N. Las repararé y estarán listas para la siguiente tanda de reclutas.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 97281,esES,Una tormenta inminente,11,,,,,,,,,,700,,,,,,,97282,,,"[{""kind"":""npc"",""id"":3293,""name"":""Rezlak"",""seen"":""1411:0.4641:0.2295:F2805980AA""}]","<Ante ti se encuentra un extraño orbe sin brillo. Al cogerlo, parece vibrar en su interior una pequeña corriente eléctrica. Cuando lo examinas atentamente, ves una oscura niebla que se arremolina en su interior, y, de vez en cuando, se aprecia una pequeña chispa eléctrica.
 
 Es evidente que la arpía lo estaba usando para algo. Puede que interese a Rezlak>.","Llévale el orbe de tormenta sin brillo a Rezlak, cerca del Barranco Árido.",,Guau. ¿Dónde has encontrado esta maravilla? Me recuerda a otra cosa que mi jefe Gazlowe solía decirme...,"{""text"":2,""objective"":2,""completion"":2}",
@@ -1666,6 +2044,11 @@ Encuentra dónde están estableciendo un campamento sus exploradores y aniquíla
 Aún es joven, pero podría partir en dos a un orco incauto en un santiamén. No lo quiero aquí. Te aconsejo que busques ayuda para acabar con él.",Mata al gigante de mar en la costa norte de Durotar y vuelve con alguna prueba de tu hazaña.,¡Dales sangre y truenos!,"¡Ja! He oído el golpetazo de su cuerpo al caer desde aquí.
 
 Enorgullécete de tu presa de hoy. Pocos pueden presumir de haber sobrevivido a un combate contra un gigante de mar.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+99123,esES,Perdida en las sombras,8,,,,,,,,,,350,,,"[[286728,1],[286729,1]]",,,,,"[[""event"",1,""Escolta a Pal'juh fuera del Risco Kolkar.""]]","[{""kind"":""npc"",""id"":275811,""name"":""Pal'juh"",""seen"":""1411:0.4627:0.7876:09DBEF901F""}]","[{""kind"":""npc"",""id"":3304,""name"":""Maestro Vornal"",""seen"":""1411:0.559:0.7434:EBEA3F9164""}]","Decidí explorar un poco el risco por mi cuenta. Por desgracia, me quedé sin magia en el peor momento y llevó aquí escondida sin poder salir desde entonces.
+
+Te agradecería que me ayudaras a escapar.",Ayuda a Pal'juh a escapar del Risco Kolkar y llévale noticias de tu hazaña al maestro Vornal en el Poblado Sen'jin.,,"Ah, Pal'juh ha vuelto a meterse en líos, ¿verdad?
+
+Espero que esta vez aprenda la lección y no vuelva a aventurarse sola. Gracias por ayudarla. Es una cazadora prometedora, pero tiende a comportarse más como un raptor que como un tigre.","{""text"":2,""objective"":2,""completion"":2}",
 99127,esES,Desastre pesquero,7,,,,,,,,,,240,,,,,"[[286205,7]]",,99128,"[[""item"",7,""Pescado a medio comer""]]","[{""kind"":""npc"",""id"":383,""name"":""Jason Mathers"",""seen"":""1429:0.4745:0.6223:51E619C372""}]","[{""kind"":""npc"",""id"":383,""name"":""Jason Mathers"",""seen"":""1429:0.4748:0.6226:51E619C372""}]","Hoy no pican los peces. Algo raro les pasa. No lo digo solo por los anzuelos vacíos. No he visto ni una sola sardinilla en el agua.
 
 Lee colocó algunas trampas por la noche. Mira a ver si al menos ha entrado algún pez. Si encuentras algo raro, no te vayas sin enseñármelo.",Comprueba las trampas de pesca en el Lago de Cristal.,¿Alguna captura digna de mención?,¿Todas las trampas están así? Parece que nuestros nuevos y molestos vecinos causan más destrozos de lo que pensábamos. Me arruinaré si no encontramos una solución.,"{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
