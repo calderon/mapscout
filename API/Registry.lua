@@ -13,8 +13,10 @@
 --       parent = "services",               -- optional: shown inside that provider, found by its @ word
 --       OnEnable = function() provider:SetEntries(...) end, -- on, at login too
 --       OnDisable = function() end,        -- off: stop events, drop data
---       Collect = function(ctx, add) end,  -- live results, asked per search
 --   })
+-- (No live results asked per search: a "Collect" the search never called
+-- was dropped from the contract, #30. A provider pushes its entries with
+-- SetEntries whenever they change.)
 --   provider:SetEntries(list)  provider:Invalidate([mapID])  provider:IsEnabled()
 --
 -- SetEntries keeps a copy of each entry, so a provider may change its own
@@ -90,7 +92,7 @@ local function validateSpec(id, spec)
 	optional(id, spec, "filterAliases", "table")
 	optional(id, spec, "categories", "table")
 	optional(id, spec, "defaultEnabled", "boolean")
-	for _, field in ipairs({ "Collect", "OnEnable", "OnDisable" }) do
+	for _, field in ipairs({ "OnEnable", "OnDisable" }) do
 		optional(id, spec, field, "function")
 	end
 	for i, category in ipairs(spec.categories or {}) do
