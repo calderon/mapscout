@@ -239,6 +239,10 @@ def main(argv=None):
     found_names = items.source_names(quest_rows, creature_names)
     for npc, by_locale in vendor_names.items():
         found_names["npc"][npc] = dict(by_locale, **found_names["npc"].get(npc, {}))
+    # an object an item comes from is named as it was opened (#577: "Barril
+    # vacío de Chen", not a chest nor a plant), unless a quest item named it
+    for obj, by_locale in object_names.items():
+        found_names.setdefault("object", {})[obj] = dict(by_locale, **found_names.get("object", {}).get(obj, {}))
     count = items.write_pack(os.path.join(OUT, "Items.lua"), args.build, date,
                              items.pack(found_areas, item_names, items.quests(quest_rows), vendor_sources, sold_names),
                              found_names)
