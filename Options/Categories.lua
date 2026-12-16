@@ -252,6 +252,9 @@ function Categories.Refresh()
 			if record.failed then
 				label = label .. " (" .. L.PROVIDER_STATE_FAILED .. ")"
 				enabled = false
+				-- why, in its tooltip (#51): its last error, and how to try again
+				local why = L.PROVIDER_FAILED_WHY:format(record.errors or 0, record.lastError or "?")
+				tooltip = (tooltip and tooltip ~= "" and (tooltip .. "\n\n") or "") .. why .. "\n" .. L.PROVIDER_FAILED_RELOAD
 			elseif line.outer and not line.outer.enabled then
 				-- greyed while the provider it is in is off, checked as its
 				-- categories are: turning that one on turns this one on too
