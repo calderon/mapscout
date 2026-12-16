@@ -466,6 +466,14 @@ describe("UI/Preview.lua", function()
 			"120 m away" }, tooltip.lines)
 	end)
 
+	it("adds no note for one found around areas: its zones say it (#587)", function()
+		local tooltip = CreateFrame("GameTooltip")
+		local wolf = { name = "Lobo", mapID = 1455, x = 0.5, y = 0.5,
+			areas = { { mapID = 1455, points = { 0.4, 0.4, 0.6, 0.4, 0.6, 0.6 } } } }
+		ns.Preview.FillTooltip(tooltip, { item = { entry = wolf } }, "Nivel 5")
+		assert.are.same({ "Nivel 5", "Reinos del Este › Forjaz" }, tooltip.lines) -- no coordinates, no note
+	end)
+
 	it("adds where the data comes from as a line of its own (#412)", function()
 		local tooltip = CreateFrame("GameTooltip")
 		local entry = { name = "Linen Cloth", origin = { "questiedb", "mapscout" } }
