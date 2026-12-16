@@ -1,6 +1,6 @@
 -- UI/ChatLinks.lua: Alt-click a quest or item link in chat (#507)
 describe("UI/ChatLinks.lua", function()
-	local ns, ChatLinks, onRef, mapShown, mapListener, opened, combat, keys, printed, window, box, searched, items
+	local ns, ChatLinks, onRef, onAddon, mapShown, mapListener, opened, combat, keys, printed, window, box, searched, items
 
 	local clock = 0
 	local QUEST = "|cffffff00|Hquest:1046:24|h[Asalto a la isla de Fenris]|h|r"
@@ -30,6 +30,8 @@ describe("UI/ChatLinks.lua", function()
 			{ __index = function(_, k) return k end })
 		ns.Print = function(msg) printed[#printed + 1] = msg end
 		ns.RegisterDebug = function() end
+		ns.RegisterEvent = function(event, _, fn) if event == "CHAT_MSG_ADDON" then onAddon = fn end end
+		ns.Share = { MARKER = "MapScout", PREFIX = "MapScout", Marked = function(name) return "[MapScout: " .. name .. "]" end }
 		ns.Words = function() return { "item", "objeto" } end
 		ns.Map = { IsShown = function() return mapShown end, Listen = function(fn) mapListener = fn end }
 		ns.Registry = { List = function() return { { id = "quests", enabled = true } } end }
@@ -186,5 +188,41 @@ describe("UI/ChatLinks.lua", function()
 		mapListener("shown") -- once only
 		RunTimers()
 		assert.is_nil(window)
+	end)
+
+	describe("shared results, [MapScout: name] (#561)", function()
+		it("makes each bracket a link of ours, with the key its sender told", function()
+			onAddon("CHAT_MSG_ADDON", "MapScout", "share\tcreatures:89\tInfernal", "GUILD", "Thrall-Forever")
+			local line = ChatLinks.Linkify("mira [MapScout: Infernal]: Durotar", "Thrall-Forever")
+			assert.are.equal("mira |cff71d5ff|Hmapscout:creatures%3A89:Infernal|h[MapScout: Infernal]|h|r: Durotar", line)
+			assert.are.same({ "creatures:89", "Infernal" }, { ChatLinks.ParseShared("mapscout:creatures%3A89:Infernal") })
+			-- another player's same name: no key told, the name alone
+			local other = ChatLinks.Linkify("[MapScout: Infernal]", "Jaina")
+			assert.are.same({ nil, "Infernal" }, { ChatLinks.ParseShared(other:match("|H(.-)|h")) })
+			assert.are.equal("hola", ChatLinks.Linkify("hola", "Thrall")) -- untouched
+			onAddon("CHAT_MSG_ADDON", "OtherAddon", "share\tx:1\tFoo", "GUILD", "Thrall") -- not ours
+			assert.is_nil((ChatLinks.ParseShared(ChatLinks.Linkify("[MapScout: Foo]", "Thrall"):match("|H(.-)|h"))))
+		end)
+
+		it("a click opens the card of its result, with no Alt; without a key, searches its name", function()
+			keys.alt = false
+			mapShown = true
+			ns.Index.Find = function(key) return key == "creatures:89" and { key = key, entry = { id = 89, name = "Infernal" } } or nil end
+			click("mapscout:creatures%3A89:Infernal", "[MapScout: Infernal]")
+			assert.are.equal(89, window.result.item.entry.id)
+			assert.are.equal("Infernal", box.text)
+			window = nil
+			click("mapscout::Lobo", "[MapScout: Lobo]")
+			assert.is_nil(window)
+			assert.are.equal("Lobo", box.text)
+		end)
+
+		it("Shift-click puts the bracket text in the chat box", function()
+			local inserted
+			StubGlobals({ IsModifiedClick = function(what) return what == "CHATLINK" end,
+				ChatEdit_InsertLink = function(text) inserted = text return true end })
+			assert.is_true(ChatLinks.OnShared("mapscout::Lobo"))
+			assert.are.equal("[MapScout: Lobo]", inserted)
+		end)
 	end)
 end)

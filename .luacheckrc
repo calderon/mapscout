@@ -72,6 +72,8 @@ read_globals = {
 	"QuestLogPushQuest",
 	-- spells and recipes (Providers/Spells.lua)
 	"C_Spell", "GetSpellInfo", "GetSpellSubtext", "GetItemInfo", "IsPlayerSpell", "IsSpellKnown", "ITEM_QUALITY_COLORS",
+	"IsModifiedClick", "ChatEdit_InsertLink", "ChatFrame_AddMessageEventFilter", "C_ChatInfo", "LinkUtil",
+	"LinkProcessorResponse",
 	-- trainer windows (Core/RecorderTraining.lua)
 	"GetTrainerServiceInfo", "GetTrainerServiceSkillReq", "GetTrainerServiceItemLink", "GetTrainerServiceLevelReq",
 	"GetTrainerServiceCost", "GetTrainerServiceTypeFilter", "SetTrainerServiceTypeFilter", "GetTrainerSelectionIndex",

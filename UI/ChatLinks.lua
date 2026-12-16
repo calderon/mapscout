@@ -10,6 +10,11 @@
 --   * a map pin shared from MapScout ("Share with", worldmap:...): the card
 --     of the result at that spot (a quest's window for a quest); with none
 --     known there, only what the game does (the map at the pin)
+--   * "[MapScout: name]" another player with MapScout shared (UI/Share.lua,
+--     #561): a link of ours (mapscout:key:name), made by a chat filter; a
+--     plain click opens that result's card (the key comes in an addon
+--     message on the same channel; without one, the name is searched for).
+--     Shift-click puts the bracket text in the chat box.
 -- Only with Alt down: a plain click, Shift-click (paste) and Ctrl-click
 -- (dressing room) stay as the game does them. We listen to the game's
 -- SetItemRef (its EventRegistry callback and a hook after it, whichever the
@@ -247,6 +252,147 @@ function ChatLinks.ShowPlace(mapID, x, y)
 	end)
 end
 
+-- Shared results ([MapScout: name], #561) --------------------------------------
+
+ChatLinks.COLOR = "ff71d5ff" -- the links' blue
+ChatLinks.MAX_TOLD = 50 -- keys remembered from addon messages (the newest)
+ChatLinks.CHAT_EVENTS = {
+	"CHAT_MSG_SAY", "CHAT_MSG_YELL", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID",
+	"CHAT_MSG_RAID_LEADER", "CHAT_MSG_RAID_WARNING", "CHAT_MSG_INSTANCE_CHAT", "CHAT_MSG_INSTANCE_CHAT_LEADER",
+	"CHAT_MSG_GUILD", "CHAT_MSG_OFFICER", "CHAT_MSG_WHISPER", "CHAT_MSG_WHISPER_INFORM", "CHAT_MSG_CHANNEL",
+}
+
+-- Which result each player's "[MapScout: name]" is: [player .. "\n" .. name] = key
+local told, toldOrder = {}, {}
+
+local function playerOf(name)
+	return (tostring(name or ""):gsub("%-.*$", "")) -- "Thrall-Forever": "Thrall"
+end
+
+-- A player shared a result: its key, for the line with its name
+function ChatLinks.Tell(player, name, key)
+	if type(key) ~= "string" or key == "" or not name then
+		return
+	end
+	local id = playerOf(player) .. "\n" .. name
+	if not told[id] then
+		toldOrder[#toldOrder + 1] = id
+		if #toldOrder > ChatLinks.MAX_TOLD then
+			told[table.remove(toldOrder, 1)] = nil
+		end
+	end
+	told[id] = key
+end
+
+-- A text in a link's data: no ":" nor "|" ("%3A")
+local function encode(text)
+	return (tostring(text or ""):gsub("[^%w _.%-]", function(c)
+		return ("%%%02X"):format(c:byte())
+	end))
+end
+
+local function decode(text)
+	return (tostring(text or ""):gsub("%%(%x%x)", function(hex)
+		return string.char(tonumber(hex, 16))
+	end))
+end
+
+-- A chat line with each "[MapScout: name]" made a link of ours (the key a
+-- player told for it, if any)
+function ChatLinks.Linkify(text, player)
+	if type(text) ~= "string" or not text:find("[" .. ns.Share.MARKER .. ": ", 1, true) then
+		return text
+	end
+	return (text:gsub("%[" .. ns.Share.MARKER .. ": ([^%]|]+)%]", function(name)
+		local key = told[playerOf(player) .. "\n" .. name] or ""
+		return ("|c%s|Hmapscout:%s:%s|h[%s: %s]|h|r"):format(ChatLinks.COLOR, encode(key), encode(name),
+			ns.Share.MARKER, name)
+	end))
+end
+
+-- A link of ours: the result's key (nil when none was told) and its name
+function ChatLinks.ParseShared(link)
+	local key, name = tostring(link or ""):match("^mapscout:([^:]*):(.*)$")
+	if not key then
+		return nil
+	end
+	key = decode(key)
+	return key ~= "" and key or nil, decode(name)
+end
+
+-- A shared result clicked: its card (a quest's window), its name in the box;
+-- with no key, or one not found here, the search for its name
+function ChatLinks.ShowShared(key, name)
+	ChatLinks.WithMap(function()
+		local item = key and ns.Index.Find(key)
+		if not item then
+			searchFor(name or "")
+			return
+		end
+		local result = { item = item }
+		searchFor(item.entry.name or name or "")
+		if type(item.entry.questID) == "number" then
+			ns.QuestDetails.Show(result)
+		elseif ns.ResultDetails and ns.ResultDetails.Open then
+			ns.ResultDetails.Open(result)
+		end
+	end)
+end
+
+-- A click on a link of ours; true when it was one. Shift-click (or the
+-- player's "put in chat" key) puts its text in the chat box.
+function ChatLinks.OnShared(link)
+	local key, name = ChatLinks.ParseShared(link)
+	if not name then
+		return false
+	end
+	if IsModifiedClick and IsModifiedClick("CHATLINK") then
+		if ChatEdit_InsertLink then
+			ChatEdit_InsertLink(ns.Share.Marked(name))
+		end
+		return true
+	end
+	ChatLinks.ShowShared(key, name)
+	return true
+end
+
+local function filter(_, _, text, player, ...)
+	local linked = ChatLinks.Linkify(text, player)
+	if linked == text then
+		return false
+	end
+	return false, linked, player, ...
+end
+
+if ChatFrame_AddMessageEventFilter then
+	for _, event in ipairs(ChatLinks.CHAT_EVENTS) do
+		ChatFrame_AddMessageEventFilter(event, filter)
+	end
+end
+if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then
+	C_ChatInfo.RegisterAddonMessagePrefix(ns.Share.PREFIX)
+end
+ns.RegisterEvent("CHAT_MSG_ADDON", "ChatLinks", function(_, prefix, message, _, sender)
+	if prefix ~= ns.Share.PREFIX or type(message) ~= "string" then
+		return
+	end
+	local kind, key, name = message:match("^(%a+)\t([^\t]*)\t(.*)$")
+	if kind == "share" then
+		ChatLinks.Tell(sender, name, key)
+	end
+end)
+
+-- Our links' clicks: the game's link handlers where it has them (Forever:
+-- Questie's way), else heard with the others in ChatLinks.OnLink
+ChatLinks.handled = false
+if LinkUtil and LinkUtil.RegisterLinkHandler and LinkProcessorResponse then
+	LinkUtil.RegisterLinkHandler("mapscout", function(link)
+		ChatLinks.OnShared(link)
+		return LinkProcessorResponse.Handled
+	end)
+	ChatLinks.handled = true
+end
+
 -- A link clicked in chat (the game's SetItemRef): ours only with Alt down.
 -- Heard by both ways the client may have (its EventRegistry callback and a
 -- hook after SetItemRef): one click is acted on once.
@@ -260,6 +406,9 @@ function ChatLinks.OnLink(link, text)
 		return false -- the same click, told the other way
 	end
 	last, lastAt = link, now
+	if type(link) == "string" and link:find("^mapscout:") then
+		return not ChatLinks.handled and ChatLinks.OnShared(link) -- a link of ours: any click
+	end
 	if logging then
 		ns.Print(L.DEBUG_LINKS_CLICK:format(tostring(link), tostring(alt), tostring(shift), tostring(ctrl)))
 	end

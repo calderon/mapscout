@@ -85,7 +85,7 @@ describe("UI/Share.lua", function()
 	end)
 
 	it("the text has the map pin link, the name and where it is", function()
-		assert.are.equal("|Hworldmap:1455:3000:6000|h[Pin]|h Banco de Forjaz (Forjaz 30.0, 60.0)", ns.Share.Text(result()))
+		assert.are.equal("|Hworldmap:1455:3000:6000|h[Pin]|h [MapScout: Banco de Forjaz]", ns.Share.Text(result()))
 	end)
 
 	it("puts the player's own pin back, or none if there was none", function()
@@ -100,19 +100,19 @@ describe("UI/Share.lua", function()
 	it("a place on a map without pins uses the map above it for the link", function()
 		local text = ns.Share.Text(result({ mapID = 9001, x = 0.5, y = 0.5, name = "Museo" }))
 		assert.truthy(text:find("^|Hworldmap:1455:"))
-		assert.truthy(text:find("Museo (Forjaz 50.0, 50.0)", 1, true))
+		assert.truthy(text:find("[MapScout: Museo]", 1, true))
 	end)
 
 	it("without a link from the game, the text goes without it", function()
 		local map = _G.C_Map
 		map.GetUserWaypointHyperlink = nil
-		assert.are.equal("Banco de Forjaz (Forjaz 30.0, 60.0)", ns.Share.Text(result()))
+		assert.are.equal("[MapScout: Banco de Forjaz] (Forjaz 30.0, 60.0)", ns.Share.Text(result()))
 	end)
 
 	it("a result at many spots shares the one nearest to the player", function()
 		ns.PlayerMapPosition = function() return 1455, 0.9, 0.9 end
 		local r = result({ spots = { { mapID = 1455, points = { 0.1, 0.1, 0.8, 0.8 } } } })
-		assert.truthy(ns.Share.Text(r):find("(Forjaz 80.0, 80.0)", 1, true))
+		assert.truthy(ns.Share.Text(r):find("|Hworldmap:1455:8000:8000|h", 1, true)) -- its pin
 	end)
 
 	it("sends the text to the chosen channel and says so", function()
@@ -123,7 +123,7 @@ describe("UI/Share.lua", function()
 		assert.are.equal(2, #sent)
 		assert.same({ "GUILD", "WHISPER" }, { sent[1].channel, sent[2].channel })
 		assert.are.equal("Thrall-Forever", sent[2].target)
-		assert.are.equal("|Hworldmap:1455:3000:6000|h[Pin]|h Banco de Forjaz (Forjaz 30.0, 60.0)", sent[1].text)
+		assert.are.equal("|Hworldmap:1455:3000:6000|h[Pin]|h [MapScout: Banco de Forjaz]", sent[1].text)
 		assert.truthy(ChatLog[#ChatLog]:find("shared: Banco de Forjaz", 1, true))
 	end)
 
@@ -136,11 +136,40 @@ describe("UI/Share.lua", function()
 				{ zone = "Feralas" } }
 		end }
 		local infernal = result({ name = "Infernal", areas = { { mapID = 1411, points = {} } } })
-		assert.are.equal("Infernal: Durotar, Los Baldíos, Vallefresno and 2 more", ns.Share.Text(infernal))
+		assert.are.equal("[MapScout: Infernal]: Durotar, Los Baldíos, Vallefresno and 2 more", ns.Share.Text(infernal))
 		ns.Menu.For(infernal)[1].children[1].OnClick()
-		assert.are.equal("Infernal: Durotar, Los Baldíos, Vallefresno and 2 more", sent[1].text)
+		assert.are.equal("[MapScout: Infernal]: Durotar, Los Baldíos, Vallefresno and 2 more", sent[1].text)
 		assert.is_nil(pin) -- no map pin set for it
 		assert.are.equal(0, got)
+	end)
+
+	it("sends the game's own link of an item or a quest, for everyone (#561)", function()
+		StubGlobals({ C_Item = { GetItemInfo = function(id)
+			return "Paño de lino", id == 2589 and "|cnIQ1:|Hitem:2589::::::::|h[Paño de lino]|h|r" or nil
+		end, RequestLoadItemDataByID = function() end } })
+		local cloth = { item = { entry = { id = 2589, name = "Paño de lino" }, provider = "items", key = "items:2589" } }
+		assert.are.equal("|cnIQ1:|Hitem:2589::::::::|h[Paño de lino]|h|r", ns.Share.Text(cloth))
+		local later = { item = { entry = { id = 7, name = "Gema" }, provider = "items", key = "items:7" } }
+		assert.are.equal("[MapScout: Gema]", ns.Share.Text(later)) -- its link not loaded yet
+		local quest = result({ questID = 1046, name = "Asalto a la isla de Fenris" })
+		assert.are.equal("|cffffff00|Hquest:1046:0|h[Asalto a la isla de Fenris]|h|r", ns.Share.Text(quest))
+		assert.is_true(ns.Share.CanShare(cloth))
+	end)
+
+	it("tells MapScout users on the channel which result a [MapScout: name] is, before the line", function()
+		group.guild = true
+		local order, told = {}, {}
+		StubGlobals({ C_ChatInfo = { SendAddonMessage = function(prefix, text, channel)
+			order[#order + 1] = "addon"
+			told = { prefix, text, channel }
+		end }, UnitName = function() return "Thrall" end })
+		local send = SendChatMessage
+		StubGlobals({ SendChatMessage = function(...) order[#order + 1] = "chat" send(...) end })
+		ns.ChatLinks = { Tell = function(player, name, key) told.own = player .. "/" .. name .. "/" .. key end }
+		ns.Share.Send(result(), "GUILD")
+		assert.are.same({ "addon", "chat" }, order)
+		assert.are.same({ "MapScout", "share\tp:1\tBanco de Forjaz", "GUILD" }, { told[1], told[2], told[3] })
+		assert.are.equal("Thrall/Banco de Forjaz/p:1", told.own) -- our own line is a link too
 	end)
 
 	it("tells other addons what was shared, where and to whom", function()
