@@ -61,6 +61,12 @@ local function submenu(action, result)
 	return #list > 0 and list or nil
 end
 
+-- A submenu's entries now (what is usable may have changed since the menu
+-- or card was made: a player targeted for a whisper), or nil
+function Menu.Children(action, result)
+	return action and action.Submenu and submenu(action, result) or nil
+end
+
 -- Is the action's provider (if it names one) on?
 local function providerOn(action)
 	if action.provider == nil then

@@ -118,7 +118,8 @@ local function button(card, i)
 				return
 			end
 			if item.children then
-				openChildren(self, item.children)
+				-- worked out again: the card may have been open a while
+				openChildren(self, ns.Menu.Children(item.action, result) or item.children)
 				return
 			end
 			ns.Menu.Run(item, result)

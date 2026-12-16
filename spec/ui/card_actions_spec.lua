@@ -53,6 +53,29 @@ describe("UI/CardActions.lua", function()
 		assert.are.same({ "route", "share", "favorite" }, ran)
 	end)
 
+	it("works a submenu out again when its button is clicked: a player targeted since the card opened", function()
+		ns.SearchBar = { Search = function() end }
+		local channels = { "Guild" }
+		ns.Menu.Add({ id = "addon:x-send", order = 40, text = "Send", Submenu = function()
+			local list = {}
+			for i, text in ipairs(channels) do
+				list[i] = { text = text, OnClick = function() end }
+			end
+			return list
+		end })
+		local shown = {}
+		StubGlobals({ MenuUtil = { CreateContextMenu = function(_, build)
+			build(nil, { CreateButton = function(_, text) shown[#shown + 1] = text end })
+		end } })
+		local card = CreateFrame("Frame")
+		card:SetWidth(300)
+		ns.CardActions.Layout(card, result())
+		channels[2] = "Whisper to Thrall" -- targeted after
+		local buttons = ns.CardActions.Buttons(card)
+		buttons[2]:Run("OnClick")
+		assert.are.same({ "Guild", "Whisper to Thrall" }, shown)
+	end)
+
 	it("puts the game's row at the very bottom, in its order, greyed when it can't be used", function()
 		ns.SearchBar = { Search = function() end }
 		ns.Menu.Add({ id = "questtrack", order = 16, cardRow = 3, text = "Track", cardText = function() return "Seguir" end,
