@@ -901,10 +901,16 @@ local function build()
 end
 
 -- A source row of an item that is a creature (Cabeza de Ivar: Ivar el
--- Hediondo) opens the creature's own card: its model, kills and zones
+-- Hediondo) opens the creature's own card: its model, kills and zones.
+-- One of a creature's points in the list ("42.6, 30.4") opens the
+-- creature's card too: the point has no ID, no model nor drops (#561)
 function ResultDetails.Resolve(result)
 	local entry = result and result.item and result.item.entry
-	if not (entry and result.parent and entry.kind == "npc") then
+	local parent = result and result.parent
+	if entry and parent and parent.item and parent.item.provider == "creatures" and entry.kind == nil then
+		return parent
+	end
+	if not (entry and parent and entry.kind == "npc") then
 		return result
 	end
 	local npc = tonumber(tostring(entry.id or ""):match("(%d+)$"))

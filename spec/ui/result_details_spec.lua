@@ -177,6 +177,15 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.equal(ns.ResultDetails.MODEL_DISTANCE, ns.ResultDetails.CameraScale({})) -- can't tell
 	end)
 
+	it("opens a creature's card from one of its points in the list (#561)", function()
+		local boar = result()
+		local point = { item = { provider = "creatures", key = boar.item.key,
+			entry = { name = "Trampero Defias", mapID = 1429, x = 0.4, y = 0.3, subtitle = "40.0, 30.0" } }, parent = boar }
+		assert.are.equal(boar, ns.ResultDetails.Resolve(point))
+		local bank = { item = { provider = "services", entry = { name = "Banco" } }, parent = result(nil, "services") }
+		assert.are.equal(bank, ns.ResultDetails.Resolve(bank)) -- another kind's point: its own
+	end)
+
 	it("says where its data comes from", function()
 		assert.are.equal("Source: QuestieDB", ns.ResultDetails.Build(result({ origin = "questiedb" })).origin)
 	end)
