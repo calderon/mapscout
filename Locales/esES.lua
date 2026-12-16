@@ -77,7 +77,6 @@ L.RESULTS_AREAS = "%d zonas"
 L.RESULTS_UNFOLD = "Clic: ver todos los puntos"
 L.RESULTS_FOLD = "Clic: ocultar los puntos"
 L.PREVIEW_SPOTS = "Puede aparecer en cualquiera de estos puntos, y cambia de uno a otro: puede que ahora no esté."
-L.PREVIEW_AREAS = "Se encuentra por estas zonas."
 
 -- Vista previa
 L.PREVIEW_DISTANCE = "a %s"

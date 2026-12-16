@@ -77,7 +77,6 @@ local EN = {
 	RESULTS_AREAS = "%d areas",
 	RESULTS_UNFOLD = "Click: list every point",
 	RESULTS_FOLD = "Click: hide the points",
-	PREVIEW_AREAS = "Found around these areas.",
 	PREVIEW_DISTANCE = "%s away",
 	PREVIEW_ORIGIN = "Source: %s",
 	ORIGIN_MAPSCOUT = "MapScout",

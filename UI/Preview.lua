@@ -931,11 +931,10 @@ function Preview.FillTooltip(tooltip, result, subtitle, distance)
 		end
 		tooltip:AddLine(where, 1, 0.82, 0)
 	end
+	-- one found around areas gets no note: its zones say it (#587)
 	if entry.spots then
 		tooltip:AddLine(L.PREVIEW_SPOTS, 0.7, 0.7, 0.7, true) -- any of them, not that it is there now
-	elseif entry.areas then
-		tooltip:AddLine(L.PREVIEW_AREAS, 0.7, 0.7, 0.7, true) -- found around there, not at a point
-	elseif entry.x and entry.y and not entry.points then -- a route's stops: its subtitle says it
+	elseif not entry.areas and entry.x and entry.y and not entry.points then -- a route's stops: its subtitle says it
 		tooltip:AddLine(L.PREVIEW_COORDS:format(entry.x * 100, entry.y * 100), 0.7, 0.7, 0.7)
 	end
 	if distance then
