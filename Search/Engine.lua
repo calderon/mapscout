@@ -226,6 +226,58 @@ local function score(item, query, fuzzy)
 	return total + ns.Index.Weight(item) * WEIGHT_POINTS
 end
 
+-- An NPC found both as a creature and as a service or trainer is listed
+-- once, as the latter (#99: "Coira Riflelargo" as a vendor and as a
+-- creature). The same: the very same name (normalized) and within NPC_YARDS
+-- of the creature's places. A search of creatures alone keeps it.
+Engine.NPC_YARDS = 30
+local NPC_PROVIDERS = { services = true, trainers = true }
+
+function Engine.DropTwiceListedNPCs(results)
+	local npcs -- normalized name -> { entry, ... } of the services and trainers found
+	for _, result in ipairs(results) do
+		local item = result.item
+		if item and NPC_PROVIDERS[item.provider] and item.name and item.entry.mapID then
+			npcs = npcs or {}
+			local list = npcs[item.name] or {}
+			npcs[item.name] = list
+			list[#list + 1] = item.entry
+		end
+	end
+	if not npcs then
+		return
+	end
+	local kept = 0
+	for i = 1, #results do
+		local result = results[i]
+		local item = result.item
+		local drop = false
+		if item and item.provider == "creatures" and npcs[item.name] then
+			local places = ns.PlacesOf(item.entry) or ns.PointsAsSpots(item.entry.points)
+			for _, npc in ipairs(npcs[item.name]) do
+				local yards
+				if places then
+					yards = select(4, ns.NearestSpot(places, npc.mapID, npc.x, npc.y))
+				end
+				if not yards and item.entry.mapID then
+					yards = ns.Yards(item.entry.mapID, item.entry.x, item.entry.y, npc.mapID, npc.x, npc.y)
+				end
+				if yards and yards <= Engine.NPC_YARDS then
+					drop = true
+					break
+				end
+			end
+		end
+		if not drop then
+			kept = kept + 1
+			results[kept] = result
+		end
+	end
+	for i = kept + 1, #results do
+		results[i] = nil
+	end
+end
+
 -- Candidates -----------------------------------------------------------------
 
 local candidates -- below
@@ -1058,6 +1110,12 @@ function Engine.Search(query, opts)
 		end
 		results[#results + 1] = result
 	end
+	Engine.DropTwiceListedNPCs(results)
+	local stillInZone = 0
+	for _, result in ipairs(results) do
+		stillInZone = stillInZone + (result.inZone and 1 or 0)
+	end
+	stats.inZone = stillInZone -- some may have gone
 	-- A result whose place is worked out only when found (other known
 	-- quests, #556) gets it now, before the list groups the results by place
 	for _, result in ipairs(results) do

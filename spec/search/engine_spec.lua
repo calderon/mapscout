@@ -45,6 +45,47 @@ describe("Search engine", function()
 		load()
 	end)
 
+	describe("an NPC listed twice (#99)", function()
+		before_each(function()
+			ns.Yards = function(mapA, xa, ya, mapB, xb, yb)
+				return mapA == mapB and math.sqrt((xa - xb) ^ 2 + (ya - yb) ^ 2) * 1000 or nil
+			end
+			ns.PlacesOf = function() return nil end
+			ns.PointsAsSpots = function() return nil end
+			provider("creatures", {
+				entry(1, "Coira Riflelargo", { x = 0.5, y = 0.5 }),
+				entry(2, "Angus Manomartillo", { x = 0.3, y = 0.3 }),
+				entry(3, "Coira Riflelargo", { x = 0.9, y = 0.9 }), -- another one, far away
+			})
+			provider("services", { entry(1, "Coira Riflelargo", { x = 0.501, y = 0.5 }),
+				entry(2, "Angus Manomartillo", { x = 0.3, y = 0.3 }) })
+			provider("trainers", { entry(1, "Angus Manomartillo", { x = 0.301, y = 0.3 }) })
+		end)
+
+		it("lists it once, as the service or trainer, not as a creature there too", function()
+			local _, _, results = search("coira")
+			local found = {}
+			for i, r in ipairs(results) do
+				found[i] = r.item.provider .. ":" .. r.item.entry.id
+			end
+			table.sort(found)
+			assert.are.same({ "creatures:3", "services:1" }, found) -- the far one is someone else
+		end)
+
+		it("keeps a service and a trainer of the same NPC, and the creature when only creatures are searched", function()
+			local _, _, results = search("angus")
+			local found = {}
+			for i, r in ipairs(results) do
+				found[i] = r.item.provider
+			end
+			table.sort(found)
+			assert.are.same({ "services", "trainers" }, found)
+			local query = ns.Query.Parse("coira")
+			query.filters = { { provider = "creatures" } } -- as @creature
+			assert.are.equal(2, #(ns.Engine.Search(query))) -- both creatures: no service among them
+		end)
+	end)
+
 	describe("scoring", function()
 		it("ranks exact name > starts with > word > contains", function()
 			provider("p", {
