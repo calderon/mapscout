@@ -144,7 +144,7 @@ function Creatures.Entry(npc, creature, locale)
 	-- 16 fields at most (#419): a table of 17 keeps room for 32. Its subtitle
 	-- is worked out when shown (describe), and how much it weighs comes from
 	-- the index (Creatures.WEIGHT, or QUEST_WEIGHT when a quest wants it: #416)
-	return {
+	return ns.ShareFields({
 		id = npc,
 		name = name,
 		rank = creature.rank, -- its subtitle says it ("Rare elite")
@@ -161,8 +161,11 @@ function Creatures.Entry(npc, creature, locale)
 		reaction = creature.reaction,
 		origin = creature.origin or "mapscout", -- the pack's, unless Creatures.Joined says (#412)
 		moreTooltip = Creatures.AddTooltip, -- whether it attacks on sight; how many this character has killed (#372)
-	}
+	}, Creatures.SHARED)
 end
+
+-- What creatures hold alike, kept once for all (ns.ShareFields, #574)
+Creatures.SHARED = { "rank", "describe", "category", "icon", "levelColors", "reaction", "origin", "moreTooltip" }
 
 -- Its tooltip's own lines: whether it attacks on sight (#302) and how many
 -- of it this character has killed (Core/Kills.lua)

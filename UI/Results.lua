@@ -350,10 +350,7 @@ function Results.ItemByZone(entry, openMapID, words)
 	local zones, order, loose = Results.SourcesByZone(entry, words)
 	local parts = {}
 	local function part(sources, zoneID)
-		local copy = {}
-		for key, value in pairs(entry) do
-			copy[key] = value
-		end
+		local copy = ns.CopyEntry(entry)
 		copy.loadSources, copy.ownSources, copy.load, copy.zones = nil, nil, nil, nil
 		copy.sources, copy.zonePart, copy.zoneID = sources, true, zoneID
 		copy.mapID, copy.x, copy.y = nil, nil, nil
@@ -480,10 +477,7 @@ function Results.SplitByMap(entry, mapID)
 		table.insert(inside and sourcesHere or sourcesOthers, source)
 	end
 	local function part(lists, sources)
-		local copy = {}
-		for key, value in pairs(entry) do
-			copy[key] = value
-		end
+		local copy = ns.CopyEntry(entry)
 		copy[field] = lists
 		if entry.sources then
 			copy.sources, copy.nodesJoined = sources, true
