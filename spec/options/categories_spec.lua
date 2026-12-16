@@ -76,10 +76,10 @@ describe("Options/Categories.lua", function()
 	end)
 
 	it("says why a provider was turned off for errors, in its row's tooltip (#51)", function()
-		MapScoutAPI:RegisterProvider("bad", { name = "Malo", description = "De otro addon", Collect = function() error("boom") end })
+		MapScoutAPI:RegisterProvider("bad", { name = "Malo", description = "De otro addon", OnDisable = function() error("boom") end })
 		local record = ns.Registry.Get("bad")
 		for _ = 1, 3 do
-			ns.Registry.Call(record, "Collect")
+			ns.Registry.Call(record, "OnDisable")
 		end
 		ns.Options.frame:Hide()
 		ns.Options.frame:Show()
