@@ -903,3 +903,78 @@ ns.RegisterDebug("perf", function(args)
 		ns.Print("perf: /ms debug perf on <nombre> | off | login | memory | check <proveedor> | creatures | areas | clear")
 	end
 end, "medir memoria y CPU (on <nombre> | off | login | memory | clear)")
+
+-- Results of different providers at the same place (#99): how many and
+-- which, to decide what merging them needs. Points only (an entry's own
+-- mapID, x, y); "the same": the same map, within DUP_YARDS, and one
+-- normalized name inside the other. /ms debug duplicates [yards]
+-- Kept in MapScoutDB.perf.duplicates.
+Perf.DUP_YARDS = 30
+ns.RegisterDebug("duplicates", function(args)
+	local yards = tonumber(args) or Perf.DUP_YARDS
+	local cells = {} -- "mapID:cx:cy" -> { { provider, entry, name }, ... }
+	local CELL = 0.02 -- about a few dozen yards on a zone map
+	local function cellKey(mapID, cx, cy)
+		return mapID .. ":" .. cx .. ":" .. cy
+	end
+	local count = 0
+	for _, record in ipairs(ns.Registry.List()) do
+		if record.enabled then
+			for _, item in ipairs(ns.Index.Items(record.id)) do
+				local e = item.entry
+				if e and e.mapID and e.x and e.y and not e.isMap then
+					local key = cellKey(e.mapID, math.floor(e.x / CELL), math.floor(e.y / CELL))
+					local list = cells[key] or {}
+					cells[key] = list
+					list[#list + 1] = { provider = record.id, entry = e, name = item.name or "" }
+					count = count + 1
+				end
+			end
+		end
+	end
+	local pairs_, examples, seen = {}, {}, {}
+	for key, list in pairs(cells) do
+		local mapID, cx, cy = key:match("^(%d+):(-?%d+):(-?%d+)$")
+		cx, cy = tonumber(cx), tonumber(cy)
+		local near = {}
+		for dx = -1, 1 do
+			for dy = -1, 1 do
+				for _, other in ipairs(cells[cellKey(mapID, cx + dx, cy + dy)] or {}) do
+					near[#near + 1] = other
+				end
+			end
+		end
+		for _, a in ipairs(list) do
+			for _, b in ipairs(near) do
+				if a.provider < b.provider and a.name ~= "" and b.name ~= ""
+					and (a.name:find(b.name, 1, true) or b.name:find(a.name, 1, true)) then
+					local d = ns.Yards(a.entry.mapID, a.entry.x, a.entry.y, b.entry.mapID, b.entry.x, b.entry.y)
+					local id = tostring(a.entry) .. tostring(b.entry)
+					if d and d <= yards and not seen[id] then
+						seen[id] = true
+						local pair = a.provider .. " + " .. b.provider
+						pairs_[pair] = (pairs_[pair] or 0) + 1
+						if #examples < 40 then
+							examples[#examples + 1] = ("%s: %s | %s: %s (%d yd, map %s)"):format(a.provider, a.entry.name,
+								b.provider, b.entry.name, d, tostring(a.entry.mapID))
+						end
+					end
+				end
+			end
+		end
+	end
+	local list = {}
+	for pair, n in pairs(pairs_) do
+		list[#list + 1] = { pair = pair, n = n }
+	end
+	table.sort(list, function(a, b) return a.n > b.n end)
+	ns.Print(("duplicates: %d results with a point; same name within %d yd:"):format(count, yards))
+	for i, each in ipairs(list) do
+		if i <= 10 then
+			ns.Print(("  %s: %d"):format(each.pair, each.n))
+		end
+	end
+	MapScoutDB.perf = MapScoutDB.perf or {}
+	MapScoutDB.perf.duplicates = { yards = yards, pairs = list, examples = examples, date = date("%Y-%m-%d %H:%M") }
+	ns.Print("duplicates: kept in MapScoutDB.perf.duplicates (/reload to write it)")
+end, "results of different providers at the same place (#99)")
