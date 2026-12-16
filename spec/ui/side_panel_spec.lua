@@ -162,13 +162,15 @@ describe("UI/SidePanel.lua", function()
 			assert.is_true(SidePanel.Frame():IsShown())
 		end)
 
-		it("puts the quest panel back with Esc in an empty box", function()
+		it("Esc in an empty box only leaves the box: the tab stays chosen (#572)", function()
 			questPanel(true)
 			openMap()
 			SidePanel.Select(true)
+			assert.is_true(ns.SearchBar.box:HasFocus())
 			ns.SearchBar.box:Run("OnEscapePressed")
-			assert.is_false(SidePanel.IsSelected())
-			assert.is_false(SidePanel.Frame():IsShown())
+			assert.is_false(ns.SearchBar.box:HasFocus() == true) -- the next Esc is the game's: it closes the map
+			assert.is_true(SidePanel.IsSelected())
+			assert.is_true(SidePanel.Frame():IsShown())
 		end)
 
 		it("opens a result's details over the quest panel, choosing the tab", function()

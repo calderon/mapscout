@@ -402,10 +402,9 @@ function SearchBar.Create()
 			ns.Preview.Unpin() -- the clicked result goes with the search
 			SearchBar.Search()
 		else
+			-- empty: only out of the box, as the game's boxes; the next Esc is
+			-- the game's (it closes the map). The side tab stays chosen (#572)
 			self:ClearFocus()
-			if ns.SidePanel then
-				ns.SidePanel.Escape() -- with the side tab, the quest panel comes back
-			end
 		end
 	end)
 	box:SetScript("OnEnterPressed", function(self)

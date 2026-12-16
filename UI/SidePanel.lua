@@ -461,15 +461,6 @@ function SidePanel.ResultsChanged()
 	end
 end
 
--- Esc in an empty box: with the tab, the quest panel comes back
-function SidePanel.Escape()
-	if mode == "tab" and selected then
-		SidePanel.Select(false)
-		return true
-	end
-	return false
-end
-
 -- A click while the tab is chosen: on another side tab, ours steps back
 local function clicked()
 	if not (selected and mode == "tab") then
