@@ -320,7 +320,21 @@ local zoneNames -- below
 -- An item's subtitle when shown (ns.Subtitle, #419): the zones of its sources
 -- (none for a part of it by zone, which has no zones of its own: #384)
 function Items.Describe(entry)
-	return entry.zones and Items.ZonesText(zoneNames(entry.zones)) or nil, nil
+	if entry.zones and #entry.zones > 0 then
+		return Items.ZonesText(zoneNames(entry.zones)), nil
+	end
+	-- no place on any map: why, when its sources tell (#579): only from
+	-- containers opened from the bags, none of them placed where it drops
+	local sources = type(entry.sources) == "table" and entry.sources or nil
+	if not (sources and #sources > 0) then
+		return nil, nil
+	end
+	for _, source in ipairs(sources) do
+		if source.kind ~= "item" or source.mapID then
+			return nil, nil
+		end
+	end
+	return L.ITEMS_ONLY_FROM_BAGS, nil
 end
 
 function zoneNames(mapIDs)

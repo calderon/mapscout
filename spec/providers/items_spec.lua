@@ -204,6 +204,8 @@ describe("Providers/Items.lua", function()
 		local c = ns.Items.Entry(data, 3, data.items[3], "esES")
 		assert.is_nil(c.mapID)
 		assert.are.equal(ns.L.ITEMS_FROM_BAGS, c.sources[1].subtitle)
+		assert.are.equal(ns.L.ITEMS_ONLY_FROM_BAGS, (ns.Items.Describe(c))) -- why it has no place (#579)
+		assert.are.equal("Dun Morogh", (ns.Items.Describe(a))) -- placed: its zones say where
 	end)
 
 	describe("vendors", function()
