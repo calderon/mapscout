@@ -10,8 +10,17 @@
 -- the same). Where the game can't give one, the text goes without it. A
 -- result at many places (spots, areas) shares the one nearest to the player;
 -- a source or point row, its own place. One found around areas (a creature
--- that roams) has no point worth a pin: its name and zones go instead
--- ("Infernal: Durotar, The Barrens and 14 more").
+-- that roams) has no point worth a pin: its name and zones go instead.
+-- What is sent (#561): the game's own link where there is one, which
+-- everyone can use: an item's ("[Linen Cloth]", its tooltip) or a quest's
+-- (level 0: the only one Forever keeps in every channel, as Questie found).
+-- Anything else goes as "[MapScout: name]", with the pin for a place
+-- ("[Map pin] [MapScout: Ironforge Bank]"; where it is in words only without
+-- a pin) or the
+-- zones for a roaming creature ("[MapScout: Infernal]: Durotar, The Barrens
+-- and 14 more"); an addon message on the same channel tells which result it
+-- is, and the receiver's MapScout makes it a link to its card
+-- (UI/ChatLinks.lua). Without MapScout, it is text.
 -- Other addons are told (RESULT_SHARED, API/Callbacks.lua) with the result,
 -- the place sent, the channel and the target: so they can send their own
 -- data along (Bridge: the place as a stop for whoever has Bridge).
@@ -36,8 +45,39 @@ end
 
 Share.MAX_ZONES = 3 -- zones named in an areas' message, then "and N more"
 
--- The message for a result found around areas: its name and zones, or nil
--- when it isn't one
+Share.MARKER = "MapScout" -- "[MapScout: name]", as ChatLinks reads it
+Share.PREFIX = "MapScout" -- the addon messages' prefix
+
+-- A name as it goes between brackets: no "]" nor "|" (they would end the
+-- brackets or start an escape)
+function Share.Marked(name)
+	return "[" .. Share.MARKER .. ": " .. (tostring(name or "?"):gsub("[%]|]", "")) .. "]"
+end
+
+-- The game's link of an item, or nil while the client hasn't it (asked for:
+-- the next share has it)
+function Share.ItemLink(itemID)
+	local get = (C_Item and C_Item.GetItemInfo) or rawget(_G, "GetItemInfo")
+	if get then
+		local ok, _, link = pcall(get, itemID)
+		if ok and type(link) == "string" and link:find("|Hitem:", 1, true) then
+			return link
+		end
+	end
+	if C_Item and C_Item.RequestLoadItemDataByID then
+		pcall(C_Item.RequestLoadItemDataByID, itemID)
+	end
+	return nil
+end
+
+-- A quest's link: level 0, the one Forever keeps in every channel and colors
+-- itself (Questie checked it in game; the client needs a color to send it)
+function Share.QuestLink(questID, title)
+	return ("|cffffff00|Hquest:%d:0|h[%s]|h|r"):format(questID, (tostring(title or "?"):gsub("[%]|]", "")))
+end
+
+-- A roaming creature's zones, "Durotar, The Barrens and 14 more", or nil
+-- when it isn't one (found around areas)
 function Share.AreasText(result)
 	local entry = result and result.item and result.item.entry
 	if not (entry and entry.areas and not entry.spots and ns.ResultDetails) then
@@ -58,7 +98,7 @@ function Share.AreasText(result)
 	if #names > Share.MAX_ZONES then
 		zones = L.SHARE_MORE_ZONES:format(zones, #names - Share.MAX_ZONES)
 	end
-	return (entry.name or "?") .. ": " .. zones
+	return zones
 end
 
 -- The game's map pin link for a point, or nil. The player's own pin, if any,
@@ -86,39 +126,92 @@ function Share.Link(mapID, x, y)
 	return link
 end
 
--- The message for a place: link (when there is one), name and where it is
+-- The message for a place: the game's pin link and its name marked (the pin
+-- says where, to everyone); without a pin, where it is in words
 function Share.TextFor(place)
+	local link = Share.Link(place.mapID, place.x, place.y)
+	if link then
+		return link .. " " .. Share.Marked(place.name)
+	end
 	local map = ns.MapPlace(place.mapID)
 	local where = L.SHARE_WHERE:format(map and (map.zoneName or map.name) or "?", place.x * 100, place.y * 100)
-	local text = (place.name or "?") .. " " .. where
-	local link = Share.Link(place.mapID, place.x, place.y)
-	return link and (link .. " " .. text) or text
+	return Share.Marked(place.name) .. " " .. where
 end
 
--- The message for a result, or nil when it has no place
-function Share.Text(result)
+-- What to send for a result: the text, the name it shows, the result's key
+-- when the text has "[MapScout: name]" (else nil), and the place when it has
+-- a pin; nil when there is nothing to send
+function Share.Message(result)
+	local item = result and result.item
+	local entry = item and item.entry
+	if not entry then
+		return nil
+	end
+	if type(entry.questID) == "number" and entry.name then
+		return Share.QuestLink(entry.questID, entry.name), entry.name
+	end
+	if item.provider == "items" and type(entry.id) == "number" then
+		local link = Share.ItemLink(entry.id)
+		if link then
+			return link, entry.name
+		end
+	end
 	local areas = Share.AreasText(result)
 	if areas then
-		return areas
+		return Share.Marked(entry.name) .. ": " .. areas, entry.name, item.key
 	end
 	local place = Share.PlaceOf(result)
-	return place and Share.TextFor(place) or nil
+	if place then
+		return Share.TextFor(place), place.name, item.key, place
+	end
+	if item.provider == "items" and entry.name then -- an item whose link isn't loaded yet
+		return Share.Marked(entry.name), entry.name, item.key
+	end
+	return nil
 end
 
--- Sends a result's place to a channel (target: who, for a whisper)
-function Share.Send(result, channel, target)
-	local areas = Share.AreasText(result)
-	local place = Share.PlaceOf(result)
-	if not ((areas or place) and SendChatMessage) then
+-- The message for a result, or nil when there is none
+function Share.Text(result)
+	return (Share.Message(result))
+end
+
+-- Whether a result can be shared
+function Share.CanShare(result)
+	local item = result and result.item
+	local entry = item and item.entry
+	if not entry then
 		return false
 	end
-	local text = areas or Share.TextFor(place)
+	return type(entry.questID) == "number" or (item.provider == "items" and type(entry.id) == "number")
+		or Share.AreasText(result) ~= nil or Share.PlaceOf(result) ~= nil
+end
+
+-- Which result a "[MapScout: name]" is, to whoever has MapScout on that
+-- channel: "share", key and name, tab-separated
+local function tell(key, name, channel, target)
+	local chat = C_ChatInfo
+	if not (key and chat and chat.SendAddonMessage) then
+		return
+	end
+	pcall(chat.SendAddonMessage, Share.PREFIX, ("share\t%s\t%s"):format(key, name or ""), channel, target)
+	if ns.ChatLinks and ns.ChatLinks.Tell and UnitName then
+		ns.ChatLinks.Tell(UnitName("player"), name, key) -- our own line too
+	end
+end
+
+-- Sends a result to a channel (target: who, for a whisper)
+function Share.Send(result, channel, target)
+	local text, name, key, place = Share.Message(result)
+	if not (text and SendChatMessage) then
+		return false
+	end
+	tell(key, name, channel, target) -- before the line: it comes first
 	if not pcall(SendChatMessage, text, channel, nil, target) and channel == "INSTANCE_CHAT" then
 		channel = "BATTLEGROUND" -- older clients
 		pcall(SendChatMessage, text, channel)
 	end
-	ns.Print(L.SHARE_SENT:format(areas and (result.item.entry.name or "?") or place.name or "?"))
-	if areas then
+	ns.Print(L.SHARE_SENT:format(name or "?"))
+	if not place then
 		return true -- no place sent: other addons (Bridge's stops) aren't told
 	end
 	if ns.Callbacks and ns.Callbacks.Has("RESULT_SHARED") then
@@ -159,8 +252,6 @@ ns.Menu.Add({
 	id = "share",
 	order = 30,
 	text = L.MENU_SHARE,
-	IsAvailable = function(result)
-		return Share.PlaceOf(result) ~= nil
-	end,
+	IsAvailable = Share.CanShare,
 	Submenu = Share.Channels, -- empty (no channel now): the action is hidden
 })
