@@ -471,6 +471,36 @@ function SearchBar.Create()
 	layout()
 end
 
+-- The "Search the map" key binding (#586, Bindings.xml): the world map on
+-- MapScout's tab with the cursor in the box; with the map open, only the
+-- cursor. M keeps opening and closing the map without it (#484). In combat
+-- the map isn't opened for the player: a chat line says so.
+BINDING_HEADER_MAPSCOUT = "MapScout"
+BINDING_NAME_MAPSCOUT_SEARCH = L.BINDING_SEARCH
+
+function SearchBar.Key()
+	if not ns.Map.IsShown() then
+		if InCombatLockdown() or not (ns.Utilities and ns.Utilities.OpenMap()) then
+			ns.Print(L.BINDING_SEARCH_COMBAT)
+			return false
+		end
+	end
+	-- once the map and its side panel are laid out (they choose their tab then)
+	C_Timer.After(0, function()
+		if ns.SidePanel and ns.SidePanel.Mode() == "tab" and not ns.SidePanel.IsSelected() then
+			ns.SidePanel.Select(true)
+		end
+		if SearchBar.box then
+			SearchBar.box:SetFocus()
+		end
+	end)
+	return true
+end
+
+function MapScout_SearchKey() -- the game calls it by name (Bindings.xml)
+	SearchBar.Key()
+end
+
 -- Something changed in what can be found (a provider turned on or off, new
 -- entries, also when a provider finishes building, a category turned on or
 -- off): the search typed in the bar runs again, after the same short pause,

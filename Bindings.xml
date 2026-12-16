@@ -1,0 +1,10 @@
+<!-- MapScout's key bindings (#586): in the game's Key Bindings, under
+     MapScout, with no key set by default. The game loads this file by
+     itself (it isn't listed in the .toc). Names: BINDING_HEADER_MAPSCOUT
+     and BINDING_NAME_MAPSCOUT_SEARCH (UI/SearchBar.lua); category ADDONS:
+     the AddOns section of the modern client's Key Bindings. -->
+<Bindings>
+	<Binding name="MAPSCOUT_SEARCH" header="MAPSCOUT" category="ADDONS">
+		MapScout_SearchKey()
+	</Binding>
+</Bindings>

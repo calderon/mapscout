@@ -39,6 +39,9 @@ globals = {
 	"SLASH_MAPSCOUT1",
 	"SLASH_MAPSCOUT2",
 	"SlashCmdList",
+	"BINDING_HEADER_MAPSCOUT", -- the key binding (#586, Bindings.xml)
+	"BINDING_NAME_MAPSCOUT_SEARCH",
+	"MapScout_SearchKey",
 }
 
 -- WoW API and Blizzard UI globals MapScout reads
