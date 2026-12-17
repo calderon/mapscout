@@ -481,8 +481,11 @@ end
 
 -- The panel ------------------------------------------------------------------
 
--- Closed: nothing kept, nothing heard, and the results come back
+-- Closed: nothing kept, nothing heard, and the results come back; opened
+-- from the game's quest log (#601: backTo "log"), "Back" and Escape lead
+-- back there instead, MapScout's tab no longer chosen
 local open = false
+local backTo -- "log", or nil: MapScout's results
 local function closed()
 	if not open then
 		return
@@ -493,6 +496,41 @@ local function closed()
 		ns.Packs.Release("quests") -- only kept while a quest's details are shown
 	end
 	ns.SidePanel.DetailsClosed()
+	local to = backTo
+	backTo = nil
+	if to == "log" and ns.Map.IsShown() then
+		ns.SidePanel.Select(false) -- the game's quest log, where it was opened from
+		QuestWindow.LogList()
+	end
+end
+
+-- The game's quest log as a list: the click that opened ours opened the
+-- game's details of that quest too, which would stay in front (#601). Out
+-- of combat only: the game's quest panel is driven from an addon here, and
+-- in combat that could block it (being tried: #601)
+function QuestWindow.LogList()
+	if InCombatLockdown() then
+		return false
+	end
+	C_Timer.After(0, function() -- once the side panel has given the quest log back
+		if InCombatLockdown() then
+			return
+		end
+		local back = rawget(_G, "QuestMapFrame_ReturnFromQuestDetails")
+		if type(back) == "function" then
+			pcall(back)
+		else
+			local map = rawget(_G, "QuestMapFrame")
+			local button = map and map.DetailsFrame and map.DetailsFrame.BackButton
+			if button and button:IsShown() and button.Click then
+				pcall(button.Click, button)
+			end
+		end
+		if ns.QuestOpen and ns.QuestOpen.Reset then
+			ns.QuestOpen.Reset() -- a click on the same quest opens ours again
+		end
+	end)
+	return true
 end
 
 local function build()
@@ -501,7 +539,27 @@ local function build()
 	panel:SetSize(WIDTH, HEIGHT)
 	panel:EnableMouse(true) -- clicks on it don't reach the map
 	panel:Hide()
-	tinsert(UISpecialFrames, "MapScoutQuestWindow") -- Escape closes it
+	tinsert(UISpecialFrames, "MapScoutQuestWindow") -- Escape closes it (in combat, with the map)
+	-- Escape is "Back" (#601): the game would close the map with it. The
+	-- window takes that key and lets every other one through; in combat the
+	-- game doesn't let an addon take keys, so Escape is the game's there
+	if panel.EnableKeyboard and panel.SetPropagateKeyboardInput then
+		panel:EnableKeyboard(true)
+		if not InCombatLockdown() then
+			panel:SetPropagateKeyboardInput(true) -- the rest goes on to the game, from the first key
+		end
+		panel:SetScript("OnKeyDown", function(self, key)
+			if InCombatLockdown() then
+				return
+			end
+			if key == "ESCAPE" then
+				self:SetPropagateKeyboardInput(false)
+				QuestWindow.Back()
+			else
+				self:SetPropagateKeyboardInput(true)
+			end
+		end)
+	end
 
 	local bg = texture(panel, "BACKGROUND", ART.background)
 	bg:SetAllPoints()
@@ -527,7 +585,7 @@ local function build()
 	back:SetSize(90, 22)
 	back:SetPoint("TOPLEFT", 11, -11)
 	back:SetText(L.QUEST_WINDOW_BACK)
-	back:SetScript("OnClick", QuestWindow.Close)
+	back:SetScript("OnClick", QuestWindow.Back)
 
 	-- The page (the text's box, then the rewards), with the game's thin
 	-- scroll bar (as its quest details), else the old one
@@ -644,8 +702,9 @@ function QuestWindow.Target(info, result)
 end
 
 -- info from ns.QuestInfo; result: the result it was opened from (its
--- actions are the card's buttons)
-function QuestWindow.Open(info, result)
+-- actions are the card's buttons); opts.fromLog: opened from the game's
+-- quest log (UI/QuestOpen.lua), where "Back" and Escape lead (#601)
+function QuestWindow.Open(info, result, opts)
 	if ns.ResultDetails and ns.ResultDetails.IsShown() then
 		ns.ResultDetails.Close() -- one card at a time
 	end
@@ -655,6 +714,7 @@ function QuestWindow.Open(info, result)
 	end
 	current = ns.QuestInfo.AddWho(info)
 	currentResult = result
+	backTo = opts and opts.fromLog and "log" or nil
 	open = true
 	panel:ClearAllPoints()
 	panel:SetPoint("TOPLEFT", body, "TOPLEFT")
@@ -665,9 +725,20 @@ function QuestWindow.Open(info, result)
 	panel.Page:SetVerticalScroll(0)
 end
 
+-- Closed by MapScout itself (another card, typing, the map closing): its
+-- results stay, wherever it was opened from
 function QuestWindow.Close()
+	backTo = nil
 	if panel then
 		panel:Hide()
+		closed()
+	end
+end
+
+-- "Back": where it was opened from (the quest log, #601), else the results
+function QuestWindow.Back()
+	if panel then
+		panel:Hide() -- OnHide: closed(), which goes back
 		closed()
 	end
 end
