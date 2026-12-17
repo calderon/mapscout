@@ -83,7 +83,8 @@ class TrainersTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             write_csv(folder, "npcs", rows)
             who = trainers.npcs(folder)
-        self.assertEqual(who, [
+        self.assertTrue(all(isinstance(w[7], int) and w[7] > 0 for w in who))  # their NPC IDs (#594)
+        self.assertEqual([w[:7] for w in who], [
             (1426, 6382, 5011, "esES", "Ultham Hierrocuerno", "Instructor de equitación", "Alliance"),
             (1455, 5000, 4200, "esES", "Grumnus Aceroforma", "", "Alliance"),  # by the guard's place: named after them
             (1455, 2700, 1100, "esES", "Nittlebur", "", "Alliance"),  # a class trainer too: its title says what
@@ -94,7 +95,7 @@ class TrainersTest(unittest.TestCase):
             with open(path, encoding="utf-8") as source:
                 text = source.read()
         self.assertIn('npcs = {\n\t\t\t{ 1426, 6382, 5011, "esES", "Ultham Hierrocuerno", '
-                      '"Instructor de equitación", "Alliance" },', text)
+                      '"Instructor de equitación", "Alliance", ', text)  # then its NPC ID (#594)
 
     def test_an_npc_who_walks_a_route(self):
         with tempfile.TemporaryDirectory() as folder:

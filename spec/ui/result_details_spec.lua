@@ -186,6 +186,80 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.equal(bank, ns.ResultDetails.Resolve(bank)) -- another kind's point: its own
 	end)
 
+	describe("a service's or trainer's NPC (#594)", function()
+		local SILVER = "|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t"
+
+		before_each(function()
+			StubGlobals({
+				C_Item = { GetItemNameByID = function(id) return ({ [159] = "Agua refrescante", [20557] = "Calabaza",
+					[4540] = "Pan" })[id] end, GetItemQualityByID = function() return 1 end,
+					GetItemIconByID = function() return 133000 end, GetItemInfoInstant = function(id) return id end,
+					RequestLoadItemDataByID = function() end },
+				C_Spell = { GetSpellName = function(id) return ({ [133] = "Bola de Fuego", [143] = "Bola de Fuego",
+					[116] = "Descarga de Escarcha" })[id] end,
+					GetSpellSubtext = function(id) return ({ [133] = "Rango 1", [143] = "Rango 2" })[id] end,
+					GetSpellTexture = function() return 135812 end },
+			})
+			ns.Items = { VendorText = function(row) return row.price and (row.price .. "c") or nil end,
+				HolidayText = function(_, holiday) return holiday and "Solo en Halloween" or nil end,
+				Money = function(c) return math.floor(c / 100) .. SILVER end }
+			ns.Index = { Items = function() return {} end }
+			ns.Packs = { IsBuilt = function() return true end, Get = function(name)
+				if name == "spells" then
+					return { spells = {
+						[133] = { trainers = { { 198, 1, 0, 100 } } },
+						[143] = { trainers = { { 198, 6, 0, 900 }, { 5, 6, 0, 900 } } },
+						[116] = { trainers = { { 5, 4, 0, 500 } } }, -- another trainer's
+					} }
+				end
+				return { items = {
+					[159] = { names = { esES = "Agua refrescante" }, sources = { { "vendor", 1247, price = 25 } } },
+					[20557] = { names = { esES = "Calabaza" }, sources = { { "vendor", 1247, price = 10, holiday = 324 } } },
+					[4540] = { names = { esES = "Pan" }, sources = { { "vendor", 9, price = 25 } } }, -- another vendor's
+				} }
+			end }
+			ns.Lookups = { Ask = function(name, npc) return name == "npcSells" and npc == 77 and { 4540 } or nil end }
+		end)
+
+		local function texts(lines)
+			local out = {}
+			for i, line in ipairs(lines) do
+				out[i] = line.text
+			end
+			return out
+		end
+
+		it("is the NPC a service or trainer is named after, or a creature's own", function()
+			assert.are.equal(1247, ns.ResultDetails.NpcOf({ item = { provider = "services", entry = { npcID = 1247 } } }))
+			assert.are.equal(116, ns.ResultDetails.NpcOf(result()))
+			assert.is_nil(ns.ResultDetails.NpcOf({ item = { provider = "services", entry = { id = 1 } } }))
+		end)
+
+		it("lists what it sells, ours with price and season, a connector's when we have none", function()
+			assert.are.same({ "|T133000:14:14:0:0|t Agua refrescante|cff5a4a3a · 25c|r",
+				"|T133000:14:14:0:0|t Calabaza|cff5a4a3a · Solo en Halloween · 10c|r" }, texts(ns.ResultDetails.SellLines(1247)))
+			assert.are.same({ "|T133000:14:14:0:0|t Pan" }, texts(ns.ResultDetails.SellLines(77))) -- QuestieDB's: no price
+			assert.are.equal(159, ns.ResultDetails.SellLines(1247)[1].itemID) -- the game's tooltip
+		end)
+
+		it("lists what it teaches by the level it needs, with rank and cost", function()
+			local lines = ns.ResultDetails.TeachLines(198)
+			assert.are.same({ "|T135812:14:14:0:0|t Bola de Fuego|cff5a4a3a · Rango 1 · " .. ns.L.KNOWNQUESTS_LEVEL:format(1) .. " · 1" .. SILVER .. "|r",
+				"|T135812:14:14:0:0|t Bola de Fuego|cff5a4a3a · Rango 2 · " .. ns.L.KNOWNQUESTS_LEVEL:format(6) .. " · 9" .. SILVER .. "|r" }, texts(lines))
+			assert.are.same({ 133, "Bola de Fuego" }, { lines[1].spellID, lines[1].search })
+		end)
+
+		it("gives a service's card its NPC's sections", function()
+			local vendor = { item = { provider = "services", key = "services:1",
+				entry = { id = 1, name = "Tabernero", npcID = 1247, mapID = 1429, x = 0.5, y = 0.5 } } }
+			local headings = {}
+			for i, section in ipairs(ns.ResultDetails.Build(vendor).sections) do
+				headings[i] = section.title
+			end
+			assert.are.same({ ns.L.DETAILS_SELLS }, headings) -- no spells: no "Teaches"
+		end)
+	end)
+
 	it("says where its data comes from", function()
 		assert.are.equal("Source: QuestieDB", ns.ResultDetails.Build(result({ origin = "questiedb" })).origin)
 	end)

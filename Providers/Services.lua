@@ -109,7 +109,8 @@ function Services.Who(data)
 	local list, locale = {}, GetLocale()
 	for _, npc in ipairs(data and data.npcs or {}) do
 		if BY_ID[npc[1]] and sameLanguage(npc[5], locale) then
-			list[#list + 1] = { category = npc[1], mapID = npc[2], x = npc[3] / 10000, y = npc[4] / 10000, name = npc[6] }
+			list[#list + 1] = { category = npc[1], mapID = npc[2], x = npc[3] / 10000, y = npc[4] / 10000, name = npc[6],
+				npcID = npc[7] } -- their card shows their model and what they sell (#594)
 		end
 	end
 	return list

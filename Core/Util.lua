@@ -479,13 +479,14 @@ function ns.ExpandByNPC(entries, lists, near, same)
 	end
 	local out = {}
 	for i, entry in ipairs(entries) do
-		local named, seen = {}, {}
+		local named, seen, ids = {}, {}, {}
 		if entry.byService then
 			for _, npc in ipairs(byMap[entry.mapID] or {}) do
 				local key = npc.name and tostring(entry.mapID) .. "\0" .. tostring(entry.category) .. "\0" .. npc.name
 				if key and not seen[npc.name] and nearest[key] and nearest[key][1] == i and same(entry, npc) then
 					seen[npc.name] = true
 					named[#named + 1] = npc.name
+					ids[npc.name] = npc.npcID -- when known: its card shows the NPC (#594)
 				end
 			end
 		end
@@ -497,6 +498,7 @@ function ns.ExpandByNPC(entries, lists, near, same)
 				local copy = ns.CopyEntry(entry)
 				copy.id = tostring(entry.id) .. ":" .. name
 				copy.name = name
+				copy.npcID = ids[name]
 				local own = ns.Subtitle(entry)
 				if own == name then
 					own = nil -- the guard's place was named after this NPC (a battlemaster): once is enough
