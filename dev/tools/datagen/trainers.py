@@ -136,14 +136,15 @@ def points(folder, roaming=frozenset()):
 
 
 def npcs(folder):
-    """[(uiMap, x, y, locale, name, title, faction)]: the trainers talked to,
-    in the language they were recorded in (#400). Sorted."""
+    """[(uiMap, x, y, locale, name, title, faction, npc)]: the trainers talked
+    to, in the language they were recorded in (#400), with their NPC ID
+    (#594: their card shows their model and what they teach). Sorted."""
     out = set()
     for row in services._read(folder, "npcs"):
         if "trainer" in row["services"].split() and row["name"]:
             out.add((int(row["uiMap"]), to_int(float(row["x"])), to_int(float(row["y"])),
                      row.get("locale") or services.DEFAULT_LOCALE, row["name"], row.get("title") or "",
-                     services._faction(row["faction"])))
+                     services._faction(row["faction"]), int(row["npc"])))
     return sorted(out, key=lambda n: (n[0], n[3], n[4], n[1], n[2]))
 
 
@@ -198,7 +199,7 @@ def write(path, version, date, found, who=()):
             out.append("\t\t\t\t%s," % lua.row(row))
         out.append("\t\t\t},")
     out.append("\t\t},")
-    out.append("\t\t-- { uiMapID, x, y, locale, name, title, faction }, ...: the trainers talked to, by their")
+    out.append("\t\t-- { uiMapID, x, y, locale, name, title, faction, npcID }, ...: the trainers talked to, by their")
     out.append("\t\t-- name and title in that language: MapScout tells what they teach from the title, names")
     out.append("\t\t-- the places near them after them, and adds them where there is none")
     out.append("\t\tnpcs = {")

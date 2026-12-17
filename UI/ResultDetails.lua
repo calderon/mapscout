@@ -143,6 +143,20 @@ end
 -- items in the order found: our pack's items that drop from it first, then
 -- another source's (API/Lookups.lua "creatureDrops", a connector's), each
 -- once. Worked out when the card opens; nothing kept per creature.
+-- The NPC a result is: a creature's own ID, or the NPC a service or a
+-- trainer is named after (entry.npcID, #594); nil for anything else
+function ResultDetails.NpcOf(result)
+	local item = result and result.item
+	local entry = item and item.entry
+	if not entry then
+		return nil
+	end
+	if item.provider == "creatures" and type(entry.id) == "number" then
+		return entry.id
+	end
+	return type(entry.npcID) == "number" and entry.npcID or nil
+end
+
 function ResultDetails.Drops(npcID)
 	local found, order = {}, {}
 	local function add(itemID, quest)
@@ -199,14 +213,16 @@ local function itemInfo(itemID, data)
 	return name, quality, icon, class, fromGame, unknown
 end
 
--- The card's lines of what a creature drops: icon and name in its quality's
--- color, a click searches for it (only one the search finds); quest items
--- first, then by name; the first MAX_SOURCES, then "Show N more" (all: every one)
-function ResultDetails.DropLines(npcID, all)
-	local found, order, data = ResultDetails.Drops(npcID)
-	-- their results in the search, in one pass over its items (not one per drop)
+-- Items as card rows, in one pass over the search's items (not one per
+-- item): { id, name, quality, icon, class, searched }. A click searches for
+-- one only when the search finds it, by the name it has there; the game's
+-- name in the player's language, shown here, becomes that name (QuestieDB's
+-- may be English only, #560). While the game's name isn't here, the search's
+-- (QuestieDB's) stands in; one the game said it hasn't, or doesn't know at
+-- all (not in Forever yet), or nobody names, is left out.
+local function namedItems(ids, data)
 	local wanted, indexed = {}, {}
-	for _, itemID in ipairs(order) do
+	for _, itemID in ipairs(ids) do
 		wanted["items:" .. itemID] = true
 	end
 	for _, item in ipairs(ns.Index and ns.Index.Items and ns.Index.Items("items") or {}) do
@@ -215,34 +231,29 @@ function ResultDetails.DropLines(npcID, all)
 		end
 	end
 	local rows = {}
-	for _, itemID in ipairs(order) do
+	for _, itemID in ipairs(ids) do
 		local name, quality, icon, class, fromGame, unknown = itemInfo(itemID, data)
 		local entry = indexed[itemID]
-		-- a click searches for it only when the search finds it, by the name
-		-- it has there; the game's name in the player's language, shown here,
-		-- becomes that name (QuestieDB's may be English only, #560)
 		local searched = entry and entry.name
 		if searched and fromGame and name ~= searched and ns.Items and ns.Items.Learn
 			and ns.Items.Learn(itemID, name) then
 			searched = name
 		end
-		-- the game's not here yet: the search's (QuestieDB's) meanwhile; one
-		-- the game said it hasn't, or doesn't know at all (not in Forever yet),
-		-- can't drop here: left out
 		if not name and not ResultDetails.missing[itemID] and not unknown then
 			name = searched
 		end
-		if name then -- one nobody names is left out (added if the game's comes)
-			rows[#rows + 1] = { id = itemID, name = name, quality = quality or 1, icon = icon,
-				quest = found[itemID].quest or class == 12, searched = searched }
+		if name then
+			rows[#rows + 1] = { id = itemID, name = name, quality = quality or 1, icon = icon, class = class,
+				searched = searched }
 		end
 	end
-	table.sort(rows, function(a, b)
-		if a.quest ~= b.quest then
-			return a.quest
-		end
-		return a.name < b.name -- not by quality: it comes from the game bit by bit (the list would move)
-	end)
+	return rows
+end
+
+-- Card rows as lines: icon and name in its quality's color, then what
+-- suffix(row) adds (a vendor's price), its tooltip and a click that searches
+-- for it; the first MAX_SOURCES, then "Show N more" (all: every one)
+local function itemLines(rows, all, suffix)
 	local lines = {}
 	for i, row in ipairs(rows) do
 		if i > ResultDetails.MAX_SOURCES and not all then
@@ -254,9 +265,132 @@ function ResultDetails.DropLines(npcID, all)
 		if colors and colors.hex then
 			name = colors.hex .. name .. "|r"
 		end
+		local more = suffix and suffix(row)
 		local text = (row.icon and ("|T%s:14:14:0:0|t "):format(row.icon) or "") .. name
-		local searched = row.searched
-		lines[#lines + 1] = { text = text, search = searched, itemID = row.id } -- its tooltip, always
+			.. (more and ("|cff5a4a3a · " .. more .. "|r") or "")
+		lines[#lines + 1] = { text = text, search = row.searched, itemID = row.id } -- its tooltip, always
+	end
+	return lines
+end
+
+-- The card's lines of what a creature drops: quest items first, then by name
+-- (not by quality: it comes from the game bit by bit, the list would move)
+function ResultDetails.DropLines(npcID, all)
+	local found, order, data = ResultDetails.Drops(npcID)
+	local rows = namedItems(order, data)
+	for _, row in ipairs(rows) do
+		row.quest = found[row.id].quest or row.class == 12
+	end
+	table.sort(rows, function(a, b)
+		if a.quest ~= b.quest then
+			return a.quest
+		end
+		return a.name < b.name
+	end)
+	return itemLines(rows, all)
+end
+
+-- What a vendor sells (#594): our recorded stock first (the items pack's
+-- "vendor" sources of that NPC, with price and marks, only when that
+-- category is loaded), else what a connector says it sells ("npcSells").
+-- { ids, rows by item ID, the pack's data }
+function ResultDetails.Sells(npcID)
+	local ids, byItem = {}, {}
+	local packs = ns.Packs
+	local data = packs and packs.IsBuilt and packs.IsBuilt("items") and packs.Get("items")
+	for itemID, item in pairs(data and data.items or {}) do
+		for _, row in ipairs(item.sources or {}) do
+			if row[1] == "vendor" and row[2] == npcID then
+				ids[#ids + 1] = itemID
+				byItem[itemID] = row
+				break
+			end
+		end
+	end
+	if #ids == 0 then -- ours win: another source only for a vendor we haven't recorded
+		local other = ns.Lookups and ns.Lookups.Ask("npcSells", npcID)
+		for _, itemID in ipairs(type(other) == "table" and other or {}) do
+			if type(itemID) == "number" and not byItem[itemID] then
+				ids[#ids + 1] = itemID
+				byItem[itemID] = false
+			end
+		end
+	end
+	return ids, byItem, data
+end
+
+-- Its lines: by name, each with its price and marks ("Only during Hallow's
+-- End", #595) when ours says them
+function ResultDetails.SellLines(npcID, all)
+	local ids, byItem, data = ResultDetails.Sells(npcID)
+	local rows = namedItems(ids, data)
+	table.sort(rows, function(a, b) return a.name < b.name end)
+	local Items = ns.Items
+	return itemLines(rows, all, function(row)
+		local vendor = byItem[row.id]
+		if not (vendor and Items) then
+			return nil
+		end
+		local price = Items.VendorText and Items.VendorText(vendor)
+		local season = Items.HolidayText and Items.HolidayText(data, vendor.holiday, GetLocale())
+		return season and price and (season .. " · " .. price) or season or price
+	end)
+end
+
+-- What a trainer teaches (#594, #541): the spells pack's trainers rows of that
+-- NPC, { spellID, name, icon, level, cost }, by the level they need, then name
+function ResultDetails.Teaches(npcID)
+	local packs = ns.Packs
+	local data = packs and packs.IsBuilt and packs.IsBuilt("spells") and packs.Get("spells")
+	local spell = rawget(_G, "C_Spell")
+	local rows = {}
+	for spellID, info in pairs(data and data.spells or {}) do
+		for _, row in ipairs(info.trainers or {}) do
+			if row[1] == npcID then
+				local name = spell and spell.GetSpellName and spell.GetSpellName(spellID)
+				if name then
+					local rank = spell.GetSpellSubtext and spell.GetSpellSubtext(spellID)
+					rows[#rows + 1] = { id = spellID, name = name, rank = rank ~= "" and rank or nil,
+						icon = spell.GetSpellTexture and spell.GetSpellTexture(spellID), level = row[2] or 0,
+						cost = row[4] or 0 }
+				end
+				break
+			end
+		end
+	end
+	table.sort(rows, function(a, b)
+		if a.level ~= b.level then
+			return a.level < b.level
+		end
+		if a.name ~= b.name then
+			return a.name < b.name
+		end
+		return a.id < b.id
+	end)
+	return rows
+end
+
+function ResultDetails.TeachLines(npcID, all)
+	local rows = ResultDetails.Teaches(npcID)
+	local lines = {}
+	for i, row in ipairs(rows) do
+		if i > ResultDetails.MAX_SOURCES and not all then
+			lines[#lines + 1] = { text = L.DETAILS_MORE:format(#rows - ResultDetails.MAX_SOURCES), more = true }
+			break
+		end
+		local parts = {}
+		if row.rank then
+			parts[#parts + 1] = row.rank
+		end
+		if row.level > 0 then
+			parts[#parts + 1] = L.KNOWNQUESTS_LEVEL:format(row.level)
+		end
+		if row.cost > 0 and ns.Items and ns.Items.Money then
+			parts[#parts + 1] = ns.Items.Money(row.cost)
+		end
+		local text = (row.icon and ("|T%s:14:14:0:0|t "):format(row.icon) or "") .. row.name
+			.. (#parts > 0 and ("|cff5a4a3a · " .. table.concat(parts, " · ") .. "|r") or "")
+		lines[#lines + 1] = { text = text, search = row.name, spellID = row.id }
 	end
 	return lines
 end
@@ -323,6 +457,12 @@ function ResultDetails.Build(result, opts)
 	if creature and type(entry.id) == "number" then
 		add(L.DETAILS_DROPS, ResultDetails.DropLines(entry.id, opts and opts.allSources))
 	end
+	-- a service's or trainer's NPC (#594): what it sells and what it teaches
+	local npc = not creature and ResultDetails.NpcOf(result)
+	if npc then
+		add(L.DETAILS_SELLS, ResultDetails.SellLines(npc, opts and opts.allSources))
+		add(L.DETAILS_TEACHES, ResultDetails.TeachLines(npc, opts and opts.allSources))
+	end
 	for _, section in ipairs(ns.Details and ns.Details.For(result) or {}) do
 		add(section.title, section.lines)
 	end
@@ -384,6 +524,14 @@ local function clickButton(i)
 					GameTooltip:SetHyperlink("item:" .. self.itemID)
 				end
 				GameTooltip:Show()
+			elseif self.spellID then -- a spell a trainer teaches: the game's tooltip of it (#594)
+				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+				if GameTooltip.SetSpellByID then
+					GameTooltip:SetSpellByID(self.spellID)
+				else
+					GameTooltip:SetHyperlink("spell:" .. self.spellID)
+				end
+				GameTooltip:Show()
 			elseif self.hint then
 				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 				GameTooltip:SetText(self.hint, 1, 1, 1)
@@ -430,10 +578,10 @@ end
 -- y under it, or y when there is none.
 local function showModel(result, y)
 	local model = frame.Model
-	local entry = result.item.entry
+	local npc = ResultDetails.NpcOf(result) -- a creature's, or a service's or trainer's NPC (#594)
 	model:Hide()
 	frame.wantsModel = false
-	if frame.noModel or not (model.SetCreature and result.item.provider == "creatures" and type(entry.id) == "number") then
+	if frame.noModel or not (model.SetCreature and npc) then
 		return y
 	end
 	-- a new creature: unseen (alpha 0) until its own model is there: the
@@ -442,10 +590,10 @@ local function showModel(result, y)
 	-- while hidden) would leave the last one's model there, and the game also
 	-- says "loaded" for that one when shown again. The same creature drawn
 	-- again (the card redrawn) stays as it is.
-	local fresh = model.readyFor ~= entry.id
+	local fresh = model.readyFor ~= npc
 	if fresh then
 		model.staleDisplay = ResultDetails.Display(model)
-		model.readyFor, model.waitingFor = nil, entry.id
+		model.readyFor, model.waitingFor = nil, npc
 		model:SetAlpha(0)
 		if model.ClearModel then
 			model:ClearModel()
@@ -465,7 +613,7 @@ local function showModel(result, y)
 	frame.wantsModel = true
 	model:Show()
 	if fresh then -- asked for once shown: a hidden model may ignore it
-		if not pcall(model.SetCreature, model, entry.id) then
+		if not pcall(model.SetCreature, model, npc) then
 			model.waitingFor = nil
 			model:Hide()
 			frame.wantsModel = false
@@ -481,7 +629,7 @@ local function showModel(result, y)
 	-- again every MODEL_WAIT seconds, MODEL_TRIES times, before giving up
 	local shown, tries = result, 0
 	local function check()
-		if frame.result ~= shown or not model:IsShown() or model.readyFor == entry.id then
+		if frame.result ~= shown or not model:IsShown() or model.readyFor == npc then
 			return -- another card, closed, or loaded
 		end
 		local file = model.GetModelFileID and model:GetModelFileID()
@@ -490,7 +638,7 @@ local function showModel(result, y)
 		end
 		tries = tries + 1
 		if tries < ResultDetails.MODEL_TRIES then
-			pcall(model.SetCreature, model, entry.id)
+			pcall(model.SetCreature, model, npc)
 			C_Timer.After(ResultDetails.MODEL_WAIT, check)
 		elseif frame.card then
 			model:Hide()
@@ -627,13 +775,13 @@ function ResultDetails.Render(result)
 	end
 	-- a line a click acts on (a source searched for, "Show N more"), or a
 	-- dropped item, with its tooltip (itemID)
-	local function clickable(fs, onClick, hint, itemID)
+	local function clickable(fs, onClick, hint, itemID, spellID)
 		clicks = clicks + 1
 		local button = clickButton(clicks)
 		button:ClearAllPoints()
 		button:SetPoint("TOPLEFT", fs, "TOPLEFT", -4, 2)
 		button:SetPoint("BOTTOMRIGHT", fs, "BOTTOMRIGHT", 4, -2)
-		button.onClick, button.hint, button.itemID = onClick, hint, itemID
+		button.onClick, button.hint, button.itemID, button.spellID = onClick, hint, itemID, spellID
 		button:Show()
 	end
 	if #card.zones > 0 then
@@ -707,11 +855,12 @@ function ResultDetails.Render(result)
 						frame.allSources = true
 						ResultDetails.Render(frame.result)
 					end)
-				elseif line.search or line.itemID then
+				elseif line.search or line.itemID or line.spellID then
 					local name = line.search
 					clickable(fs, name and function()
 						ResultDetails.Search(name)
-					end or nil, not line.itemID and L.DETAILS_SEARCH_HINT or nil, line.itemID)
+					end or nil, not (line.itemID or line.spellID) and L.DETAILS_SEARCH_HINT or nil, line.itemID,
+						line.spellID)
 				end
 			else
 				put(line, "QuestFont", "GameFontHighlight", INK, 4)

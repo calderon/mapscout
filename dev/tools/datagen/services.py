@@ -160,15 +160,16 @@ def points(folder, roaming=frozenset()):
 
 
 def npcs(folder):
-    """[(kind, uiMap, x, y, locale, name)]: who gives each service where, in
-    the language they were recorded in (#400). Sorted."""
+    """[(kind, uiMap, x, y, locale, name, npc)]: who gives each service where,
+    in the language they were recorded in (#400), with their NPC ID (#594:
+    their card shows their model and what they sell). Sorted."""
     out = set()
     for row in _read(folder, "npcs"):
         for service in row["services"].split():
             kind = NPC_SERVICES.get(service)
             if kind and row["name"]:
                 out.add((kind, int(row["uiMap"]), to_int(float(row["x"])), to_int(float(row["y"])),
-                         row.get("locale") or DEFAULT_LOCALE, row["name"]))
+                         row.get("locale") or DEFAULT_LOCALE, row["name"], int(row["npc"])))
     return sorted(out, key=lambda n: (n[1], KINDS.index(n[0]), n[4], n[5], n[2], n[3]))
 
 
@@ -258,7 +259,7 @@ def write(path, version, date, found, who=()):
             lines_out.append("\t\t\t\t%s," % lua.row(row))
         lines_out.append("\t\t\t},")
     lines_out.append("\t\t},")
-    lines_out.append("\t\t-- { service, uiMapID, x, y, locale, name }, ...: the NPCs who give each service, by")
+    lines_out.append("\t\t-- { service, uiMapID, x, y, locale, name, npcID }, ...: the NPCs who give each service, by")
     lines_out.append("\t\t-- their name in that language: places near them are named after them")
     lines_out.append("\t\tnpcs = {")
     for npc in who:

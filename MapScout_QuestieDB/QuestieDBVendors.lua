@@ -178,7 +178,16 @@ function Vendors.ItemFor(itemID, who, cache)
 			any = true
 		end)
 	end
-	eachOf(DB.Item.vendors(itemID), cache.npcs, function(id)
+	local sellers = DB.Item.vendors(itemID)
+	if type(sellers) == "table" then -- what each NPC sells, the other way round (#594)
+		local sells = Vendors.sells
+		for _, npcID in ipairs(sellers) do
+			if type(npcID) == "number" then
+				sells[npcID] = sells[npcID] and (sells[npcID] .. "," .. itemID) or tostring(itemID)
+			end
+		end
+	end
+	eachOf(sellers, cache.npcs, function(id)
 		return Vendors.Npc(id, who)
 	end, function(vendor)
 		add({ vendor.mapID })
@@ -209,6 +218,26 @@ end
 -- a string each rather than a table (thousands of creatures). Answered to
 -- MapScout's "creatureDrops" (a creature's card, #560).
 Vendors.drops = {}
+-- And what each NPC sells (DB.Item.vendors the other way round, #594): {
+-- [npcID] = "itemID,itemID" }, answered to "npcSells" (an NPC's card)
+Vendors.sells = {}
+
+local function idList(text)
+	if not text then
+		return nil
+	end
+	local list = {}
+	for id in text:gmatch("%d+") do
+		list[#list + 1] = tonumber(id)
+	end
+	return list
+end
+
+function Vendors.NpcSells(npcID)
+	return idList(Vendors.sells[npcID])
+end
+
+MapScoutAPI:SetLookup("questiedb", "npcSells", Vendors.NpcSells)
 
 function Vendors.CreatureDrops(npcID)
 	local text = Vendors.drops[npcID]
@@ -318,7 +347,7 @@ step = function(build)
 end
 
 function Vendors.Build()
-	Vendors.drops = {}
+	Vendors.drops, Vendors.sells = {}, {}
 	local who = Adapter.Player()
 	who.locale = GetLocale()
 	player = who

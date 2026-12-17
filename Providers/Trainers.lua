@@ -211,7 +211,7 @@ function Trainers.Who(data)
 			local kind, what = Trainers.WhatOf(npc[6])
 			if kind then
 				list[#list + 1] = { kind = kind, what = what, mapID = npc[1], x = npc[2] / 10000, y = npc[3] / 10000,
-					name = npc[5] }
+					name = npc[5], npcID = npc[8] } -- their card: model and what they teach (#594)
 			end
 		end
 	end

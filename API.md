@@ -192,6 +192,7 @@ The first source to answer wins, in the order they were given; our data pack sti
 | `npcSpot` | `npcID` | `{ mapID, x, y }` (0–1): one place where it stands |
 | `creatureDrops` | `npcID` | `{ itemID, ... }`: the items it drops (a creature's card; new in 2.3) |
 | `questBlocked` | `questID` | `{ reason = "race" \| "class" \| "level" \| "prerequisite", level = N }`: why the character can't take it, or nil (other known quests; new in 2.3) |
+| `npcSells` | `npcID` | `{ itemID, ... }`: what it sells (an NPC's card, as a fallback for our own recorded stock; new in 2.5) |
 
 Answer `nil` when you don't know. Keep the functions quick: they are called while a tooltip or card is shown.
 

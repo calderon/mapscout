@@ -123,7 +123,8 @@ class ServicesTest(unittest.TestCase):
                  "x": "0.1", "y": "0.1"},  # no name: nothing to name a place after
             ])
             who = services.npcs(folder)
-        self.assertEqual(who, [
+        self.assertTrue(all(isinstance(w[6], int) and w[6] > 0 for w in who))  # their NPC IDs (#594)
+        self.assertEqual([w[:6] for w in who], [
             ("bank", 1454, 4000, 4000, "esES", "Banquera"),
             ("bank", 1455, 3452, 5893, "esES", "Barnum"),  # where the guard's bank is too: it is named after them
             ("repair", 1455, 5000, 5000, "esES", "Herrero"),
@@ -133,7 +134,7 @@ class ServicesTest(unittest.TestCase):
             services.write(path, "1.2.3.4", "2026-01-01", [], who)
             with open(path, encoding="utf-8") as source:
                 text = source.read()
-        self.assertIn('npcs = {\n\t\t\t{ "bank", 1454, 4000, 4000, "esES", "Banquera" },', text)
+        self.assertIn('npcs = {\n\t\t\t{ "bank", 1454, 4000, 4000, "esES", "Banquera", 10 },', text)
 
     def test_manual_only_where_not_harvested(self):
         with tempfile.TemporaryDirectory() as folder:
