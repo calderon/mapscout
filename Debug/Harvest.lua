@@ -218,7 +218,7 @@ end
 function keep.stock(record)
 	local data = store()
 	data.stock = data.stock or {}
-	local entry, changed, new = Recorder.AddStock(data.stock, record)
+	local entry, changed, new = Recorder.AddStock(data.stock, record, true) -- with seasons (#595)
 	if changed > 0 then
 		local n = 0
 		for _ in pairs(entry.items) do

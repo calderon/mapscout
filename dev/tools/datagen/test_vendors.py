@@ -26,7 +26,7 @@ class Vendors(unittest.TestCase):
         self.assertEqual((3, 0), added)
         rows = vendors.read(self.folder)
         self.assertEqual({"npc": "295", "item": "159", "price": "20", "quantity": "1", "limited": "1",
-                          "extended": ""}, rows[(295, 159)])
+                          "extended": "", "holidays": "", "anytime": ""}, rows[(295, 159)])
         self.assertEqual("1", rows[(295, 29434)]["extended"])
 
     def test_adds_up_looks_keeping_the_highest_price(self):
@@ -35,6 +35,23 @@ class Vendors(unittest.TestCase):
             4540: {"price": 25, "quantity": 1}, 159: {"price": 20, "quantity": 1}})))
         self.assertEqual((0, 0), vendors.import_saved(self.folder, stock(295, {4540: {"price": 23, "quantity": 1}})))
         self.assertEqual("25", vendors.read(self.folder)[(295, 4540)]["price"])
+
+    def test_marks_items_seen_only_during_holidays(self):
+        """#595: holidays seen, added up; with none on once, sold any time."""
+        vendors.import_saved(self.folder, stock(295, {
+            20557: {"price": 25, "quantity": 1, "holidays": {324: "Halloween", 1841: "Llamamiento a las armas"}},
+            4540: {"price": 25, "quantity": 1, "holidays": {324: "Halloween"}}}))
+        vendors.import_saved(self.folder, stock(295, {4540: {"price": 25, "quantity": 1, "anytime": True},
+                                                      159: {"price": 20, "quantity": 1}}))
+        rows = vendors.read(self.folder)
+        self.assertEqual(("324", ""), (rows[(295, 20557)]["holidays"], rows[(295, 20557)]["anytime"]))
+        self.assertEqual(("324", "1"), (rows[(295, 4540)]["holidays"], rows[(295, 4540)]["anytime"]))
+        self.assertEqual({324: {"esES": "Halloween"}}, vendors.holiday_names(self.folder))
+        npc_rows = {295: {"uiMap": "1429", "x": "0.4", "y": "0.6", "name": "Tabernero Farley", "locale": "esES"}}
+        found, _, _ = vendors.sources(self.folder, npc_rows)
+        self.assertEqual(324, found[20557][0]["holiday"])  # only during Hallow's End
+        self.assertIsNone(found[4540][0]["holiday"])  # seen out of it too
+        self.assertIsNone(found[159][0]["holiday"])  # before #595 nothing is known: any time
 
     def test_skips_broken_records(self):
         self.assertEqual((0, 0), vendors.import_saved(self.folder, {
@@ -47,7 +64,7 @@ class Vendors(unittest.TestCase):
                           "locale": "esES"}}
         found, names, missing = vendors.sources(self.folder, npc_rows)
         self.assertEqual([{"kind": "vendor", "id": 295, "points": [[1429, 4362, 6599]], "price": 20, "quantity": 5,
-                           "limited": True, "extended": False, "faction": None}], found[159])
+                           "limited": True, "extended": False, "faction": None, "holiday": None}], found[159])
         self.assertEqual({295: {"esES": "Farley"}}, names)
         self.assertEqual([7], missing)  # no place in npcs.csv
 

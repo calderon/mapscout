@@ -15,7 +15,8 @@ pack.categories.items = function()
 		--   ("item": a container from the bags, no place; instances: the dungeons and raids it
 		--   dropped in from that source, no place there)
 		-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),
-		--   limited, extended (paid with tokens) and faction ("Alliance"/"Horde"; none: neutral)
+		--   limited, extended (paid with tokens), faction ("Alliance"/"Horde"; none: neutral) and
+		--   holiday (the calendar holiday it is only sold during, names in holidays below; #595)
 		-- x, y 0-10000 on the map
 		items = {
 			[85] = {
@@ -9440,6 +9441,9 @@ pack.categories.items = function()
 			[693670] = { esES = "Escombros extraños" },
 			[693674] = { esES = "Daga abandonada" },
 			[694732] = { esES = "Tumbalíseas" },
+		},
+		-- [holiday] = { [locale] = name }: the game's calendar holidays a vendor sells only during (#595)
+		holidays = {
 		},
 	}
 end
