@@ -245,7 +245,7 @@ def main(argv=None):
         found_names.setdefault("object", {})[obj] = dict(by_locale, **found_names.get("object", {}).get(obj, {}))
     count = items.write_pack(os.path.join(OUT, "Items.lua"), args.build, date,
                              items.pack(found_areas, item_names, items.quests(quest_rows), vendor_sources, sold_names),
-                             found_names)
+                             found_names, vendors.holiday_names(HARVEST))
     print("Items.lua: %d items (%d sold by %d vendors)" % (
         count, len(vendor_sources), len({s["id"] for found in vendor_sources.values() for s in found})))
 

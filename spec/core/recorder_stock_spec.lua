@@ -154,5 +154,42 @@ describe("Core/RecorderStock.lua", function()
 			assert.are.equal(0, changed) -- a discount: the price seen before stays
 			assert.are.same({ "Farley", 25 }, { stock[295].name, stock[295].items[4540].price })
 		end)
+
+		it("with seasons, keeps the holidays each item was seen in, and when seen with none (#595)", function()
+			local stock = {}
+			local hallow = { { id = 324, name = "Halloween" } }
+			Recorder.AddStock(stock, { npc = 295, items = { [20557] = { price = 25 }, [4540] = { price = 25 } },
+				holidays = hallow }, true)
+			Recorder.AddStock(stock, { npc = 295, items = { [4540] = { price = 25 } } }, true)
+			assert.are.same({ [324] = "Halloween" }, stock[295].items[20557].holidays)
+			assert.is_nil(stock[295].items[20557].anytime)
+			assert.is_true(stock[295].items[4540].anytime)
+			local plain = {} -- without seasons (the contribution's): nothing of it
+			Recorder.AddStock(plain, { npc = 295, items = { [20557] = { price = 25 } }, holidays = hallow })
+			assert.are.same({ price = 25 }, plain[295].items[20557])
+		end)
+
+		it("reads the holidays on today from the game's calendar, without changing its month", function()
+			local now = { year = 2026, month = 10, monthDay = 20, hour = 12, minute = 0 }
+			StubGlobals({
+				C_DateAndTime = { GetCurrentCalendarTime = function() return now end },
+				C_Calendar = {
+					GetMonthInfo = function() return { year = 2026, month = 9 } end, -- the player looks at September
+					GetNumDayEvents = function(offset, day) return offset == 1 and day == 20 and 4 or 0 end,
+					GetDayEvent = function(_, _, i)
+						return ({
+							{ calendarType = "HOLIDAY", eventID = 324, title = "Halloween", sequenceType = "ONGOING" },
+							{ calendarType = "PLAYER", eventID = 9, title = "Mi evento" },
+							{ calendarType = "HOLIDAY", eventID = 263, title = "Feria", sequenceType = "START",
+								startTime = { hour = 13, minute = 0 } }, -- starts later today
+							{ calendarType = "HOLIDAY", eventID = 1841, title = "Llamamiento a las armas" }, -- a PvP weekend
+						})[i]
+					end,
+				},
+			})
+			assert.are.same({ { id = 324, name = "Halloween" } }, Recorder.ActiveHolidays())
+			StubGlobals({ C_Calendar = false })
+			assert.is_nil(Recorder.ActiveHolidays())
+		end)
 	end)
 end)

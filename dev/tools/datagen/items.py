@@ -23,7 +23,7 @@ import questitems
 from geo import to_int
 
 KINDS = ("npc", "object", "item", "vendor")
-VENDOR_FIELDS = ("price", "quantity", "limited", "extended", "faction")
+VENDOR_FIELDS = ("price", "quantity", "limited", "extended", "faction", "holiday")
 
 
 def _most_common(counts):
@@ -149,8 +149,10 @@ def _names_text(by_locale):
     return "{ %s }" % ", ".join("%s = %s" % (locale, lua.string(name)) for locale, name in sorted(by_locale.items()))
 
 
-def write_pack(path, version, date, items, found_names):
-    """Writes Items.lua; returns how many items."""
+def write_pack(path, version, date, items, found_names, holiday_names=None):
+    """Writes Items.lua; returns how many items. holiday_names: {holiday id:
+    {locale: name}} (vendors.holiday_names), those a vendor source uses go in
+    the pack (#595)."""
     used = used_names(items, found_names)
     out = [lua.header("items", version, date, [
         "harvest/item_drops.csv, harvest/item_drop_points.csv and harvest/quest_item_drops.csv (where items "
@@ -168,7 +170,8 @@ def write_pack(path, version, date, items, found_names):
     out.append("\t\t--   (\"item\": a container from the bags, no place; instances: the dungeons and raids it")
     out.append("\t\t--   dropped in from that source, no place there)")
     out.append('\t\t-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),')
-    out.append('\t\t--   limited, extended (paid with tokens) and faction ("Alliance"/"Horde"; none: neutral)')
+    out.append('\t\t--   limited, extended (paid with tokens), faction ("Alliance"/"Horde"; none: neutral) and')
+    out.append('\t\t--   holiday (the calendar holiday it is only sold during, names in holidays below; #595)')
     out.append("\t\t-- x, y 0-10000 on the map")
     out.append("\t\titems = {")
     for item in sorted(items):
@@ -198,6 +201,15 @@ def write_pack(path, version, date, items, found_names):
         for source_id in sorted(used[kind]):
             out.append("\t\t\t[%d] = %s," % (source_id, _names_text(used[kind][source_id])))
         out.append("\t\t},")
+    holidays = sorted({source["holiday"] for entry in items.values() for source in entry["sources"]
+                       if source.get("holiday")})
+    out.append("\t\t-- [holiday] = { [locale] = name }: the game's calendar holidays a vendor sells only during (#595)")
+    out.append("\t\tholidays = {")
+    for holiday in holidays:
+        by_locale = (holiday_names or {}).get(holiday)
+        if by_locale:
+            out.append("\t\t\t[%d] = %s," % (holiday, _names_text(by_locale)))
+    out.append("\t\t},")
     out.append("\t}")
     out.append("end")
     with open(path, "w", encoding="utf-8", newline="\n") as target:

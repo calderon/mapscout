@@ -16,6 +16,14 @@ vendor_items.csv: one row per NPC and item.
   limited     1 when the vendor has only some in stock
   extended    1 when it is paid with something else than money (tokens,
               marks), without what that cost is
+  holidays    the game's calendar holidays it was seen during, their event
+              IDs joined by "|" (#595), empty when none
+  anytime     1 once seen with no holiday on; with holidays and no anytime,
+              it is only sold during them. Rows from before #595 have neither:
+              nothing is known, and they count as sold any time.
+
+harvest/holidays.csv: each holiday's name, as the game's calendar wrote it
+(id, locale, name), for the pack.
 
 For the pack (items.py), sources() turns each row into a "vendor" source of
 its item, placed where the NPC was talked to (npcs.csv), with its price and
@@ -27,7 +35,12 @@ import os
 
 from geo import to_int
 
-COLUMNS = ["npc", "item", "price", "quantity", "limited", "extended"]
+COLUMNS = ["npc", "item", "price", "quantity", "limited", "extended", "holidays", "anytime"]
+HOLIDAY_COLUMNS = ["id", "locale", "name"]
+# The seasonal holidays by the calendar's event ID, as the recorder keeps them
+# (Core/RecorderStock.lua): battleground weekends, also "holidays" in the
+# calendar, never make stock seasonal
+SEASONAL = {141, 181, 201, 263, 264, 321, 324, 327, 335, 341}
 
 
 def _int(value, default=0):
@@ -41,8 +54,17 @@ def _flag(value):
     return 1 if value in (True, 1, "1", "true") else ""
 
 
-def from_saved(saved):
-    """{(npc, item): row} of the harvest's "stock" table."""
+def _holiday_ids(text):
+    return {int(part) for part in str(text or "").split("|") if part.strip().isdigit()}
+
+
+def _join_ids(ids):
+    return "|".join(str(i) for i in sorted(ids))
+
+
+def from_saved(saved, names=None):
+    """{(npc, item): row} of the harvest's "stock" table; names, when given,
+    gets {(holiday id, locale): name} of the holidays it saw items in."""
     out = {}
     for key, entry in (saved or {}).items():
         if not isinstance(entry, dict):
@@ -57,10 +79,21 @@ def from_saved(saved):
             item = _int(item)
             if item <= 0 or not isinstance(info, dict):
                 continue
+            holidays = info.get("holidays")
+            if isinstance(holidays, list):
+                holidays = {i + 1: name for i, name in enumerate(holidays)}
+            ids = set()
+            for holiday, name in (holidays or {}).items() if isinstance(holidays, dict) else ():
+                holiday = _int(holiday)
+                if holiday in SEASONAL:
+                    ids.add(holiday)
+                    if names is not None and isinstance(name, str) and name:
+                        names[(holiday, entry.get("locale") or "esES")] = name
             out[(npc, item)] = {
                 "npc": npc, "item": item, "price": max(_int(info.get("price")), 0),
                 "quantity": max(_int(info.get("quantity"), 1), 1),
-                "limited": _flag(info.get("limited")), "extended": _flag(info.get("extended"))}
+                "limited": _flag(info.get("limited")), "extended": _flag(info.get("extended")),
+                "holidays": _join_ids(ids), "anytime": _flag(info.get("anytime"))}
     return out
 
 
@@ -82,23 +115,53 @@ def write(folder, rows):
 
 
 def merge(old, new):
-    """A row with what new adds to old: a higher price, a flag now seen."""
+    """A row with what new adds to old: a higher price, a flag now seen, the
+    holidays it was seen in, added up."""
     if old is None:
         return dict(new)
     row = dict(old)
     if _int(new["price"]) > _int(row.get("price")):
         row["price"] = new["price"]
-    for field in ("limited", "extended"):
+    for field in ("limited", "extended", "anytime"):
         if new.get(field) and not row.get(field):
             row[field] = new[field]
+    ids = _holiday_ids(row.get("holidays")) | _holiday_ids(new.get("holidays"))
+    row["holidays"] = _join_ids(ids)
     return row
+
+
+def holiday_names(folder):
+    """{holiday id: {locale: name}} of harvest/holidays.csv."""
+    path = os.path.join(folder, "holidays.csv")
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    with open(path, newline="", encoding="utf-8") as source:
+        for row in csv.DictReader(source):
+            if row.get("id", "").isdigit() and row.get("name"):
+                out.setdefault(int(row["id"]), {})[row.get("locale") or "esES"] = row["name"]
+    return out
+
+
+def write_holiday_names(folder, names):
+    """Adds {(id, locale): name} to harvest/holidays.csv (a newer name wins)."""
+    known = {(i, locale): name for i, by in holiday_names(folder).items() for locale, name in by.items()}
+    known.update(names)
+    if not known:
+        return
+    with open(os.path.join(folder, "holidays.csv"), "w", newline="", encoding="utf-8") as out:
+        writer = csv.DictWriter(out, fieldnames=HOLIDAY_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        for (i, locale), name in sorted(known.items()):
+            writer.writerow({"id": i, "locale": locale, "name": name})
 
 
 def import_saved(folder, saved):
     """Adds the harvest's stock to harvest/vendor_items.csv: (added, updated)."""
     rows = read(folder)
     added = updated = 0
-    for key, row in from_saved(saved).items():
+    names = {}
+    for key, row in from_saved(saved, names).items():
         old = rows.get(key)
         merged = merge(old, row)
         if old is None:
@@ -107,6 +170,7 @@ def import_saved(folder, saved):
             updated += 1
         rows[key] = merged
     write(folder, rows)
+    write_holiday_names(folder, names)
     return added, updated
 
 
@@ -138,7 +202,10 @@ def sources(folder, npc_rows=None):
             "points": [[int(place["uiMap"]), to_int(float(place["x"])), to_int(float(place["y"]))]],
             "price": _int(row.get("price")), "quantity": max(_int(row.get("quantity"), 1), 1),
             "limited": bool(row.get("limited")), "extended": bool(row.get("extended")),
-            "faction": faction if faction in ("Alliance", "Horde") else None})
+            "faction": faction if faction in ("Alliance", "Horde") else None,
+            # only sold during holidays (#595): seen in some, never with none on
+            "holiday": min(_holiday_ids(row.get("holidays")))
+            if _holiday_ids(row.get("holidays")) and not row.get("anytime") else None})
         if place.get("name"):
             names.setdefault(npc, {})[place.get("locale") or "esES"] = place["name"]
     return out, names, sorted(missing)

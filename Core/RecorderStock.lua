@@ -4,7 +4,7 @@
 --   "stock"  the items a vendor shows, told once per window (MERCHANT_SHOW),
 --            next to that vendor's "npc" moment (which has its place)
 -- What fn gets:
---   { npc, name, locale, items, at }
+--   { npc, name, locale, items, at, holidays }
 --   npc     the vendor's NPC ID
 --   name    its name, as the game wrote it (the client's language)
 --   items   item ID -> { price, quantity, limited, extended }
@@ -14,6 +14,9 @@
 --     limited   true when the vendor has only some in stock (numAvailable >= 0)
 --     extended  true when it is paid with something else than money (tokens,
 --               marks: extendedCost), without what that cost is
+--   holidays  the game's holidays on when the window opened (#595): { {
+--             id = the calendar's event ID, name = its title in the client's
+--             language }, ... }, nil when none (or no calendar)
 -- What a vendor shows depends on the player's faction, reputation and the
 -- window's filter: a record is what was seen, never the full list. Whoever
 -- keeps it adds up what every look showed (Recorder.AddStock).
@@ -34,6 +37,73 @@ local _, ns = ...
 local Recorder = ns.Recorder
 
 Recorder.STOCK_AGAIN = 0.3 -- seconds after the first item data arrives: the window is read again
+
+-- The game's holidays on now, from its calendar (#595): { { id, name }, ... }
+-- or nil. The calendar loads in the background once the recorder starts
+-- (C_Calendar.OpenCalendar); until then, none. Its shown month isn't changed
+-- (the player may have it open): today is found by its distance to it. An
+-- event on its first day counts from its start time, on its last until its end.
+-- The seasonal holidays, by the calendar's event ID (Forever's Holidays
+-- table; it has no Brewfest, Pilgrim's Bounty nor Day of the Dead). The
+-- calendar also lists battleground weekends ("Call to Arms: Arathi Basin")
+-- as holidays: those don't make stock seasonal.
+Recorder.SEASONAL_HOLIDAYS = {
+	[141] = true, -- Feast of Winter Veil
+	[181] = true, -- Noblegarden
+	[201] = true, -- Children's Week
+	[263] = true, [264] = true, -- Darkmoon Faire
+	[321] = true, -- Harvest Festival
+	[324] = true, -- Hallow's End
+	[327] = true, -- Lunar Festival
+	[335] = true, -- Love is in the Air
+	[341] = true, -- Midsummer Fire Festival
+}
+
+local function minutes(t)
+	return (t.hour or 0) * 60 + (t.minute or 0)
+end
+
+function Recorder.HolidayIsOn(event, now)
+	if event.sequenceType == "START" and event.startTime then
+		return minutes(now) >= minutes(event.startTime)
+	elseif event.sequenceType == "END" and event.endTime then
+		return minutes(now) < minutes(event.endTime)
+	end
+	return true -- "ONGOING", or a one-day event
+end
+
+function Recorder.ActiveHolidays()
+	local calendar, clock = rawget(_G, "C_Calendar"), rawget(_G, "C_DateAndTime")
+	local now = clock and clock.GetCurrentCalendarTime and clock.GetCurrentCalendarTime()
+	if not (now and calendar and calendar.GetMonthInfo and calendar.GetNumDayEvents and calendar.GetDayEvent) then
+		return nil
+	end
+	local shown = calendar.GetMonthInfo(0)
+	if not shown then
+		return nil
+	end
+	local offset = (now.year - shown.year) * 12 + now.month - shown.month
+	local list
+	for i = 1, calendar.GetNumDayEvents(offset, now.monthDay) or 0 do
+		local event = calendar.GetDayEvent(offset, now.monthDay, i)
+		if event and event.calendarType == "HOLIDAY" and Recorder.SEASONAL_HOLIDAYS[event.eventID]
+			and Recorder.HolidayIsOn(event, now) then
+			list = list or {}
+			list[#list + 1] = { id = event.eventID, name = Recorder.Readable(event.title) }
+		end
+	end
+	return list
+end
+
+-- The calendar's holidays load in the background: asked for once the recorder runs
+local calendarAsked = false
+Recorder.OnStart(function()
+	local calendar = rawget(_G, "C_Calendar")
+	if not calendarAsked and calendar and calendar.OpenCalendar then
+		calendarAsked = true
+		pcall(calendar.OpenCalendar)
+	end
+end)
 
 local function call(fn, ...)
 	if type(fn) ~= "function" then
@@ -109,7 +179,8 @@ local function tellStock(who, items)
 	if not next(items) then
 		return nil
 	end
-	return Recorder.Tell("stock", { npc = who.npc, name = who.name, locale = GetLocale(), items = items, at = time() })
+	return Recorder.Tell("stock", { npc = who.npc, name = who.name, locale = GetLocale(), items = items, at = time(),
+		holidays = Recorder.ActiveHolidays() })
 end
 
 -- The second and last read, a moment after the first item data arrived
@@ -161,9 +232,14 @@ Recorder.Listen("MERCHANT_SHOW", function() Recorder.RecordStock() end)
 
 -- Adds a "stock" record to stock (NPC ID -> what is known it sells): the
 -- items it did not have, and a higher price for one it had (a discount was
--- seen before). Returns the entry, how many items were new or changed, and
--- whether the vendor is new.
-function Recorder.AddStock(stock, record)
+-- seen before). With seasons (the harvest's, #595; not the contribution's:
+-- its sending format stays as it is), each item also keeps when it was seen:
+-- holidays = { [calendar event ID] = its name } it was seen during, anytime
+-- = true once seen with no holiday on; the generator marks one seen only
+-- during holidays.
+-- Returns the entry, how many items were new or changed, and whether the
+-- vendor is new.
+function Recorder.AddStock(stock, record, seasons)
 	local entry = stock[record.npc]
 	local new = entry == nil
 	if new then
@@ -172,15 +248,24 @@ function Recorder.AddStock(stock, record)
 	end
 	entry.name, entry.locale = record.name or entry.name, record.locale or entry.locale
 	local changed = 0
+	local holidays = seasons and type(record.holidays) == "table" and #record.holidays > 0 and record.holidays or nil
 	for id, item in pairs(record.items or {}) do
 		local old = entry.items[id]
 		if not old then
-			entry.items[id] = { price = item.price, quantity = item.quantity, limited = item.limited,
-				extended = item.extended }
+			old = { price = item.price, quantity = item.quantity, limited = item.limited, extended = item.extended }
+			entry.items[id] = old
 			changed = changed + 1
 		elseif (item.price or 0) > (old.price or 0) then
 			old.price = item.price
 			changed = changed + 1
+		end
+		if holidays then
+			old.holidays = old.holidays or {}
+			for _, holiday in ipairs(holidays) do
+				old.holidays[holiday.id] = holiday.name or old.holidays[holiday.id] or ""
+			end
+		elseif seasons then
+			old.anytime = true
 		end
 	end
 	return entry, changed, new

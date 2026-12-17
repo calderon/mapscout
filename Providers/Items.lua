@@ -126,6 +126,16 @@ function Items.VendorText(row)
 	return #parts > 0 and table.concat(parts, " · ") or nil
 end
 
+-- "Only during Hallow's End" for a vendor row sold only during a holiday
+-- (#595: the pack's holidays, named as the game's calendar wrote them), or nil
+function Items.HolidayText(data, holiday, locale)
+	if not holiday then
+		return nil
+	end
+	local name = ns.LocalName(data and data.holidays and data.holidays[holiday], locale)
+	return name and L.ITEMS_ONLY_DURING:format(name) or L.ITEMS_ONLY_HOLIDAY
+end
+
 -- The name of a source: its creature's or object's name in the pack, a
 -- container's item name, or what it is
 function Items.SourceName(data, kind, id, locale)
@@ -197,6 +207,12 @@ function Items.Source(data, itemID, row, locale)
 		-- its title ("Tailoring Supplies") and price, either, or "Vendor"
 		local title, price = Items.NpcTitle(id), Items.VendorText(row)
 		source.subtitle = title and price and (title .. " · " .. price) or title or price or L.ITEMS_KIND_VENDOR
+		-- only sold during a holiday (#595): said first, it is what matters
+		local season = Items.HolidayText(data, row.holiday, locale)
+		if season then
+			source.subtitle = season .. " · " .. source.subtitle
+			source.holiday = row.holiday
+		end
 	else
 		local creatures = ns.Creatures
 		local levels = kind == "npc" and creatures and Items.CreatureLevels(id)

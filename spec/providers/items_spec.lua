@@ -225,6 +225,18 @@ describe("Providers/Items.lua", function()
 			npcs = { [1214] = { esES = "Aldren Córdono" } },
 		}
 
+		it("says a vendor sells it only during a holiday, first (#595)", function()
+			start()
+			local data = { items = { [20557] = { names = { esES = "Calabaza" }, sources = {
+				{ "vendor", 1214, points = { { 1455, 3000, 4000 } }, price = 25, holiday = 324 },
+				{ "vendor", 3364, points = { { 1455, 3100, 4000 } }, price = 25, holiday = 999 },
+			} } }, npcs = {}, holidays = { [324] = { esES = "Halloween" } } }
+			local pumpkin = ns.Items.Entry(data, 20557, data.items[20557], "esES")
+			assert.are.equal("Solo en Halloween · 25" .. COPPER, pumpkin.sources[1].subtitle)
+			assert.are.equal(324, pumpkin.sources[1].holiday)
+			assert.are.equal("Solo en una festividad · 25" .. COPPER, pumpkin.sources[2].subtitle) -- no name known
+		end)
+
 		it("writes a price with the coins' icons", function()
 			start()
 			assert.are.equal("10" .. SILVER .. " 12" .. COPPER, ns.Items.Money(1012))
