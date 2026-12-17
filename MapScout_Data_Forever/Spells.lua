@@ -233,7 +233,7 @@ pack.categories.spells = function()
 		-- [npcID] = { uiMapID, x, y, faction, names = { [locale] = name }, titles = { ... } }:
 		-- x, y 0-10000 where it was talked to; faction "Alliance", "Horde" or "" (anyone)
 		npcs = {
-			[3484] = { 1413, 5220, 3176, "Horde", names = { esES = "Kil'hala" }, titles = { esES = "Oficial de sastrería" } },
+			[3484] = { 1413, 5221, 3175, "Horde", names = { esES = "Kil'hala" }, titles = { esES = "Oficial de sastrería" } },
 			[3706] = { 1411, 5428, 4281, "Horde", names = { esES = "Tai'jin" }, titles = { esES = "Instructor de sacerdotes" } },
 			[3707] = { 1411, 4241, 6883, "Horde", names = { esES = "Ken'jai" }, titles = { esES = "Instructor de sacerdotes" } },
 			[5941] = { 1411, 5321, 8156, "Horde", names = { esES = "Lau'Tiki" }, titles = { esES = "Pescador" } },

@@ -15,7 +15,7 @@
 -- Source: instance 230: DungeonJournal by Exehn (with permission)
 -- Source: instance 329 (main): DungeonJournal by Exehn (with permission)
 -- Source: instance 329 (service): DungeonJournal by Exehn (with permission)
--- Source: instance 389: harvest (in game)
+-- Source: instance 389: harvest (in game, average of 2 entries)
 -- Source: instance 429 (east): DungeonJournal by Exehn (with permission)
 -- Source: instance 429 (north): DungeonJournal by Exehn (with permission)
 -- Source: instance 429 (west): DungeonJournal by Exehn (with permission)
@@ -57,7 +57,7 @@ pack.categories.dungeons = function()
 			[309] = { "raid", 1434, 5399, 1757, 60 },
 			[329] = { "dungeon", 0, 0, 0, 55 },
 			[349] = { "dungeon", 1443, 2910, 6287, 42 },
-			[389] = { "dungeon", 1454, 5331, 4863, 13 },
+			[389] = { "dungeon", 1454, 5333, 4844, 13 },
 			[409] = { "raid", 0, 0, 0, 60 },
 			[429] = { "dungeon", 0, 0, 0, 54 },
 			[469] = { "raid", 0, 0, 0, 60 },

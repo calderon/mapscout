@@ -29,6 +29,9 @@ pack.categories.gathering = function()
 				book = {
 					[407566] = { 6268, 3628 },
 				},
+				treasure = {
+					[106319] = { 5285, 4440 },
+				},
 			},
 			[1420] = {
 				book = {

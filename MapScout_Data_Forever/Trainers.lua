@@ -57,7 +57,7 @@ pack.categories.trainers = function()
 			{ 1411, 5422, 4200, "esES", "Rawrk", "Instructor de primeros auxilios", "Horde" },
 			{ 1411, 5428, 4281, "esES", "Tai'jin", "Instructor de sacerdotes", "Horde" },
 			{ 1411, 4270, 6740, "esES", "Zor'la", "Instructora novata de herboristería", "Horde" },
-			{ 1413, 5220, 3176, "esES", "Kil'hala", "Oficial de sastrería", "Horde" },
+			{ 1413, 5221, 3175, "esES", "Kil'hala", "Oficial de sastrería", "Horde" },
 			{ 1420, 2113, 4577, "esES", "Angus Manomartillo", "Herrero", "Horde" },
 			{ 1420, 5259, 5560, "esES", "Bowen Brisboise", "Oficial de sastrería", "Horde" },
 			{ 1420, 5946, 5229, "esES", "Carolai Anise", "Oficial alquimista", "Horde" },
