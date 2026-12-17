@@ -1540,6 +1540,8 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3244:1413:532:223,3244,esES,Zancudo de llanura mayor,11,,1413,0.5326,0.223,neutral
 3244:1413:535:219,3244,esES,Zancudo de llanura mayor,12,,1413,0.5356,0.2195,neutral
 3244:1413:541:215,3244,esES,Zancudo de llanura mayor,12,,1413,0.5413,0.2156,neutral
+3245:1413:526:465,3245,esES,Zancudo de llanura Ornery,16,,1413,0.5264,0.4651,hostile
+3245:1413:534:421,3245,esES,Zancudo de llanura Ornery,17,,1413,0.5348,0.4213,hostile
 3246:1413:485:331,3246,esES,Zancudo de llanura flotador,12,,1413,0.4853,0.3317,neutral
 3246:1413:487:321,3246,esES,Zancudo de llanura flotador,12,,1413,0.4879,0.3218,neutral
 3246:1413:491:340,3246,esES,Zancudo de llanura flotador,12,,1413,0.4915,0.3404,neutral
@@ -1553,10 +1555,24 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3255:1413:416:254,3255,esES,Estridador solescama,15,,1413,0.4161,0.2546,hostile
 3255:1413:430:260,3255,esES,Estridador solescama,14,,1413,0.4306,0.2604,hostile
 3255:1413:440:280,3255,esES,Estridador solescama,13,,1413,0.44,0.28,hostile
+3255:1413:521:456,3255,esES,Estridador solescama,15,,1413,0.5217,0.4569,hostile
 3255:1413:528:199,3255,esES,Estridador solescama,15,,1413,0.5285,0.1998,hostile
+3255:1413:532:464,3255,esES,Estridador solescama,13,,1413,0.5327,0.4649,hostile
+3255:1413:534:451,3255,esES,Estridador solescama,14,,1413,0.5345,0.4518,hostile
+3255:1413:536:445,3255,esES,Estridador solescama,14,,1413,0.5364,0.4454,hostile
+3255:1413:539:460,3255,esES,Estridador solescama,15,,1413,0.5395,0.4608,hostile
 3255:1413:557:209,3255,esES,Estridador solescama,13,,1413,0.5579,0.2096,hostile
 3255:1413:582:392,3255,esES,Estridador solescama,13,,1413,0.582,0.3927,hostile
 3255:1413:583:395,3255,esES,Estridador solescama,14,,1413,0.5834,0.3956,hostile
+3256:1413:521:465,3256,esES,Segador solescama,17,,1413,0.521,0.4656,hostile
+3256:1413:523:465,3256,esES,Segador solescama,17,,1413,0.5233,0.4655,hostile
+3256:1413:524:458,3256,esES,Segador solescama,16,,1413,0.5249,0.4589,hostile
+3256:1413:525:456,3256,esES,Segador solescama,17,,1413,0.5253,0.4567,hostile
+3256:1413:526:463,3256,esES,Segador solescama,18,,1413,0.526,0.4638,hostile
+3256:1413:527:465,3256,esES,Segador solescama,16,,1413,0.5276,0.4654,hostile
+3256:1413:529:460,3256,esES,Segador solescama,16,,1413,0.5293,0.46,hostile
+3256:1413:531:474,3256,esES,Segador solescama,18,,1413,0.5319,0.474,hostile
+3256:1413:537:464,3256,esES,Segador solescama,17,,1413,0.5373,0.4644,hostile
 3265:1413:537:250,3265,esES,Cazador Crines de Acero,12,871:3,1413,0.5373,0.2509,hostile
 3265:1413:543:257,3265,esES,Cazador Crines de Acero,12,871:3,1413,0.5433,0.2576,hostile
 3265:1413:549:270,3265,esES,Cazador Crines de Acero,12,871:3,1413,0.5497,0.2706,hostile
@@ -1600,14 +1616,70 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3273:1413:434:259,3273,esES,Tormento Kolkar,14,,1413,0.4344,0.2599,hostile
 3273:1413:435:238,3273,esES,Tormento Kolkar,13,,1413,0.4353,0.2389,hostile
 3273:1413:444:222,3273,esES,Tormento Kolkar,14,,1413,0.4449,0.2221,hostile
+3273:1413:536:401,3273,esES,Tormento Kolkar,14,,1413,0.5366,0.4011,hostile
+3273:1413:537:397,3273,esES,Tormento Kolkar,13,,1413,0.5371,0.3973,hostile
 3273:1413:549:372,3273,esES,Tormento Kolkar,13,,1413,0.5493,0.3728,hostile
+3274:1413:517:465,3274,esES,Corremanadas Kolkar,14,,1413,0.5178,0.465,hostile
+3274:1413:524:450,3274,esES,Corremanadas Kolkar,14,,1413,0.5241,0.4506,hostile
+3274:1413:524:455,3274,esES,Corremanadas Kolkar,15,,1413,0.5246,0.4554,hostile
+3274:1413:527:446,3274,esES,Corremanadas Kolkar,14,,1413,0.527,0.4463,hostile
+3274:1413:532:452,3274,esES,Corremanadas Kolkar,14,,1413,0.5328,0.4525,hostile
+3274:1413:533:425,3274,esES,Corremanadas Kolkar,15,,1413,0.5339,0.4254,hostile
+3274:1413:537:389,3274,esES,Corremanadas Kolkar,15,,1413,0.5376,0.3894,hostile
+3274:1413:537:400,3274,esES,Corremanadas Kolkar,14,,1413,0.5377,0.4004,hostile
+3275:1413:530:427,3275,esES,Maleante Kolkar,15,,1413,0.5302,0.4271,hostile
+3275:1413:530:441,3275,esES,Maleante Kolkar,16,,1413,0.5309,0.4416,hostile
+3275:1413:531:426,3275,esES,Maleante Kolkar,15,,1413,0.5315,0.4261,hostile
+3275:1413:531:449,3275,esES,Maleante Kolkar,15,,1413,0.5318,0.4499,hostile
+3275:1413:532:414,3275,esES,Maleante Kolkar,16,,1413,0.5327,0.4146,hostile
+3275:1413:532:420,3275,esES,Maleante Kolkar,16,,1413,0.5322,0.4204,hostile
+3275:1413:538:433,3275,esES,Maleante Kolkar,15,,1413,0.5381,0.4334,hostile
+3275:1413:539:432,3275,esES,Maleante Kolkar,16,,1413,0.5391,0.4329,hostile
+3275:1413:541:465,3275,esES,Maleante Kolkar,15,,1413,0.5413,0.4658,hostile
+3275:1413:542:465,3275,esES,Maleante Kolkar,16,,1413,0.5428,0.4655,hostile
 3281:1411:408:669,3281,esES,Sarkoth,4,,1411,0.4084,0.6694,hostile
 3394:1413:427:237,3394,esES,Barak Aterrakodos,16,,1413,0.4272,0.2375,hostile
 3394:1413:427:239,3394,esES,Barak Aterrakodos,16,,1413,0.4274,0.2395,hostile
+3395:1413:529:414,3395,esES,Verog el Derviche,18,,1413,0.5299,0.4148,hostile
+3397:1413:526:444,3397,esES,Hemocargador Kolkar,15,,1413,0.5263,0.4447,hostile
+3397:1413:526:448,3397,esES,Hemocargador Kolkar,15,,1413,0.5264,0.448,hostile
+3397:1413:529:417,3397,esES,Hemocargador Kolkar,15,,1413,0.529,0.4177,hostile
+3397:1413:530:440,3397,esES,Hemocargador Kolkar,15,,1413,0.5306,0.4409,hostile
+3397:1413:530:443,3397,esES,Hemocargador Kolkar,14,,1413,0.5305,0.4432,hostile
+3397:1413:530:452,3397,esES,Hemocargador Kolkar,14,,1413,0.53,0.4523,hostile
+3397:1413:534:402,3397,esES,Hemocargador Kolkar,15,,1413,0.5343,0.4027,hostile
+3397:1413:540:411,3397,esES,Hemocargador Kolkar,14,,1413,0.5407,0.4118,hostile
+3397:1413:546:431,3397,esES,Hemocargador Kolkar,14,,1413,0.5468,0.4318,hostile
+3425:1413:436:327,3425,esES,Merodeador de la savana,14,,1413,0.4369,0.3274,hostile
+3425:1413:439:312,3425,esES,Merodeador de la savana,15,,1413,0.4399,0.3123,hostile
+3425:1413:441:309,3425,esES,Merodeador de la savana,15,,1413,0.4414,0.3091,hostile
+3425:1413:441:318,3425,esES,Merodeador de la savana,14,,1413,0.4412,0.3184,hostile
+3425:1413:441:320,3425,esES,Merodeador de la savana,14,,1413,0.4413,0.3201,hostile
+3425:1413:441:324,3425,esES,Merodeador de la savana,15,,1413,0.4416,0.324,hostile
+3461:1413:463:386,3461,esES,Quijaforte del oasis,15,,1413,0.4636,0.3864,hostile
+3461:1413:466:391,3461,esES,Quijaforte del oasis,16,,1413,0.466,0.3916,hostile
+3461:1413:466:394,3461,esES,Quijaforte del oasis,16,,1413,0.4662,0.3945,hostile
+3461:1413:466:396,3461,esES,Quijaforte del oasis,15,,1413,0.4667,0.3965,hostile
+3461:1413:468:397,3461,esES,Quijaforte del oasis,15,,1413,0.4681,0.3974,hostile
+3461:1413:469:397,3461,esES,Quijaforte del oasis,16,,1413,0.4695,0.3978,hostile
+3461:1413:470:401,3461,esES,Quijaforte del oasis,16,,1413,0.4704,0.4018,hostile
+3461:1413:478:405,3461,esES,Quijaforte del oasis,16,,1413,0.4789,0.4058,hostile
+3461:1413:548:431,3461,esES,Quijaforte del oasis,15,,1413,0.5487,0.4312,hostile
 3939:1413:537:250,3939,esES,Lobo Crines de Acero,8,,1413,0.5373,0.2507,hostile
 3939:1413:543:257,3939,esES,Lobo Crines de Acero,8,,1413,0.5433,0.2576,hostile
 3939:1413:549:270,3939,esES,Lobo Crines de Acero,8,,1413,0.5497,0.2706,hostile
 4127:1413:419:255,4127,esES,Hiena Dentecenado,16,,1413,0.4197,0.255,hostile
+4127:1413:540:411,4127,esES,Hiena Dentecenado,15,,1413,0.5407,0.4118,hostile
+4316:1413:519:465,4316,esES,Can de manada Kolkar,13,,1413,0.5195,0.4654,hostile
+4316:1413:524:446,4316,esES,Can de manada Kolkar,13,,1413,0.5246,0.446,hostile
+4316:1413:524:450,4316,esES,Can de manada Kolkar,13,,1413,0.5241,0.4506,hostile
+4316:1413:524:455,4316,esES,Can de manada Kolkar,13,,1413,0.5246,0.4554,hostile
+4316:1413:528:447,4316,esES,Can de manada Kolkar,13,,1413,0.5283,0.4479,hostile
+4316:1413:532:452,4316,esES,Can de manada Kolkar,13,,1413,0.5328,0.4525,hostile
+4316:1413:533:420,4316,esES,Can de manada Kolkar,13,,1413,0.5337,0.4209,hostile
+4316:1413:533:425,4316,esES,Can de manada Kolkar,13,,1413,0.5339,0.4254,hostile
+4316:1413:537:389,4316,esES,Can de manada Kolkar,13,,1413,0.5376,0.3894,hostile
+4316:1413:537:400,4316,esES,Can de manada Kolkar,13,,1413,0.5377,0.4004,hostile
 5826:1411:470:496,5826,esES,Geoseñor motas,9,,1411,0.4701,0.4967,hostile
 5837:1413:471:235,5837,esES,Brazorroca,15,,1413,0.4712,0.2353,hostile
 6250:1436:281:361,6250,esES,Reptador,11,,1436,0.2813,0.3611,hostile
