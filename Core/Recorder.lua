@@ -111,9 +111,19 @@ end
 
 -- The kind, ID and spawn in a GUID ("Creature-0-1-2-3-1234-0000" ->
 -- "Creature", 1234, "0000"). The spawn tells apart NPCs that share an ID.
-function Recorder.ParseGUID(guid)
-	if type(guid) ~= "string" then
+-- A value the game lets an addon read, else nil: inside instances it hands
+-- some over as secret values (names, GUIDs, texts), and reading one as text
+-- is an error (#249, #430, #591)
+function Recorder.Readable(value)
+	if value == nil or (issecretvalue and issecretvalue(value)) then
 		return nil
+	end
+	return value
+end
+
+function Recorder.ParseGUID(guid)
+	if type(guid) ~= "string" or not Recorder.Readable(guid) then
+		return nil -- none, or a secret one (a player inside an instance, #591)
 	end
 	local kind, _, _, _, _, id, spawn = strsplit("-", guid)
 	return kind, tonumber(id), spawn

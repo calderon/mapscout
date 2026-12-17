@@ -133,8 +133,8 @@ end
 
 -- text without the player in it (pure: words from Recorder.PlayerWords)
 function Recorder.Anonymize(text, words)
-	if type(text) ~= "string" or text == "" then
-		return nil
+	if type(text) ~= "string" or not Recorder.Readable(text) or text == "" then
+		return nil -- none, or secret (inside an instance, #591)
 	end
 	for _, token in ipairs({ "N", "R", "C" }) do
 		local list = words[token] or {}
@@ -212,13 +212,17 @@ local function itemName(itemID)
 	return ok and type(name) == "string" and name ~= "" and name or nil
 end
 
+local function guidOfWindowRaw()
+	return UnitGUID("questnpc") or UnitGUID("npc")
+end
+
 -- Who the quest window is with: an NPC or an object where the player stands
 -- (with its name), or the bag item that started it (with its name, no place)
 function Recorder.QuestWho(itemID)
 	if positive(itemID) then
 		return { kind = "item", id = itemID, name = itemName(itemID) }
 	end
-	local kind, id, spawn = Recorder.ParseGUID(UnitGUID("questnpc") or UnitGUID("npc"))
+	local kind, id, spawn = Recorder.ParseGUID(guidOfWindowRaw())
 	if not id then
 		return nil
 	end
@@ -231,17 +235,19 @@ function Recorder.QuestWho(itemID)
 	else
 		return nil
 	end
-	who.name = UnitName("questnpc") or UnitName("npc")
+	who.name = Recorder.Readable(UnitName("questnpc") or UnitName("npc"))
 	return who
 end
 
+-- The quest window's unit's GUID, or nil when the game keeps it secret (a
+-- quest shared by a player inside an instance, #591): compared as text after
 local function guidOfWindow()
-	return UnitGUID("questnpc") or UnitGUID("npc")
+	return Recorder.Readable(UnitGUID("questnpc") or UnitGUID("npc"))
 end
 
 local function base(step, questID, title)
 	local sex = UnitSex("player")
-	return { id = questID, step = step, title = title, locale = GetLocale(), sex = (sex == 2 or sex == 3) and sex or nil,
+	return { id = questID, step = step, title = Recorder.Readable(title), locale = GetLocale(), sex = (sex == 2 or sex == 3) and sex or nil,
 		at = time() }
 end
 
