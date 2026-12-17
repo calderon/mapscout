@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.4.0](https://github.com/calderon/mapscout/compare/v2.3.0...v2.4.0) (2026-12-17)
+
+
+### Features
+
+* a key binding that opens the map with the cursor in the search box ([c992cb4](https://github.com/calderon/mapscout/commit/c992cb46819e5a26038791fb34673092228cdafa)), refs [#586](https://github.com/calderon/mapscout/issues/586)
+* drop the areas note from a result's tooltip ([94d6a82](https://github.com/calderon/mapscout/commit/94d6a825823e6cb111afade4b8212b0e623330ec)), refs [#587](https://github.com/calderon/mapscout/issues/587)
+* find more creatures, items and quests ([cc9284a](https://github.com/calderon/mapscout/commit/cc9284a198228edf4376af5cf70fd0c0d4aff70b)), refs [#513](https://github.com/calderon/mapscout/issues/513)
+* say why a provider was turned off for errors in its options row ([6e214c2](https://github.com/calderon/mapscout/commit/6e214c212fc2908c4722c77bf0c2de8373b3bbd9)), refs [#51](https://github.com/calderon/mapscout/issues/51)
+
+
+### Bug Fixes
+
+* list an NPC once when it is a service or trainer too ([fb4fc98](https://github.com/calderon/mapscout/commit/fb4fc98a6119c98cafdf73538e5d83ab9c1ff2f1)), refs [#99](https://github.com/calderon/mapscout/issues/99)
+* skip secret values when a quest is shared inside a dungeon ([5bee995](https://github.com/calderon/mapscout/commit/5bee995e2405a902ec8006314a9dfadfa007938b)), refs [#591](https://github.com/calderon/mapscout/issues/591)
+
 ## [2.3.0](https://github.com/calderon/mapscout/compare/v2.2.0...v2.3.0) (2026-12-16)
 
 
