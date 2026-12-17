@@ -21,7 +21,7 @@ describe("UI/QuestOpen.lua", function()
 		ns.Map = { IsShown = function() return mapOpen end }
 		ns.QuestDetails = { InLog = function() return true end }
 		ns.QuestInfo = { FromLog = function(id) return { questID = id, title = "Chol'aruk el Devorador" } end }
-		ns.QuestWindow = { Open = function(info, result) opened = { info = info, result = result } end }
+		ns.QuestWindow = { Open = function(info, result, opts) opened = { info = info, result = result, opts = opts } end }
 		ns.SearchBar = { box = box, Search = function() end }
 		LoadAddonFile("UI/QuestOpen.lua", ns)
 		QO = ns.QuestOpen
@@ -60,6 +60,7 @@ describe("UI/QuestOpen.lua", function()
 		assert.are.equal("mapscout", QO.MapShown())
 		assert.are.equal(850, opened.info.questID)
 		assert.are.equal(850, opened.result.item.entry.questID)
+		assert.is_true(opened.opts.fromLog) -- its "Back" leads to the quest log (#601)
 		assert.are.equal("Chol'aruk el Devorador", box.text)
 		assert.is_nil(selectedTab)
 	end)
@@ -75,6 +76,11 @@ describe("UI/QuestOpen.lua", function()
 		RunTimers()
 		assert.is_nil(opened)
 		hooked(851)
+		RunTimers()
+		assert.are.equal(851, opened.info.questID)
+		opened = nil
+		QO.Reset() -- back in the quest log's list (#601)
+		hooked(851) -- the same quest clicked again: ours again
 		RunTimers()
 		assert.are.equal(851, opened.info.questID)
 	end)

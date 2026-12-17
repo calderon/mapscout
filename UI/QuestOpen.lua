@@ -54,6 +54,12 @@ function QuestOpen.Forget()
 	lastQuest, lastAt = nil, nil
 end
 
+-- Back in the quest log's list (#601): the next click, on the same quest
+-- too, is a new one (else the same quest again is taken for a repeat)
+function QuestOpen.Reset()
+	current = nil
+end
+
 -- What to do when the map has opened and laid out (UI/SidePanel.lua): "log"
 -- (leave the game's quest log in front), "mapscout" (our window for the
 -- quest) or nil (as always), and the quest
@@ -80,7 +86,7 @@ function QuestOpen.ShowInMapScout(questID)
 		box:SetCursorPosition(#info.title)
 		ns.SearchBar.Search()
 	end
-	ns.QuestWindow.Open(info, result)
+	ns.QuestWindow.Open(info, result, { fromLog = true }) -- "Back" leads to the log (#601)
 end
 
 -- The map has opened and laid out its quest panel, or a quest was chosen
