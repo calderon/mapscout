@@ -191,6 +191,37 @@ describe("Core/RecorderQuests.lua", function()
 		assert.are.same({ kind = "item", id = 7000 }, quests()[1].who)
 	end)
 
+	describe("a quest shared by a player (#591)", function()
+		it("has no giver: the player who shared it isn't one", function()
+			npc.guid = "Player-1234-0ABCDEF0"
+			npc.name = "Thrall"
+			frame:Fire("QUEST_DETAIL", 0)
+			local record = quests()[1]
+			assert.are.equal(333, record.id)
+			assert.is_nil(record.who)
+		end)
+
+		it("inside an instance, skips what the game keeps secret, never an error", function()
+			local secret = {}
+			npc.guid, npc.name = "Player-1234-SECRET", "Secreto"
+			secret[npc.guid], secret[npc.name] = true, true
+			window.text = "Un texto secreto"
+			secret[window.text] = true
+			StubGlobals({ issecretvalue = function(value) return secret[value] == true end })
+			frame:Fire("QUEST_DETAIL", 0)
+			local offer = quests()[1]
+			assert.are.same({ 333, "Harlan necesita un nuevo suministro" }, { offer.id, offer.title })
+			assert.is_nil(offer.who)
+			assert.is_nil(offer.text) -- secret: left out
+			assert.are.equal("Lleva el paño a Rema.", offer.objective) -- readable: kept
+			window.reward = "Gracias"
+			secret[window.reward] = true
+			frame:Fire("QUEST_COMPLETE")
+			assert.are.equal("complete", quests()[2].step)
+			assert.is_nil(quests()[2].completion)
+		end)
+	end)
+
 	it("tells a quest offered by an object, with its name", function()
 		npc.guid = "GameObject-0-1-2-3-1561-000"
 		npc.name = "Cartel de se busca"
