@@ -30,31 +30,15 @@ ResultDetails.asked, ResultDetails.missing = {}, {}
 -- The icon the game gives an item it doesn't know (the question mark)
 ResultDetails.UNKNOWN_ICONS = { [134400] = true, ["Interface\\Icons\\INV_Misc_QuestionMark"] = true }
 ResultDetails.MODEL_WAIT, ResultDetails.MODEL_TRIES = 0.3, 8 -- a model not loaded yet: asked again (2.4 s in all)
-ResultDetails.MODEL_DISTANCE = 1.3 -- the model's camera, farther than the game's default, until it loads
--- Once loaded, each model's own (#561): the game's camera looks at the
--- model's middle (its target's height) from a distance; how tall it looks is
--- that height over the distance. A centaur (0.66 from 4.3) needs the camera
--- farther than an infernal (1.1 from 13): the camera's scale is that times
--- MODEL_FIT, between MODEL_MIN and MODEL_MAX (probe, 16/12/2026)
-ResultDetails.MODEL_FIT, ResultDetails.MODEL_MIN, ResultDetails.MODEL_MAX = 12.5, 0.7, 2.4
+ResultDetails.MODEL_DISTANCE = 1.5 -- the model's camera, a bit farther than the game's own: one for all
+-- (#599: the game's camera tells nothing that sets a centaur, which needs it
+-- farther, apart from a boar of the same reading; 1.5 suits most)
+-- The models that need another, by their model file (one file is every
+-- look of a kind of creature): checked in the game one by one
+ResultDetails.MODEL_DISTANCES = {
+	[123170] = 2.4, -- centaurs (Vaquero Kolkar): long and tall, cut at 1.5
+}
 
--- The camera's scale for a loaded model, from where the game put its camera
-function ResultDetails.CameraScale(model)
-	if not (model.GetCameraPosition and model.GetCameraTarget) then
-		return ResultDetails.MODEL_DISTANCE
-	end
-	local ok, px, py, pz = pcall(model.GetCameraPosition, model)
-	local ok2, tx, ty, tz = pcall(model.GetCameraTarget, model)
-	if not (ok and ok2 and px and tx and tz) then
-		return ResultDetails.MODEL_DISTANCE
-	end
-	local distance = math.sqrt((px - tx) ^ 2 + (py - ty) ^ 2 + (pz - tz) ^ 2)
-	if distance <= 0 or tz <= 0 then
-		return ResultDetails.MODEL_DISTANCE
-	end
-	local scale = ResultDetails.MODEL_FIT * tz / distance
-	return math.max(ResultDetails.MODEL_MIN, math.min(ResultDetails.MODEL_MAX, scale))
-end
 ResultDetails.LEVEL = 2 -- as the quest card: over the side panel, under the @ suggestions
 
 -- Building the card ------------------------------------------------------------
@@ -661,6 +645,21 @@ function ResultDetails.Display(model)
 	return ok and display ~= 0 and display or nil
 end
 
+-- Its camera at MODEL_DISTANCE: when the model loads (loading puts the
+-- game's camera back) and each time it is shown again (scrolled back into
+-- sight, the card back: the game puts its camera back then too, untold, #599)
+function ResultDetails.FitCamera(model)
+	if not model.SetCamDistanceScale then
+		return nil
+	end
+	local ok, file = pcall(function()
+		return model.GetModelFileID and model:GetModelFileID()
+	end)
+	local scale = ok and file and ResultDetails.MODEL_DISTANCES[file] or ResultDetails.MODEL_DISTANCE
+	model:SetCamDistanceScale(scale)
+	return scale
+end
+
 -- The creature asked for has its own model (its look isn't the last
 -- creature's): it shows. true when it does.
 function ResultDetails.ModelReady(model)
@@ -1001,9 +1000,18 @@ local function build()
 	end)
 	if model.SetCamDistanceScale then
 		model:SetScript("OnModelLoaded", function(self)
-			self:SetCamDistanceScale(1) -- loading puts the camera back: measured at the game's own
-			self:SetCamDistanceScale(ResultDetails.CameraScale(self))
+			ResultDetails.FitCamera(self)
 			ResultDetails.ModelReady(self)
+		end)
+		-- shown again (scrolled back into sight, the card back): the game puts
+		-- its camera back without telling (no OnModelLoaded): now and once drawn (#599)
+		model:HookScript("OnShow", function(self)
+			ResultDetails.FitCamera(self)
+			C_Timer.After(0, function()
+				if self:IsShown() then
+					ResultDetails.FitCamera(self)
+				end
+			end)
 		end)
 	end
 	model:SetScript("OnMouseUp", function(self)

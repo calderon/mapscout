@@ -165,18 +165,6 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.equal(4, #last) -- the ring is gone: the game hasn't it, it can't drop here
 	end)
 
-	it("pulls the camera back more for a model that looks tall from where the game puts it (#561)", function()
-		local function model(pos, target)
-			return { GetCameraPosition = function() return unpack(pos) end,
-				GetCameraTarget = function() return unpack(target) end }
-		end
-		local centaur = ns.ResultDetails.CameraScale(model({ 4.23, -0.11, 1.63 }, { -0.10, 0.35, 0.66 }))
-		local infernal = ns.ResultDetails.CameraScale(model({ 8.98, 0, 1.15 }, { -3.97, 0, 1.15 }))
-		assert.is_true(centaur > infernal)
-		assert.is_true(centaur <= ns.ResultDetails.MODEL_MAX and infernal >= ns.ResultDetails.MODEL_MIN)
-		assert.are.equal(ns.ResultDetails.MODEL_DISTANCE, ns.ResultDetails.CameraScale({})) -- can't tell
-	end)
-
 	it("opens a creature's card from one of its points in the list (#561)", function()
 		local boar = result()
 		local point = { item = { provider = "creatures", key = boar.item.key,
@@ -258,6 +246,17 @@ describe("UI/ResultDetails.lua", function()
 			end
 			assert.are.same({ ns.L.DETAILS_SELLS }, headings) -- no spells: no "Teaches"
 		end)
+	end)
+
+	it("puts its camera at one scale for all, each time the model loads or shows (#599)", function()
+		local scales, file = {}, 999
+		local model = { SetCamDistanceScale = function(_, scale) scales[#scales + 1] = scale end,
+			GetModelFileID = function() return file end }
+		ns.ResultDetails.FitCamera(model)
+		ns.ResultDetails.FitCamera(model)
+		file = 123170 -- a centaur: farther, its own
+		ns.ResultDetails.FitCamera(model)
+		assert.are.same({ 1.5, 1.5, 2.4 }, scales)
 	end)
 
 	it("says where its data comes from", function()
