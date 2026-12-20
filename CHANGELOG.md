@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.5.0](https://github.com/calderon/mapscout/compare/v2.4.0...v2.5.0) (2026-12-20)
+
+
+### Features
+
+* find more creatures, items, quests, spells and holiday stock ([14e1079](https://github.com/calderon/mapscout/commit/14e1079b33175476e5ee832b53be0a89a5b02410)), refs [#514](https://github.com/calderon/mapscout/issues/514)
+* find vendors by name ([a5f1dd6](https://github.com/calderon/mapscout/commit/a5f1dd65d7b2ff53dd1e00277123ed2f366cdb9f)), refs [#611](https://github.com/calderon/mapscout/issues/611)
+* show an NPC's model, what it sells and what it teaches ([51d1bb0](https://github.com/calderon/mapscout/commit/51d1bb0a77c309a74af16c6ede16f4d820d08de7)), refs [#594](https://github.com/calderon/mapscout/issues/594)
+* tell seasonal stock apart by the holiday it was seen in ([be76337](https://github.com/calderon/mapscout/commit/be763375341a1e68266b02e18498068db2edac55)), refs [#595](https://github.com/calderon/mapscout/issues/595)
+
+
+### Bug Fixes
+
+* go back to the quest log from a quest opened there ([074dd95](https://github.com/calderon/mapscout/commit/074dd95e89b1ff814cc3009ac84edb4f78643920)), refs [#601](https://github.com/calderon/mapscout/issues/601)
+* keep a card's model at one size while scrolling ([a7e8cae](https://github.com/calderon/mapscout/commit/a7e8cae77289e9a26c3f794167dd79ef9c5da478)), refs [#599](https://github.com/calderon/mapscout/issues/599)
+* mark stock as seasonal only with proof ([91964af](https://github.com/calderon/mapscout/commit/91964af618faac164899996579abcf643b136b23)), refs [#609](https://github.com/calderon/mapscout/issues/609)
+* tell other addons a shared result's place even without a pin ([d1780fa](https://github.com/calderon/mapscout/commit/d1780fa1760d7798779749738321ea8e61242999)), refs [#103](https://github.com/calderon/mapscout/issues/103)
+
 ## [2.4.0](https://github.com/calderon/mapscout/compare/v2.3.0...v2.4.0) (2026-12-17)
 
 
