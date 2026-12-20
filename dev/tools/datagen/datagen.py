@@ -230,7 +230,8 @@ def main(argv=None):
         sum(1 for a in found_areas if a["kind"] == "area"), sum(1 for a in found_areas if a["kind"] == "point")))
     quest_rows = list(questitems.read(HARVEST).values())
     item_names = items.names(drops.loot_points(HARVEST))
-    vendor_sources, vendor_names, unplaced = vendors.sources(HARVEST)
+    vendor_sources, vendor_names, unplaced = vendors.sources(
+        HARVEST, holiday_vendors=vendors.holiday_vendors(os.path.join(MANUAL, "holiday_vendors.csv")))
     for npc in unplaced:
         print("vendors: NPC %d has no place in harvest/npcs.csv: what it sells is left out" % npc)
     sold_only = [item for item in vendor_sources if item not in item_names]

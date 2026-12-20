@@ -18,9 +18,16 @@ vendor_items.csv: one row per NPC and item.
               marks), without what that cost is
   holidays    the game's calendar holidays it was seen during, their event
               IDs joined by "|" (#595), empty when none
-  anytime     1 once seen with no holiday on; with holidays and no anytime,
-              it is only sold during them. Rows from before #595 have neither:
-              nothing is known, and they count as sold any time.
+  anytime     1 once seen with no holiday on. Rows from before #595 have
+              neither: nothing is known, and they count as sold any time.
+
+An item is sold only during a holiday (#609) when there is proof of it:
+  - its vendor was also seen with no holiday on (some row of it has
+    anytime) and the item wasn't there then (seen during a holiday only), or
+  - its vendor only comes during a holiday: manual/holiday_vendors.csv
+    (npc, holiday, name, checked), every item it sells.
+Without proof, nothing is marked: a vendor first recorded during a holiday
+(all of it was seen then) isn't taken for a holiday vendor.
 
 harvest/holidays.csv: each holiday's name, as the game's calendar wrote it
 (id, locale, name), for the pack.
@@ -183,7 +190,37 @@ def npcs(folder):
         return {int(row["npc"]): row for row in csv.DictReader(source)}
 
 
-def sources(folder, npc_rows=None):
+def holiday_vendors(path):
+    """{npc: holiday} of manual/holiday_vendors.csv (vendors who only come
+    during a holiday, checked in the game); each row needs who checked it."""
+    if not path or not os.path.exists(path):
+        return {}
+    with open(path, newline="", encoding="utf-8") as source:
+        lines = [line for line in source if line.strip() and not line.lstrip().startswith("#")]
+    found = {}
+    for row in csv.DictReader(lines):
+        if not (row.get("checked") or "").strip():
+            raise ValueError("%s: vendor %s needs who checked it" % (path, row.get("npc")))
+        found[int(row["npc"])] = int(row["holiday"])
+    return found
+
+
+def seasonal(rows, holiday_vendors=None):
+    """{(npc, item): holiday} of the items sold only during a holiday, with
+    proof (see above)."""
+    seen_anytime = {npc for (npc, _), row in rows.items() if row.get("anytime")}
+    out = {}
+    for (npc, item), row in rows.items():
+        if holiday_vendors and npc in holiday_vendors:
+            out[(npc, item)] = holiday_vendors[npc]
+            continue
+        ids = _holiday_ids(row.get("holidays"))
+        if ids and not row.get("anytime") and npc in seen_anytime:
+            out[(npc, item)] = min(ids)
+    return out
+
+
+def sources(folder, npc_rows=None, holiday_vendors=None):
     """({item: [source]}, {npc: {locale: name}}, [npc not placed]): each
     vendor of an item as a pack source {"kind": "vendor", "id", "points":
     [[uiMap, x, y]], "price", "quantity", "limited", "extended", "faction"}
@@ -191,7 +228,9 @@ def sources(folder, npc_rows=None):
     because npcs.csv has no place for them."""
     npc_rows = npcs(folder) if npc_rows is None else npc_rows
     out, names, missing = {}, {}, set()
-    for (npc, item), row in sorted(read(folder).items()):
+    rows = read(folder)
+    season = seasonal(rows, holiday_vendors)
+    for (npc, item), row in sorted(rows.items()):
         place = npc_rows.get(npc)
         if not place or not place.get("uiMap") or place.get("x") in (None, ""):
             missing.add(npc)
@@ -203,9 +242,8 @@ def sources(folder, npc_rows=None):
             "price": _int(row.get("price")), "quantity": max(_int(row.get("quantity"), 1), 1),
             "limited": bool(row.get("limited")), "extended": bool(row.get("extended")),
             "faction": faction if faction in ("Alliance", "Horde") else None,
-            # only sold during holidays (#595): seen in some, never with none on
-            "holiday": min(_holiday_ids(row.get("holidays")))
-            if _holiday_ids(row.get("holidays")) and not row.get("anytime") else None})
+            # only sold during a holiday, with proof (#609)
+            "holiday": season.get((npc, item))})
         if place.get("name"):
             names.setdefault(npc, {})[place.get("locale") or "esES"] = place["name"]
     return out, names, sorted(missing)

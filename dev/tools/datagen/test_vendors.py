@@ -37,21 +37,39 @@ class Vendors(unittest.TestCase):
         self.assertEqual("25", vendors.read(self.folder)[(295, 4540)]["price"])
 
     def test_marks_items_seen_only_during_holidays(self):
-        """#595: holidays seen, added up; with none on once, sold any time."""
+        """#595, #609: holidays seen, added up; marked only with proof."""
         vendors.import_saved(self.folder, stock(295, {
             20557: {"price": 25, "quantity": 1, "holidays": {324: "Halloween", 1841: "Llamamiento a las armas"}},
             4540: {"price": 25, "quantity": 1, "holidays": {324: "Halloween"}}}))
+        npc_rows = {295: {"uiMap": "1429", "x": "0.4", "y": "0.6", "name": "Tabernero Farley", "locale": "esES"},
+                    13420: {"uiMap": "1454", "x": "0.53", "y": "0.65", "name": "Penney", "locale": "esES"}}
+        found, _, _ = vendors.sources(self.folder, npc_rows)
+        self.assertIsNone(found[20557][0]["holiday"])  # all seen during Hallow's End: no proof yet
         vendors.import_saved(self.folder, stock(295, {4540: {"price": 25, "quantity": 1, "anytime": True},
                                                       159: {"price": 20, "quantity": 1}}))
         rows = vendors.read(self.folder)
         self.assertEqual(("324", ""), (rows[(295, 20557)]["holidays"], rows[(295, 20557)]["anytime"]))
         self.assertEqual(("324", "1"), (rows[(295, 4540)]["holidays"], rows[(295, 4540)]["anytime"]))
         self.assertEqual({324: {"esES": "Halloween"}}, vendors.holiday_names(self.folder))
-        npc_rows = {295: {"uiMap": "1429", "x": "0.4", "y": "0.6", "name": "Tabernero Farley", "locale": "esES"}}
         found, _, _ = vendors.sources(self.folder, npc_rows)
-        self.assertEqual(324, found[20557][0]["holiday"])  # only during Hallow's End
+        self.assertEqual(324, found[20557][0]["holiday"])  # its vendor seen out of it, without it: proof
         self.assertIsNone(found[4540][0]["holiday"])  # seen out of it too
         self.assertIsNone(found[159][0]["holiday"])  # before #595 nothing is known: any time
+
+    def test_holiday_only_vendors_by_hand(self):
+        """#609: a vendor who only comes during a holiday, listed by hand: all it sells."""
+        vendors.import_saved(self.folder, {13420: {"npc": 13420, "name": "Penney", "locale": "esES", "items": {
+            17201: {"price": 240, "quantity": 1, "holidays": {141: "Festival de Invierno"}}}}})
+        path = os.path.join(self.folder, "holiday_vendors.csv")
+        with open(path, "w", encoding="utf-8") as out:
+            out.write("# a comment\nnpc,holiday,name,checked\n13420,141,Penney,Daniel 2026-12-17\n")
+        npc_rows = {13420: {"uiMap": "1454", "x": "0.53", "y": "0.65", "name": "Penney", "locale": "esES"}}
+        found, _, _ = vendors.sources(self.folder, npc_rows, vendors.holiday_vendors(path))
+        self.assertEqual(141, found[17201][0]["holiday"])
+        with open(path, "w", encoding="utf-8") as out:
+            out.write("npc,holiday,name,checked\n13420,141,Penney,\n")
+        with self.assertRaises(ValueError):
+            vendors.holiday_vendors(path)  # who checked it is required
 
     def test_skips_broken_records(self):
         self.assertEqual((0, 0), vendors.import_saved(self.folder, {

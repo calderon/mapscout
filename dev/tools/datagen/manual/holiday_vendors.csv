@@ -1,0 +1,7 @@
+# Vendors who only come during a holiday (see vendors.py, #609): everything
+# they sell is marked with that holiday. holiday: the calendar's event ID
+# (141 Feast of Winter Veil, 324 Hallow's End, 327 Lunar Festival, 335 Love
+# is in the Air, 181 Noblegarden, 201 Children's Week, 341 Midsummer, 321
+# Harvest Festival, 263/264 Darkmoon Faire). checked: who saw it and when.
+npc,holiday,name,checked
+13420,141,Penney Cobrellizco,"Daniel talked to her 2026-12-17 in Orgrimmar: title Pastos de Bosquehumeante (Smokywood Pastures), gossip about seasonal goods"
