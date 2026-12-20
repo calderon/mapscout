@@ -93,6 +93,9 @@ describe("UI/SidePanel.lua", function()
 			}
 			assert.are.equal("quests", SidePanel.HighestTab(frames, 1282).frame)
 			assert.is_nil(SidePanel.HighestTab({ frames[4], frames[5], frames[6] }, 1282))
+			-- a little into the quest panel, as EasyFind 5.15's (#614); not a button well inside it
+			assert.are.equal("inset", SidePanel.HighestTab({ tab("inset", 878, { left = 1273, right = 1328 }) }, 1282).frame)
+			assert.is_nil(SidePanel.HighestTab({ tab("inside", 878, { left = 1256, right = 1286 }) }, 1282))
 		end)
 	end)
 
