@@ -211,8 +211,12 @@ function Share.Send(result, channel, target)
 		pcall(SendChatMessage, text, channel)
 	end
 	ns.Print(L.SHARE_SENT:format(name or "?"))
+	-- other addons are told the result's place even when the line carries no
+	-- pin (#103: a quest's giver, a roaming creature's nearest spot), as in
+	-- 2.2: Bridge sends that place along as a stop
+	place = place or Share.PlaceOf(result)
 	if not place then
-		return true -- no place sent: other addons (Bridge's stops) aren't told
+		return true -- no place at all: nothing to tell
 	end
 	if ns.Callbacks and ns.Callbacks.Has("RESULT_SHARED") then
 		ns.Callbacks.Fire("RESULT_SHARED", ns.PublicResult(result),

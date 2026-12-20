@@ -127,7 +127,7 @@ describe("UI/Share.lua", function()
 		assert.truthy(ChatLog[#ChatLog]:find("shared: Banco de Forjaz", 1, true))
 	end)
 
-	it("a creature that roams areas sends its name and zones, no pin, and other addons aren't told", function()
+	it("a creature that roams areas sends its name and zones, no pin, and other addons are told its place", function()
 		group.guild = true
 		local got = 0
 		MapScoutAPI:RegisterCallback("Bridge", "RESULT_SHARED", function() got = got + 1 end)
@@ -140,7 +140,7 @@ describe("UI/Share.lua", function()
 		ns.Menu.For(infernal)[1].children[1].OnClick()
 		assert.are.equal("[MapScout: Infernal]: Durotar, Los Baldíos, Vallefresno and 2 more", sent[1].text)
 		assert.is_nil(pin) -- no map pin set for it
-		assert.are.equal(0, got)
+		assert.are.equal(1, got) -- other addons still told its place (#103: Bridge's stop)
 	end)
 
 	it("sends the game's own link of an item or a quest, for everyone (#561)", function()
@@ -170,6 +170,15 @@ describe("UI/Share.lua", function()
 		assert.are.same({ "addon", "chat" }, order)
 		assert.are.same({ "MapScout", "share\tp:1\tBanco de Forjaz", "GUILD" }, { told[1], told[2], told[3] })
 		assert.are.equal("Thrall/Banco de Forjaz/p:1", told.own) -- our own line is a link too
+	end)
+
+	it("tells other addons a quest's place too, though its line is the quest's link (#103)", function()
+		local got = {}
+		MapScoutAPI:RegisterCallback("Bridge", "RESULT_SHARED", function(_, _, place) got[#got + 1] = place end)
+		local quest = result({ questID = 1046, name = "Asalto a la isla de Fenris", mapID = 1455, x = 0.4, y = 0.5 })
+		ns.Share.Send(quest, "GUILD")
+		assert.are.equal("|cffffff00|Hquest:1046:0|h[Asalto a la isla de Fenris]|h|r", sent[1].text)
+		assert.same({ name = "Asalto a la isla de Fenris", mapID = 1455, x = 0.4, y = 0.5 }, got[1])
 	end)
 
 	it("tells other addons what was shared, where and to whom", function()
