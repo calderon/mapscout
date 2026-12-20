@@ -16,8 +16,10 @@
 --   RESULT_SHARED (result, place, channel, target) the player shared a result
 --                          with "Share with" (UI/Share.lua) and the chat
 --                          message went out: place = { name, mapID, x, y },
---                          what was sent (a result at many places: the one
---                          nearest to the player); channel as SendChatMessage's
+--                          its place (a result at many places: the one
+--                          nearest to the player), also when the line
+--                          carries no pin (a quest's link, a roaming
+--                          creature's zones; #103); nil-place results aren't told; channel as SendChatMessage's
 --                          ("PARTY", "GUILD", "WHISPER"...), target the player
 --                          whispered (nil otherwise)
 --   PROVIDER_TOGGLED (id, enabled) a provider was turned on or off (by the
