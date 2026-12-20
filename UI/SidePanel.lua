@@ -274,7 +274,12 @@ local function dock(force)
 	local height = (area:GetHeight() or 0) + SidePanel.TITLE_HEIGHT - SidePanel.BOTTOM_EDGE
 	if key == over then
 		-- over the quest panel, as wide as it and as tall as the map (its
-		-- content reaches higher than the map's frame)
+		-- content reaches higher than the map's frame), from its top when it
+		-- starts higher still (its search box and quest count, #614)
+		local above = quests:GetTop() and (quests:GetTop() - (WorldMapFrame:GetTop() or 0)) - top
+		if above and above > 0 then
+			top, height = top + above, height + above
+		end
 		local left = (over:GetLeft() or 0) - (WorldMapFrame:GetLeft() or 0)
 		panel:SetPoint("TOPLEFT", WorldMapFrame, "TOPLEFT", left, top)
 		panel:SetWidth(over:GetWidth() or SidePanel.WIDTH)
