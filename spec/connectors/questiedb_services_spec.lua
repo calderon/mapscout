@@ -142,7 +142,8 @@ describe("MapScout_QuestieDB/QuestieDBServices.lua", function()
 		load(false)
 		assert.is_nil(q.QuestieServices)
 		assert.are.same({}, byName())
-		assert.is_false(ns.Registry.Get("services").categoryIDs.vendor or false)
+		assert.is_false(ns.Registry.Get("services").categoryIDs.quartermaster or false)
+		assert.is_true(ns.Registry.Get("services").categoryIDs.vendor) -- ours since #611
 	end)
 
 	it("has no option of its own: its services are in Services, its trainers in Trainers", function()
@@ -165,8 +166,8 @@ describe("MapScout_QuestieDB/QuestieDBServices.lua", function()
 	it("adds to Services the kinds only it gives", function()
 		load(true)
 		local names = categoryNames("services")
-		assert.are.same({ "quartermaster", "vendor" }, { names[#names - 1], names[#names] })
-		assert.are.equal(14, #names) -- our 12 and those two, once
+		assert.are.same({ "vendor", "quartermaster" }, { names[#names - 1], names[#names] })
+		assert.are.equal(14, #names) -- our 13 (vendor since #611) and quartermaster, once
 	end)
 
 	it("follows the Services and Trainers toggles and their categories", function()

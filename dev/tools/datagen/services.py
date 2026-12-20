@@ -31,6 +31,7 @@ Alterac Valley" -> "alterac"): each battleground is its own point.
 
 import csv
 import os
+import re
 import unicodedata
 
 import lua
@@ -173,6 +174,30 @@ def npcs(folder):
     return sorted(out, key=lambda n: (n[1], KINDS.index(n[0]), n[4], n[5], n[2], n[3]))
 
 
+NO_TITLE = re.compile(r"^(nivel|level) \d+$", re.IGNORECASE)  # what the harvest keeps for an NPC with no title
+
+
+def vendors(folder, roaming=frozenset()):
+    """[(uiMap, x, y, faction, locale, name, title, npc[, True])]: the NPCs who
+    only sell (#611: searchable by name; one who also repairs, trains or keeps
+    an inn is found as that), once each, where they were first recorded (a
+    ninth True: walks a route). Sorted by map and name."""
+    out, seen = [], set()
+    for row in _read(folder, "npcs"):
+        kinds = row["services"].split()
+        npc = int(row["npc"])
+        if "vendor" not in kinds or any(NPC_SERVICES.get(k) for k in kinds) or "trainer" in kinds:
+            continue
+        if not row["name"] or npc in seen:
+            continue
+        seen.add(npc)
+        title = "" if NO_TITLE.match(row.get("title") or "") else (row.get("title") or "")
+        found = (int(row["uiMap"]), to_int(float(row["x"])), to_int(float(row["y"])), _faction(row["faction"]),
+                 row.get("locale") or DEFAULT_LOCALE, row["name"], title, npc)
+        out.append(found + (True,) if npc in roaming else found)
+    return sorted(out, key=lambda v: (v[0], v[5], v[7]))
+
+
 def manual(path):
     """Points of the hand-written file, as points() gives them (no name)."""
     if not os.path.exists(path):
@@ -213,8 +238,8 @@ def merge(found):
     return sorted(out, key=lambda p: (p[0], KINDS.index(p[1]), p[7], p[2], p[3]))
 
 
-def write(path, version, date, found, who=()):
-    """Writes Services.lua (who: npcs()); names are numbered in their order
+def write(path, version, date, found, who=(), sellers=()):
+    """Writes Services.lua (who: npcs(), sellers: vendors()); names are numbered in their order
     of appearance."""
     names, index = {}, {}
     rows = {}
@@ -264,6 +289,12 @@ def write(path, version, date, found, who=()):
     lines_out.append("\t\tnpcs = {")
     for npc in who:
         lines_out.append("\t\t\t%s," % lua.row(list(npc)))
+    lines_out.append("\t\t},")
+    lines_out.append("\t\t-- { uiMapID, x, y, faction, locale, name, title, npcID[, roams] }, ...: the NPCs who only")
+    lines_out.append("\t\t-- sell, found by name (#611); title \"\" when they have none")
+    lines_out.append("\t\tvendors = {")
+    for seller in sellers:
+        lines_out.append("\t\t\t%s," % lua.row(list(seller)))
     lines_out.append("\t\t},")
     lines_out.append("\t\tnames = {")
     for locale in sorted(names):
