@@ -256,6 +256,7 @@ The first source to answer wins, in the order they were given; our data pack sti
 | `creatureDrops` | `npcID` | `{ itemID, ... }`: the items it drops (a creature's card; new in 2.3) |
 | `questBlocked` | `questID` | `{ reason = "race" \| "class" \| "level" \| "prerequisite", level = N }`: why the character can't take it, or nil (other known quests; new in 2.3) |
 | `npcSells` | `npcID` | `{ itemID, ... }`: what it sells (an NPC's card, as a fallback for our own recorded stock; new in 2.5) |
+| `questChain` | `questID` | `{ before = { questID, ... }, after = questID }`: the quests that lead to it and the next one (the quest card's chain, where our own data has no link; new in 2.6) |
 
 Answer `nil` when you don't know. Keep the functions quick: they are called while a tooltip or card is shown.
 
@@ -551,6 +552,7 @@ Gana la primera fuente que responde, en el orden en que se dieron; nuestro paque
 | `creatureDrops` | `npcID` | `{ itemID, ... }`: los objetos que suelta (la ficha de una criatura; nuevo en 2.3) |
 | `questBlocked` | `questID` | `{ reason = "race" \| "class" \| "level" \| "prerequisite", level = N }`: por qué el personaje no puede cogerla, o nil (otras misiones conocidas; nuevo en 2.3) |
 | `npcSells` | `npcID` | `{ itemID, ... }`: lo que vende (la ficha de un PNJ, como reserva de lo que hemos grabado; nuevo en 2.5) |
+| `questChain` | `questID` | `{ before = { questID, ... }, after = questID }`: las misiones que llevan a ella y la siguiente (la cadena de la ficha de misión, donde nuestros datos no tienen enlace; nuevo en 2.6) |
 
 Responde `nil` cuando no lo sepas. Que las funciones sean rápidas: se llaman mientras se enseña un tooltip o una ficha.
 

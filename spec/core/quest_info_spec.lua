@@ -153,4 +153,58 @@ describe("Core/QuestInfo.lua", function()
 			assert.are.same({ givers = {}, enders = {} }, ns.QuestInfo.Who(13, "esES", nil, nil))
 		end)
 	end)
+
+	describe("its chain (#605)", function()
+		-- 1 -> 2 -> 3, and 10 also leads to 3 (several earlier quests)
+		local DATA = { quests = { [1] = { next = 2 }, [2] = { next = 3 }, [3] = {}, [10] = { next = 3 } } }
+
+		local function links(other)
+			return function(questID)
+				return ns.QuestInfo.Links(questID, DATA, other)
+			end
+		end
+
+		it("follows our next links both ways, with every quest that leads to a step", function()
+			local steps, current = ns.QuestInfo.Chain(2, links())
+			assert.are.same({ { 1 }, { 2 }, { 3 } }, steps)
+			assert.are.equal(2, current)
+			steps, current = ns.QuestInfo.Chain(3, links())
+			assert.are.same({ { 1 }, { 2, 10 }, { 3 } }, steps)
+			assert.are.equal(3, current)
+		end)
+
+		it("has none for a quest with no known earlier or next quest", function()
+			assert.is_nil(ns.QuestInfo.Chain(99, links()))
+		end)
+
+		it("takes another source's links only where ours say nothing", function()
+			local other = function(questID)
+				if questID == 3 then return { before = { 7 }, after = 4 } end -- ours know 3's earlier ones
+				if questID == 1 then return { before = { 0, 5 } } end -- before ours start
+				if questID == 4 then return { after = 1 } end -- a loop: stops
+			end
+			local steps, current = ns.QuestInfo.Chain(2, links(other))
+			assert.are.same({ { 5 }, { 1 }, { 2 }, { 3 }, { 4 } }, steps)
+			assert.are.equal(3, current)
+		end)
+
+		it("stops after so many steps", function()
+			local long = { quests = {} }
+			for i = 1, 100 do
+				long.quests[i] = { next = i + 1 }
+			end
+			local steps = ns.QuestInfo.Chain(50, function(id) return ns.QuestInfo.Links(id, long) end)
+			assert.are.equal(ns.QuestInfo.CHAIN_MAX * 2 + 1, #steps)
+		end)
+
+		it("says which quests are done or in the log", function()
+			StubGlobals({ C_QuestLog = {
+				IsQuestFlaggedCompleted = function(id) return id == 1 end,
+				GetLogIndexForQuestID = function(id) return id == 2 and 4 or nil end,
+			} })
+			assert.are.equal("done", ns.QuestInfo.State(1))
+			assert.are.equal("log", ns.QuestInfo.State(2))
+			assert.is_nil(ns.QuestInfo.State(3))
+		end)
+	end)
 end)

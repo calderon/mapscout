@@ -58,7 +58,7 @@ describe("MapScout_QuestieDB/QuestieDB.lua", function()
 				requiredMaxLevel = field("max"), requiredRaces = field("races"), requiredClasses = field("classes"),
 				requiredSkill = field("skill"), preQuestGroup = field("group"), preQuestSingle = field("single"),
 				exclusiveTo = field("exclusive"), startedBy = field("starter"), finishedBy = field("finisher"), objectivesText = field("text"),
-				zoneOrSort = field("sort"), specialFlags = field("special"),
+				zoneOrSort = field("sort"), specialFlags = field("special"), nextQuestInChain = field("chainNext"),
 			},
 			Npc = {
 				name = function(id) return NPCS[id].name end,
@@ -174,6 +174,10 @@ describe("MapScout_QuestieDB/QuestieDB.lua", function()
 		assert.is_number(spot[1])
 		assert.is_nil(ns.Lookups.Ask("npcTitle", 100)) -- this QuestieDB has no titles
 		assert.is_nil(ns.Lookups.Ask("objectQuests", 300))
+		-- its chain (#605): all of its group, else any of its single ones, and the next
+		assert.are.same({ before = { 99 } }, ns.Lookups.Ask("questChain", 6))
+		assert.are.same({ before = { 4, 98 } }, ns.Lookups.Ask("questChain", 7))
+		assert.is_nil(ns.Lookups.Ask("questChain", 1)) -- none known
 	end)
 
 	it("never reads the global when QuestieDB has GetLibQuestieDB, and stops when it refuses", function()
