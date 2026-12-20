@@ -183,7 +183,7 @@ English @ words always work, whatever the game's language.
 
 ### 🧩 For developers
 
-* **API**: any addon can add its own results and actions to the search through the public API, `MapScoutAPI`. The QuestieDB and GatherMate2 connectors use nothing else: they are examples of how. How MapScout is built: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md).
+* **API**: any addon can add its own results and actions to the search through the public API, `MapScoutAPI`: [API.md](https://github.com/calderon/mapscout/blob/main/API.md) (in English and Spanish). The QuestieDB and GatherMate2 connectors use nothing else: they are examples of how. How MapScout is built: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md).
 * **Diagnostics**: `/ms diag` shows the game version, what this client can do and MapScout's memory; `/ms debug` lists developer checks.
 * **Saved data**: `World of Warcraft/<your version>/WTF/Account/<ACCOUNT>/SavedVariables/MapScout.lua` (options and contributions) and `…/WTF/Account/<ACCOUNT>/<realm>/<character>/SavedVariables/MapScout.lua` (recent searches, known flight paths, your kill counts). The game writes them when you reload (`/reload`) or log out.
 * **License**: MapScout and its data pack are *All Rights Reserved*: their code and data may not be copied, modified or re-uploaded without permission. Using the public API from your own addon is free and needs no permission.
@@ -393,7 +393,7 @@ Las palabras @ en inglés funcionan siempre, esté el juego en el idioma que est
 
 ### 🧩 Para desarrolladores
 
-* **API**: cualquier addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`. Los conectores de QuestieDB y GatherMate2 no usan nada más: sirven de ejemplo. Cómo está hecho MapScout: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md) (en inglés).
+* **API**: cualquier addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`: [API.md](https://github.com/calderon/mapscout/blob/main/API.md#español) (en inglés y en español). Los conectores de QuestieDB y GatherMate2 no usan nada más: sirven de ejemplo. Cómo está hecho MapScout: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md) (en inglés).
 * **Diagnóstico**: `/ms diag` enseña la versión del juego, lo que puede hacer este cliente y la memoria de MapScout; `/ms debug` lista las comprobaciones para desarrolladores.
 * **Datos guardados**: `World of Warcraft/<tu versión>/WTF/Account/<CUENTA>/SavedVariables/MapScout.lua` (opciones y contribuciones) y `…/WTF/Account/<CUENTA>/<reino>/<personaje>/SavedVariables/MapScout.lua` (búsquedas recientes, maestros de vuelo conocidos, lo que has matado). El juego los escribe al recargar (`/reload`) o al salir.
 * **Licencia**: MapScout y su paquete de datos son *Todos los derechos reservados*: no se puede copiar, modificar ni volver a subir su código ni sus datos sin permiso. Usar la API pública desde tu propio addon es libre y no necesita permiso.
