@@ -123,6 +123,19 @@ class Quests(unittest.TestCase):
         found, _ = quests.pack([{"quest": 5, "locale": "esES", "level": 3}])
         self.assertEqual({}, found)
 
+    def test_pack_keeps_the_next_quest_of_a_chain(self):
+        rows = list(quests.from_saved(SAVED).values())
+        rows[0]["next"] = 334  # the quest its giver offered right after (#605)
+        found, names = quests.pack(rows)
+        self.assertEqual(334, found[333]["next"])
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "Quests.lua")
+            quests.write_pack(path, "1.60.1.71139", "2026-11-25", found, names)
+            with open(path, encoding="utf-8") as source:
+                self.assertIn("\t\t\t\tnext = 334,\n", source.read())
+        rows[0]["next"] = None
+        self.assertNotIn("next", quests.pack(rows)[0][333])
+
     def test_write_pack(self):
         found, names = quests.pack(list(quests.from_saved(SAVED).values()))
         with tempfile.TemporaryDirectory() as folder:

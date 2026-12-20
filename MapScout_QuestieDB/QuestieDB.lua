@@ -199,6 +199,16 @@ do
 			end
 			return { low, read(DB.Npc.maxLevel, npcID) }
 		end,
+		questChain = function(questID) -- #605: all of its group, else any of its single ones
+			local before = read(DB.Quest.preQuestGroup, questID)
+			if type(before) ~= "table" or #before == 0 then
+				before = read(DB.Quest.preQuestSingle, questID)
+			end
+			local after = read(DB.Quest.nextQuestInChain, questID)
+			before = type(before) == "table" and before or nil
+			after = type(after) == "number" and after > 0 and after or nil
+			return (before and #before > 0 or after) and { before = before, after = after } or nil
+		end,
 		questBlocked = function(questID) -- #556
 			local ok, why = pcall(QuestieAdapter.Blocked, questID, QuestieAdapter.Player())
 			return ok and why or nil

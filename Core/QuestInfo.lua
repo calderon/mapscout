@@ -243,6 +243,162 @@ local function addWho(info, locale)
 end
 QuestInfo.AddWho = addWho
 
+local function call(fn, ...)
+	if type(fn) ~= "function" then
+		return nil
+	end
+	local ok, a, b, c, d, e, f = pcall(fn, ...)
+	if ok then
+		return a, b, c, d, e, f
+	end
+end
+
+-- Quest chains (#605) --------------------------------------------------------
+
+QuestInfo.CHAIN_MAX = 30 -- most steps followed each way (a loop in the data stops sooner)
+
+-- The quests whose next is each quest in our pack: { [questID] = { id, ... } },
+-- made once per pack table
+local earlierOf = setmetatable({}, { __mode = "k" })
+local function packEarlier(data)
+	local quests = data and data.quests
+	if type(quests) ~= "table" then
+		return {}
+	end
+	local found = earlierOf[quests]
+	if not found then
+		found = {}
+		for id, entry in pairs(quests) do
+			local nextID = type(entry) == "table" and entry.next
+			if type(nextID) == "number" then
+				found[nextID] = found[nextID] or {}
+				table.insert(found[nextID], id)
+			end
+		end
+		for _, list in pairs(found) do
+			table.sort(list)
+		end
+		earlierOf[quests] = found
+	end
+	return found
+end
+
+local function idList(list)
+	local out = {}
+	for _, id in ipairs(type(list) == "table" and list or {}) do
+		if type(id) == "number" and id > 0 then
+			out[#out + 1] = id
+		end
+	end
+	return out
+end
+
+-- A quest's links: before = { questIDs } (those that lead to it), after =
+-- questID (the next one). Our pack first, each side on its own; another
+-- source ({ before, after }, API/Lookups.lua "questChain") only where ours
+-- says nothing. Pure: data is the pack's category table, other(questID)
+-- the other source's answer.
+function QuestInfo.Links(questID, data, other)
+	local entry = data and data.quests and data.quests[questID]
+	local before = idList(packEarlier(data)[questID])
+	local after = type(entry) == "table" and type(entry.next) == "number" and entry.next or nil
+	if #before == 0 or not after then
+		local theirs = other and other(questID)
+		if type(theirs) == "table" then
+			if #before == 0 then
+				before = idList(theirs.before)
+			end
+			if not after and type(theirs.after) == "number" and theirs.after > 0 then
+				after = theirs.after
+			end
+		end
+	end
+	return before, after
+end
+
+-- A quest's chain in order: { { questID, ... }, ... } (one step each; a step
+-- with several quests: all those that lead to the next), and the current
+-- quest's step; nil when it has no known earlier or next quest. Earlier
+-- steps go back from every quest of a step; later ones follow the next
+-- quest. Each quest once. Pure: links(questID) -> before, after.
+function QuestInfo.Chain(questID, links)
+	local seen = { [questID] = true }
+	local steps = { { questID } }
+	local layer = { questID }
+	for _ = 1, QuestInfo.CHAIN_MAX do
+		local earlier = {}
+		for _, id in ipairs(layer) do
+			for _, before in ipairs((links(id))) do
+				if not seen[before] then
+					seen[before] = true
+					earlier[#earlier + 1] = before
+				end
+			end
+		end
+		if #earlier == 0 then
+			break
+		end
+		table.sort(earlier)
+		table.insert(steps, 1, earlier)
+		layer = earlier
+	end
+	local current = #steps
+	local id = questID
+	for _ = 1, QuestInfo.CHAIN_MAX do
+		local _, after = links(id)
+		if not after or seen[after] then
+			break
+		end
+		seen[after] = true
+		steps[#steps + 1] = { after }
+		id = after
+	end
+	if #steps == 1 then
+		return nil
+	end
+	return steps, current
+end
+
+-- Where the character is with a quest: "done", "log" (in their quest log)
+-- or nil
+function QuestInfo.State(questID)
+	local log = C_QuestLog
+	if log and call(log.IsQuestFlaggedCompleted, questID) == true then
+		return "done"
+	end
+	if log and call(log.GetLogIndexForQuestID, questID) then
+		return "log"
+	end
+	return nil
+end
+
+-- info.chain: { { { id, title, state, current }, ... }, ... } from the real
+-- pack and another source, or nil (no known earlier or next quest)
+function QuestInfo.AddChain(info, locale)
+	local data = ns.Packs and ns.Packs.Get("quests")
+	local function other(questID)
+		return ns.Lookups and ns.Lookups.Ask("questChain", questID)
+	end
+	local steps = QuestInfo.Chain(info.questID, function(questID)
+		return QuestInfo.Links(questID, data, other)
+	end)
+	info.chain = nil
+	if not steps then
+		return info
+	end
+	local chain = {}
+	for i, step in ipairs(steps) do
+		chain[i] = {}
+		for j, questID in ipairs(step) do
+			local current = questID == info.questID
+			local title = current and info.title or QuestInfo.Get(questID, nil, locale).title
+			chain[i][j] = { id = questID, title = title, state = QuestInfo.State(questID), current = current or nil }
+		end
+	end
+	info.chain = chain
+	return info
+end
+
 -- The current character, for Fill: { name, race, class, female }
 function QuestInfo.Player()
 	return {
@@ -275,16 +431,6 @@ end
 -- nil when it is not in the log. The log's text needs the quest selected: it
 -- is selected for the reading and the old selection put back (as the game's
 -- own quest log does; no frame is touched).
-local function call(fn, ...)
-	if type(fn) ~= "function" then
-		return nil
-	end
-	local ok, a, b, c, d, e, f = pcall(fn, ...)
-	if ok then
-		return a, b, c, d, e, f
-	end
-end
-
 local function logItems(count, read, questID)
 	local list = {}
 	for i = 1, count or 0 do

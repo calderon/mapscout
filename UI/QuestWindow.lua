@@ -73,6 +73,12 @@ end
 QuestWindow.WATCH_EVENTS = { "QUEST_WATCH_LIST_CHANGED" } -- the quests tracked changed
 local panel, current, currentResult
 local clickable -- defined below
+-- How a quest of a chain is marked (#605): the game's icon, and its name on
+-- hover
+QuestWindow.CHAIN_STATES = {
+	done = { icon = "Interface\\RaidFrame\\ReadyCheck-Ready", text = "QUEST_WINDOW_CHAIN_DONE" },
+	log = { icon = "Interface\\GossipFrame\\ActiveQuestIcon", text = "QUEST_WINDOW_CHAIN_LOG" },
+}
 local lines, items = {}, {} -- reused widgets: font strings and item buttons
 local waiting = false -- some item's name had not loaded
 
@@ -149,9 +155,10 @@ local function line(parent, text, font, color, gap, width, x)
 end
 
 -- A line a click acts on (who gives the quest): it searches for that name,
--- and the card closes, as on the other cards (UI/ResultDetails.lua)
+-- and the card closes, as on the other cards (UI/ResultDetails.lua); with a
+-- questID (a quest of its chain), it opens that quest's card instead
 local clicks = {}
-clickable = function(fs, name)
+clickable = function(fs, name, questID, here, tip)
 	layout.nClicks = layout.nClicks + 1
 	local button = clicks[layout.nClicks]
 	if not button then
@@ -159,13 +166,33 @@ clickable = function(fs, name)
 		local glow = button:CreateTexture(nil, "HIGHLIGHT")
 		glow:SetAllPoints()
 		glow:SetColorTexture(0.55, 0.35, 0.1, 0.18)
+		button.Glow = glow
+		local band = button:CreateTexture(nil, "BACKGROUND")
+		band:SetAllPoints()
+		band:SetColorTexture(0.55, 0.35, 0.1, 0.14)
+		band:Hide()
+		button.Band = band
 		button:SetScript("OnClick", function(self)
+			if self.quest then -- a quest of its chain: its card, "Back" returns here (#605)
+				if not self.here then
+					QuestWindow.OpenQuest(self.quest)
+				end
+				return
+			end
 			QuestWindow.Close()
 			if ns.Results and ns.Results.UseSuggestion then
 				ns.Results.UseSuggestion({ text = self.search })
 			end
 		end)
 		button:SetScript("OnEnter", function(self)
+			if self.quest then -- its glow says it opens; the tip, what its icon means
+				if self.tip then
+					GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+					GameTooltip:SetText(self.tip, 1, 1, 1)
+					GameTooltip:Show()
+				end
+				return
+			end
 			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 			GameTooltip:SetText(L.DETAILS_SEARCH_HINT, 1, 1, 1)
 			GameTooltip:Show()
@@ -175,7 +202,9 @@ clickable = function(fs, name)
 		end)
 		clicks[layout.nClicks] = button
 	end
-	button.search = name
+	button.search, button.quest, button.here, button.tip = name, questID, here, tip
+	button.Glow:SetShown(not here) -- the quest shown: nothing to open
+	button.Band:SetShown(here == true) -- it stands out instead
 	button:ClearAllPoints()
 	button:SetPoint("TOPLEFT", fs, "TOPLEFT", -4, 2)
 	button:SetPoint("BOTTOMRIGHT", fs, "BOTTOMRIGHT", 4, -2)
@@ -386,6 +415,24 @@ local function render(info)
 		line(content, L.QUEST_WINDOW_DESCRIPTION, "QuestTitleFont", HEADER_INK, 18)
 		line(content, fill(info.text), "QuestFont", INK, 5)
 	end
+	-- its chain (#605): the quests in order in the text's ink (colored text
+	-- hardly showed on the parchment), this one in black on a soft band; done
+	-- and in the log with the game's icon, said in words on hover; a click on
+	-- another opens its card
+	if info.chain then
+		line(content, L.QUEST_WINDOW_CHAIN, "QuestTitleFont", HEADER_INK, 18)
+		for i, step in ipairs(info.chain) do
+			for j, quest in ipairs(step) do
+				local state = QuestWindow.CHAIN_STATES[quest.state]
+				local text = ("%d. %s"):format(i, quest.title)
+				if state then
+					text = ("%s |T%s:16:16|t"):format(text, state.icon)
+				end
+				local fs = line(content, text, "QuestFont", quest.current and HEADER_INK or INK, i == 1 and j == 1 and 5 or 3)
+				clickable(fs, nil, quest.id, quest.current, state and L[state.text])
+			end
+		end
+	end
 	-- where its data comes from: the last line of the parchment, small and
 	-- soft, in the text's own color
 	local origin = ns.OriginText({ origin = info.origins })
@@ -486,11 +533,13 @@ end
 -- back there instead, MapScout's tab no longer chosen
 local open = false
 local backTo -- "log", or nil: MapScout's results
+local history = {} -- the cards a chain's click left: { { info, result } }, last on top (#605)
 local function closed()
 	if not open then
 		return
 	end
 	open = false
+	history = {}
 	panel:UnregisterAllEvents()
 	if ns.Packs then
 		ns.Packs.Release("quests") -- only kept while a quest's details are shown
@@ -657,8 +706,8 @@ local function build()
 			end
 			if logChanged and current.fromLog then
 				-- read again; gone from the log (handed in, abandoned): what else is known
-				current = ns.QuestInfo.AddWho(ns.QuestInfo.FromLog(current.questID)
-					or ns.QuestInfo.Get(current.questID, current.title))
+				current = ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(ns.QuestInfo.FromLog(current.questID)
+					or ns.QuestInfo.Get(current.questID, current.title)))
 			end
 			logChanged = false
 			render(current)
@@ -712,14 +761,30 @@ function QuestWindow.Open(info, result, opts)
 	if not panel then
 		build()
 	end
-	current = ns.QuestInfo.AddWho(info)
+	current = ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(info))
 	currentResult = result
 	backTo = opts and opts.fromLog and "log" or nil
+	history = {}
 	open = true
 	panel:ClearAllPoints()
 	panel:SetPoint("TOPLEFT", body, "TOPLEFT")
 	panel:SetPoint("BOTTOMRIGHT", body, "BOTTOMRIGHT")
 	panel:Show()
+	render(current)
+	panel.Scroll:SetVerticalScroll(0)
+	panel.Page:SetVerticalScroll(0)
+end
+
+-- Another quest's card in this one's place (a quest of its chain, #605): the
+-- live one when it is in the log, else what is known; "Back" returns to this
+function QuestWindow.OpenQuest(questID)
+	if not (open and current) then
+		return
+	end
+	history[#history + 1] = { info = current, result = currentResult }
+	local info = ns.QuestInfo.FromLog(questID) or ns.QuestInfo.Get(questID)
+	current = ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(info))
+	currentResult = nil -- its buttons act on a result: this quest has none
 	render(current)
 	panel.Scroll:SetVerticalScroll(0)
 	panel.Page:SetVerticalScroll(0)
@@ -735,8 +800,17 @@ function QuestWindow.Close()
 	end
 end
 
--- "Back": where it was opened from (the quest log, #601), else the results
+-- "Back": the card a chain's click came from (#605), else where it was
+-- opened from (the quest log, #601), else the results
 function QuestWindow.Back()
+	local last = table.remove(history)
+	if last and panel and open then -- the card a chain's click came from (#605)
+		current, currentResult = last.info, last.result
+		render(current)
+		panel.Scroll:SetVerticalScroll(0)
+		panel.Page:SetVerticalScroll(0)
+		return
+	end
 	if panel then
 		panel:Hide() -- OnHide: closed(), which goes back
 		closed()

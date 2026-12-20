@@ -274,7 +274,7 @@ def pack(rows):
         if any(o[2] for o in row.get("objectives") or []):
             texts["objectives"] = [o[2] or "" for o in row["objectives"]]
         entry = {"texts": {locale: texts}, "objectives": objectives}
-        for field in ("level", "money", "xp", "requiredMoney"):
+        for field in ("level", "money", "xp", "requiredMoney", "next"):
             if row.get(field):
                 entry[field] = row[field]
         for field in ("rewards", "choices", "required"):
@@ -306,7 +306,8 @@ def write_pack(path, version, date, entries, names):
     out.append("pack.categories.quests = function()")
     out.append("\treturn {")
     out.append("\t\tbuild = %s," % lua.string(version))
-    out.append("\t\t-- [questID] = { level, money (copper), xp, requiredMoney (copper),")
+    out.append("\t\t-- [questID] = { level, money (copper), xp, requiredMoney (copper), next (the quest its")
+    out.append("\t\t--   giver offered right after it was handed in: the next of its chain, #605),")
     out.append("\t\t--   rewards, choices, required = { { itemID, count } },")
     out.append('\t\t--   objectives = { { type ("item", "monster", "object", "event", "log"...), amount } },')
     out.append('\t\t--   givers, enders = { { "npc"|"object", id } },')
@@ -317,7 +318,7 @@ def write_pack(path, version, date, entries, names):
     for quest in sorted(entries):
         entry = entries[quest]
         out.append("\t\t\t[%d] = {" % quest)
-        for field in ("level", "money", "xp", "requiredMoney"):
+        for field in ("level", "money", "xp", "requiredMoney", "next"):
             if entry.get(field):
                 out.append("\t\t\t\t%s = %d," % (field, entry[field]))
         for field in ("rewards", "choices", "required", "objectives", "givers", "enders"):
