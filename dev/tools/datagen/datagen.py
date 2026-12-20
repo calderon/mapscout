@@ -163,8 +163,8 @@ def main(argv=None):
         print("services: unknown guard answer %r (add its words to services.py)" % asked)
     found_services = services.with_manual(found_services, services.manual(os.path.join(MANUAL, "services.csv")))
     count = services.write(os.path.join(OUT, "Services.lua"), args.build, date, services.merge(found_services),
-                           services.npcs(HARVEST))
-    print("Services.lua: %d places" % count)
+                           services.npcs(HARVEST), services.vendors(HARVEST, roaming))
+    print("Services.lua: %d places, %d vendors" % (count, len(services.vendors(HARVEST, roaming))))
 
     found_trainers, unknown = trainers.points(HARVEST, roaming)
     for asked in unknown:

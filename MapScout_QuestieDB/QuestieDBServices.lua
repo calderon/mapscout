@@ -7,8 +7,9 @@
 -- Not a provider of its own: where a service comes from is MapScout's
 -- business, not the player's. Its services go into MapScout's Services
 -- (Providers/Services.lua) and its trainers into Trainers, so their toggles
--- and categories work for both sources. It adds to Services the kinds only
--- it gives (quartermaster, vendor). Built while Services or Trainers is on.
+-- and categories work for both sources. It adds to Services the kind only
+-- it gives (quartermaster; vendor is ours too since #611, and an NPC our
+-- pack has wins). Built while Services or Trainers is on.
 --
 -- A quartermaster (its title, "Quartermaster" or "Intendente", says so: no flag
 -- does) goes in that category instead. A trainer goes in the Trainers

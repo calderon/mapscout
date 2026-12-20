@@ -136,6 +136,34 @@ class ServicesTest(unittest.TestCase):
                 text = source.read()
         self.assertIn('npcs = {\n\t\t\t{ "bank", 1454, 4000, 4000, "esES", "Banquera", 10 },', text)
 
+    def test_vendors_only_sell(self):
+        rows = [dict(r, title="", locale="esES") for r in NPCS] + [
+            {"npc": "13420", "name": "Penney Cobrellizco", "faction": "Neutral", "services": "vendor",
+             "uiMap": "1454", "x": "0.5305", "y": "0.6589", "title": "Pastos de Bosquehumeante", "locale": "esES"},
+            {"npc": "13420", "name": "Penney Cobrellizco", "faction": "Neutral", "services": "vendor",
+             "uiMap": "1454", "x": "0.5314", "y": "0.6613", "title": "Pastos de Bosquehumeante",
+             "locale": "esES"},  # the same NPC twice: once
+            {"npc": "12", "name": "Panadero", "faction": "Horde", "services": "vendor", "uiMap": "1454",
+             "x": "0.1", "y": "0.2", "title": "Nivel 30", "locale": "esES"},  # no title
+            {"npc": "13", "name": "Tabernera", "faction": "Horde", "services": "innkeeper vendor", "uiMap": "1454",
+             "x": "0.1", "y": "0.2", "title": "Tabernera", "locale": "esES"},  # found as an inn
+            {"npc": "14", "name": "Maestro", "faction": "Horde", "services": "trainer vendor", "uiMap": "1454",
+             "x": "0.1", "y": "0.2", "title": "Instructor", "locale": "esES"},  # found as a trainer
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            write_csv(folder, "npcs", rows)
+            sellers = services.vendors(folder, {12})
+        self.assertEqual(sellers, [
+            (1454, 1000, 2000, "Horde", "esES", "Panadero", "", 12, True),
+            (1454, 5305, 6589, "", "esES", "Penney Cobrellizco", "Pastos de Bosquehumeante", 13420),
+        ])  # Herrero repairs: found as a repair place
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "Services.lua")
+            services.write(path, "1.2.3.4", "2026-01-01", [], (), sellers)
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
+        self.assertIn('vendors = {\n\t\t\t{ 1454, 1000, 2000, "Horde", "esES", "Panadero", "", 12, true },', text)
+
     def test_manual_only_where_not_harvested(self):
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "services.csv")

@@ -63,7 +63,7 @@ describe("Providers/Services.lua", function()
 
 	after_each(function()
 		rawset(_G, "MapScoutDataForever", nil)
-		PACK.npcs = nil
+		PACK.npcs, PACK.vendors = nil, nil
 	end)
 
 	local function entries()
@@ -236,6 +236,42 @@ describe("Providers/Services.lua", function()
 		assert.are.equal("Yunque", entry("anvil:1453:2").name)
 		assert.are.equal("anvil:1453:2", search("@yunque")[1].id)
 		assert.are.equal("forge:1453:3", search("forja")[1].id)
+	end)
+
+	it("finds the NPCs who only sell by name, with their title and city (#611)", function()
+		PACK.vendors = {
+			{ 1454, 5305, 6589, "", "esES", "Penney Cobrellizco", "Pastos de Bosquehumeante", 13420 },
+			{ 1455, 1000, 2000, "Alliance", "esES", "Panadera", "", 12, true },
+			{ 1454, 1000, 2000, "Horde", "esES", "Carnicero", "Carnicero", 14 }, -- the other faction
+			{ 1455, 3000, 3000, "Alliance", "enUS", "Baker", "Bread", 15 }, -- another language
+		}
+		start()
+		local penney = search("penney")[1]
+		assert.are.equal("vendor:13420", penney and penney.id)
+		assert.are.equal("Penney Cobrellizco", penney.name)
+		assert.are.equal("Pastos de Bosquehumeante · Orgrimmar", penney.subtitle)
+		assert.are.equal(13420, penney.npcID) -- its card shows what it sells (#594)
+		assert.are.equal("vendor:13420", search("bosquehumeante")[1].id)
+		local panadera = entry("vendor:12")
+		assert.are.equal("Vendedor · Forjaz", panadera.subtitle)
+		assert.is_true(panadera.roams)
+		assert.is_nil(entry("vendor:14"))
+		assert.is_nil(entry("vendor:15"))
+		assert.are.equal(2, #search("@vendedor"))
+		assert.is_false(ns.Services.Covers(PACK, 1454, "vendor")) -- by NPC, not by map
+	end)
+
+	it("leaves out another source's entry for an NPC our pack has (#611)", function()
+		PACK.vendors = { { 1454, 5305, 6589, "", "esES", "Penney Cobrellizco", "Pastos de Bosquehumeante", 13420 } }
+		start()
+		ns.Services.SetExtra("questiedb", {
+			{ id = 13420, name = "Penney Cobrellizco", category = "vendor", mapID = 1454, x = 0.53, y = 0.66,
+				npcID = 13420 },
+			{ id = 99, name = "Otro", category = "vendor", mapID = 1454, x = 0.2, y = 0.2, npcID = 99 },
+		})
+		assert.are.equal(1, #search("penney"))
+		assert.are.equal("vendor:13420", search("penney")[1].id)
+		assert.are.equal(1, #search("otro"))
 	end)
 
 	it("knows which services the pack has on each map", function()

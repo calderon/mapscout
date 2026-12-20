@@ -21,6 +21,9 @@
 -- other sources know of (Services.SetNames: the player's own records, a
 -- connector's), one result each; with none known, it keeps the service's
 -- name. Objects (mailbox, anvil, forge) keep it always.
+-- NPCs who only sell (data.vendors, #611) are found by their name, with
+-- their title ("Smokywood Pastures") and city as the subtitle, in Vendor;
+-- another source's entry for the same NPC is left out.
 
 local _, ns = ...
 local L = ns.L
@@ -42,6 +45,7 @@ Services.KINDS = {
 	{ id = "battle", words = "BATTLEMASTER", icon = "Interface\\Icons\\INV_BannerPVP_02" },
 	{ id = "anvil", words = "ANVIL", icon = "Interface\\Icons\\INV_Hammer_01" },
 	{ id = "forge", words = "FORGE", icon = "Interface\\Icons\\Spell_Fire_Fire" },
+	{ id = "vendor", words = "VENDOR", icon = "Interface\\Icons\\INV_Misc_Bag_08" },
 }
 -- The battlegrounds a battlemaster sends to (row[7]): their name and search
 -- words are BATTLE_<id> and BATTLEGROUND_<ID>
@@ -101,6 +105,67 @@ function Services.Entries(data)
 	end
 	table.sort(entries, function(a, b) return a.id < b.id end)
 	return entries
+end
+
+-- The NPCs who only sell (data.vendors, #611): one entry each, named after
+-- them, for players of the language they were recorded in and their faction
+function Services.Vendors(data)
+	local entries, locale = {}, GetLocale()
+	local faction = UnitFactionGroup("player")
+	local kind = BY_ID.vendor
+	for _, row in ipairs(data and data.vendors or {}) do
+		local side = row[4]
+		if sameLanguage(row[5], locale) and (side == "" or not faction or side == faction) then
+			local title = row[7] ~= "" and row[7] or L.SERVICE_vendor
+			local map = ns.MapPlace(row[1])
+			local keywords = ns.Words(kind.words)
+			if row[7] ~= "" then
+				keywords[#keywords + 1] = row[7]:lower()
+			end
+			entries[#entries + 1] = {
+				id = "vendor:" .. row[8],
+				name = row[6],
+				subtitle = map and map.name and (title .. " · " .. map.name) or title,
+				category = kind.id,
+				keywords = keywords,
+				mapID = row[1],
+				x = row[2] / 10000,
+				y = row[3] / 10000,
+				npcID = row[8], -- their card shows their model and what they sell (#594)
+				roams = row[9] == true or nil,
+				icon = kind.icon,
+			}
+		end
+	end
+	table.sort(entries, function(a, b) return a.id < b.id end)
+	return entries
+end
+
+-- Other sources' entries without the NPCs our own entries are (npcID): the
+-- vendors of our pack win (#611). Each source's list as it is when none goes.
+function Services.WithoutOwnNPCs(own_, extras)
+	local mine = {}
+	for _, entry in ipairs(own_ or {}) do
+		if entry.npcID then
+			mine[entry.npcID] = true
+		end
+	end
+	if not next(mine) then
+		return extras
+	end
+	local out = {}
+	for source, entries in pairs(extras) do
+		local kept, dropped = {}, false
+		for _, entry in ipairs(entries) do
+			if entry.npcID and mine[entry.npcID] then
+				dropped = true
+			else
+				kept[#kept + 1] = entry
+			end
+		end
+		out[source] = dropped and kept or entries
+	end
+	return out
 end
 
 -- Who gives each service, from our pack (data.npcs): { { category, mapID, x,
@@ -182,7 +247,7 @@ local function push()
 	for _, source in ipairs(sources) do
 		lists[#lists + 1] = who[source]
 	end
-	local joined = ns.JoinSources(own, extra, 0)
+	local joined = ns.JoinSources(own, Services.WithoutOwnNPCs(own, extra), 0)
 	provider:SetEntries(ns.DropNear(Services.Expand(joined, lists, Services.WHO_NEAR), Services.WHO_NEAR),
 		{ frozen = true })
 end
@@ -211,6 +276,9 @@ provider = MapScoutAPI:RegisterProvider("services", {
 	OnEnable = function()
 		local data = ns.Packs.Get("services")
 		own, ownWho = Services.Entries(data), Services.Who(data)
+		for _, entry in ipairs(Services.Vendors(data)) do
+			own[#own + 1] = entry
+		end
 		push()
 	end,
 	OnDisable = function()
