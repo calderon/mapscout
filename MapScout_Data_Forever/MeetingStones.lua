@@ -12,6 +12,9 @@ pack.categories.meetingstones = function()
 		-- [uiMapID] = { { "meetingstone", x, y, { activity, ... } }, ... }: x, y 0-10000 on the map;
 		-- the group finder activities (GroupFinderActivity IDs) the stone opens
 		maps = {
+			[1416] = {
+				{ "meetingstone", 901, 5775, { 1983 } },
+			},
 			[1420] = {
 				{ "meetingstone", 8204, 3920, { 805, 827, 828, 829 } },
 			},
@@ -25,7 +28,7 @@ pack.categories.meetingstones = function()
 				{ "meetingstone", 2805, 4727, { 1984 } },
 			},
 			[1458] = {
-				{ "meetingstone", 7090, 1813, { 1982 } },
+				{ "meetingstone", 7091, 1774, { 1982 } },
 			},
 		},
 		-- [activity] = { [locale] = name }: the dungeon an activity is for
@@ -37,6 +40,7 @@ pack.categories.meetingstones = function()
 			[828] = { enUS = "Scarlet Monastery - Cathedral", esES = "Monasterio Escarlata - Catedral", esMX = "Monasterio Escarlata - Catedral" },
 			[829] = { enUS = "Scarlet Monastery - Library", esES = "Monasterio Escarlata - Biblioteca", esMX = "Monasterio Escarlata - Biblioteca" },
 			[1982] = { enUS = "Ruins of Lordaeron", esES = "Ruinas de Lordaeron", esMX = "Ruinas de Lordaeron" },
+			[1983] = { enUS = "City of Dalaran", esES = "Ciudad de Dalaran", esMX = "Ciudad de Dalaran" },
 			[1984] = { enUS = "Hall of Thanes", esES = "Salón de los Feudales", esMX = "Salón de Señores Feudales" },
 		},
 	}

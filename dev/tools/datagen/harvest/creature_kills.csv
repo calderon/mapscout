@@ -999,6 +999,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1767:1421:645:118,1767,esES,Machacador Anca Vil,12,,1421,0.6452,0.1186,hostile
 1768:1421:640:119,1768,esES,Cazamareas Anca Vil,14,,1421,0.6407,0.1199,hostile
 1769:1421:520:282,1769,esES,Canoso Furia Lunar,10,,1421,0.5201,0.2826,hostile
+1769:1421:552:399,1769,esES,Canoso Furia Lunar,10,,1421,0.552,0.3995,hostile
 1769:1421:559:179,1769,esES,Canoso Furia Lunar,10,421:1,1421,0.5596,0.1792,hostile
 1769:1421:559:184,1769,esES,Canoso Furia Lunar,11,421:1,1421,0.559,0.1844,hostile
 1769:1421:564:190,1769,esES,Canoso Furia Lunar,11,421:1,1421,0.5646,0.1908,hostile
@@ -1017,6 +1018,8 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1778:1421:489:207,1778,esES,Grisoso feroz,12,,1421,0.4896,0.2075,hostile
 1778:1421:500:221,1778,esES,Grisoso feroz,12,,1421,0.5001,0.2217,hostile
 1778:1421:534:399,1778,esES,Grisoso feroz,11,,1421,0.5345,0.3997,hostile
+1778:1421:552:436,1778,esES,Grisoso feroz,12,,1421,0.5526,0.4365,hostile
+1778:1421:555:420,1778,esES,Grisoso feroz,12,,1421,0.5558,0.4208,hostile
 1779:1421:411:289,1779,esES,Glotón Furia Lunar,12,,1421,0.411,0.2892,hostile
 1779:1421:417:290,1779,esES,Glotón Furia Lunar,13,,1421,0.4178,0.29,hostile
 1779:1421:421:300,1779,esES,Glotón Furia Lunar,13,,1421,0.4211,0.3004,hostile
@@ -1037,6 +1040,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1779:1421:565:474,1779,esES,Glotón Furia Lunar,12,,1421,0.5651,0.4748,hostile
 1779:1421:566:460,1779,esES,Glotón Furia Lunar,12,,1421,0.566,0.4603,hostile
 1779:1421:574:448,1779,esES,Glotón Furia Lunar,12,,1421,0.5747,0.4482,hostile
+1779:1421:576:446,1779,esES,Glotón Furia Lunar,13,,1421,0.5763,0.4469,hostile
 1779:1421:580:449,1779,esES,Glotón Furia Lunar,12,,1421,0.58,0.4494,hostile
 1780:1421:349:127,1780,esES,Acechamusgo,12,,1421,0.3493,0.1273,hostile
 1780:1421:353:127,1780,esES,Acechamusgo,12,,1421,0.3539,0.1272,hostile
@@ -1070,7 +1074,12 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1782:1421:565:472,1782,esES,Almanegra Furia Lunar,13,,1421,0.5654,0.4724,hostile
 1782:1421:568:459,1782,esES,Almanegra Furia Lunar,13,,1421,0.568,0.4592,hostile
 1782:1421:572:456,1782,esES,Almanegra Furia Lunar,13,,1421,0.5726,0.4568,hostile
+1782:1421:573:453,1782,esES,Almanegra Furia Lunar,14,,1421,0.5736,0.4535,hostile
+1782:1421:574:448,1782,esES,Almanegra Furia Lunar,14,,1421,0.5749,0.4486,hostile
 1782:1421:574:449,1782,esES,Almanegra Furia Lunar,13,,1421,0.5745,0.4491,hostile
+1782:1421:582:410,1782,esES,Almanegra Furia Lunar,13,,1421,0.5821,0.41,hostile
+1782:1421:591:418,1782,esES,Almanegra Furia Lunar,14,,1421,0.5916,0.4183,hostile
+1782:1421:597:416,1782,esES,Almanegra Furia Lunar,14,,1421,0.5971,0.4167,hostile
 1797:1421:418:219,1797,esES,Grisoso gigante,12,,1421,0.4188,0.2196,hostile
 1797:1421:430:228,1797,esES,Grisoso gigante,12,,1421,0.4305,0.2283,hostile
 1866:1421:518:139,1866,esES,Esclavo Corvozarpa,12,,1421,0.5188,0.1398,hostile
@@ -1088,6 +1097,32 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1869:1421:557:315,1869,esES,Campeón Corvozarpa,15,,1421,0.5575,0.3151,hostile
 1870:1421:571:357,1870,esES,Mano de Corvozarpa,15,,1421,0.5714,0.3572,hostile
 1870:1421:575:355,1870,esES,Mano de Corvozarpa,15,,1421,0.5758,0.3552,hostile
+1888:1421:590:764,1888,esES,Vigilante Dalaran,18,,1421,0.5902,0.7647,hostile
+1888:1421:595:762,1888,esES,Vigilante Dalaran,18,,1421,0.5953,0.7624,hostile
+1888:1421:604:754,1888,esES,Vigilante Dalaran,18,,1421,0.6046,0.7544,hostile
+1888:1421:626:608,1888,esES,Vigía de Dalaran,19,,1421,0.6263,0.608,hostile
+1888:1421:627:598,1888,esES,Vigía de Dalaran,18,95981:1,1421,0.6276,0.5981,hostile
+1888:1421:636:597,1888,esES,Vigilante Dalaran,18,95981:1,1421,0.6366,0.5971,hostile
+1888:1421:638:588,1888,esES,Vigilante Dalaran,18,95981:1,1421,0.6382,0.5882,hostile
+1888:1421:640:582,1888,esES,Vigía de Dalaran,19,,1421,0.6404,0.5824,hostile
+1888:1421:643:578,1888,esES,Vigía de Dalaran,18,,1421,0.6433,0.5787,hostile
+1888:1421:644:564,1888,esES,Vigía de Dalaran,19,,1421,0.6448,0.5645,hostile
+1888:1421:645:584,1888,esES,Vigía de Dalaran,18,95981:1,1421,0.6455,0.5841,hostile
+1888:1421:645:588,1888,esES,Vigía de Dalaran,19,,1421,0.6451,0.5884,hostile
+1888:1421:646:561,1888,esES,Vigía de Dalaran,19,,1421,0.6464,0.5616,hostile
+1888:1421:649:562,1888,esES,Vigía de Dalaran,18,95981:1,1421,0.6495,0.5626,hostile
+1888:1421:654:565,1888,esES,Vigilante Dalaran,18,95981:1,1421,0.654,0.5654,hostile
+1888:1421:656:562,1888,esES,Vigilante Dalaran,18,95981:1,1421,0.6565,0.5621,hostile
+1888:1421:659:564,1888,esES,Vigía de Dalaran,19,,1421,0.6595,0.5648,hostile
+1888:1421:660:592,1888,esES,Vigilante Dalaran,19,95981:1,1421,0.6606,0.5926,hostile
+1888:1421:663:577,1888,esES,Vigía de Dalaran,18,,1421,0.6632,0.5774,hostile
+1889:1421:638:584,1889,esES,Zahorí Dalaran,19,95981:2,1421,0.6381,0.5848,hostile
+1889:1421:640:579,1889,esES,Zahorí Dalaran,20,95981:2,1421,0.6409,0.5794,hostile
+1889:1421:644:564,1889,esES,Zahorí de Dalaran,19,95981:2,1421,0.6446,0.5648,hostile
+1889:1421:644:589,1889,esES,Zahorí de Dalaran,19,,1421,0.6446,0.5896,hostile
+1889:1421:650:568,1889,esES,Zahorí de Dalaran,19,,1421,0.6508,0.5686,hostile
+1889:1421:651:563,1889,esES,Zahorí Dalaran,19,95981:2,1421,0.6518,0.5635,hostile
+1889:1421:659:564,1889,esES,Zahorí de Dalaran,19,,1421,0.6595,0.5648,hostile
 1890:1420:310:607,1890,esES,Esqueleto armadóseo,3,3901:1,1420,0.3101,0.6079,neutral
 1890:1420:313:604,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3132,0.6042,neutral
 1890:1420:316:602,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3164,0.6021,neutral
@@ -1097,15 +1132,58 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1890:1420:326:608,1890,esES,Esqueleto armadóseo,3,3901:1,1420,0.3262,0.608,neutral
 1890:1420:328:616,1890,esES,Esqueleto armadóseo,3,3901:1,1420,0.3289,0.6165,neutral
 1890:1420:329:625,1890,esES,Esqueleto armadóseo,2,3901:1,1420,0.3296,0.6255,neutral
+1892:1421:431:731,1892,esES,Vigilante Furia Lunar,13,,1421,0.4314,0.731,hostile
+1892:1421:453:768,1892,esES,Vigilante Furia Lunar,13,,1421,0.4534,0.7687,hostile
+1892:1421:454:743,1892,esES,Vigilante Furia Lunar,14,,1421,0.4545,0.7432,hostile
 1892:1421:455:737,1892,esES,Vigilante Furia Lunar,14,,1421,0.4552,0.737,hostile
+1892:1421:458:742,1892,esES,Vigilante Furia Lunar,13,,1421,0.4584,0.7423,hostile
+1892:1421:459:749,1892,esES,Vigilante Furia Lunar,13,,1421,0.4593,0.7498,hostile
 1892:1421:470:730,1892,esES,Vigilante Furia Lunar,14,,1421,0.4709,0.7302,hostile
 1892:1421:480:720,1892,esES,Vigilante Furia Lunar,14,,1421,0.4807,0.7207,hostile
+1893:1421:426:732,1893,esES,Argos Furia Lunar,14,,1421,0.426,0.7326,hostile
+1893:1421:429:733,1893,esES,Argos Furia Lunar,15,,1421,0.4291,0.7339,hostile
+1893:1421:433:730,1893,esES,Argos Furia Lunar,14,,1421,0.4339,0.7306,hostile
 1893:1421:434:729,1893,esES,Argos Furia Lunar,15,,1421,0.4347,0.7296,hostile
+1893:1421:445:735,1893,esES,Argos Furia Lunar,15,,1421,0.4454,0.735,hostile
+1893:1421:454:743,1893,esES,Argos Furia Lunar,14,,1421,0.4545,0.7432,hostile
 1893:1421:455:737,1893,esES,Argos Furia Lunar,15,,1421,0.4552,0.737,hostile
 1893:1421:460:742,1893,esES,Argos Furia Lunar,15,,1421,0.4606,0.7423,hostile
 1893:1421:471:730,1893,esES,Argos Furia Lunar,14,,1421,0.4712,0.7305,hostile
+1893:1421:479:721,1893,esES,Argos Furia Lunar,14,,1421,0.4795,0.7218,hostile
+1893:1421:501:720,1893,esES,Argos Furia Lunar,15,,1421,0.5012,0.7202,hostile
+1896:1421:436:729,1896,esES,Viejo Furia Lunar,14,,1421,0.4368,0.7296,hostile
+1896:1421:451:734,1896,esES,Viejo Furia Lunar,15,,1421,0.451,0.7344,hostile
+1896:1421:454:739,1896,esES,Viejo Furia Lunar,15,,1421,0.454,0.7392,hostile
+1896:1421:454:746,1896,esES,Viejo Furia Lunar,15,,1421,0.4542,0.7461,hostile
 1896:1421:455:737,1896,esES,Viejo Furia Lunar,14,,1421,0.4556,0.7373,hostile
+1896:1421:465:725,1896,esES,Viejo Furia Lunar,14,,1421,0.4659,0.7255,hostile
 1896:1421:480:721,1896,esES,Viejo Furia Lunar,15,,1421,0.4805,0.721,hostile
+1896:1421:480:729,1896,esES,Viejo Furia Lunar,15,,1421,0.4807,0.7292,hostile
+1896:1421:481:732,1896,esES,Viejo Furia Lunar,15,,1421,0.4812,0.7329,hostile
+1908:1421:637:411,1908,esES,Oráculo Anca Vil,19,,1421,0.637,0.4113,hostile
+1908:1421:642:418,1908,esES,Oráculo Anca Vil,19,,1421,0.6427,0.418,hostile
+1908:1421:647:434,1908,esES,Oráculo Anca Vil,19,,1421,0.6471,0.4342,hostile
+1908:1421:649:444,1908,esES,Oráculo Anca Vil,19,,1421,0.6496,0.4448,hostile
+1908:1421:652:434,1908,esES,Oráculo Anca Vil,19,,1421,0.6528,0.4344,hostile
+1908:1421:653:429,1908,esES,Oráculo Anca Vil,19,,1421,0.6532,0.4298,hostile
+1908:1421:665:484,1908,esES,Oráculo Anca Vil,20,,1421,0.6651,0.4842,hostile
+1908:1421:674:469,1908,esES,Oráculo Anca Vil,19,,1421,0.6749,0.4697,hostile
+1909:1421:645:408,1909,esES,Acechalagos Anca Vil,18,,1421,0.6456,0.4089,hostile
+1909:1421:645:438,1909,esES,Acechalagos Anca Vil,18,,1421,0.6452,0.4382,hostile
+1909:1421:647:432,1909,esES,Acechalagos Anca Vil,18,,1421,0.6471,0.4326,hostile
+1909:1421:649:222,1909,esES,Acechalagos Anca Vil,19,,1421,0.6496,0.222,hostile
+1909:1421:649:430,1909,esES,Acechalagos Anca Vil,18,,1421,0.6499,0.43,hostile
+1909:1421:649:435,1909,esES,Acechalagos Anca Vil,19,,1421,0.6499,0.4353,hostile
+1909:1421:651:448,1909,esES,Acechalagos Anca Vil,19,,1421,0.651,0.4489,hostile
+1909:1421:652:457,1909,esES,Acechalagos Anca Vil,18,,1421,0.6529,0.4577,hostile
+1909:1421:653:473,1909,esES,Acechalagos Anca Vil,18,,1421,0.6531,0.4734,hostile
+1909:1421:654:223,1909,esES,Acechalagos Anca Vil,18,,1421,0.6549,0.2236,hostile
+1909:1421:657:456,1909,esES,Acechalagos Anca Vil,19,,1421,0.6578,0.4561,hostile
+1909:1421:659:468,1909,esES,Acechalagos Anca Vil,18,,1421,0.6597,0.4687,hostile
+1909:1421:660:477,1909,esES,Acechalagos Anca Vil,19,,1421,0.6607,0.4772,hostile
+1909:1421:662:473,1909,esES,Acechalagos Anca Vil,19,,1421,0.6627,0.473,hostile
+1909:1421:664:465,1909,esES,Acechalagos Anca Vil,19,,1421,0.6647,0.4656,hostile
+1909:1421:671:468,1909,esES,Acechalagos Anca Vil,18,,1421,0.6719,0.468,hostile
 1912:1421:562:594,1912,esES,Protectora de Dalaran,14,,1421,0.5629,0.5942,hostile
 1912:1421:562:607,1912,esES,Protector Dalaran,14,,1421,0.5629,0.6071,hostile
 1912:1421:566:593,1912,esES,Protectora de Dalaran,14,,1421,0.5665,0.5934,hostile
@@ -1124,15 +1202,23 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1912:1421:584:631,1912,esES,Protector Dalaran,14,,1421,0.584,0.6311,hostile
 1912:1421:587:660,1912,esES,Protector Dalaran,14,,1421,0.5877,0.6601,hostile
 1912:1421:589:622,1912,esES,Protector Dalaran,14,,1421,0.5893,0.6227,hostile
+1912:1421:590:637,1912,esES,Protector Dalaran,14,,1421,0.5906,0.6379,hostile
 1912:1421:594:620,1912,esES,Protectora de Dalaran,15,,1421,0.5948,0.6206,hostile
 1912:1421:595:629,1912,esES,Protector Dalaran,15,,1421,0.5956,0.6299,hostile
 1912:1421:601:627,1912,esES,Protectora de Dalaran,14,,1421,0.601,0.6276,hostile
 1912:1421:601:636,1912,esES,Protectora de Dalaran,14,,1421,0.6016,0.6364,hostile
 1912:1421:603:631,1912,esES,Protector Dalaran,15,,1421,0.6034,0.6317,hostile
 1912:1421:607:648,1912,esES,Protector Dalaran,15,,1421,0.6078,0.6484,hostile
+1912:1421:609:633,1912,esES,Protectora de Dalaran,14,,1421,0.6095,0.6339,hostile
+1913:1421:606:642,1913,esES,Pastor Dalaran,16,,1421,0.6062,0.6428,hostile
 1913:1421:616:640,1913,esES,Pastor Dalaran,17,,1421,0.6167,0.6409,hostile
+1913:1421:616:643,1913,esES,Pastor Dalaran,16,,1421,0.6162,0.6433,hostile
+1913:1421:625:646,1913,esES,Depositaria de Dalaran,17,,1421,0.6253,0.6466,hostile
+1913:1421:630:635,1913,esES,Pastor Dalaran,16,,1421,0.6306,0.6351,hostile
+1913:1421:633:634,1913,esES,Pastor Dalaran,16,,1421,0.6333,0.634,hostile
 1914:1421:582:642,1914,esES,Maga de Dalaran,15,,1421,0.5824,0.6423,hostile
 1914:1421:584:663,1914,esES,Mago Dalaran,16,,1421,0.5849,0.6639,hostile
+1914:1421:586:639,1914,esES,Maga de Dalaran,15,,1421,0.586,0.6398,hostile
 1914:1421:587:669,1914,esES,Mago Dalaran,16,,1421,0.5878,0.6693,hostile
 1914:1421:589:654,1914,esES,Maga de Dalaran,15,,1421,0.5899,0.6542,hostile
 1914:1421:590:666,1914,esES,Mago Dalaran,16,,1421,0.5904,0.6664,hostile
@@ -1141,7 +1227,9 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1914:1421:591:670,1914,esES,Maga de Dalaran,16,,1421,0.591,0.6703,hostile
 1914:1421:594:624,1914,esES,Maga de Dalaran,16,,1421,0.5945,0.624,hostile
 1914:1421:595:629,1914,esES,Maga de Dalaran,15,,1421,0.5956,0.6299,hostile
+1914:1421:595:642,1914,esES,Mago Dalaran,16,,1421,0.5959,0.6425,hostile
 1914:1421:595:654,1914,esES,Maga de Dalaran,15,,1421,0.595,0.654,hostile
+1914:1421:597:635,1914,esES,Mago Dalaran,15,,1421,0.5979,0.6357,hostile
 1914:1421:601:656,1914,esES,Mago Dalaran,16,,1421,0.6011,0.6564,hostile
 1914:1421:602:662,1914,esES,Mago Dalaran,16,,1421,0.6026,0.6624,hostile
 1914:1421:603:635,1914,esES,Maga de Dalaran,16,,1421,0.6036,0.6357,hostile
@@ -1149,6 +1237,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1914:1421:607:636,1914,esES,Mago Dalaran,15,,1421,0.6071,0.6369,hostile
 1914:1421:608:627,1914,esES,Maga de Dalaran,15,,1421,0.6084,0.6271,hostile
 1915:1421:615:641,1915,esES,Conjuradora de Dalaran,18,,1421,0.6159,0.6418,hostile
+1915:1421:623:640,1915,esES,Conjurador Dalaran,18,,1421,0.623,0.6409,hostile
 1919:1420:366:615,1919,esES,Samuel Fipps,5,,1420,0.3666,0.6153,neutral
 1922:1429:637:697,1922,esES,Lobo gris del bosque,7,,1429,0.6376,0.6976,
 1922:1429:640:653,1922,esES,Lobo gris del bosque,7,,1429,0.6408,0.6534,
@@ -1159,13 +1248,52 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1922:1429:736:654,1922,esES,Lobo gris del bosque,7,,1429,0.7364,0.6544,
 1922:1429:743:670,1922,esES,Lobo gris del bosque,7,,1429,0.7439,0.6709,
 1922:1429:744:654,1922,esES,Lobo gris del bosque,7,,1429,0.7441,0.6542,
+1923:1421:453:760,1923,esES,Lupo Sangrocico,16,,1421,0.4531,0.7603,hostile
+1923:1421:453:816,1923,esES,Lupo Sangrocico,16,,1421,0.4539,0.8167,hostile
+1923:1421:488:755,1923,esES,Lupo Sangrocico,17,,1421,0.488,0.7559,hostile
+1923:1421:500:750,1923,esES,Lupo Sangrocico,17,,1421,0.5001,0.7508,hostile
+1923:1421:504:749,1923,esES,Lupo Sangrocico,17,,1421,0.5043,0.7491,hostile
+1924:1421:448:797,1924,esES,Aullasangre Furia Lunar,16,,1421,0.4484,0.7971,hostile
+1924:1421:453:816,1924,esES,Aullasangre Furia Lunar,15,,1421,0.4539,0.8164,hostile
+1924:1421:463:786,1924,esES,Aullasangre Furia Lunar,16,,1421,0.4638,0.7868,hostile
+1924:1421:471:791,1924,esES,Aullasangre Furia Lunar,16,,1421,0.4717,0.791,hostile
+1924:1421:476:790,1924,esES,Aullasangre Furia Lunar,16,,1421,0.4764,0.7901,hostile
+1924:1421:481:772,1924,esES,Aullasangre Furia Lunar,16,,1421,0.4815,0.7725,hostile
+1924:1421:482:766,1924,esES,Aullasangre Furia Lunar,16,,1421,0.4824,0.7662,hostile
+1924:1421:487:778,1924,esES,Aullasangre Furia Lunar,15,,1421,0.487,0.7785,hostile
+1924:1421:488:755,1924,esES,Aullasangre Furia Lunar,16,,1421,0.488,0.7559,hostile
+1924:1421:488:781,1924,esES,Aullasangre Furia Lunar,15,,1421,0.4887,0.7817,hostile
+1924:1421:498:791,1924,esES,Aullasangre Furia Lunar,15,,1421,0.4981,0.7918,hostile
+1924:1421:501:744,1924,esES,Aullasangre Furia Lunar,16,,1421,0.5017,0.744,hostile
+1924:1421:502:795,1924,esES,Aullasangre Furia Lunar,16,,1421,0.5023,0.7954,hostile
+1924:1421:509:794,1924,esES,Aullasangre Furia Lunar,16,,1421,0.5092,0.7941,hostile
+1924:1421:574:420,1924,esES,Aullasangre Furia Lunar,16,,1421,0.5747,0.4201,hostile
+1924:1421:588:410,1924,esES,Aullasangre Furia Lunar,16,,1421,0.5884,0.4107,hostile
+1924:1421:590:417,1924,esES,Aullasangre Furia Lunar,16,,1421,0.5905,0.4179,hostile
+1924:1421:597:416,1924,esES,Aullasangre Furia Lunar,16,,1421,0.5971,0.4167,hostile
 1935:1420:352:519,1935,esES,Mozo de labranza de Tirisfal,6,,1420,0.3522,0.5199,hostile
 1936:1420:344:522,1936,esES,Granjero Solliden,8,,1420,0.3448,0.5226,hostile
+1939:1421:646:233,1939,esES,Tosco Putrepellejo,17,,1421,0.6463,0.2339,hostile
+1939:1421:647:245,1939,esES,Tosco Putrepellejo,16,,1421,0.6479,0.2455,hostile
+1939:1421:650:254,1939,esES,Tosco Putrepellejo,16,,1421,0.65,0.2542,hostile
+1939:1421:657:275,1939,esES,Tosco Putrepellejo,17,,1421,0.657,0.2752,hostile
+1939:1421:657:284,1939,esES,Tosco Putrepellejo,17,,1421,0.6577,0.2849,hostile
+1939:1421:657:292,1939,esES,Tosco Putrepellejo,17,,1421,0.6572,0.2925,hostile
 1939:1421:657:319,1939,esES,Tosco Putrepellejo,16,,1421,0.6575,0.3198,hostile
+1939:1421:658:266,1939,esES,Tosco Putrepellejo,16,,1421,0.6583,0.2669,hostile
 1939:1421:658:313,1939,esES,Tosco Putrepellejo,16,,1421,0.6581,0.3132,hostile
+1939:1421:658:333,1939,esES,Tosco Putrepellejo,16,,1421,0.658,0.3338,hostile
 1939:1421:663:260,1939,esES,Tosco Putrepellejo,17,,1421,0.6639,0.2608,hostile
+1939:1421:663:312,1939,esES,Tosco Putrepellejo,16,,1421,0.663,0.3121,hostile
+1939:1421:663:319,1939,esES,Tosco Putrepellejo,16,,1421,0.6631,0.3195,hostile
+1939:1421:663:334,1939,esES,Tosco Putrepellejo,17,,1421,0.6639,0.3349,hostile
 1939:1421:666:253,1939,esES,Tosco Putrepellejo,16,,1421,0.6662,0.2538,hostile
+1940:1421:647:241,1940,esES,Siembrapestes Putrepellejo,17,,1421,0.6477,0.2412,hostile
 1940:1421:653:338,1940,esES,Siembrapestes Putrepellejo,17,,1421,0.6533,0.3387,hostile
+1940:1421:654:258,1940,esES,Siembrapestes Putrepellejo,18,,1421,0.654,0.2586,hostile
+1940:1421:656:271,1940,esES,Siembrapestes Putrepellejo,17,,1421,0.6567,0.2718,hostile
+1940:1421:658:258,1940,esES,Siembrapestes Putrepellejo,17,,1421,0.6588,0.2582,hostile
+1940:1421:658:266,1940,esES,Siembrapestes Putrepellejo,17,,1421,0.6583,0.2669,hostile
 1940:1421:658:286,1940,esES,Siembrapestes Putrepellejo,17,,1421,0.6586,0.2864,hostile
 1940:1421:666:253,1940,esES,Siembrapestes Putrepellejo,18,,1421,0.6662,0.2538,hostile
 1940:1421:671:247,1940,esES,Siembrapestes Putrepellejo,18,,1421,0.6719,0.2478,hostile
@@ -1179,33 +1307,105 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1941:1420:570:410,1941,esES,Asaltatumbas Putrepellejo,6,358:1,1420,0.57,0.4109,hostile
 1941:1420:576:455,1941,esES,Asaltatumbas Putrepellejo,7,358:1,1420,0.5764,0.455,hostile
 1942:1421:651:233,1942,esES,Salvaje Putrepellejo,19,,1421,0.6512,0.2331,hostile
+1942:1421:652:244,1942,esES,Salvaje Putrepellejo,18,,1421,0.6521,0.2442,hostile
 1942:1421:652:248,1942,esES,Salvaje Putrepellejo,19,,1421,0.6525,0.2482,hostile
+1942:1421:653:239,1942,esES,Salvaje Putrepellejo,19,,1421,0.653,0.2393,hostile
 1942:1421:653:243,1942,esES,Salvaje Putrepellejo,18,,1421,0.6533,0.2439,hostile
+1942:1421:655:235,1942,esES,Salvaje Putrepellejo,18,,1421,0.6554,0.2351,hostile
+1942:1421:655:243,1942,esES,Salvaje Putrepellejo,19,,1421,0.6551,0.2435,hostile
 1942:1421:656:238,1942,esES,Salvaje Putrepellejo,18,,1421,0.6561,0.2388,hostile
 1942:1421:657:244,1942,esES,Salvaje Putrepellejo,19,,1421,0.657,0.244,hostile
+1942:1421:657:250,1942,esES,Salvaje Putrepellejo,19,,1421,0.6571,0.2503,hostile
+1942:1421:657:255,1942,esES,Salvaje Putrepellejo,18,,1421,0.6576,0.2556,hostile
 1942:1421:657:263,1942,esES,Salvaje Putrepellejo,19,,1421,0.6579,0.2636,hostile
 1943:1421:651:233,1943,esES,Putrepellejo enfurecido,18,,1421,0.6514,0.2334,hostile
 1943:1421:651:241,1943,esES,Putrepellejo enfurecido,19,,1421,0.6516,0.2415,hostile
 1943:1421:652:237,1943,esES,Putrepellejo enfurecido,19,,1421,0.6529,0.2372,hostile
+1943:1421:652:242,1943,esES,Putrepellejo enfurecido,19,,1421,0.6525,0.2428,hostile
 1943:1421:653:243,1943,esES,Putrepellejo enfurecido,19,,1421,0.6538,0.2436,hostile
 1943:1421:658:237,1943,esES,Putrepellejo enfurecido,18,,1421,0.6587,0.2376,hostile
+1944:1421:647:237,1944,esES,Truhán Putrepellejo,22,,1421,0.6472,0.237,hostile
 1946:1420:667:451,1946,esES,Lillith Nefara,12,409:1,1420,0.6672,0.4512,hostile
 1947:1421:654:245,1947,esES,Thule Corvozarpa,24,,1421,0.6545,0.2457,hostile
+1947:1421:657:239,1947,esES,Thule Corvozarpa,24,,1421,0.6572,0.2394,hostile
+1953:1421:680:376,1953,esES,Vigilante del Lago,15,,1421,0.6801,0.3761,hostile
+1953:1421:717:378,1953,esES,Vigilante del Lago,16,,1421,0.7171,0.3783,hostile
+1953:1421:726:367,1953,esES,Vigilante del Lago,16,,1421,0.7268,0.367,hostile
+1953:1421:728:347,1953,esES,Vigilante del Lago,15,,1421,0.7285,0.3479,hostile
+1953:1421:729:362,1953,esES,Vigilante del Lago,16,,1421,0.7297,0.3628,hostile
+1954:1421:720:374,1954,esES,Vagador del Lago viejo,17,,1421,0.7205,0.374,hostile
+1954:1421:726:360,1954,esES,Vagador del Lago viejo,17,,1421,0.726,0.3606,hostile
+1954:1421:727:347,1954,esES,Vagador del Lago viejo,16,,1421,0.7271,0.3478,hostile
+1954:1421:729:365,1954,esES,Vagador del Lago viejo,17,,1421,0.7294,0.3652,hostile
+1954:1421:754:324,1954,esES,Vagador del Lago viejo,17,,1421,0.7548,0.3247,hostile
+1955:1421:770:292,1955,esES,Trepador del Lago,17,,1421,0.7707,0.292,hostile
+1955:1421:773:284,1955,esES,Trepador del Lago,18,,1421,0.7731,0.2845,hostile
+1955:1421:776:273,1955,esES,Trepador del Lago,17,,1421,0.7764,0.2732,hostile
+1955:1421:782:267,1955,esES,Trepador del Lago,18,,1421,0.7822,0.2678,hostile
+1956:1421:745:208,1956,esES,Trepador del Lago viejo,19,,1421,0.7455,0.2083,hostile
+1956:1421:746:200,1956,esES,Trepador del Lago viejo,18,,1421,0.7464,0.2001,hostile
+1956:1421:751:217,1956,esES,Trepador del Lago viejo,19,,1421,0.7511,0.2174,hostile
+1956:1421:767:215,1956,esES,Trepador del Lago viejo,19,,1421,0.7672,0.2152,hostile
+1956:1421:779:231,1956,esES,Trepador del Lago viejo,18,,1421,0.7799,0.2313,hostile
+1956:1421:782:240,1956,esES,Trepador del Lago viejo,18,,1421,0.7828,0.2409,hostile
 1971:1421:515:140,1971,esES,Ivar el Hediondo,13,,1421,0.5153,0.1408,hostile
+1972:1421:577:447,1972,esES,Grimson el Pálido,15,,1421,0.5777,0.4474,hostile
 1972:1421:583:449,1972,esES,Grimson el Pálido,15,,1421,0.583,0.449,hostile
+1973:1421:576:714,1973,esES,Guardián Corvozarpa,21,516:2,1421,0.5763,0.7143,hostile
+1973:1421:580:718,1973,esES,Guardián Corvozarpa,21,516:2,1421,0.5803,0.7184,hostile
+1973:1421:583:719,1973,esES,Guardián Corvozarpa,21,516:2,1421,0.583,0.7193,hostile
+1973:1421:590:709,1973,esES,Guardián Corvozarpa,21,516:2,1421,0.5903,0.7092,hostile
+1973:1421:595:707,1973,esES,Guardián Corvozarpa,21,516:2,1421,0.5955,0.7073,hostile
+1973:1421:597:715,1973,esES,Guardián Corvozarpa,21,516:2,1421,0.5975,0.7158,hostile
+1973:1421:600:721,1973,esES,Guardián Corvozarpa,20,516:2,1421,0.6001,0.7212,hostile
+1974:1421:573:703,1974,esES,Esclavo Corvozarpa,20,516:1,1421,0.5737,0.7032,hostile
+1974:1421:576:714,1974,esES,Esclavo Corvozarpa,20,516:1,1421,0.5763,0.7143,hostile
+1974:1421:577:699,1974,esES,Esclavo Corvozarpa,19,516:1,1421,0.577,0.699,hostile
+1974:1421:580:697,1974,esES,Esclavo Corvozarpa,20,516:1,1421,0.5801,0.6978,hostile
+1974:1421:580:718,1974,esES,Esclavo Corvozarpa,20,516:1,1421,0.5803,0.7184,hostile
+1974:1421:591:708,1974,esES,Esclavo Corvozarpa,19,516:1,1421,0.591,0.7081,hostile
+1974:1421:598:720,1974,esES,Esclavo Corvozarpa,19,516:1,1421,0.5989,0.7207,hostile
+1974:1421:605:724,1974,esES,Esclavo Corvozarpa,19,516:1,1421,0.6053,0.7243,hostile
+1974:1421:608:726,1974,esES,Esclavo Corvozarpa,19,516:1,1421,0.6083,0.7265,hostile
+1974:1421:611:729,1974,esES,Esclavo Corvozarpa,20,516:1,1421,0.6111,0.7296,hostile
 1983:1421:449:212,1983,esES,Latipesadilla,14,,1421,0.4494,0.2122,hostile
+2053:1421:447:839,2053,esES,Refugiado Haggard,19,,1421,0.4471,0.8396,hostile
+2053:1421:451:848,2053,esES,Refugiado Haggard,18,,1421,0.4517,0.8486,hostile
+2053:1421:452:825,2053,esES,Refugiado Haggard,18,98299:1,1421,0.4526,0.8256,hostile
+2053:1421:453:833,2053,esES,Refugiado Haggard,19,,1421,0.4535,0.8336,hostile
+2053:1421:453:853,2053,esES,Refugiado Haggard,19,,1421,0.4533,0.8535,hostile
+2053:1421:453:857,2053,esES,Refugiado Haggard,19,,1421,0.4533,0.8571,hostile
+2053:1421:459:822,2053,esES,Refugiado Haggard,18,98299:1,1421,0.4591,0.8225,hostile
+2053:1421:460:838,2053,esES,Refugiado Haggard,18,98299:1,1421,0.4607,0.8382,hostile
+2054:1421:447:839,2054,esES,Refugiado enfermo,20,,1421,0.4471,0.8396,hostile
+2054:1421:451:834,2054,esES,Refugiado enfermo,20,,1421,0.4512,0.8345,hostile
+2054:1421:452:825,2054,esES,Refugiado enfermo,19,,1421,0.4521,0.8258,hostile
+2054:1421:453:856,2054,esES,Refugiado enfermo,20,,1421,0.4534,0.8568,hostile
+2054:1421:456:836,2054,esES,Refugiado enfermo,20,98299:2,1421,0.4567,0.8365,hostile
 2060:1421:465:736,2060,esES,Consejero Herrera,12,,1421,0.465,0.7362,hostile
+2061:1421:464:744,2061,esES,Consejero Careso,13,,1421,0.4645,0.7447,hostile
 2061:1421:465:736,2061,esES,Consejero Careso,13,,1421,0.4655,0.7366,hostile
+2063:1421:464:744,2063,esES,Consejero Fijalontad,13,,1421,0.4645,0.7447,hostile
 2063:1421:465:736,2063,esES,Consejero Fijalontad,13,,1421,0.4655,0.7366,hostile
+2065:1421:464:744,2065,esES,Consejero Copre,13,,1421,0.4645,0.7447,hostile
 2065:1421:466:736,2065,esES,Consejero Copre,13,,1421,0.4661,0.7366,hostile
+2066:1421:464:744,2066,esES,Consejero Higarth,13,,1421,0.4645,0.7447,hostile
 2066:1421:465:736,2066,esES,Consejero Higarth,13,,1421,0.4655,0.7366,hostile
 2103:1437:500:818,2103,esES,Explorador Faucedraco,19,455:1,1437,0.5005,0.8182,
 2103:1437:501:806,2103,esES,Explorador Faucedraco,19,455:1,1437,0.5013,0.8066,
+2106:1421:430:733,2106,esES,Boticario Berard,16,,1421,0.4301,0.7335,hostile
+2120:1421:633:636,2120,esES,Archimago Ataeric,22,,1421,0.6334,0.6366,hostile
+2332:1421:451:834,2332,esES,Valdred Moray,21,,1421,0.4514,0.8349,hostile
+2332:1421:452:841,2332,esES,Valdred Moray,21,,1421,0.4522,0.8411,hostile
+2332:1421:453:847,2332,esES,Valdred Moray,21,,1421,0.4537,0.8472,hostile
+2332:1421:453:855,2332,esES,Valdred Moray,21,,1421,0.4533,0.8553,hostile
+2332:1421:457:835,2332,esES,Valdred Moray,21,,1421,0.4577,0.8359,hostile
 2540:1421:561:607,2540,esES,Serpiente Dalaran,14,,1421,0.5614,0.6075,hostile
 2540:1421:562:594,2540,esES,Serpiente Dalaran,14,,1421,0.5628,0.5948,hostile
 2540:1421:566:594,2540,esES,Serpiente Dalaran,14,,1421,0.5666,0.5946,hostile
 2540:1421:573:635,2540,esES,Serpiente Dalaran,15,,1421,0.5739,0.6354,hostile
 2540:1421:574:612,2540,esES,Serpiente Dalaran,15,,1421,0.5741,0.6127,hostile
+2540:1421:574:643,2540,esES,Serpiente Dalaran,15,,1421,0.5744,0.6432,hostile
 2540:1421:579:630,2540,esES,Serpiente Dalaran,14,,1421,0.5797,0.6302,hostile
 2540:1421:581:657,2540,esES,Serpiente Dalaran,14,,1421,0.5818,0.6577,hostile
 2540:1421:583:622,2540,esES,Serpiente Dalaran,14,,1421,0.5834,0.6229,hostile
@@ -1214,7 +1414,10 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 2540:1421:595:629,2540,esES,Serpiente Dalaran,15,,1421,0.5956,0.6299,hostile
 2540:1421:601:636,2540,esES,Serpiente Dalaran,14,,1421,0.6016,0.6364,hostile
 2540:1421:602:628,2540,esES,Serpiente Dalaran,14,,1421,0.602,0.6288,hostile
+2540:1421:606:642,2540,esES,Serpiente Dalaran,16,,1421,0.6062,0.6428,hostile
 2540:1421:607:645,2540,esES,Serpiente Dalaran,15,,1421,0.6079,0.6454,hostile
+2540:1421:612:642,2540,esES,Serpiente Dalaran,17,,1421,0.6127,0.6422,hostile
+2540:1421:628:649,2540,esES,Serpiente Dalaran,16,,1421,0.6281,0.6499,hostile
 3098:1411:416:717,3098,esES,Jabalí jaspeado,1,788:1,1411,0.4166,0.7171,neutral
 3098:1411:417:721,3098,esES,Jabalí jaspeado,2,788:1,1411,0.4176,0.7218,neutral
 3098:1411:424:726,3098,esES,Jabalí jaspeado,2,788:1,1411,0.4248,0.7261,neutral
@@ -1229,6 +1432,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3099:1411:546:342,3099,esES,Jabalí jaspeado feroz,7,,1411,0.5464,0.3427,neutral
 3099:1411:589:442,3099,esES,Jabalí jaspeado feroz,7,,1411,0.5895,0.4421,neutral
 3100:1411:478:142,3100,esES,Jabalí jaspeado mayor,8,,1411,0.4784,0.1424,neutral
+3100:1411:498:156,3100,esES,Jabalí jaspeado mayor,9,,1411,0.4981,0.1564,neutral
 3100:1411:522:110,3100,esES,Jabalí jaspeado mayor,8,,1411,0.5224,0.1102,neutral
 3100:1411:548:192,3100,esES,Jabalí jaspeado mayor,9,,1411,0.5485,0.1928,neutral
 3100:1411:557:208,3100,esES,Jabalí jaspeado mayor,8,,1411,0.5574,0.2089,neutral
@@ -1540,8 +1744,11 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3244:1413:532:223,3244,esES,Zancudo de llanura mayor,11,,1413,0.5326,0.223,neutral
 3244:1413:535:219,3244,esES,Zancudo de llanura mayor,12,,1413,0.5356,0.2195,neutral
 3244:1413:541:215,3244,esES,Zancudo de llanura mayor,12,,1413,0.5413,0.2156,neutral
+3245:1413:494:488,3245,esES,Zancudo de llanura Ornery,17,,1413,0.4949,0.4885,hostile
+3245:1413:523:461,3245,esES,Zancudo de llanura Ornery,16,,1413,0.523,0.4611,hostile
 3245:1413:526:465,3245,esES,Zancudo de llanura Ornery,16,,1413,0.5264,0.4651,hostile
 3245:1413:534:421,3245,esES,Zancudo de llanura Ornery,17,,1413,0.5348,0.4213,hostile
+3245:1413:593:499,3245,esES,Zancudo de llanura Ornery,16,,1413,0.5932,0.4998,hostile
 3246:1413:485:331,3246,esES,Zancudo de llanura flotador,12,,1413,0.4853,0.3317,neutral
 3246:1413:487:321,3246,esES,Zancudo de llanura flotador,12,,1413,0.4879,0.3218,neutral
 3246:1413:491:340,3246,esES,Zancudo de llanura flotador,12,,1413,0.4915,0.3404,neutral
@@ -1555,30 +1762,99 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3255:1413:416:254,3255,esES,Estridador solescama,15,,1413,0.4161,0.2546,hostile
 3255:1413:430:260,3255,esES,Estridador solescama,14,,1413,0.4306,0.2604,hostile
 3255:1413:440:280,3255,esES,Estridador solescama,13,,1413,0.44,0.28,hostile
+3255:1413:519:139,3255,esES,Estridador solescama,14,,1413,0.5198,0.1395,hostile
 3255:1413:521:456,3255,esES,Estridador solescama,15,,1413,0.5217,0.4569,hostile
+3255:1413:526:136,3255,esES,Estridador solescama,13,,1413,0.5262,0.1367,hostile
+3255:1413:526:138,3255,esES,Estridador solescama,13,,1413,0.5269,0.1383,hostile
 3255:1413:528:199,3255,esES,Estridador solescama,15,,1413,0.5285,0.1998,hostile
 3255:1413:532:464,3255,esES,Estridador solescama,13,,1413,0.5327,0.4649,hostile
 3255:1413:534:451,3255,esES,Estridador solescama,14,,1413,0.5345,0.4518,hostile
 3255:1413:536:445,3255,esES,Estridador solescama,14,,1413,0.5364,0.4454,hostile
 3255:1413:539:460,3255,esES,Estridador solescama,15,,1413,0.5395,0.4608,hostile
+3255:1413:553:96,3255,esES,Estridador solescama,14,,1413,0.553,0.0965,hostile
 3255:1413:557:209,3255,esES,Estridador solescama,13,,1413,0.5579,0.2096,hostile
 3255:1413:582:392,3255,esES,Estridador solescama,13,,1413,0.582,0.3927,hostile
 3255:1413:583:395,3255,esES,Estridador solescama,14,,1413,0.5834,0.3956,hostile
+3255:1413:617:471,3255,esES,Estridador solescama,15,,1413,0.617,0.4712,hostile
 3256:1413:521:465,3256,esES,Segador solescama,17,,1413,0.521,0.4656,hostile
+3256:1413:522:461,3256,esES,Segador solescama,17,,1413,0.522,0.4618,hostile
 3256:1413:523:465,3256,esES,Segador solescama,17,,1413,0.5233,0.4655,hostile
 3256:1413:524:458,3256,esES,Segador solescama,16,,1413,0.5249,0.4589,hostile
+3256:1413:524:469,3256,esES,Segador solescama,16,,1413,0.5244,0.4691,hostile
 3256:1413:525:456,3256,esES,Segador solescama,17,,1413,0.5253,0.4567,hostile
 3256:1413:526:463,3256,esES,Segador solescama,18,,1413,0.526,0.4638,hostile
+3256:1413:527:464,3256,esES,Segador solescama,17,,1413,0.5277,0.464,hostile
 3256:1413:527:465,3256,esES,Segador solescama,16,,1413,0.5276,0.4654,hostile
 3256:1413:529:460,3256,esES,Segador solescama,16,,1413,0.5293,0.46,hostile
 3256:1413:531:474,3256,esES,Segador solescama,18,,1413,0.5319,0.474,hostile
 3256:1413:537:464,3256,esES,Segador solescama,17,,1413,0.5373,0.4644,hostile
+3256:1413:587:501,3256,esES,Segador solescama,17,,1413,0.5872,0.5012,hostile
+3258:1413:434:492,3258,esES,Cazador Lomopelo,18,,1413,0.4344,0.4921,hostile
+3258:1413:437:485,3258,esES,Cazador Lomopelo,18,,1413,0.4375,0.4854,hostile
+3258:1413:438:483,3258,esES,Cazador Lomopelo,18,,1413,0.4382,0.483,hostile
+3258:1413:444:521,3258,esES,Cazador Lomopelo,17,,1413,0.4447,0.5219,hostile
+3258:1413:446:520,3258,esES,Cazador Lomopelo,17,,1413,0.446,0.5203,hostile
+3258:1413:447:519,3258,esES,Cazador Lomopelo,18,,1413,0.4472,0.5192,hostile
+3258:1413:447:522,3258,esES,Cazador Lomopelo,18,,1413,0.4474,0.5227,hostile
+3258:1413:448:515,3258,esES,Cazador Lomopelo,18,,1413,0.4487,0.5159,hostile
+3258:1413:449:537,3258,esES,Cazador Lomopelo,17,,1413,0.4495,0.5372,hostile
+3258:1413:449:546,3258,esES,Cazador Lomopelo,17,,1413,0.4491,0.546,hostile
+3258:1413:451:538,3258,esES,Cazador Lomopelo,18,,1413,0.4515,0.538,hostile
+3258:1413:452:536,3258,esES,Cazador Lomopelo,17,,1413,0.4525,0.536,hostile
+3258:1413:452:540,3258,esES,Cazador Lomopelo,17,,1413,0.4524,0.5401,hostile
+3258:1413:452:549,3258,esES,Cazador Lomopelo,17,,1413,0.4526,0.5497,hostile
+3258:1413:454:537,3258,esES,Cazador Lomopelo,17,,1413,0.4548,0.5371,hostile
+3258:1413:454:540,3258,esES,Cazador Lomopelo,17,,1413,0.4547,0.5402,hostile
+3258:1413:456:539,3258,esES,Cazador Lomopelo,18,,1413,0.4567,0.5396,hostile
+3258:1413:456:542,3258,esES,Cazador Lomopelo,17,,1413,0.4566,0.5423,hostile
+3258:1413:456:545,3258,esES,Cazador Lomopelo,18,,1413,0.4567,0.5453,hostile
+3258:1413:457:543,3258,esES,Cazador Lomopelo,17,,1413,0.4575,0.5432,hostile
+3258:1413:459:544,3258,esES,Cazador Lomopelo,18,,1413,0.459,0.5441,hostile
+3260:1413:448:546,3260,esES,Buscaqua Lomopelo,17,878:1,1413,0.4485,0.5465,hostile
+3260:1413:449:537,3260,esES,Buscaqua Lomopelo,17,878:1,1413,0.449,0.5377,hostile
+3260:1413:450:541,3260,esES,Buscaqua Lomopelo,17,878:1,1413,0.4507,0.5413,hostile
+3260:1413:451:537,3260,esES,Buscaqua Lomopelo,16,878:1,1413,0.4513,0.5378,hostile
+3260:1413:453:536,3260,esES,Buscaqua Lomopelo,16,878:1,1413,0.4538,0.5369,hostile
+3260:1413:453:550,3260,esES,Buscaqua Lomopelo,17,878:1,1413,0.4531,0.5501,hostile
+3260:1413:454:540,3260,esES,Buscaqua Lomopelo,17,878:1,1413,0.4546,0.5402,hostile
+3260:1413:454:544,3260,esES,Buscaqua Lomopelo,16,878:1,1413,0.4547,0.5443,hostile
+3260:1413:454:546,3260,esES,Buscaqua Lomopelo,17,878:1,1413,0.454,0.5465,hostile
+3260:1413:454:548,3260,esES,Buscaqua Lomopelo,16,878:1,1413,0.4542,0.5483,hostile
+3260:1413:456:534,3260,esES,Buscaqua Lomopelo,17,878:1,1413,0.4568,0.5349,hostile
+3260:1413:456:541,3260,esES,Buscaqua Lomopelo,16,878:1,1413,0.4561,0.5413,hostile
+3260:1413:456:547,3260,esES,Buscaqua Lomopelo,16,878:1,1413,0.4563,0.5479,hostile
+3260:1413:460:550,3260,esES,Buscaqua Lomopelo,16,878:1,1413,0.4602,0.5502,hostile
+3261:1413:437:516,3261,esES,Tejespina Lomopelo,18,878:2,1413,0.437,0.5162,hostile
+3261:1413:438:516,3261,esES,Tejespina Lomopelo,18,878:2,1413,0.4384,0.5161,hostile
+3261:1413:439:512,3261,esES,Tejespina Lomopelo,19,878:2,1413,0.4392,0.5124,hostile
+3261:1413:444:521,3261,esES,Tejespina Lomopelo,18,878:2,1413,0.4447,0.5219,hostile
+3261:1413:446:518,3261,esES,Tejespina Lomopelo,19,878:2,1413,0.4468,0.518,hostile
+3261:1413:447:524,3261,esES,Tejespina Lomopelo,18,878:2,1413,0.4475,0.5244,hostile
+3261:1413:448:516,3261,esES,Tejespina Lomopelo,18,878:2,1413,0.4482,0.5166,hostile
+3261:1413:448:518,3261,esES,Tejespina Lomopelo,18,878:2,1413,0.4489,0.5185,hostile
+3261:1413:450:515,3261,esES,Tejespina Lomopelo,18,878:2,1413,0.4505,0.5151,hostile
+3261:1413:452:518,3261,esES,Tejespina Lomopelo,19,878:2,1413,0.4524,0.5182,hostile
+3263:1413:434:481,3263,esES,Geomántico Lomopelo,20,878:3,1413,0.434,0.4815,hostile
+3263:1413:436:482,3263,esES,Geomántico Lomopelo,19,878:3,1413,0.436,0.4829,hostile
+3263:1413:437:483,3263,esES,Geomántico Lomopelo,19,878:3,1413,0.4371,0.4833,hostile
+3263:1413:437:485,3263,esES,Geomántico Lomopelo,19,878:3,1413,0.4375,0.4854,hostile
 3265:1413:537:250,3265,esES,Cazador Crines de Acero,12,871:3,1413,0.5373,0.2509,hostile
 3265:1413:543:257,3265,esES,Cazador Crines de Acero,12,871:3,1413,0.5433,0.2576,hostile
 3265:1413:549:270,3265,esES,Cazador Crines de Acero,12,871:3,1413,0.5497,0.2706,hostile
+3265:1413:584:239,3265,esES,Cazador Crines de Acero,12,,1413,0.5849,0.2399,hostile
+3265:1413:586:272,3265,esES,Cazador Crines de Acero,12,,1413,0.5861,0.2724,hostile
+3265:1413:589:242,3265,esES,Cazador Crines de Acero,11,,1413,0.5894,0.2425,hostile
 3266:1413:565:247,3266,esES,Defensor Crines de Acero,13,,1413,0.5656,0.2475,hostile
 3266:1413:577:245,3266,esES,Defensor Crines de Acero,13,,1413,0.5779,0.2456,hostile
+3266:1413:586:272,3266,esES,Defensor Crines de Acero,12,872:2,1413,0.5861,0.2724,hostile
+3266:1413:589:245,3266,esES,Defensor Crines de Acero,13,872:2,1413,0.589,0.2454,hostile
+3266:1413:589:248,3266,esES,Defensor Crines de Acero,12,872:2,1413,0.5896,0.248,hostile
+3266:1413:589:249,3266,esES,Defensor Crines de Acero,12,872:2,1413,0.5896,0.2497,hostile
+3266:1413:590:246,3266,esES,Defensor Crines de Acero,12,872:2,1413,0.5902,0.2465,hostile
 3266:1413:590:253,3266,esES,Defensor Crines de Acero,12,,1413,0.5907,0.2534,hostile
+3266:1413:591:245,3266,esES,Defensor Crines de Acero,13,872:2,1413,0.5912,0.2453,hostile
+3266:1413:591:247,3266,esES,Defensor Crines de Acero,13,872:2,1413,0.5916,0.247,hostile
+3266:1413:591:253,3266,esES,Defensor Crines de Acero,13,872:2,1413,0.5911,0.253,hostile
 3267:1413:538:252,3267,esES,Buscaqua Crines de Acero,11,871:1,1413,0.5382,0.2521,hostile
 3267:1413:545:261,3267,esES,Buscaqua Crines de Acero,11,871:1,1413,0.5458,0.261,hostile
 3267:1413:552:256,3267,esES,Buscaqua Crines de Acero,11,871:1,1413,0.5529,0.2562,hostile
@@ -1598,7 +1874,16 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3268:1413:549:254,3268,esES,Tejespina Crines de Acero,11,871:2,1413,0.5494,0.254,hostile
 3268:1413:551:270,3268,esES,Tejespina Crines de Acero,10,871:2,1413,0.5519,0.2707,hostile
 3268:1413:556:270,3268,esES,Tejespina Crines de Acero,11,871:2,1413,0.5568,0.2704,hostile
+3269:1413:584:239,3269,esES,Geomántico Crines de Acero,13,872:1,1413,0.5849,0.2399,hostile
 3269:1413:587:249,3269,esES,Geomántico Crines de Acero,12,,1413,0.5873,0.2498,hostile
+3269:1413:589:242,3269,esES,Geomántico Crines de Acero,12,872:1,1413,0.589,0.2423,hostile
+3269:1413:589:246,3269,esES,Geomántico Crines de Acero,13,872:1,1413,0.5898,0.2467,hostile
+3269:1413:591:245,3269,esES,Geomántico Crines de Acero,12,872:1,1413,0.5915,0.2458,hostile
+3269:1413:593:246,3269,esES,Geomántico Crines de Acero,12,872:1,1413,0.5933,0.2463,hostile
+3269:1413:594:245,3269,esES,Geomántico Crines de Acero,12,872:1,1413,0.5942,0.2455,hostile
+3271:1413:584:264,3271,esES,Místico Crines de Acero,14,,1413,0.5848,0.2647,hostile
+3271:1413:586:272,3271,esES,Místico Crines de Acero,13,,1413,0.586,0.2724,hostile
+3271:1413:587:267,3271,esES,Místico Crines de Acero,14,,1413,0.5873,0.2677,hostile
 3272:1413:419:255,3272,esES,Vaquero Kolkar,12,,1413,0.4197,0.255,hostile
 3272:1413:420:250,3272,esES,Vaquero Kolkar,12,,1413,0.42,0.2506,hostile
 3272:1413:434:267,3272,esES,Vaquero Kolkar,13,,1413,0.4348,0.2673,hostile
@@ -1627,6 +1912,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3274:1413:533:425,3274,esES,Corremanadas Kolkar,15,,1413,0.5339,0.4254,hostile
 3274:1413:537:389,3274,esES,Corremanadas Kolkar,15,,1413,0.5376,0.3894,hostile
 3274:1413:537:400,3274,esES,Corremanadas Kolkar,14,,1413,0.5377,0.4004,hostile
+3274:1413:539:424,3274,esES,Corremanadas Kolkar,14,,1413,0.5391,0.4244,hostile
 3275:1413:530:427,3275,esES,Maleante Kolkar,15,,1413,0.5302,0.4271,hostile
 3275:1413:530:441,3275,esES,Maleante Kolkar,16,,1413,0.5309,0.4416,hostile
 3275:1413:531:426,3275,esES,Maleante Kolkar,15,,1413,0.5315,0.4261,hostile
@@ -1638,6 +1924,138 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3275:1413:541:465,3275,esES,Maleante Kolkar,15,,1413,0.5413,0.4658,hostile
 3275:1413:542:465,3275,esES,Maleante Kolkar,16,,1413,0.5428,0.4655,hostile
 3281:1411:408:669,3281,esES,Sarkoth,4,,1411,0.4084,0.6694,hostile
+3282:1413:554:70,3282,esES,Mercenario de Ventura y Cía.,16,,1413,0.5549,0.0709,hostile
+3282:1413:560:76,3282,esES,Mercenario de Ventura y Cía.,16,,1413,0.5605,0.0762,hostile
+3282:1413:560:85,3282,esES,Mercenario de Ventura y Cía.,16,,1413,0.5602,0.085,hostile
+3282:1413:561:83,3282,esES,Mercenario de Ventura y Cía.,15,,1413,0.561,0.0833,hostile
+3282:1413:562:82,3282,esES,Mercenario de Ventura y Cía.,16,,1413,0.5628,0.0821,hostile
+3282:1413:564:74,3282,esES,Mercenario de Ventura y Cía.,15,,1413,0.5649,0.0749,hostile
+3282:1413:564:84,3282,esES,Mercenario de Ventura y Cía.,16,,1413,0.5649,0.0849,hostile
+3282:1413:566:76,3282,esES,Mercenario de Ventura y Cía.,15,,1413,0.5663,0.0766,hostile
+3283:1413:598:35,3283,esES,Déspota de Ventura y Cía.,16,,1413,0.5982,0.0358,hostile
+3283:1413:603:36,3283,esES,Déspota de Ventura y Cía.,17,,1413,0.6032,0.0364,hostile
+3283:1413:610:38,3283,esES,Déspota de Ventura y Cía.,16,,1413,0.6107,0.0383,hostile
+3283:1413:613:50,3283,esES,Déspota de Ventura y Cía.,16,,1413,0.6136,0.0502,hostile
+3283:1413:614:42,3283,esES,Déspota de Ventura y Cía.,16,,1413,0.6146,0.0425,hostile
+3283:1413:614:47,3283,esES,Déspota de Ventura y Cía.,16,,1413,0.6148,0.0472,hostile
+3283:1413:615:58,3283,esES,Déspota de Ventura y Cía.,17,,1413,0.6154,0.0583,hostile
+3283:1413:617:32,3283,esES,Déspota de Ventura y Cía.,17,,1413,0.6171,0.0326,hostile
+3283:1413:617:40,3283,esES,Déspota de Ventura y Cía.,16,,1413,0.6173,0.0405,hostile
+3283:1413:617:57,3283,esES,Déspota de Ventura y Cía.,16,,1413,0.617,0.0577,hostile
+3283:1413:620:46,3283,esES,Déspota de Ventura y Cía.,16,,1413,0.6204,0.0468,hostile
+3283:1413:620:50,3283,esES,Déspota de Ventura y Cía.,17,,1413,0.6208,0.0502,hostile
+3284:1413:522:114,3284,esES,Esclavo de Ventura y Cía.,15,,1413,0.5228,0.1141,hostile
+3284:1413:523:118,3284,esES,Esclavo de Ventura y Cía.,15,,1413,0.5236,0.1188,hostile
+3284:1413:524:117,3284,esES,Esclavo de Ventura y Cía.,15,,1413,0.5241,0.1173,hostile
+3284:1413:526:115,3284,esES,Esclavo de Ventura y Cía.,15,,1413,0.5261,0.1158,hostile
+3284:1413:529:106,3284,esES,Esclavo de Ventura y Cía.,14,,1413,0.529,0.1063,hostile
+3284:1413:554:89,3284,esES,Esclavo de Ventura y Cía.,14,,1413,0.5549,0.0897,hostile
+3284:1413:559:76,3284,esES,Esclavo de Ventura y Cía.,15,,1413,0.5593,0.0769,hostile
+3284:1413:560:85,3284,esES,Esclavo de Ventura y Cía.,14,,1413,0.5602,0.085,hostile
+3284:1413:561:82,3284,esES,Bracera de Ventura y Cía.,15,,1413,0.5617,0.0829,hostile
+3284:1413:561:86,3284,esES,Bracera de Ventura y Cía.,14,,1413,0.5614,0.0864,hostile
+3284:1413:562:76,3284,esES,Esclavo de Ventura y Cía.,15,,1413,0.5628,0.0762,hostile
+3284:1413:562:85,3284,esES,Esclavo de Ventura y Cía.,14,,1413,0.5625,0.0856,hostile
+3284:1413:564:75,3284,esES,Esclavo de Ventura y Cía.,15,,1413,0.5643,0.0758,hostile
+3284:1413:564:83,3284,esES,Esclavo de Ventura y Cía.,15,,1413,0.5644,0.0839,hostile
+3284:1413:565:75,3284,esES,Esclavo de Ventura y Cía.,15,,1413,0.5654,0.0751,hostile
+3285:1413:522:120,3285,esES,Peón de Ventura y Cía.,13,,1413,0.5227,0.1205,hostile
+3285:1413:525:110,3285,esES,Peón de Ventura y Cía.,14,,1413,0.5258,0.1108,hostile
+3285:1413:525:115,3285,esES,Peón de Ventura y Cía.,14,,1413,0.5259,0.1158,hostile
+3286:1413:598:35,3286,esES,Sobrestante de Ventura y Cía.,18,,1413,0.5982,0.0358,hostile
+3286:1413:614:36,3286,esES,Sobrestante de Ventura y Cía.,17,,1413,0.6147,0.036,hostile
+3286:1413:614:47,3286,esES,Sobrestante de Ventura y Cía.,18,,1413,0.6141,0.0476,hostile
+3286:1413:617:35,3286,esES,Sobrestante de Ventura y Cía.,17,,1413,0.6178,0.0354,hostile
+3286:1413:617:40,3286,esES,Sobrestante de Ventura y Cía.,17,,1413,0.6173,0.0405,hostile
+3286:1413:617:47,3286,esES,Sobrestante de Ventura y Cía.,18,,1413,0.6178,0.0474,hostile
+3286:1413:617:57,3286,esES,Sobrestante de Ventura y Cía.,18,,1413,0.617,0.0577,hostile
+3286:1413:618:38,3286,esES,Sobrestante de Ventura y Cía.,18,,1413,0.6181,0.0386,hostile
+3286:1413:618:53,3286,esES,Sobrestante de Ventura y Cía.,17,,1413,0.6187,0.0538,hostile
+3286:1413:620:45,3286,esES,Sobrestante de Ventura y Cía.,18,,1413,0.6201,0.0451,hostile
+3379:1413:475:193,3379,esES,Truhán Filo Ardiente,11,,1413,0.4753,0.1933,hostile
+3379:1413:478:191,3379,esES,Truhana Filo Ardiente,11,,1413,0.4781,0.1918,hostile
+3379:1413:481:192,3379,esES,Truhán Filo Ardiente,10,,1413,0.4811,0.192,hostile
+3379:1413:482:189,3379,esES,Truhán Filo Ardiente,11,,1413,0.4826,0.1898,hostile
+3380:1413:476:195,3380,esES,Acólita Filo Ardiente,11,,1413,0.4763,0.195,hostile
+3380:1413:478:197,3380,esES,Acólito Filo Ardiente,11,,1413,0.4785,0.1973,hostile
+3380:1413:479:191,3380,esES,Acólito Filo Ardiente,11,,1413,0.4792,0.191,hostile
+3380:1413:480:193,3380,esES,Acólita Filo Ardiente,11,,1413,0.4804,0.193,hostile
+3380:1413:482:189,3380,esES,Acólito Filo Ardiente,11,,1413,0.4826,0.1898,hostile
+3381:1413:627:496,3381,esES,Brigadier del Mar del Sur,13,,1413,0.6274,0.4967,hostile
+3381:1413:629:496,3381,esES,Brigadier del Mar del Sur,12,887:1,1413,0.6294,0.4968,hostile
+3381:1413:636:486,3381,esES,Brigadier del Mar del Sur,13,,1413,0.6362,0.4861,hostile
+3381:1413:637:463,3381,esES,Brigadier del Mar del Sur,12,887:1,1413,0.6379,0.4636,hostile
+3381:1413:637:484,3381,esES,Brigadier del Mar del Sur,13,887:1,1413,0.6379,0.4843,hostile
+3381:1413:637:491,3381,esES,Brigadier del Mar del Sur,13,887:1,1413,0.6372,0.4914,hostile
+3381:1413:639:472,3381,esES,Brigadier del Mar del Sur,13,887:1,1413,0.6398,0.4728,hostile
+3381:1413:640:468,3381,esES,Brigadier del Mar del Sur,12,887:1,1413,0.6401,0.4682,hostile
+3381:1413:644:468,3381,esES,Salteadora de los Mares del Sur,12,,1413,0.6444,0.4687,hostile
+3382:1413:626:499,3382,esES,Cañonero del Mar del Sur,13,887:2,1413,0.6269,0.499,hostile
+3382:1413:631:493,3382,esES,Cañonero del Mar del Sur,13,,1413,0.6316,0.4938,hostile
+3382:1413:634:492,3382,esES,Cañonera de los Mares del Sur,14,,1413,0.6344,0.4921,hostile
+3382:1413:640:466,3382,esES,Cañonera de los Mares del Sur,13,,1413,0.6407,0.4661,hostile
+3382:1413:640:472,3382,esES,Cañonero del Mar del Sur,14,887:2,1413,0.6405,0.4728,hostile
+3382:1413:641:470,3382,esES,Cañonero del Mar del Sur,14,887:2,1413,0.6411,0.4702,hostile
+3382:1413:641:476,3382,esES,Cañonero del Mar del Sur,14,887:2,1413,0.6418,0.4762,hostile
+3382:1413:642:470,3382,esES,Cañonero del Mar del Sur,13,887:2,1413,0.6426,0.4708,hostile
+3382:1413:642:473,3382,esES,Cañonero del Mar del Sur,14,887:2,1413,0.6424,0.4736,hostile
+3383:1413:615:443,3383,esES,Degollador del Mar del Sur,15,,1413,0.6153,0.4436,hostile
+3383:1413:620:456,3383,esES,Degollador del Mar del Sur,14,,1413,0.6203,0.4569,hostile
+3383:1413:621:457,3383,esES,Degollador del Mar del Sur,14,,1413,0.6215,0.4574,hostile
+3383:1413:621:459,3383,esES,Degollador del Mar del Sur,15,,1413,0.6219,0.4595,hostile
+3383:1413:622:450,3383,esES,Degollador del Mar del Sur,14,,1413,0.6225,0.4501,hostile
+3383:1413:624:459,3383,esES,Degollador del Mar del Sur,14,,1413,0.6246,0.4595,hostile
+3384:1413:619:456,3384,esES,Corsario del Mar del Sur,14,,1413,0.6194,0.4566,hostile
+3384:1413:621:457,3384,esES,Corsario del Mar del Sur,15,,1413,0.6215,0.4574,hostile
+3384:1413:621:459,3384,esES,Corsario del Mar del Sur,14,,1413,0.6219,0.4595,hostile
+3384:1413:623:445,3384,esES,Corsaria de los Mares del Sur,14,,1413,0.6234,0.4454,hostile
+3384:1413:624:456,3384,esES,Corsaria de los Mares del Sur,15,,1413,0.6245,0.4563,hostile
+3384:1413:625:464,3384,esES,Corsario del Mar del Sur,14,,1413,0.6255,0.4647,hostile
+3385:1413:604:524,3385,esES,Marino de Theramore,16,,1413,0.6046,0.5243,hostile
+3385:1413:606:551,3385,esES,Marino de Theramore,15,,1413,0.606,0.5519,hostile
+3385:1413:607:555,3385,esES,Marino de Theramore,15,,1413,0.6078,0.5554,hostile
+3385:1413:610:556,3385,esES,Marino de Theramore,16,,1413,0.61,0.5569,hostile
+3385:1413:611:537,3385,esES,Marino de Theramore,15,,1413,0.6117,0.537,hostile
+3385:1413:611:541,3385,esES,Marino de Theramore,16,,1413,0.6112,0.5413,hostile
+3385:1413:611:556,3385,esES,Marino de Theramore,16,,1413,0.6119,0.5568,hostile
+3385:1413:613:521,3385,esES,Marino de Theramore,16,,1413,0.6138,0.5218,hostile
+3385:1413:613:536,3385,esES,Marino de Theramore,15,,1413,0.6138,0.5366,hostile
+3385:1413:613:550,3385,esES,Marino de Theramore,15,,1413,0.6136,0.5503,hostile
+3385:1413:613:558,3385,esES,Marino de Theramore,16,,1413,0.6136,0.5584,hostile
+3385:1413:615:550,3385,esES,Marino de Theramore,16,,1413,0.615,0.5506,hostile
+3385:1413:616:538,3385,esES,Marino de Theramore,15,,1413,0.6168,0.5384,hostile
+3385:1413:616:549,3385,esES,Marino de Theramore,15,,1413,0.6162,0.5493,hostile
+3385:1413:616:553,3385,esES,Marino de Theramore,16,,1413,0.6169,0.5534,hostile
+3385:1413:616:559,3385,esES,Marino de Theramore,16,,1413,0.6169,0.5595,hostile
+3385:1413:617:521,3385,esES,Marino de Theramore,15,,1413,0.6171,0.5214,hostile
+3385:1413:617:545,3385,esES,Marino de Theramore,16,,1413,0.6179,0.5456,hostile
+3385:1413:617:549,3385,esES,Marino de Theramore,16,,1413,0.6172,0.549,hostile
+3385:1413:617:555,3385,esES,Marino de Theramore,16,,1413,0.6175,0.5559,hostile
+3385:1413:618:547,3385,esES,Marino de Theramore,16,,1413,0.6183,0.5472,hostile
+3385:1413:618:548,3385,esES,Marino de Theramore,15,,1413,0.6189,0.5488,hostile
+3385:1413:618:550,3385,esES,Marino de Theramore,15,,1413,0.6186,0.5507,hostile
+3385:1413:618:560,3385,esES,Marino de Theramore,15,,1413,0.6184,0.5605,hostile
+3385:1413:619:537,3385,esES,Marino de Theramore,15,,1413,0.6194,0.5374,hostile
+3385:1413:619:547,3385,esES,Marino de Theramore,15,,1413,0.6193,0.547,hostile
+3385:1413:620:549,3385,esES,Marino de Theramore,15,,1413,0.62,0.5492,hostile
+3385:1413:620:558,3385,esES,Marino de Theramore,16,,1413,0.6209,0.5583,hostile
+3385:1413:621:535,3385,esES,Marino de Theramore,16,,1413,0.6211,0.5359,hostile
+3385:1413:622:533,3385,esES,Marino de Theramore,15,,1413,0.6221,0.5337,hostile
+3385:1413:626:565,3385,esES,Marino de Theramore,15,,1413,0.6264,0.5656,hostile
+3385:1413:628:566,3385,esES,Marino de Theramore,16,,1413,0.6284,0.5667,hostile
+3386:1413:604:548,3386,esES,Presertor de Theramonte,16,,1413,0.6047,0.548,hostile
+3386:1413:605:550,3386,esES,Presertor de Theramonte,16,,1413,0.6053,0.5506,hostile
+3386:1413:611:537,3386,esES,Presertor de Theramonte,17,,1413,0.6117,0.537,hostile
+3386:1413:611:541,3386,esES,Presertor de Theramonte,17,,1413,0.6112,0.5413,hostile
+3386:1413:613:536,3386,esES,Presertor de Theramonte,17,,1413,0.6138,0.5366,hostile
+3386:1413:613:558,3386,esES,Presertor de Theramonte,17,,1413,0.6136,0.5584,hostile
+3386:1413:616:549,3386,esES,Presertor de Theramonte,16,,1413,0.6162,0.5493,hostile
+3386:1413:617:537,3386,esES,Presertor de Theramonte,16,,1413,0.6171,0.537,hostile
+3386:1413:617:547,3386,esES,Presertor de Theramonte,16,,1413,0.6179,0.5474,hostile
+3386:1413:617:549,3386,esES,Presertor de Theramonte,16,,1413,0.6175,0.5496,hostile
+3386:1413:628:566,3386,esES,Presertor de Theramonte,16,,1413,0.6284,0.5667,hostile
+3386:1413:631:567,3386,esES,Presertor de Theramonte,17,,1413,0.6313,0.5674,hostile
+3393:1413:617:549,3393,esES,Capitán Justamonta,20,891:1,1413,0.6175,0.5496,hostile
 3394:1413:427:237,3394,esES,Barak Aterrakodos,16,,1413,0.4272,0.2375,hostile
 3394:1413:427:239,3394,esES,Barak Aterrakodos,16,,1413,0.4274,0.2395,hostile
 3395:1413:529:414,3395,esES,Verog el Derviche,18,,1413,0.5299,0.4148,hostile
@@ -1650,12 +2068,24 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3397:1413:534:402,3397,esES,Hemocargador Kolkar,15,,1413,0.5343,0.4027,hostile
 3397:1413:540:411,3397,esES,Hemocargador Kolkar,14,,1413,0.5407,0.4118,hostile
 3397:1413:546:431,3397,esES,Hemocargador Kolkar,14,,1413,0.5468,0.4318,hostile
+3415:1413:504:227,3415,esES,Cazadora de la savana,12,,1413,0.5042,0.2279,hostile
+3415:1413:512:270,3415,esES,Cazadora de la savana,11,,1413,0.5129,0.2707,hostile
+3415:1413:513:239,3415,esES,Cazadora de la savana,12,,1413,0.5133,0.2397,hostile
+3415:1413:519:263,3415,esES,Cazadora de la savana,12,,1413,0.5198,0.2637,hostile
+3415:1413:555:174,3415,esES,Cazadora de la savana,12,,1413,0.5555,0.1745,hostile
+3415:1413:556:173,3415,esES,Cazadora de la savana,12,,1413,0.5563,0.1736,hostile
+3415:1413:558:167,3415,esES,Cazadora de la savana,11,,1413,0.5582,0.1672,hostile
 3425:1413:436:327,3425,esES,Merodeador de la savana,14,,1413,0.4369,0.3274,hostile
 3425:1413:439:312,3425,esES,Merodeador de la savana,15,,1413,0.4399,0.3123,hostile
 3425:1413:441:309,3425,esES,Merodeador de la savana,15,,1413,0.4414,0.3091,hostile
 3425:1413:441:318,3425,esES,Merodeador de la savana,14,,1413,0.4412,0.3184,hostile
 3425:1413:441:320,3425,esES,Merodeador de la savana,14,,1413,0.4413,0.3201,hostile
 3425:1413:441:324,3425,esES,Merodeador de la savana,15,,1413,0.4416,0.324,hostile
+3425:1413:558:167,3425,esES,Merodeador de la savana,14,,1413,0.5582,0.1672,hostile
+3438:1413:586:273,3438,esES,Kreenig Gruñucico,15,,1413,0.5867,0.2732,hostile
+3445:1413:561:83,3445,esES,Supervisor Lugwizzle,18,,1413,0.561,0.0833,hostile
+3454:1413:631:567,3454,esES,Cañonero Smythe,19,891:3,1413,0.6313,0.5674,hostile
+3455:1413:604:548,3455,esES,Cañonero Whessan,19,891:2,1413,0.6047,0.548,hostile
 3461:1413:463:386,3461,esES,Quijaforte del oasis,15,,1413,0.4636,0.3864,hostile
 3461:1413:466:391,3461,esES,Quijaforte del oasis,16,,1413,0.466,0.3916,hostile
 3461:1413:466:394,3461,esES,Quijaforte del oasis,16,,1413,0.4662,0.3945,hostile
@@ -1665,11 +2095,43 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3461:1413:470:401,3461,esES,Quijaforte del oasis,16,,1413,0.4704,0.4018,hostile
 3461:1413:478:405,3461,esES,Quijaforte del oasis,16,,1413,0.4789,0.4058,hostile
 3461:1413:548:431,3461,esES,Quijaforte del oasis,15,,1413,0.5487,0.4312,hostile
+3467:1413:629:496,3467,esES,Barón Longavera,16,,1413,0.6294,0.4968,hostile
+3467:1413:640:468,3467,esES,Barón Longavera,16,,1413,0.6401,0.4682,hostile
+3467:1413:641:475,3467,esES,Barón Longavera,16,,1413,0.6416,0.4757,hostile
+3471:1413:529:106,3471,esES,Manitas Sniggles,16,,1413,0.5294,0.1061,hostile
+3474:1413:475:510,3474,esES,Lakota'mani,22,,1413,0.4755,0.5107,neutral
+3475:1413:557:172,3475,esES,Echeyakee,16,,1413,0.5579,0.172,hostile
+3529:1421:465:725,3529,esES,Blindado Furia Lunar,15,,1421,0.4659,0.7255,hostile
+3531:1421:465:724,3531,esES,Sastre Furia Lunar,14,,1421,0.4655,0.7242,hostile
+3533:1421:443:733,3533,esES,Peletero Furia Lunar,14,,1421,0.4439,0.7339,hostile
+3560:1421:642:427,3560,esES,Guarda de sanación,19,,1421,0.6426,0.4272,hostile
+3560:1421:645:408,3560,esES,Guarda de sanación,18,,1421,0.6456,0.4089,hostile
+3560:1421:645:425,3560,esES,Guarda de sanación,19,,1421,0.6455,0.4255,hostile
+3560:1421:646:431,3560,esES,Guarda de sanación,18,,1421,0.6468,0.4319,hostile
+3560:1421:649:430,3560,esES,Guarda de sanación,18,,1421,0.6499,0.43,hostile
+3560:1421:649:435,3560,esES,Guarda de sanación,19,,1421,0.6499,0.4353,hostile
+3560:1421:650:221,3560,esES,Guarda de sanación,19,,1421,0.6502,0.2213,hostile
+3560:1421:652:457,3560,esES,Guarda de sanación,18,,1421,0.6529,0.4577,hostile
+3560:1421:653:451,3560,esES,Guarda de sanación,19,,1421,0.6537,0.4512,hostile
+3560:1421:654:223,3560,esES,Guarda de sanación,18,,1421,0.6549,0.2236,hostile
+3560:1421:657:456,3560,esES,Guarda de sanación,19,,1421,0.6578,0.4561,hostile
+3560:1421:657:465,3560,esES,Guarda de sanación,18,,1421,0.6575,0.4656,hostile
+3560:1421:659:468,3560,esES,Guarda de sanación,19,,1421,0.6597,0.4687,hostile
+3560:1421:662:470,3560,esES,Guarda de sanación,19,,1421,0.6624,0.4707,hostile
+3560:1421:664:465,3560,esES,Guarda de sanación,19,,1421,0.6647,0.4656,hostile
+3560:1421:665:474,3560,esES,Guarda de sanación,19,,1421,0.6651,0.4742,hostile
+3560:1421:671:468,3560,esES,Guarda de sanación,18,,1421,0.6719,0.468,hostile
+3577:1421:624:645,3577,esES,Cebador Dalaran,15,,1421,0.6249,0.6459,hostile
 3939:1413:537:250,3939,esES,Lobo Crines de Acero,8,,1413,0.5373,0.2507,hostile
 3939:1413:543:257,3939,esES,Lobo Crines de Acero,8,,1413,0.5433,0.2576,hostile
 3939:1413:549:270,3939,esES,Lobo Crines de Acero,8,,1413,0.5497,0.2706,hostile
+3939:1413:584:239,3939,esES,Lobo Crines de Acero,8,,1413,0.5849,0.2399,hostile
+3939:1413:586:272,3939,esES,Lobo Crines de Acero,8,,1413,0.5861,0.2724,hostile
+3939:1413:589:242,3939,esES,Lobo Crines de Acero,7,,1413,0.5894,0.2425,hostile
 4127:1413:419:255,4127,esES,Hiena Dentecenado,16,,1413,0.4197,0.255,hostile
 4127:1413:540:411,4127,esES,Hiena Dentecenado,15,,1413,0.5407,0.4118,hostile
+4129:1413:436:488,4129,esES,Gruñidor Dentecenado,18,,1413,0.436,0.4888,hostile
+4129:1413:469:560,4129,esES,Gruñidor Dentecenado,19,,1413,0.4695,0.5601,hostile
 4316:1413:519:465,4316,esES,Can de manada Kolkar,13,,1413,0.5195,0.4654,hostile
 4316:1413:524:446,4316,esES,Can de manada Kolkar,13,,1413,0.5246,0.446,hostile
 4316:1413:524:450,4316,esES,Can de manada Kolkar,13,,1413,0.5241,0.4506,hostile
@@ -1680,6 +2142,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 4316:1413:533:425,4316,esES,Can de manada Kolkar,13,,1413,0.5339,0.4254,hostile
 4316:1413:537:389,4316,esES,Can de manada Kolkar,13,,1413,0.5376,0.3894,hostile
 4316:1413:537:400,4316,esES,Can de manada Kolkar,13,,1413,0.5377,0.4004,hostile
+4316:1413:539:424,4316,esES,Can de manada Kolkar,13,,1413,0.5391,0.4244,hostile
 5826:1411:470:496,5826,esES,Geoseñor motas,9,,1411,0.4701,0.4967,hostile
 5837:1413:471:235,5837,esES,Brazorroca,15,,1413,0.4712,0.2353,hostile
 6250:1436:281:361,6250,esES,Reptador,11,,1436,0.2813,0.3611,hostile
@@ -1688,6 +2151,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 6250:1436:302:281,6250,esES,Reptador,11,,1436,0.3028,0.2813,
 6250:1436:304:286,6250,esES,Reptador,12,,1436,0.304,0.2861,
 6250:1436:313:276,6250,esES,Reptador,12,,1436,0.3131,0.2764,
+6606:1413:562:76,6606,esES,Sobrestante Glibby,16,,1413,0.562,0.0764,hostile
 8996:1411:515:96,8996,esES,Esbirro abisario,14,,1411,0.5156,0.0965,hostile
 8996:1411:516:102,8996,esES,Esbirro abisario,10,,1411,0.516,0.1022,hostile
 8996:1411:519:81,8996,esES,Esbirro abisario,11,,1411,0.5196,0.0819,hostile
@@ -1700,13 +2164,17 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 8996:1411:536:92,8996,esES,Esbirro abisario,11,,1411,0.5361,0.0925,hostile
 8996:1411:537:88,8996,esES,Esbirro abisario,10,,1411,0.5372,0.0884,hostile
 8996:1411:547:92,8996,esES,Esbirro abisario,10,,1411,0.5472,0.0921,hostile
+8996:1421:612:642,8996,esES,Esbirro abisario,17,,1421,0.6127,0.6422,hostile
 8996:1421:616:641,8996,esES,Esbirro abisario,17,,1421,0.6169,0.641,hostile
 8996:1421:620:641,8996,esES,Esbirro abisario,18,,1421,0.6203,0.6416,hostile
+8996:1421:624:645,8996,esES,Esbirro abisario,17,,1421,0.6249,0.6459,hostile
 10358:1420:769:597,10358,esES,Sombra de Felicent,12,,1420,0.7696,0.5976,hostile
 12432:1421:539:516,12432,esES,Viejo mentovilo,14,,1421,0.5396,0.516,hostile
 12922:1411:520:253,12922,esES,Esbirro Diablillo,10,,1411,0.5201,0.2537,hostile
 12922:1411:520:266,12922,esES,Esbirro Diablillo,10,,1411,0.5201,0.2669,hostile
 12922:1411:525:267,12922,esES,Esbirro Diablillo,11,,1411,0.5257,0.2674,hostile
+12922:1421:657:239,12922,esES,Esbirro Diablillo,24,,1421,0.6572,0.2394,hostile
+212753:1421:579:698,212753,esES,Alma torturada,20,95885:3,1421,0.5792,0.6984,hostile
 248362:1429:490:284,248362,esES,Buscabrillantes Narf,3,,1429,0.4903,0.2848,
 248362:1429:491:278,248362,esES,Buscabrillantes Narf,3,,1429,0.491,0.2786,
 248463:1429:415:800,248463,esES,Estruendor,6,,1429,0.4156,0.8003,hostile
@@ -1777,6 +2245,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 267314:1413:579:271,267314,esES,Rabioso Crines de Acero,19,,1413,0.5798,0.271,hostile
 267314:1413:580:248,267314,esES,Rabioso Crines de Acero,18,,1413,0.5807,0.2484,hostile
 267314:1413:580:255,267314,esES,Rabioso Crines de Acero,19,,1413,0.5803,0.2556,hostile
+267314:1413:581:250,267314,esES,Rabioso Crines de Acero,19,,1413,0.5813,0.2509,hostile
 268530:1411:688:724,268530,esES,Matriarca Garrasangre,9,,1411,0.688,0.7249,hostile
 275437:1420:665:629,275437,esES,Déspota oscuro,10,96897:2,1420,0.6659,0.6296,hostile
 275437:1420:670:625,275437,esES,Déspota oscuro,12,96897:2,1420,0.6702,0.625,hostile
