@@ -47,6 +47,8 @@ local EN = {
 	DEBUG_PROVIDERS_NONE = "no search providers registered",
 	DEBUG_PROVIDERS_TITLE = "%d search providers:",
 	DEBUG_PROVIDERS_LINE = "  %s (%s): %s, %d entries, %d errors, filters %s",
+	DEBUG_PROVIDERS_SAME_NAME = "  the same name \"%s\": %s",
+	DEBUG_PROVIDERS_SAME_WORD = "  the same word @%s: %s",
 
 	-- Search bar
 	SEARCH_PLACEHOLDER = "Search the map",
