@@ -11,12 +11,15 @@ pack.categories.gathering = function()
 		-- [objectID] = { [locale] = name } (a fishing pool's ID, negative, is made from its name)
 		names = {
 			[1618] = { enUS = "Peacebloom", esES = "Flor de paz" },
+			[2849] = { esES = "Cofre maltrecho" },
 			[106318] = { esES = "Cofre maltrecho" },
 			[106319] = { enUS = "Battered Chest", esES = "Cofre maltrecho" },
+			[111095] = { esES = "Barril de leche" },
 			[405879] = { esES = "Manual de la Sociedad de Boticarios" },
 			[407566] = { esES = "Tomo goblin" },
 			[409501] = { esES = "Compendio de Dalaran" },
 			[409562] = { esES = "Libro de hechizos" },
+			[409700] = { esES = "Manual" },
 		},
 		-- [uiMapID] = { [kind] = { [objectID] = { x1, y1, x2, y2, ... } } }: x, y 0-10000 on the map
 		maps = {
@@ -28,9 +31,11 @@ pack.categories.gathering = function()
 			[1413] = {
 				book = {
 					[407566] = { 6268, 3628 },
+					[409700] = { 5630, 872 },
 				},
 				treasure = {
 					[106319] = { 5285, 4440 },
+					[111095] = { 6186, 5493 },
 				},
 			},
 			[1420] = {
@@ -47,6 +52,9 @@ pack.categories.gathering = function()
 			[1421] = {
 				book = {
 					[409501] = { 6348, 6313 },
+				},
+				treasure = {
+					[2849] = { 6486, 4202, 6674, 4572 },
 				},
 			},
 			[1429] = {
@@ -70,6 +78,7 @@ pack.categories.gathering = function()
 			[407566] = { items = { 208800 }, quests = {  } },
 			[409501] = { items = { 209844 }, quests = {  } },
 			[409562] = { items = { 209845 }, quests = {  } },
+			[409700] = { items = { 209847 }, quests = {  } },
 		},
 		-- [itemID] = { [locale] = name }
 		items = {
@@ -77,6 +86,7 @@ pack.categories.gathering = function()
 			[208800] = { esES = "Baxtan: Sobre la magia destructiva" },
 			[209844] = { esES = "Compendio de Dalaran, vol. 23" },
 			[209845] = { esES = "Encantamientos y embelesamientos" },
+			[209847] = { esES = "Manual de sistemas arcánicos" },
 		},
 	}
 end
