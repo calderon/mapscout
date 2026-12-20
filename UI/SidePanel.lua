@@ -39,6 +39,7 @@ SidePanel.TAB_GAP = 3 -- between side tabs
 SidePanel.TAB_FIRST = { 5, -28 } -- the first side tab, from the quest panel's top right
 SidePanel.TAB_MAX = 90 -- larger than this, a frame beside the quest panel isn't a side tab
 SidePanel.TAB_MIN = 20
+SidePanel.TAB_INSET = 10 -- how far into the quest panel a side tab may start (EasyFind 5.15's: 9)
 
 local TAB_ART = {
 	tab = "QuestLog-tab-side",
@@ -83,7 +84,7 @@ end
 -- ours never goes by it, or the two would chase each other.
 function SidePanel.IsSideTab(each, edge)
 	local width, height = each.right - each.left, each.top - each.bottom
-	return not each.follows and each.left >= edge - 4 and each.left <= edge + SidePanel.TAB_MAX
+	return not each.follows and each.left >= edge - SidePanel.TAB_INSET and each.left <= edge + SidePanel.TAB_MAX
 		and width >= SidePanel.TAB_MIN and width <= SidePanel.TAB_MAX
 		and height >= SidePanel.TAB_MIN and height <= SidePanel.TAB_MAX
 end
