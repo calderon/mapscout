@@ -472,6 +472,24 @@ describe("API/Registry.lua", function()
 		end)
 	end)
 
+	describe("shared names and @ words (#204)", function()
+		it("lists names and @ words more than one provider or category has, compared as the search does", function()
+			load()
+			login()
+			MapScoutAPI:RegisterProvider("a", { name = "Vuelos", filter = "vuelo", filterAliases = { "Flights" } })
+			MapScoutAPI:RegisterProvider("b", { name = "vuélos", filter = "flights" })
+			MapScoutAPI:RegisterProvider("c", { name = "Otro", filter = "otro",
+				categories = { { id = "x", name = "X", filter = "vuelo" } } })
+			local shared = Registry.Shared()
+			assert.are.same({ { "vuelos", { "a", "b" } } }, shared.names)
+			assert.are.same({ { "flights", { "a", "b" } }, { "vuelo", { "a", "c/x" } } }, shared.words)
+			assert.are.equal(0, #ChatLog) -- registering never says anything about it
+			assert.has_error(function()
+				MapScoutAPI:RegisterProvider("a", { name = "Otra vez" })
+			end) -- the same id is still refused
+		end)
+	end)
+
 	describe("errors in provider code", function()
 		it("turns a provider off for the session after 3 errors, with one message", function()
 			load()

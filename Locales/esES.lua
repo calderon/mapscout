@@ -50,6 +50,8 @@ L.DEBUG_PROVIDERS = "proveedores de búsqueda: estado, entradas y errores"
 L.DEBUG_PROVIDERS_NONE = "no hay proveedores de búsqueda registrados"
 L.DEBUG_PROVIDERS_TITLE = "%d proveedores de búsqueda:"
 L.DEBUG_PROVIDERS_LINE = "  %s (%s): %s, %d entradas, %d errores, filtros %s"
+L.DEBUG_PROVIDERS_SAME_NAME = "  el mismo nombre «%s»: %s"
+L.DEBUG_PROVIDERS_SAME_WORD = "  la misma palabra @%s: %s"
 
 -- Barra de búsqueda
 L.SEARCH_PLACEHOLDER = "Buscar en el mapa"

@@ -925,6 +925,61 @@ function Registry.Words(spec, words)
 	return main, others
 end
 
+-- Names and @ words more than one provider or category has (#204), compared
+-- as the search compares them (ns.Normalize): { names = { { text, ids } },
+-- words = { { word, owners } } }, each sorted. Never an error: names come
+-- translated from addons that don't know each other, and an @ word may be
+-- shared on purpose (an addon's results next to ours under "@flights").
+function Registry.Shared()
+	local names, words = {}, {}
+	local function note(into, key, owner)
+		if key and key ~= "" then
+			local list = into[key] or {}
+			into[key] = list
+			for _, already in ipairs(list) do
+				if already == owner then
+					return
+				end
+			end
+			list[#list + 1] = owner
+		end
+	end
+	local function norm(text)
+		return type(text) == "string" and ns.Normalize(text) or nil
+	end
+	for _, record in ipairs(Registry.List()) do
+		note(names, norm(record.spec.name), record.id)
+		local own = { record.spec.filter }
+		for _, word in ipairs(record.spec.filterAliases or {}) do
+			own[#own + 1] = word
+		end
+		for _, word in ipairs(own) do
+			note(words, norm(word), record.id)
+		end
+		for _, category in ipairs(record.spec.categories or {}) do
+			local catWords = { category.filter }
+			for _, word in ipairs(category.filterAliases or {}) do
+				catWords[#catWords + 1] = word
+			end
+			for _, word in ipairs(catWords) do
+				note(words, norm(word), record.id .. "/" .. category.id)
+			end
+		end
+	end
+	local function several(into)
+		local out = {}
+		for key, owners in pairs(into) do
+			if #owners > 1 then
+				table.sort(owners)
+				out[#out + 1] = { key, owners }
+			end
+		end
+		table.sort(out, function(a, b) return a[1] < b[1] end)
+		return out
+	end
+	return { names = several(names), words = several(words) }
+end
+
 -- /ms debug providers ------------------------------------------------------------
 
 ns.RegisterDebug("providers", function()
@@ -938,5 +993,13 @@ ns.RegisterDebug("providers", function()
 		local state = record.failed and L.PROVIDER_STATE_FAILED or (record.enabled and L.PROVIDER_STATE_ON or L.PROVIDER_STATE_OFF)
 		DEFAULT_CHAT_FRAME:AddMessage(L.DEBUG_PROVIDERS_LINE:format(record.id, record.spec.name, state, #record.entries,
 			record.errors, #record.filters > 0 and ("@" .. table.concat(record.filters, " @")) or "-"))
+	end
+	-- what more than one has (#204): fine, but its authors should know
+	local shared = Registry.Shared()
+	for _, each in ipairs(shared.names) do
+		DEFAULT_CHAT_FRAME:AddMessage(L.DEBUG_PROVIDERS_SAME_NAME:format(each[1], table.concat(each[2], ", ")))
+	end
+	for _, each in ipairs(shared.words) do
+		DEFAULT_CHAT_FRAME:AddMessage(L.DEBUG_PROVIDERS_SAME_WORD:format(each[1], table.concat(each[2], ", ")))
 	end
 end, L.DEBUG_PROVIDERS)
