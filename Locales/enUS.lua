@@ -335,6 +335,7 @@ local EN = {
 	MENU_SHARE = "Share with",
 	MENU_QUEST_DETAILS = "Show details",
 	QUEST_WINDOW_LEVEL = "Level %d",
+	QUEST_WINDOW_ELITE = "Elite",
 	QUEST_TRACK = "Track",
 	QUEST_UNTRACK = "Untrack",
 	QUEST_SHARE = "Share with the party",
