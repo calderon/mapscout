@@ -247,6 +247,9 @@ describe("UI/ResultDetails.lua", function()
 			card = ns.ResultDetails.Build({ item = { provider = "services", entry = { name = "Trak'gen", npcID = 1247 } } })
 			assert.is_nil(card.loading)
 			assert.are.equal(2, #card.sections[1].lines)
+			-- a trainer we haven't recorded says so
+			card = ns.ResultDetails.Build({ item = { provider = "trainers", entry = { name = "Zamja", npcID = 3399 } } })
+			assert.are.same({ { title = ns.L.DETAILS_TEACHES, lines = { ns.L.DETAILS_TEACHES_NO_DATA } } }, card.sections)
 		end)
 
 		it("lists what it teaches by the level it needs, with rank and cost", function()

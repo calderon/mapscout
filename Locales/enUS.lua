@@ -349,6 +349,7 @@ local EN = {
 	DEBUG_LINKS_OFF = "links: off",
 	DEBUG_LINKS_CLICK = "link %s (alt %s, shift %s, ctrl %s)",
 	DEBUG_LINKS_PLACE = "pin on map %d at %.1f, %.1f: %s",
+	DETAILS_TEACHES_NO_DATA = "We don't know what they teach yet. Open their training window with contributing on, and MapScout will learn it.",
 	QUEST_WINDOW_NO_DATA = "No data yet. Take the quest with contributing on, and MapScout will learn it.",
 	QUEST_WINDOW_DESCRIPTION = "Description",
 	QUEST_WINDOW_OBJECTIVES = "Objectives",
