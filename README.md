@@ -27,7 +27,7 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 * **Favorites and sharing**: right-click a result to keep it as a favorite (always first) or to share it in the chat.
 * **Beside the map**: on the windowed map the search has its own panel next to it (with the quest log open, its own tab, the first one). With the box empty it shows your favorites, recent searches and suggestions, and, if you help improve its data, what is waiting to be sent.
 * **Light**: untick a whole group in the options and MapScout stops loading it. Since 2.0 it uses about a third less memory, never stalls the game while you log in, and searches stay quick as you type, from two letters on, with typos or several words.
-* **Works with QuestieDB and GatherMate2, only if you have them**: since 2.1 each one has its own small connector, already in the download. Without the addon, its connector doesn't even load.
+* **Works with QuestieDB, GatherMate2 and AllTheThings, only if you have them**: each one has its own small connector, already in the download. Without the addon, its connector doesn't even load.
 * **Helps improve itself**: if you want, it notes down what you discover while playing so you can send it (off by default, see below).
 
 ---
@@ -39,13 +39,13 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 **By hand:**
 
 1. Close the game.
-2. Download the zip from the CurseForge page. It has **four folders**, `MapScout`, `MapScout_Data_Forever`, `MapScout_QuestieDB` and `MapScout_GatherMate2`: copy all of them into `World of Warcraft/<your version>/Interface/AddOns/`. *(On WoW Forever, `<your version>` is the Forever folder, for example `_forever_`).*
+2. Download the zip from the CurseForge page. It has **five folders**, `MapScout`, `MapScout_Data_Forever`, `MapScout_QuestieDB`, `MapScout_GatherMate2` and `MapScout_ATT`: copy all of them into `World of Warcraft/<your version>/Interface/AddOns/`. *(On WoW Forever, `<your version>` is the Forever folder, for example `_forever_`).*
    * **On Mac**, the folder is usually in `/Applications/World of Warcraft/`. If you can't find it: Battle.net app → game's gear icon → **Show in Finder**.
 3. Start the game. The chat should show: `MapScout: v… loaded`.
 
 > `MapScout_Data_Forever` holds MapScout's data (dungeons, services, trainers…). It is loaded only when a search needs it: keep it enabled in the addon list.
 >
-> `MapScout_QuestieDB` and `MapScout_GatherMate2` connect MapScout with those addons (see *Synergies*). The game loads each one only when its addon is installed: without it, the addon list shows it as missing a dependency, and that's fine. If you turn QuestieDB or GatherMate2 off and later on again, tick its connector again in the addon list too: the game unticks it.
+> `MapScout_QuestieDB`, `MapScout_GatherMate2` and `MapScout_ATT` connect MapScout with those addons (see *Synergies*). The game loads each one only when its addon is installed: without it, the addon list shows it as missing a dependency, and that's fine. If you turn one of those addons off and later on again, tick its connector again in the addon list too: the game unticks it.
 
 ---
 
@@ -134,6 +134,7 @@ MapScout works on its own, and it gets better with these addons. When they are i
 
 * **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: quests you can take now (`@available`), creatures all over the world, vendors, quartermasters, spirit healers, meeting stones and more services.
 * **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (both needed): mining veins and herbs, even if you don't have the profession. Import its data once: `/gathermate` › *Import* › *GatherMate2Data*. It also notes each treasure chest you open and each fishing pool you fish from, and MapScout finds those too.
+* **[AllTheThings](https://www.curseforge.com/wow/addons/all-the-things)**: WoW Forever's own quests that nothing else knows, found by name, with who gives them, where and the quest before them. It only fills in what MapScout and QuestieDB don't know. AllTheThings itself takes about 70 MB of memory; the connector adds little on top.
 * **[Bridge](https://www.curseforge.com/wow/addons/bridge)** (routes of stops on the map): MapScout finds the place, Bridge takes you there. Search for it, click the result and **Alt + click** (**⌥ Option + click** on Mac) on the golden halo to add it as a stop. MapScout puts no pins of its own on the map, so the two never get in each other's way.
 
 ![Copper veins in Loch Modan](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/mena.jpg)
@@ -203,7 +204,7 @@ English @ words always work, whatever the game's language.
 * **Names, places and maps**: from the WoW Forever game client's own data. World of Warcraft is a trademark of Blizzard Entertainment, Inc.
 * **Dungeon entrances**: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) by **Exehn**, used with permission. Thank you!
 * **Services, quests, creatures and items**: recorded in the game by the players who share their data. Thank you!
-* **Available quests**: when installed, read in the game from [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), by the Questie team. Mining veins, herbs, treasure chests and fishing pools: from [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). MapScout does not copy their data.
+* **Available quests**: when installed, read in the game from [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), by the Questie team. Mining veins, herbs, treasure chests and fishing pools: from [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). WoW Forever quests nothing else knows: from [AllTheThings](https://www.curseforge.com/wow/addons/all-the-things). MapScout does not copy their data.
 
 <br>
 
@@ -237,7 +238,7 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 * **Favoritos y compartir**: con el clic derecho guardas un resultado en favoritos (siempre arriba) o lo compartes en el chat.
 * **Junto al mapa**: con el mapa en ventana, la búsqueda tiene su propio panel al lado (con el registro de misiones abierto, su propia pestaña, la primera). Con la caja vacía enseña tus favoritos, tus búsquedas recientes y sugerencias, y, si ayudas a mejorar sus datos, lo que tienes sin enviar.
 * **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo. Desde la 2.0 usa un tercio menos de memoria, no da ningún tirón al entrar al juego y las búsquedas van rápidas mientras escribes, a partir de dos letras, con erratas o con varias palabras.
-* **Funciona con QuestieDB y GatherMate2, solo si los tienes**: desde la 2.1 cada uno tiene su pequeño conector, que ya viene en la descarga. Sin el addon, su conector ni se carga.
+* **Funciona con QuestieDB, GatherMate2 y AllTheThings, solo si los tienes**: cada uno tiene su pequeño conector, que ya viene en la descarga. Sin el addon, su conector ni se carga.
 * **Ayuda a mejorarse**: si quieres, apunta lo que descubres jugando para que lo envíes (apagado por defecto, ver más abajo).
 
 ---
@@ -249,13 +250,13 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 **A mano:**
 
 1. Cierra el juego.
-2. Descarga el zip de la página de CurseForge. Trae **cuatro carpetas**, `MapScout`, `MapScout_Data_Forever`, `MapScout_QuestieDB` y `MapScout_GatherMate2`: cópialas todas en `World of Warcraft/<tu versión>/Interface/AddOns/`. *(En WoW Forever, `<tu versión>` es la carpeta de Forever, por ejemplo `_forever_`).*
+2. Descarga el zip de la página de CurseForge. Trae **cinco carpetas**, `MapScout`, `MapScout_Data_Forever`, `MapScout_QuestieDB`, `MapScout_GatherMate2` y `MapScout_ATT`: cópialas todas en `World of Warcraft/<tu versión>/Interface/AddOns/`. *(En WoW Forever, `<tu versión>` es la carpeta de Forever, por ejemplo `_forever_`).*
    * **En Mac**, la carpeta suele estar en `/Aplicaciones/World of Warcraft/`. Si no la encuentras: aplicación de Battle.net → rueda dentada del juego → **Mostrar en el Finder**.
 3. Arranca el juego. En el chat debe salir: `MapScout: v… cargada`.
 
 > `MapScout_Data_Forever` guarda los datos de MapScout (mazmorras, servicios, instructores…). Solo se carga cuando una búsqueda lo necesita: déjalo activado en la lista de addons.
 >
-> `MapScout_QuestieDB` y `MapScout_GatherMate2` conectan MapScout con esos addons (mira *Sinergias*). El juego carga cada uno solo si su addon está instalado: si no, la lista de addons dice que le falta una dependencia, y no pasa nada. Si desactivas QuestieDB o GatherMate2 y luego lo vuelves a activar, marca también su conector en la lista de addons: el juego lo desmarca.
+> `MapScout_QuestieDB`, `MapScout_GatherMate2` y `MapScout_ATT` conectan MapScout con esos addons (mira *Sinergias*). El juego carga cada uno solo si su addon está instalado: si no, la lista de addons dice que le falta una dependencia, y no pasa nada. Si desactivas uno de esos addons y luego lo vuelves a activar, marca también su conector en la lista de addons: el juego lo desmarca.
 
 ---
 
@@ -344,6 +345,7 @@ MapScout funciona solo, y mejora con estos addons. Si están instalados, MapScou
 
 * **[QuestieDB](https://www.curseforge.com/wow/addons/questiedb)**: misiones que puedes coger ya (`@disponible`), criaturas de todo el mundo, vendedores, intendentes, ángeles de la resurrección, rocas de encuentro y más servicios.
 * **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) + [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** (hacen falta los dos): menas y hierbas, aunque no tengas la profesión. Importa sus datos una vez: `/gathermate` › *Importar* › *GatherMate2Data*. También apunta cada cofre que abres y cada banco de peces en el que pescas, y MapScout los encuentra.
+* **[AllTheThings](https://www.curseforge.com/wow/addons/all-the-things)**: las misiones propias de WoW Forever que nadie más conoce, por su nombre, con quién las da, dónde y la misión anterior. Solo rellena lo que MapScout y QuestieDB no saben. AllTheThings ocupa por sí solo unos 70 MB de memoria; el conector añade poco encima.
 * **[Bridge](https://www.curseforge.com/wow/addons/bridge)** (rutas de paradas en el mapa): MapScout encuentra el sitio y Bridge te lleva. Búscalo, pulsa el resultado y haz **Alt + clic** (**⌥ Opción + clic** en Mac) sobre el halo dorado para añadirlo como parada. MapScout no pone chinchetas propias en el mapa, así que no se estorban.
 
 ![Filones de cobre en Loch Modan](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/mena.jpg)
@@ -413,4 +415,4 @@ Las palabras @ en inglés funcionan siempre, esté el juego en el idioma que est
 * **Nombres, lugares y mapas**: de los datos del propio cliente de WoW Forever. World of Warcraft es una marca de Blizzard Entertainment, Inc.
 * **Entradas de las mazmorras**: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal), de **Exehn**, con su permiso. ¡Gracias!
 * **Servicios, misiones, criaturas y objetos**: recogidos en el juego por los jugadores que comparten sus datos. ¡Gracias!
-* **Misiones disponibles**: si está instalado, se leen en el juego de [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), del equipo de Questie. Menas, hierbas, cofres y bancos de peces: de [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). MapScout no copia sus datos.
+* **Misiones disponibles**: si está instalado, se leen en el juego de [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), del equipo de Questie. Menas, hierbas, cofres y bancos de peces: de [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). Misiones de WoW Forever que nadie más conoce: de [AllTheThings](https://www.curseforge.com/wow/addons/all-the-things). MapScout no copia sus datos.

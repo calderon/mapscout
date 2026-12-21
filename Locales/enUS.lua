@@ -88,6 +88,7 @@ local EN = {
 	ORIGIN_ALSO = "also %s", -- MapScout (also discovered by you): the pack's and the player's
 	ORIGIN_QUESTIEDB = "QuestieDB",
 	ORIGIN_GATHERMATE2 = "GatherMate2",
+	ORIGIN_ATT = "AllTheThings",
 
 	-- Going to a result
 

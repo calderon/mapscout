@@ -245,6 +245,8 @@ New in MapScout 2.1. Some things MapScout shows come from whoever knows them: an
 
 The first source to answer wins, in the order they were given; our data pack still goes first where it has the answer. A function that fails, or answers with the wrong type, counts as not knowing. `source` is also the result's origin in its tooltip.
 
+`MapScoutAPI:AskLookup(question, ...)` returns the first answer and the source that gave it (nil when nobody knows), so an addon can fill in only what the others don't know (new in 2.6). Answer with nil for what you don't know: an answer, even an empty one, stops the asking.
+
 | Question | `fn(...)` | Answer |
 |---|---|---|
 | `questInfo` | `questID` | `{ title, level, lines = { objective lines } }` |
@@ -540,6 +542,8 @@ Nuevo en MapScout 2.1. Un proveedor puede tener ajustes propios de encendido o a
 Nuevo en MapScout 2.1. Algunas cosas que enseña MapScout vienen de quien las sabe: el título de un PNJ bajo un vendedor, los niveles de una criatura, quién da y quién recibe una misión en su ficha, qué misiones empiezan en un libro. MapScout pregunta; cualquier addon puede responder con `MapScoutAPI:SetLookup(source, question, fn)` (`fn` nil: deja de responder). Devuelve `true`, o `false` con una pregunta desconocida, una fuente vacía o `"mapscout"`.
 
 Gana la primera fuente que responde, en el orden en que se dieron; nuestro paquete de datos sigue yendo primero donde tiene la respuesta. Una función que falla, o que responde con un tipo equivocado, cuenta como que no lo sabe. `source` también es el origen del resultado en su tooltip.
+
+`MapScoutAPI:AskLookup(question, ...)` devuelve la primera respuesta y la fuente que la dio (nil si nadie lo sabe), para que un addon rellene solo lo que los demás no saben (nuevo en 2.6). Responde nil a lo que no sepas: una respuesta, aunque vaya vacía, corta la pregunta.
 
 | Pregunta | `fn(...)` | Respuesta |
 |---|---|---|

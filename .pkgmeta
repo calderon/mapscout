@@ -6,6 +6,7 @@ move-folders:
   MapScout/MapScout_Data_Forever: MapScout_Data_Forever
   MapScout/MapScout_QuestieDB: MapScout_QuestieDB
   MapScout/MapScout_GatherMate2: MapScout_GatherMate2
+  MapScout/MapScout_ATT: MapScout_ATT
 
 manual-changelog:
   filename: CHANGELOG.md
