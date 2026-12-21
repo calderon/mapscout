@@ -344,7 +344,9 @@ function SidePanel.Update(force)
 	end
 	local show = ns.Map.IsShown() and SidePanel.ShownFor(how, selected, details)
 	if show then
-		dock(force or changed)
+		-- laid out again also when it comes back into view: a resize while it
+		-- was hidden (another side tab chosen) left it at its old size
+		dock(force or changed or not panel:IsShown())
 	end
 	mode = how
 	-- maximized, the box stays in the title strip: the body takes the whole panel
