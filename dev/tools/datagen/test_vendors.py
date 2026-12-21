@@ -86,6 +86,17 @@ class Vendors(unittest.TestCase):
         self.assertEqual({295: {"esES": "Farley"}}, names)
         self.assertEqual([7], missing)  # no place in npcs.csv
 
+    def test_sources_take_the_clients_base_price(self):
+        vendors.import_saved(self.folder, stock(295, {159: {"price": 18, "quantity": 1},
+                                                      160: {"price": 0, "extended": True}}))
+        npc_rows = {295: {"uiMap": "1429", "x": "0.4", "y": "0.6", "faction": "Neutral", "name": "Farley"}}
+        prices = vendors.base_prices([{"ID": "159", "BuyPrice": "20"}, {"ID": "160", "BuyPrice": "500"},
+                                      {"ID": "161", "BuyPrice": "0"}])
+        self.assertEqual({159: 20, 160: 500}, prices)
+        found, _, _ = vendors.sources(self.folder, npc_rows, prices=prices)
+        self.assertEqual(20, found[159][0]["price"])  # 18: an honored discount (#618)
+        self.assertEqual(0, found[160][0]["price"])  # paid in tokens: no gold price
+
 
 if __name__ == "__main__":
     unittest.main()

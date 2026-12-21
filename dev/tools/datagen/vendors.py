@@ -11,7 +11,9 @@ them), no stock counts.
 vendor_items.csv: one row per NPC and item.
   npc         the vendor's NPC ID (its name and place are in npcs.csv)
   item        the item's ID
-  price       in copper: the highest seen (a reputation discount lowers it)
+  price       in copper: the highest seen (without the recorder's reputation
+              discount since #618; older ones may carry it: the pack takes the
+              client's base price when it has one)
   quantity    how many one purchase gives
   limited     1 when the vendor has only some in stock
   extended    1 when it is paid with something else than money (tokens,
@@ -220,12 +222,27 @@ def seasonal(rows, holiday_vendors=None):
     return out
 
 
-def sources(folder, npc_rows=None, holiday_vendors=None):
+def base_prices(item_sparse_rows):
+    """{item: base price in copper} of the client's ItemSparse rows (BuyPrice,
+    what a purchase costs with no reputation discount, #618); items without
+    one are left out."""
+    out = {}
+    for row in item_sparse_rows:
+        price = _int(row.get("BuyPrice"))
+        if price > 0:
+            out[_int(row.get("ID"))] = price
+    return out
+
+
+def sources(folder, npc_rows=None, holiday_vendors=None, prices=None):
     """({item: [source]}, {npc: {locale: name}}, [npc not placed]): each
     vendor of an item as a pack source {"kind": "vendor", "id", "points":
     [[uiMap, x, y]], "price", "quantity", "limited", "extended", "faction"}
     (faction None when neutral), the vendors' names, and the vendors left out
-    because npcs.csv has no place for them."""
+    because npcs.csv has no place for them. The price is the client's base
+    one (prices: base_prices()), else the recorded one (#618); none for an
+    item paid in tokens."""
+    prices = prices or {}
     npc_rows = npcs(folder) if npc_rows is None else npc_rows
     out, names, missing = {}, {}, set()
     rows = read(folder)
@@ -239,7 +256,8 @@ def sources(folder, npc_rows=None, holiday_vendors=None):
         out.setdefault(item, []).append({
             "kind": "vendor", "id": npc,
             "points": [[int(place["uiMap"]), to_int(float(place["x"])), to_int(float(place["y"]))]],
-            "price": _int(row.get("price")), "quantity": max(_int(row.get("quantity"), 1), 1),
+            # paid in tokens (price 0): no base price in gold
+            "price": _int(row.get("price")) and (prices.get(item) or _int(row.get("price"))), "quantity": max(_int(row.get("quantity"), 1), 1),
             "limited": bool(row.get("limited")), "extended": bool(row.get("extended")),
             "faction": faction if faction in ("Alliance", "Horde") else None,
             # only sold during a holiday, with proof (#609)

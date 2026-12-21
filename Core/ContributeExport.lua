@@ -66,11 +66,13 @@
 --   stock  npc  locale  name  items
 --     what a vendor sells, as far as seen: items space-separated
 --     "item:price:quantity:limited:extended" (price in copper, the highest
---     seen; limited and extended 1 or empty)
+--     seen, without the reputation discount since 2.6, #618; older texts
+--     may carry it; limited and extended 1 or empty)
 --   training  npc  locale  name  skill  spells
 --     what a trainer teaches, as far as seen (#541): spells space-separated
 --     "spell:level:rank:cost:item:state" (level and rank needed, 0 none;
---     cost in copper; item what a recipe makes, empty for none; state
+--     cost in copper, without the reputation discount since 2.6, #618;
+--     item what a recipe makes, empty for none; state
 --     available, unavailable or used, for the player who saw it); skill the
 --     skill line it teaches (empty for a class trainer)
 -- A reader skips the kinds of lines it does not know: a new kind of line

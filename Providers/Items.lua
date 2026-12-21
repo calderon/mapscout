@@ -111,13 +111,17 @@ function Items.Money(copper)
 end
 
 -- What a vendor asks for an item: its price ("5 for 1[gold]" when one purchase
--- gives several), the tokens instead of it, and whether it has only some
+-- gives several), the tokens instead of it, and whether it has only some.
+-- The pack's price is the base one: the player's own, with their standing
+-- with that vendor (a pack row: { "vendor", npcID, ... }, #618)
 function Items.VendorText(row)
 	local parts = {}
 	if row.extended then
 		parts[1] = L.ITEMS_TOKENS
 	elseif (row.price or 0) > 0 then
-		local price = Items.Money(row.price)
+		local npcID = row[1] == "vendor" and row[2] or nil
+		local paid = ns.Standing and ns.Standing.Price(row.price, npcID) or row.price
+		local price = Items.Money(paid)
 		parts[1] = (row.quantity or 1) > 1 and L.ITEMS_PER:format(row.quantity, price) or price
 	end
 	if row.limited then

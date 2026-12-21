@@ -22,6 +22,7 @@ Core/Caps.lua
 Core/Util.lua
 Core/DB.lua
 Core/Packs.lua
+Core/Standing.lua
 Core/QuestInfo.lua
 Core/Kills.lua
 Core/Recorder.lua
