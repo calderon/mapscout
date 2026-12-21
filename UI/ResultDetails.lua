@@ -399,6 +399,14 @@ local function questLines(result)
 	return lines
 end
 
+-- Whether a pack the card reads is still on its way: its provider is on,
+-- and it isn't built yet (#620)
+function ResultDetails.Loading(packName)
+	local packs, registry = ns.Packs, ns.Registry
+	return registry ~= nil and registry.IsWanted ~= nil and registry.IsWanted(packName)
+		and not (packs and packs.IsBuilt and packs.IsBuilt(packName))
+end
+
 -- The card of a result: { title, icon, what, kills, zones, zoneNote, notes,
 -- sections = { { title, lines } }, origin }; a line is a text, or { text,
 -- search = what a click searches for } or { text, more = true } ("Show N
@@ -442,11 +450,23 @@ function ResultDetails.Build(result, opts)
 	if creature and type(entry.id) == "number" then
 		add(L.DETAILS_DROPS, ResultDetails.DropLines(entry.id, opts and opts.allSources))
 	end
-	-- a service's or trainer's NPC (#594): what it sells and what it teaches
+	-- a service's or trainer's NPC (#594): what it sells and what it teaches;
+	-- while that data is still being built (right after login), it says so
+	-- and is drawn again when it is there (#620)
+	-- (only for what it is likely to have: a trainer teaches, anyone else
+	-- sells; a vendor's card said "Teaches: loading" and then nothing)
 	local npc = not creature and ResultDetails.NpcOf(result)
 	if npc then
-		add(L.DETAILS_SELLS, ResultDetails.SellLines(npc, opts and opts.allSources))
-		add(L.DETAILS_TEACHES, ResultDetails.TeachLines(npc, opts and opts.allSources))
+		local trainer = result.item.provider == "trainers"
+		for _, part in ipairs({ { L.DETAILS_SELLS, ResultDetails.SellLines, "items", not trainer },
+			{ L.DETAILS_TEACHES, ResultDetails.TeachLines, "spells", trainer } }) do
+			local lines = part[2](npc, opts and opts.allSources)
+			if #lines == 0 and part[4] and ResultDetails.Loading(part[3]) then
+				lines = { L.RESULTS_LOADING }
+				card.loading = true
+			end
+			add(part[1], lines)
+		end
 	end
 	for _, section in ipairs(ns.Details and ns.Details.For(result) or {}) do
 		add(section.title, section.lines)
@@ -1138,3 +1158,19 @@ ns.Menu.Add({
 	end,
 	OnClick = ResultDetails.Open,
 })
+
+-- A card that said "Still loading…" is drawn again once the items or spells
+-- it waited for are there (#620)
+local function redrawLoading(what, id)
+	if (what == "entries" or what == "toggled") and (id == "items" or id == "spells") and open and frame
+		and frame.card and frame.card.loading and frame.result then
+		C_Timer.After(0, function()
+			if open and frame.card and frame.card.loading and frame.result then
+				ResultDetails.Render(frame.result)
+			end
+		end)
+	end
+end
+if ns.Registry and ns.Registry.Listen then
+	ns.Registry.Listen(redrawLoading)
+end

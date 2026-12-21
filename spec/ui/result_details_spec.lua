@@ -230,6 +230,25 @@ describe("UI/ResultDetails.lua", function()
 			assert.are.equal(159, ns.ResultDetails.SellLines(1247)[1].itemID) -- the game's tooltip
 		end)
 
+		it("says it is still loading while that data is being built (#620)", function()
+			local built = false
+			ns.Packs.IsBuilt = function() return built end
+			ns.Registry = { IsWanted = function() return true end }
+			local card = ns.ResultDetails.Build({ item = { provider = "services", entry = { name = "Trak'gen", npcID = 1247 } } })
+			assert.is_true(card.loading)
+			-- a vendor: only what it sells is awaited, not what it may teach
+			assert.are.same({ { title = ns.L.DETAILS_SELLS, lines = { ns.L.RESULTS_LOADING } } }, card.sections)
+			card = ns.ResultDetails.Build({ item = { provider = "trainers", entry = { name = "Zamja", npcID = 1247 } } })
+			assert.are.same({ { title = ns.L.DETAILS_TEACHES, lines = { ns.L.RESULTS_LOADING } } }, card.sections)
+			ns.Registry = { IsWanted = function(id) return id == "spells" end } -- items turned off: never coming
+			card = ns.ResultDetails.Build({ item = { provider = "services", entry = { name = "Trak'gen", npcID = 1247 } } })
+			assert.is_nil(card.loading)
+			built = true
+			card = ns.ResultDetails.Build({ item = { provider = "services", entry = { name = "Trak'gen", npcID = 1247 } } })
+			assert.is_nil(card.loading)
+			assert.are.equal(2, #card.sections[1].lines)
+		end)
+
 		it("lists what it teaches by the level it needs, with rank and cost", function()
 			local lines = ns.ResultDetails.TeachLines(198)
 			assert.are.same({ "|T135812:14:14:0:0|t Bola de Fuego|cff5a4a3a · Rango 1 · " .. ns.L.KNOWNQUESTS_LEVEL:format(1) .. " · 1" .. SILVER .. "|r",
