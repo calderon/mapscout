@@ -464,6 +464,8 @@ function ResultDetails.Build(result, opts)
 			if #lines == 0 and part[4] and ResultDetails.Loading(part[3]) then
 				lines = { L.RESULTS_LOADING }
 				card.loading = true
+			elseif #lines == 0 and trainer and part[4] then
+				lines = { L.DETAILS_TEACHES_NO_DATA } -- a trainer we haven't recorded: said, not left out
 			end
 			add(part[1], lines)
 		end
