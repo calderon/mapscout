@@ -646,6 +646,13 @@ API.Define("UnregisterProvider", unregister, { queue = true })
 
 -- For MapScout itself (search, options) ---------------------------------------
 
+-- Whether the player has a provider on (chosen or by default), even while
+-- it waits to be turned on at login (#620: a card says it is loading)
+function Registry.IsWanted(id)
+	local record = providers[id]
+	return record ~= nil and wantsEnabled(record) == true
+end
+
 function Registry.Get(id)
 	return providers[id]
 end
