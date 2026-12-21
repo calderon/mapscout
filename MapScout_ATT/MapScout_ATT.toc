@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: MapScout ATT
+## Notes: Adds AllTheThings' WoW Forever quests and NPCs to MapScout's search, where MapScout and QuestieDB know nothing. Loads only with AllTheThings.
+## Notes-esES: Añade las misiones y PNJ de WoW Forever de AllTheThings al buscador de MapScout, donde MapScout y QuestieDB no saben nada. Solo se carga con AllTheThings.
+## Notes-esMX: Añade las misiones y PNJ de WoW Forever de AllTheThings al buscador de MapScout, donde MapScout y QuestieDB no saben nada. Solo se carga con AllTheThings.
+## Author: Daniel Calderón
+# x-release-please-start-version
+## Version: 2.5.0
+# x-release-please-end
+## Category: Map
+## IconTexture: Interface\AddOns\MapScout\Media\icon
+## Dependencies: MapScout, AllTheThings
+## SavedVariables: MapScoutATTDB
+
+Locales/enUS.lua
+Locales/esES.lua
+Init.lua
+ATT.lua

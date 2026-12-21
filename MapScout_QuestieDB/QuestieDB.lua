@@ -173,11 +173,16 @@ do
 
 	QuestieAdapter.LOOKUPS = {
 		questInfo = function(questID)
-			local found = { title = read(DB.Quest.name, questID), level = read(DB.Quest.questLevel, questID),
-				lines = read(DB.Quest.objectivesText, questID) }
-			return (found.title or found.level or found.lines) and found or nil
+			local title = read(DB.Quest.name, questID)
+			if not title then
+				return nil -- a quest it doesn't know: another source may (#603)
+			end
+			return { title = title, level = read(DB.Quest.questLevel, questID), lines = read(DB.Quest.objectivesText, questID) }
 		end,
 		questWho = function(questID)
+			if not read(DB.Quest.name, questID) then
+				return nil -- a quest it doesn't know: another source may (#603)
+			end
 			return {
 				givers = named(read(DB.Quest.startedBy, questID)),
 				enders = named(read(DB.Quest.finishedBy, questID)),
@@ -210,6 +215,9 @@ do
 			return (before and #before > 0 or after) and { before = before, after = after } or nil
 		end,
 		questBlocked = function(questID) -- #556
+			if not read(DB.Quest.name, questID) then
+				return nil -- a quest it doesn't know: it can't tell (#603: it said "another race" for them)
+			end
 			local ok, why = pcall(QuestieAdapter.Blocked, questID, QuestieAdapter.Player())
 			return ok and why or nil
 		end,

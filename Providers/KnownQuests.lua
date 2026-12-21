@@ -31,6 +31,7 @@ ns.KnownQuests = KnownQuests
 KnownQuests.WEIGHT = 0.2 -- below the log's (0.5) and the available ones
 KnownQuests.ICON = "Interface\\GossipFrame\\IncompleteQuestIcon"
 KnownQuests.THROTTLE = 1 -- seconds after the log or the available quests change
+KnownQuests.EXTRA_ORDER = { questiedb = 1, att = 2 } -- AllTheThings only fills in (#603)
 KnownQuests.EVENTS = { "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }
 
 -- esES and esMX share their texts
@@ -292,7 +293,13 @@ function KnownQuests.Entries(data, locale, elsewhere, own, extra)
 	for source in pairs(extra or {}) do
 		sources[#sources + 1] = source
 	end
-	table.sort(sources)
+	table.sort(sources, function(a, b) -- QuestieDB's before AllTheThings' (#603), then by name
+		local pa, pb = KnownQuests.EXTRA_ORDER[a] or 9, KnownQuests.EXTRA_ORDER[b] or 9
+		if pa ~= pb then
+			return pa < pb
+		end
+		return a < b
+	end)
 	for _, source in ipairs(sources) do
 		for i, quest in ipairs(extra[source]) do
 			if type(quest) == "table" and type(quest[1]) == "number" and type(quest[2]) == "string"

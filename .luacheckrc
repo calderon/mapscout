@@ -36,6 +36,8 @@ globals = {
 	"MapScoutDataForever", -- set by the data pack (MapScout_Data_Forever/Pack.lua)
 	"MapScoutQuestieDB", -- the QuestieDB connector's namespace, for Debug/Perf.lua
 	"MapScoutGatherMate2", -- the GatherMate2 connector's namespace, for Debug/Perf.lua
+	"MapScoutATT", -- the AllTheThings connector's namespace, for Debug/Perf.lua
+	"MapScoutATTDB", -- the AllTheThings connector's saved quest titles
 	"SLASH_MAPSCOUT1",
 	"SLASH_MAPSCOUT2",
 	"SlashCmdList",

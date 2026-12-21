@@ -93,3 +93,6 @@ function Lookups.Has(name)
 end
 
 API.Define("SetLookup", Lookups.Set)
+-- The first answer to a question (#603: a connector tells what the others
+-- already know, so it only fills in)
+API.Define("AskLookup", Lookups.Ask)

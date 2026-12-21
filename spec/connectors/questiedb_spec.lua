@@ -178,6 +178,9 @@ describe("MapScout_QuestieDB/QuestieDB.lua", function()
 		assert.are.same({ before = { 99 } }, ns.Lookups.Ask("questChain", 6))
 		assert.are.same({ before = { 4, 98 } }, ns.Lookups.Ask("questChain", 7))
 		assert.is_nil(ns.Lookups.Ask("questChain", 1)) -- none known
+		-- a quest it doesn't know: it says nothing, so another source can (#603)
+		assert.is_nil(ns.Lookups.Ask("questWho", 999))
+		assert.is_nil(ns.Lookups.Ask("questBlocked", 999))
 	end)
 
 	it("never reads the global when QuestieDB has GetLibQuestieDB, and stops when it refuses", function()
