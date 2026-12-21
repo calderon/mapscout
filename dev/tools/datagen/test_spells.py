@@ -30,6 +30,7 @@ TRAINING = [
     {"npc": "5943", "spell": "3273", "level": "0", "rank": "0", "cost": "100", "item": ""},
     {"npc": "5943", "spell": "7929", "level": "0", "rank": "180", "cost": "5000", "item": "6451"},
     {"npc": "3706", "spell": "139", "level": "8", "rank": "0", "cost": "200", "item": ""},
+    {"npc": "5943", "spell": "139", "level": "8", "rank": "0", "cost": "180", "item": ""},  # an honored discount
     {"npc": "999", "spell": "1", "level": "0", "rank": "0", "cost": "1", "item": ""},  # not placed: left out
 ]
 SOLD = [
@@ -56,7 +57,8 @@ class Spells(unittest.TestCase):
                 text = source.read()
         self.assertEqual({"item": 6451, "trainers": [[5943, 0, 180, 5000]], "vendors": [[2805, 16112, 2000]]},
                          found[7929])
-        self.assertEqual({"item": None, "trainers": [[3706, 8, 0, 200]], "vendors": []}, found[139])
+        # the same cost everywhere: the highest seen (#618)
+        self.assertEqual({"item": None, "trainers": [[3706, 8, 0, 200], [5943, 8, 0, 200]], "vendors": []}, found[139])
         self.assertEqual([999], missing)
         self.assertEqual("", npcs[2805]["faction"])  # neutral: anyone
         self.assertEqual(["2805", "3706", "5943"], sorted(str(n) for n in npcs))

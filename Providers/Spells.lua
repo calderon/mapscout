@@ -87,11 +87,17 @@ local function money(copper)
 	return ns.Items and ns.Items.Money and ns.Items.Money(copper) or tostring(copper)
 end
 
--- What a trainer asks for a spell: its cost, and the skill or level it needs
+-- What the player pays an NPC for a base price (their standing with it, #618)
+local function paid(base, npcID)
+	return ns.Standing and ns.Standing.Price(base, npcID) or base
+end
+
+-- What a trainer asks for a spell: its cost (the player's own), and the
+-- skill or level it needs
 function Spells.TrainerText(row)
 	local parts = {}
 	if (row[4] or 0) > 0 then
-		parts[#parts + 1] = money(row[4])
+		parts[#parts + 1] = money(paid(row[4], row[1]))
 	end
 	if (row[3] or 0) > 0 then
 		parts[#parts + 1] = L.SPELLS_SKILL:format(row[3])
@@ -123,7 +129,7 @@ function Spells.Source(data, spellID, kind, row, locale)
 		parts[#parts + 1] = Spells.TrainerText(row)
 	else
 		parts[#parts + 1] = itemName(row[2])
-		parts[#parts + 1] = (row[3] or 0) > 0 and money(row[3]) or nil
+		parts[#parts + 1] = (row[3] or 0) > 0 and money(paid(row[3], row[1])) or nil
 	end
 	return {
 		id = ("%d:%s:%d"):format(spellID, kind, row[1]),

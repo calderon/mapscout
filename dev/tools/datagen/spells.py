@@ -53,9 +53,13 @@ def _read(folder, name):
         return list(csv.DictReader(source))
 
 
-def pack(folder, teaches):
+def pack(folder, teaches, base_prices=None):
     """({spell: {"item", "trainers", "vendors"}}, {npc: {...}}, [npc not
-    placed]) from the harvest (teaches: taught_by())."""
+    placed]) from the harvest (teaches: taught_by()). Prices are the base
+    ones (#618): a recipe's, the client's (base_prices: vendors.base_prices());
+    a spell's cost, the highest any trainer was seen asking (it is the same
+    everywhere; lower ones carry a reputation discount)."""
+    base_prices = base_prices or {}
     npc_rows = {}
     for row in _read(folder, "npcs"):
         npc_rows.setdefault(_int(row["npc"]), []).append(row)
@@ -85,8 +89,12 @@ def pack(folder, teaches):
             for row in sold.get(item, []):
                 npc = _int(row["npc"])
                 if placed(npc):
-                    entry["vendors"].append([npc, item, _int(row.get("price"))])
+                    price = _int(row.get("price"))
+                    entry["vendors"].append([npc, item, price and (base_prices.get(item) or price)])
     for entry in spells.values():
+        cost = max([t[3] for t in entry["trainers"]] or [0])
+        for trainer in entry["trainers"]:
+            trainer[3] = cost
         entry["trainers"].sort()
         entry["vendors"].sort()
     npcs = {}

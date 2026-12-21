@@ -230,8 +230,10 @@ def main(argv=None):
         sum(1 for a in found_areas if a["kind"] == "area"), sum(1 for a in found_areas if a["kind"] == "point")))
     quest_rows = list(questitems.read(HARVEST).values())
     item_names = items.names(drops.loot_points(HARVEST))
+    base_prices = vendors.base_prices(tables.rows("ItemSparse"))  # without reputation discounts (#618)
     vendor_sources, vendor_names, unplaced = vendors.sources(
-        HARVEST, holiday_vendors=vendors.holiday_vendors(os.path.join(MANUAL, "holiday_vendors.csv")))
+        HARVEST, holiday_vendors=vendors.holiday_vendors(os.path.join(MANUAL, "holiday_vendors.csv")),
+        prices=base_prices)
     for npc in unplaced:
         print("vendors: NPC %d has no place in harvest/npcs.csv: what it sells is left out" % npc)
     sold_only = [item for item in vendor_sources if item not in item_names]
@@ -251,7 +253,8 @@ def main(argv=None):
         count, len(vendor_sources), len({s["id"] for found in vendor_sources.values() for s in found})))
 
     found_spells, spell_npcs, unplaced = spells.pack(HARVEST, spells.taught_by(tables.rows("ItemEffect"),
-                                                                            tables.rows("ItemXItemEffect")))
+                                                                            tables.rows("ItemXItemEffect")),
+                                                     base_prices)
     for npc in unplaced:
         print("spells: NPC %d has no place in harvest/npcs.csv: what it teaches or sells is left out" % npc)
     count = spells.write_pack(os.path.join(OUT, "Spells.lua"), args.build, date, found_spells, spell_npcs)

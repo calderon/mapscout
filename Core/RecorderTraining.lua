@@ -13,7 +13,7 @@
 --     level  the character level it needs (0: none, or the player already
 --            has it: Forever gives 0 then, seen 15/12/2026)
 --     rank   the skill rank it needs (a profession's; 0: none or already had)
---     cost   in copper
+--     cost   in copper, without the character's reputation discount (#618)
 --     item   what a recipe makes (its item ID), or nil
 --     state  "available", "unavailable" or "used" (already known) for this
 --            player: sent, never what decides whether it is taught
@@ -107,6 +107,12 @@ function Recorder.ReadTraining()
 	local selected = call(GetTrainerSelectionIndex)
 	local was = showAll()
 	local services, missing, skill = {}, 0, nil
+	-- costs without this character's reputation discount (#618)
+	local Standing = ns.Standing
+	local standing = Standing and Standing.Read("npc")
+	local function base(cost)
+		return Standing and Standing.Base(cost, standing) or cost
+	end
 	local ok, err = pcall(function()
 		for index = 1, call(GetNumTrainerServices) or 0 do
 			local _, state = call(GetTrainerServiceInfo, index)
@@ -118,7 +124,7 @@ function Recorder.ReadTraining()
 					services[spell] = {
 						level = number(call(GetTrainerServiceLevelReq, index)),
 						rank = number(rank),
-						cost = number((call(GetTrainerServiceCost, index))),
+						cost = base(number((call(GetTrainerServiceCost, index)))),
 						item = link and tonumber(link:match("|Hitem:(%d+)")) or nil,
 						state = state,
 					}

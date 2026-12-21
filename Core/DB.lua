@@ -39,6 +39,7 @@ DB.CHAR_DEFAULTS = {
 	history = {}, -- recent searches, newest first
 	knownTaxi = {}, -- flight node ID -> true
 	kills = {}, -- NPC ID -> { count, last, class, killedYou, killedYouLast }: what this character has killed (#372) and what killed it (#458)
+	standings = {}, -- NPC ID -> this character's standing with it (5 friendly ... 8 exalted): its prices' discount (#618)
 }
 
 -- migrations.account[n](db) upgrades account data from schema n - 1 to n

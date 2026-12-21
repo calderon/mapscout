@@ -8,8 +8,8 @@
 --   npc     the vendor's NPC ID
 --   name    its name, as the game wrote it (the client's language)
 --   items   item ID -> { price, quantity, limited, extended }
---     price     in copper, as the window shows it (a reputation discount may
---               lower it: whoever keeps it keeps the highest price seen)
+--     price     in copper, without the character's reputation discount
+--               (#618; whoever keeps it keeps the highest price seen)
 --     quantity  how many one purchase gives (a stack of 5 arrows: 5)
 --     limited   true when the vendor has only some in stock (numAvailable >= 0)
 --     extended  true when it is paid with something else than money (tokens,
@@ -142,12 +142,17 @@ end
 -- extended }, and how many slots have no ID yet
 function Recorder.ReadStock()
 	local items, missing = {}, 0
+	-- the price without this character's reputation discount (#618): the
+	-- same for everyone
+	local Standing = ns.Standing
+	local standing = Standing and Standing.Read("npc")
 	for index = 1, call(GetMerchantNumItems) or 0 do
 		local id = slotItem(index)
 		local price, quantity, available, extended = slotInfo(index)
 		if id then
+			price = type(price) == "number" and price or 0
 			items[id] = {
-				price = type(price) == "number" and price or 0,
+				price = Standing and Standing.Base(price, standing) or price,
 				quantity = positive(quantity) or 1,
 				limited = type(available) == "number" and available >= 0 or nil,
 				extended = extended and true or nil,

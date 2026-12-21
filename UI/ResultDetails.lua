@@ -370,7 +370,8 @@ function ResultDetails.TeachLines(npcID, all)
 			parts[#parts + 1] = L.KNOWNQUESTS_LEVEL:format(row.level)
 		end
 		if row.cost > 0 and ns.Items and ns.Items.Money then
-			parts[#parts + 1] = ns.Items.Money(row.cost)
+			-- the player's own, with their standing with this trainer (#618)
+			parts[#parts + 1] = ns.Items.Money(ns.Standing and ns.Standing.Price(row.cost, npcID) or row.cost)
 		end
 		local text = (row.icon and ("|T%s:14:14:0:0|t "):format(row.icon) or "") .. row.name
 			.. (#parts > 0 and ("|cff5a4a3a · " .. table.concat(parts, " · ") .. "|r") or "")
