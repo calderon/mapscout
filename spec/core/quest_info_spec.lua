@@ -207,4 +207,55 @@ describe("Core/QuestInfo.lua", function()
 			assert.is_nil(ns.QuestInfo.State(3))
 		end)
 	end)
+
+	describe("from the game's server (#627)", function()
+		local loaded, asked
+
+		before_each(function()
+			loaded, asked = false, {}
+			StubGlobals({
+				C_QuestLog = {
+					GetTitleForQuestID = function() return loaded and "Barón Aquanis" or nil end,
+					RequestLoadQuestByID = function(id) asked[#asked + 1] = id end,
+					GetQuestDifficultyLevel = function() return 30 end,
+					GetQuestTagInfo = function() return { tagID = 1, tagName = "Élite" } end,
+				},
+				C_TooltipInfo = { GetHyperlink = function()
+					return { lines = { { leftText = "Barón Aquanis" }, { leftText = " " },
+						{ leftText = "Llévale el extraño globo de agua a Je'neu." } } }
+				end },
+				HaveQuestRewardData = function() return true end,
+				GetQuestLogRewardMoney = function() return 0 end,
+				GetQuestLogRewardXP = function() return 3050 end,
+			})
+		end)
+
+		it("takes the objective line of a quest link's tooltip", function()
+			assert.are.equal("Mata 15 tramperos.", ns.QuestInfo.TooltipObjective({ "Las Milicias", " ", "Mata 15 tramperos.",
+				" ", "Requisitos:" }))
+			assert.is_nil(ns.QuestInfo.TooltipObjective({ "Solo el título" }))
+		end)
+
+		it("asks for a quest it knows little of, then fills in what the game gives", function()
+			local info = ns.QuestInfo.Get(909, "Barón Aquanis", "esES", {}, false)
+			assert.is_false(info.known)
+			ns.QuestInfo.AddServer(info)
+			assert.is_true(info.waiting)
+			assert.are.same({ 909 }, asked)
+			loaded = true
+			ns.QuestInfo.AddServer(info)
+			assert.is_nil(info.waiting)
+			assert.are.equal("Llévale el extraño globo de agua a Je'neu.", info.objective)
+			assert.are.same({ 3050, 30, true, true }, { info.xp, info.level, info.elite, info.known })
+			assert.is_nil(info.money) -- 0: none
+		end)
+
+		it("leaves alone what we know already and quests of the log", function()
+			local info = { questID = 909, objective = "Ours", objectives = {}, rewards = {}, choices = {} }
+			ns.QuestInfo.AddServer(info)
+			assert.are.same({}, asked)
+			ns.QuestInfo.AddServer({ questID = 909, fromLog = true })
+			assert.are.same({}, asked)
+		end)
+	end)
 end)

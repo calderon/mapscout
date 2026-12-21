@@ -376,6 +376,9 @@ local function render(info)
 	line(content, info.title, "QuestTitleFont", HEADER_INK, 5, width, x)
 	if info.level then
 		local level = L.QUEST_WINDOW_LEVEL:format(info.level)
+		if info.elite then
+			level = level .. " · " .. L.QUEST_WINDOW_ELITE
+		end
 		if info.requiredLevel and info.requiredLevel ~= info.level then
 			level = level .. " · " .. L.QUEST_WINDOW_REQUIRED:format(info.requiredLevel)
 		end
@@ -514,6 +517,9 @@ local function render(info)
 	if waiting then
 		panel:RegisterEvent("ITEM_DATA_LOAD_RESULT")
 		panel:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+	end
+	if info.waiting then
+		panel:RegisterEvent("QUEST_DATA_LOAD_RESULT") -- what the server gives, when it comes (#627)
 	end
 	if info.fromLog then
 		panel:RegisterEvent("QUEST_LOG_UPDATE") -- the player's progress, live
@@ -704,6 +710,9 @@ local function build()
 			if not (panel:IsShown() and current) then
 				return
 			end
+			if logChanged and current.waiting then
+				current = ns.QuestInfo.AddServer(current) -- the server's answer came (#627)
+			end
 			if logChanged and current.fromLog then
 				-- read again; gone from the log (handed in, abandoned): what else is known
 				current = ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(ns.QuestInfo.FromLog(current.questID)
@@ -761,7 +770,7 @@ function QuestWindow.Open(info, result, opts)
 	if not panel then
 		build()
 	end
-	current = ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(info))
+	current = ns.QuestInfo.AddServer(ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(info)))
 	currentResult = result
 	backTo = opts and opts.fromLog and "log" or nil
 	history = {}
@@ -783,7 +792,7 @@ function QuestWindow.OpenQuest(questID)
 	end
 	history[#history + 1] = { info = current, result = currentResult }
 	local info = ns.QuestInfo.FromLog(questID) or ns.QuestInfo.Get(questID)
-	current = ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(info))
+	current = ns.QuestInfo.AddServer(ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(info)))
 	currentResult = nil -- its buttons act on a result: this quest has none
 	render(current)
 	panel.Scroll:SetVerticalScroll(0)

@@ -253,6 +253,83 @@ local function call(fn, ...)
 	end
 end
 
+local function positive(value)
+	return type(value) == "number" and value > 0 and value or nil
+end
+
+-- From the game's server (#627) ------------------------------------------------
+-- For a quest not in the log, once the client has loaded it
+-- (C_QuestLog.RequestLoadQuestByID), the game gives: its objective in a
+-- line (the quest link's tooltip, as a quest linked in the chat shows it),
+-- its money and XP, its level and whether it is elite. Never its item
+-- rewards nor its long description. Seen in Forever on 22/12/2026.
+
+-- The objective line of a quest link's tooltip lines (title, blank, the
+-- objective, blank, "Requirements:" ...), or nil. Pure.
+function QuestInfo.TooltipObjective(lines)
+	for i = 2, #lines do
+		local text = lines[i]
+		if type(text) == "string" and text:match("%S") then
+			return text -- the first line after the title with words
+		end
+	end
+	return nil
+end
+
+-- What the game gives for a quest now: { objective, money, xp, level, elite },
+-- or nil when it hasn't loaded it yet
+function QuestInfo.FromServer(questID)
+	local log = C_QuestLog
+	if not (log and call(log.GetTitleForQuestID, questID)) then
+		return nil
+	end
+	local found = {}
+	local tip = C_TooltipInfo and call(C_TooltipInfo.GetHyperlink, "quest:" .. questID)
+	if type(tip) == "table" and type(tip.lines) == "table" then
+		local lines = {}
+		for i, line in ipairs(tip.lines) do
+			lines[i] = type(line) == "table" and line.leftText or nil
+		end
+		found.objective = QuestInfo.TooltipObjective(lines)
+	end
+	if call(rawget(_G, "HaveQuestRewardData"), questID) ~= false then
+		found.money = positive(call(rawget(_G, "GetQuestLogRewardMoney"), questID))
+		found.xp = positive(call(rawget(_G, "GetQuestLogRewardXP"), questID))
+	end
+	found.level = positive(call(log.GetQuestDifficultyLevel, questID))
+	local tag = call(log.GetQuestTagInfo, questID)
+	found.elite = type(tag) == "table" and tag.tagID == 1 or nil
+	return found
+end
+
+-- What the server gives, added where info lacks it (info.server: it was
+-- asked; info.waiting: still to come, the window draws it again then).
+-- Only for a quest we know little of: no objective and no text.
+function QuestInfo.AddServer(info)
+	if info.fromLog or info.objective or info.text then
+		return info
+	end
+	local found = QuestInfo.FromServer(info.questID)
+	if not found then
+		local log = C_QuestLog
+		call(log and log.RequestLoadQuestByID, info.questID)
+		info.waiting = true
+		return info
+	end
+	info.waiting = nil
+	local used = false
+	for _, field in ipairs({ "objective", "money", "xp", "level" }) do
+		if info[field] == nil and found[field] then
+			info[field], used = found[field], true
+		end
+	end
+	info.elite = info.elite or found.elite
+	if used then
+		info.known = true
+	end
+	return info
+end
+
 -- Quest chains (#605) --------------------------------------------------------
 
 QuestInfo.CHAIN_MAX = 30 -- most steps followed each way (a loop in the data stops sooner)
@@ -440,10 +517,6 @@ local function logItems(count, read, questID)
 		end
 	end
 	return list
-end
-
-local function positive(value)
-	return type(value) == "number" and value > 0 and value or nil
 end
 
 function QuestInfo.FromLog(questID)
