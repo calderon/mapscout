@@ -14,10 +14,21 @@ them. The rest, and anything on a map of unknown size, is left for review.
 
 Our own harvest wins: a group of something the harvest already has there
 (within YARDS; a dungeon's entrance, anywhere) adds nothing.
+
+NPCs (#638): every place a player talked to one counts (its report's
+"seen", not only its main point). An NPC with two places of the same spawn
+farther apart than roams.FAR_YARDS on a map, from one player or several,
+walks a route: two players rarely meet it on the same spot, so it is agreed
+when MIN_CONTRIBUTORS players reported it on that map, wherever, with all
+their places (and spawns) in "seen", so the generator marks it as walking
+(roams.py). Places of different spawns are never compared: NPCs that share
+an ID (every Ironforge mountaineer) stand still each on its spot.
 """
 
 import statistics
 from collections import Counter, OrderedDict
+
+import roams
 
 MIN_CONTRIBUTORS = 2
 
@@ -117,6 +128,49 @@ def _seen(text):
     return out
 
 
+def places(row):
+    """[(uiMap, x, y, spawn)] of an NPC's report on its map: its main point
+    and every place in its "seen" on that map, each once"""
+    ui_map = int(row["uiMap"])
+    found = [(ui_map, float(row["x"]), float(row["y"]), "")]
+    for spot in _seen(row.get("seen")):
+        if spot[0] == ui_map:
+            found.append(spot)
+    out = []
+    for spot in found:
+        if not any(o[:3] == spot[:3] and (o[3] == spot[3] or not spot[3]) for o in out):
+            out = [o for o in out if not (o[:3] == spot[:3] and not o[3])] + [spot]
+    return out
+
+
+def walks(found, distance):
+    """Whether two places of the same spawn are farther apart than
+    roams.FAR_YARDS"""
+    for i, a in enumerate(found):
+        for b in found[i + 1:]:
+            if a[3] and a[3] == b[3] and a[0] == b[0]:
+                apart = distance(a[0], a[1], a[2], b[1], b[2])
+                if apart is not None and apart > roams.FAR_YARDS:
+                    return True
+    return False
+
+
+def _walking(key, rows, ours, distance, minimum):
+    """(agreed (players, row, places) or None, review row or None) of an
+    NPC who walks a route on a map"""
+    found = []
+    for row in rows:
+        found += [spot for spot in places(row) if spot not in found]
+    players = len({r["contributor"] for r in rows})
+    for row in ours:
+        if str(row.get("npc")) == key[0] and (int(row["uiMap"]) == key[1]
+                                            or any(s[0] == key[1] for s in _seen(row.get("seen")))):
+            return None, None  # ours wins: it has it on that map
+    if players < minimum:
+        return None, _review("npcs", key, rows, "walks a route: only %d of %d players" % (players, minimum))
+    return (players, _summary(rows), found), None
+
+
 def agree(name, rows, ours, distance, minimum=None):
     """([agreed row], [review row]) of one harvest file's reports. Agreed
     rows have that file's columns (key "contrib:..."; an NPC's own ID, one
@@ -127,7 +181,18 @@ def agree(name, rows, ours, distance, minimum=None):
         by_key.setdefault(KEYS[name](row), []).append(row)
     agreed, review, npcs = [], [], OrderedDict()
     for key in sorted(by_key, key=str):
-        found = groups(by_key[key], YARDS[name], distance)
+        reports = by_key[key]
+        if name == "npcs":
+            if walks([spot for row in reports for spot in places(row)], distance):
+                found, left = _walking(key, reports, ours, distance, minimum)
+                if found:
+                    npcs.setdefault(key[0], []).append(found)
+                if left:
+                    review.append(left)
+                continue
+            # every place a player talked to it is a report of its own
+            reports = [dict(row, x=spot[1], y=spot[2]) for row in reports for spot in places(row)]
+        found = groups(reports, YARDS[name], distance)
         if found is None:
             for row in by_key[key]:
                 review.append(_review(name, key, [row], "map size unknown"))
@@ -141,7 +206,7 @@ def agree(name, rows, ours, distance, minimum=None):
                 review.append(_review(name, key, group, "only %d of %d players" % (players, minimum)))
                 continue
             if name == "npcs":
-                npcs.setdefault(key[0], []).append((players, row))
+                npcs.setdefault(key[0], []).append((players, row, [(row["uiMap"], row["x"], row["y"], "")]))
                 continue
             row["key"] = "contrib:" + ":".join(str(k) for k in key) + ":%.4f:%.4f" % (row["x"], row["y"])
             row["at"] = 0
@@ -149,7 +214,10 @@ def agree(name, rows, ours, distance, minimum=None):
     for npc, found in npcs.items():
         found.sort(key=lambda f: -f[0])  # the place most players agree on first
         row = dict(found[0][1], npc=npc, at=0)
-        row["seen"] = " ".join("%d:%s:%s" % (r["uiMap"], _num(r["x"]), _num(r["y"])) for _, r in found)
+        # every agreed place; a walking NPC's with their spawns, so roams.py
+        # tells it walks (places of different spawns never count as a route)
+        row["seen"] = " ".join("%d:%s:%s" % (m, _num(x), _num(y)) + (":" + spawn if spawn else "")
+                               for _, _, spots in found for m, x, y, spawn in spots)
         agreed.append(row)
     return agreed, review
 
