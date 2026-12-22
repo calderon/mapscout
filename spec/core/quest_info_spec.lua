@@ -207,42 +207,10 @@ describe("Core/QuestInfo.lua", function()
 			assert.is_nil(ns.QuestInfo.State(3))
 		end)
 
-		describe("the quest before it still to do (#667)", function()
+		describe("what is still to do in the chain (#667)", function()
 			local function q(id, state, current)
 				return { id = id, title = "Q" .. id, state = state, current = current }
 			end
-
-			it("lists the quests of the step before when none is done", function()
-				local chain = { { q(1, "todo") }, { q(2, "todo"), q(10, "todo") }, { q(3, nil, true) } }
-				local missing = ns.QuestInfo.Missing(chain, 3)
-				assert.are.same({ 2, 10 }, { missing[1].id, missing[2].id })
-			end)
-
-			it("only the one in the log when one is: the way they took", function()
-				local chain = { { q(2, "todo"), q(10, "log") }, { q(3, nil, true) } }
-				local missing = ns.QuestInfo.Missing(chain, 2)
-				assert.are.equal(1, #missing)
-				assert.are.equal(10, missing[1].id)
-			end)
-
-			it("once per title (breadcrumbs share theirs)", function()
-				local a, b = q(2, "todo"), q(10, "todo")
-				b.title = a.title
-				local missing = ns.QuestInfo.Missing({ { a, b }, { q(3, nil, true) } }, 2)
-				assert.are.equal(1, #missing)
-			end)
-
-			it("is nothing when one quest of that step is done", function()
-				local chain = { { q(2, "todo"), q(10, "done") }, { q(3, nil, true) } }
-				assert.is_nil(ns.QuestInfo.Missing(chain, 2))
-			end)
-
-			it("is nothing when this quest is done or in the log, or is the first", function()
-				assert.is_nil(ns.QuestInfo.Missing({ { q(1, "todo") }, { q(2, "done", true) } }, 2))
-				assert.is_nil(ns.QuestInfo.Missing({ { q(1, "todo") }, { q(2, "log", true) } }, 2))
-				assert.is_nil(ns.QuestInfo.Missing({ { q(1, nil, true) }, { q(2) } }, 1))
-				assert.is_nil(ns.QuestInfo.Missing(nil, nil))
-			end)
 
 			it("shows one quest per title in a step, the one that says most", function()
 				local a, b = q(2, nil), q(10, "log")
@@ -271,10 +239,8 @@ describe("Core/QuestInfo.lua", function()
 				assert.are.equal("todo", info.chain[1][1].state)
 				assert.is_nil(info.chain[2][1].state)
 				assert.is_nil(info.chain[3][1].state)
-				assert.are.same({ 1 }, { info.missing[1].id })
 				info = ns.QuestInfo.AddChain({ questID = 3, title = "Three" })
 				assert.are.equal("done", info.chain[2][2].state)
-				assert.is_nil(info.missing)
 			end)
 		end)
 	end)

@@ -449,41 +449,6 @@ function QuestInfo.State(questID)
 	return nil
 end
 
--- The quests of the step just before the current one that the character
--- still has to do (#667): { quest, ... }, or nil. Nothing when the current
--- quest is done or in the log (they got past it), or when one quest of that
--- step is done (a step with several quests can be breadcrumbs: one is
--- enough); when one is in the log, only those (the way they took). One per
--- title: breadcrumbs often share theirs. Pure: chain as info.chain, current
--- its step.
-function QuestInfo.Missing(chain, current)
-	local step = chain and current and chain[current - 1]
-	if not step then
-		return nil
-	end
-	for _, quest in ipairs(chain[current]) do
-		if quest.current and (quest.state == "done" or quest.state == "log") then
-			return nil
-		end
-	end
-	local inLog = false
-	for _, quest in ipairs(step) do
-		if quest.state == "done" then
-			return nil
-		end
-		inLog = inLog or quest.state == "log"
-	end
-	local missing, titles = {}, {}
-	for _, quest in ipairs(step) do
-		local title = quest.title or quest.id
-		if (quest.state == "log" or not inLog) and not titles[title] then
-			titles[title] = true
-			missing[#missing + 1] = quest
-		end
-	end
-	return missing
-end
-
 local RANK = { done = 3, log = 2 }
 
 -- A step of a chain as the card shows it (#667): one quest per title
@@ -519,8 +484,7 @@ end
 
 -- info.chain: { { { id, title, state, current }, ... }, ... } from the real
 -- pack and another source, or nil (no known earlier or next quest); the
--- earlier quests the character hasn't done have state "todo", and
--- info.missing the ones just before this one still to do (#667)
+-- earlier quests the character hasn't done have state "todo" (#667)
 function QuestInfo.AddChain(info, locale)
 	local data = ns.Packs and ns.Packs.Get("quests")
 	local function other(questID)
@@ -529,7 +493,7 @@ function QuestInfo.AddChain(info, locale)
 	local steps, currentStep = QuestInfo.Chain(info.questID, function(questID)
 		return QuestInfo.Links(questID, data, other)
 	end)
-	info.chain, info.missing = nil, nil
+	info.chain = nil
 	if not steps then
 		return info
 	end
@@ -544,7 +508,6 @@ function QuestInfo.AddChain(info, locale)
 		chain[i] = QuestInfo.TidyStep(chain[i], i < currentStep)
 	end
 	info.chain = chain
-	info.missing = QuestInfo.Missing(chain, currentStep)
 	return info
 end
 
