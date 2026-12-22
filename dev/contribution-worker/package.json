@@ -1,0 +1,12 @@
+{
+  "name": "mapscout-contribution-worker",
+  "private": true,
+  "description": "Receives what MapScout's contribution page sends (#175)",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.36.0"
+  }
+}

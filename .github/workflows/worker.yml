@@ -1,0 +1,44 @@
+name: Contribution Worker
+
+# Deploys the Worker that receives what the contribution page sends (#175,
+# dev/contribution-worker, see its README) when it changes on main, or by
+# hand. Needs the repository secrets CLOUDFLARE_API_TOKEN,
+# CLOUDFLARE_ACCOUNT_ID, TURNSTILE_SECRET and CONTRIBUTIONS_TOKEN; without
+# them it does nothing.
+on:
+  push:
+    branches: [main]
+    paths:
+      - dev/contribution-worker/**
+      - docs/contribute/decode.js
+      - .github/workflows/worker.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the secrets are set
+        id: ready
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "No Cloudflare secrets yet: nothing deployed"; fi
+      - name: Deploy
+        if: steps.ready.outputs.go == 'yes'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: dev/contribution-worker
+          wranglerVersion: "4.36.0"
+          secrets: |
+            TURNSTILE_SECRET
+            CONTRIBUTIONS_TOKEN
+        env:
+          TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
+          CONTRIBUTIONS_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN }}

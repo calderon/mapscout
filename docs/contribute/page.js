@@ -4,7 +4,8 @@
 //
 // Sending (#175): POST WORKER_URL with JSON { text, turnstile }: text is what
 // was pasted (every part, with its marks), turnstile the check's token. The
-// Worker answers JSON { ok: true } or { ok: false, error: "<code>" }.
+// Worker answers JSON { ok: true } or { ok: false, error: "<code>" }, code
+// turnstile, invalid, long, busy or server (dev/contribution-worker).
 
 import { KINDS, readAll } from "./decode.js";
 import { TURNSTILE_SITE_KEY, WORKER_URL } from "./config.js";
@@ -42,7 +43,7 @@ const TEXTS = {
       long: "This is much longer than any MapScout text. Paste only what the game gave you.",
       empty: "This text holds nothing to send.",
     },
-    errors: { turnstile: "the check failed, try again", invalid: "the text isn't valid", busy: "too many texts right now, try again in a minute", network: "no connection, try again" },
+    errors: { turnstile: "the check failed, try again", invalid: "the text isn't valid", busy: "too many texts right now, try again in a minute", long: "the text is too long", server: "our side failed, try again later", network: "no connection, try again" },
   },
   es: {
     lang: "es",
@@ -76,7 +77,7 @@ const TEXTS = {
       long: "Esto es mucho más largo que cualquier texto de MapScout. Pega solo lo que te dio el juego.",
       empty: "Este texto no tiene nada que enviar.",
     },
-    errors: { turnstile: "la comprobación falló, prueba otra vez", invalid: "el texto no es válido", busy: "demasiados envíos ahora mismo, prueba en un minuto", network: "sin conexión, prueba otra vez" },
+    errors: { turnstile: "la comprobación falló, prueba otra vez", invalid: "el texto no es válido", busy: "demasiados envíos ahora mismo, prueba en un minuto", long: "el texto es demasiado largo", server: "ha fallado algo por nuestra parte, prueba más tarde", network: "sin conexión, prueba otra vez" },
   },
 };
 

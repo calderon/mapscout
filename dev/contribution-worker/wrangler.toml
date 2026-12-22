@@ -1,0 +1,20 @@
+# MapScout contribution Worker (#175): see README.md
+name = "mapscout-contributions"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# The pages allowed to send (the contribution page; a local copy for tests)
+ALLOWED_ORIGINS = "https://calderon.github.io,http://localhost:8765"
+REPOSITORY = "calderon/mapscout"
+BRANCH = "contributions"
+
+# Submissions per minute, everyone together (no IP address is kept)
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
