@@ -38,6 +38,7 @@ import trainers  # noqa: E402
 import transport  # noqa: E402
 import spells  # noqa: E402
 import lootcounts  # noqa: E402
+import contributions  # noqa: E402
 import trainerspells  # noqa: E402
 import vendors  # noqa: E402
 from geo import Maps  # noqa: E402
@@ -51,6 +52,7 @@ OUT = os.path.join(ROOT, "MapScout_Data_Forever")
 CACHE = os.path.join(HERE, ".cache")
 MANUAL = os.path.join(HERE, "manual")
 HARVEST = os.path.join(HERE, "harvest")
+CONTRIBUTIONS = os.path.join(HERE, "contributions")
 
 
 def import_harvest(path):
@@ -95,6 +97,17 @@ def main(argv=None):
         sys.exit("Build %s is not a %s build on wago.tools" % (args.build, PRODUCT))
     maps = Maps(tables.rows("UiMap"), tables.rows("UiMapAssignment"))
     os.makedirs(OUT, exist_ok=True)
+
+    # players' contributions: only what enough of them agree on, read next to
+    # the harvest (ours wins) by everything below (#177)
+    agreed, review, problems = contributions.build(CONTRIBUTIONS, HARVEST, maps.yards)
+    harvest.EXTRA[:] = [os.path.join(CONTRIBUTIONS, contributions.AGREED)]
+    for name, problem in problems:
+        print("contributions: %s%s" % (name + ": " if name else "", problem))
+    print("contributions: %d places agreed (%s), %d left for review in contributions/%s" % (
+        sum(len(rows) for rows in agreed.values()),
+        ", ".join("%s %d" % (name, len(rows)) for name, rows in sorted(agreed.items()) if rows) or "none",
+        len(review), contributions.REVIEW))
 
     level_by_name = dungeons.levels(tables.rows("LFGDungeons"), tables.rows("ContentTuning"))
     instances = tables.rows("Map")
