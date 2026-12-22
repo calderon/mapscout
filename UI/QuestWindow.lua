@@ -78,6 +78,7 @@ local clickable -- defined below
 QuestWindow.CHAIN_STATES = {
 	done = { icon = "Interface\\RaidFrame\\ReadyCheck-Ready", text = "QUEST_WINDOW_CHAIN_DONE" },
 	log = { icon = "Interface\\GossipFrame\\ActiveQuestIcon", text = "QUEST_WINDOW_CHAIN_LOG" },
+	todo = { icon = "Interface\\RaidFrame\\ReadyCheck-NotReady", text = "QUEST_WINDOW_CHAIN_TODO" }, -- #667
 }
 local lines, items = {}, {} -- reused widgets: font strings and item buttons
 local waiting = false -- some item's name had not loaded
@@ -383,6 +384,11 @@ local function render(info)
 			level = level .. " · " .. L.QUEST_WINDOW_REQUIRED:format(info.requiredLevel)
 		end
 		line(content, level, "QuestFontNormalSmall", INK, 3, width, x)
+	end
+	-- the quest before it still to do (#667), under the title: a click opens its card
+	for _, quest in ipairs(info.missing or {}) do
+		local fs = line(content, L.QUEST_WINDOW_BEFORE:format(quest.title), "QuestFontNormalSmall", INK, 3, width, x)
+		clickable(fs, nil, quest.id)
 	end
 	layout.y = math.min(layout.y, -5 - QUEST_ICON)
 	-- who gives it and who takes it back: a click searches for them
