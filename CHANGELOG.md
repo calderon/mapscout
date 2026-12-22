@@ -1,5 +1,33 @@
 # Changelog
 
+## [2.6.0](https://github.com/calderon/mapscout/compare/v2.5.0...v2.6.0) (2026-12-22)
+
+
+### Features
+
+* fill a quest card from the game when we know little of it ([4ec78bb](https://github.com/calderon/mapscout/commit/4ec78bbddd4f8bc63181001f72cc641e029674f7)), refs [#627](https://github.com/calderon/mapscout/issues/627)
+* find more quests, creatures, vendors' goods and drop rates ([51a5aed](https://github.com/calderon/mapscout/commit/51a5aed117007e8a4824e8d8d8db8b53e59d9261)), refs [#640](https://github.com/calderon/mapscout/issues/640)
+* find more with players' contributions ([71bea32](https://github.com/calderon/mapscout/commit/71bea32f0190e073d9ed60215b641c937f3ff80c))
+* find WoW Forever quests only AllTheThings knows ([cf387d5](https://github.com/calderon/mapscout/commit/cf387d5df533999fd92600cab7778fd8b35ff8e3)), refs [#603](https://github.com/calderon/mapscout/issues/603)
+* say in the chat when a long load is over ([eaaf448](https://github.com/calderon/mapscout/commit/eaaf44856a64260e0cf36ce7553e4c48f9b55f37)), refs [#628](https://github.com/calderon/mapscout/issues/628)
+* say on the start page while data is still loading ([e96b74a](https://github.com/calderon/mapscout/commit/e96b74a904ebd5dbcdf3d474227290067a31b23f)), refs [#628](https://github.com/calderon/mapscout/issues/628)
+* send contributions from MapScout's page instead of a form ([eeac456](https://github.com/calderon/mapscout/commit/eeac456e81d6fb82ab839d5bd3fc8fea3b7a5a36)), refs [#642](https://github.com/calderon/mapscout/issues/642)
+* show a quest's chain on its card ([dd1f8af](https://github.com/calderon/mapscout/commit/dd1f8af56d256db19e89d1d83a8d2d1efd9c6b78)), refs [#605](https://github.com/calderon/mapscout/issues/605)
+* show how often an item drops on its and its creatures' cards ([a7ef342](https://github.com/calderon/mapscout/commit/a7ef34276e126250b08ba3b45a24e1143137ebc0)), refs [#625](https://github.com/calderon/mapscout/issues/625)
+* show the contribution page's groups as the game shows them ([f28e38f](https://github.com/calderon/mapscout/commit/f28e38f849e4463a4f802ee8fb179bc3aeadd557)), refs [#642](https://github.com/calderon/mapscout/issues/642)
+* show what's new in the share window by group ([0ba6758](https://github.com/calderon/mapscout/commit/0ba67589e208d6103d01e4a008a5bdeed66c0cd0)), refs [#645](https://github.com/calderon/mapscout/issues/645)
+
+
+### Bug Fixes
+
+* cover the quest log search row with the side panel ([3727a86](https://github.com/calderon/mapscout/commit/3727a864750849ed8dfab7f031ba3339d1f01bfe)), refs [#614](https://github.com/calderon/mapscout/issues/614)
+* fit the side panel to the map after resizing it from another tab ([b5730e7](https://github.com/calderon/mapscout/commit/b5730e7265c7df6f1c9f416fe9ac24af0d87177d)), refs [#621](https://github.com/calderon/mapscout/issues/621)
+* light only our side tab and step back for the others ([7fa7bb9](https://github.com/calderon/mapscout/commit/7fa7bb960030ab159bcf9e6d22f672402d2fda78)), refs [#614](https://github.com/calderon/mapscout/issues/614)
+* name the creature in a loot count's line, and say 1 item ([9787fd9](https://github.com/calderon/mapscout/commit/9787fd9cbd8d2376287878e2eb5390ee7798096c)), refs [#647](https://github.com/calderon/mapscout/issues/647)
+* say an NPC card is still loading what it sells or teaches ([8aab720](https://github.com/calderon/mapscout/commit/8aab720d2167d2d7bdba1face5c1fb6e44acc39a)), refs [#620](https://github.com/calderon/mapscout/issues/620)
+* say when we don't know what a trainer teaches yet ([41444a8](https://github.com/calderon/mapscout/commit/41444a859ce1527b3406ab57885b39e71b584e44)), refs [#620](https://github.com/calderon/mapscout/issues/620)
+* show vendor and trainer prices with each player's own discount ([2065744](https://github.com/calderon/mapscout/commit/20657443a8f5c74934b60b575b1b3d81d19c1d79)), refs [#618](https://github.com/calderon/mapscout/issues/618)
+
 ## [2.5.0](https://github.com/calderon/mapscout/compare/v2.4.0...v2.5.0) (2026-12-20)
 
 
