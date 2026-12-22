@@ -102,6 +102,40 @@ local function zoneNote(entry)
 	end
 end
 
+-- How often it drops (#625, Items.Rate) on a line: its own column on the
+-- right (rate, softer when rateFew) and the counts in its tooltip (rateNote)
+function ResultDetails.AddRate(line, rate)
+	if type(rate) == "table" and rate.text then
+		line.rate, line.rateNote, line.rateFew = rate.text, rate.note, rate.few
+	end
+	return line
+end
+
+-- Sources that drop it most first (#625): those with a drop rate by it, the
+-- highest first, then the rest in their order (a new list)
+function ResultDetails.ByRate(sources)
+	local out = {}
+	for i, source in ipairs(sources) do
+		out[i] = source
+	end
+	local function value(source)
+		local rate = type(source) == "table" and source.rate
+		return type(rate) == "table" and rate.value or -1
+	end
+	local order = {}
+	for i, source in ipairs(out) do
+		order[source] = i
+	end
+	table.sort(out, function(a, b)
+		local va, vb = value(a), value(b)
+		if va ~= vb then
+			return va > vb
+		end
+		return order[a] < order[b]
+	end)
+	return out
+end
+
 -- An item's sources, each one searched for by a click; the first
 -- MAX_SOURCES, then "Show N more" (all: every one)
 local function sourceLines(entry, all)
@@ -109,21 +143,23 @@ local function sourceLines(entry, all)
 	if type(sources) ~= "table" then
 		return lines
 	end
-	for i, source in ipairs(sources) do
+	for i, source in ipairs(ResultDetails.ByRate(sources)) do
 		if i > ResultDetails.MAX_SOURCES and not all then
 			lines[#lines + 1] = { text = L.DETAILS_MORE:format(#sources - ResultDetails.MAX_SOURCES), more = true }
 			break
 		end
-		local text = source.name or "?"
+		local line = { text = source.name or "?", search = source.name }
 		if source.subtitle and source.subtitle ~= "" then
-			text = text .. " · " .. source.subtitle
+			line.sub = source.subtitle -- below its name, small (#625)
 		end
-		lines[#lines + 1] = { text = text, search = source.name }
+		ResultDetails.AddRate(line, source.rate)
+		lines[#lines + 1] = line
 	end
 	return lines
 end
 
--- What a creature drops (#560): { [itemID] = { quest = true|nil } } and the
+-- What a creature drops (#560): { [itemID] = { quest = true|nil, row = the
+-- pack's source row, with its loot counts (#625) } } and the
 -- items in the order found: our pack's items that drop from it first, then
 -- another source's (API/Lookups.lua "creatureDrops", a connector's), each
 -- once. Worked out when the card opens; nothing kept per creature.
@@ -143,7 +179,7 @@ end
 
 function ResultDetails.Drops(npcID)
 	local found, order = {}, {}
-	local function add(itemID, quest)
+	local function add(itemID, quest, row)
 		if not found[itemID] then
 			found[itemID] = {}
 			order[#order + 1] = itemID
@@ -151,13 +187,14 @@ function ResultDetails.Drops(npcID)
 		if quest then
 			found[itemID].quest = true
 		end
+		found[itemID].row = found[itemID].row or row
 	end
 	local packs = ns.Packs
 	local data = packs and packs.IsBuilt and packs.IsBuilt("items") and packs.Get("items")
 	for itemID, item in pairs(data and data.items or {}) do
 		for _, row in ipairs(item.sources or {}) do
 			if row[1] == "npc" and row[2] == npcID then
-				add(itemID, item.quests and #item.quests > 0)
+				add(itemID, item.quests and #item.quests > 0, row)
 				break
 			end
 		end
@@ -236,8 +273,9 @@ end
 
 -- Card rows as lines: icon and name in its quality's color, then what
 -- suffix(row) adds (a vendor's price), its tooltip and a click that searches
--- for it; the first MAX_SOURCES, then "Show N more" (all: every one)
-local function itemLines(rows, all, suffix)
+-- for it, and how often it drops when rate(row) says it (#625); the first
+-- MAX_SOURCES, then "Show N more" (all: every one)
+local function itemLines(rows, all, suffix, rate)
 	local lines = {}
 	for i, row in ipairs(rows) do
 		if i > ResultDetails.MAX_SOURCES and not all then
@@ -252,13 +290,15 @@ local function itemLines(rows, all, suffix)
 		local more = suffix and suffix(row)
 		local text = (row.icon and ("|T%s:14:14:0:0|t "):format(row.icon) or "") .. name
 			.. (more and ("|cff5a4a3a · " .. more .. "|r") or "")
-		lines[#lines + 1] = { text = text, search = row.searched, itemID = row.id } -- its tooltip, always
+		lines[#lines + 1] = ResultDetails.AddRate({ text = text, search = row.searched, itemID = row.id }, -- its tooltip, always
+			rate and rate(row))
 	end
 	return lines
 end
 
 -- The card's lines of what a creature drops: quest items first, then by name
--- (not by quality: it comes from the game bit by bit, the list would move)
+-- (not by quality: it comes from the game bit by bit, the list would move),
+-- each with how often it drops when counted (#625)
 function ResultDetails.DropLines(npcID, all)
 	local found, order, data = ResultDetails.Drops(npcID)
 	local rows = namedItems(order, data)
@@ -271,7 +311,10 @@ function ResultDetails.DropLines(npcID, all)
 		end
 		return a.name < b.name
 	end)
-	return itemLines(rows, all)
+	local Items = ns.Items
+	return itemLines(rows, all, nil, function(row)
+		return Items and Items.Rate and Items.Rate(found[row.id].row) or nil
+	end)
 end
 
 -- What a vendor sells (#594): our recorded stock first (the items pack's
@@ -495,6 +538,7 @@ local SKULL = "Interface\\TargetingFrame\\UI-TargetingFrame-Skull"
 local KILLED_YOU_INK = { 0.22, 0.2, 0.3 } -- how many times it killed you
 local KILLED_YOU_ICON = "Interface\\Icons\\Ability_Rogue_FeignDeath"
 local TEXT_WIDTH = 270
+local RATE_WIDTH = 44 -- the drop rate's column on the right (#625)
 local MODEL_HEIGHT = 170
 local ART = {
 	background = "QuestDetailsBackgrounds",
@@ -542,6 +586,15 @@ local function clickButton(i)
 			elseif self.hint then
 				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 				GameTooltip:SetText(self.hint, 1, 1, 1)
+				GameTooltip:Show()
+			end
+			if self.note then -- how often it drops (#625): its counts, last
+				if not (self.itemID or self.spellID or self.hint) then
+					GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+				end
+				for each in self.note:gmatch("[^\n]+") do
+					GameTooltip:AddLine(each, 1, 0.82, 0, true)
+				end
 				GameTooltip:Show()
 			end
 		end)
@@ -734,6 +787,7 @@ local function place(fs, parent, x, y, value, font, fallback, color, gap)
 	fs:SetFontObject(rawget(_G, font) or fallback)
 	fs:SetTextColor(color[1], color[2], color[3])
 	fs:SetWidth(TEXT_WIDTH)
+	fs:SetJustifyH("LEFT")
 	fs:ClearAllPoints()
 	y = y - (gap or 3)
 	fs:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
@@ -797,14 +851,36 @@ function ResultDetails.Render(result)
 	end
 	-- a line a click acts on (a source searched for, "Show N more"), or a
 	-- dropped item, with its tooltip (itemID)
-	local function clickable(fs, onClick, hint, itemID, spellID)
+	local function clickable(fs, onClick, hint, itemID, spellID, note, wider, bottom)
 		clicks = clicks + 1
 		local button = clickButton(clicks)
 		button:ClearAllPoints()
 		button:SetPoint("TOPLEFT", fs, "TOPLEFT", -4, 2)
-		button:SetPoint("BOTTOMRIGHT", fs, "BOTTOMRIGHT", 4, -2)
+		button:SetPoint("BOTTOMRIGHT", bottom or fs, "BOTTOMRIGHT", 4 + (wider or 0), -2)
 		button.onClick, button.hint, button.itemID, button.spellID = onClick, hint, itemID, spellID
+		button.note = note -- a drop rate's counts, below the rest (#625)
 		button:Show()
+	end
+	-- a line's text narrower, leaving room for the drop rate's column
+	local function narrow(fs)
+		local before = fs:GetStringHeight() or 12
+		fs:SetWidth(TEXT_WIDTH - RATE_WIDTH)
+		y = y + before - (fs:GetStringHeight() or 12)
+	end
+	-- a line's drop rate (#625): right-aligned in its own column, in the
+	-- middle of the line's rows (its name and what it is), from top down
+	local function rateColumn(line, lineTop)
+		n = n + 1
+		local column = text(n)
+		column:SetFontObject(rawget(_G, "QuestFont") or "GameFontHighlight")
+		local ink = line.rateFew and NOTE_INK or PLACE_INK
+		column:SetTextColor(ink[1], ink[2], ink[3])
+		column:SetWidth(RATE_WIDTH)
+		column:SetJustifyH("RIGHT")
+		column:ClearAllPoints()
+		column:SetPoint("RIGHT", frame.Content, "TOPLEFT", 10 + TEXT_WIDTH, (lineTop + y) / 2)
+		column:SetText(line.rate)
+		column:Show()
 	end
 	if #card.zones > 0 then
 		put(L.DETAILS_WHERE, "QuestTitleFont", "GameFontNormalLarge", HEADER_INK, 4)
@@ -871,7 +947,21 @@ function ResultDetails.Render(result)
 		put(section.title, "QuestTitleFont", "GameFontNormalLarge", HEADER_INK, 18)
 		for _, line in ipairs(section.lines) do
 			if type(line) == "table" then
+				local lineTop = y - 4
 				local fs = put(line.text, "QuestFont", "GameFontHighlight", line.more and PLACE_INK or INK, 4)
+				if line.rate then
+					narrow(fs)
+				end
+				local last = fs
+				if line.sub then -- what it is, small and soft below its name ("Level 5–7")
+					last = put(line.sub, "QuestFontNormalSmall", "GameFontNormalSmall", NOTE_INK, 1)
+					if line.rate then
+						narrow(last)
+					end
+				end
+				if line.rate then
+					rateColumn(line, lineTop)
+				end
 				if line.more then
 					clickable(fs, function()
 						frame.allSources = true
@@ -882,7 +972,7 @@ function ResultDetails.Render(result)
 					clickable(fs, name and function()
 						ResultDetails.Search(name)
 					end or nil, not (line.itemID or line.spellID) and L.DETAILS_SEARCH_HINT or nil, line.itemID,
-						line.spellID)
+						line.spellID, line.rateNote, line.rate and RATE_WIDTH or nil, last)
 				end
 			else
 				put(line, "QuestFont", "GameFontHighlight", INK, 4)

@@ -54,6 +54,7 @@ Items.WEIGHT = 0.5
 Items.MAX_ZONES = 3 -- zones named in an item's subtitle, then "... and N more"
 Items.QUEST_WEIGHT = 0.8 -- a quest of the log asks for it
 Items.LOG_DELAY = 1 -- seconds: the quest log changes in bursts
+Items.MIN_LOOTS = 30 -- corpses looted: below, a drop rate is a rough figure, shown softer (#625)
 
 -- The middle of an outline's points (it is convex: the middle is inside)
 -- The middle of a place's points (a string or a table, #418)
@@ -222,11 +223,38 @@ function Items.Source(data, itemID, row, locale)
 		local levels = kind == "npc" and creatures and Items.CreatureLevels(id)
 		source.subtitle = levels and creatures.LevelText(levels) or Items.KindText(kind)
 		source.levels = levels or nil -- its areas' colour on the map (#407)
+		source.rate = kind == "npc" and Items.Rate(row) or nil -- on its card (#625)
 	end
 	if kind == "object" and id == Items.FISHING_BOBBER then -- fished (#462): no "object" about it
 		source.icon, source.subtitle = Items.FISHING_ICON, L.ITEMS_KIND_FISHING
 	end
 	return source
+end
+
+-- How often a creature of the pack drops an item (#625), from its source's
+-- loot counts: { text = "44 %", value = 0.44, note = "Dropped in 15 of 34 corpses
+-- looted" (and "few yet", "only while on the quest" lines), few = true below
+-- MIN_LOOTS (a rough figure, shown softer) }; nil without a count (never 0 %)
+function Items.Rate(row)
+	local loots, times = type(row) == "table" and row.loots, type(row) == "table" and row.times
+	if type(loots) ~= "number" or loots <= 0 or type(times) ~= "number" or times < 0 then
+		return nil
+	end
+	local percent = math.floor(times * 100 / loots + 0.5)
+	local notes = { L.ITEMS_RATE_NOTE:format(times, loots) }
+	local few = loots < Items.MIN_LOOTS
+	if few then
+		notes[#notes + 1] = L.ITEMS_RATE_FEW
+	end
+	if row.onQuest then
+		notes[#notes + 1] = L.ITEMS_RATE_ON_QUEST
+	end
+	return {
+		text = (percent < 1 and times > 0) and L.ITEMS_RATE_UNDER_ONE or L.ITEMS_RATE:format(percent),
+		note = table.concat(notes, "\n"),
+		few = few or nil,
+		value = times / loots, -- to put those that drop it most first
+	}
 end
 
 -- An NPC's title ("Tailoring Supplies"), from another source (a connector:

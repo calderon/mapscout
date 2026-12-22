@@ -86,11 +86,63 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.same({}, card.zones) -- its sources say where it is
 		assert.are.equal("Where to get it", card.sections[1].title)
 		assert.are.same({
-			{ text = "Trampero Defias · Bosque de Elwynn", search = "Trampero Defias" },
+			{ text = "Trampero Defias", sub = "Bosque de Elwynn", search = "Trampero Defias" },
 			{ text = "Kobold", search = "Kobold" },
 			{ text = "Show 1 more", more = true },
 		}, card.sections[1].lines)
 		assert.are.equal(3, #ns.ResultDetails.Build(item, { allSources = true }).sections[1].lines)
+	end)
+
+	it("says how often each source drops it, those that drop it most first (#625)", function()
+		local item = result({ name = "Lino", sources = {
+			{ name = "Kobold" },
+			{ name = "Trampero Defias", subtitle = "Nivel 9",
+				rate = { text = "20 %", value = 0.2, note = "2 de 10", few = true } },
+			{ name = "Murloc" },
+			{ name = "Bandido", rate = { text = "40 %", value = 0.4, note = "4 de 10" } },
+		} }, "items")
+		assert.are.same({
+			{ text = "Bandido", search = "Bandido", rate = "40 %", rateNote = "4 de 10" },
+			{ text = "Trampero Defias", sub = "Nivel 9", search = "Trampero Defias", rate = "20 %",
+				rateNote = "2 de 10", rateFew = true },
+			{ text = "Kobold", search = "Kobold" },
+			{ text = "Murloc", search = "Murloc" }, -- the rest in their order
+		}, ns.ResultDetails.Build(item).sections[1].lines)
+	end)
+
+	it("says how often a creature drops each item, when counted (#625)", function()
+		StubGlobals({
+			C_Item = {
+				GetItemNameByID = function() return nil end,
+				GetItemQualityByID = function() return 1 end,
+				GetItemIconByID = function() return 133000 end,
+				GetItemInfoInstant = function(id) return id, nil, nil, nil, nil, 7 end,
+			},
+			ITEM_QUALITY_COLORS = { [1] = { hex = "|cffffffff" } },
+		})
+		ns.Packs = { IsBuilt = function() return true end, Get = function() return { items = {
+			[2589] = { names = { esES = "Paño de lino" }, sources = { { "npc", 116, loots = 34, times = 15 } } },
+			[884] = { names = { esES = "Pañuelo rojo" }, quests = { 12 },
+				sources = { { "npc", 116, loots = 6, times = 2, onQuest = true } } },
+			[50] = { names = { esES = "Otra" }, sources = { { "npc", 116 } } }, -- no count: nothing
+		} } end }
+		ns.Index = { Items = function() return {} end }
+		ns.Items = { Rate = function(row)
+			return row and row.loots and { text = row.times .. "/" .. row.loots .. (row.onQuest and " q" or "") } or nil
+		end }
+		local drops
+		for _, section in ipairs(ns.ResultDetails.Build(result()).sections) do
+			if section.title == ns.L.DETAILS_DROPS then
+				drops = section.lines
+			end
+		end
+		local texts = {}
+		for i, line in ipairs(drops) do
+			texts[i] = line.text .. " | " .. tostring(line.rate)
+		end
+		assert.are.same({ "|T133000:14:14:0:0|t |cffffffffPañuelo rojo|r | 2/6 q",
+			"|T133000:14:14:0:0|t |cffffffffOtra|r | nil", "|T133000:14:14:0:0|t |cffffffffPaño de lino|r | 15/34" },
+			texts)
 	end)
 
 	it("lists the quests of the log that ask to kill a creature", function()

@@ -16,6 +16,12 @@ Vendors (#262, from harvest/vendor_items.csv, see vendors.py) are sources
 too ("vendor": the NPC's ID, its point, price, quantity, marks and faction),
 named with the other NPCs. An item only sold, never looted, takes its names
 from the client's ItemSparse table, as nothing names it in the harvest.
+
+Drop rates (#625): a creature's source carries how many of its corpses were
+looted ("loots") and how many gave the item ("times"), from the loot counts
+(harvest/loot_counts.csv, see lootcounts.py). A quest item counts only the
+corpses looted while its quest needed it ("onQuest"). The game shows "15 of
+34 loots" below its minimum and "~44 %" from it; no count, nothing.
 """
 
 import lua
@@ -82,11 +88,26 @@ def client_names(rows_by_locale, items):
     return out
 
 
-def pack(area_rows, item_names, item_quests=None, vendor_sources=None, sold_names=None):
+def rate(rates, npc, item):
+    """(loots, times, onQuest) of a creature and item in lootcounts.totals,
+    or None: its count without a quest, else the quest's with most loots"""
+    found = (rates or {}).get((npc, item, None))
+    if found:
+        return (found[0], found[1], False)
+    on_quest = [counts for (n, i, quest), counts in (rates or {}).items() if n == npc and i == item and quest]
+    if not on_quest:
+        return None
+    loots, times, _ = max(on_quest)
+    return (loots, times, True)
+
+
+def pack(area_rows, item_names, item_quests=None, vendor_sources=None, sold_names=None, rates=None):
     """{item: {"names", "quests", "sources": [{"kind", "id", "areas",
     "points"}]}} for the pack, from the rows of item_drops.csv and the
     vendors (vendors.sources); items with no name are left out (an item only
-    sold is named by sold_names, the client's). Sources sorted by kind and ID."""
+    sold is named by sold_names, the client's). Sources sorted by kind and ID.
+    rates (lootcounts.totals): a creature's source gets "loots", "times" and
+    "onQuest" (#625)."""
     out = {}
     for row in area_rows:
         item = int(row["item"])
@@ -120,8 +141,14 @@ def pack(area_rows, item_names, item_quests=None, vendor_sources=None, sold_name
                                       "sources": [], "_by": {}})
         for source in found:
             entry["sources"].append(dict(source, areas=[], points=list(source["points"]), instances=[]))
-    for entry in out.values():
+    for item, entry in out.items():
         entry.pop("_by", None)
+        for source in entry["sources"]:
+            found = source["kind"] == "npc" and rate(rates, source["id"], item)
+            if found:
+                source["loots"], source["times"] = found[0], found[1]
+                if found[2]:
+                    source["onQuest"] = True
         entry["sources"].sort(key=lambda s: (KINDS.index(s["kind"]), s["id"]))
         for source in entry["sources"]:
             source["areas"].sort()
@@ -169,6 +196,8 @@ def write_pack(path, version, date, items, found_names, holiday_names=None):
     out.append("\t\t--     points = { { uiMapID, x, y } }, instances = { instanceID, ... } } } }")
     out.append("\t\t--   (\"item\": a container from the bags, no place; instances: the dungeons and raids it")
     out.append("\t\t--   dropped in from that source, no place there)")
+    out.append("\t\t-- an \"npc\" source may have loots (its corpses looted) and times (how many gave it;")
+    out.append("\t\t--   onQuest: counted only while its quest needed it): how often it drops (#625)")
     out.append('\t\t-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),')
     out.append('\t\t--   limited, extended (paid with tokens), faction ("Alliance"/"Horde"; none: neutral) and')
     out.append('\t\t--   holiday (the calendar holiday it is only sold during, names in holidays below; #595)')
@@ -188,6 +217,10 @@ def write_pack(path, version, date, items, found_names, holiday_names=None):
                     parts.append("%s = { %s }" % (field, ", ".join(lua.row(r) for r in source[field])))
             if source.get("instances"):
                 parts.append("instances = %s" % lua.row(source["instances"]))
+            if source.get("loots"):
+                parts.append("loots = %d, times = %d" % (source["loots"], source["times"]))
+                if source.get("onQuest"):
+                    parts.append("onQuest = true")
             if source["kind"] == "vendor":
                 parts += ["%s = %s" % (field, lua.value(source[field])) for field in VENDOR_FIELDS
                           if source.get(field) and not (field == "quantity" and source[field] == 1)]

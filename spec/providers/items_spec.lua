@@ -154,6 +154,32 @@ describe("Providers/Items.lua", function()
 		ns.Lookups = nil
 	end)
 
+	describe("how often a creature drops it (#625)", function()
+		it("is a percent with its counts for the tooltip, rough below the minimum, nothing without a count", function()
+			start()
+			local Items = ns.Items
+			assert.are.same({ text = "44 %", value = 15 / 34, note = "Cayó en 15 de 34 cuerpos despojados" },
+				Items.Rate({ "npc", 40, loots = 34, times = 15 }))
+			assert.are.same({ text = "20 %", value = 0.2, few = true,
+				note = "Cayó en 2 de 10 cuerpos despojados\nAún pocos cuerpos: es una cifra aproximada" },
+				Items.Rate({ "npc", 40, loots = 10, times = 2 }))
+			assert.are.equal("0 %", Items.Rate({ "npc", 40, loots = 30, times = 0 }).text)
+			assert.are.equal("<1 %", Items.Rate({ "npc", 40, loots = 400, times = 1 }).text)
+			assert.are.equal("Cayó en 20 de 40 cuerpos despojados\nContado solo con la misión en curso",
+				Items.Rate({ "npc", 40, loots = 40, times = 20, onQuest = true }).note)
+			assert.is_nil(Items.Rate({ "npc", 40 })) -- never 0 %
+			assert.is_nil(Items.Rate({ "npc", 40, loots = 0, times = 0 }))
+			assert.is_nil(Items.Rate(nil))
+		end)
+
+		it("is a creature source's rate, for its card", function()
+			start()
+			local row = { "npc", 116, points = { { 1455, 1000, 2000 } }, loots = 34, times = 15 }
+			assert.are.equal("44 %", ns.Items.Source(PACK, 2589, row, "esES").rate.text)
+			assert.is_nil(ns.Items.Source(PACK, 2589, PACK.items[2589].sources[2], "esES").rate)
+		end)
+	end)
+
 	it("calls what was fished Fishing, where players fished, with the rod's icon (#462)", function()
 		start()
 		local fished = ns.Items.Source(PACK, 21071, { "object", 35591, points = { { 1432, 4092, 4041 } } }, "esES")
