@@ -380,7 +380,7 @@ local function push()
 				break
 			end
 		end
-		ns.SpendFrameBudget(debugprofilestop() - started)
+		ns.SpendFrameBudget(debugprofilestop() - started, ns.LOADING_SELF) -- still loading (#628)
 		if build.index <= #npcs then
 			C_Timer.After(0, step)
 			return

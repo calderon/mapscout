@@ -1117,7 +1117,10 @@ end
 -- hasn't for LOADING_CHECKS checks in a row (every LOADING_CHECK seconds:
 -- about 2 s) has finished. Nothing to start or stop: a build cut short
 -- can't leave it "loading". Counted in checks, not clock time.
+-- MapScout's own long builds at login (its creatures, the check of a long
+-- list of entries) say they are MapScout (ns.LOADING_SELF, #628).
 ns.LOADING_CHECK, ns.LOADING_CHECKS = 0.5, 4
+ns.LOADING_SELF = "MapScout"
 local working, loadingListeners, loadingTicker = {}, {}, nil -- name -> checks since its last step
 
 function ns.Loading()

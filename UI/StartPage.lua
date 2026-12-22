@@ -1,5 +1,8 @@
 -- MapScout: the side panel's start page (#443). With the windowed map and an
 -- empty box, the panel's body shows, instead of a short note:
+--   * While MapScout or a connector is still loading its data (#628), a
+--     light blue box at the top saying so, always the same words (who is
+--     loading changes as they go: not shown); it goes when all are done.
 --   * While contributing with something not sent yet (#470), a box at the
 --     top, in the gold of the options' one: how many are waiting and a button
 --     that opens the window to send them. It follows what is kept and sent.
@@ -26,16 +29,22 @@ StartPage.INSET = 8
 StartPage.GAP = 8 -- between the place and what was typed
 StartPage.SHARE_HEIGHT = 40 -- the box to share what was saved (#470): one line
 StartPage.SHARE_PADDING = 10
+StartPage.SHARE_COLOR = { 1, 0.82, 0 } -- the game's gold
+StartPage.LOADING_COLOR = { 0.35, 0.65, 1 } -- light blue, as the results' notice
 
--- The page's lines: { share, label, button } | { header } | { choice, label,
--- name } | { clear, label } | { word, label, name }. favorites:
--- Favorites.List(); history: Waypoint.History(); words: Suggest.For("") (the
--- providers turned on); unsent: how many contributed entries are waiting to
--- be sent (0 or nil while not contributing)
-function StartPage.Lines(favorites, history, words, unsent)
+-- The page's lines: { loading, label } | { share, label, button } | { header }
+-- | { choice, label, name } | { clear, label } | { word, label, name }.
+-- favorites: Favorites.List(); history: Waypoint.History(); words:
+-- Suggest.For("") (the providers turned on); unsent: how many contributed
+-- entries are waiting to be sent (0 or nil while not contributing); loading:
+-- true while MapScout or a connector is still loading
+function StartPage.Lines(favorites, history, words, unsent, loading)
 	local lines, favorite = {}, {}
+	if loading then
+		lines[1] = { loading = true, label = L.START_LOADING }
+	end
 	if (unsent or 0) > 0 then
-		lines[1] = { share = unsent, label = unsent == 1 and L.START_SHARE_ONE or L.START_SHARE:format(unsent),
+		lines[#lines + 1] = { share = unsent, label = unsent == 1 and L.START_SHARE_ONE or L.START_SHARE:format(unsent),
 			button = L.CARD_SHARE }
 	end
 	if #favorites > 0 then
@@ -82,16 +91,22 @@ end
 local frame, scroll, child
 local rows = {}
 local shown = false -- the page is up (built when it comes up)
+local loadingNow = false -- someone is loading (the box is up)
+
+local function isLoading()
+	return ns.Loading ~= nil and #ns.Loading() > 0
+end
 
 local function heightOf(line)
-	if line.share then
+	if line.share or line.loading then
 		return StartPage.SHARE_HEIGHT
 	end
 	return line.header and StartPage.HEADER_HEIGHT or StartPage.ROW_HEIGHT
 end
 
--- The share box of a row, made once: faint gold with a gold edge on the left,
--- as the options' box, its text and, on the same line at the right, a button
+-- The box of a row, made once: a faint colour with an edge of it on the
+-- left, as the options' box, its text and, on the same line at the right, a
+-- button (the share box's: gold; the loading one has no button, in blue)
 local function shareBox(row)
 	if row.Share then
 		return row.Share
@@ -99,20 +114,17 @@ local function shareBox(row)
 	local box = CreateFrame("Frame", nil, row)
 	box:SetPoint("TOPLEFT", 0, -2)
 	box:SetPoint("BOTTOMRIGHT", 0, 6)
-	local background = box:CreateTexture(nil, "BACKGROUND")
-	background:SetAllPoints()
-	background:SetColorTexture(1, 0.82, 0, 0.16)
-	local edge = box:CreateTexture(nil, "BORDER")
-	edge:SetPoint("TOPLEFT")
-	edge:SetPoint("BOTTOMLEFT")
-	edge:SetWidth(3)
-	edge:SetColorTexture(1, 0.82, 0, 0.8)
+	box.Background = box:CreateTexture(nil, "BACKGROUND")
+	box.Background:SetAllPoints()
+	box.Edge = box:CreateTexture(nil, "BORDER")
+	box.Edge:SetPoint("TOPLEFT")
+	box.Edge:SetPoint("BOTTOMLEFT")
+	box.Edge:SetWidth(3)
 	box.Button = CreateFrame("Button", nil, box, "UIPanelButtonTemplate")
 	box.Button:SetHeight(20)
 	box.Button:SetPoint("RIGHT", -StartPage.SHARE_PADDING + 4, 0)
 	box.Text = box:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
 	box.Text:SetPoint("LEFT", StartPage.SHARE_PADDING + 2, 0)
-	box.Text:SetPoint("RIGHT", box.Button, "LEFT", -8, 0)
 	box.Text:SetJustifyH("LEFT")
 	box.Text:SetWordWrap(false)
 	box.Button:SetScript("OnClick", function()
@@ -166,14 +178,25 @@ local function fill(row, line, width)
 	row:SetHeight(heightOf(line))
 	row:SetWidth(width)
 	if row.Share then
-		row.Share:SetShown(line.share ~= nil)
+		row.Share:SetShown(line.share ~= nil or line.loading == true)
 	end
-	if line.share then
+	if line.share or line.loading then
 		local box = shareBox(row)
 		box:Show()
+		local color = line.share and StartPage.SHARE_COLOR or StartPage.LOADING_COLOR
+		box.Background:SetColorTexture(color[1], color[2], color[3], 0.16)
+		box.Edge:SetColorTexture(color[1], color[2], color[3], 0.8)
 		box.Text:SetText(line.label)
-		box.Button:SetText(line.button)
-		box.Button:SetWidth((box.Button:GetTextWidth() or 0) + 28)
+		box.Text:ClearAllPoints()
+		box.Text:SetPoint("LEFT", StartPage.SHARE_PADDING + 2, 0)
+		box.Button:SetShown(line.share ~= nil)
+		if line.share then
+			box.Button:SetText(line.button)
+			box.Button:SetWidth((box.Button:GetTextWidth() or 0) + 28)
+			box.Text:SetPoint("RIGHT", box.Button, "LEFT", -8, 0)
+		else
+			box.Text:SetPoint("RIGHT", -StartPage.SHARE_PADDING, 0)
+		end
 		row.Word:SetText("")
 		row.Name:SetText("")
 		row.Highlight:Hide()
@@ -213,7 +236,7 @@ function StartPage.Build()
 	local contribute = ns.Contribute
 	local unsent = contribute and contribute.IsOn() and contribute.CountNew() or 0
 	local lines = StartPage.Lines(ns.Favorites and ns.Favorites.List() or {},
-		ns.Waypoint and ns.Waypoint.History() or {}, ns.Suggest.For(""), unsent)
+		ns.Waypoint and ns.Waypoint.History() or {}, ns.Suggest.For(""), unsent, isLoading())
 	local width = (frame:GetWidth() or 0) - 2 * StartPage.INSET
 	local top = 0
 	for i, line in ipairs(lines) do
@@ -295,4 +318,18 @@ end
 if ns.Contribute then
 	ns.Contribute.OnChange(contributionChanged)
 	ns.Contribute.Listen(contributionChanged)
+end
+
+-- MapScout or a connector started or finished loading (#628): the box comes
+-- when the first starts and goes when the last ends (nothing in between)
+if ns.ListenLoading then
+	ns.ListenLoading(function()
+		local now = isLoading()
+		if now ~= loadingNow then
+			loadingNow = now
+			if shown then
+				StartPage.Build()
+			end
+		end
+	end)
 end
