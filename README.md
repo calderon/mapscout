@@ -22,8 +22,8 @@ It is **light and fast**: it looks like part of the game, and anything you turn 
 * **Things that move**: an NPC who walks a route shows that route; a vein or an herb that can appear in several spots shows all of them; a creature shows the areas where it is found.
 * **Creatures**: where they are found, as see-through areas in the colour of their level for you (grey, green, yellow, orange, red, as the quest log); their tooltip says whether they attack on sight. Rares and world bosses players have seen have their own words, `@rare` and `@boss`.
 * **Your kills**: a creature's tooltip and card say how many of it you have killed (for a rare one, when you last did) and how many times it has killed you. Counted per character from the day you install MapScout; it stays on your computer.
-* **Items**: where an item drops and what drops it, which vendors sell it and for how much, and the herbs and veins it is gathered from, the nearest source first.
-* **A card for each result**: right-click › *See details*. A creature shows its 3D model, level, where it is found and how many you have killed; an item, its sources; a quest, who gives it and who takes it, its objectives and rewards. Buttons on the card do what the right-click menu does.
+* **Items**: where an item drops, what drops it and how often each creature drops it, which vendors sell it and for how much, and the herbs and veins it is gathered from, the nearest source first.
+* **A card for each result**: right-click › *See details*. A creature shows its 3D model, level, where it is found and how many you have killed; an item, its sources, those that drop it most first, with how often; a quest, who gives it and who takes it, its objectives and rewards, and the quests before and after it. Buttons on the card do what the right-click menu does.
 * **Favorites and sharing**: right-click a result to keep it as a favorite (always first) or to share it in the chat.
 * **Beside the map**: on the windowed map the search has its own panel next to it (with the quest log open, its own tab, the first one). With the box empty it shows your favorites, recent searches and suggestions, and, if you help improve its data, what is waiting to be sent.
 * **Light**: untick a whole group in the options and MapScout stops loading it. Since 2.0 it uses about a third less memory, never stalls the game while you log in, and searches stay quick as you type, from two letters on, with typos or several words.
@@ -151,17 +151,17 @@ MapScout can help improve its own data while you play. It is **off** until you t
 * the places city guards mark on the map when you ask them for directions;
 * mailboxes, meeting stones (with the dungeons they serve), dungeon and raid entrances, and graveyards;
 * the quests you take and hand in: their texts, objectives and rewards, who gives them and who takes them;
-* the items you loot (not money nor poor-quality items), what they came from and where (inside a dungeon or raid, which one), and where you and your group defeat enemies (which one, its level, whether it attacks on sight, and the quest that asks for it);
+* the items you loot (not money nor poor-quality items), what they came from and where (inside a dungeon or raid, which one), and, for each creature you loot, what its corpse gave, to know how often items drop; and where you and your group defeat enemies (which one, its level, whether it attacks on sight, and the quest that asks for it);
 * the rare creatures and world bosses you see, and any creature you mark: set it as your focus (better with the focus key binding, in *Key Bindings*, than with `/focus`, which some chat addons block) and walk up to it;
 * the chests, books and other objects you open, with their names, and the fishing pools you fish in (by the name the pool shows, where you stood: within casting range of it);
-* what vendors sell and for how much;
+* what vendors sell and trainers teach, and for how much;
 * your game client's language and a random ID, so the same contribution is not counted twice.
 
 **What it never saves**: your character's, account's, realm's or guild's name, your chat, nor when you played. Inside dungeons, raids and battlegrounds it saves only where you entered and the items you loot, with the creature they came from (which dungeon, never where inside). It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
 
 **See what was saved**, exactly as it will be sent: the *See data* button in the options, or the link in `/ms contribute status`.
 
-**Send it**: `/ms contribute`, the *Send data* button in the options, or the link in the chat when you log in. A window shows a text: copy it and paste it in [MapScout's contribution page](https://calderon.github.io/mapscout/contribute/), in your browser. It shows you what the text holds before you press *Send*. Then press *I sent it* in the game, so the same data is not sent again. If there is a lot, it goes in parts: the next part appears when you send one.
+**Send it**: `/ms contribute`, the *Send data* button in the options, or the link in the chat when you log in. A window shows what is new, by group (click one to see what it holds), and a text: copy it and paste it in [MapScout's contribution page](https://calderon.github.io/mapscout/contribute/), in your browser. It shows you what the text holds before you press *Send*. Then press *I sent it* in the game, so the same data is not sent again. If there is a lot, it goes in parts: the next part appears when you send one.
 
 * You don't need an account or to sign in, and the page asks only for that text. It sets no cookies of its own and keeps no record of who sends.
 * What you send is kept in MapScout's repository, without your IP address or any name. Nothing reaches MapScout's data until several players agree on it and it has been reviewed.
@@ -233,8 +233,8 @@ Es **ligero y rápido**: parece parte del juego, y lo que apagas en sus opciones
 * **Lo que se mueve**: un PNJ que recorre un camino enseña ese camino; una mena o una hierba que puede salir en varios sitios los enseña todos; una criatura enseña las zonas donde se encuentra.
 * **Criaturas**: dónde se encuentran, como áreas translúcidas del color de su nivel para ti (gris, verde, amarillo, naranja, rojo, como en el registro de misiones); su descripción dice si te atacan nada más verte. Los raros y jefes del mundo que han visto los jugadores tienen sus propias palabras, `@raro` y `@jefe`.
 * **Lo que has matado**: el tooltip y la ficha de una criatura dicen cuántas has matado (si es rara, cuándo fue la última) y cuántas veces te ha matado. Se cuenta por personaje desde el día en que instalas MapScout y no sale de tu ordenador.
-* **Objetos**: dónde cae un objeto y qué lo suelta, qué vendedores lo venden y a qué precio, y de qué hierbas y vetas se recoge, lo más cercano primero.
-* **Una ficha para cada resultado**: clic derecho › *Ver detalles*. Una criatura enseña su modelo 3D, su nivel, dónde se encuentra y cuántas has matado; un objeto, sus fuentes; una misión, quién la da y quién la recoge, sus objetivos y recompensas. Los botones de la ficha hacen lo mismo que el menú del clic derecho.
+* **Objetos**: dónde cae un objeto, qué lo suelta y cada cuánto lo suelta cada criatura, qué vendedores lo venden y a qué precio, y de qué hierbas y vetas se recoge, lo más cercano primero.
+* **Una ficha para cada resultado**: clic derecho › *Ver detalles*. Una criatura enseña su modelo 3D, su nivel, dónde se encuentra y cuántas has matado; un objeto, sus fuentes, primero las que más lo sueltan, con cada cuánto; una misión, quién la da y quién la recoge, sus objetivos y recompensas, y las misiones de antes y de después. Los botones de la ficha hacen lo mismo que el menú del clic derecho.
 * **Favoritos y compartir**: con el clic derecho guardas un resultado en favoritos (siempre arriba) o lo compartes en el chat.
 * **Junto al mapa**: con el mapa en ventana, la búsqueda tiene su propio panel al lado (con el registro de misiones abierto, su propia pestaña, la primera). Con la caja vacía enseña tus favoritos, tus búsquedas recientes y sugerencias, y, si ayudas a mejorar sus datos, lo que tienes sin enviar.
 * **Ligero**: desmarca un grupo entero en las opciones y MapScout deja de cargarlo. Desde la 2.0 usa un tercio menos de memoria, no da ningún tirón al entrar al juego y las búsquedas van rápidas mientras escribes, a partir de dos letras, con erratas o con varias palabras.
@@ -362,17 +362,17 @@ MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apaga
 * los sitios que marcan en el mapa los guardias de las ciudades cuando les preguntas por algo;
 * buzones, rocas de encuentro (con las mazmorras a las que llevan), entradas de mazmorras y bandas, y cementerios;
 * las misiones que aceptas y entregas: sus textos, objetivos y recompensas, quién las da y a quién se entregan;
-* los objetos que consigues (no el dinero ni los objetos de calidad pobre), de dónde salen y dónde (dentro de una mazmorra o banda, cuál), y dónde derrotáis a los enemigos tú y tu grupo (cuál, su nivel, si ataca al verte y la misión que lo pide);
+* los objetos que consigues (no el dinero ni los objetos de calidad pobre), de dónde salen y dónde (dentro de una mazmorra o banda, cuál), y, de cada criatura que despojas, lo que dio su cuerpo, para saber cada cuánto cae cada objeto; y dónde derrotáis a los enemigos tú y tu grupo (cuál, su nivel, si ataca al verte y la misión que lo pide);
 * las criaturas raras y los jefes del mundo que ves, y cualquier criatura que marques: ponla de foco (mejor con el atajo de teclado del foco, en *Atajos de teclado*, que con `/focus`, que algunos addons de chat bloquean) y acércate a ella;
 * los cofres, libros y otros objetos que abres, con su nombre, y los bancos de peces donde pescas (por el nombre que enseña el banco y dónde estabas: a tiro de caña de él);
-* lo que venden los vendedores y a qué precio;
+* lo que venden los vendedores y enseñan los instructores, y a qué precio;
 * el idioma de tu juego y un identificador al azar, para no contar dos veces la misma contribución.
 
 **Qué no guarda nunca**: el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. Dentro de mazmorras, bandas y campos de batalla solo guarda por dónde entraste y los objetos que consigues, con la criatura que los soltó (en qué mazmorra, nunca en qué sitio de dentro). No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
 
 **Ver lo guardado**, tal y como se enviará: el botón *Ver datos* de las opciones o el enlace de `/ms contribute status`.
 
-**Enviarlo**: `/ms contribute`, el botón *Enviar datos* de las opciones o el enlace del chat al entrar en el juego. Una ventana te enseña un texto: cópialo y pégalo en [la página de contribuciones de MapScout](https://calderon.github.io/mapscout/contribute/), en tu navegador. Te enseña lo que contiene el texto antes de pulsar *Enviar*. Después pulsa *Ya lo he enviado* en el juego, para no enviar dos veces lo mismo. Si hay mucho, va por partes: al enviar una aparece la siguiente.
+**Enviarlo**: `/ms contribute`, el botón *Enviar datos* de las opciones o el enlace del chat al entrar en el juego. Una ventana te enseña lo nuevo, por grupos (pulsa uno para ver lo que contiene), y un texto: cópialo y pégalo en [la página de contribuciones de MapScout](https://calderon.github.io/mapscout/contribute/), en tu navegador. Te enseña lo que contiene el texto antes de pulsar *Enviar*. Después pulsa *Ya lo he enviado* en el juego, para no enviar dos veces lo mismo. Si hay mucho, va por partes: al enviar una aparece la siguiente.
 
 * No necesitas cuenta ni iniciar sesión, y la página solo te pide ese texto. No pone cookies propias ni guarda quién envía.
 * Lo que envías se guarda en el repositorio de MapScout, sin tu IP ni ningún nombre. Nada llega a los datos de MapScout hasta que varios jugadores coinciden y se ha revisado.
