@@ -1,0 +1,151 @@
+key,npc,locale,name,level,quests,uiMap,x,y,reaction
+contrib:4c59fc9953b1e7b6:10,3238,esES,Tormentero,22,98093:2,1413,0.4754,0.7981,hostile
+contrib:4c59fc9953b1e7b6:11,3238,esES,Tormentero,23,,1413,0.4799,0.7745,hostile
+contrib:4c59fc9953b1e7b6:12,3238,esES,Tormentero,23,98093:2,1413,0.4786,0.8033,hostile
+contrib:4c59fc9953b1e7b6:13,3238,esES,Tormentero,23,98093:2,1413,0.4889,0.7875,hostile
+contrib:4c59fc9953b1e7b6:9,3238,esES,Tormentero,22,98093:2,1413,0.4721,0.7747,hostile
+contrib:4c59fc9953b1e7b6:14,3239,esES,Truenabeza,20,,1413,0.4868,0.5801,hostile
+contrib:4c59fc9953b1e7b6:15,3239,esES,Truenabeza,21,,1413,0.4791,0.5739,hostile
+contrib:4c59fc9953b1e7b6:16,3239,esES,Truenabeza,21,,1413,0.4833,0.576,hostile
+contrib:4c59fc9953b1e7b6:17,3239,esES,Truenabeza,21,,1413,0.4843,0.585,hostile
+contrib:4c59fc9953b1e7b6:18,3239,esES,Truenabeza,21,,1413,0.4866,0.5929,hostile
+contrib:4c59fc9953b1e7b6:19,3240,esES,Morrotormenta,18,,1413,0.4653,0.5625,hostile
+contrib:4c59fc9953b1e7b6:20,3240,esES,Morrotormenta,19,,1413,0.4637,0.5549,hostile
+contrib:4c59fc9953b1e7b6:21,3240,esES,Morrotormenta,19,,1413,0.482,0.5732,hostile
+contrib:4c59fc9953b1e7b6:22,3251,esES,Larva silítida,20,,1413,0.4338,0.7021,hostile
+contrib:4c59fc9953b1e7b6:23,3251,esES,Larva silítida,20,,1413,0.4338,0.7139,hostile
+contrib:4c59fc9953b1e7b6:24,3251,esES,Larva silítida,20,,1413,0.4443,0.7258,hostile
+contrib:4c59fc9953b1e7b6:25,3257,esES,Ishamuhale,19,,1413,0.5976,0.3033,hostile
+contrib:4c59fc9953b1e7b6:26,3258,esES,Cazador Lomopelo,17,,1413,0.4477,0.5499,hostile
+contrib:4c59fc9953b1e7b6:27,3260,esES,Buscaqua Lomopelo,16,,1413,0.5286,0.5202,hostile
+contrib:4c59fc9953b1e7b6:28,3261,esES,Tejespina Lomopelo,18,,1413,0.5312,0.5238,hostile
+contrib:4c59fc9953b1e7b6:29,3261,esES,Tejespina Lomopelo,19,,1413,0.5309,0.5142,hostile
+contrib:4c59fc9953b1e7b6:30,3263,esES,Geomántico Lomopelo,20,,1413,0.5301,0.5226,hostile
+contrib:4c59fc9953b1e7b6:31,3263,esES,Geomántico Lomopelo,20,,1413,0.5307,0.5179,hostile
+contrib:4c59fc9953b1e7b6:32,3374,esES,Excavador Bael'dun,21,843:1,1413,0.4694,0.8477,hostile
+contrib:4c59fc9953b1e7b6:33,3374,esES,Excavador Bael'dun,21,843:1,1413,0.4755,0.8519,hostile
+contrib:4c59fc9953b1e7b6:34,3374,esES,Excavador Bael'dun,22,843:1,1413,0.4696,0.8495,hostile
+contrib:4c59fc9953b1e7b6:35,3374,esES,Excavador Bael'dun,22,843:1,1413,0.4728,0.8436,hostile
+contrib:4c59fc9953b1e7b6:36,3374,esES,Excavador Bael'dun,22,843:1,1413,0.4728,0.8499,hostile
+contrib:4c59fc9953b1e7b6:37,3374,esES,Excavador Bael'dun,22,843:1,1413,0.4744,0.8537,hostile
+contrib:4c59fc9953b1e7b6:38,3374,esES,Excavador Bael'dun,22,843:1,1413,0.4765,0.8575,hostile
+contrib:4c59fc9953b1e7b6:39,3374,esES,Excavadora Bael'dun,21,,1413,0.4774,0.8551,hostile
+contrib:4c59fc9953b1e7b6:40,3374,esES,Excavadora Bael'dun,21,,1413,0.4806,0.8577,hostile
+contrib:4c59fc9953b1e7b6:41,3374,esES,Excavadora Bael'dun,21,,1413,0.4834,0.8608,hostile
+contrib:4c59fc9953b1e7b6:42,3374,esES,Excavadora Bael'dun,21,843:1,1413,0.4716,0.8436,hostile
+contrib:4c59fc9953b1e7b6:43,3374,esES,Excavadora Bael'dun,22,,1413,0.4739,0.8506,hostile
+contrib:4c59fc9953b1e7b6:44,3374,esES,Excavadora Bael'dun,22,,1413,0.4766,0.8523,hostile
+contrib:4c59fc9953b1e7b6:45,3374,esES,Excavadora Bael'dun,22,,1413,0.4785,0.856,hostile
+contrib:4c59fc9953b1e7b6:46,3374,esES,Excavadora Bael'dun,22,,1413,0.4819,0.858,hostile
+contrib:4c59fc9953b1e7b6:47,3375,esES,Supervisor de Bael'Dun,22,843:2,1413,0.4738,0.8478,hostile
+contrib:4c59fc9953b1e7b6:48,3375,esES,Supervisor de Bael'Dun,22,843:2,1413,0.4769,0.8548,hostile
+contrib:4c59fc9953b1e7b6:49,3375,esES,Supervisor de Bael'Dun,23,843:2,1413,0.474,0.851,hostile
+contrib:4c59fc9953b1e7b6:50,3375,esES,Supervisor de Bael'Dun,23,843:2,1413,0.4785,0.856,hostile
+contrib:4c59fc9953b1e7b6:51,3376,esES,Soldado Bael'dun,24,,1413,0.4823,0.8389,hostile
+contrib:4c59fc9953b1e7b6:52,3376,esES,Soldado Bael'dun,24,,1413,0.4854,0.8456,hostile
+contrib:4c59fc9953b1e7b6:53,3377,esES,Fusilera Bael'dun,25,,1413,0.4841,0.8436,hostile
+contrib:4c59fc9953b1e7b6:54,3392,esES,Prospector Khazgorm,24,,1413,0.4819,0.858,hostile
+contrib:4c59fc9953b1e7b6:55,3424,esES,Desechanube Truenalcón,22,,1413,0.4555,0.674,hostile
+contrib:4c59fc9953b1e7b6:56,3426,esES,Cargador astacebra,18,,1413,0.4823,0.5016,neutral
+contrib:4c59fc9953b1e7b6:57,3426,esES,Cargador astacebra,18,,1413,0.6003,0.316,neutral
+contrib:4c59fc9953b1e7b6:58,3434,esES,Nak,23,,1413,0.4384,0.8309,hostile
+contrib:4c59fc9953b1e7b6:59,3435,esES,Lok Aterraorcos,25,,1413,0.4044,0.8082,hostile
+contrib:4c59fc9953b1e7b6:60,3436,esES,Kuz,21,,1413,0.448,0.7971,hostile
+contrib:4c59fc9953b1e7b6:61,3457,esES,Acechador Crines de Acero,23,,1413,0.4205,0.7916,hostile
+contrib:4c59fc9953b1e7b6:62,3458,esES,Profeta Crines de Acero,24,,1413,0.4179,0.8123,hostile
+contrib:4c59fc9953b1e7b6:63,3458,esES,Profeta Crines de Acero,24,,1413,0.4381,0.8233,hostile
+contrib:4c59fc9953b1e7b6:64,3459,esES,Demente bélico Crines de Acero,24,,1413,0.4123,0.8073,hostile
+contrib:4c59fc9953b1e7b6:65,3459,esES,Demente bélico Crines de Acero,24,,1413,0.4155,0.797,hostile
+contrib:4c59fc9953b1e7b6:66,3459,esES,Demente bélico Crines de Acero,24,,1413,0.4213,0.7995,hostile
+contrib:4c59fc9953b1e7b6:67,3459,esES,Demente bélico Crines de Acero,25,,1413,0.4179,0.8123,hostile
+contrib:4c59fc9953b1e7b6:68,3459,esES,Demente bélico Crines de Acero,25,,1413,0.4206,0.7915,hostile
+contrib:4c59fc9953b1e7b6:69,3459,esES,Demente bélico Crines de Acero,25,,1413,0.4217,0.7904,hostile
+contrib:4c59fc9953b1e7b6:70,3630,esES,Volutador descarriado,15,,1414,0.5195,0.5513,hostile
+contrib:4c59fc9953b1e7b6:71,3630,esES,Volutador descarriado,15,,1414,0.52,0.5529,hostile
+contrib:4c59fc9953b1e7b6:72,3630,esES,Volutador descarriado,16,,1414,0.5198,0.5456,hostile
+contrib:4c59fc9953b1e7b6:73,3631,esES,Aguijolatigador descarriado,16,,1414,0.5223,0.5465,hostile
+contrib:4c59fc9953b1e7b6:74,3631,esES,Aguijolatigador descarriado,16,,1414,0.5241,0.5517,hostile
+contrib:4c59fc9953b1e7b6:75,3631,esES,Aguijolatigador descarriado,16,,1414,0.5257,0.5519,hostile
+contrib:4c59fc9953b1e7b6:76,3631,esES,Aguijolatigador descarriado,16,,1414,0.527,0.5505,hostile
+contrib:4c59fc9953b1e7b6:77,3631,esES,Aguijolatigador descarriado,16,,1414,0.5289,0.5479,hostile
+contrib:4c59fc9953b1e7b6:78,3631,esES,Aguijolatigador descarriado,17,,1414,0.5233,0.547,hostile
+contrib:4c59fc9953b1e7b6:79,3631,esES,Aguijolatigador descarriado,17,,1414,0.5234,0.5502,hostile
+contrib:4c59fc9953b1e7b6:80,3631,esES,Aguijolatigador descarriado,17,,1414,0.5238,0.5463,hostile
+contrib:4c59fc9953b1e7b6:81,3631,esES,Aguijolatigador descarriado,17,,1414,0.5243,0.5462,hostile
+contrib:4c59fc9953b1e7b6:82,3631,esES,Aguijolatigador descarriado,17,,1414,0.5264,0.5493,hostile
+contrib:4c59fc9953b1e7b6:83,3631,esES,Aguijolatigador descarriado,17,,1414,0.5267,0.5444,hostile
+contrib:4c59fc9953b1e7b6:84,3631,esES,Aguijolatigador descarriado,17,,1414,0.5273,0.5498,hostile
+contrib:4c59fc9953b1e7b6:85,3632,esES,Trepador descarriado,15,,1414,0.5187,0.55,hostile
+contrib:4c59fc9953b1e7b6:86,3632,esES,Trepador descarriado,15,,1414,0.5191,0.5489,hostile
+contrib:4c59fc9953b1e7b6:87,3632,esES,Trepador descarriado,15,,1414,0.52,0.5502,hostile
+contrib:4c59fc9953b1e7b6:88,3632,esES,Trepador descarriado,16,,1414,0.5189,0.5464,hostile
+contrib:4c59fc9953b1e7b6:89,3632,esES,Trepador descarriado,16,,1414,0.5189,0.555,hostile
+contrib:4c59fc9953b1e7b6:90,3632,esES,Trepador descarriado,16,,1414,0.5191,0.5458,hostile
+contrib:4c59fc9953b1e7b6:91,3632,esES,Trepador descarriado,16,,1414,0.5195,0.551,hostile
+contrib:4c59fc9953b1e7b6:92,3632,esES,Trepador descarriado,16,,1414,0.5206,0.552,hostile
+contrib:4c59fc9953b1e7b6:100,3633,esES,Destripador descarriado,16,,1414,0.5248,0.5499,hostile
+contrib:4c59fc9953b1e7b6:101,3633,esES,Destripador descarriado,16,,1414,0.5248,0.552,hostile
+contrib:4c59fc9953b1e7b6:102,3633,esES,Destripador descarriado,16,,1414,0.527,0.5453,hostile
+contrib:4c59fc9953b1e7b6:103,3633,esES,Destripador descarriado,16,,1414,0.5272,0.5492,hostile
+contrib:4c59fc9953b1e7b6:104,3633,esES,Destripador descarriado,16,,1414,0.5282,0.5464,hostile
+contrib:4c59fc9953b1e7b6:105,3633,esES,Destripador descarriado,17,,1414,0.5232,0.5448,hostile
+contrib:4c59fc9953b1e7b6:106,3633,esES,Destripador descarriado,17,,1414,0.5238,0.5473,hostile
+contrib:4c59fc9953b1e7b6:107,3633,esES,Destripador descarriado,17,,1414,0.5246,0.5443,hostile
+contrib:4c59fc9953b1e7b6:108,3633,esES,Destripador descarriado,17,,1414,0.5254,0.545,hostile
+contrib:4c59fc9953b1e7b6:109,3633,esES,Destripador descarriado,17,,1414,0.526,0.5498,hostile
+contrib:4c59fc9953b1e7b6:110,3633,esES,Destripador descarriado,17,,1414,0.5266,0.5446,hostile
+contrib:4c59fc9953b1e7b6:111,3633,esES,Destripador descarriado,17,,1414,0.5266,0.5505,hostile
+contrib:4c59fc9953b1e7b6:112,3633,esES,Destripador descarriado,17,,1414,0.5271,0.5485,hostile
+contrib:4c59fc9953b1e7b6:113,3633,esES,Destripador descarriado,17,,1414,0.5273,0.544,hostile
+contrib:4c59fc9953b1e7b6:114,3633,esES,Destripador descarriado,17,,1414,0.5289,0.5475,hostile
+contrib:4c59fc9953b1e7b6:93,3633,esES,Destripador descarriado,16,,1414,0.5224,0.5464,hostile
+contrib:4c59fc9953b1e7b6:94,3633,esES,Destripador descarriado,16,,1414,0.523,0.5466,hostile
+contrib:4c59fc9953b1e7b6:95,3633,esES,Destripador descarriado,16,,1414,0.5231,0.5486,hostile
+contrib:4c59fc9953b1e7b6:96,3633,esES,Destripador descarriado,16,,1414,0.5236,0.5508,hostile
+contrib:4c59fc9953b1e7b6:97,3633,esES,Destripador descarriado,16,,1414,0.5237,0.5498,hostile
+contrib:4c59fc9953b1e7b6:98,3633,esES,Destripador descarriado,16,,1414,0.524,0.5518,hostile
+contrib:4c59fc9953b1e7b6:99,3633,esES,Destripador descarriado,16,,1414,0.5243,0.5461,hostile
+contrib:4c59fc9953b1e7b6:115,3634,esES,Acechador descarriado,15,,1414,0.5182,0.5495,hostile
+contrib:4c59fc9953b1e7b6:116,3634,esES,Acechador descarriado,16,,1414,0.5231,0.5448,hostile
+contrib:4c59fc9953b1e7b6:117,3634,esES,Acechador descarriado,16,,1414,0.5232,0.5455,hostile
+contrib:4c59fc9953b1e7b6:118,3638,esES,Ectolasma devorador,16,,1414,0.522,0.5463,hostile
+contrib:4c59fc9953b1e7b6:119,3638,esES,Ectolasma devorador,16,,1414,0.5233,0.547,hostile
+contrib:4c59fc9953b1e7b6:120,3638,esES,Ectolasma devorador,16,,1414,0.5277,0.5472,hostile
+contrib:4c59fc9953b1e7b6:121,3638,esES,Ectolasma devorador,16,,1414,0.528,0.548,hostile
+contrib:4c59fc9953b1e7b6:122,3638,esES,Ectolasma devorador,17,,1414,0.5226,0.5458,hostile
+contrib:4c59fc9953b1e7b6:123,3638,esES,Ectolasma devorador,17,,1414,0.5232,0.5455,hostile
+contrib:4c59fc9953b1e7b6:124,3638,esES,Ectolasma devorador,17,,1414,0.524,0.5519,hostile
+contrib:4c59fc9953b1e7b6:125,3638,esES,Ectolasma devorador,17,,1414,0.5266,0.5506,hostile
+contrib:4c59fc9953b1e7b6:126,3638,esES,Ectolasma devorador,17,,1414,0.5273,0.5455,hostile
+contrib:4c59fc9953b1e7b6:127,3638,esES,Ectolasma devorador,17,,1414,0.5273,0.5483,hostile
+contrib:4c59fc9953b1e7b6:128,3641,esES,Rondador descarriado,17,,1414,0.5245,0.5491,hostile
+contrib:4c59fc9953b1e7b6:129,3641,esES,Rondador descarriado,17,,1414,0.5258,0.5493,hostile
+contrib:4c59fc9953b1e7b6:130,3655,esES,Magglish el Loco,18,,1414,0.5216,0.5517,hostile
+contrib:4c59fc9953b1e7b6:131,3844,esES,Tutor sanador IV,24,,1413,0.4126,0.8068,hostile
+contrib:4c59fc9953b1e7b6:132,4128,esES,Acechador Dentecenado,22,98093:1,1413,0.4746,0.7787,hostile
+contrib:4c59fc9953b1e7b6:133,4128,esES,Acechador Dentecenado,22,98093:1,1413,0.4791,0.794,hostile
+contrib:4c59fc9953b1e7b6:134,4128,esES,Acechador Dentecenado,22,98093:1,1413,0.4794,0.772,hostile
+contrib:4c59fc9953b1e7b6:135,4128,esES,Acechador Dentecenado,22,98093:1,1413,0.4794,0.7991,hostile
+contrib:4c59fc9953b1e7b6:136,4128,esES,Acechador Dentecenado,22,98093:1,1413,0.4798,0.7698,hostile
+contrib:4c59fc9953b1e7b6:137,4128,esES,Acechador Dentecenado,22,98093:1,1413,0.4928,0.7921,hostile
+contrib:4c59fc9953b1e7b6:138,4128,esES,Acechador Dentecenado,23,,1413,0.4667,0.7414,hostile
+contrib:4c59fc9953b1e7b6:139,4128,esES,Acechador Dentecenado,23,98093:1,1413,0.4788,0.7925,hostile
+contrib:4c59fc9953b1e7b6:140,4196,esES,Enjambre silítido,21,,1413,0.4336,0.7108,hostile
+contrib:4c59fc9953b1e7b6:141,5780,esES,Ectoplasma clonado,16,,1414,0.5233,0.547,hostile
+contrib:4c59fc9953b1e7b6:142,5780,esES,Ectoplasma clonado,16,,1414,0.5265,0.5507,hostile
+contrib:4c59fc9953b1e7b6:143,5780,esES,Ectoplasma clonado,16,,1414,0.5277,0.5471,hostile
+contrib:4c59fc9953b1e7b6:144,5780,esES,Ectoplasma clonado,16,,1414,0.5281,0.548,hostile
+contrib:4c59fc9953b1e7b6:145,5780,esES,Ectoplasma clonado,17,,1414,0.5226,0.5458,hostile
+contrib:4c59fc9953b1e7b6:146,5780,esES,Ectoplasma clonado,17,,1414,0.5232,0.5483,hostile
+contrib:4c59fc9953b1e7b6:147,5780,esES,Ectoplasma clonado,17,,1414,0.5248,0.5512,hostile
+contrib:4c59fc9953b1e7b6:148,5780,esES,Ectoplasma clonado,17,,1414,0.5267,0.5444,hostile
+contrib:4c59fc9953b1e7b6:149,5780,esES,Ectoplasma clonado,17,,1414,0.5273,0.5455,hostile
+contrib:4c59fc9953b1e7b6:0,268622,esES,Soldado invasor,22,97250:1,1413,0.4896,0.7733,hostile
+contrib:4c59fc9953b1e7b6:1,268624,esES,Asaltante Crines de Acero,16,,1413,0.4867,0.505,hostile
+contrib:4c59fc9953b1e7b6:2,268624,esES,Asaltante Crines de Acero,16,,1413,0.4978,0.509,hostile
+contrib:4c59fc9953b1e7b6:3,268624,esES,Asaltante Crines de Acero,17,,1413,0.4789,0.5177,hostile
+contrib:4c59fc9953b1e7b6:4,268624,esES,Asaltante Crines de Acero,18,,1413,0.4823,0.5204,hostile
+contrib:4c59fc9953b1e7b6:5,268624,esES,Asaltante Crines de Acero,18,,1413,0.5154,0.499,hostile
+contrib:4c59fc9953b1e7b6:6,268624,esES,Asaltante Crines de Acero,18,,1413,0.5262,0.5032,hostile
+contrib:4c59fc9953b1e7b6:7,268624,esES,Asaltante Crines de Acero,19,,1413,0.4975,0.4994,hostile
+contrib:4c59fc9953b1e7b6:8,268624,esES,Asaltante Crines de Acero,19,,1413,0.4986,0.5078,hostile
