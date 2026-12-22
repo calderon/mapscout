@@ -229,6 +229,21 @@ describe("Core/QuestInfo.lua", function()
 				assert.is_nil(step[1].state)
 			end)
 
+			it("leaves out the quests of the other faction or another class", function()
+				StubGlobals({ C_QuestLog = {
+					IsQuestFlaggedCompleted = function() return false end,
+					GetLogIndexForQuestID = function() return nil end,
+				} })
+				ns.Packs = { Get = function() return DATA end }
+				ns.Lookups = { Ask = function(name, questID)
+					if name == "questBlocked" and questID == 10 then return { reason = "race" } end
+					if name == "questBlocked" and questID == 1 then return { reason = "level", level = 9 } end
+				end }
+				local info = ns.QuestInfo.AddChain({ questID = 3, title = "Three" })
+				assert.are.same({ 1, 2, 3 }, { info.chain[1][1].id, info.chain[2][1].id, info.chain[3][1].id })
+				assert.are.equal(1, #info.chain[2])
+			end)
+
 			it("marks the earlier quests not done, never the later ones", function()
 				StubGlobals({ C_QuestLog = {
 					IsQuestFlaggedCompleted = function(id) return id == 10 end,
