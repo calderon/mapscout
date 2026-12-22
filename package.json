@@ -7,7 +7,8 @@
     "check:lua": "bash scripts/check-lua.sh",
     "test": "bash scripts/test-lua.sh",
     "test:data": "python3 -m unittest discover -s dev/tools/datagen && python3 -m unittest discover -s dev/tools/coverage",
-    "data": "python3 dev/tools/datagen/datagen.py"
+    "data": "python3 dev/tools/datagen/datagen.py",
+    "test:page": "node --test spec/page/"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
