@@ -19,6 +19,7 @@ spell names: the client gives them from the ID.
 import csv
 import os
 
+import harvest
 import lua
 from geo import to_int
 
@@ -46,6 +47,8 @@ def taught_by(item_effects, item_x_effects):
 
 
 def _read(folder, name):
+    if name in harvest.FILES:  # with what players agree on (#177)
+        return harvest.rows(folder, name)
     path = os.path.join(folder, name + ".csv")
     if not os.path.exists(path):
         return []

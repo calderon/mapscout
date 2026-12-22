@@ -34,6 +34,7 @@ import os
 import re
 import unicodedata
 
+import harvest
 import lua
 from geo import to_int
 
@@ -108,6 +109,8 @@ def battleground(asked):
 
 
 def _read(folder, name):
+    if name in harvest.FILES:  # with what players agree on (#177)
+        return harvest.rows(folder, name)
     path = os.path.join(folder, name + ".csv")
     if not os.path.exists(path):
         return []

@@ -128,12 +128,38 @@ def _npc_seen(old, row):
     return spots_text(found)
 
 
-def read(folder, name):
+# Folders read next to the harvest's own (contributions/agreed: what players
+# agree on, #177), set by the generator; ours win for the same key
+EXTRA = []
+
+
+def read(folder, name, extra=True):
+    """{key: row} of one of the harvest's files, and (extra) the rows of the
+    EXTRA folders' file of the same name that ours haven't"""
+    rows = {}
+    for each in [folder] + (EXTRA if extra else []):
+        path = os.path.join(each, name + ".csv")
+        if not os.path.exists(path):
+            continue
+        with open(path, newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                rows.setdefault(row.get(FILES[name][0]), row)
+    return rows
+
+
+def rows(folder, name):
+    """Every row of one of the harvest's files, as written, then the rows of
+    the EXTRA folders' file that ours haven't (by key)"""
+    out = []
     path = os.path.join(folder, name + ".csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {row[FILES[name][0]]: row for row in csv.DictReader(source)}
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as source:
+            out = list(csv.DictReader(source))
+    keys = {row.get(FILES[name][0]) for row in out}
+    for key, row in read(folder, name).items():
+        if key not in keys:
+            out.append(row)
+    return out
 
 
 def merge(folder, new):
@@ -141,7 +167,7 @@ def merge(folder, new):
     os.makedirs(folder, exist_ok=True)
     counts = {}
     for name, columns in FILES.items():
-        rows = read(folder, name)
+        rows = read(folder, name, extra=False)  # never written into ours
         added = updated = 0
         for key, row in new[name].items():
             old = rows.get(key)
@@ -177,6 +203,7 @@ def entrances(folder):
     groups = defaultdict(list)
     for row in read(folder, "entrances").values():
         groups[(int(row["instance"]), (row.get("wing") or "").strip())].append(row)
+    agreed = {key for key, rows in groups.items() if all(str(r["key"]).startswith("contrib:") for r in rows)}
     out = []
     for (instance, wing), rows in groups.items():
         latest = max(rows, key=lambda r: int(float(r.get("at") or 0)))
@@ -184,5 +211,7 @@ def entrances(folder):
         x = round(sum(float(r["x"]) for r in same) / len(same), 4)
         y = round(sum(float(r["y"]) for r in same) / len(same), 4)
         source = "harvest (in game)" if len(same) == 1 else "harvest (in game, average of %d entries)" % len(same)
+        if (instance, wing) in agreed:
+            source = "players' contributions (agreed)"
         out.append((instance, int(latest["uiMap"]), x, y, source, wing))
     return sorted(out, key=lambda r: (r[0], r[5]))
