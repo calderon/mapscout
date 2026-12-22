@@ -814,7 +814,7 @@ describe("Core/Contribute.lua", function()
 			assert.are.equal("Share what you saved", opened.title)
 			assert.matches("New since you last sent: 2 entries.\n· 1 NPC\n· 1 dungeon entrance\n", opened.intro, 1, true)
 			assert.matches("Ctrl+C", opened.intro, 1, true)
-			assert.are.equal("https://forms.gle/LZ7aBC4aH2Yb7Kgj8", opened.address)
+			assert.are.equal("https://calderon.github.io/mapscout/contribute/", opened.address)
 			assert.matches("^%-%-%-%-%-BEGIN MAPSCOUT 1 PLAIN%-%-%-%-%-\ncontribution\t1\t", opened.text)
 			assert.matches("\n%-%-%-%-%-END MAPSCOUT%-%-%-%-%-$", opened.text)
 			opened = nil

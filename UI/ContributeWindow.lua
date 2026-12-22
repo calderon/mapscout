@@ -2,8 +2,9 @@
 -- UI/CopyWindow.lua, with the export text, Core/ContributeExport.lua).
 -- It shows how many new records of each kind there are, the text to copy and
 -- the address of the page where to paste it. «I sent it» marks those records
--- as sent; closing the window does not. When the text would not fit in the
--- form (Export.LIMIT), it goes in parts: «I sent it» opens the next one.
+-- as sent; closing the window does not. When the text is longer than
+-- Export.LIMIT, it goes in parts: «I sent it» opens the next one. The page
+-- is our contribution page (#642; the Google Forms before it, #220).
 -- Opened with /ms contribute, the options' button and a link in the chat
 -- (Contribute.ShareLink, in the login line): a chat link of type "addon"
 -- that the game hands to EventRegistry's "SetItemRef" (or SetItemRef's hook,
@@ -49,7 +50,7 @@ function Contribute.ShareSpec()
 		intro = intro,
 		text = Export.Wrap(text),
 		addressLabel = L.CONTRIBUTE_WINDOW_ADDRESS,
-		address = L.CONTRIBUTE_FORM_URL,
+		address = L.CONTRIBUTE_PAGE_URL,
 		confirm = {
 			label = L.CONTRIBUTE_WINDOW_SENT,
 			onClick = function()

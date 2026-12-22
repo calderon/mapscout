@@ -421,7 +421,10 @@ function Export.MarkSent(picked)
 end
 
 Export.MARKS = 1 -- version of the marks around the copied text
-Export.LIMIT = 30000 -- most letters per copied text (the form takes about 32000)
+-- Most letters per copied text: our page and its Worker take far more (#642;
+-- the Google Form took about 32000), but the game's copy box is kept small
+-- enough to copy at once. A usual text, compressed, is about 37000 letters
+Export.LIMIT = 100000
 Export.WIDTH = 76 -- letters per line of the compressed text
 
 -- The text compressed and in Base64, or nil when the client can't
