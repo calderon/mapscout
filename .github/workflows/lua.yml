@@ -31,4 +31,4 @@ jobs:
       - name: Run data generator tests
         run: python3 -m unittest discover -s dev/tools/datagen
       - name: Run contribution page tests
-        run: node --test spec/page/
+        run: node --test "spec/page/*.test.mjs"
