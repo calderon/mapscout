@@ -55,6 +55,12 @@
 --   training  what trainers teach, by NPC ID: every spell any look showed
 --        (Recorder.AddTraining, #541); sent again when one was added or
 --        changed
+--   loot  what creatures' corpses gave (#624), by NPC ID: corpses looted,
+--        per quest corpses looted on it, per item times and units
+--        (Recorder.AddLoot). Counts are added up by whoever reads them, so
+--        each text carries only what came after the last one sent: a sent
+--        creature looted again starts from zero (a corpse looted between
+--        copying the text and «I sent it» is lost, never counted twice)
 --   pack the data pack's version the records were last checked against
 --   quiet true when the chat should not say each location saved
 --   noremind  true when the chat should not remind to send
@@ -62,8 +68,8 @@
 --   ask  the answer to the question asked the first time (Core/ContributeAsk.lua)
 -- Only what the data pack lacks is kept (Core/PackCheck.lua): a service, a
 -- mailbox, an entrance or a graveyard the pack has near that place is not;
--- quests, vendors' stock and trainers' spells are not in the pack yet, so all
--- are kept.
+-- quests, vendors' stock, trainers' spells and loot counts are not in the
+-- pack yet, so all are kept.
 -- When the pack changes version, what it has gained is dropped, sent or not.
 -- Each kind holds at most MAX records (vendors apart from the other NPCs,
 -- MAX.vendors); when full, a sent one makes room.
@@ -81,10 +87,10 @@ local Contribute = {}
 ns.Contribute = Contribute
 
 Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills",
-	"sightings", "opened", "pools", "drops", "stock", "training" }
+	"sightings", "opened", "pools", "drops", "stock", "training", "loot" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
 	quests = 150, questitems = 150, kills = 150, sightings = 100, opened = 100, pools = 100, drops = 200, stock = 100,
-	training = 100 }
+	training = 100, loot = 200 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -442,6 +448,21 @@ function keep.training(record)
 	if changed > 0 then
 		entry.sent = nil
 	end
+	return nil
+end
+
+-- What a creature's corpse gave, added to its counts. Once sent, it starts
+-- again from zero: what is sent is added up by whoever reads it. Kept
+-- without a chat line (one per corpse would be too much).
+function keep.loot(record)
+	local loot = store().loot
+	local entry = loot[record.npc]
+	if entry and entry.sent then
+		loot[record.npc] = nil
+	elseif not entry and not fits("loot", false) then
+		return nil
+	end
+	Recorder.AddLoot(loot, record)
 	return nil
 end
 

@@ -95,6 +95,82 @@ describe("Core/RecorderLoot.lua", function()
 		end)
 	end)
 
+	describe("counting loots (#624)", function()
+		local OTHER = "Creature-0-47440-0-10566583-118-0000000001"
+
+		it("counts each creature's corpse once, every item of any quality with its units", function()
+			loot = { slot(2672, "Carne fibrosa de lobo", { WOLF, 2 }, false, 1), slot(117, "Hueso", { WOLF, 1 }, false, 0),
+				slot(13872, "Fardo de madera", { BUNDLE, 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			local list = told("loot")
+			assert.are.equal(1, #list) -- the bundle is an object: not counted
+			assert.are.same({ 118, { 5545 } }, { list[1].npc, list[1].quests })
+			assert.are.same({ { item = 2672, units = 2 }, { item = 117, units = 1 } }, list[1].items)
+			frame:Fire("LOOT_OPENED", false, false) -- the same corpse opened again
+			assert.are.equal(1, #told("loot"))
+		end)
+
+		it("counts a corpse that gave only money, and each corpse of a window apart", function()
+			loot = { { info = { 133784, "12 Cobre", 0, nil, 0, false, false }, sources = { WOLF, 12, OTHER, 8 } },
+				slot(2672, "Carne fibrosa de lobo", { OTHER, 1 }) }
+			frame:Fire("LOOT_OPENED", false, false)
+			local list = told("loot")
+			assert.are.equal(2, #list)
+			assert.are.same({}, list[1].items)
+			assert.are.same({ { item = 2672, units = 1 } }, list[2].items)
+		end)
+
+		it("marks a quest item with the quest that needs it, and counts only quests still needing items", function()
+			log.objectives[5545][1].text = "Carne fibrosa de lobo: 3/4"
+			loot = { slot(2672, "Carne fibrosa de lobo", { WOLF, 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			local record = told("loot")[1]
+			assert.are.same({ 5545 }, record.quests)
+			assert.are.same({ { item = 2672, quest = 5545, units = 1 } }, record.items)
+			log.objectives[5545][1].finished = true -- done: no longer counted against the quest
+			loot = { slot(2672, "Carne fibrosa de lobo", { OTHER, 1 }, true) }
+			frame:Fire("LOOT_OPENED", false, false)
+			record = told("loot")[2]
+			assert.are.same({}, record.quests)
+			assert.is_nil(record.items[1].quest)
+		end)
+
+		it("counts nothing just after skinning or picking a pocket", function()
+			StubGlobals({ C_Spell = { GetSpellName = function(id) return ({ [8613] = "Desollar", [8617] = "Desollar",
+				[921] = "Robar" })[id] end } })
+			Recorder.NoteCast("player", "Cast-1", 8617) -- another rank, the same name
+			loot = { slot(2318, "Cuero ligero", { WOLF, 1 }) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(0, #told("loot"))
+			Recorder.NoteCast("party1", "Cast-2", 921) -- someone else's
+			StubGlobals({ GetTime = function() return 103 end })
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(1, #told("loot"))
+		end)
+
+		it("remembers only the last LOOT_MEMORY corpses", function()
+			Recorder.LOOT_MEMORY = 1
+			loot = { slot(2672, "Carne fibrosa de lobo", { WOLF, 1 }) }
+			frame:Fire("LOOT_OPENED", false, false)
+			loot = { slot(2672, "Carne fibrosa de lobo", { OTHER, 1 }) }
+			frame:Fire("LOOT_OPENED", false, false)
+			loot = { slot(2672, "Carne fibrosa de lobo", { WOLF, 1 }) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(3, #told("loot")) -- the first was forgotten
+		end)
+
+		it("adds up corpses, quests and items, an item in two slots of one corpse once", function()
+			local counts = {}
+			Recorder.AddLoot(counts, { npc = 118, quests = { 5545 }, items = { { item = 2672, units = 1 },
+				{ item = 2672, units = 1 }, { item = 750, quest = 5545, units = 1 } } })
+			Recorder.AddLoot(counts, { npc = 118, quests = {}, items = { { item = 2672, units = 3 } } })
+			local entry = counts[118]
+			assert.are.same({ 2, { [5545] = 1 } }, { entry.loots, entry.quests })
+			assert.are.same({ item = 2672, times = 2, units = 5 }, entry.items["2672"])
+			assert.are.same({ item = 750, quest = 5545, times = 1, units = 1 }, entry.items["750:5545"])
+		end)
+	end)
+
 	describe("looting", function()
 		it("tells an item a quest of the log asks for, with its source and where", function()
 			loot = { slot(13872, "Fardo de madera", { BUNDLE, 1 }, true) }

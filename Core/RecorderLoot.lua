@@ -41,6 +41,20 @@
 -- (C_Item.GetItemIDByGUID); and GetItemInfo does not exist there.
 -- A loot slot's quality is GetLootSlotInfo's fifth value (or the link's
 -- "|cnIQ<n>:" colour); money and currencies have no item link and are left out.
+-- A third moment, "loot" (#624), counts what each creature's corpse gave, to
+-- know how often an item drops: once per corpse looted (its GUID, remembered
+-- for the last LOOT_MEMORY corpses, in memory only: opening it again counts
+-- nothing), every item of any quality with its units (GetLootSourceInfo's
+-- quantity for that corpse), quest items apart:
+--   { npc, quests, items = { { item, quest, units }, ... } }
+--   quests  the quests of the log with an item objective not done yet: a
+--           quest item only drops while one is, so its rate counts only
+--           those corpses
+--   quest   for a quest item, the first of those quests that asks for it
+-- Only creatures; a corpse that gave only money counts too (it gave no
+-- item). A loot window just after skinning or picking a pocket
+-- (GATHER_SPELLS, within GATHER_WINDOW seconds) counts nothing: it is not
+-- what the corpse dropped.
 
 local _, ns = ...
 
@@ -279,10 +293,147 @@ function Recorder.RecordLoot()
 	return told
 end
 
+-- Counting loots (#624) -------------------------------------------------------
+
+Recorder.LOOT_MEMORY = 50 -- corpses remembered, so one is counted once
+Recorder.GATHER_SPELLS = { 8613, 921 } -- Skinning, Pick Pocket: by name, any rank
+Recorder.GATHER_WINDOW = 2 -- seconds: a loot window this soon after one is theirs
+
+local counted, countedList = {}, {} -- corpse GUID -> true, and in the order counted
+local gatheredAt -- GetTime() of the last skinning or pickpocket
+
+local function spellName(id)
+	local spell = C_Spell
+	if spell and spell.GetSpellName then
+		return spell.GetSpellName(id)
+	end
+	return GetSpellInfo and (GetSpellInfo(id)) or nil
+end
+
+function Recorder.NoteCast(unit, _, spellID)
+	if unit ~= "player" or not readable(spellID) then
+		return
+	end
+	local name = spellName(spellID)
+	for _, id in ipairs(Recorder.GATHER_SPELLS) do
+		if name and name == spellName(id) then
+			gatheredAt = GetTime()
+			return
+		end
+	end
+end
+
+-- Remembers a corpse as counted; true when it was not yet
+local function firstTime(guid)
+	if counted[guid] then
+		return false
+	end
+	counted[guid] = true
+	countedList[#countedList + 1] = guid
+	if #countedList > Recorder.LOOT_MEMORY then
+		counted[table.remove(countedList, 1)] = nil
+	end
+	return true
+end
+
+-- The quests of the log with an item objective not done yet, as a set
+function Recorder.QuestsNeedingItems()
+	local log = C_QuestLog
+	local set = {}
+	for index = 1, (log and call(log.GetNumQuestLogEntries)) or 0 do
+		local info = call(log.GetInfo, index)
+		local questID = info and not info.isHeader and positive(info.questID)
+		if questID then
+			for _, objective in ipairs(call(log.GetQuestObjectives, questID) or {}) do
+				if objective.type == "item" and not objective.finished then
+					set[questID] = true
+				end
+			end
+		end
+	end
+	return set
+end
+
+local function sortedSet(set)
+	local list = {}
+	for key in pairs(set) do
+		list[#list + 1] = key
+	end
+	table.sort(list)
+	return list
+end
+
+-- Tells a "loot" moment for each creature's corpse of the loot window not
+-- counted yet. Returns how many were told.
+function Recorder.CountLoot()
+	local count = call(GetNumLootItems) or 0
+	if count == 0 or not GetLootSourceInfo or (gatheredAt and GetTime() - gatheredAt < Recorder.GATHER_WINDOW) then
+		return 0
+	end
+	local needing = Recorder.QuestsNeedingItems()
+	local wanted = next(needing) and Recorder.QuestItemsWanted()
+	local corpses, order = {}, {}
+	for slot = 1, count do
+		local _, name = GetLootSlotInfo(slot)
+		local link = call(GetLootSlotLink, slot)
+		link = readable(link) and link or nil
+		local itemID = link and tonumber(link:match("|Hitem:(%d+)"))
+		local quest
+		if itemID and wanted then
+			for _, questID in ipairs(Recorder.QuestsAsking(wanted, itemID, readable(name) and name or nil) or {}) do
+				if needing[questID] then
+					quest = questID
+					break
+				end
+			end
+		end
+		local info = { GetLootSourceInfo(slot) }
+		for i = 1, #info, 2 do -- GUID, quantity, GUID, quantity...
+			local guid, units = info[i], info[i + 1]
+			local kind, npc
+			if readable(guid) then
+				kind, npc = Recorder.ParseGUID(guid)
+			end
+			if Recorder.LOOT_SOURCES[kind] == "npc" and positive(npc) then
+				local corpse = corpses[guid]
+				if not corpse then
+					corpse = { npc = npc, items = {} }
+					corpses[guid] = corpse
+					order[#order + 1] = guid
+				end
+				if itemID then
+					corpse.items[#corpse.items + 1] = { item = itemID, quest = quest,
+						units = readable(units) and positive(units) or 1 }
+				end
+			end
+		end
+	end
+	local quests = sortedSet(needing)
+	local told = 0
+	for _, guid in ipairs(order) do
+		if firstTime(guid) then
+			local corpse = corpses[guid]
+			Recorder.Tell("loot", { npc = corpse.npc, quests = quests, items = corpse.items })
+			told = told + 1
+		end
+	end
+	return told
+end
+
+-- Forgets the corpses counted (for the tests)
+function Recorder.ForgetCounted()
+	counted, countedList, gatheredAt = {}, {}, nil
+end
+
+Recorder.Listen("UNIT_SPELLCAST_SUCCEEDED", function(_, ...)
+	Recorder.NoteCast(...)
+end)
+
 -- One listener per event: the objects opened (Core/RecorderOpened.lua) come
 -- from the same loot window
 Recorder.Listen("LOOT_OPENED", function()
 	Recorder.RecordLoot()
+	Recorder.CountLoot()
 	if Recorder.RecordOpened then
 		Recorder.RecordOpened()
 		Recorder.RecordPool() -- a fishing pool named just before (#462)
@@ -393,4 +544,43 @@ function Recorder.AddDrop(drops, record, yards)
 	key = Recorder.QuestItemKey(record)
 	drops[key] = entry
 	return entry, key, true
+end
+
+-- Keeping loot counts (pure) -------------------------------------------------
+
+-- The key of an item's count in a creature's: "2672", or "2672:5545" for a
+-- quest item counted while on quest 5545
+function Recorder.LootKey(item, quest)
+	return quest and ("%d:%d"):format(item, quest) or tostring(item)
+end
+
+-- Adds a "loot" record to counts ({ [npc] = { npc, loots, quests = { [quest]
+-- = loots }, items = { [key] = { item, quest, times, units } } } }): one more
+-- corpse of its creature, one more for each quest it was looted on, and per
+-- item one more time and its units. Returns the creature's entry.
+function Recorder.AddLoot(counts, record)
+	local entry = counts[record.npc]
+	if not entry then
+		entry = { npc = record.npc, loots = 0, quests = {}, items = {} }
+		counts[record.npc] = entry
+	end
+	entry.loots = entry.loots + 1
+	for _, questID in ipairs(record.quests or {}) do
+		entry.quests[questID] = (entry.quests[questID] or 0) + 1
+	end
+	local seen = {} -- an item in two slots of one corpse is one time
+	for _, got in ipairs(record.items or {}) do
+		local key = Recorder.LootKey(got.item, got.quest)
+		local item = entry.items[key]
+		if not item then
+			item = { item = got.item, quest = got.quest, times = 0, units = 0 }
+			entry.items[key] = item
+		end
+		if not seen[key] then
+			seen[key] = true
+			item.times = item.times + 1
+		end
+		item.units = item.units + (got.units or 1)
+	end
+	return entry
 end

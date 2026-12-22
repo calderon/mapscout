@@ -36,6 +36,11 @@
 --     (Recorder.AddStock)
 --   * training: what trainers teach, by NPC ID, every spell any look showed
 --     (Recorder.AddTraining, #541)
+--   * loot: what creatures' corpses gave, added-up counts by NPC ID: corpses
+--     looted, per quest corpses looted on it, per item times and units
+--     (Recorder.AddLoot, #624); lootBatch, a random ID made with them, tells
+--     the generator a later import of the same counts replaces the earlier
+--     one (they are added up only across batches: /ms harvest clear starts one)
 
 local _, ns = ...
 
@@ -229,6 +234,15 @@ function keep.stock(record)
 	end
 end
 
+-- Counts: no chat line (one per corpse would be too much)
+function keep.loot(record)
+	local data = store()
+	data.loot = data.loot or {}
+	data.lootBatch = data.lootBatch or ("%04x%04x%04x%04x"):format(math.random(0, 0xffff), math.random(0, 0xffff),
+		math.random(0, 0xffff), math.random(0, 0xffff))
+	Recorder.AddLoot(data.loot, record)
+end
+
 function Harvest.Keep(kind, record, why)
 	if keep[kind] then
 		keep[kind](record, why)
@@ -288,11 +302,11 @@ ns.RegisterCommand("harvest", function(args)
 		store().on = on
 	end
 	local data = store()
-	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d raros, %d objetos abiertos, %d botines, %d vendedores, %d instructores"):format(
+	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d raros, %d objetos abiertos, %d botines, %d vendedores, %d instructores, %d criaturas despojadas"):format(
 		data.on and "|cff00ff00ON|r" or "OFF", count(data.entrances), count(data.npcs), count(data.objects),
 		count(data.directions or {}), count(data.graveyards), count(data.quests or {}), count(data.questitems or {}),
 		count(data.kills or {}), count(data.sightings or {}), count(data.opened or {}), count(data.drops or {}),
-		count(data.stock or {}), count(data.training or {})))
+		count(data.stock or {}), count(data.training or {}), count(data.loot or {})))
 end)
 
 ns.RegisterEvent("PLAYER_LOGIN", "Harvest", function()

@@ -86,7 +86,7 @@ local running = false
 -- position (checked in #249), so almost nothing is told there: an entrance,
 -- told on arriving inside, has its place outside; and what drops (#432),
 -- told without a place but with the instance and its difficulty.
-Recorder.INSIDE_TOO = { entrance = true, drop = true, questitem = true }
+Recorder.INSIDE_TOO = { entrance = true, drop = true, questitem = true, loot = true } -- loot: counts, no place (#624)
 
 local function tell(kind, record, why)
 	if not Recorder.INSIDE_TOO[kind] and IsInInstance() then
