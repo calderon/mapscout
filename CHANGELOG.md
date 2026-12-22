@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.1](https://github.com/calderon/mapscout/compare/v2.6.0...v2.6.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* point the home page's top API link to the API page ([13c5149](https://github.com/calderon/mapscout/commit/13c5149c2bee94da98426dd8ce6cac9c5cc6c230)), refs [#660](https://github.com/calderon/mapscout/issues/660)
+
 ## [2.6.0](https://github.com/calderon/mapscout/compare/v2.5.0...v2.6.0) (2026-12-22)
 
 
