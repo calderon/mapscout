@@ -17,8 +17,9 @@
 --   * the questions MapScout asks (API/Lookups.lua), answered after
 --     QuestieDB's (they are given later, at login) and only when ATT knows:
 --     a quest's title and level ("questInfo"), who gives it ("questWho"),
---     the quests before it ("questChain"), an NPC's title ("npcTitle") and
---     where it stands ("npcSpot").
+--     the quests before it ("questChain"), the reputation it needs
+--     ("questReputation", #668), an NPC's title ("npcTitle") and where it
+--     stands ("npcSpot").
 -- If ATT's functions are missing or answer in another shape, the connector
 -- turns itself off quietly (Att.Read).
 
@@ -275,6 +276,15 @@ Att.LOOKUPS = {
 		local quest = Att.First("questID", questID)
 		local before = ids(quest and get(quest, "sourceQuests"))
 		return #before > 0 and { before = before } or nil
+	end,
+	-- ATT's minReputation: { factionID, points } (checked in Forever, 22/12/2026)
+	questReputation = function(questID)
+		local quest = Att.First("questID", questID)
+		local wanted = quest and get(quest, "minReputation")
+		if type(wanted) == "table" and type(wanted[1]) == "number" and type(wanted[2]) == "number" then
+			return { faction = wanted[1], points = wanted[2] }
+		end
+		return nil
 	end,
 	npcTitle = function(npcID)
 		local npc = Att.First("npcID", npcID)
