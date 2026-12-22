@@ -46,6 +46,36 @@ describe("API/Helpers.lua", function()
 		assert.are.equal(0, PendingTimers()) -- nothing left ticking
 	end)
 
+	it("says in the chat when a long load is over, with who loaded, and nothing for a quick one (#628)", function()
+		local now, printed = 100, {}
+		_G.GetTime = function() return now end
+		ns.Print = function(text) printed[#printed + 1] = text end
+		MapScoutAPI:SpendFrameBudget(1, "QuestieDB")
+		now = 104
+		MapScoutAPI:SpendFrameBudget(1, ns.LOADING_SELF)
+		now = 112
+		MapScoutAPI:SpendFrameBudget(1, "QuestieDB")
+		for _ = 1, ns.LOADING_CHECKS do
+			RunTimers()
+		end
+		assert.are.same({ ns.L.LOADED_CHAT:format("MapScout, QuestieDB", 12) }, printed)
+		MapScoutAPI:SpendFrameBudget(1, "AllTheThings") -- a later, quick one
+		now = 113
+		MapScoutAPI:SpendFrameBudget(1, "AllTheThings")
+		for _ = 1, ns.LOADING_CHECKS do
+			RunTimers()
+		end
+		assert.are.equal(1, #printed)
+		_G.GetTime = nil
+	end)
+
+	it("words the chat line only for loads long enough to matter (#628)", function()
+		assert.is_nil(ns.LoadedNotice(ns.LOADED_NOTICE_AFTER - 0.1, { "QuestieDB" }))
+		assert.is_nil(ns.LoadedNotice(30, {}))
+		assert.are.equal(ns.L.LOADED_CHAT:format("AllTheThings, QuestieDB", 8),
+			ns.LoadedNotice(7.6, { "AllTheThings", "QuestieDB" }))
+	end)
+
 	it("gives what MapScout's own functions give, with : or .", function()
 		assert.are.equal(ns.Normalize("Árbol Viejo"), MapScoutAPI:Normalize("Árbol Viejo"))
 		assert.are.equal(ns.Normalize("Forjaz"), MapScoutAPI.Normalize("Forjaz"))
