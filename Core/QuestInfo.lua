@@ -482,6 +482,13 @@ function QuestInfo.TidyStep(step, earlier)
 	return kept
 end
 
+-- Whether a connector says the character can't take a quest for their race
+-- (the other faction's version) or class ("questBlocked")
+function QuestInfo.NotForMe(questID)
+	local why = ns.Lookups and ns.Lookups.Ask("questBlocked", questID)
+	return type(why) == "table" and (why.reason == "race" or why.reason == "class")
+end
+
 -- info.chain: { { { id, title, state, current }, ... }, ... } from the real
 -- pack and another source, or nil (no known earlier or next quest); the
 -- earlier quests the character hasn't done have state "todo" (#667)
@@ -499,13 +506,22 @@ function QuestInfo.AddChain(info, locale)
 	end
 	local chain = {}
 	for i, step in ipairs(steps) do
-		chain[i] = {}
-		for j, questID in ipairs(step) do
+		local quests = {}
+		for _, questID in ipairs(step) do
 			local current = questID == info.questID
-			local title = current and info.title or QuestInfo.Get(questID, nil, locale).title
-			chain[i][j] = { id = questID, title = title, state = QuestInfo.State(questID), current = current or nil }
+			-- the other faction's or another class's version is left out (#668)
+			if current or not QuestInfo.NotForMe(questID) then
+				local title = current and info.title or QuestInfo.Get(questID, nil, locale).title
+				quests[#quests + 1] = { id = questID, title = title, state = QuestInfo.State(questID),
+					current = current or nil }
+			end
 		end
-		chain[i] = QuestInfo.TidyStep(chain[i], i < currentStep)
+		if #quests > 0 then
+			chain[#chain + 1] = QuestInfo.TidyStep(quests, i < currentStep)
+		end
+	end
+	if #chain < 2 then
+		return info
 	end
 	info.chain = chain
 	return info
