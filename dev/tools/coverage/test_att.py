@@ -100,7 +100,7 @@ class Comparing(unittest.TestCase):
         self.assertEqual((2, 2, 1, 1, 1), totals["items"])
 
     def test_gaps_by_zone_and_side(self):
-        self.assertEqual([(1429, [33])], att.gaps_by_zone(self.att, self.ours, "quests"))
+        self.assertEqual([(("zone", 1429), [33])], att.gaps_by_zone(self.att, self.ours, "quests"))
         self.assertEqual([], att.gaps_by_zone(self.att, self.ours, "quests", side=att.HORDE))  # 33 is Alliance
         self.assertEqual([33], att.forever_gaps(self.att, self.ours))
 
@@ -120,6 +120,50 @@ class Comparing(unittest.TestCase):
         for part in ("TOTALS", "WHAT WE LACK: quests", "Elwynn Forest", "FOREVER-ONLY QUESTS", "NPC positions",
                      "Quest givers", "Quests before", "Quest level"):
             self.assertIn(part, text)
+
+
+DUNGEONS = '''local appName, _ = ...
+_.AddEventHandler("OnBuildDataCache", function(categories)
+local h,i,inst,m,q=_.CreateCustomHeader,_.CreateItem,_.CreateInstance,_.CreateMap,_.CreateQuest;
+categories.Instances=h(-1,{g={
+  inst(227,{zoneTextAreaID=719,g={i(100)}}),
+  inst(230,{lore="Dire Maul is a three-wing instance found in Feralas.",g={i(101)}}),
+  inst(228,{lore="Once the capital city, Blackrock Depths now burns.",g={i(102),m(242,{g={i(103)}})}}),
+  inst(9999,{g={i(104)}}),
+  i(105),
+}})
+end);
+'''
+
+
+class Places(unittest.TestCase):
+    def setUp(self):
+        self.att = att.collect(att.read_category(DUNGEONS) + [("WorldDrops", att.read_category(SAMPLE)[0][1])])
+        self.ours = {"quests": {}, "npc_spots": {}, "npcs": set(), "items": set()}
+
+    def test_what_has_no_map_goes_under_its_dungeon_else_its_category(self):
+        items = self.att["items"]
+        self.assertEqual(("instance", 227), att.place_of(items[100]))
+        self.assertEqual(("zone", 242), att.place_of(items[103]))  # a map inside the dungeon wins
+        self.assertEqual(("category", "Instances"), att.place_of(items[105]))
+        self.assertEqual(("zone", 1429), att.place_of(items[117]))
+        self.assertEqual(("none", 0), att.place_of({"zones": set(), "instances": set(), "categories": set()}))
+
+    def test_names_dungeons_by_area_lore_or_the_clients_names(self):
+        def name(inst):
+            return att.place_name(("instance", inst), {}, {719: "Blackfathom Deeps"}, self.att["instances"],
+                                  ["Blackrock Depths", "Dire Maul"])
+        self.assertEqual("Blackfathom Deeps (dungeon)", name(227))
+        self.assertEqual("Dire Maul (dungeon)", name(230))  # the lore starts with it
+        self.assertEqual("Blackrock Depths (dungeon)", name(228))  # the lore says it
+        self.assertEqual("dungeon 9999 (ATT)", name(9999))
+        self.assertEqual("World drops (no map)", att.place_name(("category", "WorldDrops"), {}))
+        self.assertEqual("no zone", att.place_name(("none", 0), {}))
+
+    def test_gaps_are_grouped_by_place(self):
+        gaps = dict(att.gaps_by_zone(self.att, self.ours, "items"))
+        self.assertEqual([100], gaps[("instance", 227)])
+        self.assertEqual([105], gaps[("category", "Instances")])
 
 
 class Running(unittest.TestCase):

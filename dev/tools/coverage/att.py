@@ -271,24 +271,60 @@ def unavailable(fields):
 KINDS = {"Quest": "quests", "NPC": "npcs", "Item": "items"}
 
 
+LORE_NAME = re.compile(r"^((?:The )?[A-Z][\w'\-]*(?: [A-Z:][\w'\-:]*)*) (?:is|was|are|were|lies|sits|stands)\b")
+
+
+def _instance_places(fields):
+    """How to name an ATT instance: the area IDs (zoneTextAreaID[s]) and maps
+    (mapID, maps, coords) it names, and the name its lore starts with ("Dire
+    Maul is a three-wing instance...": the client's tables lack dungeon maps)"""
+    areas = [fields.get("zoneTextAreaID")] + _ids(fields.get("zoneTextAreaIDs"))
+    maps = [m for m in [fields.get("mapID")] if isinstance(m, int)] + _ids(fields.get("maps"))
+    maps += sorted(_coords(fields.get("coords")))
+    lore = fields.get("lore") if isinstance(fields.get("lore"), str) else None
+    named = LORE_NAME.match(lore) if lore else None
+    return {"areas": [a for a in areas if isinstance(a, int) and a > 0], "maps": maps,
+            "name": named.group(1) if named else None, "lore": lore}
+
+
+def _merge_places(old, new):
+    """The same instance named in several places: what each adds"""
+    for key in ("areas", "maps"):
+        old[key] += [v for v in new[key] if v not in old[key]]
+    for key in ("name", "lore"):
+        old[key] = old[key] or new[key]
+
+
 def collect(trees):
-    """{ "quests"|"npcs"|"items": { id: record } } from ATT's trees. A record:
-    zones (the ATT maps it is under or placed on), coords, qgs, before, lvl,
-    side, forever (added for Forever: awp), unavailable. The same ID found in
-    several places is merged."""
+    """{ "quests"|"npcs"|"items": { id: record }, "instances": { id: places } }
+    from ATT's trees ([(category, tree)], or trees alone). A record: zones (the
+    ATT maps it is under or placed on), instances (the dungeons or raids it is
+    under), categories (ATT's category files it is in), coords, qgs, before,
+    lvl, side, forever (added for Forever: awp), unavailable. The same ID
+    found in several places is merged."""
     found = {kind: {} for kind in KINDS.values()}
+    found["instances"] = {}
 
     def record(kind, rid):
-        return found[kind].setdefault(rid, {"zones": set(), "coords": {}, "qgs": set(), "before": set(),
-                                            "lvl": None, "side": None, "forever": False, "unavailable": True})
+        return found[kind].setdefault(rid, {"zones": set(), "instances": set(), "categories": set(), "coords": {},
+                                            "qgs": set(), "before": set(), "lvl": None, "side": None,
+                                            "forever": False, "unavailable": True})
 
-    def visit(node, zone, gone):
+    def place(r, zone, inst, category):
+        if zone:
+            r["zones"].add(zone)
+        if inst:
+            r["instances"].add(inst)
+        if category:
+            r["categories"].add(category)
+
+    def visit(node, zone, gone, inst, category):
         if isinstance(node, Table):
             for child in node.list:
-                visit(child, zone, gone)
+                visit(child, zone, gone, inst, category)
             for child in node.fields.values():
                 if isinstance(child, (Table, Call)):
-                    visit(child, zone, gone)
+                    visit(child, zone, gone, inst, category)
             return
         if not isinstance(node, Call):
             return
@@ -296,12 +332,18 @@ def collect(trees):
         rid = node.args[0] if node.args and isinstance(node.args[0], int) else None
         if node.kind == "Map" and rid:
             zone = rid
+        if node.kind == "Instance" and rid:
+            inst = rid
+            places = _instance_places(fields)
+            if rid in found["instances"]:
+                _merge_places(found["instances"][rid], places)
+            else:
+                found["instances"][rid] = places
         gone = gone or unavailable(fields)
         kind = KINDS.get(node.kind)
         if kind and rid and rid > 0:
             r = record(kind, rid)
-            if zone:
-                r["zones"].add(zone)
+            place(r, zone, inst, category)
             for ui_map, points in _coords(fields.get("coords")).items():
                 r["coords"].setdefault(ui_map, []).extend(points)
                 r["zones"].add(ui_map)
@@ -318,16 +360,16 @@ def collect(trees):
             for npc in _ids(fields.get(field)):
                 r = record("npcs", npc)
                 r["unavailable"] = r["unavailable"] and gone
-                if zone:
-                    r["zones"].add(zone)
+                place(r, zone, inst, category)
         for child in fields.list:
-            visit(child, zone, gone)
+            visit(child, zone, gone, inst, category)
         for key, child in fields.fields.items():
             if key not in ("coords", "sym") and isinstance(child, (Table, Call)):
-                visit(child, zone, gone)
+                visit(child, zone, gone, inst, category)
 
     for tree in trees:
-        visit(tree, None, False)
+        category, tree = tree if isinstance(tree, tuple) else (None, tree)
+        visit(tree, None, False, None, category)
     return found
 
 
@@ -340,7 +382,7 @@ def read_att(path):
     for name in sorted(os.listdir(folder)):
         if name.endswith(".lua"):
             with open(os.path.join(folder, name), encoding="utf-8") as source:
-                trees.extend(tree for _, tree in read_category(source.read()))
+                trees.extend((name[:-len(".lua")], tree) for _, tree in read_category(source.read()))
     return collect(trees)
 
 
@@ -446,17 +488,25 @@ def totals(att, ours):
     return out
 
 
+def place_of(r):
+    """Where a record goes in the lists: ("zone", uiMapID), else ("instance",
+    ATT's instance ID), else ("category", ATT's category), else ("none", 0)"""
+    for kind in ("zones", "instances", "categories"):
+        if r[kind]:
+            return (kind[:-1] if kind != "categories" else "category", sorted(r[kind])[0])
+    return ("none", 0)
+
+
 def gaps_by_zone(att, ours, kind, side=None):
-    """[(zone, [ids])] of what only ATT has (available, for this side or
-    both), the zones with most first; an ID with no zone goes under 0"""
+    """[(place, [ids])] of what only ATT has (available, for this side or
+    both), the places with most first (place_of)"""
     mine = set(ours["quests"]) if kind == "quests" else ours[kind]
     zones = {}
     for rid, r in att[kind].items():
         if rid in mine or r["unavailable"] or (side and r["side"] not in (None, side)):
             continue
-        for zone in (sorted(r["zones"]) or [0])[:1]:
-            zones.setdefault(zone, []).append(rid)
-    return sorted(((zone, sorted(ids)) for zone, ids in zones.items()), key=lambda z: (-len(z[1]), z[0]))
+        zones.setdefault(place_of(r), []).append(rid)
+    return sorted(((zone, sorted(ids)) for zone, ids in zones.items()), key=lambda z: (-len(z[1]), str(z[0])))
 
 
 def forever_gaps(att, ours):
@@ -534,11 +584,35 @@ def _share(part, whole):
     return "%d of %d (%d%%)" % (part, whole, round(100 * part / whole)) if whole else "none to compare"
 
 
-def _zone_name(names, zone):
-    return names.get(zone, "no zone") if zone else "no zone"
+CATEGORY_NAMES = {"WorldDrops": "World drops", "ExpansionFeatures": "Expansion features",
+                  "WorldEvents": "World events", "PVP": "PvP"}
 
 
-def report(att, ours, yards, names, examples=5, out=print):
+def place_name(place, names, areas=None, instances=None, dungeons=()):
+    """A place of place_of as the report shows it. A dungeon: by its area, else
+    the name its lore starts with, else the first of the client's dungeon
+    names (dungeons) its lore says, else its ATT ID"""
+    kind, key = place
+    if kind == "zone":
+        return names.get(key, "map %d" % key)
+    if kind == "instance":
+        where = (instances or {}).get(key) or {}
+        for area in where.get("areas", []):
+            if (areas or {}).get(area):
+                return "%s (dungeon)" % areas[area]
+        if where.get("name"):
+            return "%s (dungeon)" % where["name"]
+        lore = where.get("lore") or ""
+        said = sorted((lore.find(name), name) for name in dungeons if name and name in lore)
+        if said:
+            return "%s (dungeon)" % said[0][1]
+        return "dungeon %d (ATT)" % key
+    if kind == "category":
+        return "%s (no map)" % CATEGORY_NAMES.get(key, key)
+    return "no zone"
+
+
+def report(att, ours, yards, names, examples=5, out=print, areas=None, dungeons=()):
     out("MapScout <-> AllTheThings (Forever) - a list of what to record, never a data source\n")
     out("TOTALS  (ATT: only what is in the game now)")
     out("  %-7s %8s %8s %8s %10s %10s" % ("", "ours", "ATT", "both", "only ATT", "only ours"))
@@ -547,19 +621,20 @@ def report(att, ours, yards, names, examples=5, out=print):
 
     for kind in ("quests", "npcs", "items"):
         zones = gaps_by_zone(att, ours, kind)
-        out("\nWHAT WE LACK: %s, by zone (%d zones)" % (kind, len(zones)))
+        out("\nWHAT WE LACK: %s, by place: zone, dungeon or ATT category (%d places)" % (kind, len(zones)))
         for zone, ids in zones[:15]:
             shown = ", ".join(str(i) for i in ids[:examples])
-            out("  %5d  %-30s %s%s" % (len(ids), _zone_name(names, zone)[:30], shown, ", ..." if len(ids) > examples else ""))
+            name = place_name(zone, names, areas, att.get("instances"), dungeons)
+            out("  %5d  %-36s %s%s" % (len(ids), name[:36], shown, ", ..." if len(ids) > examples else ""))
         if len(zones) > 15:
-            out("  ... and %d more zones" % (len(zones) - 15))
+            out("  ... and %d more places" % (len(zones) - 15))
 
     lacking = forever_gaps(att, ours)
     out("\nFOREVER-ONLY QUESTS WE LACK (added for Forever): %d" % len(lacking))
     for qid in lacking[:40]:
         r = att["quests"][qid]
         side = {HORDE: "Horde", ALLIANCE: "Alliance"}.get(r["side"], "both")
-        out("  %6d  %-8s %s" % (qid, side, _zone_name(names, (sorted(r["zones"]) or [0])[0])))
+        out("  %6d  %-8s %s" % (qid, side, place_name(place_of(r), names, areas, att.get("instances"), dungeons)))
     if len(lacking) > 40:
         out("  ... and %d more" % (len(lacking) - 40))
 
@@ -599,19 +674,22 @@ def report(att, ours, yards, names, examples=5, out=print):
 
 
 def map_tools():
-    """yards(uiMap, x1, y1, x2, y2) and { uiMapID: name } from datagen's cached
-    client tables; without them distances can't be measured (None) and zones
-    show their IDs"""
+    """yards(uiMap, x1, y1, x2, y2), { uiMapID: name }, { areaID: name } and
+    the names of dungeons and raids (Map, InstanceType 1 and 2) from datagen's
+    cached client tables; without them distances can't be measured (None) and
+    places show their IDs"""
     sys.path.insert(0, DATAGEN)
     try:
         from geo import Maps
         from wago import Tables
         tables = Tables(BUILD, os.path.join(DATAGEN, ".cache"))
         maps = Maps(tables.rows("UiMap"), tables.rows("UiMapAssignment"))
-        return maps.yards, maps.names
+        areas = {int(row["ID"]): row["AreaName_lang"] for row in tables.rows("AreaTable")}
+        dungeons = sorted({row["MapName_lang"] for row in tables.rows("Map") if row["InstanceType"] in ("1", "2")})
+        return maps.yards, maps.names, areas, dungeons
     except Exception as problem:  # noqa: BLE001 - the report still says what it can
         print("(no map sizes: %s; run the generator once to cache the client tables)" % problem, file=sys.stderr)
-        return (lambda *_: None), {}
+        return (lambda *_: None), {}, {}, []
 
 
 def main(argv=None):
@@ -620,8 +698,8 @@ def main(argv=None):
     parser.add_argument("--examples", type=int, default=5, help="IDs shown per line")
     args = parser.parse_args(argv)
     att = read_att(args.att)
-    yards, names = map_tools()
-    report(att, read_ours(), yards, names, args.examples)
+    yards, names, areas, dungeons = map_tools()
+    report(att, read_ours(), yards, names, args.examples, areas=areas, dungeons=dungeons)
 
 
 if __name__ == "__main__":
