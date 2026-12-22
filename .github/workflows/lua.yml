@@ -30,5 +30,9 @@ jobs:
         run: bash scripts/test-lua.sh
       - name: Run data generator tests
         run: python3 -m unittest discover -s dev/tools/datagen
+      - name: Check the site's API page is up to date with API.md
+        run: |
+          python3 -m unittest discover -s dev/tools/site
+          python3 dev/tools/site/api_page.py --check
       - name: Run contribution page and Worker tests
         run: node --test "spec/page/*.test.mjs" "spec/worker/*.test.mjs"
