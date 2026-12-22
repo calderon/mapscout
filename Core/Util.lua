@@ -1119,9 +1119,36 @@ end
 -- can't leave it "loading". Counted in checks, not clock time.
 -- MapScout's own long builds at login (its creatures, the check of a long
 -- list of entries) say they are MapScout (ns.LOADING_SELF, #628).
+-- Once nobody is loading, a line in the chat says it, with who loaded and how
+-- long it took, only when that was LOADED_NOTICE_AFTER seconds or more (a
+-- quick load needs no line).
 ns.LOADING_CHECK, ns.LOADING_CHECKS = 0.5, 4
 ns.LOADING_SELF = "MapScout"
+ns.LOADED_NOTICE_AFTER = 5
 local working, loadingListeners, loadingTicker = {}, {}, nil -- name -> checks since its last step
+local run -- this load, while someone is loading: { started, last (its last step), names = { name = true } }
+
+-- The chat line for a load that is over (seconds it took, the names of who
+-- loaded), or nil when it was quick. Pure.
+function ns.LoadedNotice(seconds, names)
+	if type(seconds) ~= "number" or seconds < ns.LOADED_NOTICE_AFTER or #names == 0 then
+		return nil
+	end
+	return L.LOADED_CHAT:format(table.concat(names, ", "), math.floor(seconds + 0.5))
+end
+
+local function loadOver()
+	local names = {}
+	for name in pairs(run.names) do
+		names[#names + 1] = name
+	end
+	table.sort(names)
+	local text = ns.LoadedNotice(run.last - run.started, names)
+	run = nil
+	if text then
+		ns.Print(text)
+	end
+end
 
 function ns.Loading()
 	local names = {}
@@ -1160,6 +1187,9 @@ function ns.CheckLoading()
 	if gone then
 		tellLoading()
 	end
+	if next(working) == nil and run then
+		loadOver()
+	end
 end
 
 function ns.SpendFrameBudget(ms, who)
@@ -1169,6 +1199,9 @@ function ns.SpendFrameBudget(ms, who)
 	end
 	local fresh = working[who] == nil
 	working[who] = 0
+	local now = GetTime and GetTime() or 0
+	run = run or { started = now, names = {} }
+	run.last, run.names[who] = now, true
 	if fresh then
 		if not loadingTicker and C_Timer and C_Timer.NewTicker then
 			loadingTicker = C_Timer.NewTicker(ns.LOADING_CHECK, ns.CheckLoading)
