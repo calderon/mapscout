@@ -45,6 +45,7 @@ import os
 
 import lua
 from geo import to_int
+import harvest
 
 OPENED = ["key", "object", "locale", "name", "uiMap", "x", "y"]
 # manual kind -> the pack's kind (books: Providers/Books.lua, #387; veins, herbs
@@ -70,12 +71,15 @@ def from_saved(saved):
     return out
 
 
-def read(folder):
-    path = os.path.join(folder, "opened_objects.csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {row["key"]: row for row in csv.DictReader(source)}
+def read(folder, extra=True):
+    """{key: row} of harvest/opened_objects.csv and (extra) of what players agree on (#486);
+    ours win"""
+    out = {}
+    for path in harvest.paths(folder, "opened_objects.csv", extra):
+        with open(path, newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                out.setdefault(row["key"], row)
+    return out
 
 
 def write(folder, rows):
@@ -90,7 +94,7 @@ def write(folder, rows):
 def import_saved(folder, saved):
     """Adds the harvest's opened objects to harvest/opened_objects.csv:
     (added, updated). A known row only gets the name it lacked."""
-    rows = read(folder)
+    rows = read(folder, extra=False)
     added = updated = 0
     for key, row in from_saved(saved).items():
         old = rows.get(key)
@@ -105,11 +109,11 @@ def import_saved(folder, saved):
 
 
 def _drop_points(folder):
-    path = os.path.join(folder, "item_drop_points.csv")
-    if not os.path.exists(path):
-        return []
-    with open(path, newline="", encoding="utf-8") as source:
-        return [r for r in csv.DictReader(source) if r.get("source") == "object" and r.get("uiMap")]
+    out = []
+    for path in harvest.paths(folder, "item_drop_points.csv"):
+        with open(path, newline="", encoding="utf-8") as source:
+            out += [r for r in csv.DictReader(source) if r.get("source") == "object" and r.get("uiMap")]
+    return out
 
 
 def points(folder):
@@ -176,16 +180,14 @@ def contents(folder):
 def quests_started(folder):
     """{object: [quest, ...]}: the quests recorded as given by an object
     (harvest/quests.csv, givers of kind "object")."""
-    path = os.path.join(folder, "quests.csv")
-    if not os.path.exists(path):
-        return {}
     csv.field_size_limit(10 ** 9)
     out = {}
-    with open(path, newline="", encoding="utf-8") as source:
-        for row in csv.DictReader(source):
-            for giver in json.loads(row.get("givers") or "[]"):
-                if giver.get("kind") == "object" and giver.get("id"):
-                    out.setdefault(int(giver["id"]), set()).add(int(row["quest"]))
+    for path in harvest.paths(folder, "quests.csv"):
+        with open(path, newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                for giver in json.loads(row.get("givers") or "[]"):
+                    if giver.get("kind") == "object" and giver.get("id"):
+                        out.setdefault(int(giver["id"]), set()).add(int(row["quest"]))
     return {obj: sorted(quests) for obj, quests in out.items()}
 
 

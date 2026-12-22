@@ -21,6 +21,7 @@ trainer_spells.csv: one row per NPC and spell.
 
 import csv
 import os
+import harvest
 
 COLUMNS = ["npc", "spell", "level", "rank", "cost", "item"]
 
@@ -56,12 +57,15 @@ def from_saved(saved):
     return out
 
 
-def read(folder):
-    path = os.path.join(folder, "trainer_spells.csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {(int(row["npc"]), int(row["spell"])): row for row in csv.DictReader(source)}
+def read(folder, extra=True):
+    """{key: row} of harvest/trainer_spells.csv and (extra) of what players agree on (#486);
+    ours win"""
+    out = {}
+    for path in harvest.paths(folder, "trainer_spells.csv", extra):
+        with open(path, newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                out.setdefault((int(row["npc"]), int(row["spell"])), row)
+    return out
 
 
 def write(folder, rows):
@@ -78,7 +82,7 @@ def import_saved(folder, saved):
     updated). A known row takes the newest cost, keeps an item now known, and
     the highest level and rank seen (the game gives 0 for what the player
     already meets)."""
-    rows = read(folder)
+    rows = read(folder, extra=False)
     added = updated = 0
     for key, row in from_saved(saved).items():
         old = rows.get(key)

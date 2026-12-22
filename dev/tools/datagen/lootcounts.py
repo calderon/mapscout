@@ -25,6 +25,7 @@ loot_counts.csv: one row per batch and count.
 
 import csv
 import os
+import harvest
 
 COLUMNS = ["batch", "npc", "item", "quest", "loots", "times", "units"]
 FILE = "loot_counts.csv"
@@ -72,12 +73,14 @@ def _order(row):
     return (str(row["batch"]), _int(row["npc"]), _int(row["item"]), _int(row["quest"]))
 
 
-def read(folder):
-    path = os.path.join(folder, FILE)
-    if not os.path.exists(path):
-        return []
-    with open(path, newline="", encoding="utf-8") as source:
-        return list(csv.DictReader(source))
+def read(folder, extra=True):
+    """The rows of harvest/loot_counts.csv and (extra) of players' texts
+    (#486: each text a batch of its own)"""
+    rows = []
+    for path in harvest.paths(folder, FILE, extra):
+        with open(path, newline="", encoding="utf-8") as source:
+            rows += list(csv.DictReader(source))
+    return rows
 
 
 def write(folder, rows):
@@ -96,7 +99,7 @@ def import_saved(folder, saved, batch):
     if not batch or not saved:
         return (0, 0)
     batch = str(batch)
-    old = read(folder)
+    old = read(folder, extra=False)
     kept = [row for row in old if row.get("batch") != batch]
     new = from_saved(batch, saved)
     write(folder, kept + new)

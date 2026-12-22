@@ -4,13 +4,18 @@ data, and only what enough of them agree on brought in"""
 import base64
 import csv
 import os
+import shutil
 import tempfile
 import unittest
 import zlib
 
 import consensus
 import contributions
+import creatures
 import harvest
+import lootcounts
+import quests
+import vendors
 
 
 def flat(ui_map, x1, y1, x2, y2):
@@ -171,6 +176,134 @@ class Building(unittest.TestCase):
                 self.assertEqual([(36, 1436, 0.5, 0.5, "players' contributions (agreed)", "")], harvest.entrances(ours))
             finally:
                 harvest.EXTRA[:] = []
+
+
+class OtherKinds(unittest.TestCase):
+    """#486: each kind of line with its rule"""
+
+    def quest(self, title="Las Milicias", text="Hola, chico", sex="2", other="Hola, chica", locale="esES"):
+        lines = ["quest\t12\t%s\t%s\t5\t\t\t\t\t\t\t\t\t50\t250\t\t1:1\t\t\t\t13\t" % (locale, title)]
+        if text:
+            lines.append("questtext\t12\ttext\t%s\t%s" % (sex, text))
+        if other:
+            lines.append("questtext\t12\ttext\t\t%s" % other)
+        lines.append("questobjective\t12\t1\tmonster\t5\tTrampero Defias")
+        lines.append("questwho\t12\tgiver\tnpc\t823\tAlguacil Dughan\t1429:0.42:0.65:0000A1")
+        return lines
+
+    def build(self, *texts, ours=None):
+        root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, root)
+        folder, harvest_folder = os.path.join(root, "contributions"), os.path.join(root, "harvest")
+        os.makedirs(folder)
+        harvest.merge(harvest_folder, {name: {} for name in harvest.FILES})
+        for name, rows in (ours or {}).items():
+            {"vendor_items": vendors_write, "quests": quests_write}[name](harvest_folder, rows)
+        with open(os.path.join(folder, "texts.txt"), "w", encoding="utf-8") as out:
+            for t in texts:
+                out.write(plain(t))
+        return contributions.build(folder, harvest_folder, flat) + (folder, harvest_folder)
+
+    def test_kills_drops_opened_pools_and_loot_are_added_up_every_players(self):
+        a = text("a", "kill\t40\tesES\tMinero kobold\t3\t60:1\t1429\t0.4\t0.5\thostile",
+                 "drop\t2589\tesES\tPano de lino\tnpc\t40\t1429\t0.4\t0.5\t",
+                 "drop\t2589\tesES\tPano de lino\tnpc\t263389\t\t\t\t3065:1",
+                 "questitem\t884\tesES\tPanuelo\t12\tnpc\t116\tBandido\t1429\t0.5\t0.5\t",
+                 "opened\t2843\tesES\tCofre maltrecho\t1429\t0.3\t0.3",
+                 "pool\tesES\tBanco de peces\t1432\t0.4\t0.4",
+                 "loot\t40\t12\t60:4\t2589::9:11 884:60:2:2")
+        agreed, review, problems, folder, ours = self.build(a, a)  # sent twice: counts once
+        self.assertEqual([], problems)
+        self.assertEqual(1, len(agreed["creature_kills"]))  # one player is enough: added up
+        self.assertEqual("60:1", list(agreed["creature_kills"].values())[0]["quests"])
+        self.assertEqual(2, len(agreed["item_drop_points"]))
+        inside = [r for r in agreed["item_drop_points"].values() if r["instance"]]
+        self.assertEqual((3065, 1, ""), (inside[0]["instance"], inside[0]["difficulty"], inside[0]["uiMap"]))
+        self.assertEqual(1, len(agreed["quest_item_drops"]))
+        self.assertEqual(1, len(agreed["opened_objects"]))
+        self.assertEqual(1, len(agreed["fishing_pools"]))
+        try:
+            harvest.EXTRA[:] = [os.path.join(folder, contributions.AGREED)]
+            totals = lootcounts.totals(lootcounts.read(ours))
+            self.assertEqual((12, 9, 11), totals[(40, 2589, None)])
+            self.assertEqual((4, 2, 2), totals[(40, 884, 60)])
+            self.assertEqual(1, len(creatures.read(ours)))  # the generator reads them next to ours
+            self.assertEqual({}, creatures.read(ours, extra=False))
+        finally:
+            harvest.EXTRA[:] = []
+
+    def test_loot_of_two_texts_adds_up(self):
+        a1 = text("a", "loot\t40\t12\t\t2589::9:11")
+        a2 = text("a", "loot\t40\t8\t\t2589::1:1")
+        agreed, _, _, folder, ours = self.build(a1, a2)
+        self.assertEqual((20, 10, 12), lootcounts.totals(agreed["loot_counts"])[(40, 2589, None)])
+
+    def test_sightings_are_grouped_like_npcs(self):
+        def seen(c, x):
+            return text(c, "sighting\t61\tesES\tThuros\t11\trare\thostile\t1429\t%s\t0.5\t" % x)
+        agreed, review, _, _, _ = self.build(seen("a", 0.5), seen("b", 0.502), seen("c", 0.9))
+        self.assertEqual([("61", 0.501)], [(r["npc"], r["x"]) for r in agreed["creature_sightings"].values()])
+        self.assertEqual(["sightings"], [r["kind"] for r in review])
+
+    def test_a_vendors_item_needs_enough_players_and_keeps_the_most_reported_price(self):
+        def stock(c, price):
+            return text(c, "stock\t1214\tesES\tAldren\t2320:%d:1:: 2321:10:1:1:" % price)
+        agreed, review, _, _, _ = self.build(stock("a", 10), stock("b", 10), stock("c", 12))
+        self.assertEqual({(1214, 2320), (1214, 2321)}, set(agreed["vendor_items"]))
+        self.assertEqual(10, agreed["vendor_items"][(1214, 2320)]["price"])
+        self.assertEqual(1, agreed["vendor_items"][(1214, 2321)]["limited"])
+        agreed, review, _, _, _ = self.build(stock("a", 10))
+        self.assertEqual({}, agreed["vendor_items"])
+        self.assertEqual(2, len(review))
+        ours = {"vendor_items": {(1214, 2320): {"npc": 1214, "item": 2320, "price": 9, "quantity": 1}}}
+        agreed, _, _, _, _ = self.build(stock("a", 10), stock("b", 10), ours=ours)
+        self.assertEqual({(1214, 2321)}, set(agreed["vendor_items"]))  # ours wins
+
+    def test_a_trainers_spell_needs_enough_players_and_never_their_state(self):
+        def training(c, state):
+            return text(c, "training\t5499\tesES\tLilyssia\t171\t2259:1:0:10::%s 3170:5:50:50:2454:used" % state)
+        agreed, review, _, _, _ = self.build(training("a", "available"), training("b", "unavailable"))
+        self.assertEqual({(5499, 2259), (5499, 3170)}, set(agreed["trainer_spells"]))
+        self.assertEqual(2454, agreed["trainer_spells"][(5499, 3170)]["item"])
+        self.assertNotIn("state", agreed["trainer_spells"][(5499, 2259)])
+
+    def test_a_quest_text_enters_when_enough_players_sent_the_same(self):
+        agreed, review, _, _, _ = self.build(text("a", *self.quest()), text("b", *self.quest(text="Hola,  chico ")),
+                                             text("c", *self.quest(sex="3", text="Hola, chica", other="Hola, chico")))
+        row = agreed["quests"][12]
+        self.assertEqual(("Las Milicias", "esES", 5, 250), (row["title"], row["locale"], row["level"], row["xp"]))
+        self.assertEqual(("Hola, chico", {"text": 2}, {"text": "Hola, chica"}), (row["text"], row["sexes"], row["other"]))
+        self.assertEqual([[1, 1]], row["rewards"])
+        self.assertEqual(13, row["next"])
+        self.assertEqual([["monster", 5, "Trampero Defias"]], row["objectives"])
+        self.assertEqual([(823, "Alguacil Dughan")], [(g["id"], g["name"]) for g in row["givers"]])
+        self.assertEqual([], review)
+
+    def test_differing_quest_texts_are_left_for_review(self):
+        agreed, review, _, _, _ = self.build(text("a", *self.quest(other="")), text("b", *self.quest(text="Otro", other="")))
+        self.assertIsNone(agreed["quests"][12]["text"])  # the title agreed, the text not
+        self.assertEqual(["12:esES:text"], [r["key"] for r in review])
+        agreed, review, _, _, _ = self.build(text("a", *self.quest()), text("b", *self.quest(title="Otra")))
+        self.assertEqual({}, agreed["quests"])  # no agreed title: left out
+
+    def test_one_player_or_a_quest_we_have_adds_nothing(self):
+        agreed, review, _, _, _ = self.build(text("a", *self.quest()))
+        self.assertEqual(({}, ["12:esES"]), (agreed["quests"], [r["key"] for r in review]))
+        ours = {"quests": {12: {"quest": 12, "locale": "esES", "title": "Las Milicias del Pueblo"}}}
+        agreed, review, _, _, _ = self.build(text("a", *self.quest()), text("b", *self.quest()), ours=ours)
+        self.assertEqual(({}, []), (agreed["quests"], review))
+
+    def test_a_kind_with_no_rule_is_reported(self):
+        _, _, problems, _, _ = self.build(text("a", "rocket\t1\t2", "rocket\t3"))
+        self.assertEqual([("", "2 line(s) of kind 'rocket' with no rule (newer than this generator?)")], problems)
+
+
+def vendors_write(folder, rows):
+    vendors.write(folder, rows)
+
+
+def quests_write(folder, rows):
+    quests.write(folder, rows)
 
 
 if __name__ == "__main__":

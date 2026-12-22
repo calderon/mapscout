@@ -16,19 +16,44 @@ contributions/agreed/ with the columns of the harvest's files (harvest.py
 reads them next to its own, never into them) and the rest to
 contributions/review.csv, for review. Both are made again on each run.
 
-The other kinds of lines (quests, kills, drops, stock, loot counts...) are
-read but not used yet (#486).
+The other kinds of lines (#486), each with its rule (RULES):
+  * added up, every player's (no vote): kills, drops, quest items, objects
+    opened, fishing pools (approximate: they only ever make an area) and
+    loot counts (each text a batch of its own: a text sent twice counts once)
+  * grouped like NPCs: sightings of rares and world bosses
+  * voted: an item in a vendor's stock, a spell a trainer teaches, enter
+    when MIN_CONTRIBUTORS players saw it there; price, level, cost... keep
+    the most reported value (the player's own state is never used)
+  * quests, per quest: in the language most players sent it in, a text
+    enters when MIN_CONTRIBUTORS players sent the same one (spaces
+    normalized), per field and character sex; differing texts are left
+    for review; a quest without an agreed title is left out
+Our harvest wins: something it has (a vendor's item, a trainer's spell, a
+quest) takes nothing from players. A kind of line with no rule is reported,
+never dropped silently.
 """
 
 import base64
 import csv
 import glob
+import hashlib
+import json
 import os
 import re
 import zlib
+from collections import Counter, OrderedDict
 
 import consensus
+import creatures
+import drops
 import harvest
+import lootcounts
+import opened
+import pools
+import questitems
+import quests
+import trainerspells
+import vendors
 
 FORMAT = "1"
 BLOCK = re.compile(r"-----BEGIN MAPSCOUT (\d+) (PLAIN|DEFLATE)-----\s*\n(.*?)\n?-----END MAPSCOUT-----", re.S)
@@ -93,25 +118,50 @@ def _number(value):
         return None
 
 
-def reports(texts):
+# Lines that belong to the line before them
+FOLLOWERS = {"objectactivities", "questtext", "questobjective", "questwho"}
+
+
+def reports(texts, others=None, unknown=None):
     """{harvest file: [row with its "contributor"]} of the places in the
-    inner texts, and [problem]"""
+    inner texts, and [problem]. others, when given, gets {kind: [(text ID,
+    contributor, saved-like record)]} of the other kinds (see RULES);
+    unknown, {tag: lines} of the kinds with no rule"""
     out = {name: [] for name, _ in PLACES.values()}
     problems = []
+    seen_texts = set()
     for text in texts:
         parsed = parse(text)
         if isinstance(parsed, str):
             problems.append(parsed)
             continue
+        text_id = hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
+        if text_id in seen_texts:
+            continue  # the same text sent twice counts once
+        seen_texts.add(text_id)
         contributor, _, records = parsed
         last = None
+        quest = None
         for tag, fields in records:
             if tag == "objectactivities" and last is not None:  # the meeting stone just before
                 last["activities"] = (fields[0] if fields else "").strip()
                 continue
+            if tag in ("questtext", "questobjective", "questwho"):
+                if quest is not None:
+                    _add_to_quest(quest, tag, fields)
+                continue
             last = None
+            if tag in RULES:
+                record = READERS[tag](fields)
+                if record is not None and others is not None:
+                    others.setdefault(tag, []).append((text_id, contributor, record))
+                quest = record if tag == "quest" else None
+                continue
+            quest = None
             if tag not in PLACES:
-                continue  # read, not used yet (#486), or a kind newer than this reader
+                if unknown is not None:
+                    unknown[tag] = unknown.get(tag, 0) + 1
+                continue
             name, columns = PLACES[tag]
             row = {column: (fields[i] if i < len(fields) else "") for i, column in enumerate(columns)}
             ui_map, x, y = _number(row["uiMap"]), _number(row["x"]), _number(row["y"])
@@ -135,29 +185,53 @@ def read_folder(folder):
 
 
 def build(folder, harvest_folder, distance):
-    """Reads contributions/, agrees on its places and writes agreed/ and
+    """Reads contributions/, applies each kind's rule and writes agreed/ and
     review.csv: ({file: agreed rows}, [review rows], [(file, problem)])"""
     texts, problems = read_folder(folder)
-    found, wrong = reports(texts)
+    others, unknown = {}, {}
+    found, wrong = reports(texts, others, unknown)
     problems += [("", p) for p in wrong]
+    problems += [("", "%d line(s) of kind %r with no rule (newer than this generator?)" % (n, tag))
+                 for tag, n in sorted(unknown.items())]
     agreed, review = {}, []
     for name, rows in found.items():
         ours = list(harvest.read(harvest_folder, name, extra=False).values())
         agreed[name], left = consensus.agree(name, rows, ours, distance)
         review += left
+    agreed.update(added(others))
+    agreed["creature_sightings"], left = grouped_sightings(others, harvest_folder, distance)
+    review += left
+    agreed["vendor_items"], left = voted("stock", others, vendors.read(harvest_folder, extra=False))
+    review += left
+    agreed["trainer_spells"], left = voted("training", others, trainerspells.read(harvest_folder, extra=False))
+    review += left
+    agreed["quests"], left = agreed_quests(others, quests.read(harvest_folder, extra=False))
+    review += left
     write(folder, agreed, review)
     return agreed, review, problems
+
+
+# How each file of agreed/ is written: the harvest's own writers
+WRITERS = {
+    "creature_kills": creatures.write, "creature_sightings": creatures.write_sightings,
+    "item_drop_points": drops.write, "quest_item_drops": questitems.write, "opened_objects": opened.write,
+    "fishing_pools": pools.write, "vendor_items": vendors.write, "trainer_spells": trainerspells.write,
+    "quests": quests.write, "loot_counts": lootcounts.write,
+}
 
 
 def write(folder, agreed, review):
     out = os.path.join(folder, AGREED)
     os.makedirs(out, exist_ok=True)
+    for path in glob.glob(os.path.join(out, "*.csv")):
+        os.remove(path)  # made again on every run
+    for name, write_rows in WRITERS.items():
+        if agreed.get(name):
+            write_rows(out, agreed[name])
     for name, columns in harvest.FILES.items():
         path = os.path.join(out, name + ".csv")
         rows = agreed.get(name) or []
         if not rows:
-            if os.path.exists(path):
-                os.remove(path)
             continue
         with open(path, "w", newline="", encoding="utf-8") as target:
             writer = csv.DictWriter(target, fieldnames=columns, lineterminator="\n")
@@ -174,3 +248,326 @@ def write(folder, agreed, review):
         writer.writeheader()
         for row in review:
             writer.writerow({c: row.get(c, "") for c in REVIEW_COLUMNS})
+
+
+# The other kinds of lines (#486) ---------------------------------------------
+
+def _f(fields, i):
+    return fields[i] if i < len(fields) else ""
+
+
+def _place(record, fields, at):
+    """map, x, y of a line's fields from at on, when given"""
+    ui_map, x, y = _number(_f(fields, at)), _number(_f(fields, at + 1)), _number(_f(fields, at + 2))
+    if ui_map and x is not None and y is not None:
+        record.update(map=int(ui_map), x=x, y=y)
+    return record
+
+
+def _instance(record, text):
+    instance, _, difficulty = (text or "").partition(":")
+    if instance.isdigit():
+        record.update(instance=int(instance), difficulty=int(difficulty) if difficulty.isdigit() else 0)
+    return record
+
+
+def _ints(text):
+    return [int(v) for v in (text or "").split() if v.lstrip("-").isdigit()]
+
+
+def _read_kill(f):
+    return _place({"npc": _f(f, 0), "locale": _f(f, 1), "name": _f(f, 2), "level": _f(f, 3),
+                   "quests": (_f(f, 4) or "").split(), "reaction": _f(f, 8)}, f, 5)
+
+
+def _read_sighting(f):
+    return _place({"npc": _f(f, 0), "locale": _f(f, 1), "name": _f(f, 2), "level": _f(f, 3), "rank": _f(f, 4),
+                   "reaction": _f(f, 5), "radius": _f(f, 9)}, f, 6)
+
+
+def _read_opened(f):
+    return _place({"object": _f(f, 0), "locale": _f(f, 1), "name": _f(f, 2)}, f, 3)
+
+
+def _read_pool(f):
+    return _place({"locale": _f(f, 0), "name": _f(f, 1)}, f, 2)
+
+
+def _read_drop(f):
+    return _instance(_place({"item": _f(f, 0), "locale": _f(f, 1), "name": _f(f, 2), "source": _f(f, 3),
+                             "sourceID": _f(f, 4)}, f, 5), _f(f, 8))
+
+
+def _read_questitem(f):
+    return _instance(_place({"item": _f(f, 0), "locale": _f(f, 1), "name": _f(f, 2), "quests": _ints(_f(f, 3)),
+                             "source": _f(f, 4), "sourceID": _f(f, 5), "sourceName": _f(f, 6)}, f, 7), _f(f, 10))
+
+
+def _parts(text, names):
+    out = []
+    for part in (text or "").split():
+        values = part.split(":")
+        out.append({name: (values[i] if i < len(values) else "") for i, name in enumerate(names)})
+    return out
+
+
+def _read_stock(f):
+    items = {}
+    for each in _parts(_f(f, 3), ["item", "price", "quantity", "limited", "extended"]):
+        items[each["item"]] = {"price": each["price"], "quantity": each["quantity"] or 1,
+                               "limited": each["limited"] == "1", "extended": each["extended"] == "1"}
+    return {"npc": _f(f, 0), "locale": _f(f, 1), "name": _f(f, 2), "items": items}
+
+
+def _read_training(f):
+    services = {}
+    for each in _parts(_f(f, 4), ["spell", "level", "rank", "cost", "item", "state"]):
+        services[each["spell"]] = {"level": each["level"], "rank": each["rank"], "cost": each["cost"],
+                                   "item": each["item"]}  # the player's state: never used
+    return {"npc": _f(f, 0), "locale": _f(f, 1), "name": _f(f, 2), "skill": _f(f, 3), "services": services}
+
+
+def _read_loot(f):
+    quests_looted = {q["quest"]: q["loots"] for q in _parts(_f(f, 2), ["quest", "loots"])}
+    items = {}
+    for each in _parts(_f(f, 3), ["item", "quest", "times", "units"]):
+        key = each["item"] + (":" + each["quest"] if each["quest"] else "")
+        items[key] = {"item": each["item"], "quest": each["quest"], "times": each["times"], "units": each["units"]}
+    return {"npc": _f(f, 0), "loots": _f(f, 1), "quests": quests_looted, "items": items}
+
+
+def _items(text):
+    return [{"id": int(i), "count": int(c or 1)} for i, _, c in (p.partition(":") for p in (text or "").split())
+            if i.isdigit()]
+
+
+def _read_quest(f):
+    if not _f(f, 0).isdigit():
+        return None
+    record = {"id": int(_f(f, 0)), "locale": _f(f, 1), "title": _f(f, 2), "objectives": [], "givers": {},
+              "enders": {}, "sexes": {}, "other": {}}
+    for i, field in ((3, "level"), (4, "group"), (5, "frequency"), (7, "tag"), (12, "money"), (13, "xp"),
+                     (14, "requiredMoney"), (19, "next")):
+        value = _number(_f(f, i))
+        record[field] = int(value) if value is not None else None
+    for i, field in ((6, "repeatable"), (8, "elite"), (9, "dungeon"), (10, "raid"), (11, "timed")):
+        record[field] = _f(f, i) == "1" or None
+    record["rewards"], record["choices"] = _items(_f(f, 15)), _items(_f(f, 16))
+    record["spells"], record["required"] = _ints(_f(f, 17)), _items(_f(f, 18))
+    record["provided"] = _items(_f(f, 20))
+    return record
+
+
+def _unescape(text):
+    return re.sub(r"\\(.)", lambda m: "\n" if m.group(1) == "n" else m.group(1), text or "")
+
+
+def _add_to_quest(quest, tag, fields):
+    if tag == "questtext":
+        field, sex, text = _f(fields, 1), _f(fields, 2), _unescape(_f(fields, 3))
+        if field not in quests.TEXTS:
+            return
+        if quest.get(field) in (None, ""):
+            quest[field] = text
+            if sex.isdigit():
+                quest["sexes"][field] = int(sex)
+        else:
+            quest["other"][field] = text  # as a character of the other sex saw it
+    elif tag == "questobjective":
+        amount = _number(_f(fields, 3))
+        quest["objectives"].append({"type": _f(fields, 2), "amount": int(amount) if amount is not None else None,
+                                    "text": _f(fields, 4)})
+    elif tag == "questwho":
+        role = {"giver": "givers", "ender": "enders"}.get(_f(fields, 1))
+        if role and _f(fields, 3):
+            spots = []
+            for part in (_f(fields, 5) or "").split():
+                values = part.split(":")
+                if len(values) >= 3 and _number(values[0]) and _number(values[1]) is not None:
+                    spots.append([int(_number(values[0])), float(values[1]), float(values[2])]
+                                 + ([values[3]] if len(values) > 3 else []))
+            who = quest[role]
+            who[len(who) + 1] = {"kind": _f(fields, 2), "id": int(_f(fields, 3)) if _f(fields, 3).isdigit()
+                                 else _f(fields, 3), "name": _f(fields, 4), "seen": spots}
+
+
+READERS = {
+    "kill": _read_kill, "sighting": _read_sighting, "opened": _read_opened, "pool": _read_pool,
+    "drop": _read_drop, "questitem": _read_questitem, "stock": _read_stock, "training": _read_training,
+    "loot": _read_loot, "quest": _read_quest,
+}
+
+# Each kind's rule: "added" (every player's, no vote), "grouped" (like NPCs),
+# "voted" (enough players saw it), "texts" (quests)
+RULES = {
+    "kill": "added", "drop": "added", "questitem": "added", "opened": "added", "pool": "added",
+    "loot": "added", "sighting": "grouped", "stock": "voted", "training": "voted", "quest": "texts",
+}
+
+
+def _saved(records):
+    """{key: record}: one text's records keyed as the harvest's would be"""
+    return OrderedDict(("contrib:%s:%d" % (text_id, i), record) for i, (text_id, _, record) in enumerate(records))
+
+
+def added(others):
+    """{harvest file name: rows} of the kinds added up: every player's"""
+    out = {}
+    for tag, module, name in (("kill", creatures, "creature_kills"), ("drop", drops, "item_drop_points"),
+                              ("questitem", questitems, "quest_item_drops"), ("opened", opened, "opened_objects"),
+                              ("pool", pools, "fishing_pools")):
+        found = module.from_saved(_saved(others.get(tag, [])))
+        if found:
+            out[name] = found
+    loot = []
+    for text_id, _, record in others.get("loot", []):
+        loot += lootcounts.from_saved("contrib:" + text_id, {record["npc"]: record})
+    if loot:
+        out["loot_counts"] = loot
+    return out
+
+
+def grouped_sightings(others, harvest_folder, distance):
+    """(agreed sighting rows, review rows): grouped like NPCs (#177)"""
+    rows = []
+    for key, row in creatures.sightings_from_saved(_saved(others.get("sighting", []))).items():
+        text_id = key.split(":")[1]
+        row["contributor"] = _contributors(others, "sighting").get(text_id, text_id)
+        rows.append(row)
+    ours = list(creatures.read_sightings(harvest_folder, extra=False).values())
+    agreed, review = consensus.agree("sightings", rows, ours, distance)
+    return {row["key"]: row for row in agreed}, review
+
+
+def _contributors(others, tag):
+    return {text_id: contributor for text_id, contributor, _ in others.get(tag, [])}
+
+
+def _most(values):
+    counts = Counter(values)
+    return sorted(counts.items(), key=lambda item: (-item[1], str(item[0])))[0][0]
+
+
+def voted(tag, others, ours, minimum=None):
+    """(agreed rows {(npc, id): row}, review rows) of a vendor's stock or a
+    trainer's spells: a row enters when enough players saw it there; each
+    field keeps the most reported value; ours (the harvest's keys) win"""
+    minimum = consensus.MIN_CONTRIBUTORS if minimum is None else minimum
+    module = vendors if tag == "stock" else trainerspells
+    seen = OrderedDict()
+    for _, contributor, record in others.get(tag, []):
+        for key, row in module.from_saved({record["npc"]: record}).items():
+            seen.setdefault(key, {})[contributor] = row  # a player's latest
+    agreed, review = {}, []
+    for key, by_player in seen.items():
+        if key in ours:
+            continue
+        if len(by_player) < minimum:
+            review.append({"kind": tag, "key": "%d:%d" % key, "contributors": len(by_player),
+                           "reports": len(by_player), "why": "only %d of %d players" % (len(by_player), minimum)})
+            continue
+        rows = list(by_player.values())
+        agreed[key] = {column: _most(row.get(column, "") for row in rows) for column in module.COLUMNS}
+    return agreed, review
+
+
+def _clean(text):
+    return " ".join((text or "").split())
+
+
+def agreed_quests(others, ours, minimum=None):
+    """(agreed quest rows {quest: row}, review rows): per quest, in the
+    language most players sent it in; each text (per field and character
+    sex) when enough players sent the same one"""
+    minimum = consensus.MIN_CONTRIBUTORS if minimum is None else minimum
+    by_quest = OrderedDict()
+    for _, contributor, record in others.get("quest", []):
+        row = quests.from_saved({record["id"]: record})[record["id"]]
+        by_quest.setdefault(record["id"], {}).setdefault(row.get("locale") or "", {})[contributor] = row
+    agreed, review = {}, []
+    for quest_id, by_locale in by_quest.items():
+        if quest_id in ours:
+            continue
+        locale = sorted(by_locale, key=lambda loc: (-len(by_locale[loc]), loc))[0]
+        rows = list(by_locale[locale].values())
+        if len(rows) < minimum:
+            review.append({"kind": "quests", "key": "%d:%s" % (quest_id, locale), "contributors": len(rows),
+                           "reports": len(rows), "why": "only %d of %d players" % (len(rows), minimum)})
+            continue
+        row, differing = _quest_row(quest_id, locale, rows, minimum)
+        for field in differing:
+            review.append({"kind": "quests", "key": "%d:%s:%s" % (quest_id, locale, field),
+                           "contributors": len(rows), "reports": len(rows), "why": "players sent different texts"})
+        if row.get("title"):
+            agreed[quest_id] = row
+    return agreed, review
+
+
+def _vote_text(values, minimum):
+    """(the text enough players sent, whether they sent different ones)"""
+    values = [v for v in values if _clean(v)]
+    if not values:
+        return None, False
+    counts = Counter(_clean(v) for v in values)
+    best, n = sorted(counts.items(), key=lambda item: (-item[1], item[0]))[0]
+    if n < minimum:
+        return None, len(counts) > 1
+    original = next(v for v in values if _clean(v) == best)
+    return original, len(counts) > 1
+
+
+def _quest_row(quest_id, locale, rows, minimum):
+    row = {"quest": quest_id, "locale": locale}
+    differing = []
+    title, wrong = _vote_text([r.get("title") for r in rows], minimum)
+    row["title"] = title
+    if wrong:
+        differing.append("title")
+    for field in quests.SCALARS:
+        if field in ("locale", "title") or field in quests.TEXTS:
+            continue
+        values = [r.get(field) for r in rows if r.get(field) not in (None, "")]
+        row[field] = _most(values) if values else None
+    for field in quests.LISTS + ["objectives"]:
+        values = [json.dumps(r.get(field) or [], ensure_ascii=False) for r in rows if r.get(field)]
+        row[field] = json.loads(_most(values)) if values else []
+    row["sexes"], row["other"] = {}, {}
+    for field in quests.TEXTS:
+        by_sex = {}
+        for r in rows:
+            sex = (r.get("sexes") or {}).get(field)
+            if r.get(field):
+                by_sex.setdefault(sex, []).append(r[field])
+            if (r.get("other") or {}).get(field):
+                by_sex.setdefault(5 - sex if sex in (2, 3) else None, []).append(r["other"][field])
+        versions = {}
+        for sex, values in by_sex.items():
+            text, wrong = _vote_text(values, minimum)
+            if wrong:
+                differing.append(field)
+            if text:
+                versions[sex] = text
+        if versions:
+            first = sorted(versions, key=lambda s: (s is None, s or 0))[0]
+            row[field] = versions[first]
+            if first is not None:
+                row["sexes"][field] = first
+                other = versions.get(5 - first)
+                if other:
+                    row["other"][field] = other
+        else:
+            row[field] = None
+    for role in ("givers", "enders"):
+        found = OrderedDict()
+        for r in rows:
+            for who in {(w["kind"], w["id"]): w for w in r.get(role) or []}.values():
+                found.setdefault((who["kind"], who["id"]), []).append(who)
+        row[role] = []
+        for (kind, who_id), reports in found.items():
+            if len(reports) >= minimum:
+                spots = []
+                for w in reports:
+                    spots += harvest.spots(w.get("seen"))
+                row[role].append({"kind": kind, "id": who_id, "name": _most(w.get("name") or "" for w in reports),
+                                  "seen": harvest.spots_text(spots)})
+    return row, sorted(set(differing))

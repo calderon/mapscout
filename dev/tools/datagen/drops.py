@@ -35,6 +35,7 @@ import os
 
 import questitems
 from questitems import AREA_YARDS, MIN_POINTS, groups, outline
+import harvest
 
 POINTS = ["key", "item", "locale", "name", "source", "sourceID", "uiMap", "x", "y", "instance", "difficulty"]
 AREAS = ["item", "source", "sourceID", "uiMap", "kind", "points", "outline", "instance"]
@@ -58,12 +59,15 @@ def from_saved(saved):
     return out
 
 
-def read(folder):
-    path = os.path.join(folder, "item_drop_points.csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {row["key"]: row for row in csv.DictReader(source)}
+def read(folder, extra=True):
+    """{key: row} of harvest/item_drop_points.csv and (extra) of what players agree on (#486);
+    ours win"""
+    out = {}
+    for path in harvest.paths(folder, "item_drop_points.csv", extra):
+        with open(path, newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                out.setdefault(row["key"], row)
+    return out
 
 
 def _sort_key(row):
@@ -92,7 +96,7 @@ def merge(old, new):
 
 def import_saved(folder, saved):
     """Adds the harvest's drops to harvest/item_drop_points.csv: (added, updated)."""
-    rows = read(folder)
+    rows = read(folder, extra=False)
     added = updated = 0
     for key, row in from_saved(saved).items():
         old = rows.get(key)

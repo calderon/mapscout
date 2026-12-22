@@ -51,6 +51,7 @@ import lua
 import questitems
 from geo import to_int
 from questitems import AREA_YARDS, MIN_POINTS, groups, outline
+import harvest
 
 KILLS = ["key", "npc", "locale", "name", "level", "quests", "uiMap", "x", "y", "reaction"]
 REACTIONS = ("hostile", "neutral")
@@ -96,12 +97,15 @@ def from_saved(saved):
     return out
 
 
-def read(folder):
-    path = os.path.join(folder, "creature_kills.csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {row["key"]: row for row in csv.DictReader(source)}
+def read(folder, extra=True):
+    """{key: row} of harvest/creature_kills.csv and (extra) of what players agree on (#486);
+    ours win"""
+    out = {}
+    for path in harvest.paths(folder, "creature_kills.csv", extra):
+        with open(path, newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                out.setdefault(row["key"], row)
+    return out
 
 
 def write(folder, rows):
@@ -127,7 +131,7 @@ def merge(old, new):
 
 def import_saved(folder, saved):
     """Adds the harvest's kills to harvest/creature_kills.csv: (added, updated)."""
-    rows = read(folder)
+    rows = read(folder, extra=False)
     added = updated = 0
     for key, row in from_saved(saved).items():
         old = rows.get(key)
@@ -157,12 +161,15 @@ def sightings_from_saved(saved):
     return out
 
 
-def read_sightings(folder):
-    path = os.path.join(folder, "creature_sightings.csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {row["key"]: row for row in csv.DictReader(source)}
+def read_sightings(folder, extra=True):
+    """{key: row} of harvest/creature_sightings.csv and (extra) of what players agree on (#486);
+    ours win"""
+    out = {}
+    for path in harvest.paths(folder, "creature_sightings.csv", extra):
+        with open(path, newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                out.setdefault(row["key"], row)
+    return out
 
 
 def write_sightings(folder, rows):
@@ -177,7 +184,7 @@ def write_sightings(folder, rows):
 def import_sightings(folder, saved):
     """Adds the harvest's sightings to harvest/creature_sightings.csv:
     (added, updated). A known row only gets what it lacked."""
-    rows = read_sightings(folder)
+    rows = read_sightings(folder, extra=False)
     added = updated = 0
     for key, row in sightings_from_saved(saved).items():
         old = rows.get(key)

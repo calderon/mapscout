@@ -43,6 +43,7 @@ import csv
 import os
 
 from geo import to_int
+import harvest
 
 COLUMNS = ["npc", "item", "price", "quantity", "limited", "extended", "holidays", "anytime"]
 HOLIDAY_COLUMNS = ["id", "locale", "name"]
@@ -106,12 +107,15 @@ def from_saved(saved, names=None):
     return out
 
 
-def read(folder):
-    path = os.path.join(folder, "vendor_items.csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {(int(row["npc"]), int(row["item"])): row for row in csv.DictReader(source)}
+def read(folder, extra=True):
+    """{key: row} of harvest/vendor_items.csv and (extra) of what players agree on (#486);
+    ours win"""
+    out = {}
+    for path in harvest.paths(folder, "vendor_items.csv", extra):
+        with open(path, newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                out.setdefault((int(row["npc"]), int(row["item"])), row)
+    return out
 
 
 def write(folder, rows):
@@ -167,7 +171,7 @@ def write_holiday_names(folder, names):
 
 def import_saved(folder, saved):
     """Adds the harvest's stock to harvest/vendor_items.csv: (added, updated)."""
-    rows = read(folder)
+    rows = read(folder, extra=False)
     added = updated = 0
     names = {}
     for key, row in from_saved(saved, names).items():
@@ -185,11 +189,7 @@ def import_saved(folder, saved):
 
 def npcs(folder):
     """{npc: row} of harvest/npcs.csv (where each NPC was talked to)."""
-    path = os.path.join(folder, "npcs.csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {int(row["npc"]): row for row in csv.DictReader(source)}
+    return {int(key): row for key, row in harvest.read(folder, "npcs").items()}
 
 
 def holiday_vendors(path):

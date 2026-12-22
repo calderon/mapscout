@@ -22,7 +22,7 @@ from collections import Counter, OrderedDict
 MIN_CONTRIBUTORS = 2
 
 # Yards within which two reports are the same place, as Core/PackCheck.lua
-YARDS = {"npcs": 10, "objects": 10, "directions": 10, "entrances": 20, "graveyards": 20}
+YARDS = {"npcs": 10, "objects": 10, "directions": 10, "entrances": 20, "graveyards": 20, "sightings": 10}
 
 # What makes two reports about the same thing, per harvest file
 KEYS = {
@@ -31,6 +31,7 @@ KEYS = {
     "entrances": lambda r: (str(r["instance"]), int(r["uiMap"])),
     "directions": lambda r: (int(r["uiMap"]), r.get("locale", ""), r.get("asked", ""), r.get("name", "")),
     "graveyards": lambda r: (int(r["uiMap"]),),
+    "sightings": lambda r: (str(r["npc"]), int(r["uiMap"])),  # rares and world bosses (#486)
 }
 
 # Fields that are not the place: the most common value in a group wins
