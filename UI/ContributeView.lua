@@ -272,6 +272,32 @@ function View.Groups()
 	return list
 end
 
+-- The groups of some records (Export.Collect's picked: { kind, key, entry }),
+-- for the share window (#645): { { group, label, count, lines } } in GROUPS'
+-- order, only those with something, lines sorted
+function View.PickedGroups(picked)
+	local byGroup = {}
+	for _, item in ipairs(picked or {}) do
+		local group = groupOf(item[1], item[3])
+		local g = byGroup[group]
+		if not g then
+			g = { group = group, label = L["CONTRIBUTE_GROUP_" .. group], count = 0, lines = {} }
+			byGroup[group] = g
+		end
+		g.count = g.count + 1
+		g.lines[#g.lines + 1] = LINE[group](item[3])
+	end
+	local list = {}
+	for _, group in ipairs(View.GROUPS) do
+		local g = byGroup[group]
+		if g then
+			table.sort(g.lines)
+			list[#list + 1] = g
+		end
+	end
+	return list
+end
+
 -- "Services: 3 in all, 2 not sent" for each group that has something
 function View.CountLines(groups)
 	local lines = {}
