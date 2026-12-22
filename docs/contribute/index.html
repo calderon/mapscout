@@ -4,203 +4,359 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#17558f">
   <title>MapScout · Send what you found</title>
   <link rel="icon" href="../logo/mapscout.svg" type="image/svg+xml">
   <style>
+    /* Fonts served from here, not from Google: the page asks no one else for them (SIL OFL, see fonts/) */
+    @font-face { font-family: "Grenze"; font-weight: 800; font-display: swap; src: url("fonts/grenze-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url("fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url("fonts/alegreya-sans-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url("fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 800; font-display: swap; src: url("fonts/alegreya-sans-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "DM Mono"; font-weight: 400; font-display: swap; src: url("fonts/dm-mono-latin-400-normal.woff2") format("woff2"); }
     :root {
-      --night: #15110c;
-      --night-2: #231a10;
-      --parchment: #f3e6c4;
-      --parchment-2: #e9d6a6;
-      --ink: #2e1f0f;
-      --soft-ink: #6b563c;
-      --gold: #c8a24a;
-      --gold-dark: #8a6a22;
-      --rust: #8c2f1b;
-      --green: #2f6b2a;
+      --sea: #17558f;
+      --sea-dark: #124676;
+      --deep: #0c2f57;
+      --night: #0d2f5c;
+      --glass: #6fd0ff;
+      --brass: #f2c94c;
+      --brass-light: #ffdc6b;
+      --outline: #24160a;
+      --paper: #f6fafc;
+      --ink: #1d1a17;
+      --soft-ink: #3f5261;
+      --rust: #c8452b;
+      --title: "Grenze", Georgia, "Times New Roman", serif;
+      --code: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
       min-height: 100vh;
-      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font: 18px/1.45 "Alegreya Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+      font-variant-numeric: lining-nums;
       color: var(--ink);
-      background: radial-gradient(ellipse at top, var(--night-2), var(--night) 70%);
+      background: var(--sea);
+    }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, summary:focus-visible { outline: 3px solid var(--glass); outline-offset: 3px; }
+    h1, h2, p, ul, ol { margin: 0; }
+    h1, h2 { font-family: var(--title); font-weight: 800; }
+
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px clamp(16px, 3vw, 40px) 32px;
       display: flex;
-      justify-content: center;
-      padding: 32px 16px 48px;
+      flex-direction: column;
+      gap: 28px;
     }
-    main {
-      width: 100%;
-      max-width: 720px;
-      background: linear-gradient(180deg, var(--parchment), var(--parchment-2));
-      border: 2px solid var(--gold-dark);
-      outline: 1px solid var(--gold);
-      outline-offset: 4px;
-      border-radius: 6px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-      padding: 28px 32px 24px;
-    }
-    header {
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 8px;
+      gap: 10px;
+      font: 800 30px/1 var(--title);
+      color: #fff;
     }
-    header img { width: 56px; height: 56px; flex: none; }
-    header .brand {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-    }
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 28px;
-      line-height: 1.2;
-      margin: 2px 0 0;
-      color: #1b1108;
-    }
+    .brand img { width: 44px; height: 44px; }
     #language {
-      margin-left: auto;
-      align-self: flex-start;
-      background: none;
-      border: 1px solid var(--gold-dark);
-      color: var(--gold-dark);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font: inherit;
-      font-size: 13px;
-      cursor: pointer;
+      min-height: 44px;
+      padding: 0 18px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--sea-dark);
+      border: 2px solid var(--outline);
+      border-radius: 10px;
     }
-    #language:hover { background: rgba(200, 162, 74, 0.15); }
-    #intro { margin: 12px 0 20px; }
-    label {
-      display: block;
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: bold;
-      margin-bottom: 6px;
+    #language:hover { background: var(--deep); }
+    main { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 56px; }
+
+    /* The title and the map */
+    .hero { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; color: #fff; }
+    h1 { font-size: clamp(42px, 5.2vw, 66px); line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance; }
+    .privacy { max-width: 34em; font-size: 20px; text-wrap: pretty; }
+    #anonymous { font-weight: 800; color: var(--brass-light); }
+    .map { position: relative; margin: 12px 0 28px 16px; }
+    .frame {
+      border: 5px solid var(--outline);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--night);
+      box-shadow: 0 8px 0 var(--deep);
     }
+    .frame svg { display: block; width: 100%; height: auto; }
+    .spyglass { position: absolute; left: -5%; bottom: -8.4%; width: 45%; height: auto; transform: rotate(13deg); }
+    .lens { transition: r 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+    .beam { opacity: 0.22; transition: opacity 0.4s; }
+    .pins { display: none; }
+    [data-state="read"] .pins, [data-state="sent"] .pins { display: inline; }
+    [data-state="sent"] .beam { opacity: 0; }
+
+    /* The panel: the form, or the thanks */
+    .panel {
+      flex: 1.25 1 480px;
+      min-width: 0;
+      padding: clamp(20px, 3vw, 36px);
+      background: var(--paper);
+      border: 5px solid var(--outline);
+      border-radius: 20px;
+      box-shadow: 0 8px 0 var(--deep);
+    }
+    #form, #thanks { display: flex; flex-direction: column; gap: 22px; }
+    .steps { padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 19px; }
+    .steps li { display: flex; align-items: center; gap: 14px; counter-increment: step; }
+    .steps li::before {
+      content: counter(step);
+      flex: none;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      line-height: 1;
+      background: var(--brass);
+      border: 3px solid var(--outline);
+      border-radius: 50%;
+    }
+    .steps code {
+      font: 16px/1.5 var(--code);
+      padding: 4px 9px;
+      color: #fff;
+      background: var(--night);
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    [data-state="read"] .steps { display: none; }
+    label { display: block; margin-bottom: 8px; font-size: 20px; font-weight: 800; }
     textarea {
+      display: block;
       width: 100%;
-      min-height: 180px;
+      height: 190px;
+      min-height: 98px;
       resize: vertical;
-      padding: 12px;
-      font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 14px 16px;
+      font: 14px/1.5 var(--code);
       color: var(--ink);
-      background: #fffaf0;
-      border: 1px solid var(--gold-dark);
-      border-radius: 4px;
+      background: #fff;
+      border: 3px solid var(--outline);
+      border-radius: 12px;
     }
-    textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
-    #result {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(138, 106, 34, 0.45);
+    textarea::placeholder { color: #5c6d7b; opacity: 1; }
+    textarea:focus { outline: 4px solid var(--glass); }
+    [data-state="read"] textarea { height: 98px; }
+    [data-state="wrong"] textarea { border-color: var(--rust); }
+
+    #result { display: flex; flex-direction: column; }
+    .problems {
+      margin-bottom: 8px;
+      padding: 14px 16px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-weight: 500;
+      color: #7d1f0d;
+      background: #fde6df;
+      border-radius: 12px;
     }
-    h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 20px;
-      margin: 0 0 4px;
+    .problems li { display: flex; gap: 12px; overflow-wrap: anywhere; }
+    .problems li::before {
+      content: "!";
+      flex: none;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      line-height: 1;
+      color: #fff;
+      background: var(--rust);
+      border-radius: 50%;
     }
-    .summary { margin: 0 0 12px; color: var(--soft-ink); }
-    details {
-      border-bottom: 1px solid rgba(138, 106, 34, 0.25);
-      padding: 6px 0;
+    .holds {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 16px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--outline);
     }
+    .holds h2 { font-size: 32px; line-height: 1.1; }
+    .summary { font-weight: 700; color: var(--soft-ink); }
+    details { border-bottom: 1px solid #c3d2dd; }
     summary {
       display: flex;
-      justify-content: space-between;
-      cursor: pointer;
+      align-items: center;
+      gap: 12px;
+      min-height: 46px;
+      padding: 6px;
+      font-weight: 500;
+      line-height: 1.25;
       list-style: none;
-      padding: 2px 0;
+      cursor: pointer;
     }
     summary::-webkit-details-marker { display: none; }
+    summary:hover { background: #e3eef6; }
     summary::before {
-      content: "▸";
-      color: var(--gold-dark);
-      width: 1.2em;
+      content: "";
       flex: none;
+      border: solid transparent;
+      border-width: 6px 0 6px 9px;
+      border-left-color: var(--sea);
       transition: transform 0.15s;
     }
     details[open] summary::before { transform: rotate(90deg); }
-    summary span:first-of-type { flex: 1; }
+    summary span:first-of-type { flex: 1; min-width: 0; }
     .count {
-      font-variant-numeric: tabular-nums;
-      font-weight: bold;
-      color: var(--gold-dark);
+      flex: none;
+      min-width: 38px;
+      padding: 3px 9px;
+      text-align: center;
+      font-weight: 800;
+      font-variant-numeric: lining-nums tabular-nums;
+      background: var(--brass);
+      border-radius: 8px;
     }
-    details ul { margin: 4px 0 6px 1.2em; padding-left: 1em; color: var(--soft-ink); }
-    details li.more { list-style: none; font-style: italic; }
-    .note { margin: 8px 0 0; color: var(--soft-ink); font-style: italic; }
-    .problems {
-      margin: 0 0 12px;
-      padding: 10px 14px 10px 32px;
-      background: rgba(140, 47, 27, 0.09);
-      border-left: 3px solid var(--rust);
-      color: var(--rust);
-    }
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 20px;
-    }
+    details ul { padding: 0 12px 12px 27px; list-style: none; color: var(--soft-ink); overflow-wrap: anywhere; }
+    .more, .note { font-style: italic; }
+    .note { margin-top: 8px; color: var(--soft-ink); }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    #turnstile:empty { display: none; }
     #send {
-      font: inherit;
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: bold;
-      font-size: 17px;
-      color: #fff6dc;
-      background: linear-gradient(180deg, #a8341c, #6e2312);
-      border: 1px solid #3d1208;
-      border-radius: 4px;
-      padding: 9px 28px;
-      box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.35), 0 2px 4px rgba(0, 0, 0, 0.3);
-      cursor: pointer;
+      flex: 1 0 160px;
+      min-height: 62px;
+      padding: 0 32px;
+      font: 800 28px/1 var(--title);
+      color: var(--outline);
+      background: var(--brass);
+      border: 4px solid var(--outline);
+      border-radius: 14px;
+      box-shadow: 0 5px 0 var(--outline);
     }
-    #send:hover:not(:disabled) { filter: brightness(1.12); }
-    #send:disabled { filter: grayscale(0.8) opacity(0.55); cursor: default; }
-    #soon { margin: 0; color: var(--soft-ink); font-size: 14px; }
-    .message { margin: 14px 0 0; min-height: 1em; }
-    .message.done { color: var(--green); font-weight: bold; }
-    .message.wrong { color: var(--rust); }
-    footer {
-      margin-top: 24px;
-      font-size: 13px;
-      color: var(--soft-ink);
+    #send:hover:not(:disabled) { background: var(--brass-light); }
+    #send:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--outline); }
+    #send:disabled { color: #50616f; background: #dbe4eb; border-color: #9aabb8; box-shadow: none; cursor: not-allowed; }
+    #soon { flex: 1 1 100%; color: var(--soft-ink); }
+    .message:empty { display: none; }
+    .message.wrong { font-weight: 500; color: #7d1f0d; }
+
+    #thanks { align-items: flex-start; gap: 20px; padding: 12px 0; font-size: 20px; }
+    #thanks svg { width: 72px; height: 72px; }
+    #thanks h2 { font-size: 44px; line-height: 1.02; outline: none; }
+    .next { padding: 18px 20px; background: #dceefa; border-radius: 12px; text-wrap: pretty; }
+    #again {
+      min-height: 48px;
+      padding: 0 22px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+      border: 3px solid var(--outline);
+      border-radius: 12px;
     }
-    @media (max-width: 520px) {
-      main { padding: 22px 18px 20px; }
-      h1 { font-size: 23px; }
-      header img { width: 44px; height: 44px; }
+    #again:hover { background: #e3eef6; }
+    footer { font-size: 16px; color: #fff; }
+
+    @media (max-width: 390px) { /* room for the check's 300 pixels */
+      .page { padding-left: 10px; padding-right: 10px; }
+      .panel { padding: 20px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lens, .beam, summary::before { transition: none; }
     }
   </style>
 </head>
-<body>
-  <main>
+<body data-state="empty">
+  <div class="page">
     <header>
-      <img src="../logo/mapscout.svg" alt="">
-      <div>
-        <div class="brand">MapScout</div>
-        <h1 id="title">Send what you found</h1>
-      </div>
+      <div class="brand"><img src="../logo/mapscout.svg" alt="">MapScout</div>
       <button id="language" type="button">Español</button>
     </header>
-    <p id="intro"></p>
-    <label id="paste-label" for="text">Your MapScout text</label>
-    <textarea id="text" spellcheck="false" autocomplete="off"></textarea>
-    <section id="result" hidden aria-live="polite"></section>
-    <div id="turnstile"></div>
-    <div class="actions">
-      <button id="send" type="button" disabled>Send</button>
-      <p id="soon" hidden></p>
-    </div>
-    <p id="message" class="message" aria-live="polite"></p>
+    <main>
+      <section class="hero">
+        <h1 id="title">Send what you found</h1>
+        <p class="privacy"><strong id="anonymous"></strong><span id="anonymous-rest"></span></p>
+        <div class="map">
+          <div class="frame">
+          <svg viewBox="0 0 640 420" aria-hidden="true">
+          <defs>
+          <path id="land" d="M250 60C300 30 380 48 430 36C500 20 575 60 590 120C604 172 560 200 572 250C584 300 540 372 470 380C410 388 380 350 330 356C280 362 236 330 244 282C250 246 286 236 276 200C266 168 214 160 212 120C210 92 226 74 250 60Z"></path>
+          <path id="island" d="M70 210C100 186 150 196 160 228C170 260 140 296 104 294C66 292 44 236 70 210Z"></path>
+          <path id="islet" d="M110 64C130 50 160 60 158 82C156 100 126 108 110 96C98 86 100 72 110 64Z"></path>
+          <clipPath id="in-land"><use href="#land"></use></clipPath>
+          <clipPath id="in-lens"><circle class="lens" cx="430" cy="172" r="104"></circle></clipPath>
+          <g id="mountain"><path d="M-26 20L0 -24L26 20Z" fill="#b9aa92" stroke="#24160a" stroke-width="4" stroke-linejoin="round"></path><path d="M-10 -7L0 -24L10 -7L3 -3L-3 -9Z" fill="#ffffff" stroke="#24160a" stroke-width="3" stroke-linejoin="round"></path></g>
+          <g id="tree"><path d="M0 8V18" stroke="#24160a" stroke-width="5" stroke-linecap="round"></path><path d="M-12 9L0 -17L12 9Z" fill="#2f7d46" stroke="#24160a" stroke-width="3.5" stroke-linejoin="round"></path></g>
+          <g id="house"><path d="M-11 0H11V15H-11Z" fill="#fff0cc" stroke="#24160a" stroke-width="3.5" stroke-linejoin="round"></path><path d="M-16 1L0 -14L16 1Z" fill="#c8452b" stroke="#24160a" stroke-width="3.5" stroke-linejoin="round"></path></g>
+          <g id="pin"><path d="M0 0C-4 -10 -14 -16 -14 -27A14 14 0 0 1 14 -27C14 -16 4 -10 0 0Z" fill="#f2c94c" stroke="#24160a" stroke-width="4" stroke-linejoin="round"></path><circle cx="0" cy="-27" r="4.5" fill="#24160a"></circle></g>
+          </defs>
+          <rect width="640" height="420" fill="#0d2f5c"></rect>
+          <g fill="#1a4578" stroke="#3a6ba3" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"><use href="#land"></use><use href="#island"></use><use href="#islet"></use></g>
+          <polygon id="beam" class="beam" points="188,236 386,78 474,266 226,316" fill="#a8e4ff"></polygon>
+          <g clip-path="url(#in-lens)">
+          <rect width="640" height="420" fill="#62c4ee"></rect>
+          <g fill="none" stroke="#a5e2fb" stroke-width="22" stroke-linejoin="round"><use href="#land"></use><use href="#island"></use><use href="#islet"></use></g>
+          <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"><path d="M36 130q9 -8 18 0t18 0"></path><path d="M180 384q9 -8 18 0t18 0"></path><path d="M590 340q9 -8 18 0t18 0"></path><path d="M176 30q9 -8 18 0t18 0"></path></g>
+          <g fill="#8fc65b" stroke="#24160a" stroke-width="5"><use href="#island"></use><use href="#islet"></use></g>
+          <use href="#land" fill="#8fc65b"></use>
+          <g clip-path="url(#in-land)">
+          <path d="M424 0H640V130C590 150 560 108 510 122C474 132 452 118 436 98C420 80 404 40 424 0Z" fill="#eef5f8"></path>
+          <path d="M200 270C290 250 330 290 400 286C470 282 520 320 640 290V420H200Z" fill="#edcf86"></path>
+          <path d="M200 60C260 90 330 80 350 130C362 170 300 200 260 190L190 160Z" fill="#5fa84e"></path>
+          <path d="M486 128C470 170 500 196 466 226C440 250 452 300 420 390" fill="none" stroke="#24160a" stroke-width="16"></path>
+          <path d="M486 128C470 170 500 196 466 226C440 250 452 300 420 390" fill="none" stroke="#62c4ee" stroke-width="8"></path>
+          <path d="M300 170C350 200 380 176 408 206C440 236 500 236 540 226" fill="none" stroke="#8a5a24" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round"></path>
+          </g>
+          <use href="#land" fill="none" stroke="#24160a" stroke-width="5"></use>
+          <use href="#mountain" x="448" y="98"></use><use href="#mountain" x="492" y="84"></use><use href="#mountain" x="534" y="104"></use>
+          <use href="#tree" x="256" y="106"></use><use href="#tree" x="284" y="120"></use><use href="#tree" x="314" y="104"></use><use href="#tree" x="300" y="148"></use><use href="#tree" x="350" y="146"></use><use href="#tree" x="374" y="128"></use><use href="#tree" x="396" y="150"></use>
+          <use href="#tree" x="92" y="240"></use><use href="#tree" x="120" y="254"></use>
+          <use href="#house" x="392" y="222"></use><use href="#house" x="420" y="238"></use><use href="#house" x="532" y="204"></use><use href="#house" x="350" y="316"></use>
+          <g class="pins"><use href="#pin" x="404" y="206"></use><use href="#pin" x="480" y="172"></use><use href="#pin" x="450" y="84"></use><use href="#pin" x="504" y="250"></use><use href="#pin" x="372" y="116"></use><use href="#pin" x="286" y="104"></use><use href="#pin" x="350" y="304"></use><use href="#pin" x="530" y="318"></use></g>
+          </g>
+          <circle class="lens" cx="430" cy="172" r="104" fill="none" stroke="#24160a" stroke-width="18"></circle>
+          <circle class="lens" cx="430" cy="172" r="104" fill="none" stroke="#f2c94c" stroke-width="8"></circle>
+          </svg>
+          </div>
+          <img class="spyglass" src="../logo/mapscout.svg" alt="">
+        </div>
+      </section>
+      <section class="panel">
+        <div id="form">
+          <ol class="steps">
+            <li><span><span id="step-1"></span><code>/ms contribute</code></span></li>
+            <li><span id="step-2"></span></li>
+            <li><span id="step-3"></span></li>
+          </ol>
+          <div>
+            <label id="paste-label" for="text">Your MapScout text</label>
+            <textarea id="text" spellcheck="false" autocomplete="off"></textarea>
+          </div>
+          <section id="result" hidden aria-live="polite"></section>
+          <div class="actions">
+            <div id="turnstile"></div>
+            <button id="send" type="button" disabled>Send</button>
+            <p id="soon" hidden></p>
+          </div>
+          <p id="message" class="message" aria-live="polite"></p>
+        </div>
+        <div id="thanks" hidden>
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="32" fill="#8fc65b" stroke="#24160a" stroke-width="5"/><path d="M21 37L32 48L52 26" fill="none" stroke="#24160a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2 id="thanks-title" tabindex="-1"></h2>
+          <p id="thanks-got"></p>
+          <p class="next"><span id="next-before"></span><strong id="next-button"></strong><span id="next-after"></span></p>
+          <button id="again" type="button"></button>
+        </div>
+      </section>
+    </main>
     <footer id="footer"></footer>
-  </main>
+  </div>
   <script type="module" src="page.js"></script>
 </body>
 </html>

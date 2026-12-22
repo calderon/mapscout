@@ -14,7 +14,8 @@ const TEXTS = {
   en: {
     lang: "en",
     title: "Send what you found",
-    intro: "Paste here the text MapScout gave you in the game (type /ms contribute and copy the text of the window). We'll show you what it holds before you send it. It's 100% anonymous: no names of characters, guilds or realms, and no account needed.",
+    anonymous: ["It's 100% anonymous:", " no names of characters, guilds or realms, and no account needed."],
+    steps: ["In the game, type ", "Copy the text of the window and paste it here.", "We'll show you what it holds before you send it."],
     paste: "Your MapScout text",
     placeholder: "-----BEGIN MAPSCOUT 1 DEFLATE-----\n...\n-----END MAPSCOUT-----",
     holds: "What it holds",
@@ -26,7 +27,10 @@ const TEXTS = {
     send: "Send",
     sending: "Sending…",
     soon: "Sending opens very soon. You can already check your text here.",
-    sent: "Thank you! We got it. Back in the game, press «I sent it» so MapScout marks those entries as sent.",
+    thanks: "Thank you!",
+    got: "We got it.",
+    next: ["Back in the game, press ", "«I sent it»", " so MapScout marks those entries as sent."],
+    again: "Send another text",
     failed: "It couldn't be sent: ",
     check: "Please complete the check above first.",
     other: "Español",
@@ -48,7 +52,8 @@ const TEXTS = {
   es: {
     lang: "es",
     title: "Envía lo que has descubierto",
-    intro: "Pega aquí el texto que te dio MapScout en el juego (escribe /ms contribute y copia el texto de la ventana). Te enseñamos lo que contiene antes de enviarlo. Es 100% anónimo: ni nombres de personajes, hermandades o reinos, ni hace falta cuenta.",
+    anonymous: ["Es 100% anónimo:", " ni nombres de personajes, hermandades o reinos, ni hace falta cuenta."],
+    steps: ["En el juego, escribe ", "Copia el texto de la ventana y pégalo aquí.", "Te enseñamos lo que contiene antes de enviarlo."],
     paste: "Tu texto de MapScout",
     placeholder: "-----BEGIN MAPSCOUT 1 DEFLATE-----\n...\n-----END MAPSCOUT-----",
     holds: "Lo que contiene",
@@ -60,7 +65,10 @@ const TEXTS = {
     send: "Enviar",
     sending: "Enviando…",
     soon: "El envío se abre muy pronto. Ya puedes comprobar tu texto aquí.",
-    sent: "¡Gracias por colaborar! Lo hemos recibido. En el juego, pulsa «Ya lo he enviado» para que MapScout marque esos datos como enviados.",
+    thanks: "¡Gracias por colaborar!",
+    got: "Lo hemos recibido.",
+    next: ["En el juego, pulsa ", "«Ya lo he enviado»", " para que MapScout marque esos datos como enviados."],
+    again: "Enviar otro texto",
     failed: "No se ha podido enviar: ",
     check: "Completa antes la comprobación de arriba.",
     other: "English",
@@ -87,6 +95,24 @@ const $ = (id) => document.getElementById(id);
 let language = (navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en";
 let last = null; // the last text read
 let token = ""; // Turnstile's
+let sent = false; // the last text went through: the thanks are shown
+
+// The map beside the title: how far the spyglass sees in each state
+const LENS = { x: 430, y: 172, radius: { empty: 104, wrong: 104, read: 138, sent: 620 } };
+
+function renderState() {
+  const state = sent ? "sent" : !last ? "empty" : last.ok ? "read" : "wrong";
+  document.body.dataset.state = state;
+  $("form").hidden = sent;
+  $("thanks").hidden = !sent;
+  const radius = LENS.radius[state];
+  for (const circle of document.querySelectorAll(".lens")) {
+    circle.setAttribute("r", radius);
+  }
+  const x = 0.423 * radius; // the lens's edges, across the spyglass's direction
+  const y = 0.906 * radius;
+  $("beam").setAttribute("points", `188,236 ${LENS.x - x},${LENS.y - y} ${LENS.x + x},${LENS.y + y} 226,316`);
+}
 
 function t() {
   return TEXTS[language];
@@ -106,10 +132,19 @@ function renderStatic() {
   document.documentElement.lang = s.lang;
   document.title = `MapScout · ${s.title}`;
   $("title").textContent = s.title;
-  $("intro").textContent = s.intro;
+  $("anonymous").textContent = s.anonymous[0];
+  $("anonymous-rest").textContent = s.anonymous[1];
+  s.steps.forEach((step, i) => { $(`step-${i + 1}`).textContent = step; });
+  $("thanks-title").textContent = s.thanks;
+  $("thanks-got").textContent = s.got;
+  $("next-before").textContent = s.next[0];
+  $("next-button").textContent = s.next[1];
+  $("next-after").textContent = s.next[2];
+  $("again").textContent = s.again;
   $("paste-label").textContent = s.paste;
   $("text").placeholder = s.placeholder;
   $("language").textContent = s.other;
+  $("language").lang = language === "es" ? "en" : "es";
   $("footer").textContent = s.footer;
   $("send").textContent = s.send;
   $("soon").textContent = canSend() ? "" : s.soon;
@@ -120,6 +155,7 @@ function renderResult() {
   const s = t();
   const box = $("result");
   const send = $("send");
+  renderState();
   box.replaceChildren();
   $("message").textContent = "";
   $("message").className = "message";
@@ -140,12 +176,15 @@ function renderResult() {
     box.append(list);
   }
   if (last.records > 0 || Object.keys(last.newer).length > 0) {
+    const top = document.createElement("div");
+    top.className = "holds";
     const head = document.createElement("h2");
     head.textContent = s.holds;
     const sum = document.createElement("p");
     sum.className = "summary";
     sum.textContent = `${s.parts(last.parts)} · ${s.records(last.records)}`;
-    box.append(head, sum);
+    top.append(head, sum);
+    box.append(top);
     for (const group of GROUPS) {
       const names = last.byGroup[group.id];
       if (!names) {
@@ -213,13 +252,11 @@ async function send() {
     });
     const answer = await response.json().catch(() => ({}));
     if (response.ok && answer.ok) {
-      message.textContent = s.sent;
-      message.className = "message done";
       $("text").value = "";
       last = null;
+      sent = true;
       renderResult();
-      message.textContent = s.sent;
-      message.className = "message done";
+      $("thanks-title").focus();
     } else {
       message.textContent = s.failed + (s.errors[answer.error] || answer.error || response.status);
       message.className = "message wrong";
@@ -245,6 +282,7 @@ function startTurnstile() {
   window.onTurnstileReady = () => {
     window.turnstile.render("#turnstile", {
       sitekey: TURNSTILE_SITE_KEY,
+      theme: "light", // the panel is always light
       callback: (value) => { token = value; },
       "expired-callback": () => { token = ""; },
     });
@@ -261,6 +299,11 @@ $("text").addEventListener("input", () => {
   timer = setTimeout(check, 250);
 });
 $("send").addEventListener("click", send);
+$("again").addEventListener("click", () => {
+  sent = false;
+  renderResult();
+  $("text").focus();
+});
 $("language").addEventListener("click", () => {
   language = language === "es" ? "en" : "es";
   renderStatic();
