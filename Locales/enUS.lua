@@ -371,6 +371,7 @@ local EN = {
 	QUEST_WINDOW_CHAIN_LOG = "In your quest log",
 	QUEST_WINDOW_CHAIN_TODO = "Not done yet",
 	QUEST_WINDOW_BEFORE = "First: %s (not done yet)",
+	QUEST_WINDOW_BEFORE_LOG = "First: %s (in your quest log)",
 	QUEST_WINDOW_REWARDS = "Rewards",
 	QUEST_WINDOW_CHOOSE = "You will be able to choose one of these rewards:",
 	QUEST_WINDOW_RECEIVE = "You will receive:",

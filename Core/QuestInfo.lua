@@ -453,7 +453,9 @@ end
 -- still has to do (#667): { quest, ... }, or nil. Nothing when the current
 -- quest is done or in the log (they got past it), or when one quest of that
 -- step is done (a step with several quests can be breadcrumbs: one is
--- enough). Pure: chain as info.chain, current its step.
+-- enough); when one is in the log, only those (the way they took). One per
+-- title: breadcrumbs often share theirs. Pure: chain as info.chain, current
+-- its step.
 function QuestInfo.Missing(chain, current)
 	local step = chain and current and chain[current - 1]
 	if not step then
@@ -464,14 +466,55 @@ function QuestInfo.Missing(chain, current)
 			return nil
 		end
 	end
-	local missing = {}
+	local inLog = false
 	for _, quest in ipairs(step) do
 		if quest.state == "done" then
 			return nil
 		end
-		missing[#missing + 1] = quest
+		inLog = inLog or quest.state == "log"
+	end
+	local missing, titles = {}, {}
+	for _, quest in ipairs(step) do
+		local title = quest.title or quest.id
+		if (quest.state == "log" or not inLog) and not titles[title] then
+			titles[title] = true
+			missing[#missing + 1] = quest
+		end
 	end
 	return missing
+end
+
+local RANK = { done = 3, log = 2 }
+
+-- A step of a chain as the card shows it (#667): one quest per title
+-- (breadcrumbs often share theirs; the current one, else the done one, else
+-- the one in the log stays), and in an earlier step the quests not done
+-- marked "todo", unless another of the step is done or in the log (the way
+-- they took). Pure.
+function QuestInfo.TidyStep(step, earlier)
+	local kept, byTitle, taken = {}, {}, false
+	for _, quest in ipairs(step) do
+		taken = taken or RANK[quest.state] ~= nil
+		local title = quest.title or quest.id
+		local other = byTitle[title]
+		if not other then
+			byTitle[title] = quest
+			kept[#kept + 1] = quest
+		elseif not other.current and (quest.current or (RANK[quest.state] or 0) > (RANK[other.state] or 0)) then
+			for k, each in ipairs(kept) do
+				if each == other then
+					kept[k] = quest
+				end
+			end
+			byTitle[title] = quest
+		end
+	end
+	if earlier and not taken then
+		for _, quest in ipairs(kept) do
+			quest.state = quest.state or "todo"
+		end
+	end
+	return kept
 end
 
 -- info.chain: { { { id, title, state, current }, ... }, ... } from the real
@@ -496,12 +539,9 @@ function QuestInfo.AddChain(info, locale)
 		for j, questID in ipairs(step) do
 			local current = questID == info.questID
 			local title = current and info.title or QuestInfo.Get(questID, nil, locale).title
-			local state = QuestInfo.State(questID)
-			if not state and i < currentStep then
-				state = "todo"
-			end
-			chain[i][j] = { id = questID, title = title, state = state, current = current or nil }
+			chain[i][j] = { id = questID, title = title, state = QuestInfo.State(questID), current = current or nil }
 		end
+		chain[i] = QuestInfo.TidyStep(chain[i], i < currentStep)
 	end
 	info.chain = chain
 	info.missing = QuestInfo.Missing(chain, currentStep)
