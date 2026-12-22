@@ -251,6 +251,12 @@ local EN = {
 	ITEMS_KIND_ORE = "Ore",
 	ITEMS_SOURCE_FISHING = "Fishing",
 	ITEMS_KIND_FISHING = "Where players fished",
+	-- How often a creature drops an item, on the cards (#625)
+	ITEMS_RATE = "%d%%",
+	ITEMS_RATE_UNDER_ONE = "<1%",
+	ITEMS_RATE_NOTE = "Dropped in %d of %d corpses looted",
+	ITEMS_RATE_FEW = "Few corpses yet: a rough figure",
+	ITEMS_RATE_ON_QUEST = "Counted only while on the quest",
 	ITEMS_KIND_VENDOR = "Vendor",
 	ITEMS_ONE_SOURCE = "1 source",
 	ITEMS_SOURCES = "%d sources",

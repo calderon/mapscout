@@ -61,6 +61,26 @@ class Items(unittest.TestCase):
         ]}, found[2589])
         self.assertEqual([{"kind": "item", "id": 247883, "areas": [], "points": []}], found[247884]["sources"])
 
+    def test_creature_sources_carry_how_often_they_drop_it(self):
+        rows = [area(2589, "npc", 40, "point", "0.9:0.9"), area(2589, "npc", 41, "point", "0.8:0.8"),
+                area(2589, "object", 9, "point", "0.6:0.6"), area(750, "npc", 118, "point", "0.1:0.1")]
+        rates = {(40, 2589, None): (34, 15, 18), (41, 2589, 99): (5, 1, 1), (41, 2589, 98): (8, 2, 2),
+                 (9, 2589, None): (3, 3, 3), (118, 750, 5545): (4, 2, 2), (118, 750, None): (20, 1, 1)}
+        found = items.pack(rows, {2589: {"esES": "Paño de lino"}, 750: {"esES": "Pluma"}}, rates=rates)
+        by_id = {s["id"]: s for s in found[2589]["sources"]}
+        self.assertEqual((34, 15), (by_id[40]["loots"], by_id[40]["times"]))
+        self.assertNotIn("onQuest", by_id[40])
+        self.assertEqual((8, 2, True), (by_id[41]["loots"], by_id[41]["times"], by_id[41]["onQuest"]))
+        self.assertNotIn("loots", by_id[9])  # only creatures
+        self.assertEqual(20, found[750]["sources"][0]["loots"])  # without the quest wins
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "Items.lua")
+            items.write_pack(path, "1", "2026-12-22", found, {"npc": {}, "object": {}})
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
+            self.assertIn('{ "npc", 41, points = { { 1429, 8000, 8000 } }, loots = 8, times = 2, onQuest = true },', text)
+            self.assertIn('{ "npc", 40, points = { { 1429, 9000, 9000 } }, loots = 34, times = 15 },', text)
+
     def test_pack_lists_the_instances_a_source_dropped_it_in(self):
         rows = [dict(area(2589, "npc", 263389, "instance"), instance="3065"),
                 dict(area(2589, "npc", 263389, "instance"), instance="2000"),
