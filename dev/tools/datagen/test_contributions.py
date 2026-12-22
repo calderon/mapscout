@@ -15,6 +15,7 @@ import creatures
 import harvest
 import lootcounts
 import quests
+import roams
 import vendors
 
 
@@ -137,6 +138,48 @@ class Consensus(unittest.TestCase):
         self.assertEqual([("Banco", "contrib:1453:esES:El banco:Banco:0.6000:0.7000", 0)],
                          [(r["name"], r["key"], r["at"]) for r in agreed])
         self.assertEqual(1, len(review))
+
+
+class Walking(unittest.TestCase):
+    """#638: NPCs who walk a route"""
+
+    def report(self, contributor, x, y, seen=""):
+        return {"npc": "1423", "name": "Guardia", "uiMap": 1429, "x": x, "y": y, "seen": seen,
+                "contributor": contributor}
+
+    def test_one_players_places_of_one_spawn_far_apart_make_it_walk_and_two_players_agree(self):
+        rows = [self.report("a", 0.4, 0.4, "1429:0.4:0.4:00A1 1429:0.5:0.4:00A1"),  # 100 yards
+                self.report("b", 0.7, 0.7)]  # met elsewhere on the route
+        agreed, review = consensus.agree("npcs", rows, [], flat)
+        self.assertEqual([], review)
+        self.assertEqual("1429:0.4:0.4:00A1 1429:0.5:0.4:00A1 1429:0.7:0.7", agreed[0]["seen"])
+
+        class Maps:
+            yards = staticmethod(flat)
+        self.assertTrue(roams.far_apart(harvest.spots(agreed[0]["seen"]), Maps()))  # the generator: walking
+
+    def test_one_player_alone_is_left_for_review(self):
+        rows = [self.report("a", 0.4, 0.4, "1429:0.4:0.4:00A1 1429:0.5:0.4:00A1")]
+        agreed, review = consensus.agree("npcs", rows, [], flat)
+        self.assertEqual(([], ["walks a route: only 1 of 2 players"]), (agreed, [r["why"] for r in review]))
+
+    def test_npcs_that_share_an_id_stand_still_each_on_its_spot(self):
+        rows = [self.report("a", 0.2, 0.2, "1429:0.2:0.2:00A1"), self.report("b", 0.2, 0.2, "1429:0.2:0.2:00A1"),
+                self.report("a", 0.8, 0.8, "1429:0.8:0.8:00B2"), self.report("b", 0.8, 0.8, "1429:0.8:0.8:00B2")]
+        agreed, review = consensus.agree("npcs", rows, [], flat)
+        self.assertEqual([], review)
+        self.assertEqual("1429:0.2:0.2 1429:0.8:0.8", agreed[0]["seen"])  # no spawns: not a route
+
+    def test_every_place_a_player_talked_to_it_counts(self):
+        rows = [self.report("a", 0.1, 0.1, "1429:0.5:0.5"), self.report("b", 0.501, 0.5)]
+        agreed, review = consensus.agree("npcs", rows, [], flat)
+        self.assertEqual((0.5005, 0.5), (agreed[0]["x"], agreed[0]["y"]))  # a's other place meets b
+        self.assertEqual(1, len(review))  # a's main point, alone
+
+    def test_our_harvest_wins_on_that_map(self):
+        rows = [self.report("a", 0.4, 0.4, "1429:0.4:0.4:00A1 1429:0.5:0.4:00A1"), self.report("b", 0.7, 0.7)]
+        ours = [{"npc": "1423", "uiMap": "1429", "x": "0.9", "y": "0.9", "seen": ""}]
+        self.assertEqual(([], []), consensus.agree("npcs", rows, ours, flat))
 
 
 class Building(unittest.TestCase):
