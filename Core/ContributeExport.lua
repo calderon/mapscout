@@ -75,6 +75,13 @@
 --     item what a recipe makes, empty for none; state
 --     available, unavailable or used, for the player who saw it); skill the
 --     skill line it teaches (empty for a class trainer)
+--   loot  npc  loots  quests  items
+--     what a creature's corpses gave since the last text sent (#624): loots
+--     the corpses looted; quests space-separated "quest:loots", corpses
+--     looted with that quest needing an item (a quest item's rate counts
+--     only those); items space-separated "item:quest:times:units", how many
+--     corpses gave the item and how many units in all (quest empty for one
+--     that isn't a quest item). Counts: a reader adds them up
 -- A reader skips the kinds of lines it does not know: a new kind of line
 -- (stock came after 1.0) is not a new format.
 -- What is copied (Export.Wrap) has marks around it, so a cut copy is noticed:
@@ -168,6 +175,39 @@ local function trainingText(services)
 			field(s.state))
 	end
 	return table.concat(list, " ")
+end
+
+-- A creature's counts per quest: "quest:loots", by quest ID
+local function lootQuestsText(quests)
+	local ids = {}
+	for id in pairs(quests or {}) do
+		ids[#ids + 1] = id
+	end
+	table.sort(ids)
+	local list = {}
+	for i, id in ipairs(ids) do
+		list[i] = ("%s:%s"):format(field(id), field(quests[id]))
+	end
+	return table.concat(list, " ")
+end
+
+-- A creature's counts per item: "item:quest:times:units", by item and quest
+local function lootItemsText(items)
+	local list = {}
+	for _, item in pairs(items or {}) do
+		list[#list + 1] = item
+	end
+	table.sort(list, function(a, b)
+		if a.item ~= b.item then
+			return a.item < b.item
+		end
+		return (a.quest or 0) < (b.quest or 0)
+	end)
+	local out = {}
+	for i, item in ipairs(list) do
+		out[i] = ("%s:%s:%s:%s"):format(field(item.item), field(item.quest), field(item.times), field(item.units))
+	end
+	return table.concat(out, " ")
 end
 
 local function itemsText(items)
@@ -271,6 +311,9 @@ local ROWS = {
 	end },
 	{ "training", "training", function(e)
 		return { e.npc, e.locale, e.name, e.skill, trainingText(e.services) }, 5
+	end },
+	{ "loot", "loot", function(e)
+		return { e.npc, e.loots, lootQuestsText(e.quests), lootItemsText(e.items) }, 4
 	end },
 }
 

@@ -1561,4 +1561,52 @@ describe("Core/Contribute.lua", function()
 			assert.are.same({ "Krunn · 2 spells taught" }, viewGroup("training").lines)
 		end)
 	end)
+
+	describe("loot counts (#624)", function()
+		local function corpse(items, quests)
+			return { npc = 118, quests = quests or {}, items = items or {} }
+		end
+
+		it("adds up each corpse, and starts again from zero once sent", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local before = #ChatLog
+			ns.Contribute.Keep("loot", corpse({ { item = 2672, units = 1 } }, { 5545 }))
+			ns.Contribute.Keep("loot", corpse({ { item = 2672, units = 2 }, { item = 750, quest = 5545, units = 1 } }, { 5545 }))
+			local entry = _G.MapScoutDB.contribution.loot[118]
+			assert.are.same({ 2, { [5545] = 2 } }, { entry.loots, entry.quests })
+			assert.are.same({ item = 2672, times = 2, units = 3 }, entry.items["2672"])
+			assert.are.same({ item = 750, quest = 5545, times = 1, units = 1 }, entry.items["750:5545"])
+			assert.are.equal(before, #ChatLog) -- no chat line
+			entry.sent = true
+			ns.Contribute.Keep("loot", corpse())
+			local again = _G.MapScoutDB.contribution.loot[118]
+			assert.are.same({ 1, {}, nil }, { again.loots, again.items, again.sent }) -- only what came after
+		end)
+
+		it("holds at most MAX.loot creatures", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local saved = ns.Contribute.MAX.loot
+			ns.Contribute.MAX.loot = 1
+			ns.Contribute.Keep("loot", corpse())
+			ns.Contribute.Keep("loot", { npc = 5, items = {} })
+			assert.is_nil(_G.MapScoutDB.contribution.loot[5])
+			ns.Contribute.Keep("loot", corpse()) -- one already kept still counts
+			assert.are.equal(2, _G.MapScoutDB.contribution.loot[118].loots)
+			ns.Contribute.MAX.loot = saved
+		end)
+
+		it("sends a line of its own, counts it and shows it", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("loot", corpse({ { item = 2672, units = 1 }, { item = 750, quest = 5545, units = 1 } }, { 5545 }))
+			ns.Contribute.Keep("loot", corpse({ { item = 2672, units = 2 } }, { 5545 }))
+			local text, n, counts = ns.Contribute.Export.Collect()
+			assert.are.equal(1, n)
+			assert.are.equal(1, counts.loot)
+			assert.matches("\nloot\t118\t2\t5545:2\t750:5545:1:1 2672::2:3$", text)
+			assert.are.same({ "creature 118 · 2 corpses looted · 2 items" }, viewGroup("loot").lines)
+		end)
+	end)
 end)

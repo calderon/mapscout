@@ -329,6 +329,22 @@ describe("Debug/Harvest.lua", function()
 		assert.are.equal(1, said)
 	end)
 
+	it("adds up loot counts per creature, silently, in one batch until cleared (#624)", function()
+		local before = #ChatLog
+		ns.Harvest.Keep("loot", { npc = 118, quests = {}, items = { { item = 2672, units = 2 } } })
+		ns.Harvest.Keep("loot", { npc = 118, quests = {}, items = {} })
+		local data = ns.db.harvest
+		assert.are.same({ 2, { item = 2672, times = 1, units = 2 } }, { data.loot[118].loots, data.loot[118].items["2672"] })
+		assert.matches("^%x+$", data.lootBatch)
+		assert.are.equal(before, #ChatLog)
+		local batch = data.lootBatch
+		ns.Harvest.Keep("loot", { npc = 40, quests = {}, items = {} })
+		assert.are.equal(batch, ns.db.harvest.lootBatch) -- the same batch
+		SlashCmdList.MAPSCOUT("harvest clear")
+		assert.is_nil(ns.db.harvest.loot)
+		assert.is_nil(ns.db.harvest.lootBatch) -- the next counts are a new batch
+	end)
+
 	it("keeps where quest items drop, one record per item, source and place", function()
 		local bundle = { item = 13872, name = "Fardo de madera", quests = { 5545 }, source = "object", sourceID = 176793,
 			map = 1455, x = 0.5, y = 0.5, at = 7 }
