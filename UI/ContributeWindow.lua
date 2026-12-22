@@ -1,6 +1,7 @@
 -- MapScout contributions: the window to send what was saved (the copy window,
 -- UI/CopyWindow.lua, with the export text, Core/ContributeExport.lua).
--- It shows how many new records of each kind there are, the text to copy and
+-- It shows what is new by group (as «See data» and our page: a row each with
+-- its count, a click unfolds what it holds), the text to copy and
 -- the address of the page where to paste it. «I sent it» marks those records
 -- as sent; closing the window does not. When the text is longer than
 -- Export.LIMIT, it goes in parts: «I sent it» opens the next one. The page
@@ -19,35 +20,23 @@ local Export = Contribute.Export
 local LINK = "addon:MapScout:contribute"
 local LINK_COLOR = "ff71d5ff" -- as the game's links
 
--- What the window says of each kind, one line each: "· 3 NPCs"
-local function countLines(counts)
-	local lines = {}
-	for _, kind in ipairs(Contribute.KINDS) do
-		local n = counts[kind] or 0
-		if n == 1 then
-			lines[#lines + 1] = "· " .. L["CONTRIBUTE_KIND_" .. kind .. "_ONE"]
-		elseif n > 1 then
-			lines[#lines + 1] = "· " .. L["CONTRIBUTE_KIND_" .. kind]:format(n)
-		end
-	end
-	return table.concat(lines, "\n")
-end
-
 -- What the copy window is given (nil when nothing is new)
 function Contribute.ShareSpec()
-	local text, n, counts, picked, left = Export.Collect(Export.LIMIT)
+	local text, n, _, picked, left = Export.Collect(Export.LIMIT)
 	if not text then
 		return nil
 	end
 	local total = n + left
-	local intro = (total == 1 and L.CONTRIBUTE_WINDOW_NEW_ONE or L.CONTRIBUTE_WINDOW_NEW:format(total)) .. "\n"
+	local intro = total == 1 and L.CONTRIBUTE_WINDOW_NEW_ONE or L.CONTRIBUTE_WINDOW_NEW:format(total)
 	if left > 0 then
-		intro = intro .. L.CONTRIBUTE_WINDOW_PART .. "\n"
+		intro = intro .. "\n" .. L.CONTRIBUTE_WINDOW_PART
 	end
-	intro = intro .. countLines(counts) .. "\n\n" .. L.CONTRIBUTE_WINDOW_STEPS:format(ns.KeyName("CTRL"))
 	return {
 		title = L.CONTRIBUTE_WINDOW_TITLE,
 		intro = intro,
+		-- what this part holds by group, as «See data» and our page show it (#645)
+		groups = Contribute.View and Contribute.View.PickedGroups(picked) or nil,
+		after = L.CONTRIBUTE_WINDOW_STEPS:format(ns.KeyName("CTRL")),
 		text = Export.Wrap(text),
 		addressLabel = L.CONTRIBUTE_WINDOW_ADDRESS,
 		address = L.CONTRIBUTE_PAGE_URL,
