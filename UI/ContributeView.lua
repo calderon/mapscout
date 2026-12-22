@@ -205,15 +205,33 @@ function LINE.training(e)
 	return ("%s · %s"):format(e.name or "?", n == 1 and L.CONTRIBUTE_TRAINING_ONE or L.CONTRIBUTE_TRAINING:format(n))
 end
 
+-- A creature's name for a loot count's line (#647; the count keeps only its
+-- ID): a kill or sighting of it that was kept, else our pack's creatures
+-- (when built), else nil. Looked up for the line only: nothing is recorded
+function View.CreatureName(npc)
+	local data = ns.db and ns.db.contribution or {}
+	for _, kind in ipairs({ "kills", "sightings" }) do
+		for _, entry in pairs(data[kind] or {}) do
+			if entry.npc == npc and entry.name and entry.name ~= "" then
+				return entry.name
+			end
+		end
+	end
+	local packs = ns.Packs
+	local pack = packs and packs.IsBuilt and packs.IsBuilt("creatures") and packs.Get("creatures")
+	local creature = pack and pack.creatures and pack.creatures[npc]
+	return creature and ns.LocalName and ns.LocalName(creature.names, GetLocale()) or nil
+end
+
 function LINE.loot(e)
 	local n = 0
 	for _ in pairs(e.items or {}) do
 		n = n + 1
 	end
-	if e.loots == 1 then
-		return L.CONTRIBUTE_LOOT_ONE:format(e.npc, n)
-	end
-	return L.CONTRIBUTE_LOOT:format(e.npc, e.loots or 0, n)
+	local name = View.CreatureName(e.npc) or L.CONTRIBUTE_LOOT_CREATURE:format(e.npc or 0)
+	local corpses = e.loots == 1 and L.CONTRIBUTE_LOOT_CORPSES_ONE or L.CONTRIBUTE_LOOT_CORPSES:format(e.loots or 0)
+	local items = n == 1 and L.CONTRIBUTE_LOOT_ITEMS_ONE or L.CONTRIBUTE_LOOT_ITEMS:format(n)
+	return ("%s · %s · %s"):format(name, corpses, items)
 end
 
 function LINE.kills(e)

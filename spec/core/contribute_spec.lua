@@ -1614,5 +1614,24 @@ describe("Core/Contribute.lua", function()
 			assert.matches("\nloot\t118\t2\t5545:2\t750:5545:1:1 2672::2:3$", text)
 			assert.are.same({ "creature 118 · 2 corpses looted · 2 items" }, viewGroup("loot").lines)
 		end)
+
+		it("names the creature in its line when a kill, a sighting or the pack knows it; says 1 item (#647)", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			ns.Contribute.Keep("loot", { npc = 118, quests = {}, items = { { item = 2672, units = 1 } } })
+			assert.are.same({ "creature 118 · 1 corpse looted · 1 item" }, viewGroup("loot").lines)
+			_G.MapScoutDB.contribution.sightings = { s = { npc = 118, name = "Merodeador" } }
+			assert.are.same({ "Merodeador · 1 corpse looted · 1 item" }, viewGroup("loot").lines)
+			_G.MapScoutDB.contribution.kills = { k = { npc = 118, name = "Merodeador del bosque" } }
+			assert.equals("Merodeador del bosque", ns.Contribute.View.CreatureName(118)) -- a kill first
+			_G.MapScoutDB.contribution.kills, _G.MapScoutDB.contribution.sightings = nil, nil
+			local packs = ns.Packs
+			ns.Packs = { IsBuilt = function(name) return name == "creatures" end, Get = function()
+				return { creatures = { [118] = { names = { enUS = "Prowler" } } } }
+			end }
+			assert.equals("Prowler", ns.Contribute.View.CreatureName(118))
+			assert.is_nil(ns.Contribute.View.CreatureName(119))
+			ns.Packs = packs
+		end)
 	end)
 end)
