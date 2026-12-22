@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0e2440">
+  <meta name="description" content="MapScout's public API: add your own results and actions to the world map search from your addon.">
+  <title>MapScout · API</title>
+  <link rel="icon" href="../logo/mapscout.svg" type="image/svg+xml">
+  <!-- Made from API.md by dev/tools/site/api_page.py (#657): never edit docs/api/index.html by hand -->
+  <style>
+    /* Fonts served from here, not from Google (SIL OFL, see contribute/fonts/) */
+    @font-face { font-family: "Grenze"; font-weight: 800; font-display: swap; src: url("../contribute/fonts/grenze-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url("../contribute/fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url("../contribute/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 800; font-display: swap; src: url("../contribute/fonts/alegreya-sans-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "DM Mono"; font-weight: 400; font-display: swap; src: url("../contribute/fonts/dm-mono-latin-400-normal.woff2") format("woff2"); }
+    :root {
+      --night: #0e2440;
+      --glass: #6fd0ff;
+      --gold: #ffd35c;
+      --bronze: #a87a2f;
+      --black: #0a0705;
+      --cream: #f0e4c8;
+      --ink: #2b1a0c;
+      --rune: #8fd8ff;
+      --title: "Grenze", Georgia, "Times New Roman", serif;
+      --code: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+    body {
+      margin: 0;
+      font: 18px/1.5 "Alegreya Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+      font-variant-numeric: lining-nums;
+      color: var(--cream);
+      background: var(--night) url("../home/night.webp");
+    }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:hover { color: #ffe9a6; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--glass); outline-offset: 3px; }
+    .wide { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
+
+    header { background: url("../home/dark.webp"); border-bottom: 3px solid var(--bronze); box-shadow: 0 3px 0 var(--black); }
+    header .wide { padding-top: 12px; padding-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 800 30px/1 var(--title); color: var(--gold); text-decoration: none; text-shadow: 0 2px 0 #000; }
+    .brand img { width: 44px; height: 44px; }
+    nav { display: flex; flex-wrap: wrap; gap: 0 28px; font-weight: 700; }
+    nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+    #language {
+      min-height: 44px;
+      padding: 0 18px;
+      font: 700 17px/1 "Alegreya Sans", sans-serif;
+      color: var(--cream);
+      background: #1b1208;
+      border: 2px solid var(--bronze);
+      border-radius: 6px;
+      box-shadow: 0 0 0 2px var(--black);
+      cursor: pointer;
+    }
+    #language:hover { color: var(--gold); }
+
+    .intro { padding-top: 36px; padding-bottom: 8px; }
+    h1 { margin: 0; font: 800 clamp(42px, 5.2vw, 62px)/1 var(--title); color: var(--gold); text-shadow: 0 4px 0 #05080f; }
+    .intro p { margin: 10px 0 0; max-width: 46em; color: var(--rune); font-weight: 700; }
+
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; padding-top: 24px; padding-bottom: 48px; }
+    .toc { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; padding: 18px 18px 18px 14px; background: url("../home/dark.webp"); border: 2px solid #8a6628; border-radius: 6px; box-shadow: 0 0 0 2px var(--black); }
+    .toc h2 { margin: 0 0 8px 6px; font: 800 24px/1 var(--title); color: var(--gold); }
+    .toc ol { margin: 0; padding: 0; list-style: none; }
+    .toc a { display: block; padding: 6px; font-weight: 700; line-height: 1.25; text-decoration: none; border-radius: 4px; }
+    .toc a:hover { background: rgba(255, 211, 92, 0.1); }
+
+    .doc {
+      min-width: 0;
+      padding: clamp(18px, 3vw, 40px);
+      color: var(--ink);
+      background-image: url("../home/parchment.webp");
+      border: 24px solid transparent;
+      border-image: url("../home/frame.svg") 24;
+      background-clip: padding-box;
+      box-shadow: inset 0 0 60px rgba(90, 50, 12, 0.55);
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+    }
+    .doc h2, .doc h3, .doc h4 { font-family: var(--title); font-weight: 800; line-height: 1.05; color: #3a2208; }
+    .doc h3 { margin: 40px 0 12px; padding-bottom: 6px; font-size: 34px; border-bottom: 3px solid var(--bronze); }
+    .doc h3:first-child { margin-top: 0; }
+    .doc h4 { margin: 28px 0 8px; font-size: 26px; }
+    .doc p, .doc ul, .doc ol { margin: 0 0 14px; max-width: 48em; }
+    .doc a { color: #6b3c0b; font-weight: 700; }
+    .doc code { font: 0.86em/1.5 var(--code); padding: 1px 5px; color: #3b2005; background: rgba(122, 78, 22, 0.14); border-radius: 4px; overflow-wrap: anywhere; }
+    .table { margin: 0 0 18px; overflow-x: auto; border: 2px solid #8a6628; border-radius: 6px; background: rgba(255, 248, 228, 0.55); }
+    table { width: 100%; border-collapse: collapse; font-size: 16.5px; line-height: 1.4; }
+    th { text-align: left; padding: 10px 12px; font-weight: 800; color: var(--cream); background: #3a2410; }
+    td { padding: 9px 12px; vertical-align: top; border-top: 1px solid rgba(122, 78, 22, 0.3); }
+    td:first-child { min-width: 14em; }
+    tr:nth-child(even) td { background: rgba(122, 78, 22, 0.06); }
+    pre { position: relative; margin: 0 0 18px; padding: 18px; overflow-x: auto; font: 15px/1.55 var(--code); color: #f6e9c9; background: #1b1208; border: 2px solid var(--bronze); border-radius: 6px; box-shadow: 0 0 0 2px var(--black); }
+    pre code { padding: 0; color: inherit; background: none; font: inherit; overflow-wrap: normal; }
+    .copy {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      min-height: 36px;
+      padding: 0 12px;
+      font: 700 15px/1 "Alegreya Sans", sans-serif;
+      color: var(--ink);
+      background: var(--gold);
+      border: 2px solid var(--black);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    footer { font-size: 16px; background: url("../home/dark.webp"); border-top: 3px solid var(--bronze); }
+    footer .wide { padding-top: 28px; padding-bottom: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; max-height: none; }
+      .doc { border-width: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wide">
+      <a class="brand" href="../"><img src="../logo/mapscout.svg" alt="">MapScout</a>
+      <nav aria-label="Site">
+        <a href="../" data-t="home">Home</a>
+        <a href="../contribute/" data-t="contribute">Contribute</a>
+        <a href="https://github.com/calderon/mapscout">GitHub</a>
+      </nav>
+      <button id="language" type="button">Español</button>
+    </div>
+  </header>
+  <div class="wide intro">
+    <h1>MapScout API</h1>
+    <p data-t="lead">Add your own results and actions to the world map search from your addon. Free to use, no permission needed.</p>
+  </div>
+  <section class="wide layout" lang="en" data-lang="en">
+    <nav class="toc" aria-label="Contents"><h2>Contents</h2><ol>
+{{EN_TOC}}
+    </ol></nav>
+    <article class="doc">
+{{EN_BODY}}
+    </article>
+  </section>
+  <section class="wide layout" lang="es" data-lang="es" hidden>
+    <nav class="toc" aria-label="Índice"><h2>Índice</h2><ol>
+{{ES_TOC}}
+    </ol></nav>
+    <article class="doc">
+{{ES_BODY}}
+    </article>
+  </section>
+  <footer>
+    <div class="wide">
+      <span data-t="made">Made from API.md, always up to date with MapScout.</span>
+      <a href="https://github.com/calderon/mapscout/blob/main/API.md" data-t="source">API.md on GitHub</a>
+    </div>
+  </footer>
+  <script src="api.js"></script>
+</body>
+</html>
