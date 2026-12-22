@@ -169,12 +169,15 @@ def _value(field, text):
     return text
 
 
-def read(folder):
-    path = os.path.join(folder, "quests.csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {int(r["quest"]): {f: _value(f, r.get(f, "")) for f in COLUMNS} for r in csv.DictReader(source)}
+def read(folder, extra=True):
+    """{quest: row} of harvest/quests.csv and (extra) of what players agree
+    on (#486); ours win"""
+    out = {}
+    for path in harvest.paths(folder, "quests.csv", extra):
+        with open(path, newline="", encoding="utf-8") as source:
+            for r in csv.DictReader(source):
+                out.setdefault(int(r["quest"]), {f: _value(f, r.get(f, "")) for f in COLUMNS})
+    return out
 
 
 def write(folder, rows):
@@ -188,7 +191,7 @@ def write(folder, rows):
 
 def import_saved(folder, saved):
     """Adds the harvest's quests to harvest/quests.csv: (added, updated)."""
-    rows = read(folder)
+    rows = read(folder, extra=False)
     added = updated = 0
     for quest_id, row in from_saved(saved).items():
         old = rows.get(quest_id)

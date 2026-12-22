@@ -30,6 +30,7 @@ one row each. An item found in several camps gives several areas.
 import csv
 import math
 import os
+import harvest
 
 DROPS = ["key", "item", "locale", "name", "quests", "source", "sourceID", "sourceName", "uiMap", "x", "y",
          "instance", "difficulty"]
@@ -84,12 +85,15 @@ def instance_of(d):
     return {"instance": "", "difficulty": ""}
 
 
-def read(folder):
-    path = os.path.join(folder, "quest_item_drops.csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {row["key"]: row for row in csv.DictReader(source)}
+def read(folder, extra=True):
+    """{key: row} of harvest/quest_item_drops.csv and (extra) of what players agree on (#486);
+    ours win"""
+    out = {}
+    for path in harvest.paths(folder, "quest_item_drops.csv", extra):
+        with open(path, newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                out.setdefault(row["key"], row)
+    return out
 
 
 def _sort_key(row):
@@ -120,7 +124,7 @@ def merge(old, new):
 def import_saved(folder, saved):
     """Adds the harvest's quest items to harvest/quest_item_drops.csv:
     (added, updated)."""
-    rows = read(folder)
+    rows = read(folder, extra=False)
     added = updated = 0
     for key, row in from_saved(saved).items():
         old = rows.get(key)

@@ -26,6 +26,7 @@ import os
 import zlib
 
 from geo import to_int
+import harvest
 
 POOLS = ["key", "locale", "name", "uiMap", "x", "y"]
 NEAR_YARDS = 20  # within casting range: points of one pool closer than this are one spot
@@ -47,12 +48,15 @@ def from_saved(saved):
     return out
 
 
-def read(folder):
-    path = os.path.join(folder, "fishing_pools.csv")
-    if not os.path.exists(path):
-        return {}
-    with open(path, newline="", encoding="utf-8") as source:
-        return {row["key"]: row for row in csv.DictReader(source)}
+def read(folder, extra=True):
+    """{key: row} of harvest/fishing_pools.csv and (extra) of what players agree on (#486);
+    ours win"""
+    out = {}
+    for path in harvest.paths(folder, "fishing_pools.csv", extra):
+        with open(path, newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                out.setdefault(row["key"], row)
+    return out
 
 
 def write(folder, rows):
@@ -66,7 +70,7 @@ def write(folder, rows):
 
 def import_saved(folder, saved):
     """Adds the harvest's pools to harvest/fishing_pools.csv: (added, updated)."""
-    rows = read(folder)
+    rows = read(folder, extra=False)
     added = 0
     for key, row in from_saved(saved).items():
         if key not in rows:

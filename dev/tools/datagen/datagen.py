@@ -104,7 +104,7 @@ def main(argv=None):
     harvest.EXTRA[:] = [os.path.join(CONTRIBUTIONS, contributions.AGREED)]
     for name, problem in problems:
         print("contributions: %s%s" % (name + ": " if name else "", problem))
-    print("contributions: %d places agreed (%s), %d left for review in contributions/%s" % (
+    print("contributions: %d rows agreed (%s), %d left for review in contributions/%s" % (
         sum(len(rows) for rows in agreed.values()),
         ", ".join("%s %d" % (name, len(rows)) for name, rows in sorted(agreed.items()) if rows) or "none",
         len(review), contributions.REVIEW))

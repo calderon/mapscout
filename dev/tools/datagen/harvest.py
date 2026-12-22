@@ -133,6 +133,13 @@ def _npc_seen(old, row):
 EXTRA = []
 
 
+def paths(folder, filename, extra=True):
+    """The paths of one of the harvest's files that exist: ours, then (extra)
+    the EXTRA folders' file of the same name"""
+    found = [os.path.join(each, filename) for each in [folder] + (EXTRA if extra else [])]
+    return [path for path in found if os.path.exists(path)]
+
+
 def read(folder, name, extra=True):
     """{key: row} of one of the harvest's files, and (extra) the rows of the
     EXTRA folders' file of the same name that ours haven't"""
