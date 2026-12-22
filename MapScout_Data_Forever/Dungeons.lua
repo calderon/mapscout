@@ -3,6 +3,7 @@
 -- Source: the client's Map (Corpse_0/1, CorpseMapID), AreaTable, UiMapAssignment, UiMap, LFGDungeons and ContentTuning tables, through wago.tools
 -- Source: instance 34: harvest (in game, average of 4 entries)
 -- Source: instance 36: DungeonJournal by Exehn (with permission)
+-- Source: instance 43: harvest (in game, average of 3 entries)
 -- Source: instance 48: DungeonJournal by Exehn (with permission)
 -- Source: instance 70: DungeonJournal by Exehn (with permission)
 -- Source: instance 90: DungeonJournal by Exehn (with permission)
@@ -41,7 +42,7 @@ pack.categories.dungeons = function()
 			[33] = { "dungeon", 1421, 4472, 6777, 18 },
 			[34] = { "dungeon", 1453, 5032, 6621, 23 },
 			[36] = { "dungeon", 1436, 4250, 7170, 16 },
-			[43] = { "dungeon", 1414, 5238, 5524, 17 },
+			[43] = { "dungeon", 1414, 5239, 5523, 17 },
 			[47] = { "dungeon", 1414, 5089, 7035, 24 },
 			[48] = { "dungeon", 1440, 1450, 1420, 22 },
 			[70] = { "dungeon", 1418, 4430, 1200, 35 },

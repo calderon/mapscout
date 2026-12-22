@@ -2684,6 +2684,40 @@ pack.categories.creatures = function()
 					{ 1411, 6772, 8206 },
 				},
 			},
+			[3238] = {
+				names = { esES = "Tormentero" },
+				levels = { 22, 23 },
+				reaction = "hostile",
+				quests = { 98093 },
+				points = {
+					{ 1413, 4721, 7747 },
+					{ 1413, 4754, 7981 },
+					{ 1413, 4786, 8033 },
+					{ 1413, 4799, 7745 },
+					{ 1413, 4889, 7875 },
+				},
+			},
+			[3239] = {
+				names = { esES = "Truenabeza" },
+				levels = { 20, 21 },
+				reaction = "hostile",
+				areas = {
+					{ 1413, 4786, 5739, 4788, 5734, 4791, 5732, 4833, 5753, 4836, 5755, 4871, 5796, 4873, 5801, 4871, 5806, 4846, 5855, 4843, 5857, 4840, 5855, 4788, 5744 },
+				},
+				points = {
+					{ 1413, 4866, 5929 },
+				},
+			},
+			[3240] = {
+				names = { esES = "Morrotormenta" },
+				levels = { 18, 19 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4637, 5549 },
+					{ 1413, 4653, 5625 },
+					{ 1413, 4820, 5732 },
+				},
+			},
 			[3242] = {
 				names = { esES = "Galopador astacebra" },
 				levels = { 13, 14 },
@@ -2742,6 +2776,32 @@ pack.categories.creatures = function()
 					{ 1413, 5677, 2120 },
 				},
 			},
+			[3250] = {
+				names = { esES = "Trepador silítido" },
+				levels = { 20, 20 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4304, 6931 },
+				},
+			},
+			[3251] = {
+				names = { esES = "Larva silítida" },
+				levels = { 20, 20 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4338, 7021 },
+					{ 1413, 4338, 7139 },
+					{ 1413, 4443, 7258 },
+				},
+			},
+			[3252] = {
+				names = { esES = "Enjambrista silítido" },
+				levels = { 21, 21 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4427, 6988 },
+				},
+			},
 			[3254] = {
 				names = { esES = "Colazote solescama" },
 				levels = { 12, 13 },
@@ -2762,6 +2822,7 @@ pack.categories.creatures = function()
 					{ 1413, 4161, 2546 },
 					{ 1413, 4306, 2604 },
 					{ 1413, 4400, 2800 },
+					{ 1413, 4710, 4132 },
 					{ 1413, 5198, 1395 },
 					{ 1413, 5217, 4569 },
 					{ 1413, 5262, 1367 },
@@ -2791,20 +2852,27 @@ pack.categories.creatures = function()
 					{ 1413, 5872, 5012 },
 				},
 			},
+			[3257] = {
+				names = { esES = "Ishamuhale" },
+				levels = { 19, 19 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 5976, 3033 },
+				},
+			},
 			[3258] = {
 				names = { esES = "Cazador Lomopelo" },
 				levels = { 17, 18 },
 				reaction = "hostile",
 				areas = {
 					{ 1413, 4442, 5219, 4444, 5214, 4484, 5154, 4487, 5152, 4490, 5154, 4492, 5159, 4479, 5227, 4477, 5232, 4474, 5234, 4447, 5226, 4444, 5224 },
+					{ 1413, 4472, 5499, 4486, 5460, 4488, 5455, 4491, 5453, 4494, 5455, 4529, 5492, 4531, 5497, 4529, 5502, 4526, 5504, 4477, 5506, 4474, 5504 },
 					{ 1413, 4490, 5372, 4492, 5367, 4495, 5365, 4525, 5353, 4548, 5364, 4551, 5366, 4570, 5391, 4593, 5436, 4595, 5441, 4593, 5446, 4590, 5448, 4567, 5460, 4564, 5458, 4492, 5377 },
 				},
 				points = {
 					{ 1413, 4344, 4921 },
 					{ 1413, 4375, 4854 },
 					{ 1413, 4382, 4830 },
-					{ 1413, 4491, 5460 },
-					{ 1413, 4526, 5497 },
 				},
 			},
 			[3260] = {
@@ -2814,6 +2882,9 @@ pack.categories.creatures = function()
 				quests = { 878 },
 				areas = {
 					{ 1413, 4480, 5465, 4485, 5377, 4487, 5372, 4490, 5370, 4568, 5342, 4571, 5344, 4573, 5349, 4607, 5502, 4605, 5507, 4602, 5509, 4531, 5508, 4528, 5506, 4482, 5470 },
+				},
+				points = {
+					{ 1413, 5286, 5202 },
 				},
 			},
 			[3261] = {
@@ -2825,6 +2896,10 @@ pack.categories.creatures = function()
 					{ 1413, 4365, 5162, 4367, 5157, 4389, 5119, 4392, 5117, 4395, 5119, 4397, 5124, 4389, 5161, 4387, 5166, 4384, 5168, 4370, 5169, 4367, 5167 },
 					{ 1413, 4442, 5219, 4444, 5214, 4465, 5175, 4479, 5161, 4482, 5159, 4505, 5144, 4508, 5146, 4527, 5177, 4529, 5182, 4527, 5187, 4478, 5249, 4475, 5251, 4472, 5249, 4444, 5224 },
 				},
+				points = {
+					{ 1413, 5309, 5142 },
+					{ 1413, 5312, 5238 },
+				},
 			},
 			[3263] = {
 				names = { esES = "Geomántico Lomopelo" },
@@ -2833,6 +2908,10 @@ pack.categories.creatures = function()
 				quests = { 878 },
 				areas = {
 					{ 1413, 4335, 4815, 4337, 4810, 4340, 4808, 4371, 4826, 4374, 4828, 4376, 4833, 4380, 4854, 4378, 4859, 4375, 4861, 4372, 4859, 4337, 4820 },
+				},
+				points = {
+					{ 1413, 5301, 5226 },
+					{ 1413, 5307, 5179 },
 				},
 			},
 			[3265] = {
@@ -2923,6 +3002,10 @@ pack.categories.creatures = function()
 					{ 1413, 4531, 2318 },
 					{ 1413, 4546, 2349 },
 					{ 1413, 4554, 2215 },
+					{ 1413, 4566, 3809 },
+					{ 1413, 4595, 3726 },
+					{ 1413, 4636, 3733 },
+					{ 1413, 4683, 4175 },
 					{ 1413, 4712, 2353 },
 					{ 1413, 5512, 3718 },
 				},
@@ -2937,6 +3020,9 @@ pack.categories.creatures = function()
 					{ 1413, 4344, 2599 },
 					{ 1413, 4353, 2389 },
 					{ 1413, 4449, 2221 },
+					{ 1413, 4591, 3769 },
+					{ 1413, 4607, 3689 },
+					{ 1413, 4637, 3669 },
 					{ 1413, 5366, 4011 },
 					{ 1413, 5371, 3973 },
 					{ 1413, 5493, 3728 },
@@ -3042,6 +3128,59 @@ pack.categories.creatures = function()
 					{ 1413, 5982, 358 },
 				},
 			},
+			[3374] = {
+				names = { esES = "Excavadora Bael'dun" },
+				levels = { 21, 22 },
+				reaction = "hostile",
+				quests = { 843 },
+				areas = {
+					{ 1413, 4660, 8568, 4689, 8477, 4691, 8472, 4713, 8431, 4716, 8429, 4728, 8429, 4731, 8431, 4822, 8575, 4837, 8603, 4839, 8608, 4837, 8613, 4834, 8615, 4665, 8575, 4662, 8573 },
+				},
+			},
+			[3375] = {
+				names = { esES = "Supervisor de Bael'Dun" },
+				levels = { 22, 23 },
+				reaction = "hostile",
+				quests = { 843 },
+				areas = {
+					{ 1413, 4674, 8484, 4676, 8479, 4679, 8477, 4724, 8456, 4769, 8474, 4772, 8476, 4774, 8481, 4790, 8560, 4788, 8565, 4785, 8567, 4782, 8565, 4676, 8489 },
+				},
+			},
+			[3376] = {
+				names = { esES = "Soldado Bael'dun" },
+				levels = { 23, 24 },
+				reaction = "hostile",
+				areas = {
+					{ 1413, 4849, 8456, 4851, 8451, 4950, 8353, 4953, 8351, 4956, 8353, 4958, 8358, 4949, 8411, 4938, 8451, 4936, 8456, 4933, 8458, 4854, 8463, 4851, 8461 },
+				},
+				points = {
+					{ 1413, 4774, 8334 },
+					{ 1413, 4823, 8389 },
+				},
+			},
+			[3377] = {
+				names = { esES = "Fusilera Bael'dun" },
+				levels = { 24, 25 },
+				reaction = "hostile",
+				areas = {
+					{ 1413, 4884, 8404, 4886, 8399, 4897, 8390, 4900, 8388, 4910, 8382, 4932, 8384, 4943, 8390, 4946, 8392, 4948, 8397, 4947, 8420, 4945, 8425, 4942, 8427, 4900, 8443, 4897, 8441, 4895, 8436, 4888, 8418 },
+				},
+				points = {
+					{ 1413, 4771, 8320 },
+					{ 1413, 4841, 8436 },
+				},
+			},
+			[3378] = {
+				names = { esES = "Oficial Bael'Dun" },
+				levels = { 26, 26 },
+				reaction = "hostile",
+				areas = {
+					{ 1413, 4920, 8413, 4923, 8381, 4925, 8376, 4944, 8360, 4947, 8358, 4966, 8358, 4969, 8360, 4971, 8365, 4953, 8442, 4951, 8447, 4948, 8449, 4945, 8447, 4922, 8418 },
+				},
+				points = {
+					{ 1413, 4865, 8443 },
+				},
+			},
 			[3379] = {
 				names = { esES = "Truhán Filo Ardiente" },
 				levels = { 10, 11 },
@@ -3141,6 +3280,15 @@ pack.categories.creatures = function()
 					{ 1413, 6313, 5674 },
 				},
 			},
+			[3392] = {
+				names = { esES = "Prospector Khazgorm" },
+				levels = { 24, 24 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4758, 8578 },
+					{ 1413, 4819, 8580 },
+				},
+			},
 			[3393] = {
 				names = { esES = "Capitán Justamonta" },
 				levels = { 20, 20 },
@@ -3167,6 +3315,14 @@ pack.categories.creatures = function()
 					{ 1413, 5299, 4148 },
 				},
 			},
+			[3396] = {
+				names = { esES = "Hezrul Marcasangre" },
+				levels = { 19, 19 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4642, 4142 },
+				},
+			},
 			[3397] = {
 				names = { esES = "Hemocargador Kolkar" },
 				levels = { 14, 15 },
@@ -3175,10 +3331,19 @@ pack.categories.creatures = function()
 					{ 1413, 5258, 4447, 5260, 4442, 5303, 4404, 5306, 4402, 5309, 4404, 5311, 4409, 5310, 4432, 5305, 4523, 5303, 4528, 5300, 4530, 5297, 4528, 5261, 4485, 5259, 4480 },
 				},
 				points = {
+					{ 1413, 4642, 4142 },
 					{ 1413, 5290, 4177 },
 					{ 1413, 5343, 4027 },
 					{ 1413, 5407, 4118 },
 					{ 1413, 5468, 4318 },
+				},
+			},
+			[3414] = {
+				names = { esES = "General Dobletrenza" },
+				levels = { 30, 30 },
+				reaction = "hostile",
+				areas = {
+					{ 1413, 4924, 8401, 4926, 8396, 4929, 8394, 4932, 8396, 4941, 8413, 4943, 8418, 4947, 8434, 4945, 8439, 4942, 8441, 4939, 8439, 4937, 8434 },
 				},
 			},
 			[3415] = {
@@ -3195,6 +3360,14 @@ pack.categories.creatures = function()
 					{ 1413, 5198, 2637 },
 				},
 			},
+			[3424] = {
+				names = { esES = "Desechanube Truenalcón" },
+				levels = { 22, 22 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4555, 6740 },
+				},
+			},
 			[3425] = {
 				names = { esES = "Merodeador de la savana" },
 				levels = { 14, 15 },
@@ -3205,6 +3378,39 @@ pack.categories.creatures = function()
 				points = {
 					{ 1413, 4369, 3274 },
 					{ 1413, 5582, 1672 },
+				},
+			},
+			[3426] = {
+				names = { esES = "Cargador astacebra" },
+				levels = { 18, 18 },
+				reaction = "neutral",
+				points = {
+					{ 1413, 4823, 5016 },
+					{ 1413, 6003, 3160 },
+				},
+			},
+			[3434] = {
+				names = { esES = "Nak" },
+				levels = { 23, 23 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4384, 8309 },
+				},
+			},
+			[3435] = {
+				names = { esES = "Lok Aterraorcos" },
+				levels = { 25, 25 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4044, 8082 },
+				},
+			},
+			[3436] = {
+				names = { esES = "Kuz" },
+				levels = { 21, 21 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4480, 7971 },
 				},
 			},
 			[3438] = {
@@ -3241,6 +3447,44 @@ pack.categories.creatures = function()
 					{ 1413, 6047, 5480 },
 				},
 			},
+			[3456] = {
+				names = { esES = "Abrecaminos Crines de Acero" },
+				levels = { 21, 21 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4488, 8140 },
+				},
+			},
+			[3457] = {
+				names = { esES = "Acechador Crines de Acero" },
+				levels = { 23, 23 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4205, 7916 },
+				},
+			},
+			[3458] = {
+				names = { esES = "Profeta Crines de Acero" },
+				levels = { 24, 24 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4179, 8123 },
+					{ 1413, 4381, 8233 },
+				},
+			},
+			[3459] = {
+				names = { esES = "Demente bélico Crines de Acero" },
+				levels = { 24, 25 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4123, 8073 },
+					{ 1413, 4155, 7970 },
+					{ 1413, 4179, 8123 },
+					{ 1413, 4206, 7915 },
+					{ 1413, 4213, 7995 },
+					{ 1413, 4217, 7904 },
+				},
+			},
 			[3461] = {
 				names = { esES = "Quijaforte del oasis" },
 				levels = { 15, 16 },
@@ -3271,6 +3515,14 @@ pack.categories.creatures = function()
 					{ 1413, 5294, 1061 },
 				},
 			},
+			[3473] = {
+				names = { esES = "Owatanka" },
+				levels = { 24, 24 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4589, 6259 },
+				},
+			},
 			[3474] = {
 				names = { esES = "Lakota'mani" },
 				levels = { 22, 22 },
@@ -3285,6 +3537,14 @@ pack.categories.creatures = function()
 				reaction = "hostile",
 				points = {
 					{ 1413, 5579, 1720 },
+				},
+			},
+			[3476] = {
+				names = { esES = "Isha Awak" },
+				levels = { 27, 27 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 6518, 4701 },
 				},
 			},
 			[3529] = {
@@ -3331,6 +3591,105 @@ pack.categories.creatures = function()
 					{ 1421, 6249, 6459 },
 				},
 			},
+			[3630] = {
+				names = { esES = "Volutador descarriado" },
+				levels = { 15, 16 },
+				reaction = "hostile",
+				points = {
+					{ 1414, 5195, 5513 },
+					{ 1414, 5198, 5456 },
+					{ 1414, 5200, 5529 },
+				},
+			},
+			[3631] = {
+				names = { esES = "Aguijolatigador descarriado" },
+				levels = { 16, 17 },
+				reaction = "hostile",
+				areas = {
+					{ 1414, 5222, 5464, 5223, 5463, 5243, 5460, 5244, 5461, 5244, 5463, 5243, 5464, 5233, 5472, 5223, 5467, 5222, 5466 },
+					{ 1414, 5263, 5492, 5264, 5491, 5273, 5496, 5274, 5497, 5274, 5499, 5271, 5506, 5270, 5507, 5269, 5506, 5263, 5494 },
+				},
+				points = {
+					{ 1414, 5234, 5502 },
+					{ 1414, 5241, 5517 },
+					{ 1414, 5257, 5519 },
+					{ 1414, 5267, 5444 },
+					{ 1414, 5289, 5479 },
+				},
+			},
+			[3632] = {
+				names = { esES = "Trepador descarriado" },
+				levels = { 15, 16 },
+				reaction = "hostile",
+				areas = {
+					{ 1414, 5186, 5499, 5190, 5488, 5191, 5487, 5192, 5488, 5201, 5501, 5207, 5519, 5207, 5521, 5206, 5522, 5195, 5512, 5194, 5511, 5186, 5501 },
+				},
+				points = {
+					{ 1414, 5189, 5464 },
+					{ 1414, 5189, 5550 },
+					{ 1414, 5191, 5458 },
+				},
+			},
+			[3633] = {
+				names = { esES = "Destripador descarriado" },
+				levels = { 16, 17 },
+				reaction = "hostile",
+				areas = {
+					{ 1414, 5223, 5463, 5231, 5447, 5232, 5446, 5246, 5441, 5273, 5438, 5274, 5439, 5274, 5441, 5273, 5493, 5267, 5506, 5266, 5507, 5248, 5522, 5240, 5520, 5239, 5519, 5235, 5509, 5223, 5465 },
+				},
+				points = {
+					{ 1414, 5282, 5464 },
+					{ 1414, 5289, 5475 },
+				},
+			},
+			[3634] = {
+				names = { esES = "Acechador descarriado" },
+				levels = { 15, 16 },
+				reaction = "hostile",
+				points = {
+					{ 1414, 5182, 5495 },
+					{ 1414, 5231, 5448 },
+					{ 1414, 5232, 5455 },
+				},
+			},
+			[3638] = {
+				names = { esES = "Ectolasma devorador" },
+				levels = { 16, 17 },
+				reaction = "hostile",
+				areas = {
+					{ 1414, 5219, 5462, 5220, 5461, 5226, 5456, 5232, 5453, 5233, 5454, 5234, 5469, 5234, 5471, 5233, 5472, 5220, 5465, 5219, 5464 },
+					{ 1414, 5272, 5454, 5273, 5453, 5274, 5454, 5281, 5479, 5281, 5481, 5280, 5482, 5273, 5485, 5272, 5484 },
+				},
+				points = {
+					{ 1414, 5240, 5519 },
+					{ 1414, 5266, 5506 },
+				},
+			},
+			[3641] = {
+				names = { esES = "Rondador descarriado" },
+				levels = { 17, 17 },
+				reaction = "hostile",
+				points = {
+					{ 1414, 5245, 5491 },
+					{ 1414, 5258, 5493 },
+				},
+			},
+			[3655] = {
+				names = { esES = "Magglish el Loco" },
+				levels = { 18, 18 },
+				reaction = "hostile",
+				points = {
+					{ 1414, 5216, 5517 },
+				},
+			},
+			[3844] = {
+				names = { esES = "Tutor sanador IV" },
+				levels = { 24, 24 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4126, 8068 },
+				},
+			},
 			[3939] = {
 				names = { esES = "Lobo Crines de Acero" },
 				levels = { 7, 8 },
@@ -3350,7 +3709,25 @@ pack.categories.creatures = function()
 				reaction = "hostile",
 				points = {
 					{ 1413, 4197, 2550 },
+					{ 1413, 4705, 4171 },
 					{ 1413, 5407, 4118 },
+				},
+			},
+			[4128] = {
+				names = { esES = "Acechador Dentecenado" },
+				levels = { 22, 23 },
+				reaction = "hostile",
+				quests = { 98093 },
+				areas = {
+					{ 1413, 4783, 7925, 4785, 7920, 4788, 7918, 4791, 7920, 4793, 7925, 4796, 7940, 4799, 7991, 4797, 7996, 4794, 7998, 4791, 7996, 4789, 7991 },
+				},
+				points = {
+					{ 1413, 4617, 8031 },
+					{ 1413, 4667, 7414 },
+					{ 1413, 4746, 7787 },
+					{ 1413, 4794, 7720 },
+					{ 1413, 4798, 7698 },
+					{ 1413, 4928, 7921 },
 				},
 			},
 			[4129] = {
@@ -3360,6 +3737,15 @@ pack.categories.creatures = function()
 				points = {
 					{ 1413, 4360, 4888 },
 					{ 1413, 4695, 5601 },
+				},
+			},
+			[4196] = {
+				names = { esES = "Enjambre silítido" },
+				levels = { 21, 21 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4336, 7108 },
+					{ 1413, 4427, 6988 },
 				},
 			},
 			[4316] = {
@@ -3389,6 +3775,19 @@ pack.categories.creatures = function()
 					{ 1454, 4101, 3688 },
 				},
 			},
+			[5780] = {
+				names = { esES = "Ectoplasma clonado" },
+				levels = { 16, 17 },
+				reaction = "hostile",
+				areas = {
+					{ 1414, 5225, 5457, 5226, 5456, 5227, 5457, 5234, 5469, 5234, 5471, 5233, 5484, 5232, 5485, 5231, 5484, 5225, 5459 },
+					{ 1414, 5266, 5443, 5267, 5442, 5268, 5443, 5274, 5454, 5282, 5479, 5282, 5481, 5281, 5482, 5280, 5481, 5276, 5472, 5266, 5445 },
+				},
+				points = {
+					{ 1414, 5248, 5512 },
+					{ 1414, 5265, 5507 },
+				},
+			},
 			[5826] = {
 				names = { esES = "Geoseñor motas" },
 				levels = { 9, 9 },
@@ -3397,6 +3796,15 @@ pack.categories.creatures = function()
 				points = {
 					{ 1411, 4690, 4913 },
 					{ 1411, 4701, 4967 },
+				},
+			},
+			[5832] = {
+				names = { esES = "Pisotón de trueno" },
+				levels = { 24, 24 },
+				rank = "rare",
+				reaction = "hostile",
+				points = {
+					{ 1413, 4774, 8334 },
 				},
 			},
 			[5837] = {
@@ -3420,6 +3828,45 @@ pack.categories.creatures = function()
 					{ 1413, 5425, 4468 },
 				},
 			},
+			[5847] = {
+				names = { esES = "Heggin Pelopiedra" },
+				levels = { 24, 24 },
+				rank = "rare",
+				reaction = "hostile",
+				points = {
+					{ 1413, 4676, 8512 },
+					{ 1413, 4683, 8519 },
+				},
+			},
+			[5849] = {
+				names = { esES = "Cavador Flamaforja" },
+				levels = { 24, 24 },
+				rank = "rare",
+				reaction = "hostile",
+				points = {
+					{ 1413, 4741, 8544 },
+					{ 1413, 4741, 8544 },
+				},
+			},
+			[5851] = {
+				names = { esES = "Capitán Gerogg Dedomaza" },
+				levels = { 27, 27 },
+				rank = "rareelite",
+				reaction = "hostile",
+				points = {
+					{ 1413, 4934, 8375 },
+					{ 1413, 4939, 8377 },
+				},
+			},
+			[5859] = {
+				names = { esES = "Hagg Taurruina" },
+				levels = { 26, 26 },
+				rank = "rareelite",
+				reaction = "hostile",
+				points = {
+					{ 1413, 4224, 7913 },
+				},
+			},
 			[6250] = {
 				names = { esES = "Reptador" },
 				levels = { 11, 12 },
@@ -3435,6 +3882,14 @@ pack.categories.creatures = function()
 				reaction = "hostile",
 				points = {
 					{ 1413, 5620, 764 },
+				},
+			},
+			[6668] = {
+				names = { esES = "Lord Cyrik Forjanegra" },
+				levels = { 23, 23 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4691, 8543 },
 				},
 			},
 			[8996] = {
@@ -3695,6 +4150,30 @@ pack.categories.creatures = function()
 				reaction = "hostile",
 				points = {
 					{ 1411, 6880, 7249 },
+				},
+			},
+			[268622] = {
+				names = { esES = "Soldado invasor" },
+				levels = { 22, 22 },
+				reaction = "hostile",
+				quests = { 97250 },
+				points = {
+					{ 1413, 4896, 7733 },
+				},
+			},
+			[268624] = {
+				names = { esES = "Asaltante Crines de Acero" },
+				levels = { 16, 19 },
+				reaction = "hostile",
+				points = {
+					{ 1413, 4789, 5177 },
+					{ 1413, 4823, 5204 },
+					{ 1413, 4867, 5050 },
+					{ 1413, 4975, 4994 },
+					{ 1413, 4978, 5090 },
+					{ 1413, 4986, 5078 },
+					{ 1413, 5154, 4990 },
+					{ 1413, 5262, 5032 },
 				},
 			},
 			[274300] = {
