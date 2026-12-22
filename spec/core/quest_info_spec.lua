@@ -260,6 +260,46 @@ describe("Core/QuestInfo.lua", function()
 		end)
 	end)
 
+	describe("the reputation it needs (#668)", function()
+		local function setup(standing)
+			StubGlobals({
+				FACTION_STANDING_LABEL4 = "Neutral", FACTION_STANDING_LABEL5 = "Friendly",
+				C_Reputation = { GetFactionDataByID = function(id)
+					if id == 92 then return { name = "Gelkis Clan Centaur", reaction = ns.QuestInfo.Standing(standing),
+						currentStanding = standing } end
+				end },
+			})
+			ns.Lookups = { Ask = function(name, questID)
+				if name == "questReputation" and questID == 1 then return { faction = 92, points = 3000 } end
+				if name == "questReputation" and questID == 2 then return { faction = 999, points = 3000 } end
+			end }
+		end
+
+		it("knows each standing's lowest points", function()
+			assert.are.equal(1, ns.QuestInfo.Standing(-42000))
+			assert.are.equal(1, ns.QuestInfo.Standing(-6500))
+			assert.are.equal(4, ns.QuestInfo.Standing(2999))
+			assert.are.equal(5, ns.QuestInfo.Standing(3000))
+			assert.are.equal(8, ns.QuestInfo.Standing(42998))
+		end)
+
+		it("says the standing it needs and whether the character has it", function()
+			setup(2000)
+			assert.are.same({ faction = "Gelkis Clan Centaur", need = "Friendly", has = false, mine = "Neutral" },
+				ns.QuestInfo.AddReputation({ questID = 1 }).reputation)
+			setup(3000)
+			assert.is_true(ns.QuestInfo.AddReputation({ questID = 1 }).reputation.has)
+		end)
+
+		it("says nothing without an answer or a faction the game knows", function()
+			setup(0)
+			assert.is_nil(ns.QuestInfo.AddReputation({ questID = 2 }).reputation)
+			assert.is_nil(ns.QuestInfo.AddReputation({ questID = 3 }).reputation)
+			ns.Lookups = nil
+			assert.is_nil(ns.QuestInfo.AddReputation({ questID = 1 }).reputation)
+		end)
+	end)
+
 	describe("from the game's server (#627)", function()
 		local loaded, asked
 

@@ -30,6 +30,7 @@ Lookups.NAMES = {
 	questBlocked = "table", -- why the character can't take a quest: { reason, level } (#556)
 	npcSells = "table", -- { itemID, ... } an NPC sells (an NPC's card, #594)
 	questChain = "table", -- { before = { questIDs that lead to it }, after = questID } (#605)
+	questReputation = "table", -- { faction = factionID, points = N }: the reputation it needs (#668)
 }
 
 local sources = {} -- in order: { source, answers = { name -> fn } }

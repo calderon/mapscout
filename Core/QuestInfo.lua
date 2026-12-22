@@ -527,6 +527,59 @@ function QuestInfo.AddChain(info, locale)
 	return info
 end
 
+-- The reputation a quest needs (#668) ------------------------------------------
+
+-- The lowest points of each standing, 1 Hated to 8 Exalted, as the game
+-- counts them (C_Reputation, checked in Forever on 22/12/2026)
+QuestInfo.STANDINGS = { -42000, -6000, -3000, 0, 3000, 9000, 21000, 42000 }
+
+-- The standing (1-8) of so many points
+function QuestInfo.Standing(points)
+	local standing = 1
+	for i, lowest in ipairs(QuestInfo.STANDINGS) do
+		if points >= lowest then
+			standing = i
+		end
+	end
+	return standing
+end
+
+-- A standing's name in the game's language ("Friendly"), or nil
+function QuestInfo.StandingName(standing, female)
+	local name = "FACTION_STANDING_LABEL" .. standing
+	return female and rawget(_G, name .. "_FEMALE") or rawget(_G, name)
+end
+
+-- info.reputation: { faction, need, has, mine } (the faction's and the
+-- standings' names; has: the character has it) from another source
+-- ("questReputation"), or nil. Nothing when the game doesn't know the
+-- faction. Only what the game says of this character: nothing is kept.
+function QuestInfo.AddReputation(info)
+	info.reputation = nil
+	local wanted = ns.Lookups and ns.Lookups.Ask("questReputation", info.questID)
+	if type(wanted) ~= "table" or type(wanted.faction) ~= "number" or type(wanted.points) ~= "number" then
+		return info
+	end
+	local data = call(C_Reputation and C_Reputation.GetFactionDataByID, wanted.faction)
+	if type(data) ~= "table" or type(data.name) ~= "string" or data.name == "" then
+		return info
+	end
+	local female = UnitSex and UnitSex("player") == 3
+	local need = QuestInfo.StandingName(QuestInfo.Standing(wanted.points), female)
+	if not need then
+		return info
+	end
+	local points = type(data.currentStanding) == "number" and data.currentStanding or nil
+	local mine = type(data.reaction) == "number" and data.reaction or (points and QuestInfo.Standing(points))
+	info.reputation = {
+		faction = data.name,
+		need = need,
+		has = points ~= nil and points >= wanted.points,
+		mine = mine and QuestInfo.StandingName(mine, female) or nil,
+	}
+	return info
+end
+
 -- The current character, for Fill: { name, race, class, female }
 function QuestInfo.Player()
 	return {

@@ -53,7 +53,7 @@ read_globals = {
 	"format", "tinsert", "tremove", "wipe", "max", "min", "floor", "ceil", "abs",
 	"date", "time", "debugprofilestop", "GetBuildInfo", "geterrorhandler", "seterrorhandler", "debugstack", "hooksecurefunc", "securecallfunction",
 	-- Namespaces
-	"C_AddOns", "C_AreaPoiInfo", "C_Calendar", "C_DateAndTime", "C_EventUtils", "C_XMLUtil", "C_Texture", "C_EncounterJournal", "C_Map", "C_QuestLog",
+	"C_AddOns", "C_AreaPoiInfo", "C_Calendar", "C_DateAndTime", "C_EventUtils", "C_XMLUtil", "C_Texture", "C_EncounterJournal", "C_Map", "C_QuestLog", "C_Reputation",
 	"C_TaskQuest", "HaveQuestRewardData", "C_TaxiMap", "C_Timer", "C_AddOnProfiler", "C_TooltipInfo", "C_VignetteInfo", "Enum", "C_EncodingUtil",
 	-- Functions
 	"CreateFrame", "CreateFramePool", "GetTaxiMapID", "bit", "UnitLevel", "UnitRace", "UnitClass", "GetNumTrainerServices", "GetTrainerServiceSkillLine", "UnitQuestTrivialLevelRange", "NumTaxiNodes", "TaxiNodeName", "TaxiNodeGetType", "CreateVector2D", "UnitPosition", "GetLocale", "GetTime", "InCombatLockdown", "IsMacClient",

@@ -4,7 +4,7 @@ describe("MapScout_ATT/ATT.lua", function()
 
 	-- ATT's records: a Forever quest (no title of its own), its giver, and a quest of the other side
 	local QUESTS = {
-		[96607] = { { lvl = 4, r = 1, qgs = { 265812 }, sourceQuests = { 96656 } } },
+		[96607] = { { lvl = 4, r = 1, qgs = { 265812 }, sourceQuests = { 96656 }, minReputation = { 92, 3000 } } },
 		[96656] = { { lvl = 3, r = 1 } },
 		[500] = { { lvl = 10, r = 2 } }, -- Alliance only
 		[12] = { { lvl = 9, r = 2 } }, -- in our pack
@@ -84,6 +84,8 @@ describe("MapScout_ATT/ATT.lua", function()
 			L.questWho(96607))
 		assert.is_nil(L.questWho(96656)) -- no giver known
 		assert.are.same({ before = { 96656 } }, L.questChain(96607))
+		assert.are.same({ faction = 92, points = 3000 }, L.questReputation(96607))
+		assert.is_nil(L.questReputation(96656)) -- needs none
 		assert.are.equal("Cartógrafa", L.npcTitle(265812))
 		assert.are.same({ 1420, 0.615, 0.523 }, L.npcSpot(265812))
 		assert.is_nil(L.npcSpot(1))
