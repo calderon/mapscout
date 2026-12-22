@@ -14,25 +14,49 @@ export const MARKS = 1;
 export const FORMAT = 1;
 export const MAX_LETTERS = 400000; // more than any real text: a few parts of 30,000 each
 
-// Every kind of line format 1 can carry: its label and the name a record
-// shows in the details. Lines that belong to the one before them (a quest's
-// texts, a meeting stone's activities) are not records of their own.
+// Every kind of line format 1 can carry and the group it is shown in: the
+// groups, their order and names are the game's own "See data" window's
+// (UI/ContributeView.lua View.GROUPS, CONTRIBUTE_GROUP_* in Locales; a test
+// keeps them the same). A record's name is shown in the details. Lines that
+// belong to the one before them (a quest's texts, a meeting stone's
+// activities) are not records of their own.
+export const GROUPS = [
+  { id: "services", en: "Services", es: "Servicios" },
+  { id: "trainers", en: "Trainers", es: "Instructores" },
+  { id: "objects", en: "Mailboxes, anvils, forges and meeting stones", es: "Buzones, yunques, forjas y rocas de encuentro" },
+  { id: "directions", en: "Guards' directions", es: "Indicaciones de guardias" },
+  { id: "entrances", en: "Dungeon entrances", es: "Entradas de mazmorras" },
+  { id: "graveyards", en: "Graveyards", es: "Cementerios" },
+  { id: "quests", en: "Quests", es: "Misiones" },
+  { id: "questitems", en: "Quest items", es: "Objetos de misión" },
+  { id: "kills", en: "Enemies", es: "Enemigos" },
+  { id: "sightings", en: "Creatures seen", es: "Criaturas vistas" },
+  { id: "opened", en: "Chests and objects opened", es: "Cofres y objetos abiertos" },
+  { id: "pools", en: "Fishing pools", es: "Bancos de peces" },
+  { id: "drops", en: "Loot", es: "Botín" },
+  { id: "stock", en: "Vendors' goods", es: "Lo que venden los vendedores" },
+  { id: "training", en: "What trainers teach", es: "Lo que enseñan los instructores" },
+  { id: "loot", en: "How often items drop", es: "Cada cuánto cae cada objeto" },
+];
+
+// kind of line -> its group (a function of its fields: an NPC who trains is
+// a trainer, as in the game) and its name
 export const KINDS = {
-  npc: { en: "Service NPCs", es: "PNJ de servicio", name: (f) => f[2] },
-  object: { en: "Mailboxes, anvils and meeting stones", es: "Buzones, yunques y rocas de encuentro", name: (f) => f[0] },
-  entrance: { en: "Dungeon entrances", es: "Entradas de mazmorras", name: (f) => f[1] },
-  direction: { en: "City guards' directions", es: "Indicaciones de guardias", name: (f) => [f[1], f[2]].filter(Boolean).join(" · ") },
-  graveyard: { en: "Graveyards", es: "Cementerios", name: (f) => f[0] },
-  quest: { en: "Quests", es: "Misiones", name: (f) => f[2] },
-  questitem: { en: "Quest items", es: "Objetos de misión", name: (f) => f[2] },
-  kill: { en: "Creatures killed", es: "Criaturas derrotadas", name: (f) => f[2] },
-  sighting: { en: "Rares and world bosses seen", es: "Raros y jefes del mundo vistos", name: (f) => f[2] },
-  opened: { en: "Chests and objects opened", es: "Cofres y objetos abiertos", name: (f) => f[2] || f[0] },
-  pool: { en: "Fishing pools", es: "Bancos de peces", name: (f) => f[1] },
-  drop: { en: "Items looted", es: "Objetos despojados", name: (f) => f[2] },
-  stock: { en: "What vendors sell", es: "Lo que venden los vendedores", name: (f) => f[2] },
-  training: { en: "What trainers teach", es: "Lo que enseñan los instructores", name: (f) => f[2] },
-  loot: { en: "How often items drop", es: "Cada cuánto cae cada objeto", name: (f) => f[0] },
+  npc: { group: (f) => ((f[5] || "").split(" ").includes("trainer") ? "trainers" : "services"), name: (f) => f[2] },
+  object: { group: () => "objects", name: (f) => f[0] },
+  entrance: { group: () => "entrances", name: (f) => f[1] },
+  direction: { group: () => "directions", name: (f) => [f[1], f[2]].filter(Boolean).join(" · ") },
+  graveyard: { group: () => "graveyards", name: (f) => f[0] },
+  quest: { group: () => "quests", name: (f) => f[2] },
+  questitem: { group: () => "questitems", name: (f) => f[2] },
+  kill: { group: () => "kills", name: (f) => f[2] },
+  sighting: { group: () => "sightings", name: (f) => f[2] },
+  opened: { group: () => "opened", name: (f) => f[2] || f[0] },
+  pool: { group: () => "pools", name: (f) => f[1] },
+  drop: { group: () => "drops", name: (f) => f[2] },
+  stock: { group: () => "stock", name: (f) => f[2] },
+  training: { group: () => "training", name: (f) => f[2] },
+  loot: { group: () => "loot", name: (f) => f[0] },
 };
 export const FOLLOWERS = new Set(["objectactivities", "questtext", "questobjective", "questwho"]);
 
@@ -143,11 +167,11 @@ export function readText(text, partNumber) {
   return read;
 }
 
-// Everything in a pasted text: { parts, records, byKind: { kind: [names] },
+// Everything in a pasted text: { parts, records, byGroup: { group: [names] },
 // newer: { kind: count }, locale, pack, build, contributors, problems }.
 // ok: there is something to send and nothing wrong
 export async function readAll(text) {
-  const out = { parts: 0, records: 0, byKind: {}, newer: {}, locale: "", pack: "", build: "", contributors: 0, problems: [] };
+  const out = { parts: 0, records: 0, byGroup: {}, newer: {}, locale: "", pack: "", build: "", contributors: 0, problems: [] };
   if (String(text || "").length > MAX_LETTERS) {
     out.problems.push({ code: "long" });
     return finish(out);
@@ -173,7 +197,8 @@ export async function readAll(text) {
     out.build = out.build || read.build;
     for (const record of read.records) {
       const spec = KINDS[record.kind];
-      (out.byKind[record.kind] = out.byKind[record.kind] || []).push(spec.name(record.fields) || "");
+      const group = spec.group(record.fields);
+      (out.byGroup[group] = out.byGroup[group] || []).push(spec.name(record.fields) || "");
       out.records += 1;
     }
     for (const [kind, count] of Object.entries(read.newer)) {

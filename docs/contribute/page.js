@@ -7,7 +7,7 @@
 // Worker answers JSON { ok: true } or { ok: false, error: "<code>" }, code
 // turnstile, invalid, long, busy or server (dev/contribution-worker).
 
-import { KINDS, readAll } from "./decode.js";
+import { GROUPS, readAll } from "./decode.js";
 import { TURNSTILE_SITE_KEY, WORKER_URL } from "./config.js";
 
 const TEXTS = {
@@ -146,15 +146,15 @@ function renderResult() {
     sum.className = "summary";
     sum.textContent = `${s.parts(last.parts)} · ${s.records(last.records)}`;
     box.append(head, sum);
-    for (const kind of Object.keys(KINDS)) {
-      const names = last.byKind[kind];
+    for (const group of GROUPS) {
+      const names = last.byGroup[group.id];
       if (!names) {
         continue;
       }
       const details = document.createElement("details");
       const summary = document.createElement("summary");
       const label = document.createElement("span");
-      label.textContent = KINDS[kind][language];
+      label.textContent = group[language];
       const count = document.createElement("span");
       count.className = "count";
       count.textContent = names.length;

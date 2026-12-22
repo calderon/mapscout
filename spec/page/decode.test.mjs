@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { deflateRawSync, deflateSync } from "node:zlib";
 
-import { KINDS, findParts, readAll, readText } from "../../docs/contribute/decode.js";
+import { GROUPS, KINDS, findParts, readAll, readText } from "../../docs/contribute/decode.js";
 
 const HEADER = "contribution\t1\tab12cd34\tesES\t2.6.0\t1.60.1.71139";
 
@@ -35,10 +35,10 @@ test("reads a plain text: every record by kind, a quest's own lines inside it", 
   assert.deepEqual(read.problems, []);
   assert.equal(read.parts, 1);
   assert.equal(read.records, 6);
-  assert.deepEqual(read.byKind.npc, ["Olivia Burnside"]);
-  assert.deepEqual(read.byKind.quest, ["Las Milicias del Pueblo"]);
-  assert.deepEqual(read.byKind.kill, ["Minero kóbold", "Minero kóbold"]);
-  assert.deepEqual(read.byKind.object, ["meetingstone"]);
+  assert.deepEqual(read.byGroup.services, ["Olivia Burnside"]);
+  assert.deepEqual(read.byGroup.quests, ["Las Milicias del Pueblo"]);
+  assert.deepEqual(read.byGroup.kills, ["Minero kóbold", "Minero kóbold"]);
+  assert.deepEqual(read.byGroup.objects, ["meetingstone"]);
   assert.equal(read.locale, "esES");
   assert.equal(read.contributors, 1);
 });
@@ -48,7 +48,7 @@ test("reads a compressed text as the game makes it (raw Deflate), and zlib's too
     const read = await readAll(deflate(TEXT, pack));
     assert.equal(read.ok, true);
     assert.equal(read.records, 6);
-    assert.deepEqual(read.byKind.loot, ["40"]);
+    assert.deepEqual(read.byGroup.loot, ["40"]);
   }
 });
 
@@ -90,6 +90,27 @@ test("knows every kind of line the game's export writes", async () => {
   assert.ok(kinds.length >= 15);
   for (const kind of kinds) {
     assert.ok(KINDS[kind], `the page has no label for «${kind}»`);
+  }
+});
+
+test("an NPC who trains is a trainer, as in the game", async () => {
+  const read = await readAll(plain(`${HEADER}\nnpc\t5499\tesES\tLilyssia\t\t\ttrainer vendor\t171\t1453\t0.4\t0.5\t`));
+  assert.deepEqual(read.byGroup, { trainers: ["Lilyssia"] });
+});
+
+test("shows the same groups as the game's See data window: order and names", async () => {
+  const fs = await import("node:fs");
+  const read = (path) => fs.readFileSync(new URL(`../../${path}`, import.meta.url), "utf-8");
+  const view = read("UI/ContributeView.lua").match(/View\.GROUPS = \{([^}]*)\}/)[1];
+  assert.deepEqual(GROUPS.map((g) => g.id), [...view.matchAll(/"(\w+)"/g)].map((m) => m[1]));
+  const en = read("Locales/enUS.lua");
+  const es = read("Locales/esES.lua");
+  for (const group of GROUPS) {
+    assert.equal(en.match(new RegExp(`CONTRIBUTE_GROUP_${group.id} = "([^"]*)"`))[1], group.en, group.id);
+    assert.equal(es.match(new RegExp(`L\\.CONTRIBUTE_GROUP_${group.id} = "([^"]*)"`))[1], group.es, group.id);
+  }
+  for (const [kind, spec] of Object.entries(KINDS)) {
+    assert.ok(GROUPS.some((g) => g.id === spec.group(["", "", "", "", "", ""])), kind);
   }
 });
 
