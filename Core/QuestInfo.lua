@@ -449,17 +449,44 @@ function QuestInfo.State(questID)
 	return nil
 end
 
+-- The quests of the step just before the current one that the character
+-- still has to do (#667): { quest, ... }, or nil. Nothing when the current
+-- quest is done or in the log (they got past it), or when one quest of that
+-- step is done (a step with several quests can be breadcrumbs: one is
+-- enough). Pure: chain as info.chain, current its step.
+function QuestInfo.Missing(chain, current)
+	local step = chain and current and chain[current - 1]
+	if not step then
+		return nil
+	end
+	for _, quest in ipairs(chain[current]) do
+		if quest.current and (quest.state == "done" or quest.state == "log") then
+			return nil
+		end
+	end
+	local missing = {}
+	for _, quest in ipairs(step) do
+		if quest.state == "done" then
+			return nil
+		end
+		missing[#missing + 1] = quest
+	end
+	return missing
+end
+
 -- info.chain: { { { id, title, state, current }, ... }, ... } from the real
--- pack and another source, or nil (no known earlier or next quest)
+-- pack and another source, or nil (no known earlier or next quest); the
+-- earlier quests the character hasn't done have state "todo", and
+-- info.missing the ones just before this one still to do (#667)
 function QuestInfo.AddChain(info, locale)
 	local data = ns.Packs and ns.Packs.Get("quests")
 	local function other(questID)
 		return ns.Lookups and ns.Lookups.Ask("questChain", questID)
 	end
-	local steps = QuestInfo.Chain(info.questID, function(questID)
+	local steps, currentStep = QuestInfo.Chain(info.questID, function(questID)
 		return QuestInfo.Links(questID, data, other)
 	end)
-	info.chain = nil
+	info.chain, info.missing = nil, nil
 	if not steps then
 		return info
 	end
@@ -469,10 +496,15 @@ function QuestInfo.AddChain(info, locale)
 		for j, questID in ipairs(step) do
 			local current = questID == info.questID
 			local title = current and info.title or QuestInfo.Get(questID, nil, locale).title
-			chain[i][j] = { id = questID, title = title, state = QuestInfo.State(questID), current = current or nil }
+			local state = QuestInfo.State(questID)
+			if not state and i < currentStep then
+				state = "todo"
+			end
+			chain[i][j] = { id = questID, title = title, state = state, current = current or nil }
 		end
 	end
 	info.chain = chain
+	info.missing = QuestInfo.Missing(chain, currentStep)
 	return info
 end
 
