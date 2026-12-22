@@ -93,6 +93,8 @@ Typing `@` shows the words you can use, with what each one searches: keep typing
 
 The options page shows the main word for each kind, in your language, and the other words that work in its tooltip.
 
+Add `level:20-25` (or `level:20`) to keep only the creatures and quests of those levels: `@creature level:10-15 elwynn`.
+
 ![Trainers in Stormwind with @trainer](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/instructor.jpg)
 
 #### Coordinates
@@ -303,6 +305,8 @@ Empieza con `@` y una palabra para buscar solo un tipo de cosa. Puedes seguir es
 No hace falta poner tildes. Al escribir `@` salen las palabras que puedes usar y qué busca cada una: sigue escribiendo para acotar la lista, **Arriba/Abajo** para elegir y **Tab** o **Intro** para completar la palabra. **Esc** cierra la lista. Los resultados salen cuando eliges la palabra o escribes algo detrás. Solo se sugiere lo que está activado en las opciones.
 
 La página de opciones enseña la palabra principal de cada tipo y, en su tooltip, las demás que funcionan.
+
+Añade `nivel:20-25` (o `nivel:20`) para quedarte solo con las criaturas y misiones de esos niveles: `@criatura nivel:10-15 elwynn`.
 
 ![Instructores de Ventormenta con @instructor](https://raw.githubusercontent.com/calderon/mapscout/main/docs/v1/images/instructor.jpg)
 

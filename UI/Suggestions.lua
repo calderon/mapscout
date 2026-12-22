@@ -170,7 +170,7 @@ function Suggestions.Update()
 		row.Word:SetFontObject(item.clear and "GameFontDisableSmall" or item.label and "GameFontHighlightSmall"
 			or "GameFontNormalSmall")
 		row.Word:SetWidth(0) -- its own width again, to measure it
-		row.Word:SetText(item.label or "@" .. item.word)
+		row.Word:SetText(item.label or (item.plain and "" or "@") .. item.word)
 		row.Name:SetText(item.name or "")
 		row.wordWidth, row.nameWidth = textWidth(row.Word), item.name and textWidth(row.Name) or 0
 		width = math.max(width, row.wordWidth + ROW_PADDING + (item.name and GAP + row.nameWidth or 0))
@@ -236,7 +236,7 @@ function Suggestions.Accept(fill)
 		end
 		return true
 	end
-	local text, cursor = ns.Suggest.Complete(box:GetText(), box:GetCursorPosition(), item.word)
+	local text, cursor = ns.Suggest.Complete(box:GetText(), box:GetCursorPosition(), item.word, item.plain)
 	box:SetText(text)
 	box:SetCursorPosition(cursor)
 	box:SetFocus()

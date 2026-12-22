@@ -64,6 +64,22 @@ describe("Search/Suggest.lua", function()
 			assert.are.same({ "vuelo", "servicio" }, words(Suggest.For("", SPANISH)))
 		end)
 
+		it("offers the level range last, plain, in the player's language (#671)", function()
+			assert.are.same({ "vuelo", "servicio" }, words(Suggest.For("", SPANISH))) -- no creatures nor quests
+			MapScoutAPI:RegisterProvider("creatures", { name = "Creatures", filter = "creature" })
+			assert.are.same({ "vuelo", "servicio", "creature", "nivel:" },
+				words(Suggest.For("", { SERVICES = SPANISH.SERVICES, FLIGHTS = SPANISH.FLIGHTS, LEVEL = { "nivel" } })))
+			local list = Suggest.For("ni", { LEVEL = { "nivel" } })
+			assert.are.equal("nivel:", list[#list].word)
+			assert.is_true(list[#list].plain)
+			assert.are.equal("level:", Suggest.For("lev")[1].word)
+			for _, each in ipairs(Suggest.For("b", SPANISH)) do
+				assert.is_nil(each.plain)
+			end
+			assert.are.same({ "nivel:10", 8 }, { Suggest.Complete("@ni", 3, "nivel:", true) .. "10",
+				select(2, Suggest.Complete("@ni", 3, "nivel:", true)) + 2 })
+		end)
+
 		it("suggests providers and categories whose words start with what is typed", function()
 			local list = Suggest.For("b", SPANISH)
 			assert.are.same({ "buzon", "banco" }, words(list))

@@ -31,6 +31,10 @@ local function replaceAccent(char)
 	return ACCENTS[char] or char
 end
 
+-- The providers whose results have a level, kept by "level:20-25" in a
+-- search (#671: Search/Engine.lua, and offered by Search/Suggest.lua)
+ns.LEVELED = { creatures = true, quests = true, knownquests = true, questiedb = true }
+
 -- Returns the searchable form of a text: no game escape codes, no accents,
 -- no apostrophes, lowercase, other signs turned into single spaces.
 function ns.Normalize(text)

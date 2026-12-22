@@ -635,6 +635,7 @@ local function entryFor(questID, who)
 		mapID = mapID,
 		x = x,
 		y = y,
+		level = level > 0 and level or nil, -- for "level:" (#671)
 		roams = route and true or nil,
 		route = route,
 		questID = questID,

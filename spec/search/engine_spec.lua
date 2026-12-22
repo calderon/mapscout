@@ -45,6 +45,40 @@ describe("Search engine", function()
 		load()
 	end)
 
+	describe("a level range (#671)", function()
+		before_each(function()
+			provider("creatures", {
+				entry(1, "Young Wolf", { levels = { 2, 3 } }),
+				entry(2, "Gray Wolf", { levels = { 7, 8 } }),
+				entry(3, "Wolf Den", {}), -- no level known
+			}, { filter = "creature" })
+			provider("quests", { entry(4, "Wolf hunt", { level = 8, questID = 4 }) })
+			provider("items", { entry(5, "Wolf Pelt", { levels = { 7, 8 } }) }) -- its areas' level, not its own
+		end)
+
+		it("keeps creatures and quests whose level falls in it", function()
+			local names = search("wolf level:6-10")
+			table.sort(names)
+			assert.are.same({ "Gray Wolf", "Wolf hunt" }, names)
+			assert.are.same({ "Young Wolf" }, search("wolf level:3"))
+		end)
+
+		it("works with an @ word, and alone", function()
+			assert.are.same({ "Gray Wolf" }, search("@creature level:5-9"))
+			local names = search("level:8")
+			table.sort(names)
+			assert.are.same({ "Gray Wolf", "Wolf hunt" }, names)
+		end)
+
+		it("asks a connector for a quest's level when it has none", function()
+			provider("knownquests", { entry(6, "Wolf trouble", { questID = 6 }) })
+			ns.Lookups = { Ask = function(name, questID)
+				return name == "questInfo" and questID == 6 and { level = 12 } or nil
+			end }
+			assert.are.same({ "Wolf trouble" }, search("wolf level:12"))
+		end)
+	end)
+
 	describe("an NPC listed twice (#99)", function()
 		before_each(function()
 			ns.Yards = function(mapA, xa, ya, mapB, xb, yb)
