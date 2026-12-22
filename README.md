@@ -161,10 +161,10 @@ MapScout can help improve its own data while you play. It is **off** until you t
 
 **See what was saved**, exactly as it will be sent: the *See data* button in the options, or the link in `/ms contribute status`.
 
-**Send it**: `/ms contribute`, the *Send data* button in the options, or the link in the chat when you log in. A window shows a text: copy it and paste it in the form the window shows ([in English](https://forms.gle/LZ7aBC4aH2Yb7Kgj8) or [in Spanish](https://forms.gle/SG6tvwH6ovp8QLpD8)), in your browser. Then press *I sent it*, so the same data is not sent again. If there is a lot, it goes in parts: the next part appears when you send one.
+**Send it**: `/ms contribute`, the *Send data* button in the options, or the link in the chat when you log in. A window shows a text: copy it and paste it in [MapScout's contribution page](https://calderon.github.io/mapscout/contribute/), in your browser. It shows you what the text holds before you press *Send*. Then press *I sent it* in the game, so the same data is not sent again. If there is a lot, it goes in parts: the next part appears when you send one.
 
-* The form is a Google Form: you don't need an account or to sign in, and it asks only for that text.
-* What you send goes to a spreadsheet that only MapScout's author can see. Nothing reaches MapScout's data until several players agree on it and it has been reviewed.
+* You don't need an account or to sign in, and the page asks only for that text. It sets no cookies of its own and keeps no record of who sends.
+* What you send is kept in MapScout's repository, without your IP address or any name. Nothing reaches MapScout's data until several players agree on it and it has been reviewed.
 * **Nothing leaves your computer unless you send it yourself.**
 
 **Messages**: while it is on, the chat says when you log in how many new entries you have, with a link to share them, and a short line each time something new is saved. Now and then (once an hour of play at most) it reminds you to send what you have. To hide the lines: `/ms contribute messages off`; to stop the reminder: `/ms contribute reminder off` (both also in the options).
@@ -372,10 +372,10 @@ MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apaga
 
 **Ver lo guardado**, tal y como se enviará: el botón *Ver datos* de las opciones o el enlace de `/ms contribute status`.
 
-**Enviarlo**: `/ms contribute`, el botón *Enviar datos* de las opciones o el enlace del chat al entrar en el juego. Una ventana te enseña un texto: cópialo y pégalo en el formulario que indica la ventana ([en español](https://forms.gle/SG6tvwH6ovp8QLpD8) o [en inglés](https://forms.gle/LZ7aBC4aH2Yb7Kgj8)), en tu navegador. Después pulsa *Ya lo he enviado*, para no enviar dos veces lo mismo. Si hay mucho, va por partes: al enviar una aparece la siguiente.
+**Enviarlo**: `/ms contribute`, el botón *Enviar datos* de las opciones o el enlace del chat al entrar en el juego. Una ventana te enseña un texto: cópialo y pégalo en [la página de contribuciones de MapScout](https://calderon.github.io/mapscout/contribute/), en tu navegador. Te enseña lo que contiene el texto antes de pulsar *Enviar*. Después pulsa *Ya lo he enviado* en el juego, para no enviar dos veces lo mismo. Si hay mucho, va por partes: al enviar una aparece la siguiente.
 
-* El formulario es de Google Forms: no necesitas cuenta ni iniciar sesión, y solo te pide ese texto.
-* Lo que envías va a una hoja de cálculo que solo ve el autor de MapScout. Nada llega a los datos de MapScout hasta que varios jugadores coinciden y se ha revisado.
+* No necesitas cuenta ni iniciar sesión, y la página solo te pide ese texto. No pone cookies propias ni guarda quién envía.
+* Lo que envías se guarda en el repositorio de MapScout, sin tu IP ni ningún nombre. Nada llega a los datos de MapScout hasta que varios jugadores coinciden y se ha revisado.
 * **Nada sale de tu ordenador si no lo envías tú.**
 
 **Avisos**: mientras está encendido, el chat te dice al entrar en el juego cuántos datos nuevos tienes, con un enlace para compartirlos, y una línea corta cada vez que se guarda algo nuevo. De vez en cuando (como mucho una vez por hora de juego) te recuerda que envíes lo que tienes. Para ocultar las líneas: `/ms contribute messages off`; para quitar el recordatorio: `/ms contribute reminder off` (los dos también en las opciones).
