@@ -3,10 +3,346 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MapScout</title>
-  <meta http-equiv="refresh" content="0; url=contribute/">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0e2440">
+  <meta name="description" content="MapScout is a search bar built into WoW Forever’s world map. Type a zone, a bank, a flight master, a quest, an item or some coordinates, and see where it is, right on the map.">
+  <title>MapScout · Find anything on the world map</title>
+  <link rel="icon" href="logo/mapscout.svg" type="image/svg+xml">
+  <style>
+    /* Fonts served from here, not from Google (SIL OFL, see contribute/fonts/) */
+    @font-face { font-family: "Grenze"; font-weight: 800; font-display: swap; src: url("contribute/fonts/grenze-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url("contribute/fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url("contribute/fonts/alegreya-sans-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url("contribute/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 800; font-display: swap; src: url("contribute/fonts/alegreya-sans-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "DM Mono"; font-weight: 400; font-display: swap; src: url("contribute/fonts/dm-mono-latin-400-normal.woff2") format("woff2"); }
+    :root {
+      --night: #0e2440;
+      --glass: #6fd0ff;
+      --gold: #ffd35c;
+      --bronze: #a87a2f;
+      --black: #0a0705;
+      --cream: #f0e4c8;
+      --ink: #2b1a0c;
+      --rune: #8fd8ff;
+      --title: "Grenze", Georgia, "Times New Roman", serif;
+      --code: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      font: 18px/1.45 "Alegreya Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+      font-variant-numeric: lining-nums;
+      color: var(--cream);
+      background: var(--night) url("home/night.webp");
+    }
+    h1, h2, h3, p, ol, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--title); font-weight: 800; }
+    h2, h3 { line-height: 1.02; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:hover { color: #ffe9a6; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--glass); outline-offset: 3px; }
+    code { font: 0.9em/1.5 var(--code); color: var(--rune); }
+    .defs { position: absolute; }
+    .wide { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
+
+    /* Bronze frames, parchment and dark panels */
+    .frame { border: 24px solid transparent; border-image: url("home/frame.svg") 24; background-clip: padding-box; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)); }
+    .panel { min-width: 0; padding: clamp(18px, 2.4vw, 30px); display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+    .paper { color: var(--ink); background-image: url("home/parchment.webp"); box-shadow: inset 0 0 60px rgba(90, 50, 12, 0.55); }
+    .dark { background-image: url("home/dark.webp"); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 4px 22px;
+      font: 700 18px/1.2 "Alegreya Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+      text-align: center;
+      text-decoration: none;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.7);
+      color: #ffdc6b;
+      background: linear-gradient(#1f4f86, #0f2c52);
+      border: 3px solid #c08a34;
+      border-radius: 7px;
+      box-shadow: 0 0 0 2px var(--black), inset 0 2px 0 rgba(255, 255, 255, 0.25), inset 0 -8px 14px rgba(0, 0, 0, 0.4), 0 6px 10px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+    .button:hover { color: #ffe9a6; background: linear-gradient(#2a609c, #143a68); border-color: #f3d98a; }
+    .button:active { transform: translateY(2px); }
+    .red { background: linear-gradient(#a8211a, #6e0f0b); }
+    .red:hover { background: linear-gradient(#b82a20, #7d130d); }
+    .big { min-height: 54px; padding: 4px 24px; font: 800 25px/1 var(--title); }
+
+    header { background: url("home/dark.webp"); border-bottom: 3px solid var(--bronze); box-shadow: 0 3px 0 var(--black); }
+    header .wide { padding-top: 12px; padding-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 800 30px/1 var(--title); color: var(--gold); text-shadow: 0 2px 0 #000; }
+    .brand img { width: 44px; height: 44px; }
+    nav { display: flex; flex-wrap: wrap; gap: 0 28px; font-weight: 700; }
+    nav a { display: flex; align-items: center; min-height: 44px; }
+    header nav a { text-decoration: none; }
+
+    /* The title and the map */
+    .hero { padding-top: 56px; padding-bottom: 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 52px; }
+    .words { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; font-size: 20px; }
+    h1 { font-size: clamp(42px, 5.2vw, 66px); line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance; color: var(--gold); text-shadow: 0 4px 0 #05080f, 0 0 34px rgba(255, 190, 70, 0.3); }
+    .lead { max-width: 34em; text-wrap: pretty; }
+    .facts { font-weight: 800; color: var(--rune); }
+    .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 6px; }
+    .picture { flex: 1.1 1 540px; min-width: 0; position: relative; margin-bottom: 12px; }
+    .window { position: relative; display: flex; flex-direction: column; overflow: hidden; }
+    .map { display: block; width: 100%; height: auto; background: url("home/parchment.webp") center / 640px; }
+    .spyglass { position: absolute; left: -2%; bottom: -3%; width: 42%; height: auto; transform: rotate(13deg); pointer-events: none; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.45)); }
+    .finder { position: absolute; left: 14px; top: 14px; width: 236px; overflow: hidden; background: rgba(16, 12, 9, 0.93); border: 2px solid var(--bronze); outline: 2px solid #120a04; border-radius: 4px; }
+    .bar { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; font: 16px/1 var(--code); color: #fff; background: #000; border-bottom: 2px solid var(--bronze); }
+    .row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; font: inherit; font-weight: 700; text-align: left; color: var(--cream); background: transparent; border: 0; cursor: pointer; }
+    .row:hover { background: rgba(217, 164, 65, 0.22); }
+    .row:focus-visible { outline-offset: -3px; }
+    .row[aria-pressed="true"] { color: var(--gold); }
+    .glow { animation: glow 1.8s ease-out infinite; }
+    @keyframes glow { from { opacity: 1; r: 16px; } to { opacity: 0; r: 44px; } }
+
+    .heading { display: flex; align-items: center; margin-bottom: 26px; }
+    .heading h2 { font-size: 46px; color: var(--gold); text-shadow: 0 3px 0 #05080f; }
+    .gem { flex: none; width: 26px; height: 26px; margin-left: 18px; }
+    .heading::after { content: ""; flex: 1; order: 1; height: 3px; background: linear-gradient(90deg, #d9a441, rgba(217, 164, 65, 0)); }
+    .heading a { order: 2; margin-left: 18px; font-size: 20px; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px 28px; }
+
+    #features { padding-bottom: 88px; }
+    #features .grid { gap: 22px; }
+    .card { display: flex; gap: 18px; padding: 18px; background: url("home/dark.webp"); border: 2px solid #8a6628; border-radius: 6px; box-shadow: 0 0 0 2px var(--black), inset 0 0 0 1px #3d2c12, inset 0 0 30px rgba(0, 0, 0, 0.6), 0 6px 12px rgba(0, 0, 0, 0.35); }
+    .card div { min-width: 0; }
+    .card h3 { margin-bottom: 4px; font-size: 26px; color: var(--gold); }
+    .card p { text-wrap: pretty; }
+    .icon { flex: none; width: 76px; height: 76px; overflow: hidden; border: 3px solid var(--bronze); border-radius: 7px; box-shadow: 0 0 0 2px var(--black); }
+
+    #screenshots { background: url("home/dark.webp"); border: solid var(--bronze); border-width: 3px 0; }
+    #screenshots .grid { padding-top: 60px; padding-bottom: 60px; gap: 36px 28px; }
+    figure img { display: block; width: 100%; height: auto; }
+    figure:first-child { grid-column: 1 / -1; }
+    figcaption { margin-top: 12px; font-size: 20px; font-weight: 700; text-align: center; }
+
+    #install { padding-top: 80px; padding-bottom: 72px; }
+    #install h3 { font-size: 32px; }
+    #install h3 span + span { color: #6b2a10; }
+    .panel .button { margin-top: auto; }
+    .steps { padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .panel p, .steps { font-size: 19px; text-wrap: pretty; }
+    .steps li { display: flex; gap: 14px; counter-increment: step; }
+    .steps li::before { content: counter(step); flex: none; width: 36px; height: 36px; display: grid; place-items: center; font-weight: 800; line-height: 1; background: linear-gradient(160deg, #fff0b0, #d9a441 55%, #8a5510); border: 2px solid var(--ink); border-radius: 50%; }
+    .steps span { min-width: 0; padding-top: 4px; }
+    .steps code { font: 16px/1.6 var(--code); padding: 3px 8px; color: #fff4d6; background: var(--ink); border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .steps .whole { white-space: nowrap; }
+
+    .last { padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 32px 28px; }
+    #contribute { flex: 1.4 1 420px; }
+    #api { flex: 1 1 320px; }
+    .last h2 { font-size: 40px; }
+    .last p { max-width: 32em; font-size: 20px; }
+    #contribute p { font-weight: 500; }
+    #api h2 { color: var(--gold); }
+
+    footer { font-size: 16px; background: url("home/dark.webp"); border-top: 3px solid var(--bronze); }
+    footer .wide { padding-top: 32px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 12px; }
+    footer nav { font-size: 18px; }
+
+    @media (max-width: 640px) {
+      header nav { order: 3; width: 100%; justify-content: space-between; gap: 4px; }
+      .hero { padding-top: 32px; padding-bottom: 64px; }
+      .big { font-size: 22px; }
+      .finder { position: static; order: -1; width: auto; border-width: 0 0 2px; border-radius: 0; outline: 0; }
+      .frame { border-width: 16px; }
+      .heading { flex-wrap: wrap; }
+      .heading a { flex: 1 0 100%; margin: 10px 0 0; }
+      .card { gap: 14px; padding: 14px; }
+      .icon { width: 60px; height: 60px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .glow { animation: none; }
+    }
+  </style>
 </head>
 <body>
-  <p><a href="contribute/">MapScout: send what you found</a></p>
+  <svg width="0" height="0" aria-hidden="true" class="defs"><defs><linearGradient id="gold" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff4b8"></stop><stop offset=".4" stop-color="#f2c94c"></stop><stop offset="1" stop-color="#8a5510"></stop></linearGradient><linearGradient id="steel" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".5" stop-color="#b9c6d2"></stop><stop offset="1" stop-color="#4d5c6b"></stop></linearGradient><radialGradient id="bblue" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#4fa6e0"></stop><stop offset="1" stop-color="#08203f"></stop></radialGradient><radialGradient id="bgreen" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#7fb244"></stop><stop offset="1" stop-color="#152a0c"></stop></radialGradient><radialGradient id="bfire" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#ffb13c"></stop><stop offset=".45" stop-color="#b4380f"></stop><stop offset="1" stop-color="#2a0803"></stop></radialGradient><radialGradient id="bviolet" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#a86be8"></stop><stop offset="1" stop-color="#1c0b38"></stop></radialGradient><radialGradient id="bbrown" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#a5713a"></stop><stop offset="1" stop-color="#2a1608"></stop></radialGradient></defs></svg>
+  <header>
+    <div class="wide">
+      <div class="brand"><img src="logo/mapscout.svg" alt="">MapScout</div>
+      <nav data-label="sections" aria-label="Sections">
+        <a href="#features" data-t="features">Features</a>
+        <a href="#install" data-t="install">Install</a>
+        <a href="#api" data-t="api">API</a>
+        <a href="#contribute" data-t="contribute">Contribute</a>
+      </nav>
+      <button id="language" class="button" type="button" lang="es">Español</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero wide">
+      <div class="words">
+        <h1 data-t="title">Find anything on the world map</h1>
+        <p class="lead" data-t="lead">MapScout is a search bar built into WoW Forever’s world map. Type a zone, a bank, a flight master, a quest, an item or some coordinates, and see where it is, right on the map.</p>
+        <p class="facts" data-t="facts">Free · For WoW Forever · In English and Spanish</p>
+        <div class="buttons">
+          <a class="button red big" href="https://www.curseforge.com/wow/addons/mapscout" data-t="get">Get it on CurseForge</a>
+          <a class="button" href="#install" data-t="how">How to install</a>
+        </div>
+      </div>
+      <div class="picture">
+        <div class="frame">
+          <div class="window">
+            <svg viewBox="0 -50 640 470" aria-hidden="true" class="map">
+<defs>
+<path id="land" d="M250 60C300 30 380 48 430 36C500 20 575 60 590 120C604 172 560 200 572 250C584 300 540 372 470 380C410 388 380 350 330 356C280 362 236 330 244 282C250 246 286 236 276 200C266 168 214 160 212 120C210 92 226 74 250 60Z"></path>
+<path id="island" d="M70 210C100 186 150 196 160 228C170 260 140 296 104 294C66 292 44 236 70 210Z"></path>
+<clipPath id="in-land"><use href="#land"></use></clipPath>
+<clipPath id="in-lens"><circle class="at" cx="404" cy="236" r="92"></circle></clipPath>
+<g id="mountain"><path d="M-26 20L0 -24L26 20Z" fill="#b9aa92" stroke="#24160a" stroke-width="4" stroke-linejoin="round"></path><path d="M-10 -7L0 -24L10 -7L3 -3L-3 -9Z" fill="#ffffff" stroke="#24160a" stroke-width="3" stroke-linejoin="round"></path></g>
+<g id="tree"><path d="M0 8V18" stroke="#24160a" stroke-width="5" stroke-linecap="round"></path><path d="M-12 9L0 -17L12 9Z" fill="#2f7d46" stroke="#24160a" stroke-width="3.5" stroke-linejoin="round"></path></g>
+<g id="house"><path d="M-11 0H11V15H-11Z" fill="#fff0cc" stroke="#24160a" stroke-width="3.5" stroke-linejoin="round"></path><path d="M-16 1L0 -14L16 1Z" fill="#c8452b" stroke="#24160a" stroke-width="3.5" stroke-linejoin="round"></path></g>
+<g id="pin"><path d="M0 0C-4 -10 -14 -16 -14 -27A14 14 0 0 1 14 -27C14 -16 4 -10 0 0Z" fill="#f2c94c" stroke="#24160a" stroke-width="4" stroke-linejoin="round"></path><circle cx="0" cy="-27" r="4.5" fill="#24160a"></circle></g>
+</defs>
+<defs><radialGradient id="edge" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#4a2a0c" stop-opacity="0"></stop><stop offset="1" stop-color="#3a1f08" stop-opacity=".72"></stop></radialGradient></defs>
+<g fill="none" stroke="#6f7f6a"><use href="#land" stroke-width="34" stroke-opacity="0.12"></use><use href="#island" stroke-width="34" stroke-opacity="0.12"></use><use href="#land" stroke-width="20" stroke-opacity="0.18"></use><use href="#island" stroke-width="20" stroke-opacity="0.18"></use></g>
+<g fill="#cfa765" fill-opacity=".75" stroke="#5b3a18" stroke-width="3.5" stroke-linejoin="round"><use href="#land"></use><use href="#island"></use></g>
+<g stroke="#5b3a18" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="#b58c4c"><path transform="translate(448 96) scale(1)" d="M-26 18L-6 -22L4 -8L12 -18L30 18M-6 -22L-2 -6L-8 4L0 14M12 -18L14 -4L10 8" fill="none"></path><path transform="translate(496 82) scale(1.15)" d="M-26 18L-6 -22L4 -8L12 -18L30 18M-6 -22L-2 -6L-8 4L0 14M12 -18L14 -4L10 8" fill="none"></path><path transform="translate(546 110) scale(0.9)" d="M-26 18L-6 -22L4 -8L12 -18L30 18M-6 -22L-2 -6L-8 4L0 14M12 -18L14 -4L10 8" fill="none"></path><path transform="translate(500 320) scale(0.8)" d="M-26 18L-6 -22L4 -8L12 -18L30 18M-6 -22L-2 -6L-8 4L0 14M12 -18L14 -4L10 8" fill="none"></path><path transform="translate(455 340) scale(0.7)" d="M-26 18L-6 -22L4 -8L12 -18L30 18M-6 -22L-2 -6L-8 4L0 14M12 -18L14 -4L10 8" fill="none"></path><path transform="translate(300 100)" d="M0 14V6M-9 6C-14 -4 -4 -14 0 -14S14 -4 9 6Z"></path><path transform="translate(322 112)" d="M0 14V6M-9 6C-14 -4 -4 -14 0 -14S14 -4 9 6Z"></path><path transform="translate(344 98)" d="M0 14V6M-9 6C-14 -4 -4 -14 0 -14S14 -4 9 6Z"></path><path transform="translate(330 136)" d="M0 14V6M-9 6C-14 -4 -4 -14 0 -14S14 -4 9 6Z"></path><path transform="translate(300 320)" d="M0 14V6M-9 6C-14 -4 -4 -14 0 -14S14 -4 9 6Z"></path><path transform="translate(320 306)" d="M0 14V6M-9 6C-14 -4 -4 -14 0 -14S14 -4 9 6Z"></path><path transform="translate(520 190)" d="M0 14V6M-9 6C-14 -4 -4 -14 0 -14S14 -4 9 6Z"></path><path transform="translate(542 176)" d="M0 14V6M-9 6C-14 -4 -4 -14 0 -14S14 -4 9 6Z"></path><path transform="translate(556 200)" d="M0 14V6M-9 6C-14 -4 -4 -14 0 -14S14 -4 9 6Z"></path></g>
+<path d="M486 128C470 170 500 196 466 226C440 250 452 300 420 384" fill="none" stroke="#5b3a18" stroke-width="3"></path>
+<g transform="translate(588 366)" stroke="#5b3a18" stroke-width="2.4" stroke-linejoin="round"><circle r="25" fill="none"></circle><path d="M0 -38L7 -7L38 0L7 7L0 38L-7 7L-38 0L-7 -7Z" fill="#e6c88a"></path><path d="M0 -38L0 0L7 -7ZM38 0L0 0L7 7ZM0 38L0 0L-7 7ZM-38 0L0 0L-7 -7Z" fill="#5b3a18"></path></g>
+<rect y="-50" width="640" height="470" fill="url(#edge)"></rect>
+<polygon id="beam" points="188,236 421.4,145.7 386.6,326.3 226,316" fill="#fff3c4" opacity="0.42"></polygon>
+<g clip-path="url(#in-lens)">
+<rect y="-50" width="640" height="470" fill="#3f8fb4"></rect>
+<use href="#land" fill="none" stroke="#7fc0d6" stroke-width="22" stroke-linejoin="round"></use>
+<path d="M590 340q9 -8 18 0t18 0M596 40q9 -8 18 0t18 0" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"></path>
+<use href="#land" fill="#86a83e"></use>
+<g clip-path="url(#in-land)">
+<path d="M424 0H640V130C590 150 560 108 510 122C474 132 452 118 436 98C420 80 404 40 424 0Z" fill="#e6ebe6"></path>
+<path d="M200 270C290 250 330 290 400 286C470 282 520 320 640 290V420H200Z" fill="#d8b061"></path>
+<path d="M200 60C260 90 330 80 350 130C362 170 300 200 260 190L190 160Z" fill="#4d7d2c"></path>
+<path d="M486 128C470 170 500 196 466 226C440 250 452 300 420 390" fill="none" stroke="#24160a" stroke-width="16"></path>
+<path d="M486 128C470 170 500 196 466 226C440 250 452 300 420 390" fill="none" stroke="#3f8fb4" stroke-width="8"></path>
+<path d="M300 170C350 200 380 176 408 206C440 236 500 236 540 226" fill="none" stroke="#5b3510" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round"></path>
+</g>
+<use href="#land" fill="none" stroke="#24160a" stroke-width="5"></use>
+<use href="#mountain" x="448" y="98"></use><use href="#mountain" x="492" y="84"></use><use href="#mountain" x="534" y="104"></use>
+<use href="#tree" x="314" y="104"></use><use href="#tree" x="300" y="148"></use><use href="#tree" x="350" y="146"></use><use href="#tree" x="374" y="128"></use><use href="#tree" x="396" y="150"></use><use href="#tree" x="512" y="176"></use><use href="#tree" x="500" y="270"></use><use href="#tree" x="526" y="282"></use>
+<use href="#house" x="384" y="226"></use><use href="#house" x="424" y="242"></use><use href="#house" x="536" y="222"></use><use href="#house" x="340" y="316"></use>
+<circle class="at glow" cx="404" cy="236" r="24" fill="none" stroke="#ffdc6b" stroke-width="6"></circle>
+<g id="mark" transform="translate(404 236)"><use href="#pin"></use></g>
+</g>
+<circle class="at" cx="404" cy="236" r="92" fill="none" stroke="#120a04" stroke-width="20"></circle>
+<circle class="at" cx="404" cy="236" r="92" fill="none" stroke="#8a5510" stroke-width="14"></circle>
+<circle class="at" cx="404" cy="236" r="93" fill="none" stroke="#f2c94c" stroke-width="8"></circle>
+<circle class="at" cx="404" cy="236" r="95" fill="none" stroke="#fff4b8" stroke-width="2"></circle>
+</svg>
+            <div class="finder">
+              <div class="bar"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="#6fd0ff" stroke="#d9a441" stroke-width="3"/><path d="M12.5 12.5L18 18" stroke="#d9a441" stroke-width="4" stroke-linecap="round"/></svg><span id="typed">bank</span></div>
+              <button class="row" type="button" aria-pressed="true"><svg width="18" height="22" viewBox="-17 -44 34 47" aria-hidden="true"><use href="#pin"/></svg><span>Bank</span></button>
+              <button class="row" type="button" aria-pressed="false"><svg width="18" height="22" viewBox="-17 -44 34 47" aria-hidden="true"><use href="#pin"/></svg><span>Flight master</span></button>
+              <button class="row" type="button" aria-pressed="false"><svg width="18" height="22" viewBox="-17 -44 34 47" aria-hidden="true"><use href="#pin"/></svg><span>Copper vein</span></button>
+              <button class="row" type="button" aria-pressed="false"><svg width="18" height="22" viewBox="-17 -44 34 47" aria-hidden="true"><use href="#pin"/></svg><span>45 67</span></button>
+            </div>
+          </div>
+        </div>
+        <img class="spyglass" src="logo/mapscout.svg" alt="">
+      </div>
+    </section>
+
+    <section id="features" class="wide">
+      <div class="heading"><h2 data-t="features">Features</h2><svg class="gem" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1L25 13L13 25L1 13Z" fill="#d9a441" stroke="#120a04" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="#4fb0e8" stroke="#120a04" stroke-width="2"/></svg></div>
+      <div class="grid">
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bblue)"></rect><g transform="rotate(-38 32 32)" stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><rect x="3" y="26" width="10" height="12" rx="2" fill="url(#gold)"></rect><path d="M13 25L30 23V41L13 39Z" fill="#8a4a20"></path><rect x="28" y="20" width="6" height="24" rx="2" fill="url(#gold)"></rect><path d="M34 21L54 18V46L34 43Z" fill="url(#gold)"></path><rect x="52" y="15" width="7" height="34" rx="2" fill="url(#gold)"></rect></g></svg>
+          <div><h3 data-t="feature1">One bar for everything</h3><p data-t="feature1Text">Places, dungeons and raids, flights, boats and zeppelins, city services, trainers, quests, creatures, items, veins, herbs, chests and fishing pools.</p></div>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bgreen)"></rect><g stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><circle cx="32" cy="32" r="23" fill="url(#gold)"></circle><circle cx="32" cy="32" r="16.5" fill="#f3e2b4"></circle><path d="M42 20L35.5 35.5L28.500 28.500Z" fill="#c8301c"></path><path d="M22 44L28.500 28.500L35.500 35.500Z" fill="url(#steel)"></path></g></svg>
+          <div><h3 data-t="feature2">Near you first</h3><p data-t="feature2Text">What is in the zone you are looking at comes first, with its distance.</p></div>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bfire)"></rect><circle cx="32" cy="42" r="18" fill="#ffe07a" opacity=".35"></circle><ellipse cx="32" cy="49" rx="17" ry="6" fill="none" stroke="#ffe07a" stroke-width="3"></ellipse><path d="M32 50C28 38 17 33 17 22A15 15 0 0 1 47 22C47 33 36 38 32 50Z" fill="url(#gold)" stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"></path><circle cx="32" cy="22" r="6" fill="#4a1206" stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"></circle></svg>
+          <div><h3 data-t="feature3">See it before you go</h3><p data-t="feature3Text">Hover a result and its spot glows on the map; click it and MapScout opens its map.</p></div>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bviolet)"></rect><circle cx="32" cy="32" r="22" fill="none" stroke="#d8b4ff" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"></circle><path d="M40 25V36C40 41 47 41 47 33A15 15 0 1 0 40 45M40 32A8 8 0 1 1 24 32A8 8 0 1 1 40 32Z" fill="none" stroke="#120a04" stroke-width="8" stroke-linecap="round"></path><path d="M40 25V36C40 41 47 41 47 33A15 15 0 1 0 40 45M40 32A8 8 0 1 1 24 32A8 8 0 1 1 40 32Z" fill="none" stroke="#f3e6ff" stroke-width="4" stroke-linecap="round"></path></svg>
+          <div><h3 data-t="feature4">Say what you are after with @</h3><p data-t="feature4Text"><code>@bank</code>, <code>@quest</code>, <code>@trainer</code>… narrow the search to one kind of thing.</p></div>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bbrown)"></rect><g stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path d="M10 32C10 18 18 14 32 14S54 18 54 32Z" fill="#7a3a16"></path><path d="M10 32H54V52H10Z" fill="#5a2a10"></path><path d="M17 16V52M47 16V52" stroke="url(#gold)" stroke-width="5"></path><path d="M10 32H54" stroke-width="4"></path><rect x="26" y="26" width="12" height="15" rx="2" fill="url(#gold)"></rect><circle cx="32" cy="32.500" r="2" fill="#120a04"></circle></g></svg>
+          <div><h3 data-t="feature5">Creatures and items</h3><p data-t="feature5Text">Where creatures roam, coloured by their level for you; where an item drops, how often, and who sells it.</p></div>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bblue)"></rect><g stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path d="M16 12H48V46C48 54 44 54 42 54H22C16 54 16 50 16 46Z" fill="#ecd59c"></path><path d="M10 12A6 5 0 0 1 16 7H46A5 5 0 0 1 48 15H16A6 5 0 0 1 10 12Z" fill="#cfae69"></path><path d="M22 54A6 5 0 0 0 28 47H56A7 6 0 0 1 48 55H22Z" fill="#cfae69"></path></g><path d="M22 22H42M22 29H42M22 36H36" stroke="#6b431a" stroke-width="3" stroke-linecap="round"></path></svg>
+          <div><h3 data-t="feature6">A card for each result</h3><p data-t="feature6Text">Right-click › See details: a creature’s 3D model, an item’s sources, a quest’s objectives, rewards and chain.</p></div>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bblue)"></rect><path d="M12 54C16 26 32 10 54 8C55 28 42 46 21 48Z" fill="url(#steel)" stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.600"></path><path d="M10 57C20 40 32 26 46 16M27 35L26 25M34 28L33 19M24 40L38 39M31 32L45 29" fill="none" stroke="#25364a" stroke-width="2.400" stroke-linecap="round"></path></svg>
+          <div><h3 data-t="feature7">Light and fast</h3><p data-t="feature7Text">Turn off what you don’t use and it isn’t even loaded.</p></div>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bgreen)"></rect><path d="M32 18L18 42M32 18L46 42M18 42H46" stroke="#120a04" stroke-width="8"></path><path d="M32 18L18 42M32 18L46 42M18 42H46" stroke="url(#gold)" stroke-width="4"></path><g stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.600"><path d="M32 7L42 18L32 29L22 18Z" fill="#4fb0e8"></path><path d="M18 32L28 43L18 54L8 43Z" fill="#e0482c"></path><path d="M46 32L56 43L46 54L36 43Z" fill="#a86be8"></path></g><path d="M32 7L42 18H22ZM18 32L28 43H8ZM46 32L56 43H36Z" fill="#fff" opacity=".35"></path></svg>
+          <div><h3 data-t="feature8">Better with your addons</h3><p data-t="feature8Text">QuestieDB, GatherMate2 and AllTheThings add their data, only if you have them.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="screenshots" data-label="screenshots" aria-label="Screenshots">
+      <div class="wide grid">
+        <figure><div class="frame"><img src="v1/images/busqueda.jpg" width="1720" height="962" loading="lazy" data-alt="shot1Alt" alt="The map of the Barrens with “paño de lana” (wool cloth) in the search bar: beside it, the chests and creatures that give it, with their distance"></div><figcaption data-t="shot1">Where to find wool cloth in the Barrens</figcaption></figure>
+        <figure><div class="frame"><img src="v1/images/busqueda-resaltada.jpg" width="1720" height="962" loading="lazy" data-alt="shot2Alt" alt="A creature highlighted in the list, with the spots where it roams marked on the map"></div><figcaption data-t="shot2">A highlighted result and its spots on the map</figcaption></figure>
+        <figure><div class="frame"><img src="v1/images/ficha-objeto.jpg" width="1720" height="962" loading="lazy" data-alt="shot3Alt" alt="The card of an item, linen cloth, with the creatures that drop it"></div><figcaption data-t="shot3">An item’s card: where it comes from</figcaption></figure>
+        <figure><div class="frame"><img src="v1/images/ficha-instructor.jpg" width="1720" height="962" loading="lazy" data-alt="shot4Alt" alt="The card of Waldor, a leatherworking trainer: his 3D model, where he is and what he teaches"></div><figcaption data-t="shot4">A trainer’s card: what it teaches</figcaption></figure>
+        <figure><div class="frame"><img src="v1/images/ficha-criatura.jpg" width="1720" height="962" loading="lazy" data-alt="shot5Alt" alt="The card of a creature: its 3D model, where it roams, how many you have killed and what it drops"></div><figcaption data-t="shot5">A creature’s card: where it roams and what it drops</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="install" class="wide">
+      <div class="heading"><h2 data-t="install">Install</h2><svg class="gem" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1L25 13L13 25L1 13Z" fill="#d9a441" stroke="#120a04" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="#4fb0e8" stroke="#120a04" stroke-width="2"/></svg><a href="https://github.com/calderon/mapscout#readme" data-t="full">Full instructions</a></div>
+      <div class="grid">
+        <div class="frame paper panel">
+          <h3><span data-t="app">With the CurseForge app</span> <span data-t="recommended">(recommended)</span></h3>
+          <p data-t="appText">Search for <strong>MapScout</strong> under World of Warcraft (WoW Forever) and click <strong>Install</strong>. The app keeps it up to date.</p>
+          <a class="button red big" href="https://www.curseforge.com/wow/addons/mapscout" data-t="get">Get it on CurseForge</a>
+        </div>
+        <div class="frame paper panel">
+          <h3 data-t="hand">By hand</h3>
+          <ol class="steps">
+            <li><span data-t="step1">Close the game.</span></li>
+            <li><span data-t="step2">Download the zip from CurseForge and copy all its folders into <code>World of Warcraft/<wbr>_forever_/<wbr>Interface/<wbr>AddOns/</code>.</span></li>
+            <li><span data-t="step3">Start the game: the chat says <code class="whole">MapScout: v… loaded</code>. Open the map and type.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="last wide">
+      <section id="contribute" class="frame paper panel">
+        <h2 data-t="helpTitle">Help improve its data</h2>
+        <p data-t="helpText">If you want, MapScout notes down what you discover while playing, and you send it from our page. It’s <strong>100% anonymous</strong> and off until you turn it on.</p>
+        <a class="button red" href="contribute/" data-t="helpButton">Send what you found</a>
+      </section>
+      <section id="api" class="frame dark panel">
+        <h2 data-t="apiTitle">For addon authors</h2>
+        <p data-t="apiText">Any addon can add its own results and actions to the search with the public API, <code>MapScoutAPI</code>.</p>
+        <!-- To api/ once that page exists -->
+        <a class="button" href="https://github.com/calderon/mapscout/blob/main/API.md" data-t="apiButton">Read the API</a>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wide">
+      <nav data-label="links" aria-label="Links">
+        <a href="https://github.com/calderon/mapscout/issues/new?template=bug.yml" data-t="bug">Report a bug</a>
+        <a href="https://github.com/calderon/mapscout">GitHub</a>
+        <a href="https://www.curseforge.com/wow/addons/mapscout">CurseForge</a>
+      </nav>
+      <p data-t="languages">Spanish when the game is in Spanish (Spain or Mexico), English in any other language.</p>
+      <p data-t="legal">MapScout is not affiliated with Blizzard Entertainment. All Rights Reserved; using its public API is free.</p>
+    </div>
+  </footer>
+  <script src="home.js"></script>
 </body>
 </html>
