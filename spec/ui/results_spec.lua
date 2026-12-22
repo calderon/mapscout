@@ -173,6 +173,12 @@ describe("UI/Results.lua", function()
 			assert.is_nil(ns.Results.lines[1].loading)
 		end)
 
+		it("doesn't say other addons are loading while only MapScout's own data is (#628)", function()
+			ns.Loading = function() return { ns.LOADING_SELF } end
+			assert.is_nil(ns.Results.LoadingText(false))
+			assert.are.equal(ns.L.RESULTS_LOADING_MORE, ns.Results.LoadingText(true))
+		end)
+
 		it("a search with nothing found yet says it is still loading, not 'No results'", function()
 			local query = { text = "lobo", filters = {} }
 			assert.are.equal(ns.L.RESULTS_LOADING, ns.Results.Build({}, query, { partial = true })[1].text)

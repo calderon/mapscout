@@ -30,6 +30,16 @@ describe("UI/StartPage.lua", function()
 		assert.are.equal("Herbs", lines[8].name)
 	end)
 
+	it("starts with a box saying it is still loading, above the share box, only while it is (#628)", function()
+		local words = { { word = "herb", name = "Herbs" } }
+		local lines = ns.StartPage.Lines({}, {}, words, 2, true)
+		assert.is_true(lines[1].loading)
+		assert.are.equal(ns.L.START_LOADING, lines[1].label) -- always the same words
+		assert.are.equal(2, lines[2].share)
+		assert.is_nil(ns.StartPage.Lines({}, {}, words, 0, false)[1].loading)
+		assert.is_nil(ns.StartPage.Lines({}, {}, words)[1].loading)
+	end)
+
 	it("starts with a box to share what is waiting to be sent, only when something is (#470)", function()
 		local words = { { word = "herb", name = "Herbs" } }
 		local lines = ns.StartPage.Lines({}, {}, words, 3)

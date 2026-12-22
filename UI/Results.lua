@@ -1897,9 +1897,10 @@ end
 -- matter to the player), else, when a search went without a part of the
 -- index, partialText (by default "Loading more results…", #565)
 function Results.LoadingText(partial, partialText)
-	local names = ns.Loading and ns.Loading() or {}
-	if #names > 0 then
-		return L.RESULTS_LOADING_ADDONS
+	for _, name in ipairs(ns.Loading and ns.Loading() or {}) do
+		if name ~= ns.LOADING_SELF then -- MapScout's own: its search says "more results" (#565)
+			return L.RESULTS_LOADING_ADDONS
+		end
 	end
 	return partial and (partialText or L.RESULTS_LOADING_MORE) or nil
 end

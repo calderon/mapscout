@@ -444,7 +444,7 @@ local function checkStep(record, job)
 		repeat
 			checkSome(job, record, math.min(job.i + Registry.CHECK_PIECE - 1, total))
 		until job.i > total or debugprofilestop() - started >= budget
-		ns.SpendFrameBudget(debugprofilestop() - started)
+		ns.SpendFrameBudget(debugprofilestop() - started, ns.LOADING_SELF) -- still loading (#628)
 	end
 	if job.i > #job.list then
 		record.checking = nil

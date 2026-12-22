@@ -394,6 +394,7 @@ local EN = {
 	START_SUGGESTIONS = "Suggestions",
 	START_SHARE_ONE = "1 entry not sent yet",
 	START_SHARE = "%d entries not sent yet",
+	START_LOADING = "Loading data…",
 	SHARE_PARTY = "Party",
 	SHARE_RAID = "Raid",
 	SHARE_BATTLEGROUND = "Battleground",
