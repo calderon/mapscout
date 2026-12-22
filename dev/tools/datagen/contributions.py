@@ -2,8 +2,8 @@
 (Core/ContributeExport.lua), read as data and brought into the generator
 only where players agree.
 
-Put each text players sent in contributions/, one or more per file (*.txt),
-as copied from the game: between "-----BEGIN MAPSCOUT 1 PLAIN-----" (or
+Put each text players sent in contributions/ (in folders too), one or more
+per file (*.txt), as copied from the game: between "-----BEGIN MAPSCOUT 1 PLAIN-----" (or
 DEFLATE: compressed and in Base64) and "-----END MAPSCOUT-----". A text cut,
 of an unknown format or malformed is left out and listed.
 
@@ -174,14 +174,51 @@ def reports(texts, others=None, unknown=None):
 
 
 def read_folder(folder):
-    """The inner texts of contributions/*.txt, and [(file, problem)]"""
+    """The inner texts of contributions/**/*.txt (agreed/ apart), and [(file,
+    problem)]"""
     texts, problems = [], []
-    for path in sorted(glob.glob(os.path.join(folder, "*.txt"))):
+    for path in sorted(glob.glob(os.path.join(folder, "**", "*.txt"), recursive=True)):
+        if os.path.relpath(path, folder).split(os.sep)[0] == AGREED:
+            continue
         with open(path, encoding="utf-8") as source:
             found, wrong = blocks(source.read())
         texts += found
-        problems += [(os.path.basename(path), p) for p in wrong]
+        problems += [(os.path.relpath(path, folder), p) for p in wrong]
     return texts, problems
+
+
+# Bringing in what the Worker kept (#176) ----------------------------------------
+
+BRANCH_FOLDER = "contributions/"  # where the Worker writes on its branch
+
+
+def import_new(folder, paths, read):
+    """Copies the Worker's files (paths on its branch, read(path) -> text)
+    that contributions/ hasn't yet, at the same place under it: the files
+    imported before are never read again. Returns the new ones, sorted."""
+    new = []
+    for path in sorted(paths):
+        if not path.startswith(BRANCH_FOLDER) or not path.endswith(".txt"):
+            continue
+        target = os.path.join(folder, *path[len(BRANCH_FOLDER):].split("/"))
+        if os.path.exists(target):
+            continue
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "w", encoding="utf-8", newline="\n") as out:
+            out.write(read(path))
+        new.append(path)
+    return new
+
+
+def import_branch(folder, ref="origin/contributions"):
+    """import_new from the Worker's branch, through git (fetched before)"""
+    import subprocess
+
+    def git(*args):
+        return subprocess.run(["git"] + list(args), check=True, capture_output=True, text=True).stdout
+
+    paths = git("ls-tree", "-r", "--name-only", ref, BRANCH_FOLDER).split()
+    return import_new(folder, paths, lambda path: git("show", "%s:%s" % (ref, path)))
 
 
 def build(folder, harvest_folder, distance):

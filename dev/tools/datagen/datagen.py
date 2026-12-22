@@ -82,6 +82,12 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["harvest"]:
         return import_harvest(argv[1] if len(argv) > 1 else None)
+    if argv[:1] == ["contributions"]:  # what the Worker kept, from its branch (#176)
+        new = contributions.import_branch(CONTRIBUTIONS, argv[1] if len(argv) > 1 else "origin/contributions")
+        print("contributions: %d new file(s)" % len(new))
+        for path in new:
+            print("  " + path)
+        return None
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--build", default=BUILD, help="full Forever version, e.g. 1.60.1.71139")
     parser.add_argument("--refresh", action="store_true", help="download the tables again")

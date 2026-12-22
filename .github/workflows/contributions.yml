@@ -1,0 +1,99 @@
+name: Contributions
+
+# Brings the week's contributions into a PR for review (#176): the files the
+# contribution Worker kept on the "contributions" branch (#175) that main
+# hasn't yet are copied to dev/tools/datagen/contributions/, the generator
+# runs (only what players agree on enters the pack: contributions.py,
+# consensus.py) and one PR against main shows what changed. Weekly, and by
+# hand. The PR's branch is made again from main each time: until it is merged,
+# every run brings in all the files main hasn't. A PR made by this workflow
+# starts no other workflow, so the same checks run here first; merging it
+# needs the rule bypassed, as release-please's.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: contributions
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240 # the first run downloads the client's terrain (about an hour)
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_BRANCH: contributions-import
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Bring in new submissions
+        id: new
+        run: |
+          git fetch origin contributions
+          python3 dev/tools/datagen/datagen.py contributions | tee import.txt
+          echo "count=$(head -1 import.txt | grep -o '[0-9]\+' | head -1)" >> "$GITHUB_OUTPUT"
+          echo "build=$(grep -o 'BUILD = "[^"]*"' dev/tools/datagen/datagen.py | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+      - name: Keep the client's tables between runs
+        if: steps.new.outputs.count != '0'
+        uses: actions/cache@v4
+        with:
+          path: dev/tools/datagen/.cache
+          key: datagen-cache-${{ steps.new.outputs.build }}
+      - name: Run the generator
+        if: steps.new.outputs.count != '0'
+        run: python3 dev/tools/datagen/datagen.py | tee generate.txt
+      - name: Install LuaJIT, luacheck and busted
+        if: steps.new.outputs.count != '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq luajit luarocks
+          sudo luarocks install luacheck
+          sudo luarocks install busted
+      - name: Check
+        if: steps.new.outputs.count != '0'
+        run: |
+          bash scripts/check-lua.sh
+          bash scripts/test-lua.sh
+          python3 -m unittest discover -s dev/tools/datagen
+      - name: Open or update the PR
+        if: steps.new.outputs.count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$PR_BRANCH"
+          git add dev/tools/datagen MapScout_Data_Forever
+          if git diff --cached --quiet -- MapScout_Data_Forever; then
+            title="chore: bring in players' contributions"
+          else
+            title="feat: find more with players' contributions"
+          fi
+          git commit -q -m "$title" -m "What players sent from the contribution page, brought in by the weekly workflow; only what they agree on enters the pack."
+          git push --force origin "$PR_BRANCH"
+          {
+            echo "What players sent from the contribution page since the last import, brought in by the weekly workflow (#176)."
+            echo
+            echo "**New submissions**"
+            echo '```'
+            cat import.txt
+            echo '```'
+            echo "**What the generator made of them** (only what enough players agree on enters the pack; the rest is in \`dev/tools/datagen/contributions/review.csv\`)"
+            echo '```'
+            grep '^contributions' generate.txt || true
+            echo '```'
+            echo "**Pack files changed**"
+            echo '```'
+            git diff --stat origin/main -- MapScout_Data_Forever || true
+            echo '```'
+            echo "Checked here (Lua, unit tests, generator tests). Merge with «Rebase and merge»: this PR starts no other workflow, so the rule needs bypassing."
+          } > body.md
+          if gh pr view "$PR_BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$PR_BRANCH" --title "$title" --body-file body.md
+          else
+            gh pr create --base main --head "$PR_BRANCH" --title "$title" --body-file body.md
+          fi

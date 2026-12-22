@@ -349,5 +349,38 @@ def quests_write(folder, rows):
     quests.write(folder, rows)
 
 
+class Importing(unittest.TestCase):
+    """#176: the Worker's files, brought into contributions/ once"""
+
+    def test_copies_only_what_is_new_at_the_same_place(self):
+        with tempfile.TemporaryDirectory() as folder:
+            files = {"contributions/2026/12/2026-12-22-a.txt": plain(text("a", npc(1, 0.5, 0.5))),
+                     "contributions/2026/12/2026-12-23-b.txt": "b", "README.md": "not a contribution"}
+            read = []
+
+            def reader(path):
+                read.append(path)
+                return files[path]
+            self.assertEqual(["contributions/2026/12/2026-12-22-a.txt", "contributions/2026/12/2026-12-23-b.txt"],
+                             contributions.import_new(folder, list(files), reader))
+            self.assertTrue(os.path.exists(os.path.join(folder, "2026", "12", "2026-12-22-a.txt")))
+            files["contributions/2027/01/2027-01-02-c.txt"] = "c"
+            read.clear()
+            self.assertEqual(["contributions/2027/01/2027-01-02-c.txt"],
+                             contributions.import_new(folder, list(files), reader))
+            self.assertEqual(["contributions/2027/01/2027-01-02-c.txt"], read)  # the others are not read again
+
+    def test_texts_in_folders_are_read_but_not_what_was_agreed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            os.makedirs(os.path.join(folder, "2026", "12"))
+            with open(os.path.join(folder, "2026", "12", "x.txt"), "w", encoding="utf-8") as out:
+                out.write(plain(text("a", npc(1, 0.5, 0.5))))
+            os.makedirs(os.path.join(folder, "agreed"))
+            with open(os.path.join(folder, "agreed", "y.txt"), "w", encoding="utf-8") as out:
+                out.write(plain(text("b", npc(1, 0.5, 0.5))))
+            texts, problems = contributions.read_folder(folder)
+            self.assertEqual((1, []), (len(texts), problems))
+
+
 if __name__ == "__main__":
     unittest.main()
