@@ -1,9 +1,10 @@
 name: Lua
 
 # Compiles every .lua file with LuaJIT (the game's Lua 5.1), runs luacheck and
-# the unit tests (busted), and the data generator's tests (Python). Same
-# commands as locally:
-# bash scripts/check-lua.sh, bash scripts/test-lua.sh and npm run test:data
+# the unit tests (busted), the data generator's tests (Python) and the
+# contribution page's (Node). Same commands as locally:
+# bash scripts/check-lua.sh, bash scripts/test-lua.sh, npm run test:data and
+# npm run test:page
 on:
   pull_request:
   push:
@@ -29,3 +30,5 @@ jobs:
         run: bash scripts/test-lua.sh
       - name: Run data generator tests
         run: python3 -m unittest discover -s dev/tools/datagen
+      - name: Run contribution page tests
+        run: node --test spec/page/
