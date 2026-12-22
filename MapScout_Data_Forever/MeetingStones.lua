@@ -12,6 +12,9 @@ pack.categories.meetingstones = function()
 		-- [uiMapID] = { { "meetingstone", x, y, { activity, ... } }, ... }: x, y 0-10000 on the map;
 		-- the group finder activities (GroupFinderActivity IDs) the stone opens
 		maps = {
+			[1413] = {
+				{ "meetingstone", 4694, 3568, { 796 } },
+			},
 			[1416] = {
 				{ "meetingstone", 901, 5775, { 1983 } },
 			},
@@ -33,6 +36,7 @@ pack.categories.meetingstones = function()
 		},
 		-- [activity] = { [locale] = name }: the dungeon an activity is for
 		activities = {
+			[796] = { enUS = "Wailing Caverns", esES = "Cuevas de los Lamentos", esMX = "Cuevas de los Lamentos" },
 			[798] = { enUS = "Ragefire Chasm", esES = "Sima Ígnea", esMX = "Sima Ígnea" },
 			[799] = { enUS = "Deadmines", esES = "Minas de la Muerte", esMX = "Minas de la Muerte" },
 			[805] = { enUS = "Scarlet Monastery - Graveyard", esES = "Monasterio Escarlata - Cementerio", esMX = "Monasterio Escarlata - Cementerio" },
