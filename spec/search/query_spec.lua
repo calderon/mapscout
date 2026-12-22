@@ -44,6 +44,40 @@ describe("Search/Query.lua", function()
 		})
 	end)
 
+	describe("a level range (#671)", function()
+		it("reads level:20-25, level:20 and the player's word, with other words", function()
+			local q = Query.Parse("@flights level:20-25 elwynn")
+			assert.are.same({ 20, 25 }, q.level)
+			assert.are.equal("elwynn", q.text)
+			assert.are.equal(1, #q.filters)
+			assert.are.same({ 20, 20 }, Query.Parse("level:20").level)
+			assert.are.same({ 10, 15 }, Query.Parse("lvl:15-10").level) -- backwards: put right
+			assert.are.same({ 30, 30 }, Query.Parse("@level:30").level)
+			ns.W.LEVEL = { "nivel" }
+			assert.are.same({ 5, 8 }, Query.Parse("NIVEL:5-8 lobo").level)
+		end)
+
+		it("leaves a word that only looks like it as text", function()
+			local q = Query.Parse("level up")
+			assert.is_nil(q.level)
+			assert.are.equal("level up", q.text)
+			q = Query.Parse("level:abc")
+			assert.is_nil(q.level)
+			assert.are.equal("level abc", q.text) -- searched as words
+			assert.is_nil(Query.Parse("note:20").level)
+		end)
+
+		it("takes out level: still being typed, with no range", function()
+			local q = Query.Parse("wolf level:")
+			assert.is_nil(q.level)
+			assert.are.equal("wolf", q.text)
+		end)
+
+		it("is enough to search", function()
+			assert.is_false(Query.TooShort(Query.Parse("level:10 a")))
+		end)
+	end)
+
 	describe("coordinates", function()
 		local cases = {
 			{ "45.2, 67.8", 0.452, 0.678 },

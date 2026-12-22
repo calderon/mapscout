@@ -90,6 +90,7 @@ function Quests.Entries()
 					and ns.QuestDifficultyColor(ns.QuestDifficulty(info.level, 0, level, gap)) or nil,
 				weight = ready and 0.7 or 0.5,
 				questID = questID,
+				level = info.level and info.level > 0 and info.level or nil, -- for "level:" (#671)
 			}
 			if place then
 				entry.mapID, entry.x, entry.y = place.mapID, place.x, place.y

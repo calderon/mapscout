@@ -75,7 +75,8 @@ function StartPage.Lines(favorites, history, words, unsent, loading)
 	if #words > 0 then
 		lines[#lines + 1] = { header = L.START_SUGGESTIONS }
 		for _, each in ipairs(words) do
-			lines[#lines + 1] = { word = each.word, label = "@" .. each.word, name = each.name }
+			lines[#lines + 1] = { word = each.word, label = (each.plain and "" or "@") .. each.word, name = each.name,
+				plain = each.plain }
 		end
 	end
 	return lines
@@ -143,7 +144,7 @@ local function use(line)
 		ns.Waypoint.GoBack(line.choice)
 	elseif line.word then
 		local box = ns.SearchBar.box
-		local text = StartPage.WordText(line.word)
+		local text = line.plain and line.word or StartPage.WordText(line.word) -- "level:" (#671) as it is
 		box:SetText(text)
 		box:SetCursorPosition(#text)
 		box:SetFocus()

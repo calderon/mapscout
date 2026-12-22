@@ -839,6 +839,38 @@ end
 -- opts.ready (#490): only the parts of the index already built are searched;
 -- the rest are built in steps, stats.partial says so, and the search bar
 -- searches again when they are (Index.Listen "built")
+-- Levels (#671): what a level range in the query ("level:20-25") keeps.
+-- Only creatures and quests have a level to filter by; the rest is left out.
+Engine.LEVELED = ns.LEVELED
+
+-- An item's lowest and highest level, or nil (not a creature or a quest, or
+-- no level known)
+function Engine.LevelsOf(item)
+	if not Engine.LEVELED[item.provider] then
+		return nil
+	end
+	local entry = item.entry
+	local levels = entry.levels
+	if type(levels) == "table" and type(levels[1]) == "number" then
+		return levels[1], type(levels[2]) == "number" and levels[2] or levels[1]
+	end
+	local level = entry.level
+	if type(level) ~= "number" and entry.questID and ns.Lookups then
+		local info = ns.Lookups.Ask("questInfo", entry.questID) -- a connector's quest (#556)
+		level = info and info.level
+	end
+	if type(level) == "number" and level > 0 then
+		return level, level
+	end
+	return nil
+end
+
+-- Whether an item's levels touch a range { lowest, highest }
+function Engine.InLevels(item, range)
+	local low, high = Engine.LevelsOf(item)
+	return low ~= nil and low <= range[2] and high >= range[1]
+end
+
 function Engine.Search(query, opts)
 	ns.KeepPlaces(ns.Index.version) -- an item's places: kept while the index is the same (#384, #496)
 	if ns.Query.TooShort(query) then -- one letter: no search (#503)
@@ -935,8 +967,12 @@ function Engine.Search(query, opts)
 		return otherTop
 	end
 	local favorites = ns.db and ns.db.favorites
+	local range = query.level
 	local top = {
 		add = function(_, item, points, fuzzy)
+			if range and not Engine.InLevels(item, range) then
+				return
+			end
 			if not fuzzy and favorites and favorites[item.key] then
 				points = points + FAVORITE_SCORE
 			end
@@ -948,8 +984,8 @@ function Engine.Search(query, opts)
 	}
 
 	if query.text == "" then
-		-- Only @ filters: everything they select, best weight first
-		if #query.filters > 0 then
+		-- Only @ filters (or a level range): everything they select, best weight first
+		if #query.filters > 0 or range then
 			local pool = candidates(query)
 			for i = 1, #pool do
 				top:add(pool[i], ns.Index.Weight(pool[i]) * WEIGHT_POINTS)

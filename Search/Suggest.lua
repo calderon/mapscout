@@ -88,7 +88,37 @@ function Suggest.For(typed, words)
 	for i = #list, Suggest.MAX + 1, -1 do
 		list[i] = nil
 	end
+	-- the level range (#671): not an @ word, offered last ("level:")
+	local level = Suggest.Level(start, words)
+	if level then
+		list[math.min(#list + 1, Suggest.MAX)] = level
+	end
 	return list
+end
+
+-- The level range's suggestion for the typed part of an @ word, or nil: its
+-- word in the player's language ("level:"), plain (no "@"), when nothing or
+-- the start of one of its words is typed, and a provider with levels
+-- (creatures, quests) is turned on
+function Suggest.Level(start, words)
+	local main = ((words or ns.W).LEVEL or (ns.W_EN or {}).LEVEL or {})[1]
+	if not main then
+		return nil
+	end
+	local any = false
+	for id in pairs(ns.LEVELED or {}) do
+		local record = ns.Registry.Get(id)
+		any = any or (record and record.enabled) or false
+	end
+	if not any then
+		return nil
+	end
+	for _, word in ipairs({ main, unpack(ns.Words and ns.Words("LEVEL") or {}) }) do
+		if ns.Normalize(word):sub(1, #start) == start then
+			return { word = main .. ":", name = ns.L.SUGGEST_LEVEL, plain = true, exact = false }
+		end
+	end
+	return nil
 end
 
 -- Is the whole text a single @ word still being typed ("@mi", no space
@@ -99,12 +129,16 @@ end
 
 -- The text with the @ word at the cursor replaced by "@word " and where the
 -- cursor goes (after the space). Text without an @ word at the cursor stays.
-function Suggest.Complete(text, cursor, word)
+-- plain: the word as it is, without "@" or the space ("level:", #671)
+function Suggest.Complete(text, cursor, word, plain)
 	local at, last = Suggest.WordAt(text, cursor)
 	if not at then
 		return text, cursor
 	end
 	local before, after = text:sub(1, at - 1), text:sub(last + 1)
+	if plain then
+		return before .. word .. after, #before + #word
+	end
 	local completed = "@" .. word
 	if after:sub(1, 1) ~= " " then
 		completed = completed .. " "

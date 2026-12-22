@@ -401,6 +401,7 @@ local EN = {
 	SIDE_PANEL_EMPTY = "Type above to search. The details of what you open will show here.",
 	START_FAVORITES = "Favorites",
 	START_SUGGESTIONS = "Suggestions",
+	SUGGEST_LEVEL = "creatures and quests of some levels: level:10-15",
 	START_SHARE_ONE = "1 entry not sent yet",
 	START_SHARE = "%d entries not sent yet",
 	START_LOADING = "Loading data…",
@@ -663,6 +664,7 @@ local WORDS = {
 	SPELLS = { "spell", "spells", "learn" },
 	SPELLS_RECIPE = { "recipe", "recipes", "pattern", "patterns" },
 	SPELLS_ABILITY = { "ability", "abilities" },
+	LEVEL = { "level", "lvl" }, -- "level:20-25" in a search (#671)
 }
 
 ns.L_EN = EN
