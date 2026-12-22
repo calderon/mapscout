@@ -387,7 +387,8 @@ local function render(info)
 	end
 	-- the quest before it still to do (#667), under the title: a click opens its card
 	for _, quest in ipairs(info.missing or {}) do
-		local fs = line(content, L.QUEST_WINDOW_BEFORE:format(quest.title), "QuestFontNormalSmall", INK, 3, width, x)
+		local text = quest.state == "log" and L.QUEST_WINDOW_BEFORE_LOG or L.QUEST_WINDOW_BEFORE
+		local fs = line(content, text:format(quest.title), "QuestFontNormalSmall", INK, 3, width, x)
 		clickable(fs, nil, quest.id)
 	end
 	layout.y = math.min(layout.y, -5 - QUEST_ICON)

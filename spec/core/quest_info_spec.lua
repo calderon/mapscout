@@ -213,9 +213,23 @@ describe("Core/QuestInfo.lua", function()
 			end
 
 			it("lists the quests of the step before when none is done", function()
-				local chain = { { q(1, "todo") }, { q(2, "todo"), q(10, "log") }, { q(3, nil, true) } }
+				local chain = { { q(1, "todo") }, { q(2, "todo"), q(10, "todo") }, { q(3, nil, true) } }
 				local missing = ns.QuestInfo.Missing(chain, 3)
 				assert.are.same({ 2, 10 }, { missing[1].id, missing[2].id })
+			end)
+
+			it("only the one in the log when one is: the way they took", function()
+				local chain = { { q(2, "todo"), q(10, "log") }, { q(3, nil, true) } }
+				local missing = ns.QuestInfo.Missing(chain, 2)
+				assert.are.equal(1, #missing)
+				assert.are.equal(10, missing[1].id)
+			end)
+
+			it("once per title (breadcrumbs share theirs)", function()
+				local a, b = q(2, "todo"), q(10, "todo")
+				b.title = a.title
+				local missing = ns.QuestInfo.Missing({ { a, b }, { q(3, nil, true) } }, 2)
+				assert.are.equal(1, #missing)
 			end)
 
 			it("is nothing when one quest of that step is done", function()
@@ -228,6 +242,23 @@ describe("Core/QuestInfo.lua", function()
 				assert.is_nil(ns.QuestInfo.Missing({ { q(1, "todo") }, { q(2, "log", true) } }, 2))
 				assert.is_nil(ns.QuestInfo.Missing({ { q(1, nil, true) }, { q(2) } }, 1))
 				assert.is_nil(ns.QuestInfo.Missing(nil, nil))
+			end)
+
+			it("shows one quest per title in a step, the one that says most", function()
+				local a, b = q(2, nil), q(10, "log")
+				b.title = a.title
+				local step = ns.QuestInfo.TidyStep({ a, b }, true)
+				assert.are.equal(1, #step)
+				assert.are.equal(10, step[1].id)
+			end)
+
+			it("no cross in an earlier step another way of which was taken", function()
+				local step = ns.QuestInfo.TidyStep({ q(2, nil), q(10, "log") }, true)
+				assert.is_nil(step[1].state)
+				step = ns.QuestInfo.TidyStep({ q(2, nil), q(10, nil) }, true)
+				assert.are.same({ "todo", "todo" }, { step[1].state, step[2].state })
+				step = ns.QuestInfo.TidyStep({ q(4, nil) }, false)
+				assert.is_nil(step[1].state)
 			end)
 
 			it("marks the earlier quests not done, never the later ones", function()
