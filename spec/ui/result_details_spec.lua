@@ -307,10 +307,12 @@ describe("UI/ResultDetails.lua", function()
 		it("lists what it teaches by the level it needs, with rank, level below and cost", function()
 			StubGlobals({ UnitLevel = function() return 10 end })
 			local lines = ns.ResultDetails.TeachLines(198)
-			assert.are.same({ "|T135812:14:14:0:0|t Bola de Fuego|cff5a4a3a · Rango 1|r",
-				"|T135812:14:14:0:0|t Bola de Fuego|cff5a4a3a · Rango 2|r" }, texts(lines))
-			assert.are.same({ ns.L.KNOWNQUESTS_LEVEL:format(1), "1" .. SILVER }, { lines[1].sub, lines[1].rate })
-			assert.are.same({ ns.L.KNOWNQUESTS_LEVEL:format(6), "9" .. SILVER }, { lines[2].sub, lines[2].rate })
+			assert.are.same({ "Bola de Fuego", "Bola de Fuego" }, texts(lines))
+			assert.are.same({ 135812, 135812 }, { lines[1].icon, lines[2].icon })
+			assert.are.same({ "Rango 1 · " .. ns.L.KNOWNQUESTS_LEVEL:format(1), "1" .. SILVER },
+				{ lines[1].sub, lines[1].rate })
+			assert.are.same({ "Rango 2 · " .. ns.L.KNOWNQUESTS_LEVEL:format(6), "9" .. SILVER },
+				{ lines[2].sub, lines[2].rate })
 			assert.are.same({ 133, "Bola de Fuego" }, { lines[1].spellID, lines[1].search })
 		end)
 
@@ -318,7 +320,8 @@ describe("UI/ResultDetails.lua", function()
 			StubGlobals({ UnitLevel = function() return 3 end, IsPlayerSpell = function(id) return id == 133 end })
 			local lines = ns.ResultDetails.TeachLines(198)
 			assert.are.equal(143, lines[1].spellID)
-			assert.are.equal("|cff9e140a" .. ns.L.DETAILS_TEACHES_LEVEL:format(6) .. "|r", lines[1].sub)
+			-- its level is the reason: in red, in place of its level
+			assert.are.equal("Rango 2 · |cff9e140a" .. ns.L.DETAILS_TEACHES_LEVEL:format(6) .. "|r", lines[1].sub)
 			assert.are.equal("9" .. SILVER, lines[1].rate) -- its price still
 			assert.are.equal(133, lines[2].spellID)
 			assert.are.equal("|cff1e6e0e" .. ns.L.DETAILS_TEACHES_KNOWN .. "|r", lines[2].sub)

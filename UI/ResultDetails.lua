@@ -504,9 +504,10 @@ end
 local KNOWN_COLOR, NOT_YET_COLOR = "|cff1e6e0e", "|cff9e140a" -- the parchment's green and red (#666)
 ResultDetails.PRICE_WIDTH = 80 -- a spell's price, on the right (#666)
 
--- What a trainer teaches, as the card's lines (#666): each its name (and
--- rank) and below, small, whether the character knows it (green), why they
--- can't learn it yet (red) or the level it needs; its price on the right.
+-- What a trainer teaches, as the card's lines (#666): each its icon, its
+-- name and below, small, whether the character knows it (green), or its
+-- rank, the level it needs and why they can't learn it yet (red); its price
+-- on the right.
 -- A trainer of another class says so first, and shows no prices.
 function ResultDetails.TeachLines(npcID, all)
 	local rows, professions = ResultDetails.Teaches(npcID)
@@ -522,17 +523,25 @@ function ResultDetails.TeachLines(npcID, all)
 			lines[#lines + 1] = { text = L.DETAILS_MORE:format(#rows - ResultDetails.MAX_SOURCES), more = true }
 			break
 		end
-		local line = { text = (row.icon and ("|T%s:14:14:0:0|t "):format(row.icon) or "") .. row.name
-			.. (row.rank and ("|cff5a4a3a · " .. row.rank .. "|r") or ""), search = row.name, spellID = row.id }
+		-- its icon big on the left, its name, and below "Rank 2 · Level 26 ·
+		-- why not yet"
+		local line = { text = row.name, icon = row.icon, search = row.name, spellID = row.id }
 		if row.known then
 			line.sub = KNOWN_COLOR .. L.DETAILS_TEACHES_KNOWN .. "|r"
 		else
+			local parts = { row.rank }
 			local notYet = not other and ResultDetails.NotYet(row, level, professions)
-			if notYet then
-				line.sub = NOT_YET_COLOR .. notYet .. "|r"
-			elseif row.level > 0 then
-				line.sub = L.KNOWNQUESTS_LEVEL:format(row.level)
+			if notYet and row.level > level then
+				parts[#parts + 1] = NOT_YET_COLOR .. notYet .. "|r" -- its level is the reason
+			else
+				if row.level > 0 then
+					parts[#parts + 1] = L.KNOWNQUESTS_LEVEL:format(row.level)
+				end
+				if notYet then
+					parts[#parts + 1] = NOT_YET_COLOR .. notYet .. "|r"
+				end
 			end
+			line.sub = #parts > 0 and table.concat(parts, " · ") or nil
 			if not other and row.cost > 0 and ns.Items and ns.Items.Money then
 				-- the player's own, with their standing with this trainer (#618)
 				line.rate = ns.Items.Money(ns.Standing and ns.Standing.Price(row.cost, npcID) or row.cost)
@@ -739,6 +748,20 @@ local function art(parent, layer, atlas, sublevel)
 		texture:Hide()
 	end
 	return texture
+end
+
+local LINE_ICON = 30 -- a line's own icon, as tall as its two rows (#666)
+local lineIcons = {} -- reused
+
+local function lineIcon(i)
+	local icon = lineIcons[i]
+	if not icon then
+		icon = frame.Content:CreateTexture(nil, "ARTWORK")
+		icon:SetSize(LINE_ICON, LINE_ICON)
+		icon:SetTexCoord(0.07, 0.93, 0.07, 0.93) -- without the icon's own border
+		lineIcons[i] = icon
+	end
+	return icon
 end
 
 local function text(i)
@@ -964,10 +987,10 @@ function ResultDetails.Render(result)
 	frame.Scroll:SetPoint("TOPLEFT", 5, top - 4)
 	frame.Scroll:SetPoint("BOTTOMRIGHT", -15, actions > 0 and actions or 8)
 	-- the rest, scrolling: the model first (a creature's)
-	local n, y, clicks = 0, showModel(result, 0), 0
-	local function put(value, font, fallback, color, gap)
+	local n, y, clicks, icons = 0, showModel(result, 0), 0, 0
+	local function put(value, font, fallback, color, gap, indent)
 		n = n + 1
-		y = place(text(n), frame.Content, 10, y, value, font, fallback, color, gap)
+		y = place(text(n), frame.Content, 10 + (indent or 0), y, value, font, fallback, color, gap)
 		return strings[n]
 	end
 	-- a line a click acts on (a source searched for, "Show N more"), or a
@@ -982,26 +1005,30 @@ function ResultDetails.Render(result)
 		button.note = note -- a drop rate's counts, below the rest (#625)
 		button:Show()
 	end
-	-- a line's text narrower, leaving room for the drop rate's column
+	-- a line's text narrower, leaving room for the drop rate's column and
+	-- its icon (width: both)
 	local function narrow(fs, width)
 		local before = fs:GetStringHeight() or 12
-		fs:SetWidth(TEXT_WIDTH - (width or RATE_WIDTH))
+		fs:SetWidth(TEXT_WIDTH - width)
 		y = y + before - (fs:GetStringHeight() or 12)
 	end
-	-- a line's drop rate (#625): right-aligned in its own column, in the
-	-- middle of the line's rows (its name and what it is), from top down
-	local function rateColumn(line, lineTop)
+	-- a line's drop rate (#625): right-aligned in its own column, as wide as
+	-- it needs up to its width; placed later in the middle of the line's
+	-- rows. The column and its width.
+	local function rateColumn(line)
 		n = n + 1
 		local column = text(n)
 		column:SetFontObject(rawget(_G, "QuestFont") or "GameFontHighlight")
 		local ink = line.rateFew and NOTE_INK or PLACE_INK
 		column:SetTextColor(ink[1], ink[2], ink[3])
-		column:SetWidth(line.rateWidth or RATE_WIDTH)
+		local most = line.rateWidth or RATE_WIDTH
+		column:SetWidth(most)
 		column:SetJustifyH("RIGHT")
-		column:ClearAllPoints()
-		column:SetPoint("RIGHT", frame.Content, "TOPLEFT", 10 + TEXT_WIDTH, (lineTop + y) / 2)
 		column:SetText(line.rate)
+		local width = math.min(most, math.ceil((column:GetStringWidth() or most) + 8))
+		column:SetWidth(width)
 		column:Show()
+		return column, width
 	end
 	if #card.zones > 0 then
 		put(L.DETAILS_WHERE, "QuestTitleFont", "GameFontNormalLarge", HEADER_INK, 4)
@@ -1069,19 +1096,36 @@ function ResultDetails.Render(result)
 		for _, line in ipairs(section.lines) do
 			if type(line) == "table" then
 				local lineTop = y - 4
-				local fs = put(line.text, "QuestFont", "GameFontHighlight", line.more and PLACE_INK or INK, 4)
+				local column, rateWidth
 				if line.rate then
-					narrow(fs, line.rateWidth)
+					column, rateWidth = rateColumn(line)
+				end
+				-- a spell's icon, big on the left of its rows (#666)
+				local indent = line.icon and LINE_ICON + 6 or 0
+				local room = (rateWidth or 0) + indent
+				local fs = put(line.text, "QuestFont", "GameFontHighlight", line.more and PLACE_INK or INK, 4, indent)
+				if room > 0 then
+					narrow(fs, room)
 				end
 				local last = fs
 				if line.sub then -- what it is, small and soft below its name ("Level 5–7")
-					last = put(line.sub, "QuestFontNormalSmall", "GameFontNormalSmall", NOTE_INK, 1)
-					if line.rate then
-						narrow(last, line.rateWidth)
+					last = put(line.sub, "QuestFontNormalSmall", "GameFontNormalSmall", NOTE_INK, 1, indent)
+					if room > 0 then
+						narrow(last, room)
 					end
 				end
-				if line.rate then
-					rateColumn(line, lineTop)
+				if line.icon then
+					y = math.min(y, lineTop - LINE_ICON)
+					icons = icons + 1
+					local icon = lineIcon(icons)
+					icon:ClearAllPoints()
+					icon:SetPoint("LEFT", frame.Content, "TOPLEFT", 10, (lineTop + y) / 2)
+					icon:SetTexture(line.icon)
+					icon:Show()
+				end
+				if column then
+					column:ClearAllPoints()
+					column:SetPoint("RIGHT", frame.Content, "TOPLEFT", 10 + TEXT_WIDTH, (lineTop + y) / 2)
 				end
 				if line.more then
 					clickable(fs, function()
@@ -1093,7 +1137,7 @@ function ResultDetails.Render(result)
 					clickable(fs, name and function()
 						ResultDetails.Search(name)
 					end or nil, not (line.itemID or line.spellID) and L.DETAILS_SEARCH_HINT or nil, line.itemID,
-						line.spellID, line.rateNote, line.rate and (line.rateWidth or RATE_WIDTH) or nil, last)
+						line.spellID, line.rateNote, rateWidth, last)
 				end
 			else
 				put(line, "QuestFont", "GameFontHighlight", INK, 4)
@@ -1108,6 +1152,9 @@ function ResultDetails.Render(result)
 	end
 	for i = clicks + 1, #buttons do
 		buttons[i]:Hide()
+	end
+	for i = icons + 1, #lineIcons do
+		lineIcons[i]:Hide()
 	end
 	frame.Content:SetSize(TEXT_WIDTH + 20, math.max(1, -y + 10))
 end
