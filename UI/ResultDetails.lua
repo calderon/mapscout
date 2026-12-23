@@ -364,12 +364,86 @@ function ResultDetails.SellLines(npcID, all)
 	end)
 end
 
+-- The character's professions (#666): { [skill line] = { name, rank,
+-- maxRank } }, from the game (GetProfessions, checked in Forever on
+-- 23/12/2026)
+function ResultDetails.Professions()
+	local found = {}
+	-- prof1, prof2, archaeology, fishing, cooking: a hole for each one not learnt
+	local function pack(...)
+		return { n = select("#", ...), ... }
+	end
+	local list = pack(pcall(rawget(_G, "GetProfessions") or error))
+	local info = rawget(_G, "GetProfessionInfo")
+	if not (list[1] and info) then
+		return found
+	end
+	for i = 2, list.n do
+		if list[i] then
+			local ok, name, _, rank, maxRank, _, _, skillLine = pcall(info, list[i])
+			if ok and type(skillLine) == "number" then
+				found[skillLine] = { name = name, rank = rank or 0, maxRank = maxRank or 0 }
+			end
+		end
+	end
+	return found
+end
+
+-- The highest rank of each profession's rank (Apprentice 75, Journeyman
+-- 150...), by the rank its trainers ask to learn it
+ResultDetails.TIER_MAX = { [0] = 75, [50] = 150, [125] = 225, [200] = 300 }
+
+-- Whether a class's spell (its ClassMask, 1 Warrior, 16 Priest...) is for a
+-- class (its ID, 1-11); a spell for any class (no mask) is
+function ResultDetails.ForClass(classes, classID)
+	if not classes or classes == 0 or not classID then
+		return true
+	end
+	return math.floor(classes / 2 ^ (classID - 1)) % 2 == 1
+end
+
+-- Whether the character knows a row of Teaches: the game says so
+-- (IsPlayerSpell, which knows recipes too), or it is one of the ranks of a
+-- profession they have, up to the highest they have (IsPlayerSpell doesn't
+-- know those: Apprentice when Tailoring is at 88/150). Pure but for isKnown.
+function ResultDetails.Knows(row, professions, isKnown)
+	if isKnown and isKnown(row.id) == true then
+		return true
+	end
+	local mine = row.tier and row.skill and professions[row.skill]
+	local top = mine and ResultDetails.TIER_MAX[row.skillRank]
+	return top ~= nil and mine.maxRank >= top
+end
+
+-- Why the character can't learn a row of Teaches yet, or nil (#666): its
+-- level, else the profession's rank, from what was recorded. Pure:
+-- professions as ResultDetails.Professions(), level the character's.
+function ResultDetails.NotYet(row, level, professions)
+	if row.level > 0 and row.level > level then
+		return L.DETAILS_TEACHES_LEVEL:format(row.level)
+	end
+	if row.skillRank > 0 and row.skill then
+		local mine = professions[row.skill]
+		if not mine then
+			return L.DETAILS_TEACHES_RANK:format(row.skillRank)
+		end
+		if mine.rank < row.skillRank then
+			return L.DETAILS_TEACHES_SKILL:format(mine.name or "?", row.skillRank, mine.rank)
+		end
+	end
+	return nil
+end
+
 -- What a trainer teaches (#594, #541): the spells pack's trainers rows of that
--- NPC, { spellID, name, icon, level, cost }, by the level they need, then name
+-- NPC, { id, name, rank, icon, level, skillRank, skill, tier, classes, cost,
+-- known }, what the character doesn't know yet first (#666), by the level
+-- they need, then name
 function ResultDetails.Teaches(npcID)
 	local packs = ns.Packs
 	local data = packs and packs.IsBuilt and packs.IsBuilt("spells") and packs.Get("spells")
 	local spell = rawget(_G, "C_Spell")
+	local isKnown = rawget(_G, "IsPlayerSpell")
+	local professions = ResultDetails.Professions()
 	local rows = {}
 	for spellID, info in pairs(data and data.spells or {}) do
 		for _, row in ipairs(info.trainers or {}) do
@@ -377,15 +451,21 @@ function ResultDetails.Teaches(npcID)
 				local name = spell and spell.GetSpellName and spell.GetSpellName(spellID)
 				if name then
 					local rank = spell.GetSpellSubtext and spell.GetSpellSubtext(spellID)
-					rows[#rows + 1] = { id = spellID, name = name, rank = rank ~= "" and rank or nil,
+					local each = { id = spellID, name = name, rank = rank ~= "" and rank or nil,
 						icon = spell.GetSpellTexture and spell.GetSpellTexture(spellID), level = row[2] or 0,
+						skillRank = row[3] or 0, skill = info.skill, tier = info.tier, classes = info.classes,
 						cost = row[4] or 0 }
+					each.known = ResultDetails.Knows(each, professions, isKnown)
+					rows[#rows + 1] = each
 				end
 				break
 			end
 		end
 	end
 	table.sort(rows, function(a, b)
+		if a.known ~= b.known then
+			return b.known
+		end
 		if a.level ~= b.level then
 			return a.level < b.level
 		end
@@ -394,31 +474,72 @@ function ResultDetails.Teaches(npcID)
 		end
 		return a.id < b.id
 	end)
-	return rows
+	return rows, professions
 end
 
+-- The class a trainer teaches when it isn't the character's (#666): its
+-- name, or "" when the game doesn't give it; nil when it is theirs, or the
+-- trainer teaches anyone
+function ResultDetails.OtherClass(rows, classID)
+	local mask
+	for _, row in ipairs(rows) do
+		if not row.classes or row.classes == 0 or ResultDetails.ForClass(row.classes, classID) then
+			return nil
+		end
+		mask = mask or row.classes
+	end
+	if not mask then
+		return nil
+	end
+	for id = 1, 13 do
+		if ResultDetails.ForClass(mask, id) then
+			local getInfo = rawget(_G, "GetClassInfo")
+			local name = getInfo and getInfo(id)
+			return type(name) == "string" and name or ""
+		end
+	end
+	return ""
+end
+
+local KNOWN_COLOR, NOT_YET_COLOR = "|cff1e6e0e", "|cff9e140a" -- the parchment's green and red (#666)
+ResultDetails.PRICE_WIDTH = 80 -- a spell's price, on the right (#666)
+
+-- What a trainer teaches, as the card's lines (#666): each its name (and
+-- rank) and below, small, whether the character knows it (green), why they
+-- can't learn it yet (red) or the level it needs; its price on the right.
+-- A trainer of another class says so first, and shows no prices.
 function ResultDetails.TeachLines(npcID, all)
-	local rows = ResultDetails.Teaches(npcID)
+	local rows, professions = ResultDetails.Teaches(npcID)
+	local level = UnitLevel and UnitLevel("player") or 1
+	local classID = UnitClass and select(3, UnitClass("player"))
+	local other = ResultDetails.OtherClass(rows, classID)
 	local lines = {}
+	if other then
+		lines[1] = other ~= "" and L.DETAILS_TEACHES_CLASS:format(other) or L.DETAILS_TEACHES_NOT_YOURS
+	end
 	for i, row in ipairs(rows) do
 		if i > ResultDetails.MAX_SOURCES and not all then
 			lines[#lines + 1] = { text = L.DETAILS_MORE:format(#rows - ResultDetails.MAX_SOURCES), more = true }
 			break
 		end
-		local parts = {}
-		if row.rank then
-			parts[#parts + 1] = row.rank
+		local line = { text = (row.icon and ("|T%s:14:14:0:0|t "):format(row.icon) or "") .. row.name
+			.. (row.rank and ("|cff5a4a3a · " .. row.rank .. "|r") or ""), search = row.name, spellID = row.id }
+		if row.known then
+			line.sub = KNOWN_COLOR .. L.DETAILS_TEACHES_KNOWN .. "|r"
+		else
+			local notYet = not other and ResultDetails.NotYet(row, level, professions)
+			if notYet then
+				line.sub = NOT_YET_COLOR .. notYet .. "|r"
+			elseif row.level > 0 then
+				line.sub = L.KNOWNQUESTS_LEVEL:format(row.level)
+			end
+			if not other and row.cost > 0 and ns.Items and ns.Items.Money then
+				-- the player's own, with their standing with this trainer (#618)
+				line.rate = ns.Items.Money(ns.Standing and ns.Standing.Price(row.cost, npcID) or row.cost)
+				line.rateWidth = ResultDetails.PRICE_WIDTH
+			end
 		end
-		if row.level > 0 then
-			parts[#parts + 1] = L.KNOWNQUESTS_LEVEL:format(row.level)
-		end
-		if row.cost > 0 and ns.Items and ns.Items.Money then
-			-- the player's own, with their standing with this trainer (#618)
-			parts[#parts + 1] = ns.Items.Money(ns.Standing and ns.Standing.Price(row.cost, npcID) or row.cost)
-		end
-		local text = (row.icon and ("|T%s:14:14:0:0|t "):format(row.icon) or "") .. row.name
-			.. (#parts > 0 and ("|cff5a4a3a · " .. table.concat(parts, " · ") .. "|r") or "")
-		lines[#lines + 1] = { text = text, search = row.name, spellID = row.id }
+		lines[#lines + 1] = line
 	end
 	return lines
 end
@@ -862,9 +983,9 @@ function ResultDetails.Render(result)
 		button:Show()
 	end
 	-- a line's text narrower, leaving room for the drop rate's column
-	local function narrow(fs)
+	local function narrow(fs, width)
 		local before = fs:GetStringHeight() or 12
-		fs:SetWidth(TEXT_WIDTH - RATE_WIDTH)
+		fs:SetWidth(TEXT_WIDTH - (width or RATE_WIDTH))
 		y = y + before - (fs:GetStringHeight() or 12)
 	end
 	-- a line's drop rate (#625): right-aligned in its own column, in the
@@ -875,7 +996,7 @@ function ResultDetails.Render(result)
 		column:SetFontObject(rawget(_G, "QuestFont") or "GameFontHighlight")
 		local ink = line.rateFew and NOTE_INK or PLACE_INK
 		column:SetTextColor(ink[1], ink[2], ink[3])
-		column:SetWidth(RATE_WIDTH)
+		column:SetWidth(line.rateWidth or RATE_WIDTH)
 		column:SetJustifyH("RIGHT")
 		column:ClearAllPoints()
 		column:SetPoint("RIGHT", frame.Content, "TOPLEFT", 10 + TEXT_WIDTH, (lineTop + y) / 2)
@@ -950,13 +1071,13 @@ function ResultDetails.Render(result)
 				local lineTop = y - 4
 				local fs = put(line.text, "QuestFont", "GameFontHighlight", line.more and PLACE_INK or INK, 4)
 				if line.rate then
-					narrow(fs)
+					narrow(fs, line.rateWidth)
 				end
 				local last = fs
 				if line.sub then -- what it is, small and soft below its name ("Level 5–7")
 					last = put(line.sub, "QuestFontNormalSmall", "GameFontNormalSmall", NOTE_INK, 1)
 					if line.rate then
-						narrow(last)
+						narrow(last, line.rateWidth)
 					end
 				end
 				if line.rate then
@@ -972,7 +1093,7 @@ function ResultDetails.Render(result)
 					clickable(fs, name and function()
 						ResultDetails.Search(name)
 					end or nil, not (line.itemID or line.spellID) and L.DETAILS_SEARCH_HINT or nil, line.itemID,
-						line.spellID, line.rateNote, line.rate and RATE_WIDTH or nil, last)
+						line.spellID, line.rateNote, line.rate and (line.rateWidth or RATE_WIDTH) or nil, last)
 				end
 			else
 				put(line, "QuestFont", "GameFontHighlight", INK, 4)

@@ -276,7 +276,7 @@ def main(argv=None):
 
     found_spells, spell_npcs, unplaced = spells.pack(HARVEST, spells.taught_by(tables.rows("ItemEffect"),
                                                                             tables.rows("ItemXItemEffect")),
-                                                     base_prices)
+                                                     base_prices, spells.abilities(tables.rows("SkillLineAbility")))
     for npc in unplaced:
         print("spells: NPC %d has no place in harvest/npcs.csv: what it teaches or sells is left out" % npc)
     count = spells.write_pack(os.path.join(OUT, "Spells.lua"), args.build, date, found_spells, spell_npcs)

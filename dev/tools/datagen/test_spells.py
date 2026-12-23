@@ -67,6 +67,33 @@ class Spells(unittest.TestCase):
         self.assertIn('[5943] = { 1411, 5414, 4198, "Horde", names = { esES = "Rawrk" }, '
                       'titles = { esES = "Instructor de primeros auxilios" } },', text)
 
+    def test_a_recipe_knows_its_profession(self):
+        rows = [{"Spell": "7929", "SkillLine": "129", "TradeSkillCategoryID": "5", "AcquireMethod": "0", "ClassMask": "0"},
+                {"Spell": "139", "SkillLine": "56", "TradeSkillCategoryID": "0", "AcquireMethod": "0", "ClassMask": "16"},
+                {"Spell": "3273", "SkillLine": "129", "TradeSkillCategoryID": "0", "AcquireMethod": "0", "ClassMask": "0"},
+                {"Spell": "0", "SkillLine": "1"}]
+        found_abilities = spells.abilities(rows)
+        self.assertEqual({"skill": 129, "tier": False, "classes": 0}, found_abilities[7929])
+        self.assertEqual({"skill": 56, "tier": False, "classes": 16}, found_abilities[139])
+        self.assertTrue(found_abilities[3273]["tier"])  # First Aid's Apprentice
+        self.assertNotIn(0, found_abilities)
+        with tempfile.TemporaryDirectory() as folder:
+            write_csv(folder, "npcs", NPCS)
+            write_csv(folder, "trainer_spells", TRAINING)
+            write_csv(folder, "vendor_items", SOLD)
+            found, npcs, _ = spells.pack(folder, {7929: [16112]}, None, found_abilities)
+            path = os.path.join(folder, "Spells.lua")
+            spells.write_pack(path, "1.2.3.4", "2026-01-01", found, npcs)
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
+        self.assertEqual(129, found[7929]["skill"])
+        self.assertNotIn("skill", found[139])  # no rank asked: a class spell
+        self.assertEqual(16, found[139]["classes"])
+        self.assertEqual((129, True), (found[3273]["skill"], found[3273]["tier"]))
+        self.assertIn("[7929] = { item = 6451, skill = 129, trainers", text)
+        self.assertIn("[139] = { classes = 16, trainers", text)
+        self.assertIn("[3273] = { skill = 129, tier = true, trainers", text)
+
 
 if __name__ == "__main__":
     unittest.main()

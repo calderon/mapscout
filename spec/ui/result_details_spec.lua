@@ -304,11 +304,81 @@ describe("UI/ResultDetails.lua", function()
 			assert.are.same({ { title = ns.L.DETAILS_TEACHES, lines = { ns.L.DETAILS_TEACHES_NO_DATA } } }, card.sections)
 		end)
 
-		it("lists what it teaches by the level it needs, with rank and cost", function()
+		it("lists what it teaches by the level it needs, with rank, level below and cost", function()
+			StubGlobals({ UnitLevel = function() return 10 end })
 			local lines = ns.ResultDetails.TeachLines(198)
-			assert.are.same({ "|T135812:14:14:0:0|t Bola de Fuego|cff5a4a3a · Rango 1 · " .. ns.L.KNOWNQUESTS_LEVEL:format(1) .. " · 1" .. SILVER .. "|r",
-				"|T135812:14:14:0:0|t Bola de Fuego|cff5a4a3a · Rango 2 · " .. ns.L.KNOWNQUESTS_LEVEL:format(6) .. " · 9" .. SILVER .. "|r" }, texts(lines))
+			assert.are.same({ "|T135812:14:14:0:0|t Bola de Fuego|cff5a4a3a · Rango 1|r",
+				"|T135812:14:14:0:0|t Bola de Fuego|cff5a4a3a · Rango 2|r" }, texts(lines))
+			assert.are.same({ ns.L.KNOWNQUESTS_LEVEL:format(1), "1" .. SILVER }, { lines[1].sub, lines[1].rate })
+			assert.are.same({ ns.L.KNOWNQUESTS_LEVEL:format(6), "9" .. SILVER }, { lines[2].sub, lines[2].rate })
 			assert.are.same({ 133, "Bola de Fuego" }, { lines[1].spellID, lines[1].search })
+		end)
+
+		it("says in green what the character knows, last, and in red why not yet (#666)", function()
+			StubGlobals({ UnitLevel = function() return 3 end, IsPlayerSpell = function(id) return id == 133 end })
+			local lines = ns.ResultDetails.TeachLines(198)
+			assert.are.equal(143, lines[1].spellID)
+			assert.are.equal("|cff9e140a" .. ns.L.DETAILS_TEACHES_LEVEL:format(6) .. "|r", lines[1].sub)
+			assert.are.equal("9" .. SILVER, lines[1].rate) -- its price still
+			assert.are.equal(133, lines[2].spellID)
+			assert.are.equal("|cff1e6e0e" .. ns.L.DETAILS_TEACHES_KNOWN .. "|r", lines[2].sub)
+			assert.is_nil(lines[2].rate)
+		end)
+
+		it("says a trainer of another class is, without prices", function()
+			ns.Packs.Get = function()
+				return { spells = { [139] = { classes = 16, trainers = { { 198, 8, 0, 200 } } } } }
+			end
+			StubGlobals({ C_Spell = { GetSpellName = function() return "Renovar" end },
+				UnitClass = function() return "Guerrero", "WARRIOR", 1 end,
+				GetClassInfo = function(id) return id == 5 and "Sacerdote" or "?" end })
+			local lines = ns.ResultDetails.TeachLines(198)
+			assert.are.equal(ns.L.DETAILS_TEACHES_CLASS:format("Sacerdote"), lines[1])
+			assert.is_nil(lines[2].rate)
+			StubGlobals({ UnitClass = function() return "Sacerdote", "PRIEST", 5 end })
+			lines = ns.ResultDetails.TeachLines(198)
+			assert.are.equal("table", type(lines[1])) -- theirs: no note
+			assert.are.equal("2" .. SILVER, lines[1].rate)
+		end)
+
+		it("knows a profession's ranks up to the highest the character has", function()
+			local Knows = ns.ResultDetails.Knows
+			local tailoring = { [197] = { name = "Costura", rank = 88, maxRank = 150 } }
+			assert.is_true(Knows({ id = 1, tier = true, skill = 197, skillRank = 0 }, tailoring)) -- Apprentice
+			assert.is_true(Knows({ id = 2, tier = true, skill = 197, skillRank = 50 }, tailoring)) -- Journeyman
+			assert.is_false(Knows({ id = 3, tier = true, skill = 197, skillRank = 125 }, tailoring)) -- Expert
+			assert.is_false(Knows({ id = 1, tier = true, skill = 197, skillRank = 0 }, {}))
+			assert.is_false(Knows({ id = 4, skill = 197, skillRank = 0 }, tailoring)) -- a recipe, not a rank
+			assert.is_true(Knows({ id = 5 }, {}, function(id) return id == 5 end))
+		end)
+
+		it("tells a class's spells by their class mask", function()
+			assert.is_true(ns.ResultDetails.ForClass(16, 5))
+			assert.is_false(ns.ResultDetails.ForClass(16, 1))
+			assert.is_true(ns.ResultDetails.ForClass(1493, 1))
+			assert.is_true(ns.ResultDetails.ForClass(nil, 1))
+		end)
+
+		it("says a recipe needs more of its profession", function()
+			local NotYet = ns.ResultDetails.NotYet
+			local recipe = { level = 0, skillRank = 125, skill = 197 }
+			assert.are.equal(ns.L.DETAILS_TEACHES_SKILL:format("Costura", 125, 88),
+				NotYet(recipe, 30, { [197] = { name = "Costura", rank = 88 } }))
+			assert.is_nil(NotYet(recipe, 30, { [197] = { name = "Costura", rank = 125 } }))
+			assert.are.equal(ns.L.DETAILS_TEACHES_RANK:format(125), NotYet(recipe, 30, {}))
+			assert.is_nil(NotYet({ level = 0, skillRank = 125 }, 30, {})) -- no profession known for it
+			assert.is_nil(NotYet({ level = 10, skillRank = 0 }, 10, {}))
+		end)
+
+		it("reads the character's professions from the game", function()
+			StubGlobals({ GetProfessions = function() return 1, nil, 3 end,
+				GetProfessionInfo = function(i)
+					if i == 1 then return "Costura", 0, 88, 150, 0, 0, 197 end
+					return "Pesca", 0, 22, 75, 0, 0, 356
+				end })
+			assert.are.same({ [197] = { name = "Costura", rank = 88, maxRank = 150 },
+				[356] = { name = "Pesca", rank = 22, maxRank = 75 } },
+				ns.ResultDetails.Professions())
 		end)
 
 		it("gives a service's card its NPC's sections", function()
