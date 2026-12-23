@@ -293,7 +293,8 @@ def write_pack(path, version, date, data):
     out = [lua.header("gathering", version, date, [
         "harvest/opened_objects.csv and harvest/item_drop_points.csv (objects looted): recorded in the game "
         "with the harvest mode; manual/objects.csv (what each object is, checked by hand); "
-        "harvest/fishing_pools.csv (pools fished in, approximate: within casting range)",
+        "harvest/fishing_pools.csv (pools fished in, approximate: within casting range); "
+        "manual/node_skills.csv (the skill each vein and herb needs, from public sources)",
     ])]
     out.append("local _, pack = ...\n")
     out.append("-- Built only when MapScout asks for it (see Pack.lua)")
@@ -323,6 +324,14 @@ def write_pack(path, version, date, data):
     for obj in sorted(data.get("books", {})):
         book = data["books"][obj]
         out.append("\t\t\t[%d] = { items = %s, quests = %s }," % (obj, lua.row(book["items"]), lua.row(book["quests"])))
+    out.append("\t\t},")
+    out.append("\t\t-- [kind] = { [English name] = skill }: the profession skill a vein (ore) or herb needs (#669)")
+    out.append("\t\tskills = {")
+    for kind in sorted(data.get("skills", {})):
+        out.append("\t\t\t%s = {" % kind)
+        for name in sorted(data["skills"][kind]):
+            out.append("\t\t\t\t[%s] = %d," % (lua.string(name), data["skills"][kind][name]))
+        out.append("\t\t\t},")
     out.append("\t\t},")
     out.append("\t\t-- [itemID] = { [locale] = name }")
     out.append("\t\titems = {")
