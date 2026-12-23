@@ -211,6 +211,20 @@ describe("Providers/Trainers.lua", function()
 		assert.are.equal(1, #search("@weapon"))
 	end)
 
+	it("finds tailoring trainers by the game's word, costura, too (#690)", function()
+		table.insert(PACK.maps[1455], { "profession", "tailoring", 3000, 3000, "Alliance", "esES", 1 })
+		local ok, err = pcall(function()
+			start()
+			for _, text in ipairs({ "@costura", "@sastreria", "instructor de costura" }) do
+				local found = search(text)
+				assert.are.equal("profession:tailoring:1455:5", found[1] and found[1].id, text)
+			end
+			assert.are.equal("profession", ns.Trainers.CategoryOf("Instructora de costura"))
+		end)
+		table.remove(PACK.maps[1455])
+		assert(ok, err)
+	end)
+
 	it("knows on which maps the pack has trainers", function()
 		start()
 		local Trainers = ns.Trainers
