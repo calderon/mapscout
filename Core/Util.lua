@@ -664,6 +664,31 @@ function ns.Yards(mapA, xa, ya, mapB, xb, yb)
 	return math.sqrt(dx * dx + dy * dy)
 end
 
+-- The character's professions (#666, #670): { [skill line] = { name, rank,
+-- maxRank } }, from the game (GetProfessions, checked in Forever on
+-- 23/12/2026)
+function ns.Professions()
+	local found = {}
+	-- prof1, prof2, archaeology, fishing, cooking: a hole for each one not learnt
+	local function pack(...)
+		return { n = select("#", ...), ... }
+	end
+	local list = pack(pcall(rawget(_G, "GetProfessions") or error))
+	local info = rawget(_G, "GetProfessionInfo")
+	if not (list[1] and info) then
+		return found
+	end
+	for i = 2, list.n do
+		if list[i] then
+			local ok, name, _, rank, maxRank, _, _, skillLine = pcall(info, list[i])
+			if ok and type(skillLine) == "number" then
+				found[skillLine] = { name = name, rank = rank or 0, maxRank = maxRank or 0 }
+			end
+		end
+	end
+	return found
+end
+
 -- Subtitles (#419) ----------------------------------------------------------------
 -- A result's subtitle: its own (entry.subtitle), or, for providers with
 -- thousands of entries, worked out when a row or tooltip shows it:

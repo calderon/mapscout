@@ -364,29 +364,9 @@ function ResultDetails.SellLines(npcID, all)
 	end)
 end
 
--- The character's professions (#666): { [skill line] = { name, rank,
--- maxRank } }, from the game (GetProfessions, checked in Forever on
--- 23/12/2026)
+-- The character's professions (#666): Core/Util.lua's ns.Professions
 function ResultDetails.Professions()
-	local found = {}
-	-- prof1, prof2, archaeology, fishing, cooking: a hole for each one not learnt
-	local function pack(...)
-		return { n = select("#", ...), ... }
-	end
-	local list = pack(pcall(rawget(_G, "GetProfessions") or error))
-	local info = rawget(_G, "GetProfessionInfo")
-	if not (list[1] and info) then
-		return found
-	end
-	for i = 2, list.n do
-		if list[i] then
-			local ok, name, _, rank, maxRank, _, _, skillLine = pcall(info, list[i])
-			if ok and type(skillLine) == "number" then
-				found[skillLine] = { name = name, rank = rank or 0, maxRank = maxRank or 0 }
-			end
-		end
-	end
-	return found
+	return ns.Professions()
 end
 
 -- The highest rank of each profession's rank (Apprentice 75, Journeyman
@@ -601,6 +581,8 @@ function ResultDetails.Build(result, opts)
 	else
 		card.zones = {}
 	end
+	-- a vein or herb: the skill it needs, coloured by the character's (#670)
+	card.notes[#card.notes + 1] = ns.Gathering and ns.Gathering.SkillText and ns.Gathering.SkillText(entry, true)
 	for _, line in ipairs(type(entry.details) == "table" and entry.details or {}) do
 		card.notes[#card.notes + 1] = line
 	end
