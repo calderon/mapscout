@@ -55,13 +55,35 @@ def _read(folder, name):
     return rows
 
 
-def pack(folder, teaches, base_prices=None):
+def abilities(rows):
+    """{spellID: {"skill", "tier", "classes"}} from the client's
+    SkillLineAbility rows (#666): its skill line (197 Tailoring, 333
+    Enchanting...), to compare a recipe's rank with the player's own; tier
+    when it is a profession's rank (Apprentice, Journeyman...: no recipe
+    category, not learnt by itself, for any class); classes, the ClassMask
+    of a class's spell (1 Warrior, 16 Priest...; 0: any)."""
+    found = {}
+    for row in rows:
+        spell, skill = _int(row.get("Spell")), _int(row.get("SkillLine"))
+        if spell <= 0 or skill <= 0 or spell in found:
+            continue
+        classes = _int(row.get("ClassMask"))
+        found[spell] = {
+            "skill": skill,
+            "tier": classes == 0 and _int(row.get("TradeSkillCategoryID")) == 0 and _int(row.get("AcquireMethod")) == 0,
+            "classes": classes,
+        }
+    return found
+
+
+def pack(folder, teaches, base_prices=None, skills=None):
     """({spell: {"item", "trainers", "vendors"}}, {npc: {...}}, [npc not
     placed]) from the harvest (teaches: taught_by()). Prices are the base
     ones (#618): a recipe's, the client's (base_prices: vendors.base_prices());
     a spell's cost, the highest any trainer was seen asking (it is the same
     everywhere; lower ones carry a reputation discount)."""
     base_prices = base_prices or {}
+    skills = skills or {}
     npc_rows = {}
     for row in _read(folder, "npcs"):
         npc_rows.setdefault(_int(row["npc"]), []).append(row)
@@ -99,6 +121,17 @@ def pack(folder, teaches, base_prices=None):
             trainer[3] = cost
         entry["trainers"].sort()
         entry["vendors"].sort()
+    # a recipe's profession, a profession's rank, a class's spell (#666)
+    for spell, entry in spells.items():
+        ability = skills.get(spell)
+        if not ability:
+            continue
+        if ability["tier"] and not entry["item"]:
+            entry["skill"], entry["tier"] = ability["skill"], True
+        elif any(t[2] > 0 for t in entry["trainers"]):
+            entry["skill"] = ability["skill"]
+        if ability["classes"]:
+            entry["classes"] = ability["classes"]
     npcs = {}
     for npc in used:
         rows = npc_rows[npc]
@@ -129,13 +162,21 @@ def write_pack(path, version, date, spells, npcs):
     out.append("\t\tbuild = %s," % lua.string(version))
     out.append("\t\t-- [spellID] = { item = what a recipe makes, trainers = { { npc, level, rank, cost } },")
     out.append("\t\t-- vendors = { { npc, item that teaches it, price } } }: level and skill rank it needs (0: none),")
-    out.append("\t\t-- cost and price in copper")
+    out.append("\t\t-- cost and price in copper; skill = the profession's skill line (197 Tailoring) when a")
+    out.append("\t\t-- rank is needed or it is one of the profession's ranks (tier = true: Apprentice,")
+    out.append("\t\t-- Journeyman...); classes = the classes it is for (ClassMask: 1 Warrior, 16 Priest...)")
     out.append("\t\tspells = {")
     for spell in sorted(spells):
         entry = spells[spell]
         parts = []
         if entry["item"]:
             parts.append("item = %d" % entry["item"])
+        if entry.get("skill"):
+            parts.append("skill = %d" % entry["skill"])
+        if entry.get("tier"):
+            parts.append("tier = true")
+        if entry.get("classes"):
+            parts.append("classes = %d" % entry["classes"])
         parts.append("trainers = { %s }" % ", ".join(lua.row(t) for t in entry["trainers"]))
         if entry["vendors"]:
             parts.append("vendors = { %s }" % ", ".join(lua.row(v) for v in entry["vendors"]))
