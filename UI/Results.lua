@@ -140,6 +140,8 @@ local function subtitle(result, header)
 		end
 		own = #kept > 0 and table.concat(kept, " · ") or nil
 	end
+	-- a vein or herb: the skill it needs, coloured by the character's (#670)
+	parts[#parts + 1] = ns.Gathering and ns.Gathering.SkillText and ns.Gathering.SkillText(entry)
 	parts[#parts + 1] = own
 	if entry.roams or entry.route then
 		parts[#parts + 1] = L.RESULTS_ROAMS -- one spot of its route, not where it is now
@@ -158,6 +160,16 @@ local function subtitle(result, header)
 		parts[#parts + 1] = place.name -- a city or place inside the open map
 	end
 	return table.concat(parts, " · ")
+end
+
+-- Within a zone, the veins and herbs the character can gather first (#670)
+local function resultEntry(result)
+	return result.item and result.item.entry
+end
+
+local function gatherableFirst(results)
+	local gathering = ns.Gathering
+	return gathering and gathering.GatherableFirst and gathering.GatherableFirst(results, resultEntry) or results
 end
 
 local function categoryLabel(providerID, categoryID)
@@ -817,6 +829,7 @@ function Results.Build(results, query, stats)
 			addResult(result)
 		end
 	end
+	zone = gatherableFirst(zone)
 	if #zone > 0 then
 		lines[#lines + 1] = { kind = "zone", text = L.RESULTS_IN_ZONE:format(openPlace and openPlace.name or "?") }
 		local first
@@ -864,6 +877,10 @@ function Results.Build(results, query, stats)
 		for _, key in ipairs(order) do
 			local group = groups[key]
 			table.sort(group.zoneOrder, byName)
+			group.results = gatherableFirst(group.results)
+			for zoneName, inZone in pairs(group.zones) do
+				group.zones[zoneName] = gatherableFirst(inZone)
+			end
 			-- a continent starts folded: its header unfolds it (Results.ToggleContinent)
 			local header = { kind = "continent", text = key, depth = 0, foldKey = "continent:" .. key }
 			lines[#lines + 1] = header

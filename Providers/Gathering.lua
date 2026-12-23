@@ -91,7 +91,90 @@ function Gathering.Entry(id, kind, mapID, name, points, english, icon)
 		x = x,
 		y = y,
 		spots = { ns.Area(mapID, points) }, -- a string (#418)
+		english = english, -- the pack's skills go by it (#670)
 	}
+end
+
+-- The skill a node needs (#670) -------------------------------------------------
+-- The pack's skills (#669: { ore = { [English name] = skill }, herb = ... })
+-- give each vein and herb the skill it needs (entry.skill); the result's
+-- subtitle and card say it ("Mining 75"), coloured by the character's skill
+-- now, and the list puts the ones they can gather first within a zone.
+
+Gathering.SKILL_LINES = { ore = 186, herb = 182 } -- the game's skill lines of Mining and Herbalism
+Gathering.SKILL_TEXT = { ore = "GATHERING_SKILL_ORE", herb = "GATHERING_SKILL_HERB" }
+-- "can": enough skill; "low": not yet; "none": not their profession.
+-- On the dark list and tooltips, and on the card's parchment
+Gathering.SKILL_COLORS = {
+	can = "|cff40d040", low = "|cff9d9d9d", none = "|cffff4040",
+	parchment = { can = "|cff1e6e0e", low = "|cff6b5d4f", none = "|cff9e140a" },
+}
+Gathering.SKILL_ORDER = { can = 1, low = 2, none = 3 }
+
+-- Gives the pack's skill to each vein and herb of a list (by its English
+-- name, else its name)
+function Gathering.AddSkills(list, skills)
+	for _, entry in ipairs(list) do
+		local byName = type(skills) == "table" and Gathering.SKILL_LINES[entry.category] and skills[entry.category]
+		if type(byName) == "table" then
+			entry.skill = byName[entry.english or entry.name] or byName[entry.name]
+		end
+	end
+end
+
+-- Whether the character can gather a result now: "can", "low", "none", or
+-- nil (not a node with a known skill). professions: ns.Professions()
+function Gathering.SkillState(entry, professions)
+	local line = entry and entry.skill and Gathering.SKILL_LINES[entry.category]
+	if not line then
+		return nil
+	end
+	local mine = (professions or ns.Professions())[line]
+	if not mine then
+		return "none"
+	end
+	return mine.rank >= entry.skill and "can" or "low"
+end
+
+-- "Mining 75", coloured by SkillState (parchment: the card's colours), or nil
+function Gathering.SkillText(entry, parchment, professions)
+	local state = Gathering.SkillState(entry, professions)
+	if not state then
+		return nil
+	end
+	local colors = parchment and Gathering.SKILL_COLORS.parchment or Gathering.SKILL_COLORS
+	return colors[state] .. L[Gathering.SKILL_TEXT[entry.category]]:format(entry.skill) .. "|r"
+end
+
+-- Results ordered: what isn't a node with a known skill first, then the
+-- nodes the character can gather, those they can't yet, and those of a
+-- profession they haven't; each kind in the order it had (a new list, or
+-- the same when none is such a node). entryOf: a result's entry.
+function Gathering.GatherableFirst(results, entryOf)
+	local professions, keyed = nil, {}
+	for i, result in ipairs(results) do
+		local entry = entryOf and entryOf(result) or result
+		local order = 0
+		if entry and entry.skill then
+			professions = professions or ns.Professions()
+			order = Gathering.SKILL_ORDER[Gathering.SkillState(entry, professions)] or 0
+		end
+		keyed[i] = { result = result, order = order, i = i }
+	end
+	if not professions then
+		return results
+	end
+	table.sort(keyed, function(a, b)
+		if a.order ~= b.order then
+			return a.order < b.order
+		end
+		return a.i < b.i
+	end)
+	local out = {}
+	for i, each in ipairs(keyed) do
+		out[i] = each.result
+	end
+	return out
 end
 
 local provider
@@ -287,6 +370,8 @@ local function push()
 			end
 		end
 	end
+	local data = ns.Packs.Get("gathering")
+	Gathering.AddSkills(list, data and data.skills)
 	updateHelp(#list, chests, pools)
 	provider:SetEntries(list, { frozen = true })
 end
