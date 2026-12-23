@@ -85,7 +85,7 @@ Start with `@` and a word to search only one kind of thing. You can add more tex
 | Dungeons and raids | `@instance`, `@dungeon`, `@raid` |
 | Travel | `@flight`, `@transport`, `@boat`, `@zeppelin`, `@tram`, `@lift` |
 | Services | `@service`, `@bank`, `@auction`, `@inn`, `@mailbox`, `@repair`, `@stable`, `@vendor`, `@barber`… |
-| Trainers | `@trainer`, `@class`, `@profession`, `@riding`, `@weapon`, `@mage`, `@alchemy`… |
+| Trainers | `@trainer`, `@class`, `@profession`, `@riding`, `@weapon`, `@mage`, `@alchemy`, `@tailoring`… |
 | Quests | `@quest`, `@available` |
 | Others | `@spirithealer`, `@meetingstone`, `@creature`, `@rare`, `@boss`, `@item`, `@ore`, `@herb`, `@chest`, `@fishing`, `@book` |
 
@@ -298,7 +298,7 @@ Empieza con `@` y una palabra para buscar solo un tipo de cosa. Puedes seguir es
 | Mazmorras y bandas | `@instancia`, `@mazmorra`, `@banda` |
 | Viajes | `@vuelo`, `@transporte`, `@barco`, `@zepelin`, `@tranvia`, `@ascensor` |
 | Servicios | `@servicio`, `@banco`, `@subasta`, `@posada`, `@buzon`, `@reparar`, `@establo`, `@vendedor`, `@peluqueria`… |
-| Instructores | `@instructor`, `@clase`, `@profesion`, `@equitacion`, `@arma`, `@mago`, `@alquimia`… |
+| Instructores | `@instructor`, `@clase`, `@profesion`, `@equitacion`, `@arma`, `@mago`, `@alquimia`, `@costura`… |
 | Misiones | `@mision`, `@disponible` |
 | Otros | `@angel`, `@roca`, `@criatura`, `@raro`, `@jefe`, `@objeto`, `@mena`, `@hierba`, `@cofre`, `@pesca`, `@libro` |
 
