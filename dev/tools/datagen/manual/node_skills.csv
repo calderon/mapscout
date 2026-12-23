@@ -1,0 +1,60 @@
+# The profession skill each mining vein and herb needs (#669), written by hand:
+# neither the game's tooltip nor any recorded data says it.
+#   node: its English name, as our nodes and GatherMate2 have it
+#   profession: mining or herbalism
+#   skill: the skill needed to gather it
+#   sources: at least two public sources that agree, separated by " ; ".
+#            Single facts only: never another addon's list. "client Lock" is
+#            the Forever client's Lock table (wago.tools, this build), which has
+#            a lock of that profession at exactly that skill.
+# The wiki gives other numbers for Bruiseweed (85), Fadeleaf (150) and
+# Khadgar's Whisker (160); Wowhead's tooltip and the client's locks agree on
+# the ones here.
+node,profession,skill,sources
+Copper Vein,mining,1,https://nether.wowhead.com/classic/tooltip/object/1731 ; https://warcraft.wiki.gg/wiki/Copper_Vein ; client Lock (Mining 1)
+Tin Vein,mining,65,https://nether.wowhead.com/classic/tooltip/object/1732 ; https://warcraft.wiki.gg/wiki/Tin_Vein ; client Lock (Mining 65)
+Incendicite Mineral Vein,mining,65,https://nether.wowhead.com/classic/tooltip/object/1610 ; client Lock (Mining 65)
+Silver Vein,mining,75,https://nether.wowhead.com/classic/tooltip/object/1733 ; https://warcraft.wiki.gg/wiki/Silver_Vein ; client Lock (Mining 75)
+Ooze Covered Silver Vein,mining,75,https://nether.wowhead.com/classic/tooltip/object/73940 ; https://warcraft.wiki.gg/wiki/Ooze_Covered_Silver_Vein ; client Lock (Mining 75)
+Lesser Bloodstone Deposit,mining,75,https://nether.wowhead.com/classic/tooltip/object/2653 ; client Lock (Mining 75)
+Iron Deposit,mining,125,https://nether.wowhead.com/classic/tooltip/object/1735 ; https://warcraft.wiki.gg/wiki/Iron_Deposit ; client Lock (Mining 125)
+Indurium Mineral Vein,mining,150,https://nether.wowhead.com/classic/tooltip/object/19903 ; client Lock (Mining 150)
+Gold Vein,mining,155,https://nether.wowhead.com/classic/tooltip/object/1734 ; https://warcraft.wiki.gg/wiki/Gold_Vein ; client Lock (Mining 155)
+Ooze Covered Gold Vein,mining,155,https://nether.wowhead.com/classic/tooltip/object/73941 ; https://warcraft.wiki.gg/wiki/Ooze_Covered_Gold_Vein ; client Lock (Mining 155)
+Mithril Deposit,mining,175,https://nether.wowhead.com/classic/tooltip/object/2040 ; https://warcraft.wiki.gg/wiki/Mithril_Deposit ; client Lock (Mining 175)
+Ooze Covered Mithril Deposit,mining,175,https://nether.wowhead.com/classic/tooltip/object/123310 ; https://warcraft.wiki.gg/wiki/Ooze_Covered_Mithril_Deposit ; client Lock (Mining 175)
+Truesilver Deposit,mining,230,https://nether.wowhead.com/classic/tooltip/object/2047 ; https://warcraft.wiki.gg/wiki/Truesilver_Deposit ; client Lock (Mining 230)
+Ooze Covered Truesilver Deposit,mining,230,https://nether.wowhead.com/classic/tooltip/object/123309 ; client Lock (Mining 230)
+Dark Iron Deposit,mining,230,https://nether.wowhead.com/classic/tooltip/object/165658 ; client Lock (Mining 230)
+Small Thorium Vein,mining,245,https://nether.wowhead.com/classic/tooltip/object/324 ; https://warcraft.wiki.gg/wiki/Small_Thorium_Vein ; client Lock (Mining 245)
+Ooze Covered Thorium Vein,mining,245,https://nether.wowhead.com/classic/tooltip/object/123848 ; https://warcraft.wiki.gg/wiki/Ooze_Covered_Thorium_Vein ; client Lock (Mining 245)
+Rich Thorium Vein,mining,275,https://nether.wowhead.com/classic/tooltip/object/175404 ; client Lock (Mining 275)
+Ooze Covered Rich Thorium Vein,mining,275,https://nether.wowhead.com/classic/tooltip/object/177388 ; client Lock (Mining 275)
+Peacebloom,herbalism,1,https://nether.wowhead.com/classic/tooltip/object/1618 ; client Lock (Herbalism 1)
+Silverleaf,herbalism,1,https://nether.wowhead.com/classic/tooltip/object/1617 ; https://warcraft.wiki.gg/wiki/Silverleaf ; client Lock (Herbalism 1)
+Earthroot,herbalism,15,https://nether.wowhead.com/classic/tooltip/object/1619 ; https://warcraft.wiki.gg/wiki/Earthroot ; client Lock (Herbalism 15)
+Mageroyal,herbalism,50,https://nether.wowhead.com/classic/tooltip/object/1620 ; https://warcraft.wiki.gg/wiki/Mageroyal ; client Lock (Herbalism 50)
+Briarthorn,herbalism,70,https://nether.wowhead.com/classic/tooltip/object/1621 ; client Lock (Herbalism 70)
+Stranglekelp,herbalism,85,https://nether.wowhead.com/classic/tooltip/object/2045 ; https://warcraft.wiki.gg/wiki/Stranglekelp ; client Lock (Herbalism 85)
+Bruiseweed,herbalism,100,https://nether.wowhead.com/classic/tooltip/object/1622 ; client Lock (Herbalism 100)
+Wild Steelbloom,herbalism,115,https://nether.wowhead.com/classic/tooltip/object/1623 ; https://warcraft.wiki.gg/wiki/Wild_Steelbloom ; client Lock (Herbalism 115)
+Grave Moss,herbalism,120,https://nether.wowhead.com/classic/tooltip/object/1628 ; https://warcraft.wiki.gg/wiki/Grave_Moss ; client Lock (Herbalism 120)
+Kingsblood,herbalism,125,https://nether.wowhead.com/classic/tooltip/object/1624 ; https://warcraft.wiki.gg/wiki/Kingsblood ; client Lock (Herbalism 125)
+Liferoot,herbalism,150,https://nether.wowhead.com/classic/tooltip/object/2041 ; https://warcraft.wiki.gg/wiki/Liferoot ; client Lock (Herbalism 150)
+Fadeleaf,herbalism,160,https://nether.wowhead.com/classic/tooltip/object/2042 ; client Lock (Herbalism 160)
+Goldthorn,herbalism,170,https://nether.wowhead.com/classic/tooltip/object/2046 ; client Lock (Herbalism 170)
+Khadgar's Whisker,herbalism,185,https://nether.wowhead.com/classic/tooltip/object/2043 ; client Lock (Herbalism 185)
+Wintersbite,herbalism,195,https://nether.wowhead.com/classic/tooltip/object/2044 ; https://warcraft.wiki.gg/wiki/Wintersbite ; client Lock (Herbalism 195)
+Firebloom,herbalism,205,https://nether.wowhead.com/classic/tooltip/object/2866 ; https://warcraft.wiki.gg/wiki/Firebloom ; client Lock (Herbalism 205)
+Purple Lotus,herbalism,210,https://nether.wowhead.com/classic/tooltip/object/142140 ; https://warcraft.wiki.gg/wiki/Purple_Lotus ; client Lock (Herbalism 210)
+Arthas' Tears,herbalism,220,https://nether.wowhead.com/classic/tooltip/object/142141 ; https://warcraft.wiki.gg/wiki/Arthas%27_Tears ; client Lock (Herbalism 220)
+Sungrass,herbalism,230,https://nether.wowhead.com/classic/tooltip/object/142142 ; https://warcraft.wiki.gg/wiki/Sungrass ; client Lock (Herbalism 230)
+Blindweed,herbalism,235,https://nether.wowhead.com/classic/tooltip/object/142143 ; https://warcraft.wiki.gg/wiki/Blindweed ; client Lock (Herbalism 235)
+Ghost Mushroom,herbalism,245,https://nether.wowhead.com/classic/tooltip/object/142144 ; https://warcraft.wiki.gg/wiki/Ghost_Mushroom ; client Lock (Herbalism 245)
+Gromsblood,herbalism,250,https://nether.wowhead.com/classic/tooltip/object/142145 ; https://warcraft.wiki.gg/wiki/Gromsblood ; client Lock (Herbalism 250)
+Golden Sansam,herbalism,260,https://nether.wowhead.com/classic/tooltip/object/176583 ; https://warcraft.wiki.gg/wiki/Golden_Sansam ; client Lock (Herbalism 260)
+Dreamfoil,herbalism,270,https://nether.wowhead.com/classic/tooltip/object/176584 ; https://warcraft.wiki.gg/wiki/Dreamfoil ; client Lock (Herbalism 270)
+Mountain Silversage,herbalism,280,https://nether.wowhead.com/classic/tooltip/object/176586 ; https://warcraft.wiki.gg/wiki/Mountain_Silversage ; client Lock (Herbalism 280)
+Plaguebloom,herbalism,285,https://nether.wowhead.com/classic/tooltip/object/176587 ; https://warcraft.wiki.gg/wiki/Plaguebloom_%28herb%29 ; client Lock (Herbalism 285)
+Icecap,herbalism,290,https://nether.wowhead.com/classic/tooltip/object/176588 ; https://warcraft.wiki.gg/wiki/Icecap ; client Lock (Herbalism 290)
+Black Lotus,herbalism,300,https://nether.wowhead.com/classic/tooltip/object/176589 ; https://warcraft.wiki.gg/wiki/Black_Lotus ; client Lock (Herbalism 300)

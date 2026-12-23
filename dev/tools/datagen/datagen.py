@@ -24,6 +24,7 @@ import graveyards  # noqa: E402
 import harvest  # noqa: E402
 import items  # noqa: E402
 import meetingstones  # noqa: E402
+import nodeskills  # noqa: E402
 import opened  # noqa: E402
 import pools  # noqa: E402
 import places  # noqa: E402
@@ -232,6 +233,15 @@ def main(argv=None):
     object_names = opened.names(HARVEST)
     gathering = opened.pack(found_opened, object_kinds, object_names, object_loot, opened.quests_started(HARVEST))
     pool_count = pools.add_to_pack(gathering, pools.spots(HARVEST, maps))
+    node_skills = nodeskills.read(os.path.join(MANUAL, "node_skills.csv"))
+    wrong = nodeskills.without_lock(node_skills, nodeskills.lock_skills(tables.rows("Lock")))
+    if wrong:
+        raise SystemExit("manual/node_skills.csv: no lock of the client asks for the skill of %s" % (
+            ", ".join(name for _, name in wrong)))
+    no_skill = nodeskills.add_to_pack(gathering, node_skills)
+    if no_skill:
+        print("WARNING: %d veins and herbs without a skill (add them to manual/node_skills.csv): %s" % (
+            len(no_skill), ", ".join("%d %s" % (obj, name or "?") for obj, name in no_skill)))
     count = opened.write_pack(os.path.join(OUT, "Gathering.lua"), args.build, date, gathering)
     print("Gathering.lua: %d chests, books, veins, herbs and pools (%d fishing pools)" % (count, pool_count))
     left = opened.undecided(found_opened, object_kinds, object_names)
