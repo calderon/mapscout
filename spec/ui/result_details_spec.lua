@@ -362,7 +362,7 @@ describe("UI/ResultDetails.lua", function()
 		it("says a recipe needs more of its profession", function()
 			local NotYet = ns.ResultDetails.NotYet
 			local recipe = { level = 0, skillRank = 125, skill = 197 }
-			assert.are.equal(ns.L.DETAILS_TEACHES_SKILL:format("Costura", 125, 88),
+			assert.are.equal(ns.L.DETAILS_TEACHES_SKILL:format("Costura", 125),
 				NotYet(recipe, 30, { [197] = { name = "Costura", rank = 88 } }))
 			assert.is_nil(NotYet(recipe, 30, { [197] = { name = "Costura", rank = 125 } }))
 			assert.are.equal(ns.L.DETAILS_TEACHES_RANK:format(125), NotYet(recipe, 30, {}))

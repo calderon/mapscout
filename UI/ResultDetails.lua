@@ -428,7 +428,7 @@ function ResultDetails.NotYet(row, level, professions)
 			return L.DETAILS_TEACHES_RANK:format(row.skillRank)
 		end
 		if mine.rank < row.skillRank then
-			return L.DETAILS_TEACHES_SKILL:format(mine.name or "?", row.skillRank, mine.rank)
+			return L.DETAILS_TEACHES_SKILL:format(mine.name or "?", row.skillRank)
 		end
 	end
 	return nil
