@@ -103,4 +103,5 @@ Options/Map.lua
 Debug/Sample.lua
 Debug/Harvest.lua
 Debug/Perf.lua
+Debug/Coverage.lua
 #@end-do-not-package@
