@@ -55,6 +55,32 @@ describe("Debug/Coverage.lua", function()
 		assert.are.same({}, ns.Coverage.NodePoints(nil, "ore"))
 	end)
 
+	it("matches meeting stones within 20 yards: we keep where the player stood clicking", function()
+		local none = { GetAllIds = function() return {} end }
+		rawset(_G, "MapScoutQuestieDB", {
+			QuestieAdapter = { db = { Npc = none, Quest = none, Item = none, Object = { GetAllIds = function() return { 1, 2 } end } } },
+			QuestieMeetingStones = {
+				EntriesFor = function(objectID)
+					-- 15 yards from ours, and 30
+					return { { mapID = 1411, x = objectID == 1 and 0.515 or 0.53, y = 0.5 } }
+				end,
+			},
+		})
+		ns.Packs.Get = function(name)
+			return name == "meetingstones" and { maps = { [1411] = { { "meetingstone", 5000, 5000, { 800 } } } } } or nil
+		end
+		ns.Packs.IsBuilt = function() return true end
+		ns.Yards = near
+		ns.Print = function() end
+		ns.Coverage.Run()
+		while PendingTimers() > 0 do
+			RunTimers()
+		end
+		rawset(_G, "MapScoutQuestieDB", nil)
+		local stones = MapScoutDB.coverage.connectors.questiedb.meetingstones
+		assert.are.same({ total = 2, covered = 1, only = { [1411] = 1 } }, stones)
+	end)
+
 	it("skips connectors that are not loaded and says so", function()
 		local said = {}
 		ns.Print = function(text) said[#said + 1] = text end

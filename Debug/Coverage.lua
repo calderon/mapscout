@@ -15,7 +15,8 @@
 -- already has it is counted here as covered. Matching is by ID (creatures,
 -- quests, items, vendors), or by place where there is no shared ID: spirit
 -- healers, meeting stones and nodes of the same kind within Coverage.NEAR
--- yards on the same map (spirit healers: Coverage.GRAVEYARD_NEAR). Worked in steps (ns.RunInSteps): no stall.
+-- yards on the same map (spirit healers and meeting stones, kept where the
+-- player stood: Coverage.STOOD_NEAR). Worked in steps (ns.RunInSteps): no stall.
 
 local _, ns = ...
 
@@ -23,7 +24,7 @@ local Coverage = {}
 ns.Coverage = Coverage
 
 Coverage.NEAR = 10 -- yards: a connector's point this close to one of ours is the same thing
-Coverage.GRAVEYARD_NEAR = 20 -- yards, for spirit healers (see kinds.spirithealers)
+Coverage.STOOD_NEAR = 20 -- yards, for what we keep where the player stood: spirit healers, meeting stones
 Coverage.NO_MAP = 0 -- "only" counts of what has no place (quests, items)
 
 -- Comparing (pure) -----------------------------------------------------------------
@@ -196,7 +197,7 @@ local function questie()
 		local pack = ns.Packs.Get("spirithealers")
 		-- our point is where the player stood talking to it, or where dying
 		-- sent them: as the recorder, 20 yards (PackCheck.YARDS.graveyards)
-		return list, { points = Coverage.Points(pack and pack.maps, 1), yards = Coverage.GRAVEYARD_NEAR }
+		return list, { points = Coverage.Points(pack and pack.maps, 1), yards = Coverage.STOOD_NEAR }
 	end
 	kinds.meetingstones = function()
 		local list, stones = {}, q.QuestieMeetingStones
@@ -208,7 +209,8 @@ local function questie()
 			ns.StepPause()
 		end
 		local pack = ns.Packs.Get("meetingstones")
-		return list, { points = Coverage.Points(pack and pack.maps, 2) }
+		-- our point is where the player stood clicking it, a few yards off the stone
+		return list, { points = Coverage.Points(pack and pack.maps, 2), yards = Coverage.STOOD_NEAR }
 	end
 	return kinds, { "creatures", "quests", "items", "vendors", "spirithealers", "meetingstones" }
 end
