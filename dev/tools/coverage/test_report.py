@@ -46,6 +46,22 @@ SAVED = '''MapScoutDB = {
 },
 },
 ["near"] = 10,
+["used"] = {
+["counts"] = {
+["questiedb"] = {
+["creatures"] = 3,
+},
+["pack"] = {
+["items"] = 1,
+},
+},
+["last"] = {
+"questiedb creatures", -- [1]
+"pack items", -- [2]
+"questiedb creatures", -- [3]
+"game places", -- [4]
+},
+},
 },
 }
 MapScoutCharDB = nil
@@ -120,6 +136,16 @@ class ReportTest(unittest.TestCase):
         self.assertIn("5  with no map", text)
         self.assertIn("Verdict: not yet. spirithealers at 90%, 1 more", text)
         self.assertIn("Not loaded when counted: AllTheThings", text)
+
+    def test_says_how_many_of_the_results_used_came_only_from_each_connector(self):
+        lines = []
+        report.report(report.read_coverage(SAVED), {}, out=lines.append)
+        text = "\n".join(lines)
+        self.assertIn("Your results: of your last 4 used, 50% came only from QuestieDB", text)
+        self.assertIn("Your results: of your last 4 used, 0% came only from GatherMate2", text)
+        self.assertIn("QuestieDB           3  creatures 3", text)
+        self.assertEqual((0, {}), report.used_last({"last": {}}))
+        self.assertIsNone(report.used_line("questiedb", None))
 
     def test_adds_the_database_counts_to_the_connector(self):
         lines = []

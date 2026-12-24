@@ -7,6 +7,8 @@
 --                        also has, and how many only it has, by map
 -- Kept in MapScoutDB.coverage (written to the SavedVariables file on /reload
 -- or logout), read outside the game by dev/tools/coverage/report.py (#673).
+-- While loaded it also counts the results the player uses and where they
+-- came from (#674, MapScoutDB.coverage.used, below).
 -- Nothing is shared or sent.
 --
 -- Each connector's data is read the way its connector reads it (their
@@ -269,6 +271,116 @@ end
 Coverage.CONNECTORS = { { "questiedb", questie }, { "gathermate2", gathermate }, { "att", att } }
 Coverage.PACKS = { "creatures", "quests", "items", "spirithealers", "meetingstones", "gathering" }
 
+-- The results the player uses (#674) ----------------------------------------------
+-- Coverage counts all of a connector's data; most of it nobody looks for.
+-- This counts the results used (chosen, looked at for Coverage.LOOKED
+-- seconds, or opened in a card), each once a session, by where it came from:
+-- "pack" (our data pack), "player" (their own records), "game" (live game
+-- data) or the connector it came only from. Kept in MapScoutDB.coverage.used:
+-- counts[source][provider] add up across sessions, last holds the latest
+-- Coverage.USED_KEEP uses ("source provider") for "of your last N".
+
+Coverage.LOOKED = 1 -- seconds on a result before its preview counts as used
+Coverage.USED_KEEP = 500
+local PLAYER = { pending = true, learned = true }
+
+-- Where a result (as other addons get it, ns.PublicResult) came from
+function Coverage.SourceOf(result)
+	local origins = ns.Origins(result)
+	if #origins == 0 and result.parent then
+		origins = ns.Origins(result.parent) -- an item's vendor or drop row
+	end
+	local player
+	for _, origin in ipairs(origins) do
+		if origin == "mapscout" then
+			return "pack"
+		end
+		player = player or PLAYER[origin]
+	end
+	if player then
+		return "player"
+	end
+	return origins[1] or "game"
+end
+
+local usedNow = {} -- keys used this session
+
+-- Counts a result once this session; true when it counted
+function Coverage.Use(result)
+	if type(result) ~= "table" or type(MapScoutDB) ~= "table" then
+		return false
+	end
+	local kind = result.parent and result.parent.provider or result.provider or "?"
+	local key = kind .. ":" .. tostring(result.key or result.name)
+	if result.parent then
+		key = key .. ":" .. tostring(result.name)
+	end
+	if usedNow[key] then
+		return false
+	end
+	usedNow[key] = true
+	MapScoutDB.coverage = MapScoutDB.coverage or {}
+	local used = MapScoutDB.coverage.used or { counts = {}, last = {} }
+	MapScoutDB.coverage.used = used
+	local source = Coverage.SourceOf(result)
+	used.counts[source] = used.counts[source] or {}
+	used.counts[source][kind] = (used.counts[source][kind] or 0) + 1
+	used.last[#used.last + 1] = source .. " " .. kind
+	while #used.last > Coverage.USED_KEEP do
+		table.remove(used.last, 1)
+	end
+	return true
+end
+
+-- { total, only = { [connector] = n } } of the latest uses
+function Coverage.Last(used)
+	local out = { total = 0, only = {} }
+	for _, use in ipairs(used and used.last or {}) do
+		local source = use:match("^(%S+)")
+		out.total = out.total + 1
+		if source and source ~= "pack" and source ~= "player" and source ~= "game" then
+			out.only[source] = (out.only[source] or 0) + 1
+		end
+	end
+	return out
+end
+
+-- Forgets what was used this session (tests: a new session)
+function Coverage.NewSession()
+	usedNow = {}
+end
+
+do
+	local looking -- the result the mouse is on, until it leaves
+	if ns.Callbacks then
+		ns.Callbacks.Register("MapScoutCoverage", "RESULT_CHOSEN", function(_, result)
+			Coverage.Use(result)
+		end)
+		ns.Callbacks.Register("MapScoutCoverage", "RESULT_HOVER", function(_, result)
+			looking = result
+			C_Timer.After(Coverage.LOOKED, function()
+				if looking == result then
+					Coverage.Use(result)
+				end
+			end)
+		end)
+		ns.Callbacks.Register("MapScoutCoverage", "RESULT_LEAVE", function()
+			looking = nil
+		end)
+	end
+	-- a card opened (or drawn again: counted once anyway)
+	local details = ns.ResultDetails
+	if details and details.Render then
+		local render = details.Render
+		details.Render = function(result, ...)
+			if type(result) == "table" and result.item then
+				Coverage.Use(ns.PublicResult(result))
+			end
+			return render(result, ...)
+		end
+	end
+end
+
 local job
 
 -- Counts everything and keeps it in MapScoutDB.coverage; says in the chat
@@ -283,7 +395,8 @@ function Coverage.Run()
 		built[name] = ns.Packs.IsBuilt(name)
 	end
 	job = ns.RunInSteps(function()
-		local saved = { at = time(), near = Coverage.NEAR, connectors = {}, skipped = {} }
+		local saved = { at = time(), near = Coverage.NEAR, connectors = {}, skipped = {},
+			used = MapScoutDB.coverage and MapScoutDB.coverage.used } -- the results used stay
 		for _, pair in ipairs(Coverage.CONNECTORS) do
 			local name, read = pair[1], pair[2]
 			local kinds, order = read()
@@ -312,6 +425,14 @@ function Coverage.Run()
 			end
 		end
 		MapScoutDB.coverage = saved
+		local last = Coverage.Last(saved.used)
+		local parts = {}
+		for source, n in pairs(last.only) do
+			parts[#parts + 1] = ("%s %d"):format(source, n)
+		end
+		table.sort(parts)
+		ns.Print(("coverage: de tus últimos %d resultados usados, solo de un conector: %s"):format(last.total,
+			#parts > 0 and table.concat(parts, ", ") or "ninguno"))
 		ns.Print("coverage: guardado; haz /reload para escribirlo en el archivo")
 	end)
 end

@@ -12,6 +12,8 @@ A development-only report, printed and never saved. It reads two things:
 For each connector it prints the share our data covers per kind, the maps
 where we lack most (where to go and record) and a verdict: "can go" when every
 kind it feeds is at least THRESHOLD covered, otherwise how far it still is.
+With the results the player used in the game (MapScoutDB.coverage.used,
+#674), it also says how many of the latest came only from each connector.
 
     python3 dev/tools/coverage/report.py [--saved MapScout.lua] [--att FOLDER] [--no-att]
 
@@ -34,7 +36,8 @@ SAVED = "/Applications/World of Warcraft/_forever_/WTF/Account/*/SavedVariables/
 ORDER = ("questiedb", "gathermate2", "att")
 KINDS = ("creatures", "quests", "items", "vendors", "spirithealers", "meetingstones", "ore", "herb",
          "database quests", "database npcs", "database items")
-NAMES = {"questiedb": "QuestieDB", "gathermate2": "GatherMate2", "att": "AllTheThings"}
+NAMES = {"questiedb": "QuestieDB", "gathermate2": "GatherMate2", "att": "AllTheThings",
+         "pack": "Our pack", "player": "Your records", "game": "The game"}
 NO_COUNTS = ("No coverage counts yet in %s.\n"
              "In the game: /ms debug coverage, wait for \"guardado\", then /reload; run this again.")
 
@@ -154,6 +157,31 @@ def top_maps(kinds, limit=TOP_MAPS):
     return ranked[:limit], nowhere
 
 
+OWN_SOURCES = ("pack", "player", "game")  # Debug/Coverage.lua's sources that are not a connector
+
+
+def used_last(used):
+    """(N, { connector: n }) of the latest results used (MapScoutDB.coverage.used.last)"""
+    last = (used or {}).get("last") or []
+    if isinstance(last, dict):  # Lua's empty table, or one read with holes
+        last = [last[k] for k in sorted(last)]
+    only = {}
+    for use in last:
+        source = str(use).split(" ")[0]
+        if source not in OWN_SOURCES:
+            only[source] = only.get(source, 0) + 1
+    return len(last), only
+
+
+def used_line(name, used):
+    """"Your results: of your last N used, X% came only from it", or None"""
+    total, only = used_last(used)
+    if not total:
+        return None
+    return "  Your results: of your last %d used, %s came only from %s" % (
+        total, percent(only.get(name, 0) / total), NAMES.get(name, name))
+
+
 def percent(value):
     return "%d%%" % math.floor(100 * value) if value < 1 else "100%"
 
@@ -180,11 +208,22 @@ def report(coverage, names, out=print, threshold=THRESHOLD, extra=None):
                 out("    %6d  %-28s %s" % (total, names.get(map_id, "map %d" % map_id)[:28], detail))
         if nowhere:
             out("    %6d  with no map (quests, items)" % nowhere)
+        line = used_line(name, coverage.get("used"))
+        if line:
+            out(line)
         word, short = verdict(kinds, threshold)
         if word == "can go":
             out("  Verdict: can go")
         else:
             out("  Verdict: not yet. %s" % "; ".join("%s at %s, %d more" % (k, percent(s), n) for k, s, n in short))
+        out("")
+    counts = (coverage.get("used") or {}).get("counts") or {}
+    if counts:
+        out("RESULTS YOU USED (chosen, looked at or opened in a card; each once a session), all time")
+        for source in sorted(counts, key=lambda c: -sum(counts[c].values())):
+            kinds = counts[source]
+            detail = ", ".join("%s %d" % (k, n) for k, n in sorted(kinds.items(), key=lambda kv: -kv[1]))
+            out("  %-14s %6d  %s" % (NAMES.get(source, source), sum(kinds.values()), detail))
         out("")
     if extra:
         out("\"database\" kinds: AllTheThings' Forever database (what is in the game now) against our harvest")
