@@ -411,9 +411,11 @@ function Results.ItemByZone(entry, openMapID, words)
 	end)
 	if #loose > 0 then
 		if parts[1] then
-			local sources = parts[1].entry.sources
+			local first = parts[1].entry
+			local sources = first.sources
 			for _, source in ipairs(loose) do
 				sources[#sources + 1] = source
+				first.origin = ns.JoinOrigins(first.origin, source.origin) -- theirs too (#707)
 			end
 			if not questFor(entry) then
 				parts[1].entry.subtitle = L.ITEMS_SOURCES:format(#sources)
