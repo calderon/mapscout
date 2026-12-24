@@ -1,5 +1,28 @@
 # Changelog
 
+## [2.7.0](https://github.com/calderon/mapscout/compare/v2.6.1...v2.7.0) (2026-12-24)
+
+
+### Features
+
+* count each capital city and the zone around it as one place ([a8a3ff4](https://github.com/calderon/mapscout/commit/a8a3ff47c4a395eb1f25012df03b85facdce30b4)), refs [#691](https://github.com/calderon/mapscout/issues/691)
+* filter creatures and quests by level ([dafab89](https://github.com/calderon/mapscout/commit/dafab897e3c066ca23537e93d25382f296108df1)), refs [#671](https://github.com/calderon/mapscout/issues/671)
+* find more creatures, items, quests and vendors ([cf10bcc](https://github.com/calderon/mapscout/commit/cf10bcc93e93e1b775da5ff1e23fab5dd46cfae6)), refs [#698](https://github.com/calderon/mapscout/issues/698)
+* find tailoring trainers by the word costura too ([eee5e37](https://github.com/calderon/mapscout/commit/eee5e372b22287acb2bd876f233107c854079cb0)), refs [#690](https://github.com/calderon/mapscout/issues/690)
+* leave the quest before to the chain on a quest's card ([5bd6469](https://github.com/calderon/mapscout/commit/5bd6469f5d1fb9c8a1fe43f65c92f64dc26641ca)), refs [#667](https://github.com/calderon/mapscout/issues/667)
+* mark the spells and recipes you already know on a trainer's card ([7daa44d](https://github.com/calderon/mapscout/commit/7daa44dac022d34e174760913e1a49ff38c1d641)), refs [#666](https://github.com/calderon/mapscout/issues/666)
+* say on a quest's card the reputation it needs ([6588b8e](https://github.com/calderon/mapscout/commit/6588b8e4c6dde21f8ea87651d4e7514602620955)), refs [#668](https://github.com/calderon/mapscout/issues/668)
+* say on a quest's card when the quest before it isn't done ([ae119b6](https://github.com/calderon/mapscout/commit/ae119b6fd4c27944871ac28b1393aa4ff2d4d9fc)), refs [#667](https://github.com/calderon/mapscout/issues/667)
+* say the skill each vein and herb needs, coloured by yours ([e6bef41](https://github.com/calderon/mapscout/commit/e6bef41712c565a15a0711f20863bbca020fb401)), refs [#670](https://github.com/calderon/mapscout/issues/670)
+* show a trainer's spells with a big icon beside their two rows ([40eb3f1](https://github.com/calderon/mapscout/commit/40eb3f1b247d46087c9c185bd7cef8c1a9b60a13)), refs [#666](https://github.com/calderon/mapscout/issues/666)
+* show only what a trainer's spell needs, in red ([2ab4b4f](https://github.com/calderon/mapscout/commit/2ab4b4fbfce0d0133048eb6c9e136017d40929fd)), refs [#666](https://github.com/calderon/mapscout/issues/666)
+* show only your own faction's quests in a quest's chain ([fd20431](https://github.com/calderon/mapscout/commit/fd20431631469553b7e412010f427345429a0e78)), refs [#668](https://github.com/calderon/mapscout/issues/668)
+
+
+### Bug Fixes
+
+* show one way of a quest chain when quests share a name ([2ff1d43](https://github.com/calderon/mapscout/commit/2ff1d43a2dd1800c18ea51534fed4299d9aa0bad)), refs [#667](https://github.com/calderon/mapscout/issues/667)
+
 ## [2.6.1](https://github.com/calderon/mapscout/compare/v2.6.0...v2.6.1) (2026-12-22)
 
 
