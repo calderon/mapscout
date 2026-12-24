@@ -206,6 +206,7 @@ English @ words always work, whatever the game's language.
 * **Names, places and maps**: from the WoW Forever game client's own data. World of Warcraft is a trademark of Blizzard Entertainment, Inc.
 * **Dungeon entrances**: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) by **Exehn**, used with permission. Thank you!
 * **Services, quests, creatures and items**: recorded in the game by the players who share their data. Thank you!
+* **The skill each vein and herb needs**: from [Wowhead](https://www.wowhead.com/classic) and [Warcraft Wiki](https://warcraft.wiki.gg), checked against the game client's own data.
 * **Available quests**: when installed, read in the game from [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), by the Questie team. Mining veins, herbs, treasure chests and fishing pools: from [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). WoW Forever quests nothing else knows: from [AllTheThings](https://www.curseforge.com/wow/addons/all-the-things). MapScout does not copy their data.
 
 <br>
@@ -419,4 +420,5 @@ Las palabras @ en inglés funcionan siempre, esté el juego en el idioma que est
 * **Nombres, lugares y mapas**: de los datos del propio cliente de WoW Forever. World of Warcraft es una marca de Blizzard Entertainment, Inc.
 * **Entradas de las mazmorras**: [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal), de **Exehn**, con su permiso. ¡Gracias!
 * **Servicios, misiones, criaturas y objetos**: recogidos en el juego por los jugadores que comparten sus datos. ¡Gracias!
+* **La habilidad que pide cada veta y cada hierba**: de [Wowhead](https://www.wowhead.com/classic) y [Warcraft Wiki](https://warcraft.wiki.gg), comprobada con los datos del propio cliente del juego.
 * **Misiones disponibles**: si está instalado, se leen en el juego de [QuestieDB](https://www.curseforge.com/wow/addons/questiedb), del equipo de Questie. Menas, hierbas, cofres y bancos de peces: de [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2). Misiones de WoW Forever que nadie más conoce: de [AllTheThings](https://www.curseforge.com/wow/addons/all-the-things). MapScout no copia sus datos.

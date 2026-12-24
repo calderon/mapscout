@@ -225,7 +225,7 @@ New in MapScout 2.1. An addon can add entries to MapScout's own providers instea
 | `MapScoutAPI:TrainerCategory(title [, ownClass])`, `:TrainerKind(title)` | — | A trainer by its title: its category in «Trainers», and what it teaches. |
 | `MapScoutAPI:TrainerStyle(category)` | icon, weight | How «Trainers» shows that category (`"class"`: the player's own, first). |
 | `MapScoutAPI:ServiceName(id)` | text or `nil` | A service's name in the player's language (`"bank"`, `"inn"`, `"vendor"`...). |
-| `MapScoutAPI:ExtraEntry(providerID, ...)` | entry or `nil` | One entry made as the provider makes its own, so yours look the same: `spirithealers` (`id, mapID, x, y [, keywords]`), `meetingstones` (`id, mapID, x, y [, dungeons [, keywords [, also]]]`), `gathering` (`id, kind, mapID, name, points [, english [, icon]]`). |
+| `MapScoutAPI:ExtraEntry(providerID, ...)` | entry or `nil` | One entry made as the provider makes its own, so yours look the same: `spirithealers` (`id, mapID, x, y [, keywords]`), `meetingstones` (`id, mapID, x, y [, dungeons [, keywords [, also]]]`), `gathering` (`id, kind, mapID, name, points [, english [, icon]]`; `english`, the node's English name, also finds it in English and gives it the skill it needs, shown since 2.7). |
 
 ### Settings and changes
 
@@ -524,7 +524,7 @@ Nuevo en MapScout 2.1. Un addon puede añadir entradas a los proveedores de MapS
 | `MapScoutAPI:TrainerCategory(title [, ownClass])`, `:TrainerKind(title)` | — | Un instructor por su título: su categoría en «Instructores» y lo que enseña. |
 | `MapScoutAPI:TrainerStyle(category)` | icono, peso | Cómo enseña «Instructores» esa categoría (`"class"`: la del jugador, primero). |
 | `MapScoutAPI:ServiceName(id)` | texto o `nil` | El nombre de un servicio en el idioma del jugador (`"bank"`, `"inn"`, `"vendor"`...). |
-| `MapScoutAPI:ExtraEntry(providerID, ...)` | entrada o `nil` | Una entrada hecha como el proveedor hace las suyas, para que las tuyas se vean igual: `spirithealers` (`id, mapID, x, y [, keywords]`), `meetingstones` (`id, mapID, x, y [, dungeons [, keywords [, also]]]`), `gathering` (`id, kind, mapID, name, points [, english [, icon]]`). |
+| `MapScoutAPI:ExtraEntry(providerID, ...)` | entrada o `nil` | Una entrada hecha como el proveedor hace las suyas, para que las tuyas se vean igual: `spirithealers` (`id, mapID, x, y [, keywords]`), `meetingstones` (`id, mapID, x, y [, dungeons [, keywords [, also]]]`), `gathering` (`id, kind, mapID, name, points [, english [, icon]]`; `english`, el nombre inglés del nodo, también lo encuentra en inglés y le da la habilidad que pide, que se enseña desde la 2.7). |
 
 ### Ajustes y cambios
 
