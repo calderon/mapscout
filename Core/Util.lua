@@ -531,6 +531,41 @@ function ns.IsMapInside(mapID, outerID)
 	return place ~= nil and place.ancestors[outerID] == true
 end
 
+-- Zones the game keeps apart that are one place to a player (#691): each
+-- capital city and the zone around it (a map of its own, on the continent),
+-- and Darkspear Islands off Durotar's coast (Forever's map 2524). Both ways.
+ns.NEAR_MAPS = {}
+for _, pair in ipairs({
+	{ 1454, 1411 }, -- Orgrimmar, Durotar
+	{ 2524, 1411 }, -- Darkspear Islands, Durotar
+	{ 1456, 1412 }, -- Thunder Bluff, Mulgore
+	{ 1458, 1420 }, -- Undercity, Tirisfal Glades
+	{ 1453, 1429 }, -- Stormwind City, Elwynn Forest
+	{ 1455, 1426 }, -- Ironforge, Dun Morogh
+	{ 1457, 1438 }, -- Darnassus, Teldrassil
+}) do
+	for i = 1, 2 do
+		local list = ns.NEAR_MAPS[pair[i]] or {}
+		list[#list + 1] = pair[3 - i]
+		ns.NEAR_MAPS[pair[i]] = list
+	end
+end
+
+-- Whether a map counts as in the open zone for the list (#691): inside it,
+-- or inside a zone near it (ns.NEAR_MAPS). Only for grouping results: a
+-- point of a near zone is not on the open map.
+function ns.IsMapNear(mapID, zoneID)
+	if ns.IsMapInside(mapID, zoneID) then
+		return true
+	end
+	for _, near in ipairs(zoneID and ns.NEAR_MAPS[zoneID] or {}) do
+		if ns.IsMapInside(mapID, near) then
+			return true
+		end
+	end
+	return false
+end
+
 -- Where a point of one map is on another map (0-1), through world coordinates,
 -- or nil if it isn't on it.
 function ns.PositionOnMap(mapID, x, y, openMapID)
