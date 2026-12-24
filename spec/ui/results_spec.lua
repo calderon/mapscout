@@ -521,6 +521,20 @@ describe("UI/Results.lua", function()
 		assert.are.equal("50 yd", ns.Results.lines[2].distance)
 	end)
 
+	it("says the origins of every source of a zone's row, those with no place too (#707)", function()
+		local sources = {
+			{ id = "m", name = "Jabalí", subtitle = "Criatura", mapID = 1455, x = 0.4, y = 0.5, origin = "mapscout" },
+			-- no place: shown in the first zone's row, and said in its origins
+			{ id = "b", name = "Arcón misterioso", subtitle = "Se abre desde las bolsas", origin = "questiedb" },
+		}
+		MapScoutAPI:RegisterProvider("items", { name = "Objetos" }):SetEntries({
+			{ id = 1, name = "Paño de lino", mapID = 1455, x = 0.5, y = 0.5, sources = sources,
+				origin = { "mapscout", "questiedb" } },
+		})
+		search("paño")
+		assert.are.same({ "mapscout", "questiedb" }, ns.Results.lines[2].result.item.entry.origin)
+	end)
+
 	it("lists an item once per zone, each with every source it has there, the nearest first (#384)", function()
 		StubGlobals({
 			UnitPosition = function() return 0, 0, 0, 0 end,
