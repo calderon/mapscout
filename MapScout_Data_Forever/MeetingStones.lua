@@ -21,6 +21,9 @@ pack.categories.meetingstones = function()
 			[1420] = {
 				{ "meetingstone", 8204, 3920, { 805, 827, 828, 829 } },
 			},
+			[1421] = {
+				{ "meetingstone", 4608, 6830, { 800 } },
+			},
 			[1436] = {
 				{ "meetingstone", 4153, 7223, { 799 } },
 			},
@@ -39,6 +42,7 @@ pack.categories.meetingstones = function()
 			[796] = { enUS = "Wailing Caverns", esES = "Cuevas de los Lamentos", esMX = "Cuevas de los Lamentos" },
 			[798] = { enUS = "Ragefire Chasm", esES = "Sima Ígnea", esMX = "Sima Ígnea" },
 			[799] = { enUS = "Deadmines", esES = "Minas de la Muerte", esMX = "Minas de la Muerte" },
+			[800] = { enUS = "Shadowfang Keep", esES = "Castillo de Colmillo Oscuro", esMX = "Castillo de Colmillo Oscuro" },
 			[805] = { enUS = "Scarlet Monastery - Graveyard", esES = "Monasterio Escarlata - Cementerio", esMX = "Monasterio Escarlata - Cementerio" },
 			[827] = { enUS = "Scarlet Monastery - Armory", esES = "Monasterio Escarlata - Armería", esMX = "Monasterio Escarlata - Arsenal" },
 			[828] = { enUS = "Scarlet Monastery - Cathedral", esES = "Monasterio Escarlata - Catedral", esMX = "Monasterio Escarlata - Catedral" },
