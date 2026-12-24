@@ -933,7 +933,7 @@ function Engine.Search(query, opts)
 	local function isInside(mapID)
 		local inside = inZone[mapID]
 		if inside == nil then
-			inside = ns.IsMapInside(mapID, zoneMapID)
+			inside = ns.IsMapNear(mapID, zoneMapID) -- a capital and its zone count as one (#691)
 			inZone[mapID] = inside
 		end
 		return inside

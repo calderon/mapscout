@@ -29,6 +29,18 @@ describe("Map places and distances", function()
 		assert.is_false(ns.IsMapInside(nil, 1455))
 	end)
 
+	it("counts a capital and the zone around it as near each other, both ways (#691)", function()
+		assert.are.same({ 1411 }, ns.NEAR_MAPS[1454]) -- Orgrimmar: Durotar
+		assert.are.same({ 1454, 2524 }, ns.NEAR_MAPS[1411]) -- Durotar: Orgrimmar, Darkspear Islands
+		assert.is_true(ns.IsMapNear(1426, 1455)) -- Dun Morogh from Ironforge
+		assert.is_true(ns.IsMapNear(9001, 1426)) -- a place inside Ironforge, from Dun Morogh
+		assert.is_true(ns.IsMapNear(1455, 1455))
+		assert.is_false(ns.IsMapNear(1453, 1455)) -- Stormwind isn't near Ironforge
+		assert.is_false(ns.IsMapNear(1454, 1426))
+		assert.is_false(ns.IsMapInside(1426, 1455)) -- the map itself still apart
+		assert.is_false(ns.IsMapNear(nil, 1455))
+	end)
+
 	it("measures the distance from the player on the same continent only", function()
 		StubGlobals({
 			UnitPosition = function() return 100, 200, 0, 0 end, -- world x, y, z, continent 0

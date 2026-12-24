@@ -25,6 +25,9 @@ describe("UI/Results.lua", function()
 			"Search/Query.lua", "Search/Suggest.lua", "Search/Index.lua", "Search/Engine.lua", "UI/Map.lua", "UI/SearchBar.lua", "UI/Preview.lua", "UI/Results.lua" }) do
 			LoadAddonFile(file, ns)
 		end
+		-- Forjaz and Dun Morogh as two zones apart here (#691 counts them as
+		-- one place: tested on its own)
+		ns.NEAR_MAPS = {}
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
 		MapScoutAPI:RegisterProvider("services", {
@@ -256,6 +259,23 @@ describe("UI/Results.lua", function()
 			"result: Buzón de Ventormenta | Buzones",
 			"group: Dun Morogh",
 			"result: Buzón de Kharanos | Buzones",
+		}, search("buzon"))
+	end)
+
+	it("lists the zone around a capital with the capital's, saying where (#691)", function()
+		ns.NEAR_MAPS = { [1455] = { 1426 }, [1426] = { 1455 } } -- as Core/Util.lua's: Ironforge and Dun Morogh
+		assert.are.same({
+			"zone: In Forjaz",
+			"result: Buzón del museo | Buzones · Sala de los Expedicionarios",
+			"result: Buzón de Kharanos | Buzones · Dun Morogh",
+			"result: Buzón de la Gran Fundición | Buzones",
+			"elsewhere: Elsewhere",
+			"continent: Kalimdor",
+			"group: Orgrimmar",
+			"result: Buzón de Orgrimmar | Buzones",
+			"continent: Reinos del Este",
+			"group: Ciudad de Ventormenta",
+			"result: Buzón de Ventormenta | Buzones",
 		}, search("buzon"))
 	end)
 

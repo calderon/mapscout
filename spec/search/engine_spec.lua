@@ -729,6 +729,7 @@ describe("Search engine with the open map", function()
 			"Search/Query.lua", "Search/Index.lua", "Search/Engine.lua" }) do
 			LoadAddonFile(file, ns)
 		end
+		ns.NEAR_MAPS = {} -- Forjaz and Dun Morogh as two zones apart here (#691: tested on its own)
 		frame:Fire("ADDON_LOADED", "MapScout")
 		frame:Fire("PLAYER_LOGIN")
 	end)

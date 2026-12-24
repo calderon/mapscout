@@ -385,7 +385,7 @@ function Results.ItemByZone(entry, openMapID, words)
 		-- a connector's spawn on no zone: "Eastern Kingdoms" while in Loch Modan)
 		local open = ns.MapPlace(openMapID)
 		local inZone = zoneID ~= nil and open ~= nil
-			and (ns.IsMapInside(zoneID, openMapID) or open.zoneID == zoneID)
+			and (ns.IsMapNear(zoneID, openMapID) or open.zoneID == zoneID)
 		local place = ns.MapPlace(zoneID)
 		parts[#parts + 1] = { entry = copy, inZone = inZone, zoneID = zoneID,
 			noZone = place ~= nil and place.zoneID == place.continentID, -- on a continent, on no zone: last
@@ -474,17 +474,17 @@ function Results.SplitByMap(entry, mapID)
 	local here, others = {}, {}
 	for _, list in ipairs(entry[field]) do
 		local listMap = ns.AreaMap(list)
-		table.insert(listMap and ns.IsMapInside(listMap, mapID) and here or others, list)
+		table.insert(listMap and ns.IsMapNear(listMap, mapID) and here or others, list)
 	end
 	if #here == 0 or #others == 0 then
 		return nil
 	end
 	local sourcesHere, sourcesOthers = {}, {}
 	for _, source in ipairs(type(entry.sources) == "table" and entry.sources or {}) do
-		local inside = source.mapID ~= nil and ns.IsMapInside(source.mapID, mapID)
+		local inside = source.mapID ~= nil and ns.IsMapNear(source.mapID, mapID)
 		for _, area in ipairs(source.areas or {}) do
 			local areaMap = ns.AreaMap(area)
-			inside = inside or (areaMap ~= nil and ns.IsMapInside(areaMap, mapID))
+			inside = inside or (areaMap ~= nil and ns.IsMapNear(areaMap, mapID))
 		end
 		table.insert(inside and sourcesHere or sourcesOthers, source)
 	end
