@@ -261,6 +261,7 @@ The first source to answer wins, in the order they were given; our data pack sti
 | `questChain` | `questID` | `{ before = { questID, ... }, after = questID }`: the quests that lead to it and the next one (the quest card's chain, where our own data has no link; new in 2.6) |
 | `questReputation` | `questID` | `{ faction = factionID, points = N }`: the reputation it needs, in the game's points (3000 is Friendly; new in 2.7) |
 | `itemCount` | `itemID` | `{ { name, current, bags, bank, equipped, mail }, ... }`: each character who has the item and how many where; `current = true` for the one playing (an item's tooltip: *You have 3 (bags 2, bank 1)* and the others together; its card: each character; new in 2.9) |
+| `auctionPrice` | `itemID` | `{ price = copper, days = N }`: the item's last auction price and how many days ago it was seen; `days = nil` when that was over 3 weeks ago (an item's tooltip and card: *Auction: 1g 20s · seen 2 days ago*; new in 2.9) |
 
 Answer `nil` when you don't know. Keep the functions quick: they are called while a tooltip or card is shown.
 
@@ -561,6 +562,7 @@ Gana la primera fuente que responde, en el orden en que se dieron; nuestro paque
 | `questChain` | `questID` | `{ before = { questID, ... }, after = questID }`: las misiones que llevan a ella y la siguiente (la cadena de la ficha de misión, donde nuestros datos no tienen enlace; nuevo en 2.6) |
 | `questReputation` | `questID` | `{ faction = factionID, points = N }`: la reputación que pide, en los puntos del juego (3000 es Amistoso; nuevo en 2.7) |
 | `itemCount` | `itemID` | `{ { name, current, bags, bank, equipped, mail }, ... }`: cada personaje que tiene el objeto y cuántos dónde; `current = true` en el que juega (el tooltip de un objeto: *Tienes 3 (bolsas 2, banco 1)* y los demás juntos; su ficha: cada personaje; nuevo en 2.9) |
+| `auctionPrice` | `itemID` | `{ price = cobre, days = N }`: el último precio de subasta del objeto y hace cuántos días se vio; `days = nil` si fue hace más de 3 semanas (el tooltip y la ficha de un objeto: *Subasta: 1o 20p · visto hace 2 días*; nuevo en 2.9) |
 
 Responde `nil` cuando no lo sepas. Que las funciones sean rápidas: se llaman mientras se enseña un tooltip o una ficha.
 

@@ -32,6 +32,7 @@ Lookups.NAMES = {
 	questChain = "table", -- { before = { questIDs that lead to it }, after = questID } (#605)
 	questReputation = "table", -- { faction = factionID, points = N }: the reputation it needs (#668)
 	itemCount = "table", -- { { name, current, bags, bank, equipped, mail }, ... }: who has an item (#676)
+	auctionPrice = "table", -- { price = copper, days = N }: its last auction price, days nil if over 3 weeks (#675)
 }
 
 local sources = {} -- in order: { source, answers = { name -> fn } }

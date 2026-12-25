@@ -522,7 +522,7 @@ describe("Providers/Items.lua", function()
 			local lines = {}
 			local tooltip = { AddLine = function(_, text) lines[#lines + 1] = text end }
 			local linen = entry(2589)
-			assert.are.equal(ns.Items.AddCount, linen.moreTooltip)
+			assert.are.equal(ns.Items.AddMore, linen.moreTooltip)
 			linen.moreTooltip(tooltip, linen)
 			assert.are.same({}, lines) -- nobody answers: no line
 			assert.is_true(MapScoutAPI:SetLookup("bags", "itemCount", function(itemID)
@@ -533,6 +533,47 @@ describe("Providers/Items.lua", function()
 			tooltip.card = true -- the card has a section of its own
 			linen.moreTooltip(tooltip, linen)
 			assert.are.equal(1, #lines)
+		end)
+	end)
+
+	describe("its last auction price (#675)", function()
+		it("writes the price and how long ago it was seen", function()
+			start()
+			local C = ns.Items
+			local money = C.Money(12000)
+			assert.are.equal("Subasta: " .. money .. " · visto hoy", C.AuctionText({ price = 12000, days = 0 }))
+			assert.are.equal("Subasta: " .. money .. " · visto hace 1 día", C.AuctionText({ price = 12000, days = 1 }))
+			assert.are.equal("Subasta: " .. money .. " · visto hace 5 días", C.AuctionText({ price = 12000, days = 5 }))
+			-- no age: over 3 weeks ago
+			assert.are.equal("Subasta: " .. money .. " · visto hace más de 3 semanas", C.AuctionText({ price = 12000 }))
+		end)
+
+		it("says nothing without a price, or for a bad answer", function()
+			start()
+			local C = ns.Items
+			assert.is_nil(C.AuctionText(nil))
+			assert.is_nil(C.AuctionText({}))
+			assert.is_nil(C.AuctionText({ price = 0, days = 1 }))
+			assert.is_nil(C.AuctionText({ price = "cheap" }))
+			assert.is_nil(C.AuctionText(500))
+		end)
+
+		it("adds it to an item's tooltip and to its card, asking whoever knows", function()
+			start()
+			LoadAddonFile("API/Lookups.lua", ns)
+			local lines = {}
+			local tooltip = { AddLine = function(_, text) lines[#lines + 1] = text end }
+			local linen = entry(2589)
+			linen.moreTooltip(tooltip, linen)
+			assert.are.same({}, lines) -- nobody answers: no line
+			assert.is_true(MapScoutAPI:SetLookup("auction", "auctionPrice", function(itemID)
+				return itemID == 2589 and { price = 25, days = 2 } or nil
+			end))
+			linen.moreTooltip(tooltip, linen)
+			assert.are.same({ "Subasta: " .. ns.Items.Money(25) .. " · visto hace 2 días" }, lines)
+			tooltip.card = true -- on the card too
+			linen.moreTooltip(tooltip, linen)
+			assert.are.equal(2, #lines)
 		end)
 	end)
 
