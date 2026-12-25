@@ -394,6 +394,13 @@ se busca muerto a Chok'sul, ogro culpable de dirigir los ataques contra la ciuda
 Se ofrece recompensa a quien presente al magistrado una prueba de la muerte de Chok'sul.
 
 Fue visto por última vez en el campamento ogro situado al noreste de Loch Modan.",Mata a Chok'sul y lleva su cabeza al magistrado Romonariz a Thelsamar.,,,"{""objective"":2,""text"":2}",
+264,esES,Hasta que la muerte nos separe,15,,,,,,,,,,270,,,,,,"[[6145,1]]",,"[[""log"",1,""Coloca el colgante de Clarice sobre la tumba de Yuriv en Argénteos.""]]","[{""kind"":""npc"",""id"":5543,""name"":""Clarice Foster"",""seen"":""1456:0.2747:0.2498:A876DFEF7C""}]",,"¡Sucia escoria! Me abandona por su maldita cruzada porque ""la Luz es lo más importante que tenemos contra la amenaza que representan los no-muertos.""
+
+¡¿Y sus hijos?! ¡¿Y YO?! Noche tras noche me quedaba esperando por él... ¡siempre en segundo lugar después de sus condenadas obligaciones!
+
+Bueno, ¡mira lo que te depara la ""justicia"", $N! ¡Él está muerto y yo tengo precisamente lo que estaba intentando detener!
+
+Coge esto y ponlo encima de su tumba en El Sepulcro. ¡No quiero tener nunca más nada que ver con eso... ni con él!",Coloca el colgante de Clarice sobre la tumba de Yuriv en Argénteos.,,,"{""objective"":2,""text"":2}",
 276,esES,Patas sucias,21,,,,,,,,,,1250,,,,,,,,"[[""monster"",15,""Gnoll Pellejomusgo""],[""monster"",10,""Bastardo Pellejomusgo""]]","[{""kind"":""npc"",""id"":1244,""name"":""Rethiel el Guardaverde"",""seen"":""1437:0.563:0.4051:5DEBCE5240""}]",,"Los gnolls Pellejomusgo han vivido en paz en Los Humedales durante mucho tiempo, pero ahora su número está creciendo. Sus pies pisotean las flores y arbustos del pantano y sus hachas no dejan de talar árboles para alimentar sus fuegos.
 
 Han dejado de estar en equilibrio con la tierra. Para que sobrevivan Los Humedales, debemos reducir a los gnolls.
@@ -953,6 +960,13 @@ Toma, quédate el anillo que me trajiste. Hace tanto tiempo de la muerte de Deli
 Pensaba que serías una presa fácil, $N, pero me has dado una buena tunda.
 
 Aquí tienes tu dinero... No es tanto como te dije, pero eso es porque te mentí desde el principio.","{""text"":2,""objective"":2,""completion"":2}",
+744,esES,Preparación para la ceremonia,11,,,,,,,,,,440,,,"[[4968,1],[4967,1]]",,"[[4752,6],[4753,6]]",,,"[[""item"",6,""Pluma azur""],[""item"",6,""Pluma de bronce""]]","[{""kind"":""npc"",""id"":2987,""name"":""Eyahn Garraguilar"",""seen"":""1456:0.3789:0.5927:5547BBCA85 1456:0.3732:0.5972:5547BBCA85""}]","[{""kind"":""npc"",""id"":2987,""name"":""Eyahn Garraguilar"",""seen"":""1456:0.3792:0.5914:E6D3E16AFD""}]","$N, mi hermano pronto se personará ante el jefe Pezuña de Sangre y será un honor para mí prepararle su penacho.
+
+Me gustaría pedirte un favor mientras acabo de curtir estas cintas de piel. No he podido reunir todas las plumas que necesito y me preguntaba si tú podrías ayudarme a conseguir más.
+
+Puedes obtener las plumas del tamaño adecuado de las arpías que habitan al norte y noroeste de Cima del Trueno. Solo necesito 6 plumas azur y 6 de bronce para completar mi diseño.","Consigue 6 plumas azur y 6 de bronce, y llévaselas a Eyahn Garraguilar a Cima del Trueno.",Este penacho será el regalo perfecto para mi hermano.,"Gracias por tu ayuda, $N. 
+
+Ya casi he acabado el penacho. Tan solo me queda entregárselo a mi hermano y presenciar la ceremonia.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 783,esES,Una amenaza del interior,1,,,,,,,,,,20,,,,,,,7,,"[{""kind"":""npc"",""id"":823,""name"":""Ayudante del alguacil Willem"",""seen"":""1429:0.4815:0.4284:29A340B1C3""}]","[{""kind"":""npc"",""id"":197,""name"":""Alguacil McBride"",""seen"":""1429:0.4886:0.4165:D41F4AAFA4""}]","Espero que vengas con ganas, $C, porque aquí en Villanorte hay mucho que hacer.
 
 Y no me refiero a trabajar la tierra.
@@ -1441,6 +1455,7 @@ Encuentra a mi hermana, Mahren. Se dedica a cazar a los grandes monstruos marino
 Pero ándate con cuidado cuando la busques, ya que la costa de Los Baldíos está en manos de los humanos.",Habla con Mahren Visioceleste.,,"Te envía mi hermano, ¿no? Le habrás demostrado lo que vales. Si te has ganado el respeto de Jorn, también tienes el mío.
 
 ¿Estás listo para profundizar en el camino del cazador?","{""text"":2,""objective"":2,""completion"":2}",
+876,esES,Serena Sangrepluma,,,,,,,,,,,1150,,,"[[5321,1],[5279,1],[5318,1]]",,"[[5067,1]]",,1060,,,"[{""kind"":""npc"",""id"":3449,""name"":""Darsok Movedaga"",""seen"":""1413:0.5166:0.3093:3E6388946D""}]",,,No conseguirás nada hasta que vea la cabeza de Serena.,"¡TOMA! ¡Muy bien, $N! Un trabajo de primera… No estaba seguro de que estuvieras a la altura de la tarea pero has demostrado que se te da bien degollar. Gracias por ayudarnos a erradicar la epidemia de arpías. Aquí tienes tu recompensa, úsala bien.","{""progress"":2,""completion"":2}",
 877,esES,El Oasis Estancado,16,,,,,,,,,,1150,,,,,,"[[5068,1]]",880,"[[""object"",1,""Prueba las semillas secas""]]","[{""kind"":""npc"",""id"":3448,""name"":""Tonga Runatótem"",""seen"":""1413:0.522:0.3194:D9053FA259""}]","[{""kind"":""npc"",""id"":3448,""name"":""Tonga Runatótem"",""seen"":""1413:0.5222:0.3194:6230B243EB""}]","Como la que encontraste en Las Charcas del Olvido, puede que haya más grietas en los otros oasis de Los Baldíos. En tal caso, a lo mejor tales grietas son la fuente de vida de los oasis.
 
 Debemos hacer una prueba.
@@ -1599,7 +1614,7 @@ Hazlo y ya casi habrás acabado tus tareas conmigo.","Encuentra 1 halcón trueno
 Pero ahí no acaba tu camino, $N. De hecho, te darás cuenta de que los verdaderos cazadores siempre van a más, siempre siguen su camino con el mismo orgullo que me has demostrado.
 
 Ahora debes seguir adelante.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-914,esES,Líderes del Colmillo,,,,,,,,,,,4300,,,"[[6505,1],[6504,1],[270018,1]]",,,,,,"[{""kind"":""npc"",""id"":5770,""name"":""Nara Bravacrín"",""seen"":""1456:0.7572:0.3122:D258BDBF76""}]",,"Los druidas de las Cuevas de los Lamentos, los Druidas del colmillo, son una aberración. Fueron parte de una orden de nobles druidas que pretendían sanar Los Baldíos, pero ahora tan solo pretender cambiar esta tierra para amoldarla a sus propios y retorcidos sueños.
+914,esES,Líderes del Colmillo,22,,,,81,,1,,,,4300,,,"[[6505,1],[6504,1],[270018,1]]",,,,,"[[""item"",1,""Gema de Cobrah""],[""item"",1,""Gema de Anacondra""],[""item"",1,""Gema de Pythas""],[""item"",1,""Gema de Serpentis""]]","[{""kind"":""npc"",""id"":5770,""name"":""Nara Bravacrín"",""seen"":""1456:0.7572:0.3122:D258BDBF76 1456:0.7566:0.3134:58C501FD27""}]",,"Los druidas de las Cuevas de los Lamentos, los Druidas del colmillo, son una aberración. Fueron parte de una orden de nobles druidas que pretendían sanar Los Baldíos, pero ahora tan solo pretender cambiar esta tierra para amoldarla a sus propios y retorcidos sueños.
 
 Los Druidas del comillo tienen cuatro líderes, y cada uno de ellos posee una gema de sueño. ¡Sus rostros aún me siguen atormentando! Derrota a los líderes y tráeme sus gemas. Así Los Baldíos recuperarán la paz.
 
@@ -1629,11 +1644,11 @@ Antes de que me pudiera dar cuenta, vi que esa amenaza de Loco Magglish salía c
 Si tienes la paciencia y el valor suficientes para buscar a Loco Magglish y recuperar ese porto, me ocuparé de que tengas una buena recompensa.","¡Soberbio! ¡Y justo cuando estaba a punto de perder mi empleo! Me ocuparé de hacer llegar este regalo a Gazlowe inmediatamente.
 
 Gracias, $N. Un buen trabajo, ¡vaya!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-962,esES,Repitilia,18,,,,81,,1,,,2000,3300,,,"[[10919,1]]",,,,,"[[""item"",10,""Reptilia""]]",,,"La Sociedad Real de Boticarios, establecida en la gran Entrañas de Lordaeron, me ha enviado aquí con un propósito muy concreto, $N. Quizás quieras ayudarme a mí y, de paso, también a la Dama Oscura en nuestro intento de mejorar la forma física de los Renegados.
+962,esES,Repitilia,18,,,,81,,1,,,2000,3300,,,"[[10919,1]]",,"[[5339,10]]",,,"[[""item"",10,""Reptilia""]]",,"[{""kind"":""npc"",""id"":3419,""name"":""Boticaria Zamah"",""seen"":""1456:0.2292:0.2092:4D06B07FDC""}]","La Sociedad Real de Boticarios, establecida en la gran Entrañas de Lordaeron, me ha enviado aquí con un propósito muy concreto, $N. Quizás quieras ayudarme a mí y, de paso, también a la Dama Oscura en nuestro intento de mejorar la forma física de los Renegados.
 
 Últimamente he estado estudiando una extraña planta llamada reptilia y creo que en grandes cantidades tiene un gran potencial.
 
-Lamentablemente, la reptilia solo se encuentra en los recesos más oscuros de las Cuevas de los Lamentos, un sistema de cuevas muy peligroso situado en Los Baldíos.",La boticaria Zamah de Cima del Trueno quiere que recojas 10 reptilias.,,,"{""objective"":2,""text"":2}",
+Lamentablemente, la reptilia solo se encuentra en los recesos más oscuros de las Cuevas de los Lamentos, un sistema de cuevas muy peligroso situado en Los Baldíos.",La boticaria Zamah de Cima del Trueno quiere que recojas 10 reptilias.,Estoy deseando comprobar si eres capaz de recoger suficientes reptilias en las Cuevas de los Lamentos. Ya he enviado a muchos allí pero ninguno de ellos ha vuelto.,"¡Ah, unos ejemplares estupendos! Lo has hecho muy bien, $N.","{""progress"":2,""completion"":2,""objective"":2,""text"":2}",
 971,esES,El conocimiento de las profundidades,23,,,,81,,1,,,,6550,,"[[6743,1]]",,,,,,"[[""item"",1,""Manuscrito de Lorgalis""]]","[{""kind"":""npc"",""id"":2786,""name"":""Gerrig Agarrahueso"",""seen"":""1455:0.5057:0.0595:5F90BF294C""}]",,"Como puede que ya sepas, recopilo conocimiento. Conocimiento antiguo. Conocimiento con poder. Conocimiento que abre puertas y puede despertar a los Durmientes.
 
 Se dice que un antiguo documento, el manuscrito de Lorgalis, se halla en las Cavernas Anegadas de Vallefresno. Allí vivieron unos elfos que murieron hace mucho. Acumularon mucha sabiduría antes de que su ciudad se arruinara.
@@ -1654,18 +1669,34 @@ No si queremos vencer.","{""progress"":2,""text"":2,""objective"":2,""completion
 Me encargaré de erradicar su magia, $N. Pero dejo en tus manos que Arugal se encuentre con la muerte que tanto merece.
 
 Ve al Castillo de Colmillo Oscuro y pon fin de una vez por todas a los terribles hechizos de Arugal. ¡Tráeme la cabeza del malvado mago!",Mata a Arugal y lleva su cabeza a Dalar Tejalba en El Sepulcro.,"Con la muerte de Arugal, podemos aumentar el bastión de la Dama Oscura en Lordaeron.","Por fin el Bosque de Argénteos está libre del vicio de ese malvado Arugal. Has hecho un gran servicio a la Dama Oscura, $N. Tu tenacidad será recompensada.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-1058,esES,Magia del bosque de Jin'Zil,26,,,,,,,,,,2100,,,,,,,,"[[""item"",5,""Salvia de Espolón""],[""item"",5,""Mostacho del Crepúsculo""],[""item"",30,""Ojo de corcel""],[""item"",1,""Escama de dragón Fey""]]",,,"¡Qué bien, qué bien!
+1058,esES,Magia del bosque de Jin'Zil,26,,,,,,,,,,2100,,,"[[6664,1],[6665,1]]",,"[[5582,5],[5584,5],[5585,30],[5583,1]]",,,"[[""item"",5,""Salvia de Espolón""],[""item"",5,""Mostacho del Crepúsculo""],[""item"",30,""Ojo de corcel""],[""item"",1,""Escama de dragón Fey""]]",,"[{""kind"":""npc"",""id"":3995,""name"":""Médico brujo Jin'Zil"",""seen"":""1442:0.745:0.9781:7B996EDE15""}]","¡Qué bien, qué bien!
 
 ¡Tres cajitas para tres elfitos! ¿Pero qué haremos con nuestros simpáticos amiguitos ""abraza-árboles""? Mmm... Démosles un poco de... ¿Cómo la llaman?... ¡Magia del bosque!
 
 ¡Necesitaré un buen montón de savia Espolón! Tráeme algunas mostachias Crepusculares de esos horribles felinos. Y muchos ojos de corcel... Nunca se puede tener suficientes ojos. Oh, y que no nos olvidemos, una preciosa escama de dragón Fey.
 
-¡Vete rápidamente a la Cima del Espolón, $N! Así podré crear algo de magia del bosque.","El médico brujo Jin'Zil en Malaka'jin quiere 5 porciones de savia Espolón, 5 mostachias Crepusculares, 30 ojos de corcel y una escama de dragón Fey.",,,"{""objective"":2,""text"":2}",
+¡Vete rápidamente a la Cima del Espolón, $N! Así podré crear algo de magia del bosque.","El médico brujo Jin'Zil en Malaka'jin quiere 5 porciones de savia Espolón, 5 mostachias Crepusculares, 30 ojos de corcel y una escama de dragón Fey.","Mira a nuestros pobres amiguitos elfos. ¡Todos enjaulados sin un bosque donde retozar!
+
+¿Has podido conseguirme la savia? ¿Y las mostachias de los corredores Crepusculares? ¿Supongo que no tendrás la escama de dragón Fey?
+
+¡Y los ojos! ¡Necesito montones de ojos! ¡No puedes crear una poción de magia del bosque poderosa sin muchos ojos!",,"{""progress"":2,""text"":2,""objective"":2}",
+1060,esES,Una carta para Jin'Zil,20,,,,,,,,,,925,,,,,"[[5594,1]]","[[5594,1]]",,"[[""log"",1,""Entrégale la carta de Darsok a Jin'Zil en su cueva de Malaka'jin, en Espolón.""]]","[{""kind"":""npc"",""id"":3449,""name"":""Darsok Movedaga"",""seen"":""1413:0.5166:0.3093:3E6388946D""}]","[{""kind"":""npc"",""id"":3995,""name"":""Médico brujo Jin'Zil"",""seen"":""1442:0.745:0.9781:7B996EDE15""}]","Has hecho un gran trabajo para mí, $N. Eres como una pata de conejo de la suerte y eso es algo que siempre me alegro de ver.
+
+Las arpías no son de los alrededores de Los Baldíos. Proceden de un lugar llamado Espolón, muy lejos al noroeste desde aquí. Aunque es probablemente un lugar peligroso para ti, necesito que le entregues esta misiva a un viejo amigo que vive allí, un médico brujo que responde al nombre de Jin'Zil.
+
+Se alegrará de saber que Serena Sangrepluma ha muerto y creo que Espolón te parecerá un lugar interesante.","Entrégale la carta de Darsok a Jin'Zil en su cueva de Malaka'jin, en Espolón.",Pareces un personaje turbio. ¿Traes algo para mí?,"Ah, una carta de Darsok. Hacía muchos años que no sabía nada de él.
+
+¿Conque el último de los Sangrepluma ha muerto? Qué buena noticia, recuerdo cuando mi amigo Rokhan se marchó con el loco mok'nathal para matar a su hermana mayor. Ah, quién fuera joven otra vez, como tú.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 1061,esES,Los espíritus del Espolón,17,,,,,,,,,,320,,,,,,,,,"[{""kind"":""npc"",""id"":4047,""name"":""Zor Soliárbol"",""seen"":""1454:0.3896:0.3797:2A0EF9FCEB 1454:0.3869:0.3846:2A0EF9FCEB""}]",,"Los espíritus de Sierra Espolón están enojados por la intrusión de los goblins y sus siervos. Por eso la tierra se ha lamentado y aquellos que aún escuchan han oído su súplica.
 
 Se envió a Seereth Rompepedras, una prometedora chamán de la Horda. Nos dijo que los goblins están deforestando la tierra a gran velocidad y pidió ayuda.
 
 Ve a Sierra Espolón a hablar con ella; su campamento está cerca de la Vega del Gran Bosque. Lo mejor será que sigas el camino hacia el oeste desde El Cruce, en Los Baldíos.",Habla con Seereth Rompepedras en Sierra Espolón.,,,"{""objective"":2,""text"":2}",
+1062,esES,Los invasores goblin,19,,,,,,,,,1100,725,,,,,,,,"[[""monster"",15,""Leñero de Ventura y Cía.""]]","[{""kind"":""npc"",""id"":4049,""name"":""Seereth Rompepedras"",""seen"":""1413:0.3525:0.2784:6436EF8534""}]","[{""kind"":""npc"",""id"":4049,""name"":""Seereth Rompepedras"",""seen"":""1413:0.3526:0.2784:F7E961FF53""}]","La empresa goblin Ventura y Cía. llegó a Sierra Espolón, cortando árboles y quemando enormes secciones de bosque. Los espíritus del lugar están prácticamente ciegos de dolor e ira. ¡Debemos detener a Ventura y Cía.!
+
+Dirígete al noroeste, más allá de la Vega del Gran Bosque hasta el Risco Cortaviento. Encontrarás a los goblins y a sus siervos en pleno trabajo. Demuéstrales que la Horda no permitirá la explotación de Espolón. Y hazlo utilizando el único idioma que comprenden...
+
+La violencia.","Mata 15 leñeros de Ventura y Cía. y vuelve a ver a Seereth Rompepedras, en la frontera entre Espolón y Los Baldíos.","La Vega del Gran Bosque está hacia el noroeste, $N. Ve allí. ¡Llena de miedo el corazón de todos aquellos que arrasan esta tierra!",,"{""progress"":2,""text"":2,""objective"":2}",
 1069,esES,Huevos de arañas musgondo,20,,,,,,,,,2500,1950,,,,,"[[5570,15]]",,,"[[""item"",15,""Huevo Musgondo""]]","[{""kind"":""npc"",""id"":3446,""name"":""Mebok Mizzyrix"",""seen"":""1413:0.624:0.3762:E308109F20""}]","[{""kind"":""npc"",""id"":3446,""name"":""Mebok Mizzyrix"",""seen"":""1413:0.624:0.3762:E308109F20 1413:0.6238:0.3765:20A153240D 1413:0.6238:0.3765:9685391166 1413:0.624:0.3764:6E24888FF6 1413:0.6239:0.3764:36A1CEA4CB""}]","¡Las tortillas de huevos de araña están causando furor en Bahía del Botín! Solo hay un problema... no hay huevos en Bahía del Botín.
 
 ¡Puedo oler la oportunidad!
@@ -1687,9 +1718,18 @@ Tómate tu tiempo, no corre prisa, pero puedo pagarte generosamente.",Lleva 8 es
 $N, tienes que ir al Castillo de Colmillo Oscuro, hacia el sur, y localizar a los mortacechadores Adamant y Vincent. Ayúdalos si lo necesitan. 
 
 Esta misión es tan peligrosa como crítica, $N. No falles.",Encuentra a los mortacechadores Adamant y Vincent.,,,"{""objective"":2,""text"":2}",
-1130,esES,Melor Pezuñapétrea,30,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":3387,""name"":""Jorn Videncielo"",""seen"":""1413:0.4483:0.591:DE029A5947""}]",,"$N, Melor Pezuñapétrea ha oído hablar de tus hazañas y ha trazado un camino para ti.
+1130,esES,Melor Pezuñapétrea,30,,,,,,,,,,,,,,,,,1131,,"[{""kind"":""npc"",""id"":3387,""name"":""Jorn Videncielo"",""seen"":""1413:0.4483:0.591:DE029A5947""}]","[{""kind"":""npc"",""id"":3441,""name"":""Melor Pezuñapétrea"",""seen"":""1456:0.6131:0.8059:5C1044799F""}]","$N, Melor Pezuñapétrea ha oído hablar de tus hazañas y ha trazado un camino para ti.
 
-Si deseas seguirlo, ve a Cima del Trueno y habla con Melor. Lo encontrarás en el Alto de los Cazadores.",Habla con Melor Pezuñapétrea en Cima del Trueno.,,,"{""objective"":2,""text"":2}",
+Si deseas seguirlo, ve a Cima del Trueno y habla con Melor. Lo encontrarás en el Alto de los Cazadores.",Habla con Melor Pezuñapétrea en Cima del Trueno.,,"Has venido, $N. ¿Estás preparado para tu viaje por tierras lejanas?
+
+Si es así, joven $C, escucha atentamente.","{""completion"":2,""objective"":2,""text"":2}",
+1131,esES,Metaleador,30,,,,,,,,,,2450,,,,,"[[5837,1]]",,,"[[""item"",1,""Costilla de Metaleador""]]","[{""kind"":""npc"",""id"":3441,""name"":""Melor Pezuñapétrea"",""seen"":""1456:0.6131:0.8059:5C1044799F""}]","[{""kind"":""npc"",""id"":3441,""name"":""Melor Pezuñapétrea"",""seen"":""1456:0.6131:0.8059:5C1044799F""}]","A veces se caza para conseguir alimento, otras por honor e incluso se puede cazar para aprender las lecciones que enseña la Madre Tierra.
+
+Pero la caza que yo te encargo no pertenece a ninguno de estos tipos. Se trata de matar a una criatura que no cuenta con la bendición de la Madre Tierra.
+
+La hiena Metaleador vaga por Las Mil Agujas, al sur de Los Baldíos. Es un tirano que intenta atraer a otras hienas y que infunde miedo a otras criaturas más pacíficas, provocando un derramamiento de sangre.
+
+Encuentra a Metaleador, $N. Encuéntralo y derrótalo.","Llévale la costilla de Metaleador a Melor Pezuñapétrea, que está en Cima del Trueno.","¿Has derrotado a Metaleador, $N?",,"{""progress"":2,""text"":2,""objective"":2}",
 1153,esES,Una nueva muestra de mineral,29,,,,,,,,,2500,2350,,"[[6741,1]]",,,,,,"[[""item"",1,""Muestra de mineral bruta""]]","[{""kind"":""npc"",""id"":3433,""name"":""Tatternack Forjacero"",""seen"":""1413:0.4509:0.5775:5B2ED9E554""}]",,"$C, me has ayudado con eficacia en el pasado. El Jefe de Guerra está satisfecho con mis logros y quiere que continúe con renovada determinación. Según me dicta mi honor, informaré al Jefe de Guerra de tu valía para que te otorgue el reconocimiento que te mereces. Pero antes he de pedirte que me ayudes otra vez.
 
 Recientemente han llegado unos viajeros del sur, de un lugar llamado Las Mil Agujas. Estos afirman que allí mataron a un kóbold que tenía una muestra de un extraño mineral, pero no están dispuestos a vendérmelo. Quiero una muestra de ese mineral para analizarlo.",Arrebátale una muestra de mineral no refinado a un cavador o a un perito Gravamorro y llévasela a Tatternack Forjacero al Campamento Taurajo de Los Baldíos.,,,"{""objective"":2,""text"":2}",
@@ -1700,6 +1740,11 @@ Mi familia ha muerto debido a la peste. Arruinaron nuestra finca durante la guer
 Ya no me preocupa lo que me fue robado. ¡Lo que quiero ahora son sus cabezas!
 
 ¡Mátalos por mí! Ve a la Granja de los Dabyrie en Arathi, al nordeste del Refugio de la Zaga.","Llévale las cabezas de Kenata, Fardel y Marcel Dabyrie a Genavie Callow, que está en Entrañas.",,,"{""objective"":2,""text"":2}",
+1195,esES,La llama Sagrada,25,,,,,,,,,3500,2550,,,,,,,,"[[""item"",1,""Ampolla grabada llena""]]","[{""kind"":""npc"",""id"":4721,""name"":""Zangen Pezuñapétrea"",""seen"":""1456:0.5512:0.5181:1E3973FF03""}]",,"Los centauros Galak de Las Mil Agujas custodian un artefacto desde el comienzo de sus tiempos.
+
+Nos gustaría arrebatárselo pero para ello necesitamos una ampolla de agua de una de las pozas de la luna de los elfos de la noche.
+
+Para conseguir el agua, primero tendrás que hacerte con una de las ampollas que portan los dríades cerca del Refugio de la Algaba en el corazón del Bosque de Vallefresno. Hay una poza de la luna cerca de la orilla occidental del Río Falfarren, al sur de la carretera principal, donde podrás llenar la ampolla de agua.","Llévale una ampolla con grabados llena a Zangen Pezuñapétrea, que está en Cima del Trueno.",,,"{""objective"":2,""text"":2}",
 1221,esES,Los tubérculos hojazul,26,,,,81,,1,,,,5000,,"[[6755,1]]",,,"[[5876,6],[5880,1],[5897,1],[6684,1]]",,,"[[""item"",6,""Tubérculo hojazul""],[""item"",1,""Cajón con agujeros""],[""item"",1,""Manual de propietario del Husmeador""],[""item"",1,""Vara de mando de Husmeador""]]","[{""kind"":""npc"",""id"":3446,""name"":""Mebok Mizzyrix"",""seen"":""1413:0.6238:0.3765:9685391166""}]","[{""kind"":""npc"",""id"":3446,""name"":""Mebok Mizzyrix"",""seen"":""1413:0.624:0.3764:6E24888FF6 1413:0.6239:0.3764:36A1CEA4CB""}]","Los tubérculos hojazul son muy apreciados en todo el mundo. Pero son muy raros. Solo se encuentran aquí, en Los Baldíos, enterrados profundamente en Horado Rajacieno.
 
 ¡Y es imposible encontrarlos a no ser que sepas dónde mirar! Por eso he amaestrado husmeadores taltuza para que los busquen. Tienen un olfato extraordinario, huelen los tubérculos a una distancia de 50 pasos.
@@ -1741,7 +1786,7 @@ Mientras algunos discípulos de Naralex se esfuerzan por despertar a nuestro mae
 
 Aventúrate a las cavernas, $N, y erradica esa prole descarriada.","Ebru de las Cuevas de los Lamentos quiere que mates 7 devastadores descarriados, 7 víboras descarriadas, 7 arrastrados descarriados y 7 colminfernos descarriados.","$N, nosotros, los discípulos de Naralex, necesitamos tu ayuda. Nuestro número se está reduciendo mientras nuestro maestro sigue atrapado en su tormentosa pesadilla. No tenemos las fuerzas necesarias para enfrentarnos a las criaturas corruptas que viven ahora en las cavernas.
 
-Te lo ruego, ¡entra en las cuevas y combate a esas criaturas descarriadas!",,"{""progress"":2,""text"":2,""objective"":2}",
+Te lo ruego, ¡entra en las cuevas y combate a esas criaturas descarriadas!",,"{""objective"":2,""text"":2,""progress"":2}",
 1489,esES,Hamuul Runatótem,16,,,,81,,1,,,,290,,,,,,,1490,,"[{""kind"":""npc"",""id"":3448,""name"":""Tonga Runatótem"",""seen"":""1413:0.5223:0.3195:A1115791C7""}]","[{""kind"":""npc"",""id"":5769,""name"":""Archidruida Hamuul Runatótem"",""seen"":""1456:0.7829:0.2849:F5E6D7C814""}]","Los caparazones que me has traído están contaminados, nunca había visto algo así. Estoy seguro de que el agua de los oasis es la causa, y puedo sentir la confusión que causan en esta tierra. Es como si la tierra soñara y no pudiera despertar.
 
 Las Cuevas de los Lamentos deben de ser la fuente de la contaminación. Pero antes de ir allí habla con Hamuul Runatótem, el druida anciano. Ya le hice saber lo que está ocurriendo en Los Baldíos. Es sabio y podrá ofrecerte consejo.
@@ -2062,6 +2107,11 @@ Voy a poner el corazón a buen recaudo.
 De momento, celebra tu victoria; yo voy a comunicársela a Thrall.
 
 Gracias, $C.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+6284,esES,Aracnofobia,21,,,,1,,,,,,1300,,,"[[16891,1],[16894,1]]",,,,,"[[""item"",1,""Colmillo de Besseleth""]]","[{""kind"":""object"",""id"":177904,""name"":""Cartel de Se busca: Besseleth"",""seen"":""1442:0.5911:0.7565""}]",,"Advertencia: Penetra en el Cañón Sishir al oeste de aquí por tu cuenta y riesgo.
+
+Besseleth y sus hijos del bosque de ocho patas, han reclamado este cañón como su guarida de telarañas.
+
+Maggran Ligatierra en el Refugio Roca del Sol, ha puesto precio a la cabeza de Besseleth. Mátala y lleva una prueba de su muerte a Maggran. Recibirás una recompensa por poner fin a la amenaza de ocho patas.",Mata a Besseleth y lleva el colmillo de Besseleth a Maggran en el Refugio Roca del Sol.,,,"{""objective"":2,""text"":2}",
 6321,esES,Suministros para El Sepulcro,10,,,,,,,,,,210,,,,,"[[16209,1]]",,6323,"[[""log"",1,""Lleva el pedido de Podrig a Karos Razok.""]]","[{""kind"":""npc"",""id"":6389,""name"":""Guardia de la Muerte Podrig"",""seen"":""1421:0.4345:0.4158:565AEC7FBB""}]","[{""kind"":""npc"",""id"":2226,""name"":""Karos Razok"",""seen"":""1421:0.4557:0.4253:0D446CEF8F""}]","El ejecutor Hadrec me pidió que llevara parte de nuestro equipamiento hasta El Sepulcro. Con la Plaga y cosas mucho peores acechando en los bosques, no quiere que los guardias de la muerte tengan escasez de equipamiento.
 
 En general, tenemos bastantes suministros, pero necesitamos más armas para reemplazar las que perdimos en el campo de batalla.
@@ -2093,22 +2143,28 @@ Lo dejé en una caverna con cascadas. El pico tiene un hechizo que te permitirá
 Marla escapó a la no-muerte, solo para morir a manos de su enajenado marido. Pero su amor era tan fuerte que su último deseo fue ser enterrada con su amado Samuel.
 
 Ahora Samuel Fipps vaga por un campamento en ruinas que se encuentra en un camino al noreste de Camposanto. Acaba con él. Haz realidad el deseo de Marla. Entiérralo con ella, en la primera fila de nuestro cementerio.",Lleva los restos de Samuel Fipps a la tumba de Marla y luego vuelve con el novicio Elreth.,,"Hoy has hecho una buena acción, $N. Aunque nuestra lucha contra la Plaga continúa, esperemos que Marla y Samuel encuentren la paz, juntos, en su última morada. Como muestra de gratitud, te pido que aceptes uno de estos manuales que he encontrado.","{""text"":2,""objective"":2,""completion"":2}",
+6401,esES,Kaya está viva,18,,,,,,,,,700,500,,,,,,,,,"[{""kind"":""npc"",""id"":11857,""name"":""Makaba Patatleta"",""seen"":""1413:0.3517:0.2777:50F13AD294""}]",,"Vete a dar las buenas noticias a Tammra Campovento, la tía de Kaya. Está en el Refugio Roca del Sol. ¡Kaya está viva! Pensábamos que la habíamos perdido tras el brutal ataque a nuestra aldea. Sigue el camino hacia el oeste para llegar al Refugio Roca del Sol.",Da las buenas noticias a Tammra Campovento en el Refugio Roca del Sol.,,,"{""objective"":2,""text"":2}",
 6441,esES,Los cuernos de sátiro,26,,,,,,,,,2000,2100,,,,,,,,"[[""item"",16,""Cuernos de sátiro""]]","[{""kind"":""npc"",""id"":12724,""name"":""Pixie"",""seen"":""1440:0.7311:0.615:7A90C49AED""}]","[{""kind"":""npc"",""id"":12724,""name"":""Pixie"",""seen"":""1440:0.7311:0.615:7A90C49AED""}]","¡Eh! He estado viajando por Vallefresno, camino de Trinquete, y decidí hacer un alto aquí en el Hachazo. Siempre estoy en busca de una oportunidad y, al parecer, los cuernos de sátiro están muy demandados en Trinquete en estos tiempos.
 
 Después de preguntar por aquí, parece que los sátiros de la Senda de la Noche, Satyrnaar y Xavian tienen todos el tipo de cuernos que ando buscando. No puedo medirme a esos sátiros... ¡pero tú sí que pareces dar la talla!
 
 Oye, ¿por qué no consigues los cuernos para mí y te compenso debidamente por tu tiempo?",Reúne 16 cuernos de sátiro para Pixie en el Puesto del Hachazo.,,,"{""objective"":2,""text"":2}",
-6461,esES,Chupasangres,19,,,,,,,,,1100,1450,,,,,,,,"[[""monster"",10,""Trepador Musgondo""],[""monster"",7,""Escupeveneno Musgondo""]]",,,"Los trols de Malaka'Jin hemos prosperado gracias a la tierra. Sierra Espolón nos proporciona un gran terreno de caza para poder conseguir comida.
+6461,esES,Chupasangres,19,,,,,,,,,1100,1450,,,,,,,,"[[""monster"",10,""Trepador Musgondo""],[""monster"",7,""Escupeveneno Musgondo""]]",,"[{""kind"":""npc"",""id"":12816,""name"":""Xen'Zilla"",""seen"":""1442:0.7128:0.9494:C8A5160A79""}]","Los trols de Malaka'Jin hemos prosperado gracias a la tierra. Sierra Espolón nos proporciona un gran terreno de caza para poder conseguir comida.
 
 Últimamente hemos atraído a los visitantes inadecuados... Las arañas de estas montañas han estado asaltando nuestros campamentos por las noches, para robar nuestra caza.
 
-Si quisieras ayudarnos a matar a esas espantosas bestias, Malaka'Jin estaría en deuda contigo. En Espolón hay arañas por todas partes. Dirígete hacia el norte y verás lo que estoy diciendo.","Xen'zilla, en Malaka'Jin, necesita que mates 10 trepadores musgondo y 7 escupevenenos musgondo.",,,"{""objective"":2,""text"":2}",
+Si quisieras ayudarnos a matar a esas espantosas bestias, Malaka'Jin estaría en deuda contigo. En Espolón hay arañas por todas partes. Dirígete hacia el norte y verás lo que estoy diciendo.","Xen'zilla, en Malaka'Jin, necesita que mates 10 trepadores musgondo y 7 escupevenenos musgondo.",,"¡Genial, colega! Buenas noticias, a lo mejor esta noche tendremos menos invitados no deseados para cenar.
+
+Muchas gracias, $N. Estamos en deuda contigo eternamente.","{""text"":2,""objective"":2,""completion"":2}",
 6503,esES,Avanzada de Vallefresno,24,,,,,,,,,,1950,,,,,,,,"[[""monster"",9,""Avanzado de Vallefresno""]]","[{""kind"":""npc"",""id"":12867,""name"":""Kuray'bin"",""seen"":""1440:0.711:0.682:60A206D6FA""}]",,"Recibimos informes de que los mensajeros de Vallefresno abandonaron la Avanzada Ala de Plata no hace mucho y se ocultaban cerca de nuestros territorios en el bosque. ¡No nos conviene que reúnan datos sobre nuestras defensas!
 
 Adéntrate sigilosamente al sur de nuestra avanzada y al este de la Avanzada Ala de Plata de la Alianza. Encuentra a los mensajeros, ejecútalos y vuelve aquí.",Mata a 9 avanzados de Vallefresno y vuelve junto a Kuray'bin en el Puesto del Hachazo.,,,"{""objective"":2,""text"":2}",
 6504,esES,Las páginas perdidas,30,,,,,,,,,,3650,,,"[[16740,1],[16741,1]]",,,,,"[[""item"",1,""Manual de instrucciones de trituradora: Capítulo 1""],[""item"",1,""Manual de instrucciones de trituradora: Capítulo 2""],[""item"",1,""Manual de instrucciones de trituradora: Capítulo 3""]]","[{""kind"":""npc"",""id"":12718,""name"":""Gurda Cicafuria"",""seen"":""1440:0.6994:0.7114:172AA46452""}]",,"Acabo de recoger esta trituradora en Trinquete y regresaba al Aserradero Grito de Guerra, donde se supone que estoy de servicio. Me dieron un manual sobre el funcionamiento de la trituradora pero en el camino de vuelta una ráfaga de viento impresionante me lo arrancó de las manos. Las páginas se esparcieron en todas las direcciones y solo me quedó la cubierta.
 
 Las páginas podrían estar en cualquier sitio ahora, supongo... ¡pero es que no sé cómo usar la trituradora sin ellas! ¿Podrías encontrarlas para mí?",Encuentra las 12 páginas que faltan del manual de instrucciones de la trituradora y vuelve a componer con ellas los 3 primeros capítulos. Devuélvele las páginas a Gurda Cicafuria cerca del Puesto del Hachazo.,,,"{""objective"":2,""text"":2}",
+6523,esES,Proteje a Kaya,18,,,,,,,,,1000,675,,,,,,,6401,"[[""event"",1,""Kaya es escoltada al Campamento Aparaje""]]",,"[{""kind"":""npc"",""id"":11857,""name"":""Makaba Patatleta"",""seen"":""1413:0.3517:0.2777:50F13AD294""}]","¡Gracias por rescatarme! Debemos irnos rápidamente antes de que descubran que soy libre. Por favor, escóltame hasta el Campamento Aparaje. Desde ahí, ya sé cómo seguir.
+
+Mi padre, Makaba Patatleta, estará muy preocupado hasta que llegue sana y salva.",Escolta a Kaya Patatleta hasta el Campamento Aparaje y ve a ver a Makaba Patatleta cerca del límite sureste de Espolón.,,"¡Kaya está viva! $N, tengo que agradecerte que la hayas rescatado.","{""text"":2,""objective"":2,""completion"":2}",
 6541,esES,Preséntate ante Kadrak,19,,,,,,,,,,150,,,,,,,6543,,"[{""kind"":""npc"",""id"":3429,""name"":""Thork"",""seen"":""1413:0.5152:0.3085:8FE377C332""}]","[{""kind"":""npc"",""id"":8582,""name"":""Kadrak"",""seen"":""1413:0.4815:0.0541:7C57D30E12""}]","¿Alguna vez has estado en Vallefresno, hacia el norte? La Horda ha montado recientemente una avanzada en La Ensenada de Zoram y siempre nos viene bien incorporar nuevos reclutas para defender los nuevos frentes.
 
 Si crees que te puede interesar, ve a ver a Kadrak en Los Baldíos del norte, está en la torre de vigilancia. Se dirige a la campaña de Vallefresno y te dará más detalles.",Preséntate ante Kadrak en la torre de vigilancia en los Baldíos del Norte.,,"Vallefresno es una tierra dividida pero nuestros más recientes esfuerzos han dado sus frutos. No solo tenemos una avanzada en La Ensenada de Zoram, sino que también nos hemos hecho con otra justo al norte llamada Puesto del Hachazo.","{""text"":2,""objective"":2,""completion"":2}",
@@ -2129,6 +2185,9 @@ Mis asaltantes y yo estamos a punto de atacar la Avanzada Ala de Plata hacia el 
 Siempre debemos estar vigilantes. Hemos trabajado mucho para conseguir esta tierra y los elfos buscan la más mínima oportunidad para arrebatárnosla.
 
 Supongo que tienes mis siguientes órdenes de Kadrak?",,"{""progress"":2}",
+6548,esES,Venga mi aldea,18,,,,,,,,,1000,675,,,,,,,6629,"[[""monster"",8,""Rufián Tótem Siniestro""],[""monster"",6,""Mercenario Tótem Siniestro""]]","[{""kind"":""npc"",""id"":11857,""name"":""Makaba Patatleta"",""seen"":""1413:0.3522:0.2779:F52934F66B""}]","[{""kind"":""npc"",""id"":11857,""name"":""Makaba Patatleta"",""seen"":""1413:0.3518:0.2782:50F13AD294""}]","El clan Tótem Siniestro asaltó mi aldea y mató a casi todo el mundo. Yo maté a todos los que pude, pero conseguí escapar por los pelos.
+
+$N, todo lo que quiero ahora, es que más de ellos mueran. Los encontrarás justo al oeste de aquí.","Mata 8 rufianes Tótem Siniestro y 6 mercenarios Tótem Siniestro. A continuación, ve a ver a Makaba Patatleta cerca del límite sureste de Espolón.",,"$N, te doy las gracias... pero nunca olvidaré lo que los Tótem Siniestro hicieron a mi aldea.","{""text"":2,""objective"":2,""completion"":2}",
 6571,esES,Suministros Grito de Guerra,27,,,,,,,,,,2750,,,"[[16975,1],[16977,1],[16978,1]]",,,,,"[[""item"",1,""Espadas dentadas Grito de Guerra""],[""item"",1,""Envío de hachas Grito de Guerra""],[""item"",1,""Aceite Grito de Guerra""],[""item"",1,""Cuerda""]]","[{""kind"":""npc"",""id"":11820,""name"":""Locke Okarr"",""seen"":""1440:0.7137:0.6774:8F300843FE""}]",,"¡Andamos cortos de unos cuantos artículos en el Aserradero Grito de Guerra!
 
 Pixie tiene nuestro cargamento de hojas de sierra en el Puesto del Hachazo. Me daré una vuelta por Bahía del Botín para recoger una caja de hachas del maestro de los muelles Lozgil.
@@ -2143,6 +2202,9 @@ Será más difícil conseguir nuestro cargamento de aceite y cuerdas. Los furbol
 Lo que de verdad necesito es una buena arma para llevar en mis viajes. Una chica tiene que protegerse, ¿sabes? Hay una escopeta que me gusta mucho y que estoy segura que un ingeniero podría hacer sin problema.
 
 Así que si me traes un trabuco mortífero, te entregaré el cargamento de hojas de sierra. ¿Trato?",,"{""progress"":2}",
+6629,esES,Mata a Grundig Nube Negra,18,,,,,,,,,1000,675,,,,,,,,"[[""monster"",1,""Grundig Nube Negra""],[""monster"",6,""Tosco Tótem Siniestro""]]","[{""kind"":""npc"",""id"":11857,""name"":""Makaba Patatleta"",""seen"":""1413:0.3518:0.2782:50F13AD294""}]","[{""kind"":""npc"",""id"":11857,""name"":""Makaba Patatleta"",""seen"":""1413:0.3517:0.2777:50F13AD294""}]","$N, has hecho un buen trabajo matando a esos Tótem Siniestro. Si te atreves, Grundig Nube Negra y su banda personal de brutos son, con diferencia, los peores de todos. Él fue quien lideró el ataque a mi aldea.
+
+Le encontrarás en el Poblado Tótem Siniestro, un poco más adelante del camino, hacia el oeste. Mátale y te lo agradeceré eternamente.","Mata a Grundig Nube Negra y 6 toscos Tótem Siniestro. A continuación, ve a ver a Makaba Patatleta cerca del límite sureste de Espolón.",,"¡Grundig Nube Negra está muerto! $N, te agradeceré eternamente lo que has hecho aquí hoy.","{""text"":2,""objective"":2,""completion"":2}",
 6962,esES,Papá Invierno,60,,,,,,,,,,1650,,"[[17727,1]]",,,"[[17197,5],[1179,1]]",,,"[[""item"",5,""Galleta de jengibre""],[""item"",1,""Leche fría como el hielo""]]","[{""kind"":""npc"",""id"":13445,""name"":""Gran Padre Invierno"",""seen"":""1454:0.5263:0.6897:FD34430329""}]","[{""kind"":""npc"",""id"":13445,""name"":""Gran Padre Invierno"",""seen"":""1454:0.5251:0.6881:FD34430329""}]","¿Puedes hacerle un favor Papá Invierno, chico?
 
 No es que me guste hablar de mí mismo en tercera persona, pero Papá Invierno ha trabajado todo el día y se merece un regalito. Unas galletitas de gengibre y un vaso de leche fresquita me irían de perlas. Pórtate bien y tráeme eso, anda.",Lleva 5 galletas de gengibre y leche fría Papá Invierno a Orgrimmar.,"Tanto hablar de regalitos me ha dado hambre. Mmm, me encantarían unas galletas de jengibre y un vaso de leche...","Muchas gracias, $N. Te deseo un feliz Festival de Invierno.
@@ -2174,7 +2236,9 @@ Ahora mismo la feria está en Cima del Trueno, en Mulgore. ¡No te la pierdas!",
 8368,esES,La batalla por Garganta Grito de Guerra,19,,,,,,,,,1100,725,,,,,,,,,"[{""kind"":""npc"",""id"":15350,""name"":""Belisario de la Horda"",""seen"":""1458:0.5829:0.9751:3CB508D7E4""}]",,"La batalla de la Garganta Grito de Guerra contra las centinelas Ala de Plata tiene una importancia vital. Con la excusa de estar protegiendo un bosque que no les pertenece, la Alianza intenta negar a la Horda una de sus principales fuentes de recursos madereros.
 
 ¡No debemos permitirlo, $N! ¡Vuelve a verme cuando puedas demostrar que has servido a la Horda dignamente!",Entrega 3 marcas de honor de Grito de Guerra a un Belisario de la Horda fuera de los campos de batalla.,,,"{""objective"":2,""text"":2}",
-8370,esES,La conquista de la Cuenca de Arathi,29,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":15350,""name"":""Belisario de la Horda"",""seen"":""1458:0.5819:0.9753:C4411F5BF2""}]",,,,,,,
+8370,esES,La conquista de la Cuenca de Arathi,29,,,,,,,,,2500,2350,,,,,,,,,"[{""kind"":""npc"",""id"":15350,""name"":""Belisario de la Horda"",""seen"":""1458:0.5819:0.9753:C4411F5BF2 1456:0.5788:0.7623:CBA14D3467""}]",,"Nuestro conflicto con la Alianza se ha convertido en una auténtica guerra. En este momento ya no valen falsas excusas para entrar en la batalla.
+
+La batalla por la Cuenca de Arathi es por los recursos, llana y simplemente. Si la Alianza se hace con ellos y los utiliza contra nosotros o si somos nosotros los que los obtenemos y los utilizamos para mantener nuestro esfuerzo bélico. ¡Ayuda a Los Rapiñadores a mantener el flujo de recursos que necesitamos, $N!",Entrega 3 marcas de honor de la Cuenca de Arathi a un Belisario de la Horda fuera de los campos de batalla.,,,"{""objective"":2,""text"":2}",
 8372,esES,Lucha por Garganta Grito de Guerra,19,,,,41,,,,,1100,1450,,,,,,,,"[[""item"",3,""Marca de Honor del Barranco Grito de Guerra""]]",,"[{""kind"":""npc"",""id"":15351,""name"":""Brigadier general de la Alianza"",""seen"":""1453:0.8121:0.3827:7E5936B02C""}]","Las centinelas Ala de Plata están en guerra con los escoltas Grito de Guerra por la destrucción que los orcos están provocando en el bosque. Pero hay más razones para defender este bosque y que van más allá del amor por la naturaleza.
 
 El bosque forma una barrera estratégica que permite defender Vallefresno contra un ataque a gran escala. Sin él perderíamos Astranaar en un solo día y pasaría a integrarse en Los Baldíos.
@@ -2185,7 +2249,9 @@ El bosque forma una barrera estratégica que permite defender Vallefresno contra
 Lo que tenemos en la Cuenca de Arathi es un considerable suministro de recursos a disposición del bando que primero los reclame.
 
 Si la Alianza se alza con la victoria, tendremos más espadas y picos para nuestras tropas. Si ganara la Horda, ¡esas espadas y picos pasarían a amenazarnos! Ha llegado el momento de ayudar a la Alianza en la Cuenca de Arathi, $N.",Entrega 3 marcas de honor de la Cuenca de Arathi a un Brigadier general de la Alianza fuera de los campos de batalla.,,,"{""objective"":2,""text"":2}",
-8426,esES,La batalla por Garganta Grito de Guerra,29,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":15350,""name"":""Belisario de la Horda"",""seen"":""1458:0.5819:0.9753:C4411F5BF2""}]",,,,,,,
+8426,esES,La batalla por Garganta Grito de Guerra,29,,,,,,,,,2500,1200,,,,,,,,,"[{""kind"":""npc"",""id"":15350,""name"":""Belisario de la Horda"",""seen"":""1458:0.5819:0.9753:C4411F5BF2 1456:0.5788:0.7623:CBA14D3467""}]",,"La batalla de la Garganta Grito de Guerra contra las centinelas Ala de Plata tiene una importancia vital. Con la excusa de estar protegiendo un bosque que no les pertenece, la Alianza intenta negar a la Horda una de sus principales fuentes de recursos madereros.
+
+¡No debemos permitirlo, $N! ¡Vuelve a verme cuando puedas demostrar que has servido a la Horda dignamente!",Entrega 3 marcas de honor de Grito de Guerra a un Belisario de la Horda fuera de los campos de batalla.,,,"{""objective"":2,""text"":2}",
 78127,esES,El compendio de Dalaran,20,,,,,,,,,125,160,,,,,"[[209844,1]]",,,,"[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7372:0.3299:B6225640F6""}]","[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7372:0.3299:B6225640F6""}]",,,¿Traes algo que añadir a nuestra colección?,"Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.
 
 Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.","{""progress"":2,""completion"":2}",
@@ -2473,6 +2539,33 @@ Creo recordar a alguien que puede enseñarte a crear un cuenco con pescado para 
 Es muy importante contar con algo de entretenimiento durante los ratos de descanso, y esta pizca de magia te ayudará a prepararte para afrontar todo tipo de desafíos cuando vuelvas a echarte al polvoriento camino.",Habla con Thonys Piedrapilar en Forjaz para aprender a crear un objeto de acampada para tu profesión cuando hayas demostrado tu destreza en la habilidad.,,"Ya está. Ahora puedes crear un laúd encantado. La mayoría de la gente no ve con buenos ojos que se monten campamentos en plena ciudad, así que tendrás que adentrarte en la espesura si quieres probar este objeto.
 
 Ah, y recuerda: todo campamento que se precie dispone de una hoguera, así que necesitarás una antes de montarlo. Casi todos los cocineros pueden enseñarte a encender una. Si aún no lo has hecho, quizá te convenga buscar a alguien que pueda instruirte en las artes culinarias para aprender lo básico.","{""text"":2,""objective"":2,""completion"":2}",
+96241,esES,Un veneno extraordinario,29,,,,,,,,,2500,2350,,,,,"[[273001,5],[273015,1]]","[[273015,1]]",,"[[""item"",5,""Muestra de toxina de altopenumbra""]]","[{""kind"":""npc"",""id"":264074,""name"":""Mazu'kon"",""seen"":""1412:0.3252:0.2067:9BE04F3B55""}]","[{""kind"":""npc"",""id"":264074,""name"":""Mazu'kon"",""seen"":""1412:0.3253:0.2058:9BE04F3B55""}]","Ehtá pasando algo ehtraño en Altopenumbra. El viejo Mazu'kon ha oído hihtoriah sobre unah behtiah muy peligrosah que han llegado hace poco.
+
+Se comenta que esoh bichoh tienen un veneno con unah propiedadeh ehtraordinariah, así que me pica la curiosidad. Usa mi ehtractor en algún cadáver que veah por ahí para llevarte una muehtra del veneno. Tráemelo y ehtaré en deuda contigo, colega.",Usa el extractor de toxinas para reunir 5 muestras de toxina de altopenumbra de los cadáveres mordisqueados en Altopenumbra.,¿Traeh lo que necesito?,"Je... Cuando mencioné unah propiedadeh ehpecialeh, ¡no ehtaba exagerando, colega! Pareceh seguir de una pieza, así que todo bien.
+
+Graciah por tu ayuda, $C. Se agradece.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+96259,esES,Defender a los muertos,29,,,,,,,,,,2350,,,,,,,,"[[""monster"",10,""Prole altopenumbra""],[""monster"",5,""Soldado altopenumbra""]]","[{""kind"":""npc"",""id"":259118,""name"":""Muln Furiatierra"",""seen"":""1412:0.3343:0.2259:C98E9B3D3D""}]","[{""kind"":""npc"",""id"":259118,""name"":""Muln Furiatierra"",""seen"":""1412:0.3344:0.2248:C98E9B3D3D""}]","Hay un antiguo cementerio tauren en un lugar llamado Altopenumbra, al noroeste de este campamento. Hace poco, una prole de feroces arañas ha infestado el lugar. Esas arañas no solo suponen una amenaza para los habitantes de Mulgore, sino que, además, provocan daños en un lugar que casi todos tauren consideran sagrado.
+
+Sería de gran ayuda que viajaras a Altopenumbra y acabaras con la infestación. Sin duda, los ancestros te sonreirán si lo consigues.",Mata a 10 proles altopenumbra y a 5 soldados altopenumbra.,,"Gracias por tu servicio a las gentes de esta tierra. Quizá tardemos un poco en despejar la infestación, pero tus esfuerzos han creado una avanzada estable que nos dará ventaja contra esas viles criaturas.","{""text"":2,""objective"":2,""completion"":2}",
+96260,esES,Más fuerte que el acero,29,,,,,,,,,,1750,,"[[273654,1]]","[[276892,1],[276891,1]]",,"[[273181,3]]",,,"[[""item"",3,""Seda cristalina""]]","[{""kind"":""npc"",""id"":264072,""name"":""Yorn Tótem Siniestro"",""seen"":""1412:0.3249:0.2009:493D72E96F""}]","[{""kind"":""npc"",""id"":264072,""name"":""Yorn Tótem Siniestro"",""seen"":""1412:0.3254:0.1997:493D72E96F""}]","¿Te has enterado de lo ocurrido en el cementerio de Altopenumbra? Ha aparecido una infestación de arañas gigantes, y se rumorea que tienen un veneno tan potente que es capaz de alzar a los muertos. Todo esto me da mala espina.
+
+Uno de los exploradores que enviamos para investigar regresó medio muerto y cubierto de una seda de araña cristalina increíblemente resistente. Recogí toda la que pude, pero agradecería mucho tener más muestras para seguir estudiándola.
+
+Tráeme más de esa seda cristalina y te recompensaré.",Consigue 3 hebras de seda cristalina de tejedoras altopenumbra.,"Esta seda de propiedades extraordinarias podría usarse para crear un tejido ligero, resistente y con unas propiedades defensivas notables. Tengo muchas ganas de experimentar con una cantidad mayor.","Estas muestras son excelentes y más que suficientes para lo que tengo en mente.
+
+Aquí tienes. He podido fabricar una capa bastante singular con el tejido que hilé a partir de la pequeña muestra de seda que ya tenía. Espero que te resulte útil en tus viajes.
+
+Que la Madre Tierra te proteja, $C.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+96261,esES,La madre de linaje,30,,,,1,,,,,,3050,,"[[276895,1]]",,,,,,"[[""monster"",1,""Madre de linaje Valraxx""]]","[{""kind"":""npc"",""id"":259118,""name"":""Muln Furiatierra"",""seen"":""1412:0.3344:0.2248:C98E9B3D3D""}]",,"Como acostumbra a ocurrir con infestaciones como la que tenemos en Altopenumbra, una única matriarca poderosa conduce a menudo a un rápido aumento de la población de arañas hostiles.
+
+Si queremos librarnos de estas bestias de una vez por todas, vamos a tener que dar con la progenitora y acabar con ella. Cuando vayas a Altopenumbra, busca a la madre de linaje y destrúyela. Te aconsejo que lleves compañía y te esperes cualquier cosa. No parecen ser arañas normales y corrientes.",Mata a la madre de linaje Valraxx en Altopenumbra.,,,"{""objective"":2,""text"":2}",
+96294,esES,Una verdad más oscura,30,,,,,,,,,1400,1850,,,,,"[[273659,1]]","[[273659,1]]",96261,"[[""log"",1,""Llévale la carta que recuperaste de la madre de linaje Valraxx a Muln Furiatierra en la Meseta de Miracielos.""]]",,"[{""kind"":""npc"",""id"":259118,""name"":""Muln Furiatierra"",""seen"":""1412:0.3344:0.2248:C98E9B3D3D""}]","<La madre de linaje a la que acabas de matar no era una araña, sino un druida elfo de la noche que había adoptado una retorcida forma animal. La mente se te llena de todo tipo de preguntas acerca de la naturaleza —y el propósito— de las arañas en Altopenumbra.
+
+Ves que hay una nota que asoma entre los pliegues de la toga del elfo muerto. Tal vez ese documento resuelva algunas de las dudas que tienes en la cabeza>.",Llévale la carta que recuperaste de la madre de linaje Valraxx a Muln Furiatierra en la Meseta de Miracielos.,¿Qué es esto?,"Es... muy perturbador. ¿Por qué estaría un druida detrás de un linaje de peligrosas arañas? ¿Quién y qué son ese ""Rey Salvaje"" y el ""pacto"" que menciona la carta?
+
+Lo hablaré con los druidas del Círculo Cenarion. Puede que sepan algo más.
+
+Gracias una vez más por tu ayuda. Por muy perturbadora que sea esta información, podremos respirar más tranquilos sabiendo que la persona que controlaba a estas viles criaturas ha sido destruida.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 96607,esES,El gran mundo exterior,6,,,,,,,,,,410,,,,,,,96658,"[[""object"",1,""(Opcional) Siéntate cerca de la hoguera""],[""object"",1,""Recibe el beneficio Descanso mejorado""]]","[{""kind"":""npc"",""id"":265812,""name"":""Eleanor Tembleque"",""seen"":""1420:0.5724:0.5545:E54B51336A""}]","[{""kind"":""npc"",""id"":265812,""name"":""Eleanor Tembleque"",""seen"":""1420:0.5721:0.5548:E54B51336A""}]","Hola, $C. Tienes el aspecto de alguien que ama la aventura. Me gusta. El mundo necesita más espíritus inquietos como los nuestros, siempre en busca de fortuna y gloria.
 
 Tendrás que aprender a valerte por ti mismo en la naturaleza si quieres triunfar en este oficio. No sé cómo te las apañas al aire libre, pero probablemente pueda enseñarte un par de cosas.
@@ -2674,6 +2767,18 @@ Eres grande y fuerte... ¿puedes traernos algunas piedras medianas y lo bastante
 Molan mogollón. ¡Y la mayoría son planas! Ahora que las has traído hasta aquí, podemos arrastrarlas para colocarlas justo donde queramos.
 
 ¡Gracias, $N!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+97485,esES,Tradiciones de la cima,10,,,,,,,,,175,210,,"[[281040,5]]",,,,,,"[[""item"",1,""Incienso creado""]]","[{""kind"":""npc"",""id"":269068,""name"":""Eylah Solecuerno"",""seen"":""1456:0.384:0.5614:A1F03E20BF 1456:0.3794:0.5646:A1F03E20BF""}]",,"Bendiciones de An'she, amigo.
+
+Tenemos la costumbre de esparcir incienso al viento, y me preguntaba si te interesaría honrar esta tradición.
+
+Para elaborar el incienso necesario, deberás ir al alto central para comprarle hierbas a Nida, cedro a Nata e hilo tendinoso a Mahu. También necesitarás comprarle sílex y yesca ceremoniales a Naal, que está en el alto superior. Cuando tengas estos objetos, mézclalos y espárcelos desde el acantilado orientado al sur que hay en el Alto de los Cazadores.
+
+Verás una esterilla e incienso en el lugar de la ceremonia.","Compra un fardo de hierbas a Nida la herborista, un fardo de ramas de cedro a Nata la proveedora de encantamientos, hilo tendinoso a Mahu el proveedor de suministros de peletería, y sílex y yesca ceremoniales a Naal el proveedor de artículos de cocina.
+
+Combina los objetos y esparce el incienso desde el Alto de los Cazadores.",,,"{""objective"":2,""text"":2}",
+97538,esES,Pigmentos para pinturas,,,,,,,,,,2000,2100,,,,,,,,,"[{""kind"":""npc"",""id"":3024,""name"":""Tah Pezuña Invernal"",""seen"":""1456:0.5426:0.475:2248DB6AE6""}]",,"Saludos, amigo. ¿Puedo pedirte un favor? Acabo de quedarme sin pigmento rojo para mis pinturas y busco a alguien con pezuñas más jóvenes que las mías, capaz de emprender el largo viaje hasta la Sierra Espolón por mí.
+
+En la mitad del paso montañoso hay un gran lago circular, el Lago Mirkfallon, en cuyas aguas crece una planta muy particular. Las vainas de esta planta, la hierbaoscura, adquieren un rojo intenso al secarse. Consígueme las vainas y te recompensaré generosamente por tus esfuerzos.",Tah Pezuña Invernal en Cima del Trueno quiere 30 vainas de hierbaoscura del Lago Mirkfallon.,,,"{""objective"":2,""text"":2}",
 97558,esES,Pieles para los Renegados,11,,,,,,,,,300,650,,,"[[281283,1],[281284,1],[281285,1]]",,"[[278242,8],[278243,6],[278244,3]]",,,"[[""item"",8,""Membrana de ala de murciumbrío""],[""item"",6,""Pellejo de can oscuro""],[""item"",3,""Piel de múrloc Anca Vil""]]","[{""kind"":""npc"",""id"":3549,""name"":""Shelene Rhobart"",""seen"":""1420:0.6544:0.6002:90C9D9C7FE""}]","[{""kind"":""npc"",""id"":3549,""name"":""Shelene Rhobart"",""seen"":""1420:0.654:0.6011:A01F155465""}]","Un factor de la no-muerte que a la gente se le olvida es lo que ocurre cuando nos hieren. ¿Cómo sana la piel de un $R?
 
 No lo hace.
@@ -2919,6 +3024,8 @@ No cuentes nada de esto si no es estrictamente necesario. Dicho esto, no será f
 Si tienes éxito, te recompensaré como es debido. Tráeme su corazón como prueba de tu hazaña.",Llévale el corazón de Rasgallanto a la guardia de la Muerte Linnea.,¿Has solucionado nuestro problemilla?,"Eres la prueba viviente de la astucia y la coordinación de los Renegados, cualidades que nos distinguen de la descerebrada Plaga.
 
 Acepta esto como agradecimiento por tus esfuerzos, tal y como te prometí.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
+99196,esES,Un donativo de lana,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":276171,""name"":""Oura Giratormentas"",""seen"":""1412:0.3422:0.2245:A9ABEC4369""}]",,,,,,,
+99197,esES,Un donativo de seda,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":276171,""name"":""Oura Giratormentas"",""seen"":""1412:0.3422:0.2245:A9ABEC4369""}]",,,,,,,
 100361,esES,¡Te contrato!,60,,,,,,,,,,,,"[[262888,1]]",,,,,,"[[""monster"",3,""Cajones saqueados entregados""]]","[{""kind"":""npc"",""id"":256386,""name"":""Dokimi"",""seen"":""1413:0.5012:0.2933:6298533389 1413:0.5014:0.2935:70FEE3790C""}]","[{""kind"":""npc"",""id"":256386,""name"":""Dokimi"",""seen"":""1413:0.5013:0.2933:70FEE3790C""}]","Últimamente se nos están acumulando los pedidos y nos vendría bien un refuerzo para volver a ponernos al día. Lo habitual es pagar por entrega, pero creo que podemos rascarnos un poco más el bolsillo si contratamos a alguien que esté dispuesto a remangarse.
 
 Si pudieras encargarte de algunas entregas más, nos sacarías de un buen apuro. Y, por supuesto, me ocuparé de que se valore debidamente tu esfuerzo.","Completa 3 envíos al entregar cajas de suministros a Dokimi en el puesto comercial de Suministros y Logística de Durotar, cerca de El Cruce, en Los Baldíos.",,,"{""objective"":2,""text"":2}",
