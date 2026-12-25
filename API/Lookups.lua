@@ -31,6 +31,7 @@ Lookups.NAMES = {
 	npcSells = "table", -- { itemID, ... } an NPC sells (an NPC's card, #594)
 	questChain = "table", -- { before = { questIDs that lead to it }, after = questID } (#605)
 	questReputation = "table", -- { faction = factionID, points = N }: the reputation it needs (#668)
+	itemCount = "table", -- { { name, current, bags, bank, equipped, mail }, ... }: who has an item (#676)
 }
 
 local sources = {} -- in order: { source, answers = { name -> fn } }
