@@ -140,6 +140,16 @@ window shows (level, money, XP, rewards, choices, required items and money,
 objectives, givers and enders) and, per language, its texts, with both sexes'
 versions joined (the one seen when they can't be joined).
 
+A quest's `next` one is the quest its NPC offered right after the hand-in.
+A quest started by an item can be done out of order, and that NPC then
+offers the quest that should have come first, so `quests.fix_next()` checks
+each `next` against the items (#714): when quest A starts with an item
+(`ItemSparse.StartQuestID`) that drops from a creature quest B asks to kill,
+B comes before A. A recorded `A → B` is left out; B, with no `next` yet, gets
+A when B asks to kill just one of that creature (a named one: an item that
+drops from any of many creatures, as Furlbrow's Deed, is no chain). The
+generator prints each change.
+
 The items received on accepting a quest (a delivery's letter) are its
 `provided` items. The generator then joins, by item ID, every item a quest
 asks for (its turn-in window's required items, the quests its loot was for,

@@ -150,5 +150,49 @@ class Quests(unittest.TestCase):
         self.assertIn('objectives = { "", "Trozo de carne de jabalí" },', text)
         self.assertIn('[1427] = { esES = "Harlan Bagley" },', text)
 
+class ItemChains(unittest.TestCase):
+    """A quest started by an item, done out of order (#714): The Broodmother
+    (96261) asks to kill Valraxx (264082), who drops the letter (273658) that
+    starts A Darker Truth (96294)."""
+
+    def before(self):
+        starts = quests.item_starts([{"ID": "273658", "StartQuestID": "96294"}, {"ID": "2589", "StartQuestID": "0"},
+                                     {"ID": "5000", "StartQuestID": "7"}], {273658, 2589})
+        self.assertEqual({273658: 96294}, starts)  # 5000 never dropped: left out
+        drops = quests.creature_drops([{"item": "273658", "source": "npc", "sourceID": "264082"},
+                                       {"item": "273658", "source": "object", "sourceID": "1"}])
+        self.assertEqual({273658: {264082}}, drops)
+        kills = quests.creature_kills([{"npc": "264082", "quests": "96261:1"}, {"npc": "285", "quests": "279:1 99128:1"},
+                                       {"npc": "6", "quests": ""}])
+        self.assertEqual({264082: {(96261, 1)}, 285: {(279, 1), (99128, 1)}}, kills)
+        return quests.item_chains(starts, drops, kills)
+
+    def test_a_next_quest_that_comes_before_is_left_out_and_the_right_one_added(self):
+        before = self.before()
+        self.assertEqual({96294: {(96261, 1)}}, before)
+        rows = [{"quest": 96261, "next": None, "objectives": [["monster", 1, "Madre de linaje Valraxx"]]},
+                {"quest": 96294, "next": 96261}]
+        said = quests.fix_next(rows, before)
+        self.assertIsNone(rows[1]["next"])
+        self.assertEqual(96294, rows[0]["next"])
+        self.assertEqual(2, len(said))
+
+    def test_a_known_next_quest_is_kept(self):
+        rows = [{"quest": 96261, "next": 500}, {"quest": 96294, "next": 600}]
+        self.assertEqual([], quests.fix_next(rows, self.before()))
+        self.assertEqual([500, 600], [rows[0]["next"], rows[1]["next"]])
+
+    def test_no_next_quest_when_the_creature_starts_several(self):
+        rows = [{"quest": 1, "next": None, "objectives": [["monster", 1, "Jefe"]]}]
+        quests.fix_next(rows, {10: {(1, 1)}, 11: {(1, 1)}})
+        self.assertIsNone(rows[0]["next"])
+
+    def test_no_next_quest_from_an_item_any_of_many_creatures_drops(self):
+        # Furlbrow's Deed (184) drops from Defias: killing 8 of them (91724) is no chain
+        rows = [{"quest": 91724, "next": None, "objectives": [["monster", 8, "Zahorí bribón Defias"]]}]
+        self.assertEqual([], quests.fix_next(rows, {184: {(91724, 1)}}))
+        self.assertIsNone(rows[0]["next"])
+
+
 if __name__ == "__main__":
     unittest.main()
