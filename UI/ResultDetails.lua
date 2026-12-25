@@ -45,7 +45,7 @@ ResultDetails.LEVEL = 2 -- as the quest card: over the side panel, under the @ s
 
 -- A stand-in for a tooltip: keeps the lines a provider's live function writes
 local function collector()
-	local into = { lines = {} }
+	local into = { lines = {}, card = true } -- card: a provider may write it otherwise there (#676)
 	function into:AddLine(text)
 		if type(text) == "string" and text ~= "" then
 			self.lines[#self.lines + 1] = text
@@ -601,6 +601,9 @@ function ResultDetails.Build(result, opts)
 		end
 	end
 	add(L.DETAILS_SOURCES, sources)
+	if result.item.provider == "items" and ns.Items and ns.Items.Count then -- who has it (#676)
+		add(L.DETAILS_OWNED, ns.Items.CountLines(ns.Items.Count(entry.id)))
+	end
 	add(L.DETAILS_QUESTS, questLines(result))
 	if creature and type(entry.id) == "number" then
 		add(L.DETAILS_DROPS, ResultDetails.DropLines(entry.id, opts and opts.allSources))

@@ -20,6 +20,7 @@
         { "type": "generic", "path": "MapScout_QuestieDB/MapScout_QuestieDB.toc" },
         { "type": "generic", "path": "MapScout_GatherMate2/MapScout_GatherMate2.toc" },
         { "type": "generic", "path": "MapScout_ATT/MapScout_ATT.toc" },
+        { "type": "generic", "path": "MapScout_Inventory/MapScout_Inventory.toc" },
         { "type": "generic", "path": "Core/Init.lua" }
       ]
     }

@@ -482,6 +482,60 @@ describe("Providers/Items.lua", function()
 		assert.is_nil(entry(8343))
 	end)
 
+	describe("how many you and your characters have (#676)", function()
+		local OWNERS = {
+			{ name = "Mara Sol", mail = 2 },
+			{ name = "Iggy Fuegoeterno", bags = 5, bank = 1 },
+			{ name = "Baron Sameddi", current = true, bags = 2, bank = 1 },
+		}
+
+		it("sums it up in the tooltip: you, then all your other characters together", function()
+			start()
+			local C = ns.Items
+			assert.are.same({ "Tienes 3 (bolsas 2, banco 1)", "Tus otros personajes: 8" }, C.CountText(OWNERS))
+			assert.are.same({ "Tienes 1 (equipado 1)" },
+				C.CountText({ { name = "Baron Sameddi", current = true, equipped = 1 } }))
+			-- the current character has none: it says so first
+			assert.are.same({ "No tienes", "Tus otros personajes: 4" },
+				C.CountText({ { name = "Baron", current = true }, { name = "Iggy", mail = 4 } }))
+		end)
+
+		it("lists every character on the card, you first, then from the most", function()
+			start()
+			assert.are.same({ "Baron Sameddi (tú): 3 (bolsas 2, banco 1)", "Iggy Fuegoeterno: 6 (bolsas 5, banco 1)",
+				"Mara Sol: 2 (correo 2)" }, ns.Items.CountLines(OWNERS))
+		end)
+
+		it("says nothing when no character has it, or for a bad answer", function()
+			start()
+			local C = ns.Items
+			assert.are.same({}, C.CountText({}))
+			assert.are.same({}, C.CountText({ { name = "Iggy", bags = 0 }, { name = "Baron", current = true } }))
+			assert.are.same({}, C.CountText({ "Iggy", { bags = "many" }, { name = "Mara", bags = "many" } }))
+			assert.are.same({}, C.CountText(nil))
+			assert.are.same({}, C.CountLines(nil))
+		end)
+
+		it("adds it to an item's tooltip, asking whoever knows, but not to its card's notes", function()
+			start()
+			LoadAddonFile("API/Lookups.lua", ns)
+			local lines = {}
+			local tooltip = { AddLine = function(_, text) lines[#lines + 1] = text end }
+			local linen = entry(2589)
+			assert.are.equal(ns.Items.AddCount, linen.moreTooltip)
+			linen.moreTooltip(tooltip, linen)
+			assert.are.same({}, lines) -- nobody answers: no line
+			assert.is_true(MapScoutAPI:SetLookup("bags", "itemCount", function(itemID)
+				return itemID == 2589 and { { name = "Iggy", current = true, bags = 7 } } or nil
+			end))
+			linen.moreTooltip(tooltip, linen)
+			assert.are.same({ "Tienes 7 (bolsas 7)" }, lines)
+			tooltip.card = true -- the card has a section of its own
+			linen.moreTooltip(tooltip, linen)
+			assert.are.equal(1, #lines)
+		end)
+	end)
+
 	it("is found by its name in any language and its zones, and with @ words", function()
 		start()
 		assert.are.equal(2589, search("linen cloth")[1].id)

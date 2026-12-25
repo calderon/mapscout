@@ -443,8 +443,96 @@ function Items.Learn(itemID, name)
 	return ns.Index ~= nil and ns.Index.Rename("items:" .. itemID, name)
 end
 
+-- How many of an item you and your characters have (#676) ---------------------------
+-- A bag addon knows every character's bags and bank (the game, only the
+-- current character's): its connector answers MapScout's question
+-- "itemCount" (API/Lookups.lua). The tooltip sums it up in two lines (some
+-- players have many characters): "You have 3 (bags 2, bank 1)" and "Your
+-- other characters: 5"; the card lists each character. Nothing when nobody
+-- has it.
+
+local COUNT_PLACES = { { "bags", "ITEMS_COUNT_BAGS" }, { "bank", "ITEMS_COUNT_BANK" },
+	{ "equipped", "ITEMS_COUNT_EQUIPPED" }, { "mail", "ITEMS_COUNT_MAIL" } }
+
+local function counted(n)
+	return type(n) == "number" and n > 0 and n or 0
+end
+
+-- An answer's characters who have any: { { name, current, total, where = "bags 2, bank 1" } },
+-- the current character first, then the others from the most to the fewest
+function Items.Owners(owners)
+	local list = {}
+	for _, owner in ipairs(type(owners) == "table" and owners or {}) do
+		if type(owner) == "table" and type(owner.name) == "string" then
+			local total, parts = 0, {}
+			for _, place in ipairs(COUNT_PLACES) do
+				local n = counted(owner[place[1]])
+				if n > 0 then
+					total = total + n
+					parts[#parts + 1] = L[place[2]]:format(n)
+				end
+			end
+			if total > 0 then
+				list[#list + 1] = { name = owner.name, current = owner.current and true or false, total = total,
+					where = table.concat(parts, ", ") }
+			end
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.current ~= b.current then
+			return a.current
+		elseif a.total ~= b.total then
+			return a.total > b.total
+		end
+		return a.name < b.name
+	end)
+	return list
+end
+
+-- The tooltip's lines for an answer, or an empty list when no character has any
+function Items.CountText(owners)
+	local list, lines, others = Items.Owners(owners), {}, 0
+	for _, owner in ipairs(list) do
+		if owner.current and #lines == 0 then
+			lines[1] = L.ITEMS_COUNT_YOU:format(owner.total, owner.where)
+		elseif not owner.current then
+			others = others + owner.total
+		end
+	end
+	if others > 0 then
+		lines[1] = lines[1] or L.ITEMS_COUNT_NONE
+		lines[2] = L.ITEMS_COUNT_OTHERS:format(others)
+	end
+	return lines
+end
+
+-- The card's lines: every character, "Iggy Fuegoeterno: 6 (bags 6)"
+function Items.CountLines(owners)
+	local lines = {}
+	for _, owner in ipairs(Items.Owners(owners)) do
+		local name = owner.current and L.ITEMS_COUNT_ME:format(owner.name) or owner.name
+		lines[#lines + 1] = L.ITEMS_COUNT_LINE:format(name, owner.total, owner.where)
+	end
+	return lines
+end
+
+-- Who has it, asked to whoever knows (nil: nobody answers)
+function Items.Count(itemID)
+	return type(itemID) == "number" and ns.Lookups and ns.Lookups.Ask("itemCount", itemID) or nil
+end
+
+-- An item's live tooltip lines (entry.moreTooltip); its card has a section instead
+function Items.AddCount(tooltip, entry)
+	if tooltip.card then
+		return
+	end
+	for _, text in ipairs(Items.CountText(Items.Count(entry.id))) do
+		tooltip:AddLine(text, 0.6, 0.8, 1, true)
+	end
+end
+
 -- What items hold alike, kept once for all (ns.ShareFields, #574)
-Items.SHARED = { "describe", "weight", "origin", "loadSources", "load" }
+Items.SHARED = { "describe", "weight", "origin", "loadSources", "load", "moreTooltip" }
 
 -- One result for an item. item: the pack's (or nil); more: what another
 -- source knows of it (Items.SetExtra: { names, sources } with its vendors, or
@@ -537,6 +625,7 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known, mo
 		forQuest = quest, -- its subtitle says so, also in each zone (UI/Results.lua)
 		zones = (later and #sources == 0 and more.zones) or maps, -- the other source's own list: shared by many items
 		origin = origin,
+		moreTooltip = Items.AddCount, -- how many you have (#676)
 	}
 	if later then
 		entry.loadSources = Items.LoadSources
