@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.8.0](https://github.com/calderon/mapscout/compare/v2.7.0...v2.8.0) (2026-12-25)
+
+
+### Features
+
+* find more creatures, items, quests and trainer spells ([adcb1c4](https://github.com/calderon/mapscout/commit/adcb1c4df04195395ad1fe919cde32b2969e831c)), refs [#699](https://github.com/calderon/mapscout/issues/699)
+
+
+### Bug Fixes
+
+* name every source an item's zone row has on its card ([327c599](https://github.com/calderon/mapscout/commit/327c5993a2a5e4bf86f0a817b0255f66d4274773)), refs [#707](https://github.com/calderon/mapscout/issues/707)
+* stop listing nameless creatures from inside dungeons as item sources ([83093ca](https://github.com/calderon/mapscout/commit/83093caec61dc75dc2435a9b89c55e72919f7476)), refs [#707](https://github.com/calderon/mapscout/issues/707)
+
 ## [2.7.0](https://github.com/calderon/mapscout/compare/v2.6.1...v2.7.0) (2026-12-24)
 
 
