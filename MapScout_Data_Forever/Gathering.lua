@@ -22,12 +22,18 @@ pack.categories.gathering = function()
 			[409562] = { esES = "Libro de hechizos" },
 			[409692] = { esES = "Pergaminos" },
 			[409700] = { esES = "Manual" },
+			[409711] = { esES = "Ascuas ardientes" },
 		},
 		-- [uiMapID] = { [kind] = { [objectID] = { x1, y1, x2, y2, ... } } }: x, y 0-10000 on the map
 		maps = {
 			[1411] = {
 				treasure = {
 					[106318] = { 5147, 1083, 5201, 2537, 5962, 5627, 6185, 4531 },
+				},
+			},
+			[1412] = {
+				treasure = {
+					[106318] = { 5303, 2266 },
 				},
 			},
 			[1413] = {
@@ -78,6 +84,11 @@ pack.categories.gathering = function()
 					[106319] = { 4263, 1220, 4605, 3853, 4840, 6084 },
 				},
 			},
+			[1442] = {
+				book = {
+					[409711] = { 7441, 8571 },
+				},
+			},
 		},
 		-- [objectID] = { items = { itemID, ... }, quests = { questID, ... } }: what a book gives,
 		-- and the quests that start at it (#390)
@@ -88,6 +99,7 @@ pack.categories.gathering = function()
 			[409562] = { items = { 209845 }, quests = {  } },
 			[409692] = { items = { 209846 }, quests = {  } },
 			[409700] = { items = { 209847 }, quests = {  } },
+			[409711] = { items = { 209851 }, quests = {  } },
 		},
 		-- [kind] = { [English name] = skill }: the profession skill a vein (ore) or herb needs (#669)
 		skills = {
@@ -151,6 +163,7 @@ pack.categories.gathering = function()
 			[209845] = { esES = "Encantamientos y embelesamientos" },
 			[209846] = { esES = "Secretos de los soñadores" },
 			[209847] = { esES = "Manual de sistemas arcánicos" },
+			[209851] = { esES = "La furia de la tierra" },
 		},
 	}
 end
