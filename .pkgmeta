@@ -8,6 +8,7 @@ move-folders:
   MapScout/MapScout_GatherMate2: MapScout_GatherMate2
   MapScout/MapScout_ATT: MapScout_ATT
   MapScout/MapScout_Inventory: MapScout_Inventory
+  MapScout/MapScout_Auction: MapScout_Auction
 
 manual-changelog:
   filename: CHANGELOG.md

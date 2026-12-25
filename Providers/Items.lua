@@ -531,6 +531,49 @@ function Items.AddCount(tooltip, entry)
 	end
 end
 
+-- An item's last auction price (#675) ---------------------------------------------
+-- The game gives no auction prices while the auction house is closed; an
+-- auction addon keeps the last ones it saw, and its connector answers
+-- MapScout's question "auctionPrice" (API/Lookups.lua). One line, on the
+-- tooltip and the card: "Auction: 1[gold] 20[silver] · seen 2 days ago".
+-- Nothing when no price is known.
+
+-- The line for an answer ({ price = copper, days = N }), or nil
+function Items.AuctionText(answer)
+	local price = type(answer) == "table" and tonumber(answer.price)
+	if not price or price < 1 then
+		return nil
+	end
+	local days = tonumber(answer.days)
+	local seen
+	if not days or days < 0 then
+		seen = L.ITEMS_AUCTION_OLD
+	elseif days < 1 then
+		seen = L.ITEMS_AUCTION_TODAY
+	elseif days < 2 then
+		seen = L.ITEMS_AUCTION_DAY
+	else
+		seen = L.ITEMS_AUCTION_DAYS:format(days)
+	end
+	return L.ITEMS_AUCTION:format(Items.Money(price), seen)
+end
+
+-- Its price, asked to whoever knows (nil: nobody answers)
+function Items.Auction(itemID)
+	return type(itemID) == "number" and ns.Lookups and ns.Lookups.Ask("auctionPrice", itemID) or nil
+end
+
+-- An item's live lines (entry.moreTooltip): its auction price, on the tooltip
+-- and the card's notes, and how many you have, on the tooltip only (the
+-- card has a section for it)
+function Items.AddMore(tooltip, entry)
+	local price = Items.AuctionText(Items.Auction(entry.id))
+	if price then
+		tooltip:AddLine(price, 1, 1, 1, true)
+	end
+	Items.AddCount(tooltip, entry)
+end
+
 -- What items hold alike, kept once for all (ns.ShareFields, #574)
 Items.SHARED = { "describe", "weight", "origin", "loadSources", "load", "moreTooltip" }
 
@@ -625,7 +668,7 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known, mo
 		forQuest = quest, -- its subtitle says so, also in each zone (UI/Results.lua)
 		zones = (later and #sources == 0 and more.zones) or maps, -- the other source's own list: shared by many items
 		origin = origin,
-		moreTooltip = Items.AddCount, -- how many you have (#676)
+		moreTooltip = Items.AddMore, -- its auction price (#675) and how many you have (#676)
 	}
 	if later then
 		entry.loadSources = Items.LoadSources

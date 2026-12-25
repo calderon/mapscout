@@ -19,7 +19,7 @@ ns.Report = Report
 Report.URL = "https://github.com/calderon/mapscout/issues/new?template=bug.yml"
 
 -- Other addons MapScout works with (or that change the map), by folder
-Report.ADDONS = { "Bridge", "TomTom", "QuestieDB", "MapScout_QuestieDB", "Questie", "GatherMate2", "GatherMate2_Data", "MapScout_GatherMate2", "BagBrother", "MapScout_Inventory", "BugGrabber" }
+Report.ADDONS = { "Bridge", "TomTom", "QuestieDB", "MapScout_QuestieDB", "Questie", "GatherMate2", "GatherMate2_Data", "MapScout_GatherMate2", "BagBrother", "MapScout_Inventory", "Auctionator", "MapScout_Auction", "BugGrabber" }
 
 -- Pure part: from the facts to the text ----------------------------------------
 
