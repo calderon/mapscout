@@ -293,6 +293,13 @@ def main(argv=None):
     print("Spells.lua: %d spells (%d recipes)" % (count, sum(1 for s in found_spells.values() if s["item"])))
 
     known_quests = list(quests.read(HARVEST).values())
+    # a quest started by an item can be done out of order: its next quest is
+    # checked against the item's creature and the quest that asks to kill it (#714)
+    dropped = quests.creature_drops(drops.loot_points(HARVEST))
+    for line in quests.fix_next(known_quests, quests.item_chains(
+            quests.item_starts(tables.rows("ItemSparse"), set(dropped)), dropped,
+            quests.creature_kills(creatures.read(HARVEST).values()))):
+        print(line)
     quest_entries, quest_names = quests.pack(known_quests)
     count = quests.write_pack(os.path.join(OUT, "Quests.lua"), args.build, date, quest_entries, quest_names)
     print("Quests.lua: %d quests" % count)

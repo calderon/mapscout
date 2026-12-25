@@ -260,6 +260,88 @@ def text_for_both(row, field):
     return gendered(male, female) or seen
 
 
+def item_chains(starts, drops_from, kills_for):
+    """{questA: {(questB, objective), ...}}: the quests that come before quest
+    A because A starts with an item (ItemSparse.StartQuestID: starts {item:
+    quest}) that drops (drops_from {item: {npc}}) from a creature that quest
+    B's objective asks to kill (kills_for {npc: {(quest, objective)}}) (#714)."""
+    before = {}
+    for item, quest in starts.items():
+        for npc in drops_from.get(item, ()):
+            for other, objective in kills_for.get(npc, ()):
+                if other != quest:
+                    before.setdefault(quest, set()).add((other, objective))
+    return before
+
+
+def item_starts(item_rows, wanted):
+    """{item: quest} of the client's ItemSparse rows that start a quest, for
+    the items in wanted."""
+    out = {}
+    for row in item_rows:
+        item, quest = int(row.get("ID") or 0), int(row.get("StartQuestID") or 0)
+        if quest > 0 and item in wanted:
+            out[item] = quest
+    return out
+
+
+def creature_drops(loot_rows):
+    """{item: {npc}} of the loot points (drops.loot_points) that came from a creature."""
+    out = {}
+    for row in loot_rows:
+        if row.get("source") == "npc" and row.get("sourceID") not in (None, ""):
+            out.setdefault(int(row["item"]), set()).add(int(row["sourceID"]))
+    return out
+
+
+def creature_kills(kill_rows):
+    """{npc: {(quest, objective)}} of the kills (creatures.read): the quest
+    objectives that name it ("279:1 99128:1")."""
+    out = {}
+    for row in kill_rows:
+        for text in (row.get("quests") or "").split():
+            quest, _, objective = text.partition(":")
+            if quest.isdigit() and objective.isdigit():
+                out.setdefault(int(row["npc"]), set()).add((int(quest), int(objective)))
+    return out
+
+
+def _asks_one(row, objective):
+    """Whether a quest's objective asks to kill one creature (a named one, as
+    Valraxx), not some of many (whose items drop from any of them)."""
+    found = (row.get("objectives") or [])[objective - 1:objective]
+    return bool(found) and found[0][1] == 1
+
+
+def fix_next(rows, before):
+    """Checks each quest's next one (recorded: what its NPC offered right
+    after the hand-in) against what the items say (item_chains). A quest
+    started by an item can be done out of order, and the NPC then offers the
+    quest that should have come first: a next quest that comes before it is
+    left out. A quest with no next one that asks to kill one creature gets
+    the quest its item starts, when that is the only one (an item that drops
+    from any of many creatures is no chain: Furlbrow's Deed). Changes rows;
+    returns what it did, a line each."""
+    by_id = {row["quest"]: row for row in rows}
+    said, after = [], {}
+    for quest, earlier in sorted(before.items()):
+        row = by_id.get(quest)
+        if row and row.get("next") in {other for other, _ in earlier}:
+            said.append("quests: %d's next quest %d comes before it (it starts with an item that %d's creature "
+                        "drops): left out" % (quest, row["next"], row["next"]))
+            row["next"] = None
+        for other, objective in earlier:
+            after.setdefault(other, {})[quest] = objective
+    for quest, later in sorted(after.items()):
+        row = by_id.get(quest)
+        if row and not row.get("next") and len(later) == 1:
+            (follow, objective), = later.items()
+            if _asks_one(row, objective):
+                row["next"] = follow
+                said.append("quests: %d's next quest is %d (the item its creature drops starts it)" % (quest, follow))
+    return said
+
+
 def pack(rows):
     """{quest: entry} for Quests.lua, and {"npc"|"object": {id: {locale:
     name}}} of their givers and enders. Only quests with a title."""
