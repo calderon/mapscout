@@ -61,6 +61,10 @@
 --        each text carries only what came after the last one sent: a sent
 --        creature looted again starts from zero (a corpse looted between
 --        copying the text and «I sent it» is lost, never counted twice)
+--   questtimes  the minutes played on each quest handed in (#677): one
+--        record per hand-in { quest, minutes, level }, under a random key
+--   deaths  where the player was killed by a creature (#677): one record per
+--        death { npc, level, quests, map, x, y }, under a random key
 --   pack the data pack's version the records were last checked against
 --   quiet true when the chat should not say each location saved
 --   noremind  true when the chat should not remind to send
@@ -68,8 +72,8 @@
 --   ask  the answer to the question asked the first time (Core/ContributeAsk.lua)
 -- Only what the data pack lacks is kept (Core/PackCheck.lua): a service, a
 -- mailbox, an entrance or a graveyard the pack has near that place is not;
--- quests, vendors' stock, trainers' spells and loot counts are not in the
--- pack yet, so all are kept.
+-- quests, vendors' stock, trainers' spells, loot counts, quest times and
+-- deaths are not in the pack yet, so all are kept.
 -- When the pack changes version, what it has gained is dropped, sent or not.
 -- Each kind holds at most MAX records (vendors apart from the other NPCs,
 -- MAX.vendors); when full, a sent one makes room.
@@ -87,10 +91,10 @@ local Contribute = {}
 ns.Contribute = Contribute
 
 Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills",
-	"sightings", "opened", "pools", "drops", "stock", "training", "loot" }
+	"sightings", "opened", "pools", "drops", "stock", "training", "loot", "questtimes", "deaths" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
 	quests = 150, questitems = 150, kills = 150, sightings = 100, opened = 100, pools = 100, drops = 200, stock = 100,
-	training = 100, loot = 200 }
+	training = 100, loot = 200, questtimes = 150, deaths = 100 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -463,6 +467,18 @@ function keep.loot(record)
 		return nil
 	end
 	Recorder.AddLoot(loot, record)
+	return nil
+end
+
+-- How long a quest took and where the player died (#677): every one, under
+-- a random key (each is one more sample), without a chat line
+function keep.questtime(record)
+	put("questtimes", Contribute.NewID(), timeless(record))
+	return nil
+end
+
+function keep.slain(record)
+	put("deaths", Contribute.NewID(), timeless(record))
 	return nil
 end
 

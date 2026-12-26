@@ -37,6 +37,8 @@ export const GROUPS = [
   { id: "stock", en: "Vendors' goods", es: "Lo que venden los vendedores" },
   { id: "training", en: "What trainers teach", es: "Lo que enseñan los instructores" },
   { id: "loot", en: "How often items drop", es: "Cada cuánto cae cada objeto" },
+  { id: "questtimes", en: "How long quests take", es: "Cuánto tardan las misiones" },
+  { id: "deaths", en: "Where you died", es: "Dónde has muerto" },
 ];
 
 // kind of line -> its group (a function of its fields: an NPC who trains is
@@ -57,6 +59,8 @@ export const KINDS = {
   stock: { group: () => "stock", name: (f) => f[2] },
   training: { group: () => "training", name: (f) => f[2] },
   loot: { group: () => "loot", name: (f) => f[0] },
+  questtime: { group: () => "questtimes", name: (f) => f[0] },
+  death: { group: () => "deaths", name: (f) => f[0] },
 };
 export const FOLLOWERS = new Set(["objectactivities", "questtext", "questobjective", "questwho"]);
 

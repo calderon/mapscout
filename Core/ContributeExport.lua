@@ -82,6 +82,12 @@
 --     only those); items space-separated "item:quest:times:units", how many
 --     corpses gave the item and how many units in all (quest empty for one
 --     that isn't a quest item). Counts: a reader adds them up
+--   questtime  quest  minutes  level
+--     a quest handed in (#677): the minutes played since accepting it
+--     (sessions added up), and the player's level on handing it in
+--   death  npc  level  uiMap  x  y  quests
+--     the player killed by a creature there (#677): its NPC ID, the
+--     player's level, and the quests in the log, space-separated IDs
 -- A reader skips the kinds of lines it does not know: a new kind of line
 -- (stock came after 1.0) is not a new format.
 -- What is copied (Export.Wrap) has marks around it, so a cut copy is noticed:
@@ -314,6 +320,12 @@ local ROWS = {
 	end },
 	{ "loot", "loot", function(e)
 		return { e.npc, e.loots, lootQuestsText(e.quests), lootItemsText(e.items) }, 4
+	end },
+	{ "questtimes", "questtime", function(e)
+		return { e.quest, e.minutes, e.level }, 3
+	end },
+	{ "deaths", "death", function(e)
+		return { e.npc, e.level, e.map, e.x, e.y, table.concat(e.quests or {}, " ") }, 6
 	end },
 }
 

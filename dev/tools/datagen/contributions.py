@@ -18,8 +18,9 @@ contributions/review.csv, for review. Both are made again on each run.
 
 The other kinds of lines (#486), each with its rule (RULES):
   * added up, every player's (no vote): kills, drops, quest items, objects
-    opened, fishing pools (approximate: they only ever make an area) and
-    loot counts (each text a batch of its own: a text sent twice counts once)
+    opened, fishing pools (approximate: they only ever make an area), loot
+    counts (each text a batch of its own: a text sent twice counts once),
+    quest times and deaths (#677: each one a sample)
   * grouped like NPCs: sightings of rares and world bosses
   * voted: an item in a vendor's stock, a spell a trainer teaches, enter
     when MIN_CONTRIBUTORS players saw it there; price, level, cost... keep
@@ -45,6 +46,7 @@ from collections import Counter, OrderedDict
 
 import consensus
 import creatures
+import deaths
 import drops
 import harvest
 import lootcounts
@@ -52,6 +54,7 @@ import opened
 import pools
 import questitems
 import quests
+import questtimes
 import trainerspells
 import vendors
 
@@ -253,7 +256,8 @@ WRITERS = {
     "creature_kills": creatures.write, "creature_sightings": creatures.write_sightings,
     "item_drop_points": drops.write, "quest_item_drops": questitems.write, "opened_objects": opened.write,
     "fishing_pools": pools.write, "vendor_items": vendors.write, "trainer_spells": trainerspells.write,
-    "quests": quests.write, "loot_counts": lootcounts.write,
+    "quests": quests.write, "loot_counts": lootcounts.write, "quest_times": questtimes.write,
+    "player_deaths": deaths.write,
 }
 
 
@@ -373,6 +377,14 @@ def _read_loot(f):
     return {"npc": _f(f, 0), "loots": _f(f, 1), "quests": quests_looted, "items": items}
 
 
+def _read_questtime(f):
+    return {"quest": _f(f, 0), "minutes": _f(f, 1), "level": _f(f, 2)}
+
+
+def _read_death(f):
+    return _place({"npc": _f(f, 0), "level": _f(f, 1), "quests": _ints(_f(f, 5))}, f, 2)
+
+
 def _items(text):
     return [{"id": int(i), "count": int(c or 1)} for i, _, c in (p.partition(":") for p in (text or "").split())
             if i.isdigit()]
@@ -431,14 +443,14 @@ def _add_to_quest(quest, tag, fields):
 READERS = {
     "kill": _read_kill, "sighting": _read_sighting, "opened": _read_opened, "pool": _read_pool,
     "drop": _read_drop, "questitem": _read_questitem, "stock": _read_stock, "training": _read_training,
-    "loot": _read_loot, "quest": _read_quest,
+    "loot": _read_loot, "quest": _read_quest, "questtime": _read_questtime, "death": _read_death,
 }
 
 # Each kind's rule: "added" (every player's, no vote), "grouped" (like NPCs),
 # "voted" (enough players saw it), "texts" (quests)
 RULES = {
     "kill": "added", "drop": "added", "questitem": "added", "opened": "added", "pool": "added",
-    "loot": "added", "sighting": "grouped", "stock": "voted", "training": "voted", "quest": "texts",
+    "loot": "added", "questtime": "added", "death": "added", "sighting": "grouped", "stock": "voted", "training": "voted", "quest": "texts",
 }
 
 
@@ -452,7 +464,8 @@ def added(others):
     out = {}
     for tag, module, name in (("kill", creatures, "creature_kills"), ("drop", drops, "item_drop_points"),
                               ("questitem", questitems, "quest_item_drops"), ("opened", opened, "opened_objects"),
-                              ("pool", pools, "fishing_pools")):
+                              ("pool", pools, "fishing_pools"), ("questtime", questtimes, "quest_times"),
+                              ("death", deaths, "player_deaths")):
         found = module.from_saved(_saved(others.get(tag, [])))
         if found:
             out[name] = found

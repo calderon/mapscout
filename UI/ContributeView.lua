@@ -18,6 +18,8 @@
 --   stock      what vendors sell (how many items)
 --   training   what trainers teach (how many spells)
 --   loot       what creatures dropped (#624): corpses looted, items seen
+--   questtimes how long each quest handed in took (#677)
+--   deaths     where the player was killed, and by what (#677)
 -- Each group says how many it has and how many are not sent yet, and one line
 -- per record with what will be sent of it (name, what it is, where); a sent
 -- one says so. Opened from the options and the link in /ms contribute status
@@ -34,7 +36,7 @@ local LINK_COLOR = "ff71d5ff" -- as the game's links
 local View = {}
 Contribute.View = View
 
-View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "opened", "pools", "drops", "stock", "training", "loot" }
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "opened", "pools", "drops", "stock", "training", "loot", "questtimes", "deaths" }
 
 -- Which group a kept record is in (kind as in Contribute.KINDS)
 local function groupOf(kind, entry)
@@ -232,6 +234,32 @@ function LINE.loot(e)
 	local corpses = e.loots == 1 and L.CONTRIBUTE_LOOT_CORPSES_ONE or L.CONTRIBUTE_LOOT_CORPSES:format(e.loots or 0)
 	local items = n == 1 and L.CONTRIBUTE_LOOT_ITEMS_ONE or L.CONTRIBUTE_LOOT_ITEMS:format(n)
 	return ("%s · %s · %s"):format(name, corpses, items)
+end
+
+-- A quest's title for a quest time's line: a quest kept, else the game's
+-- (when it knows it), else nil
+function View.QuestTitle(quest)
+	local data = ns.db and ns.db.contribution or {}
+	local kept = data.quests and data.quests[quest]
+	if kept and kept.title and kept.title ~= "" then
+		return kept.title
+	end
+	local title = C_QuestLog and C_QuestLog.GetTitleForQuestID and C_QuestLog.GetTitleForQuestID(quest)
+	return type(title) == "string" and title ~= "" and title or nil
+end
+
+function LINE.questtimes(e)
+	local title = View.QuestTitle(e.quest) or L.CONTRIBUTE_QUEST_UNKNOWN:format(e.quest or 0)
+	local minutes = e.minutes == 1 and L.CONTRIBUTE_MINUTES_ONE or L.CONTRIBUTE_MINUTES:format(e.minutes or 0)
+	return ("%s · %s"):format(title, minutes)
+end
+
+function LINE.deaths(e)
+	local name = View.CreatureName(e.npc) or L.CONTRIBUTE_LOOT_CREATURE:format(e.npc or 0)
+	if e.level then
+		name = ("%s · %s"):format(name, L.CONTRIBUTE_DEATH_LEVEL:format(e.level))
+	end
+	return ("%s · %s"):format(name, where(e.map, e.x, e.y))
 end
 
 function LINE.kills(e)

@@ -157,9 +157,10 @@ function Kills.KillerOf(events)
 	return readable(source) and Kills.NpcOf(source) or nil
 end
 
--- A death, told by the recap: { key, npc } (key: its link's ID and its first
--- hit's time, so a new session's same ID isn't taken for it), or nil
-local function lastDeath()
+-- The last death, told by the recap: { key, npc } (key: its link's ID and
+-- its first hit's time, so a new session's same ID isn't taken for it), or
+-- nil. The recorder reads it too (Core/RecorderDeaths.lua, #677)
+function Kills.LastDeath()
 	local recap = rawget(_G, "C_DeathRecap")
 	if not (recap and recap.HasRecapEvents and recap.GetRecapEvents) then
 		return nil
@@ -181,7 +182,7 @@ end
 -- Counts the player's last death, once
 function Kills.OnDeath()
 	local kills, char = store(), ns.charDB
-	local death = kills and lastDeath()
+	local death = kills and Kills.LastDeath()
 	if not death or char.lastDeath == death.key then
 		return nil
 	end

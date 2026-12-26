@@ -45,6 +45,10 @@
 --     (Core/RecorderStock.lua)
 --   "training": what a trainer teaches, when its window opens
 --     (Core/RecorderTraining.lua, #541)
+--   "questtime": the minutes played on a quest, on handing it in
+--     (Core/RecorderQuestTime.lua, #677)
+--   "slain": the player killed by a creature, where, at what level and with
+--     which quests in the log (Core/RecorderDeaths.lua, #677)
 -- When an entrance or a death happened but gave no place, record is nil and
 -- why says what there was: entrance { name, kind, instance, age, noPosition },
 -- death { map, continent }.
@@ -586,12 +590,25 @@ local OTHERS = {
 }
 
 -- Another file of the recorder listens to an event too (while it runs), as
--- an owner of its own: it may be an event the recorder already listens to
-local extra = {} -- event -> fn
+-- an owner of its own: it may be an event the recorder already listens to,
+-- and several files may listen to the same one (each fn is called, in the
+-- order they listened)
+local extra = {} -- event -> { fn, ... }
+local function dispatch(event, ...)
+	for _, fn in ipairs(extra[event] or {}) do
+		fn(event, ...)
+	end
+end
+
 function Recorder.Listen(event, fn)
-	extra[event] = fn
+	local list = extra[event]
+	if not list then
+		list = {}
+		extra[event] = list
+	end
+	list[#list + 1] = fn
 	if running and Recorder.HasEvent(event) then
-		ns.RegisterEvent(event, "RecorderExtra", fn)
+		ns.RegisterEvent(event, "RecorderExtra", dispatch)
 	end
 end
 
@@ -611,9 +628,9 @@ local function listen(on)
 			ns.UnregisterEvent(event, "Recorder")
 		end
 	end
-	for event, fn in pairs(extra) do
+	for event in pairs(extra) do
 		if on and Recorder.HasEvent(event) then
-			ns.RegisterEvent(event, "RecorderExtra", fn)
+			ns.RegisterEvent(event, "RecorderExtra", dispatch)
 		else
 			ns.UnregisterEvent(event, "RecorderExtra")
 		end
@@ -649,10 +666,20 @@ function Recorder.Start(owner, fn)
 	end
 end
 
+-- Another file of the recorder does something when it stops (the last one
+-- stopped it): fn()
+local stoppers = {}
+function Recorder.OnStop(fn)
+	stoppers[#stoppers + 1] = fn
+end
+
 function Recorder.Stop(owner)
 	listeners[owner] = nil
 	if running and next(listeners) == nil then
 		listen(false)
+		for _, stop in ipairs(stoppers) do
+			xpcall(stop, geterrorhandler())
+		end
 	end
 end
 
