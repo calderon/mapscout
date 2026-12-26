@@ -5188,6 +5188,53 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[1087] = {
+				level = 25,
+				xp = 1500,
+				objectives = { { "monster", 4 }, { "monster", 4 }, { "monster", 4 } },
+				givers = { { "npc", 4198 } },
+				texts = {
+					esES = {
+						title = "El legado de Cenarius",
+						text = "No puedes ni imaginarte el odio que siento por esta tierra maldita. Los de Cenario y los druidas kaldorei de la cima, utilizan sus patéticos poderes para reprimir el flujo de la magia, incluso muy lejos, al sur de sus patéticas posesiones... sus amados bosques.\n\nYo podría regresar a Jaedenar y regocijarme con el flujo de la magia, pero mi maestro no me permite volver hasta que no haya finalizado mi trabajo.\n\nNo me cabe la menor duda de que sientes tanto aprecio por los elfos de la noche y sus pequeños aliados como yo. Ayúdame y ambos quedaremos satisfechos.",
+						objective = "Mata 4 Hijos de Cenarius, 4 Hijas de Cenarius y 4 botánicos Cenarion para Braelyn Manofuego, cerca del Refugio Roca del Sol.",
+						objectives = { "Hijo de Cenarius", "Hija de Cenario", "Botánico Cenarion" },
+					},
+				},
+			},
+			[1093] = {
+				level = 21,
+				xp = 1300,
+				next = 1094,
+				required = { { 5734, 1 } },
+				objectives = { { "item", 1 } },
+				givers = { { "npc", 4201 } },
+				enders = { { "npc", 4201 } },
+				texts = {
+					esES = {
+						title = "Súper Leñadora 6000",
+						text = "Es terrible lo que Ventura y Cía. ha hecho aquí, ¿verdad? ¿En qué estaban pensando? ¡Una compañía goblin contratando a un gnomo!\n\nPor suerte para mí, Petardol puede distinguir a un genio en cuanto lo ve. ¡Me contrató justo después de que me despidieran!\n\nMe dice que han construido una enorme máquina cortaleña y Petardol quiere que robe los planos para él. El problema es que Gerenzo, maldito gnomo, me quiere muerto... Quizás tú podrías robar los planos por mí... Seguro que los lleva encima alguno de sus operadores.",
+						objective = "Consigue los planos de la Súper Leñadora 6000 para Ziz Fizziks de Sierra Espolón.",
+						progress = "¿Has encontrado esos planos? Quiero impresionar al nuevo jefe. Con suerte, cuando esté convencido de mi lealtad, bueno... todo lo que pueda estar convencido... El honor de los goblins y todo eso, ¿sabes? Pues eso, que cuando esté convencido, querrá utilizar mi impresionante genialidad.",
+						completion = "Eh, ¿es eso lo que creo que es? ¡Genial!\n\nVeamos. ¡Agh! ¿Cómo se supone que voy a entender esto...? No sé cómo piensan los gnomos. Te diré algo, me sorprende que consiguieran construir la rueda y mucho menos esas máquinas voladores que tanto les gustan.",
+						objectives = { "Planos de la Súper Segadora 6000" },
+					},
+				},
+			},
+			[1094] = {
+				level = 21,
+				xp = 500,
+				objectives = { { "log", 1 } },
+				givers = { { "npc", 4201 } },
+				texts = {
+					esES = {
+						title = "Más instrucciones",
+						text = "Este sobre contiene toda la información que conseguí coger antes de que me echaran a patadas... Documentos internos de Ventura y Cía., algunos manuales, cosas técnicas... Oh y, por supuesto, los planos de la Súper Leñadora 6000.\n\nPetardol vive en Trinquete, en Los Baldíos. No creo que tengas problemas para encontrarle, es pequeñito y verde.",
+						objective = "Lleva el sobre sellado a Petardol en Los Baldíos.",
+						objectives = { "Lleva el sobre sellado a Petardol en Los Baldíos." },
+					},
+				},
+			},
 			[1098] = {
 				level = 25,
 				money = 1800,
@@ -5339,12 +5386,15 @@ pack.categories.quests = function()
 			[1483] = {
 				level = 21,
 				xp = 420,
+				next = 1093,
 				givers = { { "npc", 3442 } },
+				enders = { { "npc", 4201 } },
 				texts = {
 					esES = {
 						title = "Ziz Fizziks",
 						text = "Ventura y Cía. se quedó con muchos de los cerebros goblins más brillantes pero de vez en cuando, conseguimos robarle alguno.\n\nHace algún tiempo, la delegación de Ventura y Cía. en Sierra Espolón contrató a Gerenzo Silbillave, ¡un gnomo! Esto afectó tanto a su otro ingeniero, Ziz Fizziks, que me rogó que le encontrara un nuevo empleo con el sindicato de manitas. Le asigné unas tareas pero puede que necesite ayuda.\n\n¿Podrías ir a ver cómo le va por mí? Se encuentra en el extremo occidental del Risco Cortaviento.",
 						objective = "Habla con Ziz Fizziks en Risco Cortaviento.",
+						completion = "Creía que los ejecutivos de Ventura y Cía. eran unos negreros pero entonces conocí a Petardol, ¡el más cruel de todos!\n\n¡Ja! Aunque supongo que es mejor que estar sin trabajo... O algo peor, trabajar con el tal Gerenzo. Si estás aquí para ayudar, tengo algo de lo que podrías encargarte.",
 					},
 				},
 			},
@@ -6335,18 +6385,69 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[5881] = {
+				level = 28,
+				money = 1200,
+				xp = 1150,
+				objectives = { { "log", 1 } },
+				givers = { { "npc", 11860 } },
+				texts = {
+					esES = {
+						title = "La sustitución",
+						text = "La Horda hace bien manteniendo a nuestras tropas frescas... Desde la Gran Guerra, hemos disfrutado de una gran prosperidad aquí, en Kalimdor.\n\nNecesito que me hagas un favor. Hay un tipo, Grish Largocamino, que protege El Gran Elevador, en Los Baldíos del Sur. Entrégale esta carta. La carta le informará de que tengo a un guerrero en reserva de camino, para relevarle y que pueda ir a visitar a su familia. Lo solicitó hace bastante tiempo y estará encantado de conocer las buenas noticias.",
+						objective = "Maggran quiere que le entregues una carta a Grish Largocamino en El Gran Elevador, en Los Baldíos.",
+						objectives = { "Maggran quiere que le entregues una carta a Grish Largocamino en El Gran Elevador, en Los Baldíos." },
+					},
+				},
+			},
+			[6282] = {
+				level = 26,
+				money = 2000,
+				xp = 2100,
+				objectives = { { "monster", 7 }, { "monster", 7 }, { "monster", 7 }, { "monster", 7 } },
+				givers = { { "npc", 11860 } },
+				enders = { { "npc", 11860 } },
+				texts = {
+					esES = {
+						title = "La ameneza de la arpías",
+						text = "Los tauren se enorgullecen de ser los protectores de estas tierras. Sin duda comprenderás que me preocupe la gran cantidad de arpías que viven aquí, en Espolón.\n\nLos Furia Sangrienta son la razón del aumento de las arpías en Kalimdor. Han invadido toda forma de vida, impidiendo que los inocentes pasen de las fronteras.\n\n¡Necesito que acabes con las arpías, $N!",
+						objective = "Maggran Ligaterra en el Refugio Roca del Sol quiere que mates 7 arpías Furia Sangrienta, 7 emboscadores Furia Sangrienta, 7 cazadores Furia Sangrienta y 7 Plumapícaros Furia Sangrienta.",
+						objectives = { "Arpía Furia Sangrienta", "Emboscador Furia Sangrienta", "Destripadora Furia Sangrienta", "Malapluma Furia Sangrienta" },
+					},
+				},
+			},
 			[6284] = {
 				level = 21,
 				xp = 1300,
+				next = 5881,
 				choices = { { 16891, 1 }, { 16894, 1 } },
+				required = { { 16192, 1 } },
 				objectives = { { "item", 1 } },
 				givers = { { "object", 177904 } },
+				enders = { { "npc", 11860 } },
 				texts = {
 					esES = {
 						title = "Aracnofobia",
 						text = "Advertencia: Penetra en el Cañón Sishir al oeste de aquí por tu cuenta y riesgo.\n\nBesseleth y sus hijos del bosque de ocho patas, han reclamado este cañón como su guarida de telarañas.\n\nMaggran Ligatierra en el Refugio Roca del Sol, ha puesto precio a la cabeza de Besseleth. Mátala y lleva una prueba de su muerte a Maggran. Recibirás una recompensa por poner fin a la amenaza de ocho patas.",
 						objective = "Mata a Besseleth y lleva el colmillo de Besseleth a Maggran en el Refugio Roca del Sol.",
+						progress = "Besseleth es una depredadora despiadada... Temo por aquellos que viajan por la Senda de las Tejedoras por la noche. Es por la noche cuando ella y sus hijos salen en busca de viajeros inocentes. Yo fui víctima de su enorme colmillo de la muerte pero, por suerte, conseguí escaparme y salir con vida. Daría lo que fuera por ver a ese monstruo destruido.",
+						completion = "¡Buena cacería, $N! Besseleth es una vieja depredadora de esta zona... No la echaré de menos. Acepta esta recompensa por ser el campeón del bosque.\n\n<Maggran se frota la herida causada por Besseleth.>\n\nQuizás ahora, muchos más irán al Refugio Roca del Sol sin temer lo que acecha en la oscuridad.",
 						objectives = { "Colmillo de Besseleth" },
+					},
+				},
+			},
+			[6301] = {
+				level = 23,
+				money = 1200,
+				xp = 1400,
+				objectives = { { "item", 10 } },
+				givers = { { "npc", 11864 } },
+				texts = {
+					esES = {
+						title = "El ciclo del renacimiento",
+						text = "La avaricia industrial y la guerra continua han destrozado las tierras de Espolón. Solo la bendición de la Madre Tierra podría curarlas.\n\n$N, necesito que busques una semilla especial, la semilla de Gaia. Solo es posible encontrarlas en Sierra Espolón, al norte del Refugio Roca del Sol en el Lago Mirkfallon, cerca de la orilla.\n\nCuando me traigas las semillas, las imbuiré de poder chamanístico para acelerar su crecimiento.",
+						objective = "Tammra Windfield, en el Refugio Roca dle Sol, quiere que le consigas 10 semillas de Gaia.",
+						objectives = { "Semilla de Gaia" },
 					},
 				},
 			},
@@ -6438,6 +6539,22 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[6393] = {
+				level = 25,
+				money = 1800,
+				xp = 2000,
+				objectives = { { "item", 10 } },
+				givers = { { "npc", 11862 } },
+				enders = { { "npc", 11862 } },
+				texts = {
+					esES = {
+						title = "Guerra elemental",
+						text = "El Tribunal de las Mareas me ha enviado a declarar la guerra a los elementales de fuego que habitan aquí, en Sierra Espolón. Neptulon el Cazamareas, Señor de todos los elementales de agua, tiene un interés personal en extinguir a nuestros feroces parientes.\n\n$N, puedes ayudarme a conseguir el favor del Tribunal destruyendo a los elementales de fuego de La Vega Carbonizada. Al ser destruidos, los elementos de fuego dejan incendritas. Tráemelas y recibirás una recompensa.",
+						objective = "Lleva 10 incendritas a Tsunaman en el Refugio Roca del Sol.",
+						objectives = { "Incendritas" },
+					},
+				},
+			},
 			[6394] = {
 				level = 4,
 				money = 150,
@@ -6478,12 +6595,34 @@ pack.categories.quests = function()
 				level = 18,
 				money = 700,
 				xp = 500,
+				next = 6301,
 				givers = { { "npc", 11857 } },
+				enders = { { "npc", 11864 } },
 				texts = {
 					esES = {
 						title = "Kaya está viva",
 						text = "Vete a dar las buenas noticias a Tammra Campovento, la tía de Kaya. Está en el Refugio Roca del Sol. ¡Kaya está viva! Pensábamos que la habíamos perdido tras el brutal ataque a nuestra aldea. Sigue el camino hacia el oeste para llegar al Refugio Roca del Sol.",
 						objective = "Da las buenas noticias a Tammra Campovento en el Refugio Roca del Sol.",
+						completion = "¡Cielos santos, mi sobrina Kaya está viva! Esto sí que es una buena noticia. Gracias, BARON.",
+					},
+				},
+			},
+			[6421] = {
+				level = 18,
+				money = 1000,
+				xp = 675,
+				next = 6481,
+				required = { { 16581, 10 } },
+				objectives = { { "item", 10 }, { "event", 1 } },
+				enders = { { "npc", 11861 } },
+				texts = {
+					esES = {
+						title = "Barranco del Alud",
+						text = "Aquí en el Espolón pasa algo. ¿Sientes la tensión en el aire, $N?\n\nAl sureste de aquí existe una profunda caverna en el Barranco del Alud. Los kobolds de allí están extrayendo un extraño mineral llamado resonita. Necesito que me traigas algunas muestras para poder entender lo que sucede allí. También necesito que investigues las profundidades de la cueva.\n\nVe allí, joven $C. Tenemos que saber lo que se oculta bajo esas montañas.",
+						objective = "Explora las profundidades de la cueva del Barranco del Alud y lleva 10 cristales de resonita Mor'rogal en el Refugio Roca del Sol para que los investigue.",
+						progress = "¿Qué has descubierto del Barranco del Alud? Recuerdo una leyenda que habla sobre la resonita... Aunque no lo sé con toda certeza. Quizás si supiéramos lo que yace en el fondo de la cueva, podríamos descubrir sus malignas intenciones.",
+						completion = "Ah, ¡sí! ¡Eso es! Los cristales de resonita tienen una traza de magia terránea. Los kobolds deben haber cavado muy profundo para encontrarlos.\n\nLa leyenda cuenta que los terráneos son criaturas elementales creadas por los Titanes. Los utilizaban para construir la tierra sobre la que caminamos. Esto constituye una amenaza que no podemos ignorar.\n\n<Mor'rogal asiente con la cabeza>\n\nQuizás pueda encantarte estas muestras de mineral para que las uses para desbaratar la conspiración kóbold.",
+						objectives = { "Cristal de resonita", "Investiga la Cueva del Barranco del Alud" },
 					},
 				},
 			},
@@ -6516,6 +6655,25 @@ pack.categories.quests = function()
 						objective = "Xen'zilla, en Malaka'Jin, necesita que mates 10 trepadores musgondo y 7 escupevenenos musgondo.",
 						completion = "¡Genial, colega! Buenas noticias, a lo mejor esta noche tendremos menos invitados no deseados para cenar.\n\nMuchas gracias, $N. Estamos en deuda contigo eternamente.",
 						objectives = { "Trepador Musgondo", "Escupeveneno Musgondo" },
+					},
+				},
+			},
+			[6481] = {
+				level = 20,
+				xp = 925,
+				choices = { { 16981, 1 }, { 1306, 1 }, { 270010, 1 } },
+				required = { { 16603, 1 } },
+				objectives = { { "monster", 1 } },
+				givers = { { "npc", 11861 } },
+				enders = { { "npc", 11861 } },
+				texts = {
+					esES = {
+						title = "El despertar del terráneo",
+						text = "Has descubierto una oscura amenaza para la tierra, $C. El barril de resonita que has encontrado en esa cueva, contiene a un terráneo dormido llamado Goggeroc.\n\nHe cambiado la mezcla de los cristales de resonita que encontraste con mis poderes chamanísticos. Coge el cristal de resonita encantado y abre el barril de resonita que contiene al terráneo.\n\nAl despertarse, Goggeroc estará debilitado... ¡Mátale, $N!",
+						objective = "Abre el barril de resonita con el cristal de resonita encantado y, a continuación, mata a Goggeroc. Vuelve a ver a Mor'rogal para contarle lo ocurrido y entregarle el cristal de resonita encantado.",
+						progress = "Me temo que si no ponemos fin a esta amenaza inmediatamente, perderemos todo Espolón. De ningún modo se puede igualar el poder de un terráneo. Cuando se despierte, Goggeroc estará debilitado a causa del largo sueño y será la oportunidad perfecta... Tenemos que aprovecharla. Ahora vete, $N.",
+						completion = "¡Traes buenas noticias, $C! Temo las posibilidades de lo que significaría un terráneo para Kalimdor.\n\nMatar a Goggeroc era algo digno de un héroe. Lo has hecho bien; Espolón y Kalimdor están en deuda contigo, noble $C.\n\nAcepta esto como recompensa.",
+						objectives = { "Goggeroc" },
 					},
 				},
 			},
@@ -6640,6 +6798,18 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[6562] = {
+				level = 22,
+				xp = 440,
+				givers = { { "npc", 11862 } },
+				texts = {
+					esES = {
+						title = "Problemas en las profundidades",
+						text = "Je'neu Sancrea necesita ayuda. Se encuentra en la Avanzada de Zoram'gar en Vallefresno. El bosque de los elfos de noche se encuentra al norte de Sierra Espolón. Puedes llegar hasta allí viajando por Risco Cortaviento o dirigiéndote hacia el norte a través de Los Baldíos. La Ensenada de Zoram está bastante al oeste del bosque. Ten cuidado, $N. Allí hay fuerzas que no se tomarán con alegría tu presencia.",
+						objective = "Habla con Je'neu Sancrea en Vallefresno.",
+					},
+				},
+			},
 			[6571] = {
 				level = 27,
 				xp = 2750,
@@ -6757,6 +6927,24 @@ pack.categories.quests = function()
 			[7814] = {
 				level = 60,
 				givers = { { "npc", 14729 } },
+				texts = {
+					esES = {
+						title = "Un donativo de seda",
+					},
+				},
+			},
+			[7820] = {
+				level = 60,
+				givers = { { "npc", 14728 } },
+				texts = {
+					esES = {
+						title = "Un donativo de lana",
+					},
+				},
+			},
+			[7821] = {
+				level = 60,
+				givers = { { "npc", 14728 } },
 				texts = {
 					esES = {
 						title = "Un donativo de seda",
@@ -7014,6 +7202,25 @@ pack.categories.quests = function()
 						title = "Baxtan: Sobre la magia destructiva",
 						progress = "¿Traes algo que añadir a nuestra colección?",
 						completion = "Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.\n\nSi descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.",
+					},
+				},
+			},
+			[86576] = {
+				level = 26,
+				money = 2000,
+				xp = 2100,
+				rewards = { { 281252, 1 } },
+				required = { { 277936, 15 } },
+				objectives = { { "item", 15 } },
+				givers = { { "npc", 11860 } },
+				enders = { { "npc", 11861 } },
+				texts = {
+					esES = {
+						title = "Los dijes Furia sangrienta",
+						text = "Además de propagar su inmundicia por toda la Vega Carbonizada, las arpías Furia sangrienta roban cualquier objeto brillante que encuentran. Me han dicho que coleccionan una variedad de piedrasoles doradas como decoración. Yo no tengo uso para semejantes objetos, pero Mor'rogal ha comentado alguna vez que sí los utiliza.\n\nMientras luchas contra las arpías en la vega, presta atención por si ves piedrasoles relumbrantes. Llévale las que encuentres a Mor'rogal, en las colinas de allí arriba.",
+						objective = "Llévale 15 piedrasoles relumbrantes a Mor'rogal.",
+						progress = "Tengo importantes asuntos de los que ocuparme, $C. Date prisa.",
+						objectives = { "Piedrasol relumbrante" },
 					},
 				},
 			},
@@ -7988,14 +8195,17 @@ pack.categories.quests = function()
 			[96261] = {
 				level = 30,
 				xp = 3050,
+				next = 96294,
 				rewards = { { 276895, 1 } },
 				objectives = { { "monster", 1 } },
 				givers = { { "npc", 259118 } },
+				enders = { { "npc", 259118 } },
 				texts = {
 					esES = {
 						title = "La madre de linaje",
 						text = "Como acostumbra a ocurrir con infestaciones como la que tenemos en Altopenumbra, una única matriarca poderosa conduce a menudo a un rápido aumento de la población de arañas hostiles.\n\nSi queremos librarnos de estas bestias de una vez por todas, vamos a tener que dar con la progenitora y acabar con ella. Cuando vayas a Altopenumbra, busca a la madre de linaje y destrúyela. Te aconsejo que lleves compañía y te esperes cualquier cosa. No parecen ser arañas normales y corrientes.",
 						objective = "Mata a la madre de linaje Valraxx en Altopenumbra.",
+						completion = "¿Muertos reanimados? ¿La madre de linaje era un elfo de la noche? Son noticias preocupantes. No puedo sino preguntarme qué significará todo esto... Temo que sea algo de lo que haya que ocuparse más adelante.\n\nGracias, $N. Has hecho un gran servicio al Anillo de la Tierra y el pueblo de Mulgore.",
 						objectives = { "Madre de linaje Valraxx" },
 					},
 				},
@@ -8004,7 +8214,6 @@ pack.categories.quests = function()
 				level = 30,
 				money = 1400,
 				xp = 1850,
-				next = 96261,
 				required = { { 273659, 1 } },
 				objectives = { { "log", 1 } },
 				enders = { { "npc", 259118 } },
@@ -8600,13 +8809,17 @@ pack.categories.quests = function()
 				money = 175,
 				xp = 210,
 				rewards = { { 281040, 5 } },
+				required = { { 278078, 1 } },
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 269068 } },
+				enders = { { "npc", 269068 } },
 				texts = {
 					esES = {
 						title = "Tradiciones de la cima",
 						text = "Bendiciones de An'she, amigo.\n\nTenemos la costumbre de esparcir incienso al viento, y me preguntaba si te interesaría honrar esta tradición.\n\nPara elaborar el incienso necesario, deberás ir al alto central para comprarle hierbas a Nida, cedro a Nata e hilo tendinoso a Mahu. También necesitarás comprarle sílex y yesca ceremoniales a Naal, que está en el alto superior. Cuando tengas estos objetos, mézclalos y espárcelos desde el acantilado orientado al sur que hay en el Alto de los Cazadores.\n\nVerás una esterilla e incienso en el lugar de la ceremonia.",
 						objective = "Compra un fardo de hierbas a Nida la herborista, un fardo de ramas de cedro a Nata la proveedora de encantamientos, hilo tendinoso a Mahu el proveedor de suministros de peletería, y sílex y yesca ceremoniales a Naal el proveedor de artículos de cocina.\n\nCombina los objetos y esparce el incienso desde el Alto de los Cazadores.",
+						progress = "Hay muchas ocasiones oportunas para esparcir incienso al viento. Puedes pedirle a la Madre Tierra que vele por alguien, que bendiga una cacería, celebrar una ocasión especial o incluso pedir consejo a nuestros antepasados.\n\nO puedes hacerlo por otra razón completamente distinta.\n\nAunque el acto se realiza con reverencia, no es estrictamente una ceremonia. Por lo general, se siguen ciertos pasos tradicionales, pero cada tribu tiene sus propias prácticas.",
+						completion = "Lo has hecho bien.\n\nGracias por tomarte la molestia de llevar a cabo una de nuestras tradiciones más antiguas, $R. Espero que, durante tus viajes, encuentres muchos motivos por los que sentirte agradecido.\n\nSi alguna vez quieres volver a realizar el ritual, podrás comprar los componentes que te envié a recoger.\n\nQue la calidez de An'she te acompañe.",
 						objectives = { "Incienso creado" },
 					},
 				},
@@ -9460,6 +9673,8 @@ pack.categories.quests = function()
 			[4047] = { esES = "Zor Soliárbol" },
 			[4049] = { esES = "Seereth Rompepedras" },
 			[4078] = { esES = "Collin Mauren" },
+			[4198] = { esES = "Braelyn Manofuego" },
+			[4201] = { esES = "Ziz Fizziks" },
 			[4486] = { esES = "Genavie Callow" },
 			[4551] = { esES = "Michael Garrett" },
 			[4556] = { esES = "Gordon Wendham" },
@@ -9516,6 +9731,10 @@ pack.categories.quests = function()
 			[11833] = { esES = "Rahauro" },
 			[11835] = { esES = "Theodore Griffs" },
 			[11857] = { esES = "Makaba Patatleta" },
+			[11860] = { esES = "Ligaterra Maggram" },
+			[11861] = { esES = "Mor'rogal" },
+			[11862] = { esES = "Tsunaman" },
+			[11864] = { esES = "Tammra Campovento" },
 			[12696] = { esES = "Senani Truenozón" },
 			[12718] = { esES = "Gurda Cicafuria" },
 			[12724] = { esES = "Pixie" },
@@ -9529,6 +9748,7 @@ pack.categories.quests = function()
 			[14242] = { esES = "Sulhasa" },
 			[14722] = { esES = "Clavicus Knavingham" },
 			[14726] = { esES = "Rashona Straglash" },
+			[14728] = { esES = "Rumstag Zangenio" },
 			[14729] = { esES = "Ralston Farnsley" },
 			[14843] = { esES = "Kruban Filoscuro" },
 			[15350] = { esES = "Belisario de la Horda" },
