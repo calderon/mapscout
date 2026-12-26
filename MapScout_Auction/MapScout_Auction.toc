@@ -5,7 +5,7 @@
 ## Notes-esMX: Muestra en los objetos de MapScout el último precio de subasta que vio Auctionator. Solo se carga con Auctionator.
 ## Author: Daniel Calderón
 # x-release-please-start-version
-## Version: 2.8.0
+## Version: 2.9.0
 # x-release-please-end
 ## Category: Map
 ## IconTexture: Interface\AddOns\MapScout\Media\icon
