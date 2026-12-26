@@ -1425,11 +1425,14 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 2540:1421:607:645,2540,esES,Serpiente Dalaran,15,,1421,0.6079,0.6454,hostile
 2540:1421:612:642,2540,esES,Serpiente Dalaran,17,,1421,0.6127,0.6422,hostile
 2540:1421:628:649,2540,esES,Serpiente Dalaran,16,,1421,0.6281,0.6499,hostile
+2960:1412:365:139,2960,esES,Lobo alfa de pradera,9,,1412,0.3653,0.139,hostile
 2960:1412:423:200,2960,esES,Lobo alfa de pradera,9,,1412,0.4235,0.2005,hostile
 2960:1412:427:200,2960,esES,Lobo alfa de pradera,10,,1412,0.4279,0.2001,hostile
 2964:1412:395:203,2964,esES,Hechicera Viento Furioso,10,,1412,0.3953,0.2035,hostile
 2964:1412:400:189,2964,esES,Hechicera Viento Furioso,10,,1412,0.4001,0.189,hostile
+2964:1412:405:180,2964,esES,Hechicera Viento Furioso,10,,1412,0.4052,0.1806,hostile
 2964:1412:405:196,2964,esES,Hechicera Viento Furioso,9,,1412,0.4051,0.1966,hostile
+2964:1412:405:198,2964,esES,Hechicera Viento Furioso,9,,1412,0.4053,0.198,hostile
 2964:1412:497:176,2964,esES,Hechicera Viento Furioso,10,,1412,0.4976,0.1763,hostile
 2964:1412:497:185,2964,esES,Hechicera Viento Furioso,9,,1412,0.4972,0.185,hostile
 2964:1412:498:193,2964,esES,Hechicera Viento Furioso,10,,1412,0.4983,0.193,hostile
@@ -1445,7 +1448,9 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 2965:1412:400:183,2965,esES,Matriarca Viento Furioso,11,,1412,0.4004,0.1836,hostile
 2965:1412:400:195,2965,esES,Matriarca Viento Furioso,10,,1412,0.4009,0.1958,hostile
 2965:1412:402:179,2965,esES,Matriarca Viento Furioso,10,,1412,0.4023,0.1796,hostile
+2965:1412:403:204,2965,esES,Matriarca Viento Furioso,11,,1412,0.4037,0.2045,hostile
 2965:1412:404:194,2965,esES,Matriarca Viento Furioso,10,,1412,0.4045,0.1945,hostile
+2965:1412:405:188,2965,esES,Matriarca Viento Furioso,11,,1412,0.4054,0.1881,hostile
 2965:1412:406:175,2965,esES,Matriarca Viento Furioso,10,,1412,0.4066,0.1754,hostile
 2965:1412:497:174,2965,esES,Matriarca Viento Furioso,10,,1412,0.4976,0.1743,hostile
 2965:1412:497:180,2965,esES,Matriarca Viento Furioso,10,,1412,0.4974,0.18,hostile
@@ -2446,22 +2451,231 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3939:1413:584:239,3939,esES,Lobo Crines de Acero,8,,1413,0.5849,0.2399,hostile
 3939:1413:586:272,3939,esES,Lobo Crines de Acero,8,,1413,0.5861,0.2724,hostile
 3939:1413:589:242,3939,esES,Lobo Crines de Acero,7,,1413,0.5894,0.2425,hostile
+3988:1442:613:518,3988,esES,Operador de Ventura y Cía.,20,,1442,0.6132,0.5181,hostile
+3988:1442:621:525,3988,esES,Operador de Ventura y Cía.,20,,1442,0.6219,0.5253,hostile
+3988:1442:625:538,3988,esES,Operadora de Ventura y Cía.,19,,1442,0.6258,0.5389,hostile
+3989:1442:607:540,3989,esES,Leñero de Ventura y Cía.,19,1062:1,1442,0.6074,0.5404,hostile
+3989:1442:609:549,3989,esES,Leñero de Ventura y Cía.,18,1062:1,1442,0.6092,0.5492,hostile
+3989:1442:617:549,3989,esES,Leñero de Ventura y Cía.,19,1062:1,1442,0.6176,0.549,hostile
+3989:1442:623:551,3989,esES,Leñero de Ventura y Cía.,19,1062:1,1442,0.6236,0.551,hostile
+3989:1442:624:544,3989,esES,Leñero de Ventura y Cía.,18,1062:1,1442,0.624,0.5444,hostile
+3989:1442:635:534,3989,esES,Leñero de Ventura y Cía.,19,1062:1,1442,0.6357,0.5349,hostile
+3989:1442:635:547,3989,esES,Leñero de Ventura y Cía.,18,1062:1,1442,0.635,0.5477,hostile
+3989:1442:642:569,3989,esES,Leñero de Ventura y Cía.,19,1062:1,1442,0.6428,0.5691,hostile
+3989:1442:644:561,3989,esES,Leñero de Ventura y Cía.,19,1062:1,1442,0.6445,0.5617,hostile
+3989:1442:652:536,3989,esES,Leñero de Ventura y Cía.,19,1062:1,1442,0.652,0.5366,hostile
+3989:1442:660:520,3989,esES,Leñero de Ventura y Cía.,19,1062:1,1442,0.6608,0.5201,hostile
+3991:1442:607:540,3991,esES,Deforestador de Ventura y Cía.,19,,1442,0.6074,0.5404,hostile
+3991:1442:611:516,3991,esES,Deforestador de Ventura y Cía.,20,,1442,0.6117,0.5168,hostile
+3991:1442:649:518,3991,esES,Deforestador de Ventura y Cía.,19,,1442,0.6495,0.5183,hostile
+3991:1442:651:523,3991,esES,Deforestador de Ventura y Cía.,20,,1442,0.6511,0.523,hostile
+3991:1442:651:532,3991,esES,Deforestador de Ventura y Cía.,20,,1442,0.6513,0.5324,hostile
+3991:1442:657:515,3991,esES,Deforestador de Ventura y Cía.,19,,1442,0.6574,0.5158,hostile
+3991:1442:661:519,3991,esES,Deforestador de Ventura y Cía.,20,,1442,0.6611,0.5199,hostile
+3991:1442:663:513,3991,esES,Deforestador de Ventura y Cía.,20,,1442,0.6637,0.5135,hostile
 4005:1442:557:762,4005,esES,Trepador Musgondo,17,6461:1,1442,0.5579,0.7627,hostile
 4005:1442:595:748,4005,esES,Trepador Musgondo,17,6461:1,1442,0.5953,0.7484,hostile
 4005:1442:596:782,4005,esES,Trepador Musgondo,16,6461:1,1442,0.5965,0.7821,hostile
 4005:1442:602:759,4005,esES,Trepador Musgondo,17,6461:1,1442,0.6025,0.7595,hostile
 4005:1442:603:769,4005,esES,Trepador Musgondo,16,6461:1,1442,0.603,0.7691,hostile
+4005:1442:641:927,4005,esES,Trepador Musgondo,17,,1442,0.6419,0.9278,hostile
 4005:1442:644:940,4005,esES,Trepador Musgondo,17,6461:1,1442,0.6444,0.9409,hostile
 4005:1442:649:934,4005,esES,Trepador Musgondo,17,6461:1,1442,0.6498,0.9347,hostile
 4005:1442:652:840,4005,esES,Trepador Musgondo,17,6461:1,1442,0.652,0.8405,hostile
 4005:1442:672:880,4005,esES,Trepador Musgondo,16,6461:1,1442,0.6722,0.8806,hostile
 4006:1442:547:727,4006,esES,Tejerred Musgondo,19,,1442,0.5474,0.7275,hostile
+4007:1442:484:446,4007,esES,Escupeveneno Musgondo,18,,1442,0.4844,0.446,hostile
+4007:1442:490:438,4007,esES,Escupeveneno Musgondo,17,,1442,0.49,0.4381,hostile
+4007:1442:503:407,4007,esES,Escupeveneno Musgondo,17,,1442,0.5038,0.4077,hostile
+4007:1442:506:402,4007,esES,Escupeveneno Musgondo,17,,1442,0.5065,0.402,hostile
+4007:1442:509:413,4007,esES,Escupeveneno Musgondo,17,,1442,0.5098,0.4134,hostile
+4007:1442:523:612,4007,esES,Escupeveneno Musgondo,17,,1442,0.5232,0.6128,hostile
+4007:1442:525:614,4007,esES,Escupeveneno Musgondo,17,,1442,0.5255,0.614,hostile
 4007:1442:526:744,4007,esES,Escupeveneno Musgondo,17,6461:2,1442,0.5261,0.7445,hostile
 4007:1442:532:744,4007,esES,Escupeveneno Musgondo,18,6461:2,1442,0.5323,0.7445,hostile
 4007:1442:533:727,4007,esES,Escupeveneno Musgondo,18,6461:2,1442,0.5339,0.7275,hostile
 4007:1442:535:750,4007,esES,Escupeveneno Musgondo,18,6461:2,1442,0.5353,0.7507,hostile
 4007:1442:536:745,4007,esES,Escupeveneno Musgondo,18,6461:2,1442,0.5368,0.7452,hostile
 4007:1442:537:734,4007,esES,Escupeveneno Musgondo,17,6461:2,1442,0.5372,0.7341,hostile
+4007:1442:593:604,4007,esES,Escupeveneno Musgondo,18,,1442,0.5932,0.6048,hostile
+4007:1442:609:662,4007,esES,Escupeveneno Musgondo,18,,1442,0.6092,0.6628,hostile
+4007:1442:614:586,4007,esES,Escupeveneno Musgondo,18,,1442,0.6148,0.5865,hostile
+4009:1442:483:363,4009,esES,Tormentabisal enfurecido,18,,1442,0.4833,0.363,hostile
+4009:1442:487:366,4009,esES,Tormentabisal enfurecido,19,,1442,0.4871,0.3668,hostile
+4009:1442:488:359,4009,esES,Tormentabisal enfurecido,18,,1442,0.4883,0.3593,hostile
+4009:1442:501:366,4009,esES,Tormentabisal enfurecido,18,,1442,0.501,0.3669,hostile
+4009:1442:590:601,4009,esES,Tormentabisal enfurecido,18,,1442,0.5908,0.6012,hostile
+4011:1442:614:586,4011,esES,Alargullo joven,19,,1442,0.6148,0.5865,hostile
+4016:1442:325:100,4016,esES,Dragón clarividente,25,,1442,0.3257,0.1006,hostile
+4016:1442:403:107,4016,esES,Dragón clarividente,24,,1442,0.4036,0.1075,hostile
+4017:1442:320:119,4017,esES,Dragón vidente Wily,27,,1442,0.3201,0.1199,hostile
+4017:1442:350:158,4017,esES,Dragón vidente Wily,27,,1442,0.3509,0.1582,hostile
+4018:1442:349:160,4018,esES,Antlered Maledictor,22,,1442,0.3495,0.1604,neutral
+4018:1442:357:166,4018,esES,Antlered Maledictor,22,,1442,0.3571,0.1664,neutral
+4018:1442:382:161,4018,esES,Antlered Maledictor,22,,1442,0.3828,0.1617,neutral
+4018:1442:385:106,4018,esES,Antlered Maledictor,23,,1442,0.3855,0.1069,neutral
+4018:1442:397:100,4018,esES,Antlered Maledictor,23,,1442,0.3978,0.1004,neutral
+4018:1442:397:172,4018,esES,Antlered Maledictor,23,,1442,0.3974,0.172,neutral
+4018:1442:400:86,4018,esES,Antlered Maledictor,22,,1442,0.4001,0.0863,neutral
+4018:1442:443:256,4018,esES,Antlered Maledictor,22,,1442,0.4431,0.2568,neutral
+4018:1442:444:211,4018,esES,Antlered Maledictor,22,,1442,0.4444,0.2117,neutral
+4018:1442:447:249,4018,esES,Antlered Maledictor,22,,1442,0.4478,0.249,neutral
+4018:1442:450:204,4018,esES,Antlered Maledictor,23,,1442,0.45,0.204,neutral
+4018:1442:450:227,4018,esES,Antlered Maledictor,22,,1442,0.4502,0.2279,neutral
+4018:1442:454:220,4018,esES,Antlered Maledictor,22,,1442,0.4542,0.2209,neutral
+4018:1442:467:318,4018,esES,Antlered Maledictor,23,,1442,0.4679,0.3181,neutral
+4018:1442:467:375,4018,esES,Antlered Maledictor,23,,1442,0.4676,0.3756,neutral
+4018:1442:474:331,4018,esES,Antlered Maledictor,22,,1442,0.4743,0.3313,neutral
+4018:1442:476:335,4018,esES,Antlered Maledictor,23,,1442,0.476,0.3357,neutral
+4018:1442:495:372,4018,esES,Antlered Maledictor,22,,1442,0.4954,0.3721,neutral
+4018:1442:496:345,4018,esES,Antlered Maledictor,23,,1442,0.4967,0.3458,neutral
+4018:1442:502:355,4018,esES,Antlered Maledictor,23,,1442,0.5027,0.3553,neutral
+4018:1442:505:376,4018,esES,Antlered Maledictor,22,,1442,0.5058,0.3762,neutral
+4018:1442:506:352,4018,esES,Antlered Maledictor,22,,1442,0.5063,0.3524,neutral
+4019:1442:386:94,4019,esES,Gran potro,25,,1442,0.386,0.0945,neutral
+4019:1442:392:81,4019,esES,Gran potro,25,,1442,0.3929,0.0817,neutral
+4019:1442:400:86,4019,esES,Gran potro,24,,1442,0.4001,0.0863,neutral
+4020:1442:368:180,4020,esES,Bestia de savia,22,,1442,0.3686,0.1802,hostile
+4020:1442:476:355,4020,esES,Bestia de savia,23,,1442,0.4768,0.355,hostile
+4020:1442:479:363,4020,esES,Bestia de savia,22,,1442,0.4793,0.3632,hostile
+4020:1442:483:358,4020,esES,Bestia de savia,22,,1442,0.483,0.3589,hostile
+4020:1442:483:363,4020,esES,Bestia de savia,22,,1442,0.4833,0.363,hostile
+4020:1442:489:359,4020,esES,Bestia de savia,23,,1442,0.4892,0.3591,hostile
+4020:1442:496:353,4020,esES,Bestia de savia,23,,1442,0.4969,0.3538,hostile
+4020:1442:499:376,4020,esES,Bestia de savia,22,,1442,0.4999,0.3765,hostile
+4020:1442:505:351,4020,esES,Bestia de savia,23,,1442,0.5056,0.351,hostile
+4020:1442:505:369,4020,esES,Bestia de savia,22,,1442,0.5056,0.3693,hostile
+4020:1442:513:349,4020,esES,Bestia de savia,22,,1442,0.5137,0.3491,hostile
+4021:1442:398:146,4021,esES,Bestia de savia corrosiva,24,,1442,0.3984,0.1465,hostile
+4022:1442:302:631,4022,esES,Arpía Furia Sangrienta,24,6282:1,1442,0.3023,0.631,hostile
+4022:1442:306:637,4022,esES,Arpía Furia Sangrienta,23,6282:1,1442,0.3064,0.6376,hostile
+4022:1442:308:632,4022,esES,Arpía Furia Sangrienta,23,6282:1,1442,0.3083,0.6327,hostile
+4022:1442:311:632,4022,esES,Arpía Furia Sangrienta,24,6282:1,1442,0.311,0.6326,hostile
+4022:1442:317:674,4022,esES,Arpía Furia Sangrienta,24,6282:1,1442,0.3179,0.6746,hostile
+4022:1442:319:658,4022,esES,Arpía Furia Sangrienta,24,6282:1,1442,0.3199,0.6584,hostile
+4022:1442:321:642,4022,esES,Arpía Furia Sangrienta,24,6282:1,1442,0.3214,0.6421,hostile
+4022:1442:324:664,4022,esES,Arpía Furia Sangrienta,24,6282:1,1442,0.3241,0.6649,hostile
+4022:1442:325:661,4022,esES,Arpía Furia Sangrienta,23,6282:1,1442,0.3252,0.6615,hostile
+4022:1442:326:639,4022,esES,Arpía Furia Sangrienta,23,6282:1,1442,0.3266,0.639,hostile
+4022:1442:327:634,4022,esES,Arpía Furia Sangrienta,23,6282:1,1442,0.3279,0.6343,hostile
+4022:1442:327:655,4022,esES,Arpía Furia Sangrienta,23,6282:1,1442,0.3273,0.6555,hostile
+4023:1442:290:715,4023,esES,Malapluma Furia Sangrienta,25,6282:4,1442,0.2903,0.7155,hostile
+4023:1442:298:680,4023,esES,Malapluma Furia Sangrienta,25,6282:4,1442,0.2983,0.6804,hostile
+4023:1442:300:687,4023,esES,Malapluma Furia Sangrienta,26,6282:4,1442,0.3001,0.6877,hostile
+4023:1442:302:681,4023,esES,Malapluma Furia Sangrienta,26,6282:4,1442,0.3023,0.6811,hostile
+4023:1442:302:703,4023,esES,Malapluma Furia Sangrienta,26,6282:4,1442,0.3023,0.7031,hostile
+4023:1442:347:689,4023,esES,Malapluma Furia Sangrienta,25,6282:4,1442,0.3479,0.6899,hostile
+4023:1442:355:675,4023,esES,Malapluma Furia Sangrienta,26,6282:4,1442,0.3553,0.6752,hostile
+4023:1442:364:678,4023,esES,Malapluma Furia Sangrienta,26,6282:4,1442,0.3642,0.6788,hostile
+4024:1442:284:677,4024,esES,Destripadora Furia Sangrienta,26,6282:3,1442,0.2842,0.6778,hostile
+4024:1442:294:695,4024,esES,Destripadora Furia Sangrienta,26,6282:3,1442,0.2943,0.6959,hostile
+4024:1442:296:692,4024,esES,Destripadora Furia Sangrienta,26,6282:3,1442,0.2964,0.6927,hostile
+4024:1442:296:713,4024,esES,Destripadora Furia Sangrienta,26,6282:3,1442,0.2966,0.7131,hostile
+4024:1442:299:704,4024,esES,Destripadora Furia Sangrienta,25,6282:3,1442,0.2998,0.7041,hostile
+4024:1442:355:675,4024,esES,Destripadora Furia Sangrienta,26,6282:3,1442,0.3553,0.6752,hostile
+4024:1442:361:682,4024,esES,Destripadora Furia Sangrienta,26,6282:3,1442,0.3614,0.6826,hostile
+4024:1442:371:666,4024,esES,Destripadora Furia Sangrienta,25,6282:3,1442,0.3713,0.6667,hostile
+4025:1442:311:632,4025,esES,Emboscador Furia Sangrienta,24,6282:2,1442,0.311,0.6326,hostile
+4025:1442:313:632,4025,esES,Emboscador Furia Sangrienta,23,6282:2,1442,0.3133,0.6328,hostile
+4025:1442:313:674,4025,esES,Emboscador Furia Sangrienta,24,6282:2,1442,0.3135,0.6741,hostile
+4025:1442:314:667,4025,esES,Emboscador Furia Sangrienta,23,6282:2,1442,0.3144,0.6677,hostile
+4025:1442:321:627,4025,esES,Emboscador Furia Sangrienta,24,6282:2,1442,0.3217,0.6273,hostile
+4025:1442:321:633,4025,esES,Emboscador Furia Sangrienta,23,6282:2,1442,0.3213,0.633,hostile
+4025:1442:321:648,4025,esES,Emboscador Furia Sangrienta,23,6282:2,1442,0.3216,0.6486,hostile
+4025:1442:327:639,4025,esES,Emboscador Furia Sangrienta,23,6282:2,1442,0.3272,0.6395,hostile
+4025:1442:341:626,4025,esES,Emboscador Furia Sangrienta,23,6282:2,1442,0.3418,0.626,hostile
+4026:1442:301:627,4026,esES,Clamavientos Furia Sangrienta,24,,1442,0.3015,0.6271,hostile
+4026:1442:304:638,4026,esES,Clamavientos Furia Sangrienta,25,,1442,0.3049,0.6386,hostile
+4026:1442:304:642,4026,esES,Clamavientos Furia Sangrienta,25,,1442,0.3048,0.6427,hostile
+4026:1442:306:628,4026,esES,Clamavientos Furia Sangrienta,25,,1442,0.3061,0.6281,hostile
+4026:1442:308:632,4026,esES,Clamavientos Furia Sangrienta,24,,1442,0.3083,0.6327,hostile
+4026:1442:308:639,4026,esES,Clamavientos Furia Sangrienta,25,,1442,0.3083,0.6397,hostile
+4026:1442:316:638,4026,esES,Clamavientos Furia Sangrienta,25,,1442,0.3168,0.6386,hostile
+4026:1442:318:652,4026,esES,Clamavientos Furia Sangrienta,25,,1442,0.3188,0.6521,hostile
+4026:1442:322:631,4026,esES,Clamavientos Furia Sangrienta,24,,1442,0.3226,0.6313,hostile
+4027:1442:282:697,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.2828,0.697,hostile
+4027:1442:283:663,4027,esES,Bruja de la Tormenta Furia Sangrienta,27,,1442,0.2833,0.6639,hostile
+4027:1442:284:677,4027,esES,Bruja de la Tormenta Furia Sangrienta,27,,1442,0.2842,0.6778,hostile
+4027:1442:284:683,4027,esES,Bruja de la Tormenta Furia Sangrienta,27,,1442,0.2841,0.6831,hostile
+4027:1442:286:681,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.2869,0.6819,hostile
+4027:1442:290:681,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.2906,0.6819,hostile
+4027:1442:294:695,4027,esES,Bruja de la Tormenta Furia Sangrienta,27,,1442,0.2943,0.6959,hostile
+4027:1442:297:706,4027,esES,Bruja de la Tormenta Furia Sangrienta,27,,1442,0.2976,0.7061,hostile
+4027:1442:302:702,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.3029,0.7027,hostile
+4027:1442:304:705,4027,esES,Bruja de la Tormenta Furia Sangrienta,27,,1442,0.3043,0.7052,hostile
+4027:1442:313:675,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.3138,0.675,hostile
+4027:1442:314:703,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.3143,0.703,hostile
+4027:1442:347:685,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.347,0.6855,hostile
+4027:1442:347:696,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.3472,0.6964,hostile
+4027:1442:348:687,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.3485,0.6876,hostile
+4027:1442:352:685,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.3524,0.6858,hostile
+4027:1442:358:683,4027,esES,Bruja de la Tormenta Furia Sangrienta,27,,1442,0.3588,0.6834,hostile
+4027:1442:371:678,4027,esES,Bruja de la Tormenta Furia Sangrienta,26,,1442,0.3715,0.6782,hostile
+4028:1442:309:626,4028,esES,Anciano carbonizado,26,,1442,0.309,0.6261,hostile
+4028:1442:325:674,4028,esES,Anciano carbonizado,26,,1442,0.3254,0.6749,hostile
+4028:1442:350:668,4028,esES,Anciano carbonizado,26,,1442,0.3509,0.6688,hostile
+4030:1442:304:707,4030,esES,Ancestro Vengativo,29,,1442,0.3043,0.7072,hostile
+4031:1442:314:702,4031,esES,Quimera Fugalante,25,,1442,0.3148,0.7024,hostile
+4031:1442:316:703,4031,esES,Quimera Fugalante,27,,1442,0.3169,0.7033,hostile
+4031:1442:318:706,4031,esES,Quimera Fugalante,27,,1442,0.3185,0.7068,hostile
+4031:1442:320:701,4031,esES,Quimera Fugalante,25,,1442,0.3209,0.701,hostile
+4031:1442:325:697,4031,esES,Quimera Fugalante,27,,1442,0.325,0.6979,hostile
+4031:1442:327:672,4031,esES,Quimera Fugalante,25,,1442,0.3271,0.6723,hostile
+4031:1442:330:705,4031,esES,Quimera Fugalante,27,,1442,0.3306,0.7053,hostile
+4032:1442:300:680,4032,esES,Quimera joven,23,,1442,0.3007,0.6808,hostile
+4032:1442:349:659,4032,esES,Quimera joven,25,,1442,0.3491,0.6591,hostile
+4034:1442:280:661,4034,esES,Filoja enfurecido,25,,1442,0.2803,0.6615,hostile
+4034:1442:320:674,4034,esES,Filoja enfurecido,25,,1442,0.3201,0.6749,hostile
+4036:1442:337:643,4036,esES,Pícaro espíritu flameante,24,,1442,0.3376,0.6437,hostile
+4037:1442:304:670,4037,esES,Devastador ardiente,25,,1442,0.3043,0.6707,hostile
+4037:1442:304:675,4037,esES,Devastador ardiente,25,,1442,0.304,0.6751,hostile
+4037:1442:309:674,4037,esES,Devastador ardiente,25,,1442,0.3091,0.674,hostile
+4037:1442:312:675,4037,esES,Devastador ardiente,24,,1442,0.3128,0.6758,hostile
+4037:1442:312:681,4037,esES,Devastador ardiente,24,,1442,0.3126,0.6817,hostile
+4037:1442:325:673,4037,esES,Devastador ardiente,25,,1442,0.3252,0.6732,hostile
+4037:1442:339:659,4037,esES,Devastador ardiente,25,,1442,0.3391,0.6599,hostile
+4037:1442:350:663,4037,esES,Devastador ardiente,24,,1442,0.3506,0.6632,hostile
+4037:1442:350:668,4037,esES,Devastador ardiente,25,,1442,0.3509,0.6688,hostile
+4038:1442:313:723,4038,esES,Destructor ardiente,27,,1442,0.313,0.7236,hostile
+4038:1442:318:702,4038,esES,Destructor ardiente,27,,1442,0.3185,0.7021,hostile
+4038:1442:320:701,4038,esES,Destructor ardiente,26,,1442,0.3209,0.701,hostile
+4038:1442:320:708,4038,esES,Destructor ardiente,26,,1442,0.3202,0.7088,hostile
+4038:1442:337:705,4038,esES,Destructor ardiente,26,,1442,0.3375,0.7051,hostile
+4038:1442:338:710,4038,esES,Destructor ardiente,27,,1442,0.338,0.71,hostile
+4038:1442:370:708,4038,esES,Destructor ardiente,26,,1442,0.3702,0.7089,hostile
+4042:1442:338:692,4042,esES,Basilisco chamuscado,26,,1442,0.3387,0.6928,hostile
+4044:1442:443:409,4044,esES,Basilisco ennegrecido,23,,1442,0.443,0.4098,hostile
+4051:1442:361:121,4051,esES,Botánico Cenarion,24,1087:3,1442,0.3614,0.1213,hostile
+4051:1442:362:128,4051,esES,Botánico Cenarion,23,1087:3,1442,0.3624,0.1286,hostile
+4051:1442:373:150,4051,esES,Botánico Cenarion,24,1087:3,1442,0.3734,0.1504,hostile
+4051:1442:380:113,4051,esES,Botánico Cenarion,24,1087:3,1442,0.3805,0.1139,hostile
+4053:1442:356:111,4053,esES,Hija de Cenario,24,1087:2,1442,0.3565,0.1111,hostile
+4053:1442:359:129,4053,esES,Hija de Cenario,25,1087:2,1442,0.3593,0.1291,hostile
+4053:1442:365:134,4053,esES,Hija de Cenario,25,1087:2,1442,0.3657,0.1343,hostile
+4053:1442:370:150,4053,esES,Hija de Cenario,23,1087:2,1442,0.3701,0.1502,hostile
+4053:1442:381:128,4053,esES,Hija de Cenario,24,1087:2,1442,0.3816,0.128,hostile
+4057:1442:368:121,4057,esES,Hijo de Cenarius,24,1087:1,1442,0.3688,0.1218,hostile
+4057:1442:368:134,4057,esES,Hijo de Cenarius,25,1087:1,1442,0.3688,0.1344,hostile
+4057:1442:375:117,4057,esES,Hijo de Cenarius,24,1087:1,1442,0.3751,0.1172,hostile
+4067:1442:314:106,4067,esES,Corredor Crepuscular,23,,1442,0.314,0.1061,hostile
+4067:1442:314:125,4067,esES,Corredor Crepuscular,24,,1442,0.3146,0.1259,hostile
+4067:1442:320:120,4067,esES,Corredor Crepuscular,23,,1442,0.3202,0.1209,hostile
+4067:1442:322:100,4067,esES,Corredor Crepuscular,24,,1442,0.3222,0.1007,hostile
+4067:1442:323:107,4067,esES,Corredor Crepuscular,24,,1442,0.323,0.1073,hostile
+4067:1442:328:83,4067,esES,Corredor Crepuscular,23,,1442,0.3286,0.0838,hostile
+4067:1442:328:95,4067,esES,Corredor Crepuscular,23,,1442,0.3285,0.0953,hostile
+4067:1442:329:98,4067,esES,Corredor Crepuscular,24,,1442,0.3299,0.0988,hostile
+4067:1442:331:84,4067,esES,Corredor Crepuscular,24,,1442,0.3319,0.0845,hostile
+4067:1442:332:116,4067,esES,Corredor Crepuscular,24,,1442,0.3329,0.1169,hostile
+4067:1442:335:83,4067,esES,Corredor Crepuscular,24,,1442,0.3357,0.0833,hostile
+4067:1442:336:92,4067,esES,Corredor Crepuscular,23,,1442,0.3366,0.092,hostile
+4067:1442:338:90,4067,esES,Corredor Crepuscular,23,,1442,0.3386,0.0907,hostile
+4067:1442:343:95,4067,esES,Corredor Crepuscular,24,,1442,0.3431,0.0955,hostile
+4067:1442:344:102,4067,esES,Corredor Crepuscular,24,,1442,0.3445,0.1026,hostile
+4067:1442:344:91,4067,esES,Corredor Crepuscular,24,,1442,0.3441,0.0915,hostile
+4067:1442:348:81,4067,esES,Corredor Crepuscular,23,,1442,0.3486,0.0819,hostile
+4067:1442:349:106,4067,esES,Corredor Crepuscular,23,,1442,0.349,0.1063,hostile
+4067:1442:380:166,4067,esES,Corredor Crepuscular,23,,1442,0.3804,0.166,hostile
 4127:1413:419:255,4127,esES,Hiena Dentecenado,16,,1413,0.4197,0.255,hostile
 4127:1413:470:417,4127,esES,Hiena Dentecenado,16,,1413,0.4705,0.4171,hostile
 4127:1413:540:411,4127,esES,Hiena Dentecenado,15,,1413,0.5407,0.4118,hostile
@@ -2478,6 +2692,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 4129:1413:469:560,4129,esES,Gruñidor Dentecenado,19,,1413,0.4695,0.5601,hostile
 4196:1413:433:710,4196,esES,Enjambre silítido,21,,1413,0.4336,0.7108,hostile
 4196:1413:442:698,4196,esES,Enjambre silítido,21,,1413,0.4427,0.6988,hostile
+4263:1442:482:443,4263,esES,Trampedor Musgondo,14,,1442,0.4824,0.4436,hostile
 4263:1442:527:734,4263,esES,Trampedor Musgondo,14,,1442,0.5272,0.7349,hostile
 4263:1442:528:717,4263,esES,Trampedor Musgondo,14,,1442,0.5283,0.7179,hostile
 4263:1442:532:748,4263,esES,Trampedor Musgondo,14,,1442,0.5328,0.748,hostile
@@ -2507,11 +2722,16 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 5780:1414:527:545,5780,esES,Ectoplasma clonado,17,,1414,0.5273,0.5455,hostile
 5780:1414:527:547,5780,esES,Ectoplasma clonado,16,,1414,0.5277,0.5471,hostile
 5780:1414:528:548,5780,esES,Ectoplasma clonado,16,,1414,0.5281,0.548,hostile
+5806:1442:368:121,5806,esES,Aliado Antárbol,24,,1442,0.3688,0.1218,hostile
+5806:1442:368:134,5806,esES,Aliado Antárbol,25,,1442,0.3688,0.1344,hostile
+5806:1442:375:117,5806,esES,Aliado Antárbol,24,,1442,0.3751,0.1173,hostile
+5806:1442:384:114,5806,esES,Aliado Antárbol,25,,1442,0.384,0.1144,hostile
 5826:1411:470:496,5826,esES,Geoseñor motas,9,,1411,0.4701,0.4967,hostile
 5837:1413:471:235,5837,esES,Brazorroca,15,,1413,0.4712,0.2353,hostile
 5847:1413:467:851,5847,esES,Heggin Pelopiedra,24,,1413,0.4676,0.8512,hostile
 5849:1413:474:854,5849,esES,Cavador Flamaforja,24,,1413,0.4741,0.8544,hostile
 5851:1413:493:837,5851,esES,Capitán Gerogg Dedomaza,27,,1413,0.4934,0.8375,hostile
+5932:1442:625:557,5932,esES,Capataz Latimillo,22,,1442,0.6255,0.5574,hostile
 6250:1436:281:361,6250,esES,Reptador,11,,1436,0.2813,0.3611,hostile
 6250:1436:286:341,6250,esES,Reptador,11,,1436,0.286,0.3412,hostile
 6250:1436:294:336,6250,esES,Reptador,11,,1436,0.2947,0.3363,
@@ -2573,6 +2793,52 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 11913:1442:742:857,11913,esES,Hechicero Tótem Siniestro,16,,1442,0.7428,0.8573,hostile
 11913:1442:766:910,11913,esES,Hechicera Tótem Siniestro,15,,1442,0.7665,0.9107,hostile
 11913:1442:805:893,11913,esES,Hechicero Tótem Siniestro,15,,1442,0.8051,0.893,hostile
+11915:1442:584:908,11915,esES,Vigilapedras Gogger,17,,1442,0.5842,0.908,hostile
+11915:1442:586:900,11915,esES,Vigilapedras Gogger,16,,1442,0.5863,0.9004,hostile
+11915:1442:590:902,11915,esES,Vigilapedras Gogger,17,,1442,0.5906,0.9027,hostile
+11915:1442:593:901,11915,esES,Vigilapedras Gogger,17,,1442,0.5933,0.9019,hostile
+11915:1442:595:905,11915,esES,Vigilapedras Gogger,17,,1442,0.5957,0.9051,hostile
+11915:1442:597:925,11915,esES,Vigilapedras Gogger,16,,1442,0.5977,0.925,hostile
+11915:1442:599:922,11915,esES,Vigilapedras Gogger,16,,1442,0.5996,0.9227,hostile
+11915:1442:600:908,11915,esES,Vigilapedras Gogger,17,,1442,0.6001,0.9081,hostile
+11915:1442:603:911,11915,esES,Vigilapedras Gogger,16,,1442,0.6035,0.9119,hostile
+11915:1442:603:917,11915,esES,Vigilapedras Gogger,17,,1442,0.6034,0.9177,hostile
+11915:1442:609:921,11915,esES,Vigilapedras Gogger,17,,1442,0.6091,0.9214,hostile
+11915:1442:611:925,11915,esES,Vigilapedras Gogger,16,,1442,0.6117,0.9252,hostile
+11915:1442:623:936,11915,esES,Vigilapedras Gogger,17,,1442,0.6233,0.9361,hostile
+11915:1442:625:935,11915,esES,Vigilapedras Gogger,17,,1442,0.6256,0.9357,hostile
+11915:1442:631:936,11915,esES,Vigilapedras Gogger,17,,1442,0.6315,0.9369,hostile
+11917:1442:577:893,11917,esES,Geomántico Gogger,16,,1442,0.5771,0.893,hostile
+11917:1442:586:901,11917,esES,Geomántico Gogger,16,,1442,0.5866,0.9018,hostile
+11917:1442:587:910,11917,esES,Geomántico Gogger,17,,1442,0.587,0.9105,hostile
+11917:1442:589:899,11917,esES,Geomántico Gogger,16,,1442,0.589,0.8996,hostile
+11917:1442:589:920,11917,esES,Geomántico Gogger,17,,1442,0.589,0.9202,hostile
+11917:1442:594:904,11917,esES,Geomántico Gogger,16,,1442,0.5947,0.9041,hostile
+11917:1442:595:909,11917,esES,Geomántico Gogger,17,,1442,0.5954,0.9096,hostile
+11917:1442:596:900,11917,esES,Geomántico Gogger,17,,1442,0.5963,0.9004,hostile
+11917:1442:597:925,11917,esES,Geomántico Gogger,16,,1442,0.5971,0.925,hostile
+11917:1442:600:908,11917,esES,Geomántico Gogger,17,,1442,0.6001,0.9081,hostile
+11917:1442:602:918,11917,esES,Geomántico Gogger,17,,1442,0.6029,0.9189,hostile
+11917:1442:603:912,11917,esES,Geomántico Gogger,16,,1442,0.6037,0.9122,hostile
+11917:1442:607:917,11917,esES,Geomántico Gogger,16,,1442,0.6074,0.9178,hostile
+11917:1442:609:921,11917,esES,Geomántico Gogger,17,,1442,0.6091,0.9214,hostile
+11917:1442:611:923,11917,esES,Geomántico Gogger,16,,1442,0.6111,0.9236,hostile
+11917:1442:612:926,11917,esES,Geomántico Gogger,17,,1442,0.6127,0.9267,hostile
+11917:1442:614:928,11917,esES,Geomántico Gogger,17,,1442,0.6145,0.9284,hostile
+11917:1442:615:934,11917,esES,Geomántico Gogger,17,,1442,0.6157,0.934,hostile
+11917:1442:620:931,11917,esES,Geomántico Gogger,16,,1442,0.6204,0.9312,hostile
+11918:1442:584:908,11918,esES,Machacapedras Gogger,17,,1442,0.5842,0.908,hostile
+11918:1442:585:915,11918,esES,Machacapedras Gogger,17,,1442,0.5855,0.9157,hostile
+11918:1442:589:920,11918,esES,Machacapedras Gogger,17,,1442,0.589,0.9202,hostile
+11918:1442:595:905,11918,esES,Machacapedras Gogger,18,,1442,0.5957,0.9051,hostile
+11918:1442:597:925,11918,esES,Machacapedras Gogger,18,,1442,0.5971,0.925,hostile
+11918:1442:599:916,11918,esES,Machacapedras Gogger,18,,1442,0.5991,0.9168,hostile
+11918:1442:601:908,11918,esES,Machacapedras Gogger,18,,1442,0.6012,0.9088,hostile
+11918:1442:603:917,11918,esES,Machacapedras Gogger,17,,1442,0.6034,0.9177,hostile
+11918:1442:614:928,11918,esES,Machacapedras Gogger,18,,1442,0.6141,0.9283,hostile
+11918:1442:615:935,11918,esES,Machacapedras Gogger,17,,1442,0.6159,0.9354,hostile
+11920:1442:574:899,11920,esES,Goggeroc,20,,1442,0.574,0.8994,hostile
+11920:1442:577:892,11920,esES,Goggeroc,20,6481:1,1442,0.5773,0.8923,hostile
 11921:1442:527:741,11921,esES,Besseleth,21,,1442,0.5278,0.7412,hostile
 12432:1421:539:516,12432,esES,Viejo mentovilo,14,,1421,0.5396,0.516,hostile
 12896:1440:656:750,12896,esES,Centinela Ala de Plata,23,,1440,0.6564,0.7501,hostile
@@ -2633,15 +2899,20 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 264079:1412:340:103,264079,esES,Prole altopenumbra,28,96259:1,1412,0.3404,0.1037,hostile
 264079:1412:341:114,264079,esES,Prole altopenumbra,28,96259:1,1412,0.3418,0.1144,hostile
 264079:1412:342:116,264079,esES,Prole altopenumbra,27,96259:1,1412,0.3422,0.1169,hostile
+264079:1412:343:103,264079,esES,Prole altopenumbra,28,,1412,0.3431,0.1039,hostile
 264079:1412:345:103,264079,esES,Prole altopenumbra,28,96259:1,1412,0.3454,0.1033,hostile
 264079:1412:345:106,264079,esES,Prole altopenumbra,27,96259:1,1412,0.3457,0.1061,hostile
+264079:1412:347:105,264079,esES,Prole altopenumbra,28,,1412,0.3471,0.1053,hostile
 264081:1412:323:106,264081,esES,Tejedora altopenumbra,28,,1412,0.3234,0.1067,hostile
 264081:1412:326:92,264081,esES,Tejedora altopenumbra,28,,1412,0.3268,0.0929,hostile
 264081:1412:328:120,264081,esES,Tejedora altopenumbra,28,,1412,0.3282,0.12,hostile
 264081:1412:330:100,264081,esES,Tejedora altopenumbra,28,,1412,0.3304,0.1008,hostile
+264081:1412:332:91,264081,esES,Tejedora altopenumbra,28,,1412,0.3328,0.0914,hostile
 264081:1412:334:95,264081,esES,Tejedora altopenumbra,28,,1412,0.3341,0.0956,hostile
 264081:1412:335:98,264081,esES,Tejedora altopenumbra,28,,1412,0.3353,0.0982,hostile
+264081:1412:336:101,264081,esES,Tejedora altopenumbra,28,,1412,0.3369,0.1013,hostile
 264081:1412:344:99,264081,esES,Tejedora altopenumbra,28,,1412,0.3446,0.0999,hostile
+264082:1412:334:73,264082,esES,Madre de linaje Valraxx,30,96261:1,1412,0.3348,0.0736,hostile
 264083:1412:324:108,264083,esES,Soldado altopenumbra,28,96259:2,1412,0.3245,0.1087,hostile
 264083:1412:325:91,264083,esES,Soldado altopenumbra,28,96259:2,1412,0.3257,0.0919,hostile
 264083:1412:327:126,264083,esES,Soldado altopenumbra,29,96259:2,1412,0.3271,0.126,hostile
@@ -2650,8 +2921,10 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 264083:1412:338:100,264083,esES,Soldado altopenumbra,29,96259:2,1412,0.3383,0.1006,hostile
 264083:1412:341:117,264083,esES,Soldado altopenumbra,29,96259:2,1412,0.3411,0.1174,hostile
 264083:1412:342:115,264083,esES,Soldado altopenumbra,28,96259:2,1412,0.3421,0.1153,hostile
+264083:1412:343:103,264083,esES,Soldado altopenumbra,28,,1412,0.3431,0.1039,hostile
 264083:1412:344:107,264083,esES,Soldado altopenumbra,28,96259:2,1412,0.3441,0.1079,hostile
 264083:1412:345:104,264083,esES,Soldado altopenumbra,29,96259:2,1412,0.3453,0.1046,hostile
+264083:1412:349:110,264083,esES,Soldado altopenumbra,28,,1412,0.349,0.1105,hostile
 264096:1412:334:81,264096,esES,Cadáver mordisqueado,28,,1412,0.334,0.0817,hostile
 264096:1412:334:95,264096,esES,Cadáver mordisqueado,28,,1412,0.3342,0.0956,hostile
 264096:1412:336:129,264096,esES,Cadáver mordisqueado,29,,1412,0.3364,0.1291,hostile
