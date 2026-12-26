@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.10.0](https://github.com/calderon/mapscout/compare/v2.9.0...v2.10.0) (2026-12-26)
+
+
+### Features
+
+* ask players again for the new data ([84b4e36](https://github.com/calderon/mapscout/commit/84b4e36d5696568886a19d87918a3008293625f3)), refs [#683](https://github.com/calderon/mapscout/issues/683)
+* record how long quests take and where players die ([b242229](https://github.com/calderon/mapscout/commit/b24222989340d1e478218d7954b21e33733236fd)), refs [#677](https://github.com/calderon/mapscout/issues/677)
+* record searches that found nothing ([2b3996f](https://github.com/calderon/mapscout/commit/2b3996fdc8f438cdc13ae91e941938797b99f45b)), refs [#679](https://github.com/calderon/mapscout/issues/679)
+* show how long a quest takes and how dangerous it is ([54eb836](https://github.com/calderon/mapscout/commit/54eb836389f153573df947324e385ca6e9ab7672)), refs [#678](https://github.com/calderon/mapscout/issues/678)
+* show where an item drops most, by subzone ([95667d1](https://github.com/calderon/mapscout/commit/95667d166df18af7b76cee9108699271f5a60f67)), refs [#680](https://github.com/calderon/mapscout/issues/680)
+
 ## [2.9.0](https://github.com/calderon/mapscout/compare/v2.8.0...v2.9.0) (2026-12-26)
 
 
