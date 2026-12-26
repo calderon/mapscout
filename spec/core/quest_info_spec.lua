@@ -300,6 +300,53 @@ describe("Core/QuestInfo.lua", function()
 		end)
 	end)
 
+	describe("how long it takes and how dangerous it is (#678)", function()
+		local DATA = {
+			quests = {
+				[12] = { play = { minutes = 14, handins = 10, deaths = 3, players = 12, killer = 40, killerDeaths = 2 } },
+				[13] = { play = { minutes = 75, handins = 10, deaths = 1, players = 4 } },
+				[14] = { play = { minutes = 9, handins = 5, deaths = 4, players = 2, killer = 40 } },
+				[15] = { level = 3 },
+			},
+			npcs = { [40] = { enUS = "Kobold Miner", esES = "Minero kobold" } },
+		}
+
+		it("needs enough different players, and says when they are few", function()
+			local play = ns.QuestInfo.AddPlay({ questID = 12 }, "esES", DATA).play
+			assert.are.same({ minutes = 14, few = false, dangerous = true, killer = "Minero kobold" }, play)
+			play = ns.QuestInfo.AddPlay({ questID = 13 }, "enUS", DATA).play
+			assert.are.same({ minutes = 75, few = true, dangerous = false }, play)
+			assert.is_nil(ns.QuestInfo.AddPlay({ questID = 14 }, "enUS", DATA).play) -- 2 players: not enough
+			assert.is_nil(ns.QuestInfo.AddPlay({ questID = 15 }, "enUS", DATA).play) -- no data
+			assert.is_nil(ns.QuestInfo.AddPlay({ questID = 99 }, "enUS", DATA).play)
+			assert.is_nil(ns.QuestInfo.AddPlay({ questID = 12 }, "enUS", false).play) -- no pack
+		end)
+
+		it("is dangerous from DANGER_PER_TEN deaths per 10 hand-ins", function()
+			local base = { minutes = 5, handins = 10, players = 10 }
+			base.deaths = 1
+			assert.is_false(ns.QuestInfo.Play(base).dangerous)
+			base.deaths = 2
+			assert.is_true(ns.QuestInfo.Play(base).dangerous)
+			assert.are.equal(1, ns.QuestInfo.Play({ minutes = 0, handins = 3, players = 3 }).minutes) -- never "0 min"
+		end)
+
+		it("writes the card's lines", function()
+			assert.are.equal("15 min", ns.QuestInfo.Duration(15))
+			assert.are.equal("1 h", ns.QuestInfo.Duration(60))
+			assert.are.equal("1 h 20 min", ns.QuestInfo.Duration(80))
+			local time, danger = ns.QuestInfo.PlayLines({ minutes = 14, few = false, dangerous = true, killer = "Kobold Miner" })
+			assert.are.equal("Usually takes about 14 min", time)
+			assert.are.equal("Dangerous: players often die here, mostly to Kobold Miner", danger)
+			time, danger = ns.QuestInfo.PlayLines({ minutes = 75, few = true, dangerous = false })
+			assert.are.equal("Usually takes about 1 h 15 min (few data yet)", time)
+			assert.is_nil(danger)
+			assert.are.equal("Dangerous: players often die here (few data yet)",
+				select(2, ns.QuestInfo.PlayLines({ minutes = 5, few = true, dangerous = true })))
+			assert.is_nil(ns.QuestInfo.PlayLines(nil))
+		end)
+	end)
+
 	describe("from the game's server (#627)", function()
 		local loaded, asked
 

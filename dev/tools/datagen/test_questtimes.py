@@ -35,6 +35,39 @@ class QuestTimes(unittest.TestCase):
         self.assertEqual(["14"], [r["minutes"] for r in questtimes.read(folder).values()])
 
 
+class Stats(unittest.TestCase):
+    def test_median_time_deaths_players_and_top_killer_per_quest(self):
+        times = [{"quest": "12", "minutes": "10", "player": ""}, {"quest": "12", "minutes": "14", "player": "a"},
+                 {"quest": "12", "minutes": "600", "player": "b"},  # someone went away: the median ignores it
+                 {"quest": "13", "minutes": "3", "player": "a"}, {"quest": "13", "minutes": "4", "player": "a"}]
+        died = [{"npc": "40", "quests": "12 13", "player": "c"}, {"npc": "40", "quests": "12", "player": ""},
+                {"npc": "41", "quests": "12", "player": "a"},
+                {"npc": "42", "quests": "99", "player": "a"}]  # never handed in: left out
+        found = questtimes.stats(times, died)
+        self.assertEqual({"minutes": 14, "handins": 3, "deaths": 3, "players": 4, "killer": 40, "killerDeaths": 2},
+                         found[12])
+        self.assertEqual({"minutes": 4, "handins": 2, "deaths": 1, "players": 2, "killer": 40, "killerDeaths": 1},
+                         found[13])  # median of 3 and 4 is 3.5: rounded up
+        self.assertNotIn(99, found)
+
+    def test_the_pack_gets_each_quests_play_and_its_killers_name(self):
+        import quests
+        rows = [{"quest": 12, "locale": "esES", "title": "Las Milicias del Pueblo"},
+                {"quest": 13, "locale": "esES", "title": "Otra"}]
+        play = {12: {"minutes": 14, "handins": 3, "deaths": 3, "players": 4, "killer": 40, "killerDeaths": 2}}
+        entries, names = quests.pack(rows, play, {40: {"esES": "Minero kobold"}})
+        self.assertEqual(play[12], entries[12]["play"])
+        self.assertNotIn("play", entries[13])
+        self.assertEqual({"esES": "Minero kobold"}, names["npc"][40])
+        folder = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, folder)
+        path = os.path.join(folder, "Quests.lua")
+        quests.write_pack(path, "1.0", "", entries, names)
+        with open(path, encoding="utf-8") as source:
+            self.assertIn("play = { minutes = 14, handins = 3, deaths = 3, players = 4, killer = 40, killerDeaths = 2 },",
+                          source.read())
+
+
 class Deaths(unittest.TestCase):
     def test_reads_each_death_with_its_quests(self):
         rows = deaths.from_saved({

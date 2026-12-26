@@ -13,6 +13,7 @@ player_deaths.csv: one row per death.
   level        the player's level (empty when not known)
   uiMap, x, y  where the player died
   quests       the quests in the player's log, space-separated IDs
+  player       who sent it: a contributor's anonymous ID, empty for our harvest
 """
 
 import csv
@@ -20,7 +21,7 @@ import os
 
 import harvest
 
-COLUMNS = ["key", "npc", "level", "uiMap", "x", "y", "quests"]
+COLUMNS = ["key", "npc", "level", "uiMap", "x", "y", "quests", "player"]
 FILE = "player_deaths.csv"
 
 

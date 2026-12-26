@@ -395,6 +395,15 @@ local function render(info)
 			or L.QUEST_WINDOW_REPUTATION_MINE:format(reputation.need, reputation.mine, reputation.faction)
 		line(content, text, "QuestFontNormalSmall", reputation.has and GOOD_INK or BAD_INK, 3, width, x)
 	end
+	-- how long it usually takes and whether players die on it (#678): from
+	-- what players recorded, only with enough of them
+	local timeText, dangerText = ns.QuestInfo.PlayLines(info.play)
+	if timeText then
+		line(content, timeText, "QuestFontNormalSmall", INK, 3, width, x)
+	end
+	if dangerText then
+		line(content, dangerText, "QuestFontNormalSmall", BAD_INK, 3, width, x)
+	end
 	layout.y = math.min(layout.y, -5 - QUEST_ICON)
 	-- who gives it and who takes it back: a click searches for them
 	local first = true
@@ -726,8 +735,8 @@ local function build()
 			end
 			if logChanged and current.fromLog then
 				-- read again; gone from the log (handed in, abandoned): what else is known
-				current = ns.QuestInfo.AddReputation(ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(
-					ns.QuestInfo.FromLog(current.questID) or ns.QuestInfo.Get(current.questID, current.title))))
+				current = ns.QuestInfo.AddPlay(ns.QuestInfo.AddReputation(ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(
+					ns.QuestInfo.FromLog(current.questID) or ns.QuestInfo.Get(current.questID, current.title)))))
 			end
 			logChanged = false
 			render(current)
@@ -781,7 +790,7 @@ function QuestWindow.Open(info, result, opts)
 	if not panel then
 		build()
 	end
-	current = ns.QuestInfo.AddServer(ns.QuestInfo.AddReputation(ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(info))))
+	current = ns.QuestInfo.AddServer(ns.QuestInfo.AddPlay(ns.QuestInfo.AddReputation(ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(info)))))
 	currentResult = result
 	backTo = opts and opts.fromLog and "log" or nil
 	history = {}
@@ -803,7 +812,7 @@ function QuestWindow.OpenQuest(questID)
 	end
 	history[#history + 1] = { info = current, result = currentResult }
 	local info = ns.QuestInfo.FromLog(questID) or ns.QuestInfo.Get(questID)
-	current = ns.QuestInfo.AddServer(ns.QuestInfo.AddReputation(ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(info))))
+	current = ns.QuestInfo.AddServer(ns.QuestInfo.AddPlay(ns.QuestInfo.AddReputation(ns.QuestInfo.AddChain(ns.QuestInfo.AddWho(info)))))
 	currentResult = nil -- its buttons act on a result: this quest has none
 	render(current)
 	panel.Scroll:SetVerticalScroll(0)

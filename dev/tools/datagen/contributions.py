@@ -473,7 +473,13 @@ def added(others):
                               ("questitem", questitems, "quest_item_drops"), ("opened", opened, "opened_objects"),
                               ("pool", pools, "fishing_pools"), ("questtime", questtimes, "quest_times"),
                               ("death", deaths, "player_deaths"), ("nothing", searches, "empty_searches")):
-        found = module.from_saved(_saved(others.get(tag, [])))
+        records = others.get(tag, [])
+        found = module.from_saved(_saved(records))
+        if tag in ("questtime", "death"):  # who sent each: #678 counts different players
+            for i, (text_id, contributor, _) in enumerate(records):
+                row = found.get("contrib:%s:%d" % (text_id, i))
+                if row is not None:
+                    row["player"] = contributor
         if found:
             out[name] = found
     loot = []

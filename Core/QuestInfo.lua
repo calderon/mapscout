@@ -580,6 +580,71 @@ function QuestInfo.AddReputation(info)
 	return info
 end
 
+-- How long a quest usually takes and how dangerous it is (#678), from what
+-- players recorded (Core/RecorderQuestTime.lua, Core/RecorderDeaths.lua):
+-- the pack's play = { minutes (median), handins, deaths, players, killer,
+-- killerDeaths }. Nothing below PLAY_MIN_PLAYERS different players; below
+-- PLAY_FEW_PLAYERS the lines say there is little data. Dangerous: at least
+-- DANGER_PER_TEN deaths (with the quest in the log) per 10 hand-ins.
+QuestInfo.PLAY_MIN_PLAYERS = 3
+QuestInfo.PLAY_FEW_PLAYERS = 10
+QuestInfo.DANGER_PER_TEN = 2
+
+-- { minutes, few, dangerous, killer } of a pack entry's play, or nil;
+-- killerName: the killer's name in the player's language
+function QuestInfo.Play(play, killerName)
+	if type(play) ~= "table" or type(play.minutes) ~= "number" or type(play.handins) ~= "number" or play.handins < 1
+		or type(play.players) ~= "number" or play.players < QuestInfo.PLAY_MIN_PLAYERS then
+		return nil
+	end
+	local deaths = type(play.deaths) == "number" and play.deaths or 0
+	return {
+		minutes = math.max(play.minutes, 1),
+		few = play.players < QuestInfo.PLAY_FEW_PLAYERS,
+		dangerous = deaths * 10 / play.handins >= QuestInfo.DANGER_PER_TEN,
+		killer = killerName,
+	}
+end
+
+-- info.play from our pack (data: its quests category, for the tests)
+function QuestInfo.AddPlay(info, locale, data)
+	if data == nil then
+		data = ns.Packs and ns.Packs.Get("quests")
+	end
+	local entry = data and data.quests and data.quests[info.questID]
+	local play = entry and entry.play
+	local killer = type(play) == "table" and play.killer and packName(data, "npc", play.killer, locale or GetLocale())
+	info.play = QuestInfo.Play(play, killer or nil)
+	return info
+end
+
+-- "15 min", "1 h", "1 h 20 min"
+function QuestInfo.Duration(minutes)
+	local L = ns.L
+	if minutes < 60 then
+		return L.QUEST_WINDOW_MINUTES:format(minutes)
+	end
+	local hours, rest = math.floor(minutes / 60), minutes % 60
+	return rest == 0 and L.QUEST_WINDOW_HOURS:format(hours) or L.QUEST_WINDOW_HOURS_MINUTES:format(hours, rest)
+end
+
+-- The card's lines of info.play: how long (or nil) and how dangerous (or nil)
+function QuestInfo.PlayLines(play)
+	if not play then
+		return nil, nil
+	end
+	local L = ns.L
+	local function few(text)
+		return play.few and L.QUEST_WINDOW_FEW_DATA:format(text) or text
+	end
+	local time = few(L.QUEST_WINDOW_TIME:format(QuestInfo.Duration(play.minutes)))
+	local danger
+	if play.dangerous then
+		danger = few(play.killer and L.QUEST_WINDOW_DANGER_KILLER:format(play.killer) or L.QUEST_WINDOW_DANGER)
+	end
+	return time, danger
+end
+
 -- The current character, for Fill: { name, race, class, female }
 function QuestInfo.Player()
 	return {

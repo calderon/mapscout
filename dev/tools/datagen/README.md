@@ -50,7 +50,10 @@ Tables per output:
 - `Creatures.lua`: only the harvest (the client's `Creature` table has only pets),
   plus `manual/creature_names.csv`: typos in the game's own names, fixed by
   hand with their sources (the game's spelling still finds the creature).
-- `Quests.lua`: only the harvest (`quests.csv`, see `quests.py`).
+- `Quests.lua`: only the harvest (`quests.csv`, see `quests.py`); each quest
+  handed in also gets `play` (#678) from `quest_times.csv` and
+  `player_deaths.csv`: median minutes, hand-ins, deaths, different players
+  and the top killer (`questtimes.stats`).
 - `Words.lua` (#679): every word of the game's names, normalized and hashed
   as the addon does, so the recorder tells a search that found nothing only
   when each word is known: the names of `ItemSparse`, `AreaTable`, `Map`,

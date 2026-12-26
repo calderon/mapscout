@@ -285,6 +285,8 @@ class OtherKinds(unittest.TestCase):
         death = list(agreed["player_deaths"].values())
         self.assertEqual([(40, 5, 1429, 0.4, 0.5, "12 60")],
                          [(r["npc"], r["level"], r["uiMap"], r["x"], r["y"], r["quests"]) for r in death])
+        self.assertEqual({"a", "b"}, {r["player"] for r in agreed["quest_times"].values()})  # who sent each (#678)
+        self.assertEqual(["a"], [r["player"] for r in death])
 
     def test_searches_that_found_nothing_are_added_up_one_per_player(self):
         a = text("a", "nothing\tpano rojo\tesES\t1429")
