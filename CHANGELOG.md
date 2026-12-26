@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.9.0](https://github.com/calderon/mapscout/compare/v2.8.0...v2.9.0) (2026-12-26)
+
+
+### Features
+
+* find more creatures, items, quests and vendors' goods ([0c54eb2](https://github.com/calderon/mapscout/commit/0c54eb2862a50c4e5acddbe8111129de2db7ab56)), refs [#700](https://github.com/calderon/mapscout/issues/700)
+* show an item's last auction price from Auctionator ([3849365](https://github.com/calderon/mapscout/commit/38493654f29d8988e9422248e5e25216a2a67cd6)), refs [#675](https://github.com/calderon/mapscout/issues/675)
+* show how many of an item you and your characters have ([bc2fb9c](https://github.com/calderon/mapscout/commit/bc2fb9c6ec9b59c892a27c066c2c588e4d487cee)), refs [#676](https://github.com/calderon/mapscout/issues/676)
+
+
+### Bug Fixes
+
+* keep quest chains in order when a quest starts with an item ([28fdbb3](https://github.com/calderon/mapscout/commit/28fdbb3fae2a976edb7e5bcd6843916280356f6f)), refs [#714](https://github.com/calderon/mapscout/issues/714)
+
 ## [2.8.0](https://github.com/calderon/mapscout/compare/v2.7.0...v2.8.0) (2026-12-25)
 
 

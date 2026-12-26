@@ -5,7 +5,7 @@
 ## Notes-esMX: Muestra en los objetos de MapScout cuántos tienes tú y tus otros personajes, según BagBrother de Bagnon. Solo se carga con BagBrother.
 ## Author: Daniel Calderón
 # x-release-please-start-version
-## Version: 2.8.0
+## Version: 2.9.0
 # x-release-please-end
 ## Category: Map
 ## IconTexture: Interface\AddOns\MapScout\Media\icon

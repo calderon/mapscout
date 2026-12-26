@@ -5,7 +5,7 @@
 ## Notes-esMX: Añade las misiones y PNJ de WoW Forever de AllTheThings al buscador de MapScout, donde MapScout y QuestieDB no saben nada. Solo se carga con AllTheThings.
 ## Author: Daniel Calderón
 # x-release-please-start-version
-## Version: 2.8.0
+## Version: 2.9.0
 # x-release-please-end
 ## Category: Map
 ## IconTexture: Interface\AddOns\MapScout\Media\icon
