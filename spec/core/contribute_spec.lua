@@ -79,7 +79,7 @@ describe("Core/Contribute.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "Core/Recorder.lua",
-			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/RecorderSightings.lua", "Core/RecorderOpened.lua", "Core/RecorderStock.lua", "Core/RecorderTraining.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
+			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/RecorderSightings.lua", "Core/RecorderOpened.lua", "Core/RecorderStock.lua", "Core/RecorderTraining.lua", "Core/RecorderQuestTime.lua", "Core/RecorderDeaths.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
 			"UI/ContributeView.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -1383,6 +1383,41 @@ describe("Core/Contribute.lua", function()
 				shown = group.group == "sightings" and group or shown
 			end
 			assert.are.same({ "Narg the Taskmaster · rare, level 10 · 50.0, 50.0" }, shown.lines)
+		end)
+	end)
+
+	describe("quest times and deaths (#677)", function()
+		local function count(t)
+			local n = 0
+			for _ in pairs(t) do
+				n = n + 1
+			end
+			return n
+		end
+
+		it("keeps every quest time and death, silently, sends their lines and shows them", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local lines = #ChatLog
+			ns.Contribute.Keep("questtime", { quest = 12, minutes = 14, level = 5, at = 7 })
+			ns.Contribute.Keep("questtime", { quest = 12, minutes = 1, at = 8 }) -- another sample of it
+			ns.Contribute.Keep("slain", { npc = 40, level = 5, quests = { 12, 60 }, map = 1455, x = 0.5, y = 0.5, at = 9 })
+			assert.are.equal(lines, #ChatLog) -- nothing in the chat
+			assert.are.equal(2, count(_G.MapScoutDB.contribution.questtimes))
+			for _, entry in pairs(_G.MapScoutDB.contribution.questtimes) do
+				assert.is_nil(entry.at) -- never a time
+			end
+			local text, _, counts = ns.Contribute.Export.Collect()
+			assert.are.same({ 2, 1 }, { counts.questtimes, counts.deaths })
+			assert.matches("\nquesttime\t12\t14\t5", text)
+			assert.matches("\nquesttime\t12\t1\t", text)
+			assert.matches("\ndeath\t40\t5\t1455\t0.5\t0.5\t12 60", text)
+			local shown = {}
+			for _, group in ipairs(ns.Contribute.View.Groups()) do
+				shown[group.group] = group.lines
+			end
+			assert.are.same({ "quest 12 · 1 minute", "quest 12 · 14 minutes" }, shown.questtimes)
+			assert.are.same({ "creature 40 · you were level 5 · 50.0, 50.0" }, shown.deaths)
 		end)
 	end)
 

@@ -490,6 +490,21 @@ function Recorder.RecordLog()
 	return told
 end
 
+-- The IDs of the quests in the player's log now, sorted (empty when it has
+-- none or has not loaded yet)
+function Recorder.LogQuests()
+	local log = C_QuestLog
+	local list = {}
+	for index = 1, (log and call(log.GetNumQuestLogEntries)) or 0 do
+		local info = call(log.GetInfo, index)
+		if info and not info.isHeader and not info.isHidden and positive(info.questID) then
+			list[#list + 1] = info.questID
+		end
+	end
+	table.sort(list)
+	return list
+end
+
 -- When the recorder starts (logging in, or contributing or the harvest turned
 -- on), the log is read once the game has loaded it: at the first
 -- QUEST_LOG_UPDATE or SCAN_DELAY seconds later, whichever comes first, and

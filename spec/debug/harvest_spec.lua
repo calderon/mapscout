@@ -345,6 +345,22 @@ describe("Debug/Harvest.lua", function()
 		assert.is_nil(ns.db.harvest.lootBatch) -- the next counts are a new batch
 	end)
 
+	it("keeps every quest time and death under a random key (#677)", function()
+		ns.Harvest.Keep("questtime", { quest = 12, minutes = 14, level = 5, at = 7 })
+		ns.Harvest.Keep("questtime", { quest = 12, minutes = 14, level = 5, at = 7 }) -- another hand-in: kept too
+		ns.Harvest.Keep("slain", { npc = 40, level = 5, quests = { 12 }, map = 1455, x = 0.5, y = 0.5, at = 9 })
+		local data, keys = ns.db.harvest, {}
+		for key, record in pairs(data.questtimes) do
+			keys[#keys + 1] = key
+			assert.are.equal(14, record.minutes)
+		end
+		assert.are.equal(2, #keys)
+		assert.matches("^questtime:%x+$", keys[1])
+		local key, slain = next(data.deaths)
+		assert.matches("^slain:%x+$", key)
+		assert.are.equal(40, slain.npc)
+	end)
+
 	it("keeps where quest items drop, one record per item, source and place", function()
 		local bundle = { item = 13872, name = "Fardo de madera", quests = { 5545 }, source = "object", sourceID = 176793,
 			map = 1455, x = 0.5, y = 0.5, at = 7 }

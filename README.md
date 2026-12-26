@@ -159,6 +159,7 @@ MapScout can help improve its own data while you play. It is **off** until you t
 * the rare creatures and world bosses you see, and any creature you mark: set it as your focus (better with the focus key binding, in *Key Bindings*, than with `/focus`, which some chat addons block) and walk up to it;
 * the chests, books and other objects you open, with their names, and the fishing pools you fish in (by the name the pool shows, where you stood: within casting range of it);
 * what vendors sell and trainers teach, and for how much;
+* how long each quest took you, in minutes played from taking it to handing it in, and, when a creature kills you, which one, where, your level and the quests you had;
 * your game client's language and a random ID, so the same contribution is not counted twice.
 
 **What it never saves**: your character's, account's, realm's or guild's name, your chat, nor when you played. Inside dungeons, raids and battlegrounds it saves only where you entered and the items you loot, with the creature they came from (which dungeon, never where inside). It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
@@ -190,7 +191,7 @@ English @ words always work, whatever the game's language.
 
 * **API**: any addon can add its own results and actions to the search through the public API, `MapScoutAPI`: [API.md](https://github.com/calderon/mapscout/blob/main/API.md) (in English and Spanish). The QuestieDB and GatherMate2 connectors use nothing else: they are examples of how. How MapScout is built: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md).
 * **Diagnostics**: `/ms diag` shows the game version, what this client can do and MapScout's memory; `/ms debug` lists developer checks.
-* **Saved data**: `World of Warcraft/<your version>/WTF/Account/<ACCOUNT>/SavedVariables/MapScout.lua` (options and contributions) and `…/WTF/Account/<ACCOUNT>/<realm>/<character>/SavedVariables/MapScout.lua` (recent searches, known flight paths, your kill counts). The game writes them when you reload (`/reload`) or log out.
+* **Saved data**: `World of Warcraft/<your version>/WTF/Account/<ACCOUNT>/SavedVariables/MapScout.lua` (options and contributions) and `…/WTF/Account/<ACCOUNT>/<realm>/<character>/SavedVariables/MapScout.lua` (recent searches, known flight paths, your kill counts, how long your quests in progress have taken). The game writes them when you reload (`/reload`) or log out.
 * **License**: MapScout and its data pack are *All Rights Reserved*: their code and data may not be copied, modified or re-uploaded without permission. Using the public API from your own addon is free and needs no permission.
 
 ---
@@ -375,6 +376,7 @@ MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apaga
 * las criaturas raras y los jefes del mundo que ves, y cualquier criatura que marques: ponla de foco (mejor con el atajo de teclado del foco, en *Atajos de teclado*, que con `/focus`, que algunos addons de chat bloquean) y acércate a ella;
 * los cofres, libros y otros objetos que abres, con su nombre, y los bancos de peces donde pescas (por el nombre que enseña el banco y dónde estabas: a tiro de caña de él);
 * lo que venden los vendedores y enseñan los instructores, y a qué precio;
+* cuánto tardaste en cada misión, en minutos jugados desde que la aceptaste hasta que la entregaste, y, cuando te mata una criatura, cuál, dónde, tu nivel y las misiones que llevabas;
 * el idioma de tu juego y un identificador al azar, para no contar dos veces la misma contribución.
 
 **Qué no guarda nunca**: el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. Dentro de mazmorras, bandas y campos de batalla solo guarda por dónde entraste y los objetos que consigues, con la criatura que los soltó (en qué mazmorra, nunca en qué sitio de dentro). No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
@@ -406,7 +408,7 @@ Las palabras @ en inglés funcionan siempre, esté el juego en el idioma que est
 
 * **API**: cualquier addon puede añadir sus propios resultados y acciones al buscador con la API pública, `MapScoutAPI`: [API.md](https://github.com/calderon/mapscout/blob/main/API.md#español) (en inglés y en español). Los conectores de QuestieDB y GatherMate2 no usan nada más: sirven de ejemplo. Cómo está hecho MapScout: [ARCHITECTURE.md](https://github.com/calderon/mapscout/blob/main/ARCHITECTURE.md) (en inglés).
 * **Diagnóstico**: `/ms diag` enseña la versión del juego, lo que puede hacer este cliente y la memoria de MapScout; `/ms debug` lista las comprobaciones para desarrolladores.
-* **Datos guardados**: `World of Warcraft/<tu versión>/WTF/Account/<CUENTA>/SavedVariables/MapScout.lua` (opciones y contribuciones) y `…/WTF/Account/<CUENTA>/<reino>/<personaje>/SavedVariables/MapScout.lua` (búsquedas recientes, maestros de vuelo conocidos, lo que has matado). El juego los escribe al recargar (`/reload`) o al salir.
+* **Datos guardados**: `World of Warcraft/<tu versión>/WTF/Account/<CUENTA>/SavedVariables/MapScout.lua` (opciones y contribuciones) y `…/WTF/Account/<CUENTA>/<reino>/<personaje>/SavedVariables/MapScout.lua` (búsquedas recientes, maestros de vuelo conocidos, lo que has matado, cuánto llevas en las misiones en curso). El juego los escribe al recargar (`/reload`) o al salir.
 * **Licencia**: MapScout y su paquete de datos son *Todos los derechos reservados*: no se puede copiar, modificar ni volver a subir su código ni sus datos sin permiso. Usar la API pública desde tu propio addon es libre y no necesita permiso.
 
 ---

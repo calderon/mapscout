@@ -39,6 +39,8 @@ import trainers  # noqa: E402
 import transport  # noqa: E402
 import spells  # noqa: E402
 import lootcounts  # noqa: E402
+import questtimes  # noqa: E402
+import deaths  # noqa: E402
 import contributions  # noqa: E402
 import trainerspells  # noqa: E402
 import vendors  # noqa: E402
@@ -74,6 +76,8 @@ def import_harvest(path):
     counts["vendor_items"] = vendors.import_saved(HARVEST, saved.get("stock"))
     counts["trainer_spells"] = trainerspells.import_saved(HARVEST, saved.get("training"))
     counts["loot_counts"] = lootcounts.import_saved(HARVEST, saved.get("loot"), saved.get("lootBatch"))
+    counts["quest_times"] = questtimes.import_saved(HARVEST, saved.get("questtimes"))
+    counts["player_deaths"] = deaths.import_saved(HARVEST, saved.get("deaths"))
     for name, (added, updated) in counts.items():
         print("harvest/%s.csv: %d new, %d updated" % (name, added, updated))
     print("Now run the generator again.")

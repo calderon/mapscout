@@ -275,6 +275,17 @@ class OtherKinds(unittest.TestCase):
         finally:
             harvest.EXTRA[:] = []
 
+    def test_quest_times_and_deaths_are_added_up_each_a_sample(self):
+        a = text("a", "questtime\t12\t14\t5", "death\t40\t5\t1429\t0.4\t0.5\t12 60")
+        b = text("b", "questtime\t12\t20\t", "questtime\tx\t3\t5")
+        agreed, _, problems, _, _ = self.build(a, a, b)  # a sent twice: counts once; a bad quest left out
+        self.assertEqual([], problems)
+        self.assertEqual([(12, 14, 5), (12, 20, "")],
+                         sorted((r["quest"], r["minutes"], r["level"]) for r in agreed["quest_times"].values()))
+        death = list(agreed["player_deaths"].values())
+        self.assertEqual([(40, 5, 1429, 0.4, 0.5, "12 60")],
+                         [(r["npc"], r["level"], r["uiMap"], r["x"], r["y"], r["quests"]) for r in death])
+
     def test_loot_of_two_texts_adds_up(self):
         a1 = text("a", "loot\t40\t12\t\t2589::9:11")
         a2 = text("a", "loot\t40\t8\t\t2589::1:1")
