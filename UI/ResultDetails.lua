@@ -583,6 +583,10 @@ function ResultDetails.Build(result, opts)
 	end
 	-- a vein or herb: the skill it needs, coloured by the character's (#670)
 	card.notes[#card.notes + 1] = ns.Gathering and ns.Gathering.SkillText and ns.Gathering.SkillText(entry, true)
+	-- an item: where it drops most, by subzone (#680)
+	if result.item.provider == "items" and ns.Items and ns.Items.SubzoneLine then
+		card.notes[#card.notes + 1] = ns.Items.SubzoneLine(entry)
+	end
 	for _, line in ipairs(type(entry.details) == "table" and entry.details or {}) do
 		card.notes[#card.notes + 1] = line
 	end

@@ -18,6 +18,8 @@ pack.categories.items = function()
 		-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),
 		--   limited, extended (paid with tokens), faction ("Alliance"/"Horde"; none: neutral) and
 		--   holiday (the calendar holiday it is only sold during, names in holidays below; #595)
+		-- subzones = { { areaID, loots, times } }: where it drops most (#680), the best first: the
+		--   corpses looted of the creatures found in that subzone, and how many gave it
 		-- x, y 0-10000 on the map
 		items = {
 			[85] = {
@@ -29,6 +31,7 @@ pack.categories.items = function()
 			},
 			[117] = {
 				names = { esES = "Cecina dura" },
+				subzones = { { 820, 36, 4 }, { 819, 37, 4 } },
 				sources = {
 					{ "npc", 478, points = { { 1429, 2548, 8844 }, { 1429, 6788, 4925 } } },
 					{ "npc", 2964, points = { { 1412, 4053, 1922 }, { 1412, 5395, 2475 } }, loots = 17, times = 2 },
@@ -83,6 +86,7 @@ pack.categories.items = function()
 			},
 			[159] = {
 				names = { esES = "Agua de manantial refrescante" },
+				subzones = { { 820, 36, 1 }, { 819, 37, 1 } },
 				sources = {
 					{ "npc", 6, points = { { 1429, 4755, 3592 }, { 1429, 4902, 3630 } } },
 					{ "npc", 38, points = { { 1429, 5168, 4708 }, { 1429, 5370, 4678 } } },
@@ -549,6 +553,7 @@ pack.categories.items = function()
 			},
 			[818] = {
 				names = { esES = "Ojo de tigre" },
+				subzones = { { 382, 7, 1 } },
 				sources = {
 					{ "npc", 36, points = { { 1436, 4857, 3422 } } },
 					{ "npc", 712, points = { { 1433, 1095, 6399 } } },
@@ -766,6 +771,7 @@ pack.categories.items = function()
 			},
 			[858] = {
 				names = { esES = "Poción de Curación inferior" },
+				subzones = { { 381, 27, 1 }, { 2538, 28, 1 }, { 2540, 68, 2 }, { 469, 34, 1 }, { 17044, 81, 2 } },
 				sources = {
 					{ "npc", 126, points = { { 1436, 4493, 750 } } },
 					{ "npc", 452, points = { { 1436, 4734, 6057 } } },
@@ -840,6 +846,7 @@ pack.categories.items = function()
 			},
 			[929] = {
 				names = { esES = "Poción de curación" },
+				subzones = { { 465, 56, 1 }, { 467, 58, 1 } },
 				sources = {
 					{ "npc", 4022, points = { { 1442, 3263, 6396 } }, loots = 9, times = 1 },
 					{ "npc", 4053, points = { { 1442, 3686, 1535 } }, loots = 3, times = 1 },
@@ -848,6 +855,7 @@ pack.categories.items = function()
 			},
 			[954] = {
 				names = { esES = "Pergamino de Fuerza" },
+				subzones = { { 233, 4, 1 } },
 				sources = {
 					{ "npc", 1889, points = { { 1421, 6432, 7715 } }, loots = 1, times = 1 },
 					{ "vendor", 1316, points = { { 1453, 5179, 7486 } }, price = 200, limited = true, faction = "Alliance" },
@@ -855,6 +863,7 @@ pack.categories.items = function()
 			},
 			[955] = {
 				names = { esES = "Pergamino de Intelecto" },
+				subzones = { { 636, 19, 1 }, { 2538, 28, 1 }, { 461, 29, 1 }, { 469, 34, 1 } },
 				sources = {
 					{ "npc", 117, points = { { 1436, 4419, 1463 } } },
 					{ "npc", 127, points = { { 1436, 2677, 6719 } } },
@@ -873,6 +882,7 @@ pack.categories.items = function()
 			},
 			[1081] = {
 				names = { esES = "Carne de araña crujiente" },
+				subzones = { { 2541, 13, 5 }, { 1076, 11, 4 }, { 17045, 13, 4 }, { 461, 29, 2 }, { 464, 37, 2 }, { 17044, 81, 4 }, { 2540, 68, 2 } },
 				sources = {
 					{ "npc", 1195, points = { { 1432, 3395, 3887 } } },
 					{ "npc", 4005, points = { { 1442, 6419, 9278 }, { 1442, 6722, 8806 } }, loots = 5, times = 2 },
@@ -883,6 +893,7 @@ pack.categories.items = function()
 			},
 			[1179] = {
 				names = { esES = "Leche fría como el hielo" },
+				subzones = { { 382, 7, 1 }, { 383, 27, 2 }, { 461, 29, 1 } },
 				sources = {
 					{ "npc", 95, points = { { 1436, 4654, 3658 } } },
 					{ "npc", 122, points = { { 1436, 4511, 7837 } } },
@@ -1029,6 +1040,7 @@ pack.categories.items = function()
 			},
 			[1205] = {
 				names = { esES = "Zumo de melón" },
+				subzones = { { 465, 56, 2 }, { 467, 58, 1 } },
 				sources = {
 					{ "npc", 3459, points = { { 1413, 4155, 7967 }, { 1413, 4155, 7967 } } },
 					{ "npc", 4023, points = { { 1442, 3023, 6811 } }, loots = 4, times = 1 },
@@ -1123,6 +1135,7 @@ pack.categories.items = function()
 			},
 			[1475] = {
 				names = { esES = "Glándula de veneno pequeña" },
+				subzones = { { 17044, 81, 2 } },
 				sources = {
 					{ "npc", 1555, points = { { 1420, 8641, 5328 } } },
 					{ "npc", 264081, points = { { 1412, 3282, 1200 }, { 1412, 3328, 914 } }, loots = 6, times = 2 },
@@ -1666,6 +1679,7 @@ pack.categories.items = function()
 			},
 			[2287] = {
 				names = { esES = "Anca de carne" },
+				subzones = { { 382, 7, 1 }, { 636, 19, 2 }, { 2538, 28, 2 }, { 461, 29, 2 }, { 2537, 16, 1 }, { 469, 34, 2 }, { 381, 27, 1 }, { 383, 27, 1 } },
 				sources = {
 					{ "npc", 117, points = { { 1436, 5231, 1583 } } },
 					{ "npc", 1165, points = { { 1432, 6983, 5882 }, { 1432, 7070, 6693 } } },
@@ -2264,6 +2278,7 @@ pack.categories.items = function()
 			},
 			[2455] = {
 				names = { esES = "Poción de maná menor" },
+				subzones = { { 382, 7, 1 }, { 383, 27, 1 }, { 461, 29, 1 } },
 				sources = {
 					{ "npc", 712, points = { { 1433, 1106, 6540 } } },
 					{ "npc", 1866, points = { { 1421, 5354, 1344 } } },
@@ -2753,6 +2768,7 @@ pack.categories.items = function()
 			[2589] = {
 				names = { esES = "Paño de lino" },
 				quests = { 1921 },
+				subzones = { { 2537, 16, 8 }, { 233, 4, 2 }, { 383, 27, 11 }, { 820, 36, 13 }, { 2538, 28, 10 }, { 469, 34, 12 }, { 819, 37, 13 }, { 382, 7, 2 }, { 636, 19, 3 }, { 381, 27, 4 }, { 2540, 68, 8 }, { 461, 29, 3 }, { 17044, 81, 8 }, { 465, 56, 2 }, { 359, 88, 2 }, { 467, 58, 1 } },
 				sources = {
 					{ "npc", 6, points = { { 1429, 4750, 3625 } } },
 					{ "npc", 38, points = { { 1429, 5168, 4708 }, { 1429, 5254, 4744 }, { 1429, 5320, 5068 }, { 1429, 5385, 4912 } } },
@@ -2923,6 +2939,7 @@ pack.categories.items = function()
 			},
 			[2592] = {
 				names = { esES = "Paño de lana" },
+				subzones = { { 2540, 68, 13 }, { 381, 27, 5 }, { 17044, 81, 13 }, { 359, 88, 14 }, { 636, 19, 3 }, { 465, 56, 8 }, { 383, 27, 3 }, { 461, 29, 3 }, { 2537, 16, 1 } },
 				sources = {
 					{ "npc", 122, points = { { 1436, 3764, 8228 }, { 1436, 5216, 7432 } } },
 					{ "npc", 423, points = { { 1433, 1128, 6463 } } },
@@ -3128,6 +3145,7 @@ pack.categories.items = function()
 			},
 			[2672] = {
 				names = { esES = "Carne fibrosa de lobo" },
+				subzones = { { 156, 1, 1 }, { 159, 1, 1 }, { 162, 1, 1 }, { 810, 1, 1 }, { 17045, 13, 3 } },
 				sources = {
 					{ "npc", 118, points = { { 1429, 7918, 6268 } } },
 					{ "npc", 299, areas = { { 1429, 4588, 4338, 4592, 4323, 4602, 4316, 4665, 4355, 4675, 4362, 4679, 4377, 4675, 4392, 4628, 4532, 4618, 4539, 4608, 4532, 4604, 4517 } }, points = { { 1429, 4661, 3817 } } },
@@ -3767,6 +3785,7 @@ pack.categories.items = function()
 			},
 			[3174] = {
 				names = { esES = "Icor de araña" },
+				subzones = { { 1076, 11, 5 }, { 2541, 13, 5 }, { 17045, 13, 3 }, { 461, 29, 3 }, { 464, 37, 3 }, { 17044, 81, 3 }, { 2540, 68, 2 } },
 				sources = {
 					{ "npc", 471, points = { { 1429, 6143, 4737 } } },
 					{ "npc", 1184, points = { { 1432, 6334, 6438 }, { 1432, 6416, 6483 } } },
@@ -3780,6 +3799,7 @@ pack.categories.items = function()
 			},
 			[3182] = {
 				names = { esES = "Seda de araña" },
+				subzones = { { 1076, 11, 1 }, { 2541, 13, 1 }, { 461, 29, 1 }, { 464, 37, 1 }, { 17044, 81, 1 } },
 				sources = {
 					{ "npc", 4007, points = { { 1442, 5350, 7498 } }, loots = 6, times = 1 },
 					{ "npc", 264081, points = { { 1412, 3333, 948 } }, loots = 6, times = 1 },
@@ -3817,6 +3837,7 @@ pack.categories.items = function()
 			},
 			[3201] = {
 				names = { esES = "Hacha de guerra bárbara del profeta" },
+				subzones = { { 359, 88, 2 } },
 				sources = {
 					{ "npc", 3378, points = { { 1413, 4932, 8402 }, { 1413, 4932, 8402 } }, loots = 24, times = 2 },
 				},
@@ -3916,6 +3937,7 @@ pack.categories.items = function()
 			},
 			[3280] = {
 				names = { esES = "Brazales de anillas de batalla" },
+				subzones = { { 820, 36, 1 }, { 819, 37, 1 } },
 				sources = {
 					{ "npc", 2964, points = { { 1412, 5312, 2297 } }, loots = 17, times = 1 },
 				},
@@ -3928,6 +3950,7 @@ pack.categories.items = function()
 			},
 			[3305] = {
 				names = { esES = "Leotardos de agua estancada" },
+				subzones = { { 2538, 28, 1 }, { 469, 34, 1 } },
 				sources = {
 					{ "npc", 11910, points = { { 1442, 8049, 9013 } }, loots = 8, times = 1 },
 				},
@@ -3971,6 +3994,7 @@ pack.categories.items = function()
 			},
 			[3314] = {
 				names = { esES = "Guantes de cuero ceremonial" },
+				subzones = { { 383, 27, 1 } },
 				sources = {
 					{ "npc", 3276, points = { { 1413, 4059, 1959 } }, loots = 9, times = 1 },
 				},
@@ -4003,6 +4027,7 @@ pack.categories.items = function()
 			},
 			[3356] = {
 				names = { esES = "Sangrerregia" },
+				subzones = { { 464, 37, 1 }, { 465, 56, 1 }, { 467, 58, 1 } },
 				sources = {
 					{ "npc", 4020, points = { { 1442, 4955, 3422 } }, loots = 12, times = 1 },
 					{ "npc", 4028, points = { { 1442, 3254, 6749 } }, loots = 1, times = 1 },
@@ -4412,6 +4437,7 @@ pack.categories.items = function()
 			},
 			[3857] = {
 				names = { esES = "Carbón" },
+				subzones = { { 465, 56, 3 } },
 				sources = {
 					{ "npc", 4023, points = { { 1442, 2905, 7151 } }, loots = 4, times = 1 },
 					{ "npc", 4037, points = { { 1442, 3091, 6740 } }, loots = 3, times = 1 },
@@ -4534,6 +4560,7 @@ pack.categories.items = function()
 			},
 			[4306] = {
 				names = { esES = "Paño de seda" },
+				subzones = { { 465, 56, 3 }, { 17044, 81, 1 } },
 				sources = {
 					{ "npc", 3374, points = { { 1413, 4703, 8446 }, { 1413, 4703, 8446 } } },
 					{ "npc", 3458, points = { { 1413, 4126, 8068 }, { 1413, 4126, 8068 } } },
@@ -4878,6 +4905,7 @@ pack.categories.items = function()
 			},
 			[4537] = {
 				names = { esES = "Banana Tel'Abim" },
+				subzones = { { 2540, 68, 3 }, { 17044, 81, 3 } },
 				sources = {
 					{ "npc", 3258, points = { { 1413, 4586, 5414 } } },
 					{ "npc", 3260, points = { { 1413, 4521, 5402 } } },
@@ -4894,6 +4922,7 @@ pack.categories.items = function()
 			},
 			[4538] = {
 				names = { esES = "Sandía Vidrota" },
+				subzones = { { 467, 58, 1 } },
 				sources = {
 					{ "npc", 4051, points = { { 1442, 3697, 1523 } }, loots = 1, times = 1 },
 					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 500, quantity = 5, faction = "Alliance" },
@@ -4951,6 +4980,7 @@ pack.categories.items = function()
 			},
 			[4542] = {
 				names = { esES = "Pan de maíz húmedo" },
+				subzones = { { 359, 88, 2 } },
 				sources = {
 					{ "npc", 3378, points = { { 1413, 4931, 8397 }, { 1413, 4931, 8397 } }, loots = 24, times = 2 },
 					{ "object", 3695, points = { { 1437, 767, 5701 } } },
@@ -5000,6 +5030,7 @@ pack.categories.items = function()
 			},
 			[4569] = {
 				names = { esES = "Martillo acérrimo de fuerza" },
+				subzones = { { 2538, 28, 1 }, { 469, 34, 1 } },
 				sources = {
 					{ "npc", 3632, points = { { 1414, 5207, 5453 } }, loots = 7, times = 1 },
 					{ "npc", 11910, points = { { 1442, 8052, 9004 } }, loots = 8, times = 1 },
@@ -5120,6 +5151,7 @@ pack.categories.items = function()
 			},
 			[4606] = {
 				names = { esES = "Colmenilla esponjosa" },
+				subzones = { { 465, 56, 1 } },
 				sources = {
 					{ "npc", 4028, points = { { 1442, 3254, 6749 } }, loots = 1, times = 1 },
 					{ "vendor", 3329, points = { { 1454, 4907, 5388 } }, price = 500, quantity = 5, faction = "Horde" },
@@ -5175,6 +5207,7 @@ pack.categories.items = function()
 			},
 			[4686] = {
 				names = { esES = "Capa de paño barbárico" },
+				subzones = { { 386, 5, 1 }, { 387, 7, 1 } },
 				sources = {
 					{ "npc", 3272, points = { { 1413, 4710, 4061 } }, loots = 3, times = 1 },
 				},
@@ -5827,6 +5860,7 @@ pack.categories.items = function()
 			},
 			[5116] = {
 				names = { esES = "Pluma de cola larga" },
+				subzones = { { 465, 56, 6 } },
 				sources = {
 					{ "npc", 4022, points = { { 1442, 3107, 6344 }, { 1442, 3226, 6604 } }, loots = 9, times = 2 },
 					{ "npc", 4026, points = { { 1442, 3032, 6305 }, { 1442, 3083, 6327 }, { 1442, 3188, 6521 } }, loots = 5, times = 3 },
@@ -5835,6 +5869,7 @@ pack.categories.items = function()
 			},
 			[5117] = {
 				names = { esES = "Pluma vibrante" },
+				subzones = { { 465, 56, 1 } },
 				sources = {
 					{ "npc", 12579, points = { { 1442, 3082, 6268 } }, loots = 1, times = 1 },
 				},
@@ -5924,6 +5959,7 @@ pack.categories.items = function()
 			},
 			[5212] = {
 				names = { esES = "Varita llameante" },
+				subzones = { { 2538, 28, 1 }, { 469, 34, 1 } },
 				sources = {
 					{ "npc", 3633, points = { { 1414, 5266, 5446 }, { 1414, 5266, 5446 } } },
 					{ "npc", 11911, points = { { 1442, 8055, 9509 } }, loots = 12, times = 1 },
@@ -6003,6 +6039,7 @@ pack.categories.items = function()
 			},
 			[5465] = {
 				names = { esES = "Pata de araña pequeña" },
+				subzones = { { 17045, 13, 2 }, { 17044, 81, 2 } },
 				sources = {
 					{ "npc", 30, points = { { 1429, 3973, 7727 } } },
 					{ "npc", 43, points = { { 1429, 6045, 4706 }, { 1429, 6173, 4758 } } },
@@ -6048,6 +6085,7 @@ pack.categories.items = function()
 			},
 			[5471] = {
 				names = { esES = "Carne de ciervo" },
+				subzones = { { 464, 37, 7 }, { 467, 58, 8 } },
 				sources = {
 					{ "npc", 4018, points = { { 1442, 3495, 1604 }, { 1442, 4558, 2178 }, { 1442, 4674, 3763 }, { 1442, 4681, 3156 }, { 1442, 4717, 3299 }, { 1442, 5051, 3482 }, { 1442, 5090, 3799 } }, loots = 18, times = 7 },
 					{ "npc", 4019, points = { { 1442, 4001, 863 } }, loots = 2, times = 1 },
@@ -6190,6 +6228,7 @@ pack.categories.items = function()
 			},
 			[5635] = {
 				names = { esES = "Garra afilada" },
+				subzones = { { 468, 19, 2 }, { 465, 56, 3 }, { 467, 58, 2 } },
 				sources = {
 					{ "npc", 3241, points = { { 1413, 4446, 1638 } }, loots = 11, times = 1 },
 					{ "npc", 3256, points = { { 1413, 5214, 4641 } } },
@@ -6795,6 +6834,7 @@ pack.categories.items = function()
 			},
 			[6584] = {
 				names = { esES = "Túnica de exploración del jabalí" },
+				subzones = { { 461, 29, 1 } },
 				sources = {
 					{ "npc", 5932, points = { { 1442, 6238, 5518 } }, loots = 1, times = 1 },
 				},
@@ -6820,6 +6860,7 @@ pack.categories.items = function()
 			},
 			[6889] = {
 				names = { esES = "Huevo pequeño" },
+				subzones = { { 820, 36, 1 } },
 				sources = {
 					{ "npc", 199, points = { { 1436, 4130, 1559 }, { 1436, 4848, 3982 }, { 1436, 4857, 1772 }, { 1436, 5037, 1553 }, { 1436, 5086, 1583 }, { 1436, 5342, 4498 } } },
 					{ "npc", 1109, points = { { 1436, 4326, 4623 }, { 1436, 4332, 3809 }, { 1436, 4423, 5017 }, { 1436, 4542, 4183 }, { 1436, 4675, 4633 } } },
@@ -7135,6 +7176,7 @@ pack.categories.items = function()
 			},
 			[9805] = {
 				names = { esES = "Capa excelente del halcón" },
+				subzones = { { 359, 88, 2 } },
 				sources = {
 					{ "npc", 5849, points = { { 1413, 4741, 8544 }, { 1413, 4741, 8544 } }, loots = 2, times = 2 },
 				},
@@ -7482,6 +7524,7 @@ pack.categories.items = function()
 			},
 			[11148] = {
 				names = { esES = "Página del manual de Churumbele" },
+				subzones = { { 381, 27, 5 } },
 				sources = {
 					{ "npc", 3283, points = { { 1413, 6151, 425 }, { 1413, 6161, 474 }, { 1413, 6216, 467 } }, loots = 17, times = 3 },
 					{ "npc", 3286, points = { { 1413, 6186, 510 }, { 1413, 6206, 501 } }, loots = 10, times = 2 },
@@ -7691,6 +7734,7 @@ pack.categories.items = function()
 			},
 			[14116] = {
 				names = { esES = "Manteo aborigen" },
+				subzones = { { 2537, 16, 1 }, { 2538, 28, 1 }, { 469, 34, 1 } },
 				sources = {
 					{ "npc", 11913, points = { { 1442, 7205, 8627 } }, loots = 8, times = 1 },
 				},
@@ -7709,6 +7753,7 @@ pack.categories.items = function()
 			},
 			[14160] = {
 				names = { esES = "Sortijas paganas del hechicero" },
+				subzones = { { 2540, 68, 1 }, { 17044, 81, 1 } },
 				sources = {
 					{ "npc", 11915, points = { { 1442, 6250, 9345 } }, loots = 29, times = 1 },
 				},
@@ -7749,12 +7794,14 @@ pack.categories.items = function()
 			},
 			[14566] = {
 				names = { esES = "Hombreras de prospector" },
+				subzones = { { 465, 56, 1 } },
 				sources = {
 					{ "npc", 4022, points = { { 1442, 3214, 6421 } }, loots = 9, times = 1 },
 				},
 			},
 			[14743] = {
 				names = { esES = "Sortijas descomunales" },
+				subzones = { { 464, 37, 1 }, { 467, 58, 1 } },
 				sources = {
 					{ "npc", 4018, points = { { 1442, 4954, 3721 } }, loots = 18, times = 1 },
 				},
@@ -7767,6 +7814,7 @@ pack.categories.items = function()
 			},
 			[15017] = {
 				names = { esES = "Leotardos lupinos del halcón" },
+				subzones = { { 383, 27, 1 } },
 				sources = {
 					{ "npc", 3278, points = { { 1413, 3966, 1494 } }, loots = 3, times = 1 },
 				},
@@ -7779,6 +7827,7 @@ pack.categories.items = function()
 			},
 			[15120] = {
 				names = { esES = "Faja robusta de sanación" },
+				subzones = { { 465, 56, 1 } },
 				sources = {
 					{ "npc", 4035, points = { { 1442, 3645, 7107 } }, loots = 1, times = 1 },
 				},
@@ -7791,6 +7840,7 @@ pack.categories.items = function()
 			},
 			[15302] = {
 				names = { esES = "Cinturón de grisezno" },
+				subzones = { { 820, 36, 1 }, { 819, 37, 1 } },
 				sources = {
 					{ "npc", 2964, points = { { 1412, 5408, 2551 } }, loots = 17, times = 1 },
 				},
@@ -8146,6 +8196,7 @@ pack.categories.items = function()
 			},
 			[17056] = {
 				names = { esES = "Pluma ligera" },
+				subzones = { { 465, 56, 15 }, { 383, 27, 5 }, { 820, 36, 4 }, { 819, 37, 4 } },
 				sources = {
 					{ "npc", 199, areas = { { 1436, 5023, 1553, 5027, 1538, 5091, 1455, 5101, 1449, 5111, 1455, 5115, 1470, 5100, 1583, 5096, 1598, 5086, 1604, 5076, 1598, 5027, 1568 } }, points = { { 1436, 4848, 3982 }, { 1436, 4857, 1772 }, { 1436, 5342, 4498 } } },
 					{ "npc", 1109, points = { { 1436, 4503, 4147 }, { 1436, 4674, 4934 }, { 1436, 4675, 4633 }, { 1436, 5103, 6120 } } },
@@ -8554,6 +8605,7 @@ pack.categories.items = function()
 			},
 			[211785] = {
 				names = { esES = "Pergamino: CWAL" },
+				subzones = { { 382, 7, 1 } },
 				sources = {
 					{ "npc", 116, points = { { 1429, 4605, 7600 } } },
 					{ "npc", 474, points = { { 1429, 7607, 5399 } } },
@@ -8601,6 +8653,7 @@ pack.categories.items = function()
 			},
 			[211855] = {
 				names = { esES = "Pergamino: STHENIC LUNATE" },
+				subzones = { { 464, 37, 1 }, { 467, 58, 1 } },
 				sources = {
 					{ "npc", 1165, points = { { 1432, 7049, 6339 } } },
 					{ "npc", 4018, points = { { 1442, 3979, 1005 } }, loots = 18, times = 1 },
@@ -8730,6 +8783,7 @@ pack.categories.items = function()
 			},
 			[248688] = {
 				names = { esES = "Cajón saqueado: textiles de oficial" },
+				subzones = { { 468, 19, 1 }, { 467, 58, 1 } },
 				sources = {
 					{ "npc", 4067, points = { { 1442, 3311, 971 } }, loots = 17, times = 1 },
 				},
@@ -10858,6 +10912,7 @@ pack.categories.items = function()
 			},
 			[270151] = {
 				names = { esES = "Órdenes de Benedict" },
+				subzones = { { 383, 27, 1 } },
 				sources = {
 					{ "npc", 262119, points = { { 1413, 4178, 1537 } }, loots = 1, times = 1 },
 				},
@@ -10954,6 +11009,7 @@ pack.categories.items = function()
 			},
 			[273658] = {
 				names = { esES = "Papiro ensangrentado" },
+				subzones = { { 17044, 81, 1 } },
 				sources = {
 					{ "npc", 264082, points = { { 1412, 3345, 738 } }, loots = 2, times = 1 },
 				},
@@ -12282,6 +12338,36 @@ pack.categories.items = function()
 		-- [holiday] = { [locale] = name }: the game's calendar holidays a vendor sells only during (#595)
 		holidays = {
 			[141] = { esES = "El festín del Festival de Invierno" },
+		},
+		-- [areaID] = { [locale] = name }: the subzones above (#680)
+		subzoneNames = {
+			[156] = { enUS = "Solliden Farmstead", esES = "Hacienda Solliden", esMX = "Hacienda Solliden" },
+			[159] = { enUS = "Brill", esES = "Rémol", esMX = "Rémol" },
+			[162] = { enUS = "Brightwater Lake", esES = "Lago Aguasclaras", esMX = "Lago Aguasclaras" },
+			[233] = { enUS = "Ambermill", esES = "Molino Ámbar", esMX = "Molino Ámbar" },
+			[359] = { enUS = "Bael Modan", esES = "Bael Modan", esMX = "Bael Modan" },
+			[381] = { enUS = "Boulder Lode Mine", esES = "Mina Pedrusco", esMX = "Mina Pedrusco" },
+			[382] = { enUS = "The Sludge Fen", esES = "El Fangal", esMX = "El Fangal" },
+			[383] = { enUS = "The Dry Hills", esES = "Las Colinas Áridas", esMX = "Las Colinas Áridas" },
+			[386] = { enUS = "The Forgotten Pools", esES = "Las Charcas del Olvido", esMX = "Las Charcas del Olvido" },
+			[387] = { enUS = "Lushwater Oasis", esES = "Oasis Aguaverde", esMX = "Oasis Aguaverde" },
+			[461] = { enUS = "Windshear Crag", esES = "Risco Cortaviento", esMX = "Risco Cortaviento" },
+			[464] = { enUS = "Mirkfallon Lake", esES = "Lago Mirkfallon", esMX = "Lago Mirkfallon" },
+			[465] = { enUS = "The Charred Vale", esES = "La Vega Carbonizada", esMX = "La Vega Carbonizada" },
+			[467] = { enUS = "Stonetalon Peak", esES = "Cima del Espolón", esMX = "Cima del Espolón" },
+			[468] = { enUS = "The Talon Den", esES = "El Cubil del Espolón", esMX = "El Cubil del Espolón" },
+			[469] = { enUS = "Greatwood Vale", esES = "Vega del Gran Bosque", esMX = "Vega del Gran Bosque" },
+			[636] = { enUS = "Blackwolf River", esES = "Río Lobonegro", esMX = "Río Lobonegro" },
+			[810] = { enUS = "Stillwater Pond", esES = "Charca Aguaserena", esMX = "Charca Aguaserena" },
+			[819] = { enUS = "Windfury Ridge", esES = "Cresta Viento Furioso", esMX = "Cresta Viento Furioso" },
+			[820] = { enUS = "The Golden Plains", esES = "Las Llanuras Doradas", esMX = "Las Llanuras Doradas" },
+			[1076] = { enUS = "Webwinder Path", esES = "Senda de las Tejedoras", esMX = "Senda de las Tejedoras" },
+			[2537] = { enUS = "Grimtotem Post", esES = "Poblado Tótem Siniestro", esMX = "Poblado Tótem Siniestro" },
+			[2538] = { enUS = "Camp Aparaje", esES = "Campamento Aparaje", esMX = "Campamento Aparaje" },
+			[2540] = { enUS = "Boulderslide Ravine", esES = "Barranco del Alud", esMX = "Barranco del Alud" },
+			[2541] = { enUS = "Sishir Canyon", esES = "Cañón Sishir", esMX = "Cañón Sishir" },
+			[17044] = { enUS = "Gloomrise", esES = "Altopenumbra", esMX = "Alto Penumbroso" },
+			[17045] = { enUS = "Skywatcher Plateau", esES = "Meseta de Miracielos", esMX = "Meseta Miracielos" },
 		},
 	}
 end

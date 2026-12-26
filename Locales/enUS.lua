@@ -270,6 +270,7 @@ local EN = {
 	-- How often a creature drops an item, on the cards (#625)
 	ITEMS_RATE = "%d%%",
 	ITEMS_RATE_UNDER_ONE = "<1%",
+	ITEMS_DROPS_MOST = "Drops most at: %s",
 	ITEMS_RATE_NOTE = "Dropped in %d of %d corpses looted",
 	ITEMS_RATE_FEW = "Few corpses yet: a rough figure",
 	ITEMS_RATE_ON_QUEST = "Counted only while on the quest",

@@ -43,6 +43,7 @@ import questtimes  # noqa: E402
 import deaths  # noqa: E402
 import searches  # noqa: E402
 import words  # noqa: E402
+import subzones  # noqa: E402
 import contributions  # noqa: E402
 import trainerspells  # noqa: E402
 import vendors  # noqa: E402
@@ -284,10 +285,21 @@ def main(argv=None):
     # vacío de Chen", not a chest nor a plant), unless a quest item named it
     for obj, by_locale in object_names.items():
         found_names.setdefault("object", {})[obj] = dict(by_locale, **found_names.get("object", {}).get(obj, {}))
+    # where each item drops most, by subzone (#680)
+    loot_rows = lootcounts.read(HARVEST)
+    cells, parent_of = subzones.grid(chunks), subzones.parents(tables.rows("AreaTable"))
+    in_subzones = subzones.creature_subzones(
+        list(creatures.read(HARVEST).values()) + list(drops.loot_points(HARVEST)),
+        lambda ui_map, x, y: subzones.subzone_of(maps, cells, parent_of, ui_map, x, y))
+    item_subzones = subzones.rates(in_subzones, subzones.corpses(loot_rows), lootcounts.totals(loot_rows))
+    subzone_names = places.area_names({locale: tables.rows("AreaTable", locale) for locale in LOCALES},
+                                      {r[0] for found in item_subzones.values() for r in found})
     count = items.write_pack(os.path.join(OUT, "Items.lua"), args.build, date,
                              items.pack(found_areas, item_names, items.quests(quest_rows), vendor_sources, sold_names,
-                                        lootcounts.totals(lootcounts.read(HARVEST))),
-                             found_names, vendors.holiday_names(HARVEST))
+                                        lootcounts.totals(loot_rows)),
+                             found_names, vendors.holiday_names(HARVEST), item_subzones, subzone_names)
+    print("Items.lua: %d subzone rates of %d items" % (sum(len(v) for v in item_subzones.values()),
+                                                     len(item_subzones)))
     print("Items.lua: %d items (%d sold by %d vendors)" % (
         count, len(vendor_sources), len({s["id"] for found in vendor_sources.values() for s in found})))
 

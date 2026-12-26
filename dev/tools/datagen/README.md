@@ -62,7 +62,9 @@ Tables per output:
   `creature_sightings.csv`, `quests.csv`), see `words.py`. About 18,000
   words, 150 KB.
 - `Items.lua`: only the harvest (`item_drops.csv`, with the creatures' names of
-  `Creatures.lua`'s sources), see `items.py`.
+  `Creatures.lua`'s sources), see `items.py`; where each item drops most by
+  subzone (#680, `subzones.py`): the loot counts of the creatures found in
+  each subzone of the terrain, with `AreaTable`'s names.
 - `Transport.lua`: `TaxiPathNode`, `AreaTrigger`, `AreaPOI` (enUS, esES, esMX), `UiMap`, `UiMapAssignment`, plus `manual/transport.csv`.
 
 `manual/transport.csv` lists the transport lines players ride, one row each:
