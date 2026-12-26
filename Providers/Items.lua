@@ -257,6 +257,29 @@ function Items.Rate(row)
 	}
 end
 
+-- Where an item drops most (#680): "Drops most at: Saldean's Farm 12 % ·
+-- Jangolode Mine 8 %", the first SUBZONES of rows ({ areaID, loots, times },
+-- the best first, as the pack has them) with MIN_LOOTS corpses or more;
+-- names: { [areaID] = { [locale] = name } }. nil when none has enough.
+Items.SUBZONES = 3
+
+function Items.SubzoneText(rows, names, locale)
+	local parts = {}
+	for _, row in ipairs(type(rows) == "table" and rows or {}) do
+		local areaID, loots, times = row[1], row[2], row[3]
+		local name = names and ns.LocalName(names[areaID], locale)
+		if name and type(loots) == "number" and loots >= Items.MIN_LOOTS and type(times) == "number" and times > 0 then
+			local percent = math.floor(times * 100 / loots + 0.5)
+			parts[#parts + 1] = ("%s %s"):format(name,
+				percent < 1 and L.ITEMS_RATE_UNDER_ONE or L.ITEMS_RATE:format(percent))
+			if #parts == Items.SUBZONES then
+				break
+			end
+		end
+	end
+	return #parts > 0 and L.ITEMS_DROPS_MOST:format(table.concat(parts, " · ")) or nil
+end
+
 -- An NPC's title ("Tailoring Supplies"), from another source (a connector:
 -- API/Lookups.lua), or nil
 function Items.NpcTitle(npcID)
@@ -669,6 +692,7 @@ function Items.Entry(data, itemID, item, locale, quest, faction, more, known, mo
 		zones = (later and #sources == 0 and more.zones) or maps, -- the other source's own list: shared by many items
 		origin = origin,
 		moreTooltip = Items.AddMore, -- its auction price (#675) and how many you have (#676)
+		subzones = item and item.subzones or nil, -- where it drops most (#680): the pack's own table, not a copy
 	}
 	if later then
 		entry.loadSources = Items.LoadSources
@@ -693,6 +717,12 @@ end
 -- What the last build was made from: { data, known } (the pack's items and
 -- Items.PackVendors of them), for the sources worked out later
 local made = {}
+
+-- The card's line of where an item of the pack drops most (#680), or nil
+function Items.SubzoneLine(entry)
+	local data = made.data
+	return entry and entry.subzones and Items.SubzoneText(entry.subzones, data and data.subzoneNames, GetLocale())
+end
 
 -- An item's sources when a search needs them (entry.loadSources, through
 -- ns.SourcesOf): those known when it was built, then those its other source

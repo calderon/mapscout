@@ -80,6 +80,22 @@ class Maps:
         height = (max_x - min_x) / (ui_max_y - ui_min_y)
         return math.hypot((x2 - x1) * width, (y2 - y1) * height)
 
+    def world(self, ui_map, x, y):
+        """(continent, world x, world y) of a point (0..1) of a map, or None:
+        the opposite of place(), with the biggest part of the map that holds it"""
+        found = [a for a in self.assignments if a["uiMap"] == ui_map
+                 and a["ui"][0] <= x <= a["ui"][2] and a["ui"][1] <= y <= a["ui"][3]]
+        if not found:
+            return None
+        a = max(found, key=lambda f: f["area"])
+        min_x, min_y, _, max_x, max_y, _ = a["region"]
+        ui_min_x, ui_min_y, ui_max_x, ui_max_y = a["ui"]
+        if ui_max_x <= ui_min_x or ui_max_y <= ui_min_y:
+            return None
+        world_y = max_y - (x - ui_min_x) / (ui_max_x - ui_min_x) * (max_y - min_y)
+        world_x = max_x - (y - ui_min_y) / (ui_max_y - ui_min_y) * (max_x - min_x)
+        return a["continent"], world_x, world_y
+
     @staticmethod
     def _convert(a, world_x, world_y):
         min_x, min_y, _, max_x, max_y, _ = a["region"]

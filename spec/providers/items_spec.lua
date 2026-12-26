@@ -154,6 +154,32 @@ describe("Providers/Items.lua", function()
 		ns.Lookups = nil
 	end)
 
+	describe("where it drops most, by subzone (#680)", function()
+		local NAMES = {
+			[820] = { enUS = "Saldean's Farm", esES = "Finca de Saldean" },
+			[819] = { esES = "Mina de Jango" },
+			[1] = { esES = "Poca cosa" },
+			[2] = { esES = "Cuarta" },
+		}
+
+		it("says the best 3 subzones with enough corpses, in the player's language", function()
+			start()
+			local Items = ns.Items
+			local rows = { { 1, 10, 9 }, { 820, 100, 12 }, { 819, 50, 4 }, { 2, 400, 1 }, { 3, 60, 6 } }
+			assert.are.equal("Cae más en: Finca de Saldean 12 % · Mina de Jango 8 % · Cuarta <1 %",
+				Items.SubzoneText(rows, NAMES, "esES")) -- 1: too few corpses; 3: no name
+			assert.are.equal("Cae más en: Finca de Saldean 12 %", Items.SubzoneText({ { 820, 100, 12 } }, NAMES, "esMX"))
+		end)
+
+		it("says nothing without enough corpses or data", function()
+			start()
+			local Items = ns.Items
+			assert.is_nil(Items.SubzoneText({ { 820, 29, 20 } }, NAMES, "esES"))
+			assert.is_nil(Items.SubzoneText(nil, NAMES, "esES"))
+			assert.is_nil(Items.SubzoneText({ { 820, 100, 12 } }, nil, "esES"))
+		end)
+	end)
+
 	describe("how often a creature drops it (#625)", function()
 		it("is a percent with its counts for the tooltip, rough below the minimum, nothing without a count", function()
 			start()

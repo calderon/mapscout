@@ -170,10 +170,11 @@ def _names_text(by_locale):
     return "{ %s }" % ", ".join("%s = %s" % (locale, lua.string(name)) for locale, name in sorted(by_locale.items()))
 
 
-def write_pack(path, version, date, items, found_names, holiday_names=None):
+def write_pack(path, version, date, items, found_names, holiday_names=None, subzones=None, subzone_names=None):
     """Writes Items.lua; returns how many items. holiday_names: {holiday id:
     {locale: name}} (vendors.holiday_names), those a vendor source uses go in
-    the pack (#595)."""
+    the pack (#595). subzones: subzones.rates ({item: [[areaID, loots,
+    times]]}, #680), with subzone_names ({locale: {areaID: name}})."""
     used = used_names(items, found_names)
     out = [lua.header("items", version, date, [
         "harvest/item_drops.csv, harvest/item_drop_points.csv and harvest/quest_item_drops.csv (where items "
@@ -194,6 +195,8 @@ def write_pack(path, version, date, items, found_names, holiday_names=None):
     out.append('\t\t-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),')
     out.append('\t\t--   limited, extended (paid with tokens), faction ("Alliance"/"Horde"; none: neutral) and')
     out.append('\t\t--   holiday (the calendar holiday it is only sold during, names in holidays below; #595)')
+    out.append("\t\t-- subzones = { { areaID, loots, times } }: where it drops most (#680), the best first: the")
+    out.append("\t\t--   corpses looted of the creatures found in that subzone, and how many gave it")
     out.append("\t\t-- x, y 0-10000 on the map")
     out.append("\t\titems = {")
     for item in sorted(items):
@@ -202,6 +205,9 @@ def write_pack(path, version, date, items, found_names, holiday_names=None):
         out.append("\t\t\t\tnames = %s," % _names_text(entry["names"]))
         if entry["quests"]:
             out.append("\t\t\t\tquests = %s," % lua.row(entry["quests"]))
+        found = (subzones or {}).get(item)
+        if found:
+            out.append("\t\t\t\tsubzones = { %s }," % ", ".join(lua.row(r) for r in found))
         out.append("\t\t\t\tsources = {")
         for source in entry["sources"]:
             parts = [lua.string(source["kind"]), str(source["id"])]
@@ -233,6 +239,14 @@ def write_pack(path, version, date, items, found_names, holiday_names=None):
         by_locale = (holiday_names or {}).get(holiday)
         if by_locale:
             out.append("\t\t\t[%d] = %s," % (holiday, _names_text(by_locale)))
+    out.append("\t\t},")
+    areas = sorted({r[0] for item in items for r in (subzones or {}).get(item, [])})
+    out.append("\t\t-- [areaID] = { [locale] = name }: the subzones above (#680)")
+    out.append("\t\tsubzoneNames = {")
+    for area in areas:
+        by_locale = {locale: names[area] for locale, names in (subzone_names or {}).items() if names.get(area)}
+        if by_locale:
+            out.append("\t\t\t[%d] = %s," % (area, _names_text(by_locale)))
     out.append("\t\t},")
     out.append("\t}")
     out.append("end")
