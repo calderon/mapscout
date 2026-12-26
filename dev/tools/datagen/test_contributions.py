@@ -286,6 +286,15 @@ class OtherKinds(unittest.TestCase):
         self.assertEqual([(40, 5, 1429, 0.4, 0.5, "12 60")],
                          [(r["npc"], r["level"], r["uiMap"], r["x"], r["y"], r["quests"]) for r in death])
 
+    def test_searches_that_found_nothing_are_added_up_one_per_player(self):
+        a = text("a", "nothing\tpano rojo\tesES\t1429")
+        b = text("b", "nothing\tpano rojo\tesES\t", "nothing\t\tesES\t1429")
+        agreed, _, problems, _, _ = self.build(a, a, b)  # a sent twice: counts once; no words: left out
+        self.assertEqual([], problems)
+        self.assertEqual([("pano rojo", "esES", 1429), ("pano rojo", "esES", "")],
+                         sorted(((r["words"], r["locale"], r["uiMap"]) for r in agreed["empty_searches"].values()),
+                                key=lambda r: str(r[2]), reverse=True))
+
     def test_loot_of_two_texts_adds_up(self):
         a1 = text("a", "loot\t40\t12\t\t2589::9:11")
         a2 = text("a", "loot\t40\t8\t\t2589::1:1")

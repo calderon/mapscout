@@ -20,6 +20,7 @@
 --   loot       what creatures dropped (#624): corpses looted, items seen
 --   questtimes how long each quest handed in took (#677)
 --   deaths     where the player was killed, and by what (#677)
+--   nothing    searches that found nothing (#679)
 -- Each group says how many it has and how many are not sent yet, and one line
 -- per record with what will be sent of it (name, what it is, where); a sent
 -- one says so. Opened from the options and the link in /ms contribute status
@@ -36,7 +37,7 @@ local LINK_COLOR = "ff71d5ff" -- as the game's links
 local View = {}
 Contribute.View = View
 
-View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "opened", "pools", "drops", "stock", "training", "loot", "questtimes", "deaths" }
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "opened", "pools", "drops", "stock", "training", "loot", "questtimes", "deaths", "nothing" }
 
 -- Which group a kept record is in (kind as in Contribute.KINDS)
 local function groupOf(kind, entry)
@@ -260,6 +261,12 @@ function LINE.deaths(e)
 		name = ("%s · %s"):format(name, L.CONTRIBUTE_DEATH_LEVEL:format(e.level))
 	end
 	return ("%s · %s"):format(name, where(e.map, e.x, e.y))
+end
+
+function LINE.nothing(e)
+	local zone = zoneName(e.map)
+	local words = L.CONTRIBUTE_SEARCH_WORDS:format(e.words or "")
+	return zone and ("%s · %s"):format(words, zone) or words
 end
 
 function LINE.kills(e)

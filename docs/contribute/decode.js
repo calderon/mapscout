@@ -39,6 +39,7 @@ export const GROUPS = [
   { id: "loot", en: "How often items drop", es: "Cada cuánto cae cada objeto" },
   { id: "questtimes", en: "How long quests take", es: "Cuánto tardan las misiones" },
   { id: "deaths", en: "Where you died", es: "Dónde has muerto" },
+  { id: "nothing", en: "Searches that found nothing", es: "Búsquedas sin resultados" },
 ];
 
 // kind of line -> its group (a function of its fields: an NPC who trains is
@@ -61,6 +62,7 @@ export const KINDS = {
   loot: { group: () => "loot", name: (f) => f[0] },
   questtime: { group: () => "questtimes", name: (f) => f[0] },
   death: { group: () => "deaths", name: (f) => f[0] },
+  nothing: { group: () => "nothing", name: (f) => f[0] },
 };
 export const FOLLOWERS = new Set(["objectactivities", "questtext", "questobjective", "questwho"]);
 

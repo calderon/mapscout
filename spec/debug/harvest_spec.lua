@@ -361,6 +361,15 @@ describe("Debug/Harvest.lua", function()
 		assert.are.equal(40, slain.npc)
 	end)
 
+	it("keeps each search that found nothing once, under its words, language and map (#679)", function()
+		ns.Harvest.Keep("nothing", { words = "pano rojo", locale = "esES", map = 1455, at = 7 })
+		ns.Harvest.Keep("nothing", { words = "pano rojo", locale = "esES", map = 1455, at = 8 })
+		local key, record = next(ns.db.harvest.nothing)
+		assert.are.equal("nothing:esES:1455:pano rojo", key)
+		assert.are.equal(7, record.at)
+		assert.is_nil(next(ns.db.harvest.nothing, key))
+	end)
+
 	it("keeps where quest items drop, one record per item, source and place", function()
 		local bundle = { item = 13872, name = "Fardo de madera", quests = { 5545 }, source = "object", sourceID = 176793,
 			map = 1455, x = 0.5, y = 0.5, at = 7 }

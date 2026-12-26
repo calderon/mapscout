@@ -45,6 +45,8 @@
 --     record per hand-in under a random key
 --   * deaths: where the player was killed by a creature (#677), one record
 --     per death under a random key
+--   * nothing: searches that found nothing, only of known words (#679), one
+--     record per search under "nothing:locale:map:words"
 
 local _, ns = ...
 
@@ -267,6 +269,18 @@ function keep.slain(record)
 	ns.Print(("harvest: muerte por npc %d (%s)"):format(record.npc, point(record.map, record.x, record.y)))
 end
 
+-- A search that found nothing (#679): once, under its words, language and map
+function keep.nothing(record)
+	local data = store()
+	data.nothing = data.nothing or {}
+	local key = ("nothing:%s:%s:%s"):format(record.locale or "", tostring(record.map or ""), record.words or "")
+	if data.nothing[key] then
+		return
+	end
+	data.nothing[key] = record
+	ns.Print(("harvest: búsqueda sin resultados «%s»"):format(record.words))
+end
+
 function Harvest.Keep(kind, record, why)
 	if keep[kind] then
 		keep[kind](record, why)
@@ -326,12 +340,12 @@ ns.RegisterCommand("harvest", function(args)
 		store().on = on
 	end
 	local data = store()
-	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d raros, %d objetos abiertos, %d botines, %d vendedores, %d instructores, %d criaturas despojadas, %d misiones cronometradas, %d muertes"):format(
+	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d raros, %d objetos abiertos, %d botines, %d vendedores, %d instructores, %d criaturas despojadas, %d misiones cronometradas, %d muertes, %d búsquedas sin resultados"):format(
 		data.on and "|cff00ff00ON|r" or "OFF", count(data.entrances), count(data.npcs), count(data.objects),
 		count(data.directions or {}), count(data.graveyards), count(data.quests or {}), count(data.questitems or {}),
 		count(data.kills or {}), count(data.sightings or {}), count(data.opened or {}), count(data.drops or {}),
 		count(data.stock or {}), count(data.training or {}), count(data.loot or {}),
-		count(data.questtimes or {}), count(data.deaths or {})))
+		count(data.questtimes or {}), count(data.deaths or {}), count(data.nothing or {})))
 end)
 
 ns.RegisterEvent("PLAYER_LOGIN", "Harvest", function()

@@ -35,6 +35,7 @@ Core/RecorderStock.lua
 Core/RecorderTraining.lua
 Core/RecorderQuestTime.lua
 Core/RecorderDeaths.lua
+Core/RecorderSearches.lua
 Core/PackCheck.lua
 Core/Contribute.lua
 Core/ContributeExport.lua

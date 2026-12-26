@@ -25,3 +25,4 @@ Items.lua
 Spells.lua
 Gathering.lua
 Quests.lua
+Words.lua

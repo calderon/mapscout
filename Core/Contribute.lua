@@ -65,6 +65,9 @@
 --        record per hand-in { quest, minutes, level }, under a random key
 --   deaths  where the player was killed by a creature (#677): one record per
 --        death { npc, level, quests, map, x, y }, under a random key
+--   nothing  searches that found nothing (#679), only of known words: one
+--        record per search { words, locale, map }, under "locale:map:words",
+--        kept once (a search already kept, sent or not, is not kept again)
 --   pack the data pack's version the records were last checked against
 --   quiet true when the chat should not say each location saved
 --   noremind  true when the chat should not remind to send
@@ -72,8 +75,8 @@
 --   ask  the answer to the question asked the first time (Core/ContributeAsk.lua)
 -- Only what the data pack lacks is kept (Core/PackCheck.lua): a service, a
 -- mailbox, an entrance or a graveyard the pack has near that place is not;
--- quests, vendors' stock, trainers' spells, loot counts, quest times and
--- deaths are not in the pack yet, so all are kept.
+-- quests, vendors' stock, trainers' spells, loot counts, quest times,
+-- deaths and searches that found nothing are not in the pack, so all are kept.
 -- When the pack changes version, what it has gained is dropped, sent or not.
 -- Each kind holds at most MAX records (vendors apart from the other NPCs,
 -- MAX.vendors); when full, a sent one makes room.
@@ -91,10 +94,10 @@ local Contribute = {}
 ns.Contribute = Contribute
 
 Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills",
-	"sightings", "opened", "pools", "drops", "stock", "training", "loot", "questtimes", "deaths" }
+	"sightings", "opened", "pools", "drops", "stock", "training", "loot", "questtimes", "deaths", "nothing" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
 	quests = 150, questitems = 150, kills = 150, sightings = 100, opened = 100, pools = 100, drops = 200, stock = 100,
-	training = 100, loot = 200, questtimes = 150, deaths = 100 }
+	training = 100, loot = 200, questtimes = 150, deaths = 100, nothing = 100 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -479,6 +482,15 @@ end
 
 function keep.slain(record)
 	put("deaths", Contribute.NewID(), timeless(record))
+	return nil
+end
+
+-- A search that found nothing (#679): once, under its words, language and map
+function keep.nothing(record)
+	local key = ("%s:%s:%s"):format(record.locale or "", tostring(record.map or ""), record.words or "")
+	if not store().nothing[key] then
+		put("nothing", key, timeless(record))
+	end
 	return nil
 end
 
