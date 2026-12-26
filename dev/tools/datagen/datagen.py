@@ -41,6 +41,8 @@ import spells  # noqa: E402
 import lootcounts  # noqa: E402
 import questtimes  # noqa: E402
 import deaths  # noqa: E402
+import searches  # noqa: E402
+import words  # noqa: E402
 import contributions  # noqa: E402
 import trainerspells  # noqa: E402
 import vendors  # noqa: E402
@@ -78,6 +80,7 @@ def import_harvest(path):
     counts["loot_counts"] = lootcounts.import_saved(HARVEST, saved.get("loot"), saved.get("lootBatch"))
     counts["quest_times"] = questtimes.import_saved(HARVEST, saved.get("questtimes"))
     counts["player_deaths"] = deaths.import_saved(HARVEST, saved.get("deaths"))
+    counts["empty_searches"] = searches.import_saved(HARVEST, saved.get("nothing"))
     for name, (added, updated) in counts.items():
         print("harvest/%s.csv: %d new, %d updated" % (name, added, updated))
     print("Now run the generator again.")
@@ -311,6 +314,10 @@ def main(argv=None):
         known_quests, questitems.read(HARVEST).values(), items.names(drops.loot_points(HARVEST))))
     questsources.write(HARVEST, found_sources)
     print("harvest/quest_item_sources.csv: %d items given by quests" % len({row["item"] for row in found_sources}))
+
+    count, hashed, size = words.write_pack(os.path.join(OUT, "Words.lua"), args.build, date,
+                                           words.collect(tables, LOCALES, HARVEST))
+    print("Words.lua: %d known words, %d hashes, %d KB" % (count, hashed, size // 1024))
 
     placed = sum(1 for e in found if e[2])
     print("Dungeons.lua: %d instances, %d with a checked entrance, %d by hand (build %s, %s)%s" % (

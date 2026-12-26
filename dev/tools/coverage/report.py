@@ -14,6 +14,9 @@ where we lack most (where to go and record) and a verdict: "can go" when every
 kind it feeds is at least THRESHOLD covered, otherwise how far it still is.
 With the results the player used in the game (MapScoutDB.coverage.used,
 #674), it also says how many of the latest came only from each connector.
+And the words players searched most with nothing found (#679), from the
+generator's harvest/empty_searches.csv (ours and players' agreed rows): what
+to record next.
 
     python3 dev/tools/coverage/report.py [--saved MapScout.lua] [--att FOLDER] [--no-att]
 
@@ -29,8 +32,13 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import att  # noqa: E402
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datagen"))
+import searches  # noqa: E402
+
 THRESHOLD = 0.95  # a connector can go when every kind it feeds is covered at least this much
 TOP_MAPS = 10
+TOP_WORDS = 20
+HARVEST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datagen", "harvest")
 NO_MAP = 0  # Debug/Coverage.lua's key for what has no place (quests, items)
 SAVED = "/Applications/World of Warcraft/_forever_/WTF/Account/*/SavedVariables/MapScout.lua"
 ORDER = ("questiedb", "gathermate2", "att")
@@ -231,12 +239,24 @@ def report(coverage, names, out=print, threshold=THRESHOLD, extra=None):
         out("Not loaded when counted: %s" % ", ".join(NAMES.get(n, n) for n in coverage["skipped"]))
 
 
+def searched(rows, out=print, limit=TOP_WORDS):
+    """The words searched most with nothing found (#679)"""
+    found = searches.most_searched(rows, limit)
+    if not found:
+        return
+    out("SEARCHED WITH NOTHING FOUND: the words in most searches (%d searches in all)" % len(rows))
+    for word, n, example in found:
+        out("  %6d  %-20s e.g. \"%s\"" % (n, word, example))
+    out("")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--saved", help="MapScout's SavedVariables file (default: the newest account's)")
     parser.add_argument("--att", default=att.DEFAULT_ATT, help="the AllTheThings addon folder")
     parser.add_argument("--no-att", action="store_true", help="leave AllTheThings' database out")
     args = parser.parse_args(argv)
+    searched(list(searches.read(HARVEST).values()))
     path = args.saved or find_saved()
     if not path or not os.path.exists(path):
         sys.exit(NO_COUNTS % (path or SAVED))

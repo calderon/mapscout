@@ -79,7 +79,7 @@ describe("Core/Contribute.lua", function()
 		ns = LoadAddonFile("Core/Init.lua")
 		frame = FakeFrames[1]
 		for _, file in ipairs({ "Core/Caps.lua", "Core/Util.lua", "Core/DB.lua", "Core/Packs.lua", "Core/Recorder.lua",
-			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/RecorderSightings.lua", "Core/RecorderOpened.lua", "Core/RecorderStock.lua", "Core/RecorderTraining.lua", "Core/RecorderQuestTime.lua", "Core/RecorderDeaths.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
+			"Core/RecorderQuests.lua", "Core/RecorderLoot.lua", "Core/RecorderKills.lua", "Core/RecorderSightings.lua", "Core/RecorderOpened.lua", "Core/RecorderStock.lua", "Core/RecorderTraining.lua", "Core/RecorderQuestTime.lua", "Core/RecorderDeaths.lua", "Core/RecorderSearches.lua", "Core/PackCheck.lua", "Core/Contribute.lua", "Core/ContributeExport.lua", "UI/ContributeWindow.lua",
 			"UI/ContributeView.lua" }) do
 			LoadAddonFile(file, ns)
 		end
@@ -1418,6 +1418,34 @@ describe("Core/Contribute.lua", function()
 			end
 			assert.are.same({ "quest 12 · 1 minute", "quest 12 · 14 minutes" }, shown.questtimes)
 			assert.are.same({ "creature 40 · you were level 5 · 50.0, 50.0" }, shown.deaths)
+		end)
+	end)
+
+	describe("searches that found nothing (#679)", function()
+		it("keeps each search once, silently, sends its line and shows it", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local lines = #ChatLog
+			ns.Contribute.Keep("nothing", { words = "pano rojo", locale = "esES", map = 1455, at = 7 })
+			ns.Contribute.Keep("nothing", { words = "pano rojo", locale = "esES", map = 1455, at = 8 }) -- again: once
+			ns.Contribute.Keep("nothing", { words = "pano rojo", locale = "esES", map = 1429, at = 9 }) -- elsewhere
+			assert.are.equal(lines, #ChatLog) -- nothing in the chat
+			local kept = _G.MapScoutDB.contribution.nothing
+			local entry = kept["esES:1455:pano rojo"]
+			assert.are.same({ "pano rojo", "esES", 1455 }, { entry.words, entry.locale, entry.map })
+			assert.is_nil(entry.at) -- never a time
+			local text, _, counts = ns.Contribute.Export.Collect()
+			assert.are.equal(2, counts.nothing)
+			assert.matches("\nnothing\tpano rojo\tesES\t1455", text)
+			ns.Contribute.Export.MarkSent(select(4, ns.Contribute.Export.Collect()))
+			ns.Contribute.Keep("nothing", { words = "pano rojo", locale = "esES", map = 1455, at = 10 })
+			assert.is_nil(ns.Contribute.Export.Collect()) -- sent: not kept again
+			local shown = {}
+			for _, group in ipairs(ns.Contribute.View.Groups()) do
+				shown[group.group] = group.lines
+			end
+			assert.are.equal(2, #shown.nothing)
+			assert.matches("pano rojo", shown.nothing[1])
 		end)
 	end)
 

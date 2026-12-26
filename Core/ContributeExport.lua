@@ -88,6 +88,10 @@
 --   death  npc  level  uiMap  x  y  quests
 --     the player killed by a creature there (#677): its NPC ID, the
 --     player's level, and the quests in the log, space-separated IDs
+--   nothing  words  locale  uiMap
+--     a search that found nothing (#679): its words, normalized and
+--     space-separated (only words of the game's own names), the game's
+--     language and the player's map (empty when not known)
 -- A reader skips the kinds of lines it does not know: a new kind of line
 -- (stock came after 1.0) is not a new format.
 -- What is copied (Export.Wrap) has marks around it, so a cut copy is noticed:
@@ -326,6 +330,9 @@ local ROWS = {
 	end },
 	{ "deaths", "death", function(e)
 		return { e.npc, e.level, e.map, e.x, e.y, table.concat(e.quests or {}, " ") }, 6
+	end },
+	{ "nothing", "nothing", function(e)
+		return { e.words, e.locale, e.map }, 3
 	end },
 }
 

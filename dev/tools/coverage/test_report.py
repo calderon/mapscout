@@ -156,5 +156,19 @@ class ReportTest(unittest.TestCase):
         self.assertIn("Verdict: can go", text)
 
 
+class SearchedTest(unittest.TestCase):
+    def test_lists_the_words_searched_most_with_nothing_found(self):
+        lines = []
+        report.searched([{"words": "pano rojo"}, {"words": "pano azul"}], out=lines.append, limit=1)
+        self.assertEqual("SEARCHED WITH NOTHING FOUND: the words in most searches (2 searches in all)", lines[0])
+        self.assertIn("pano", lines[1])
+        self.assertIn('e.g. "pano rojo"', lines[1])
+
+    def test_says_nothing_without_searches(self):
+        lines = []
+        report.searched([], out=lines.append)
+        self.assertEqual([], lines)
+
+
 if __name__ == "__main__":
     unittest.main()

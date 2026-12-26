@@ -160,6 +160,7 @@ MapScout can help improve its own data while you play. It is **off** until you t
 * the chests, books and other objects you open, with their names, and the fishing pools you fish in (by the name the pool shows, where you stood: within casting range of it);
 * what vendors sell and trainers teach, and for how much;
 * how long each quest took you, in minutes played from taking it to handing it in, and, when a creature kills you, which one, where, your level and the quests you had;
+* the searches that found nothing, and on which map: only when every word is part of a name in the game (an item, a zone, a creature…), so a player's name or a typo is never saved;
 * your game client's language and a random ID, so the same contribution is not counted twice.
 
 **What it never saves**: your character's, account's, realm's or guild's name, your chat, nor when you played. Inside dungeons, raids and battlegrounds it saves only where you entered and the items you loot, with the creature they came from (which dungeon, never where inside). It does nothing while you are in combat, and keeps a limited amount: once MapScout's data includes what you found, it is forgotten.
@@ -377,6 +378,7 @@ MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apaga
 * los cofres, libros y otros objetos que abres, con su nombre, y los bancos de peces donde pescas (por el nombre que enseña el banco y dónde estabas: a tiro de caña de él);
 * lo que venden los vendedores y enseñan los instructores, y a qué precio;
 * cuánto tardaste en cada misión, en minutos jugados desde que la aceptaste hasta que la entregaste, y, cuando te mata una criatura, cuál, dónde, tu nivel y las misiones que llevabas;
+* las búsquedas que no encontraron nada, y en qué mapa: solo si cada palabra forma parte de un nombre del juego (un objeto, una zona, una criatura…), así que nunca se guarda el nombre de un jugador ni una errata;
 * el idioma de tu juego y un identificador al azar, para no contar dos veces la misma contribución.
 
 **Qué no guarda nunca**: el nombre de tu personaje, tu cuenta, tu reino ni tu hermandad, tu chat ni cuándo jugaste. Dentro de mazmorras, bandas y campos de batalla solo guarda por dónde entraste y los objetos que consigues, con la criatura que los soltó (en qué mazmorra, nunca en qué sitio de dentro). No hace nada mientras estás en combate y guarda una cantidad limitada: cuando los datos de MapScout ya incluyen lo que encontraste, se olvida.
