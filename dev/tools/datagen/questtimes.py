@@ -13,14 +13,17 @@ quest_times.csv: one row per hand-in.
   quest    the quest's ID
   minutes  played between accepting and handing it in (sessions added up)
   level    the player's level on handing it in (empty when not known)
+  player   who sent it: a contributor's anonymous ID, empty for our harvest
+           (#678 counts different players)
 """
 
 import csv
+import math
 import os
 
 import harvest
 
-COLUMNS = ["key", "quest", "minutes", "level"]
+COLUMNS = ["key", "quest", "minutes", "level", "player"]
 FILE = "quest_times.csv"
 
 
@@ -75,3 +78,46 @@ def import_saved(folder, saved):
             added += 1
     write(folder, rows)
     return added, 0
+
+
+# Per quest, for the quest card (#678) ------------------------------------------
+
+def _median(values):
+    ordered = sorted(values)
+    n = len(ordered)
+    middle = n // 2
+    return ordered[middle] if n % 2 else (ordered[middle - 1] + ordered[middle]) / 2
+
+
+def stats(time_rows, death_rows):
+    """{quest: {"minutes", "handins", "deaths", "players", "killer",
+    "killerDeaths"}} of the quests handed in: the median minutes (one player
+    who went away doesn't skew it), the hand-ins timed, the deaths with the
+    quest in the log, the different players who sent either (our harvest is
+    one), and the creature that killed most of them with how many"""
+    times, players, deaths, killers = {}, {}, {}, {}
+    for row in time_rows:
+        quest, minutes = _int(row.get("quest")), _int(row.get("minutes"))
+        if not quest or minutes is None or minutes < 0:
+            continue
+        times.setdefault(quest, []).append(minutes)
+        players.setdefault(quest, set()).add(row.get("player") or "")
+    for row in death_rows:
+        npc = _int(row.get("npc"))
+        for quest in (_int(q) for q in str(row.get("quests") or "").split()):
+            if not quest or quest not in times:
+                continue  # never handed in: no hand-ins to weigh the deaths against
+            deaths[quest] = deaths.get(quest, 0) + 1
+            players[quest].add(row.get("player") or "")
+            if npc:
+                by_npc = killers.setdefault(quest, {})
+                by_npc[npc] = by_npc.get(npc, 0) + 1
+    out = {}
+    for quest, minutes in times.items():
+        entry = {"minutes": int(math.floor(_median(minutes) + 0.5)), "handins": len(minutes), "deaths": deaths.get(quest, 0),
+                 "players": len(players[quest])}
+        if killers.get(quest):
+            npc, n = sorted(killers[quest].items(), key=lambda kv: (-kv[1], kv[0]))[0]
+            entry.update(killer=npc, killerDeaths=n)
+        out[quest] = entry
+    return out

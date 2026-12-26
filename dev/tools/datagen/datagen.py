@@ -307,9 +307,10 @@ def main(argv=None):
             quests.item_starts(tables.rows("ItemSparse"), set(dropped)), dropped,
             quests.creature_kills(creatures.read(HARVEST).values()))):
         print(line)
-    quest_entries, quest_names = quests.pack(known_quests)
+    quest_play = questtimes.stats(questtimes.read(HARVEST).values(), deaths.read(HARVEST).values())
+    quest_entries, quest_names = quests.pack(known_quests, quest_play, creature_names)
     count = quests.write_pack(os.path.join(OUT, "Quests.lua"), args.build, date, quest_entries, quest_names)
-    print("Quests.lua: %d quests" % count)
+    print("Quests.lua: %d quests (%d with play times)" % (count, sum(1 for e in quest_entries.values() if e.get("play"))))
     found_sources = questsources.sources(known_quests, questsources.asked(
         known_quests, questitems.read(HARVEST).values(), items.names(drops.loot_points(HARVEST))))
     questsources.write(HARVEST, found_sources)

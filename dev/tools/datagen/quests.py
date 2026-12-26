@@ -342,9 +342,14 @@ def fix_next(rows, before):
     return said
 
 
-def pack(rows):
+PLAY = ("minutes", "handins", "deaths", "players", "killer", "killerDeaths")
+
+
+def pack(rows, play=None, creature_names=None):
     """{quest: entry} for Quests.lua, and {"npc"|"object": {id: {locale:
-    name}}} of their givers and enders. Only quests with a title."""
+    name}}} of their givers and enders. Only quests with a title. play:
+    questtimes.stats() (#678), each quest's under "play", its killer's name
+    (creature_names: {npc: {locale: name}}) with the NPCs' names."""
     out, names = {}, {"npc": {}, "object": {}}
     for row in rows:
         locale = row.get("locale")
@@ -373,6 +378,12 @@ def pack(rows):
                 if who.get("name"):
                     names[who["kind"]].setdefault(int(who["id"]), {})[locale] = who["name"]
             entry[role].sort()
+        found = (play or {}).get(int(row["quest"]))
+        if found:
+            entry["play"] = {field: found[field] for field in PLAY if found.get(field) is not None}
+            killer = found.get("killer")
+            if killer and (creature_names or {}).get(killer):
+                names["npc"].setdefault(killer, {}).update(creature_names[killer])
         out[row["quest"]] = entry
     return out, names
 
@@ -398,6 +409,9 @@ def write_pack(path, version, date, entries, names):
     out.append('\t\t--   givers, enders = { { "npc"|"object", id } },')
     out.append("\t\t--   texts = { [locale] = { title, text, objective, progress, completion,")
     out.append("\t\t--     objectives = { text of each objective, \"\" when unknown } } } }")
+    out.append("\t\t--   play = { minutes (the median played from accepting to handing in), handins (timed),")
+    out.append("\t\t--     deaths (players killed with it in their log), players (different ones who sent")
+    out.append("\t\t--     either), killer (the creature that killed most), killerDeaths } (#678)")
     out.append("\t\t-- Texts keep $N, $R, $C (the player's name, race, class) and $gmale:female;")
     out.append("\t\tquests = {")
     for quest in sorted(entries):
@@ -409,6 +423,9 @@ def write_pack(path, version, date, entries, names):
         for field in ("rewards", "choices", "required", "objectives", "givers", "enders"):
             if entry.get(field):
                 out.append("\t\t\t\t%s = { %s }," % (field, ", ".join(lua.row(r) for r in entry[field])))
+        if entry.get("play"):
+            out.append("\t\t\t\tplay = { %s }," % ", ".join(
+                "%s = %d" % (field, entry["play"][field]) for field in PLAY if field in entry["play"]))
         out.append("\t\t\t\ttexts = {")
         for locale in sorted(entry["texts"]):
             texts = entry["texts"][locale]

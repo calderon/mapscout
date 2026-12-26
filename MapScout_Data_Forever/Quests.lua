@@ -15,6 +15,9 @@ pack.categories.quests = function()
 		--   givers, enders = { { "npc"|"object", id } },
 		--   texts = { [locale] = { title, text, objective, progress, completion,
 		--     objectives = { text of each objective, "" when unknown } } } }
+		--   play = { minutes (the median played from accepting to handing in), handins (timed),
+		--     deaths (players killed with it in their log), players (different ones who sent
+		--     either), killer (the creature that killed most), killerDeaths } (#678)
 		-- Texts keep $N, $R, $C (the player's name, race, class) and $gmale:female;
 		quests = {
 			[6] = {
