@@ -53,6 +53,10 @@ Results.CONTINENT_GAP = 0 -- room above a continent's header: none, they read as
 Results.ZONE_GAP = 6 -- room above a zone's header...
 Results.ZONE_BELOW = 3 -- ...and between a zone's name and its rows
 Results.ZONE_SHOWN = 10 -- results shown in "In <zone>" before "Show N more" (#448)
+-- A result of another zone this close to the player counts as here (#695):
+-- standing by a border, what is a few steps away over it shows in "In <zone>"
+-- with its zone named, not under "Elsewhere". About what the minimap shows.
+Results.NEARBY_YARDS = 150
 Results.WHEEL_STEP = 2 -- rows the mouse wheel scrolls per notch, gliding there
 Results.FOLD_SIZE = 14 -- the + / - of a result with many points
 Results.MAX_ZONES = 3 -- zones named in the subtitle of part of a split result (#376)
@@ -156,10 +160,43 @@ local function subtitle(result, header)
 		parts[#parts + 1] = L.RESULTS_AREAS:format(#entry.areas)
 	end
 	local place = ns.MapPlace(entry.mapID)
-	if place and result.inZone and place.mapID ~= ns.Map.GetMapID() then
+	if result.nearZone then
+		parts[#parts + 1] = result.nearZone -- just over a border (#695): its zone
+	elseif place and result.inZone and place.mapID ~= ns.Map.GetMapID() then
 		parts[#parts + 1] = place.name -- a city or place inside the open map
 	end
 	return table.concat(parts, " · ")
+end
+
+-- A result of another zone near the player (#695): { zone (its zone's name),
+-- zoneID, yards }, or nil when it is farther than NEARBY_YARDS, has no
+-- place or is a whole map. mapID, x, y: the player's position.
+function Results.Nearby(result, mapID, x, y)
+	local entry = result.item and result.item.entry
+	if not entry or entry.isMap or not mapID then
+		return nil
+	end
+	local yards = result.yards or ns.EntryDistance(entry, mapID, x, y)
+	if not yards or yards > Results.NEARBY_YARDS then
+		return nil
+	end
+	local place = ns.MapPlace(Results.GroupMap(entry, mapID, x, y))
+	if not place then
+		return nil
+	end
+	return { zone = place.zoneName or place.name, zoneID = place.zoneID or place.mapID, yards = yards }
+end
+
+-- Puts a result in a list sorted by distance: before the first farther or
+-- with no distance
+local function insertByDistance(list, result)
+	for i, other in ipairs(list) do
+		if other.yards == nil or other.yards > result.yards then
+			table.insert(list, i, result)
+			return
+		end
+	end
+	list[#list + 1] = result
 end
 
 -- Within a zone, the veins and herbs the character can gather first (#670)
@@ -752,8 +789,21 @@ function Results.Build(results, query, stats)
 			list[#list + 1] = result
 		end
 	end
+	-- standing in the open zone, what is just over a border counts as here (#695)
+	local standingHere = hereMap ~= nil and openMapID ~= nil and ns.IsMapNear(hereMap, openMapID)
+	local nearby = {}
 	for _, result in ipairs(list) do
-		if result.inZone then
+		local near = standingHere and not result.inZone and Results.Nearby(result, hereMap, hereX, hereY)
+		if near then
+			local copy = {}
+			for key, value in pairs(result) do
+				copy[key] = value
+			end
+			copy.inZone, copy.nearZone, copy.yards = true, near.zone, near.yards
+			nearby[#nearby + 1] = copy
+			headerMaps[copy] = near.zoneID
+			headerNames[copy] = near.zone
+		elseif result.inZone then
 			zone[#zone + 1] = result
 			headerMaps[result] = openMapID
 			headerNames[result] = openPlace and openPlace.name
@@ -830,6 +880,9 @@ function Results.Build(results, query, stats)
 		for _, result in ipairs(places) do
 			addResult(result)
 		end
+	end
+	for _, result in ipairs(nearby) do
+		insertByDistance(zone, result)
 	end
 	zone = gatherableFirst(zone)
 	if #zone > 0 then
