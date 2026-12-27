@@ -279,6 +279,37 @@ describe("UI/Results.lua", function()
 		}, search("buzon"))
 	end)
 
+	it("lists what is just over a border near the player with the open map's, with its zone and distance (#695)", function()
+		MapScoutAPI:RegisterProvider("more", { name = "More" }):SetEntries({
+			{ id = 6, name = "Buzón del paso", mapID = 1426, x = 0.9, y = 0.9 },
+		})
+		local yards = { [1] = 300, [2] = 200, [4] = 400, [6] = 120 } -- 4: the same neighbouring zone, far
+		ns.PlayerMapPosition = function() return 1455, 0.5, 0.5 end
+		ns.EntryDistance = function(entry) return yards[entry.id] end
+		local found = search("buzon")
+		assert.are.equal("zone: In Forjaz", found[1])
+		assert.are.equal("result: Buzón del paso | More · Dun Morogh", found[2]) -- 120 yards: the nearest
+		assert.matches("^result: Buzón del museo", found[3])
+		assert.matches("^result: Buzón de la Gran Fundición", found[4])
+		assert.are.equal("elsewhere: Elsewhere", found[5])
+		local kharanos
+		for i, line in ipairs(found) do
+			if line:find("Kharanos", 1, true) then
+				kharanos = i
+			end
+		end
+		assert.is_true(kharanos > 5) -- 400 yards: still elsewhere
+		assert.are.equal(ns.FormatDistance(120), ns.Results.lines[2].distance)
+		-- looking at another zone's map: nothing is moved
+		ns.PlayerMapPosition = function() return 1453, 0.5, 0.5 end
+		found = search("buzon")
+		for i, line in ipairs(found) do
+			if line:find("Buzón del paso", 1, true) then
+				assert.is_true(i > 4)
+			end
+		end
+	end)
+
 	it("shows the nearest 10 in the open map, then \"Show N more\" (#448)", function()
 		local many = {}
 		for i = 1, 13 do
