@@ -154,4 +154,29 @@ describe("API/Utilities.lua", function()
 		combat = true
 		assert.is_false(MapScoutAPI:Open("buzon"))
 	end)
+
+	it("ShowQuestDetails opens the map and then the quest's card", function()
+		local shown = {}
+		ns.QuestOpen = { ShowInMapScout = function(id) table.insert(shown, id) end }
+		assert.is_true(MapScoutAPI:ShowQuestDetails(1131))
+		assert.is_true(map:IsShown())
+		assert.are.same({}, shown) -- once the map has laid out
+		RunTimers()
+		assert.are.same({ 1131 }, shown)
+		-- with the map already open, at once
+		assert.is_true(MapScoutAPI:ShowQuestDetails(2841))
+		assert.are.same({ 1131, 2841 }, shown)
+	end)
+
+	it("ShowQuestDetails refuses a bad ID, and can't open the map in combat", function()
+		local shown = {}
+		ns.QuestOpen = { ShowInMapScout = function(id) table.insert(shown, id) end }
+		assert.is_false(MapScoutAPI:ShowQuestDetails("1131"))
+		assert.is_false(MapScoutAPI:ShowQuestDetails(0))
+		assert.is_false(MapScoutAPI:ShowQuestDetails(12.5))
+		combat = true
+		assert.is_false(MapScoutAPI:ShowQuestDetails(1131))
+		RunTimers()
+		assert.are.same({}, shown)
+	end)
 end)
