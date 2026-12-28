@@ -197,8 +197,8 @@ pack.categories.services = function()
 			},
 			[1458] = {
 				{ "bank", 6523, 4425, "Horde", "", 0 },
-				{ "bank", 6581, 4311, "Horde", "", 0 },
 				{ "bank", 6594, 4534, "Horde", "", 0 },
+				{ "bank", 6603, 4289, "Horde", "", 0 },
 				{ "bank", 6660, 4387, "Horde", "", 0 },
 				{ "auction", 6073, 4662, "Horde", "", 0 },
 				{ "auction", 6789, 3609, "Horde", "", 0 },
@@ -326,7 +326,7 @@ pack.categories.services = function()
 			{ "repair", 1456, 3986, 5532, "esES", "Taur Pezuñapétrea", 2999 },
 			{ "bank", 1458, 6660, 4387, "esES", "Mortimer Montague", 2459 },
 			{ "bank", 1458, 6523, 4425, "esES", "Ofelia Montague", 4550 },
-			{ "bank", 1458, 6581, 4311, "esES", "Randolph Montague", 2458 },
+			{ "bank", 1458, 6603, 4289, "esES", "Randolph Montague", 2458 },
 			{ "bank", 1458, 6594, 4534, "esES", "William Montague", 4549 },
 			{ "auction", 1458, 6789, 3609, "esES", "Subastador Cain", 15682 },
 			{ "auction", 1458, 6073, 4662, "esES", "Subastador Rhyker", 15686 },
@@ -339,7 +339,7 @@ pack.categories.services = function()
 			{ "repair", 1458, 6995, 2727, "esES", "Sydney Upton", 4570 },
 			{ "repair", 1458, 6265, 3979, "esES", "Timoteo Meldon", 4559 },
 			{ "repair", 1458, 6259, 3896, "esES", "Walter Ellingson", 4560 },
-			{ "repair", 1458, 6995, 2727, "esES", "Zane Bradford", 5754 },
+			{ "repair", 1458, 7009, 2708, "esES", "Zane Bradford", 5754 },
 		},
 		-- { uiMapID, x, y, faction, locale, name, title, npcID[, roams] }, ...: the NPCs who only
 		-- sell, found by name (#611); title "" when they have none
@@ -493,6 +493,7 @@ pack.categories.services = function()
 			{ 1456, 4972, 3911, "Horde", "esES", "Nida Pezuña Invernal", "Proveedor de botánica", 3014 },
 			{ 1456, 4051, 6345, "Horde", "esES", "Shadi Correbruma", "Proveedor de objetos comerciables", 8363 },
 			{ 1456, 4579, 6438, "Horde", "esES", "Tabernero Pala", "Tabernero", 6746 },
+			{ 1458, 5822, 5514, "Horde", "esES", "Alessandro Luca", "Cachivaches Luna Azul", 7683 },
 			{ 1458, 5185, 7445, "Horde", "esES", "Algernon", "Suministros de alquimia", 4610 },
 			{ 1458, 7051, 2959, "Horde", "esES", "Angela Ward", "Recetas de sastrería", 258415 },
 			{ 1458, 6417, 3789, "Horde", "esES", "Daniel Bartlett", "Proveedor de mercancías", 4561 },
@@ -511,8 +512,8 @@ pack.categories.services = function()
 			{ 1458, 6832, 3922, "", "esES", "Nardstrum Cobrellizco", "Pastos de Bosquehumeante", 13429 },
 			{ 1458, 6248, 4349, "Horde", "esES", "Ronald Burch", "Proveedor de artículos de cocina", 4553 },
 			{ 1458, 7727, 3852, "Horde", "esES", "Salazar Bloch", "Vendedor de libros", 4581 },
-			{ 1458, 6227, 4325, "Horde", "esES", "Tawny Grisette", "Vendedor de champiñones", 4554 },
-			{ 1458, 6198, 6096, "Horde", "esES", "Thaddeus Webb", "Objetos de encantamiento", 4617 },
+			{ 1458, 6517, 3839, "Horde", "esES", "Tawny Grisette", "Vendedor de champiñones", 4554 },
+			{ 1458, 6226, 6031, "Horde", "esES", "Thaddeus Webb", "Objetos de encantamiento", 4617 },
 			{ 1458, 6942, 3974, "Horde", "esES", "Thomas Mordan", "Vendedor de componentes", 4562 },
 		},
 		names = {

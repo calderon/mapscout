@@ -1656,13 +1656,17 @@ pack.categories.quests = function()
 			[264] = {
 				level = 15,
 				xp = 270,
+				required = { { 6145, 1 } },
 				objectives = { { "log", 1 } },
 				givers = { { "npc", 5543 } },
+				enders = { { "object", 24776 } },
 				texts = {
 					esES = {
 						title = "Hasta que la muerte nos separe",
 						text = "¡Sucia escoria! Me abandona por su maldita cruzada porque \"la Luz es lo más importante que tenemos contra la amenaza que representan los no-muertos.\"\n\n¡¿Y sus hijos?! ¡¿Y YO?! Noche tras noche me quedaba esperando por él... ¡siempre en segundo lugar después de sus condenadas obligaciones!\n\nBueno, ¡mira lo que te depara la \"justicia\", $N! ¡Él está muerto y yo tengo precisamente lo que estaba intentando detener!\n\nCoge esto y ponlo encima de su tumba en El Sepulcro. ¡No quiero tener nunca más nada que ver con eso... ni con él!",
 						objective = "Coloca el colgante de Clarice sobre la tumba de Yuriv en Argénteos.",
+						progress = "La piedra está fría y su estado demuestra que se han ensañado con ella. La zona está llena de basura, el féretro presenta golpes y grietas y las malas hierbas empiezan a crecer a su alrededor.\n\nA nadie le importa quién está enterrado aquí, sobre todo a ninguna de las víctimas de la peste.",
+						completion = "Colocas el colgante sobre la tumba y observas que la gema parece perder su brillo.\n\nCuando te incorporas para marcharte, miras de nuevo el collar, que yace inánime en las manos de la escultura que preside el féretro. Una ráfaga de viento frío recorre El Sepulcro, interrumpiendo así tus pensamientos. Por un momento, el silencio reina a tu alrededor.",
 						objectives = { "Coloca el colgante de Clarice sobre la tumba de Yuriv en Argénteos." },
 					},
 				},
@@ -5436,6 +5440,20 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[1109] = {
+				level = 33,
+				xp = 6950,
+				objectives = { { "item", 1 } },
+				givers = { { "npc", 2055 } },
+				texts = {
+					esES = {
+						title = "Guano del Horado",
+						text = "Como puedes comprobar, $N, tenemos unos interesantes experimentos entre manos aquí en la Sociedad Real de Boticarios.\n\nDado que yo soy el maestro aquí, mi trabajo consiste en supervisar nuestros proyectos de alquimia más ambiciosos. ¡Hay tanto trabajo y tan poco tiempo!\n\nParece que tienes muchos kilómetros a tus espaldas, $C, así que quizás puedas ayudarnos.\n\nNecesito una sustancia no muy común y un tanto nauseabunda que proviene de una extraña especie de murciélagos que solo se encuentran en ese agujero apestoso conocido como Horado Rajacieno. Tráeme el guano de los murciélagos del Horado para que podamos ponernos manos a la obra.",
+						objective = "Llévale una pila de guano del Horado al maestro boticario Faranell de Entrañas.",
+						objectives = { "Kraul Guano" },
+					},
+				},
+			},
 			[1130] = {
 				level = 30,
 				next = 1131,
@@ -7403,11 +7421,14 @@ pack.categories.quests = function()
 				choices = { { 17694, 1 }, { 17695, 1 } },
 				objectives = { { "monster", 1 } },
 				givers = { { "npc", 12736 } },
+				enders = { { "npc", 12736 } },
+				play = { minutes = 288, handins = 1, deaths = 0, players = 1 },
 				texts = {
 					esES = {
 						title = "Lealtad a los dioses antiguos",
 						text = "Debemos impedir que este seguidor del Azote del Ocaso complete su plan. El Azote del Ocaso no entiende a los espíritus de la naturaleza. Creen en los dioses antiguos, unas criaturas del caos y la destrucción que fueron derrotados hace mucho tiempo. No podemos permitir que el tal Lorgus consiga su propósito. Debes detenerlo, $N. No puedo hacerlo personalmente, soy demasiado débil.\n\nDirígete a las Cavernas Anegadas, encuéntralo y mátalo. Vuelve a verme, aquí en Zoram'gar, cuando lo hayas hecho.",
 						objective = "Mata a Lorgus Jett en las Cavernas de Brazanegra y vuelve junto a Je'neu Sancrea en Vallefresno.",
+						completion = "¡¡Estupendo!! Gracias, $N. Puede que no hayamos detenido completamente al Azote del Ocaso pero al menos has echado abajo otra de sus artimañas para devolver a los dioses antiguos al poder.\n\nQuién sabe qué más andarán tramando pero por ahora podemos tomarnos un respiro.",
 						objectives = { "Lorgus Jett" },
 					},
 				},
@@ -7476,12 +7497,14 @@ pack.categories.quests = function()
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 12736 } },
 				enders = { { "npc", 12736 } },
+				play = { minutes = 656, handins = 1, deaths = 1, players = 1, killer = 4803, killerDeaths = 1 },
 				texts = {
 					esES = {
 						title = "Entre ruinas",
 						text = "El Azote del Ocaso se ha trasladado a las ruinas del Santuario Lunar de las Cavernas Anegadas. Su presencia solo puede servir para forzar los elementos a actuar contra nosotros. Si no nos ocupamos de ella, esta región caerá en sus manos definitivamente.\n\n$N, dirígete a Brazanegra y encuentra la piedra de las profundidades en las ruinas; debería estar cerca del agua. Es un núcleo de sonda, un dispositivo que cuando se lee correctamente, revela la historia de toda actividad elemental. Si lo consigo, y con la ayuda de los miembros del Anillo de la Tierra, ¡quizás podamos detenerlos!",
 						objective = "Llévale el núcleo de las profundidades a Je'neu Sancrea de la Avanzada de Zoram'gar, Vallefresno.",
 						progress = "¿Has conseguido encontrar el núcleo de las profundidades? Sin él no tendremos ni idea de qué anda tramando el Azote del Ocaso por aquí.",
+						completion = "Esto es exactamente lo que necesito. Un núcleo de las profundidades es un pozo de información que nos reportará muchas cosas buenas. Sea lo que sea lo que el Azote del Ocaso está tramando ahí dentro, y seguro que no puede ser nada bueno, mis camaradas lo descubrirán.\n\nLo has hecho muy bien hoy; el Anillo de la Tierra te mira con cariño por ayudarnos. Además has ayudado al conjunto de la Horda y eso es algo que debería enorgullecerte.",
 						objectives = { "Núcleo de las profundidades" },
 					},
 				},
@@ -7757,6 +7780,20 @@ pack.categories.quests = function()
 				texts = {
 					esES = {
 						title = "El manual de sistemas arcánicos",
+						progress = "¿Traes algo que añadir a nuestra colección?",
+						completion = "Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.\n\nSi descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.",
+					},
+				},
+			},
+			[78149] = {
+				money = 125,
+				xp = 75,
+				required = { { 209851, 1 } },
+				givers = { { "npc", 211022 } },
+				enders = { { "npc", 211022 } },
+				texts = {
+					esES = {
+						title = "La furia de la tierra",
 						progress = "¿Traes algo que añadir a nuestra colección?",
 						completion = "Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.\n\nSi descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.",
 					},
@@ -9671,13 +9708,17 @@ pack.categories.quests = function()
 				level = 33,
 				money = 6500,
 				xp = 3300,
+				required = { { 279186, 1 } },
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 270038 } },
+				enders = { { "npc", 270038 } },
 				texts = {
 					esES = {
 						title = "Corazones atronadores",
 						text = "¿A que son fascinantes? Es la primera vez que tengo acceso a los secretos de la creación de abominaciones.\n\nHe estudiado estas notas y parece que necesitamos un corazón. ¡Uno enorme!\n\nMe he enterado de la existencia de un truenagarto de un tamaño impresionante llamado Corazón Atronador que vaga por el borde del cañón en Las Mil Agujas. Con un nombre así, seguro que tiene el corazón perfecto. ¡Lo necesito!\n\nAh, te recomiendo que vayas con amigos. Corazón Atronador no destaca por su docilidad.",
 						objective = "Mata a Corazón Atronador en Las Mil Agujas y consigue su corazón.",
+						progress = "¡Oh, has vuelto de una pieza! Qué lástima. Si no tuvieras huesos ni lo que te queda de carne, serías material de primera para mis experimentos.",
+						completion = "¡Excelente! Apenas puedo contener la emoción. Oh, ¿el corazón todavía emite pulsos eléctricos? ¡Impresionante! ¡No tendré que aplicarle una descarga para reanimarlo!\n\nEste corazón será un añadido magnífico para la abominación y, si las notas son correctas, parece tener exactamente el tamaño indicado.\n\nAh, me encanta que los planes salgan bien.",
 						objectives = { "Corazón latiente de Corazón tormentoso" },
 					},
 				},
@@ -10550,6 +10591,7 @@ pack.categories.quests = function()
 			[4141] = { esES = "Consola de control" },
 			[5620] = { esES = "Piedras de energía imperfectas" },
 			[5621] = { esES = "Piedras de energía imperfectas" },
+			[24776] = { esES = "Lápida de Yuriv" },
 			[112888] = { esES = "Estantería polvorienta" },
 			[176115] = { esES = "Cartel de Se busca: Arnak Tótem Siniestro" },
 			[177904] = { esES = "Cartel de Se busca: Besseleth" },

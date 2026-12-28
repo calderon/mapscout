@@ -748,6 +748,7 @@ key,item,locale,name,quests,source,sourceID,sourceName,uiMap,x,y,instance,diffic
 16581:object:178106:1442:601:911,16581,esES,Cristal de resonita,6421,object,178106,,1442,0.6018,0.9116,,
 16581:object:178106:1442:606:909,16581,esES,Cristal de resonita,6421,object,178106,,1442,0.6065,0.9093,,
 16744:object:178195:1440:665:569,16744,esES,Aceite Grito de Guerra,6571,object,178195,,1440,0.6656,0.5691,,
+16762:object:177964:i48:1,16762,esES,Núcleo de las profundidades,6921,object,177964,,,,,48,1
 16784:object:178184:1414:443:351,16784,esES,Zafiro de Aku'Mai,6563,object,178184,,1414,0.4434,0.3511,,
 16784:object:178185:1414:443:349,16784,esES,Zafiro de Aku'Mai,6563,object,178185,,1414,0.4436,0.3492,,
 16784:object:178186:1414:438:351,16784,esES,Zafiro de Aku'Mai,6563,object,178186,,1414,0.4382,0.3514,,

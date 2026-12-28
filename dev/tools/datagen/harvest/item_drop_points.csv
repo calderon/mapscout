@@ -366,9 +366,11 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 858:object:2850:1442:349:688,858,esES,Poción de Curación inferior,object,2850,1442,0.3499,0.6886,,
 858:object:106319:1436:484:608,858,esES,Poción de Curación inferior,object,106319,1436,0.484,0.6084,,
 858:object:111095:1413:618:549,858,esES,Poción de Curación inferior,object,111095,1413,0.6186,0.5493,,
+888:npc:4831:i48:1,888,esES,Guantes de batalla Naga,npc,4831,,,,48,1
 929:npc:3717:1440:147:161,929,esES,Poción de curación,npc,3717,1440,0.1478,0.1612,,
 929:npc:4022:1442:326:639,929,esES,Poción de curación,npc,4022,1442,0.3263,0.6396,,
 929:npc:4053:1442:368:153,929,esES,Poción de curación,npc,4053,1442,0.3686,0.1535,,
+929:npc:4812:i48:1,929,esES,Poción de curación,npc,4812,,,,48,1
 954:npc:1889:1421:643:771,954,esES,Pergamino de Fuerza,npc,1889,1421,0.6432,0.7715,,
 954:npc:3743:1440:532:642,954,esES,Pergamino de Fuerza,npc,3743,1440,0.5327,0.6427,,
 954:npc:4807:i48:1,954,esES,Pergamino de Fuerza,npc,4807,,,,48,1
@@ -1528,6 +1530,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 4541:object:106319:1436:484:608,4541,esES,Pan recién horneado,object,106319,1436,0.484,0.6084,,
 4542:npc:3378:1413:493:839,4542,esES,Pan de maíz húmedo,npc,3378,1413,0.4931,0.8397,,
 4542:npc:4811:i48:1,4542,esES,Pan de maíz húmedo,npc,4811,,,,48,1
+4542:npc:4812:i48:1,4542,esES,Pan de maíz húmedo,npc,4812,,,,48,1
 4542:object:3695:1437:76:570,4542,esES,Pan de maíz húmedo,object,3695,1437,0.0767,0.5701,,
 4561:npc:1186:1432:340:356,4561,esES,Tomahawk arrancabelleras del jabalí,npc,1186,1432,0.3402,0.356,,
 4566:npc:478:1429:283:878,4566,esES,Bastón de guerra robusto del bandido,npc,478,1429,0.2834,0.8781,,
@@ -2043,6 +2046,8 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 5524:npc:4807:i48:1,5524,esES,Almeja de concha espesa,npc,4807,,,,48,1
 5524:npc:4820:i48:1,5524,esES,Almeja de concha espesa,npc,4820,,,,48,1
 5524:npc:4821:i48:1,5524,esES,Almeja de concha espesa,npc,4821,,,,48,1
+5524:npc:4823:i48:1,5524,esES,Almeja de concha espesa,npc,4823,,,,48,1
+5524:npc:4829:i48:1,5524,esES,Almeja de concha espesa,npc,4829,,,,48,1
 5524:npc:4887:i48:1,5524,esES,Almeja de concha espesa,npc,4887,,,,48,1
 5570:object:19541:1442:532:747,5570,esES,Huevo Musgondo,object,19541,1442,0.5326,0.7477,,
 5570:object:19541:1442:533:728,5570,esES,Huevo Musgondo,object,19541,1442,0.5333,0.728,,
@@ -2133,6 +2138,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 6303:npc:1543:1420:303:459,6303,esES,Caballa suave cruda,npc,1543,1420,0.3034,0.4595,,
 6303:npc:3103:1411:614:447,6303,esES,Caballa suave cruda,npc,3103,1411,0.6145,0.4471,,
 6308:npc:3717:1440:146:177,6308,esES,Siluro mostacherizo crudo,npc,3717,1440,0.1464,0.1774,,
+6308:npc:4802:1414:438:350,6308,esES,Siluro mostacherizo crudo,npc,4802,1414,0.4387,0.3504,,
 6308:npc:4803:1414:440:346,6308,esES,Siluro mostacherizo crudo,npc,4803,1414,0.4403,0.3463,,
 6308:npc:4805:i48:1,6308,esES,Siluro mostacherizo crudo,npc,4805,,,,48,1
 6308:npc:4819:i48:1,6308,esES,Siluro mostacherizo crudo,npc,4819,,,,48,1
@@ -2203,6 +2209,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 8181:npc:3267:1413:556:271,8181,esES,Rifle de caza,npc,3267,1413,0.5564,0.2712,,
 8182:npc:1537:1420:542:685,8182,esES,Rifle de perdigones,npc,1537,1420,0.5429,0.6859,,
 8186:npc:4813:i48:1,8186,esES,Varita funesta,npc,4813,,,,48,1
+9451:npc:12876:i48:1,9451,esES,Agua burbujeante,npc,12876,,,,48,1
 9742:npc:1657:1420:476:423,9742,esES,Cordón simple,npc,1657,1420,0.476,0.4238,,
 9743:npc:834:1436:351:431,9743,esES,Zapatos simples,npc,834,1436,0.3514,0.431,,
 9744:object:106319:1436:460:385,9744,esES,Sortijas simples,object,106319,1436,0.4605,0.3853,,
@@ -2265,6 +2272,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 10939:item:15017,10939,esES,Esencia mágica superior,item,15017,,,,,
 10939:item:15241,10939,esES,Esencia mágica superior,item,15241,,,,,
 10939:item:15248,10939,esES,Esencia mágica superior,item,15248,,,,,
+10939:item:15259,10939,esES,Esencia mágica superior,item,15259,,,,,
 10939:item:15445,10939,esES,Esencia mágica superior,item,15445,,,,,
 10939:item:15452,10939,esES,Esencia mágica superior,item,15452,,,,,
 10939:item:16894,10939,esES,Esencia mágica superior,item,16894,,,,,
@@ -2330,6 +2338,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 10940:item:14567,10940,esES,Polvo extraño,item,14567,,,,,
 10940:item:15012,10940,esES,Polvo extraño,item,15012,,,,,
 10940:item:15114,10940,esES,Polvo extraño,item,15114,,,,,
+10940:item:15115,10940,esES,Polvo extraño,item,15115,,,,,
 10940:item:15268,10940,esES,Polvo extraño,item,15268,,,,,
 10940:item:15303,10940,esES,Polvo extraño,item,15303,,,,,
 10940:item:15309,10940,esES,Polvo extraño,item,15309,,,,,
@@ -2430,6 +2439,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 14116:npc:11913:1442:720:862,14116,esES,Manteo aborigen,npc,11913,1442,0.7205,0.8627,,
 14119:npc:3633:1414:527:549,14119,esES,Taparrabos aborigen del águila,npc,3633,1414,0.5272,0.5492,,
 14129:npc:3386:1413:613:558,14129,esES,Sandalias de ritual de intelecto,npc,3386,1413,0.6131,0.5581,,
+14158:npc:4813:i48:1,14158,esES,Jubón pagano del hechicero,npc,4813,,,,48,1
 14160:npc:11915:1442:625:934,14160,esES,Sortijas paganas del hechicero,npc,11915,1442,0.625,0.9345,,
 14163:npc:3743:1440:529:642,14163,esES,Brazaletes paganos del águila,npc,3743,1440,0.5291,0.6425,,
 14167:npc:1973:1421:583:719,14167,esES,Manteo de bucanero del mono,npc,1973,1421,0.5839,0.7199,,
@@ -2515,6 +2525,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 16656:npc:3763:1440:666:523,16656,esES,Manual de instrucciones de trituradora: Página 12,npc,3763,1440,0.666,0.5238,,
 16744:object:178195:1440:665:569,16744,esES,Aceite Grito de Guerra,object,178195,1440,0.6656,0.5691,,
 16746:item:16783,16746,esES,Informe Grito de Guerra,item,16783,,,,,
+16762:object:177964:i48:1,16762,esES,Núcleo de las profundidades,object,177964,,,,48,1
 16782:npc:12876:i48:1,16782,esES,Globo de agua extraño,npc,12876,,,,48,1
 16784:object:178184:1414:443:351,16784,esES,Zafiro de Aku'Mai,object,178184,1414,0.4434,0.3511,,
 16784:object:178185:1414:443:349,16784,esES,Zafiro de Aku'Mai,object,178185,1414,0.4436,0.3492,,
@@ -2579,12 +2590,16 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 17057:npc:4802:1414:438:350,17057,esES,Escamas de pez lustrosas,npc,4802,1414,0.4387,0.3505,,
 17057:npc:4803:1414:440:345,17057,esES,Escamas de pez lustrosas,npc,4803,1414,0.44,0.3456,,
 17057:npc:4803:1414:440:346,17057,esES,Escamas de pez lustrosas,npc,4803,1414,0.4405,0.3468,,
+17057:npc:4803:1414:443:348,17057,esES,Escamas de pez lustrosas,npc,4803,1414,0.4436,0.3486,,
 17057:npc:4803:1414:443:349,17057,esES,Escamas de pez lustrosas,npc,4803,1414,0.4431,0.3495,,
 17057:npc:4805:i48:1,17057,esES,Escamas de pez lustrosas,npc,4805,,,,48,1
 17057:npc:4807:i48:1,17057,esES,Escamas de pez lustrosas,npc,4807,,,,48,1
 17057:npc:4815:i48:1,17057,esES,Escamas de pez lustrosas,npc,4815,,,,48,1
 17057:npc:4819:i48:1,17057,esES,Escamas de pez lustrosas,npc,4819,,,,48,1
 17057:npc:4823:i48:1,17057,esES,Escamas de pez lustrosas,npc,4823,,,,48,1
+17057:npc:4827:i48:1,17057,esES,Escamas de pez lustrosas,npc,4827,,,,48,1
+17058:npc:4819:i48:1,17058,esES,Aceite de pescado,npc,4819,,,,48,1
+17058:npc:4820:i48:1,17058,esES,Aceite de pescado,npc,4820,,,,48,1
 17344:item:17685,17344,esES,Caña de caramelo,item,17685,,,,,
 17404:item:17685,17404,esES,Brebaje de judías mezcladas,item,17685,,,,,
 17406:item:17685,17406,esES,Rueda de queso de vacaciones,item,17685,,,,,
@@ -2636,8 +2651,10 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 211787:npc:589:1436:457:692,211787,esES,Pergamino: LOWER PING WHOMEVER,npc,589,1436,0.4577,0.6923,,
 211787:npc:732:1429:799:567,211787,esES,Pergamino: LOWER PING WHOMEVER,npc,732,1429,0.7997,0.5677,,
 211853:npc:1165:1432:708:678,211853,esES,Pergamino: VOCE WELL,npc,1165,1432,0.7082,0.6789,,
+211853:npc:4829:i48:1,211853,esES,Pergamino: VOCE WELL,npc,4829,,,,48,1
 211854:npc:122:1436:451:783,211854,esES,Pergamino: OMIT KESA,npc,122,1436,0.4511,0.7837,,
 211854:npc:3819:1440:745:701,211854,esES,Pergamino: OMIT KESA,npc,3819,1440,0.7451,0.7012,,
+211854:npc:4805:i48:1,211854,esES,Pergamino: OMIT KESA,npc,4805,,,,48,1
 211855:npc:1165:1432:704:633,211855,esES,Pergamino: STHENIC LUNATE,npc,1165,1432,0.7049,0.6339,,
 211855:npc:4018:1442:397:100,211855,esES,Pergamino: STHENIC LUNATE,npc,4018,1442,0.3979,0.1005,,
 211855:object:2849:1421:648:420,211855,esES,Pergamino: STHENIC LUNATE,object,2849,1421,0.6486,0.4202,,

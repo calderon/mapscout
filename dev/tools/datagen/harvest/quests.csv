@@ -405,13 +405,17 @@ se busca muerto a Chok'sul, ogro culpable de dirigir los ataques contra la ciuda
 Se ofrece recompensa a quien presente al magistrado una prueba de la muerte de Chok'sul.
 
 Fue visto por última vez en el campamento ogro situado al noreste de Loch Modan.",Mata a Chok'sul y lleva su cabeza al magistrado Romonariz a Thelsamar.,,,"{""objective"":2,""text"":2}",
-264,esES,Hasta que la muerte nos separe,15,,,,,,,,,,270,,,,,,"[[6145,1]]",,"[[""log"",1,""Coloca el colgante de Clarice sobre la tumba de Yuriv en Argénteos.""]]","[{""kind"":""npc"",""id"":5543,""name"":""Clarice Foster"",""seen"":""1456:0.2747:0.2498:A876DFEF7C""}]",,"¡Sucia escoria! Me abandona por su maldita cruzada porque ""la Luz es lo más importante que tenemos contra la amenaza que representan los no-muertos.""
+264,esES,Hasta que la muerte nos separe,15,,,,,,,,,,270,,,,,"[[6145,1]]","[[6145,1]]",,"[[""log"",1,""Coloca el colgante de Clarice sobre la tumba de Yuriv en Argénteos.""]]","[{""kind"":""npc"",""id"":5543,""name"":""Clarice Foster"",""seen"":""1456:0.2747:0.2498:A876DFEF7C""}]","[{""kind"":""object"",""id"":24776,""name"":""Lápida de Yuriv"",""seen"":""1421:0.4423:0.4261""}]","¡Sucia escoria! Me abandona por su maldita cruzada porque ""la Luz es lo más importante que tenemos contra la amenaza que representan los no-muertos.""
 
 ¡¿Y sus hijos?! ¡¿Y YO?! Noche tras noche me quedaba esperando por él... ¡siempre en segundo lugar después de sus condenadas obligaciones!
 
 Bueno, ¡mira lo que te depara la ""justicia"", $N! ¡Él está muerto y yo tengo precisamente lo que estaba intentando detener!
 
-Coge esto y ponlo encima de su tumba en El Sepulcro. ¡No quiero tener nunca más nada que ver con eso... ni con él!",Coloca el colgante de Clarice sobre la tumba de Yuriv en Argénteos.,,,"{""objective"":2,""text"":2}",
+Coge esto y ponlo encima de su tumba en El Sepulcro. ¡No quiero tener nunca más nada que ver con eso... ni con él!",Coloca el colgante de Clarice sobre la tumba de Yuriv en Argénteos.,"La piedra está fría y su estado demuestra que se han ensañado con ella. La zona está llena de basura, el féretro presenta golpes y grietas y las malas hierbas empiezan a crecer a su alrededor.
+
+A nadie le importa quién está enterrado aquí, sobre todo a ninguna de las víctimas de la peste.","Colocas el colgante sobre la tumba y observas que la gema parece perder su brillo.
+
+Cuando te incorporas para marcharte, miras de nuevo el collar, que yace inánime en las manos de la escultura que preside el féretro. Una ráfaga de viento frío recorre El Sepulcro, interrumpiendo así tus pensamientos. Por un momento, el silencio reina a tu alrededor.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 276,esES,Patas sucias,21,,,,,,,,,,1250,,,,,,,,"[[""monster"",15,""Gnoll Pellejomusgo""],[""monster"",10,""Bastardo Pellejomusgo""]]","[{""kind"":""npc"",""id"":1244,""name"":""Rethiel el Guardaverde"",""seen"":""1437:0.563:0.4051:5DEBCE5240""}]",,"Los gnolls Pellejomusgo han vivido en paz en Los Humedales durante mucho tiempo, pero ahora su número está creciendo. Sus pies pisotean las flores y arbustos del pantano y sus hachas no dejan de talar árboles para alimentar sus fuegos.
 
 Han dejado de estar en equilibrio con la tierra. Para que sobrevivan Los Humedales, debemos reducir a los gnolls.
@@ -1807,6 +1811,13 @@ Pero no puedo perdonar a aquellos que nos han echado de nuestras tierras ancestr
 El destino le depara venganza a Charlga Filonavaja, que tiene a un ejército congregado en Horado Rajacieno.
 
 Tráeme el corazón de Filonavaja y podré morir en paz, $N.","Llévale el corazón de Filonavaja a Auld Picopiedra, que está en Cima del Trueno.",,,"{""objective"":2,""text"":2}",
+1109,esES,Guano del Horado,33,,,,81,,1,,,,6950,,,,,,,,"[[""item"",1,""Kraul Guano""]]","[{""kind"":""npc"",""id"":2055,""name"":""Maestro boticario Faranell"",""seen"":""1458:0.4902:0.6935:A3B512E78F""}]",,"Como puedes comprobar, $N, tenemos unos interesantes experimentos entre manos aquí en la Sociedad Real de Boticarios.
+
+Dado que yo soy el maestro aquí, mi trabajo consiste en supervisar nuestros proyectos de alquimia más ambiciosos. ¡Hay tanto trabajo y tan poco tiempo!
+
+Parece que tienes muchos kilómetros a tus espaldas, $C, así que quizás puedas ayudarnos.
+
+Necesito una sustancia no muy común y un tanto nauseabunda que proviene de una extraña especie de murciélagos que solo se encuentran en ese agujero apestoso conocido como Horado Rajacieno. Tráeme el guano de los murciélagos del Horado para que podamos ponernos manos a la obra.",Llévale una pila de guano del Horado al maestro boticario Faranell de Entrañas.,,,"{""objective"":2,""text"":2}",
 1130,esES,Melor Pezuñapétrea,30,,,,,,,,,,,,,,,,,1131,,"[{""kind"":""npc"",""id"":3387,""name"":""Jorn Videncielo"",""seen"":""1413:0.4483:0.591:DE029A5947""}]","[{""kind"":""npc"",""id"":3441,""name"":""Melor Pezuñapétrea"",""seen"":""1456:0.6131:0.8059:5C1044799F""}]","$N, Melor Pezuñapétrea ha oído hablar de tus hazañas y ha trazado un camino para ti.
 
 Si deseas seguirlo, ve a Cima del Trueno y habla con Melor. Lo encontrarás en el Alto de los Cazadores.",Habla con Melor Pezuñapétrea en Cima del Trueno.,,"Has venido, $N. ¿Estás preparado para tu viaje por tierras lejanas?
@@ -2456,9 +2467,11 @@ Puedo sentir el poder de su interior. El espíritu de agua se aferra a ellos. Fu
 Si controlamos el poder de los cristales, apaciguaremos a Aku'Mai. Algún día tendremos suficiente poder para devolvernos a Aku'Mai ¡y el mundo conocerá una vuelta a su era más grandiosa! ¡Una era de reinado de los dioses antiguos!""",Llévale la nota humedecida a Je'neu Sancrea en Vallefresno.,"¿Qué hay, $N? ¿Necesitas algo? Aún me queda mucho por aprender sobre los cristales que los nagasss están recolectando.","Esto sí que es interesante. Me alegra que me lo hayas hecho notar.
 
 Ahora nuestros problemas tienen un nombre. Lorgus Jett.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
-6565,esES,Lealtad a los dioses antiguos,26,,,,81,,1,,,4000,6300,,,"[[17694,1],[17695,1]]",,,,,"[[""monster"",1,""Lorgus Jett""]]","[{""kind"":""npc"",""id"":12736,""name"":""Je'neu Sancrea"",""seen"":""1440:0.1164:0.3428:84C6EB49CF""}]",,"Debemos impedir que este seguidor del Azote del Ocaso complete su plan. El Azote del Ocaso no entiende a los espíritus de la naturaleza. Creen en los dioses antiguos, unas criaturas del caos y la destrucción que fueron derrotados hace mucho tiempo. No podemos permitir que el tal Lorgus consiga su propósito. Debes detenerlo, $N. No puedo hacerlo personalmente, soy demasiado débil.
+6565,esES,Lealtad a los dioses antiguos,26,,,,81,,1,,,4000,6300,,,"[[17694,1],[17695,1]]",,,,,"[[""monster"",1,""Lorgus Jett""]]","[{""kind"":""npc"",""id"":12736,""name"":""Je'neu Sancrea"",""seen"":""1440:0.1164:0.3428:84C6EB49CF""}]","[{""kind"":""npc"",""id"":12736,""name"":""Je'neu Sancrea"",""seen"":""1440:0.1161:0.3427:6E05E195A6""}]","Debemos impedir que este seguidor del Azote del Ocaso complete su plan. El Azote del Ocaso no entiende a los espíritus de la naturaleza. Creen en los dioses antiguos, unas criaturas del caos y la destrucción que fueron derrotados hace mucho tiempo. No podemos permitir que el tal Lorgus consiga su propósito. Debes detenerlo, $N. No puedo hacerlo personalmente, soy demasiado débil.
 
-Dirígete a las Cavernas Anegadas, encuéntralo y mátalo. Vuelve a verme, aquí en Zoram'gar, cuando lo hayas hecho.",Mata a Lorgus Jett en las Cavernas de Brazanegra y vuelve junto a Je'neu Sancrea en Vallefresno.,,,"{""objective"":2,""text"":2}",
+Dirígete a las Cavernas Anegadas, encuéntralo y mátalo. Vuelve a verme, aquí en Zoram'gar, cuando lo hayas hecho.",Mata a Lorgus Jett en las Cavernas de Brazanegra y vuelve junto a Je'neu Sancrea en Vallefresno.,,"¡¡Estupendo!! Gracias, $N. Puede que no hayamos detenido completamente al Azote del Ocaso pero al menos has echado abajo otra de sus artimañas para devolver a los dioses antiguos al poder.
+
+Quién sabe qué más andarán tramando pero por ahora podemos tomarnos un respiro.","{""text"":2,""objective"":2,""completion"":2}",
 6571,esES,Suministros Grito de Guerra,27,,,,,,,,,,2750,,,"[[16975,1],[16977,1],[16978,1]]",,,,,"[[""item"",1,""Espadas dentadas Grito de Guerra""],[""item"",1,""Envío de hachas Grito de Guerra""],[""item"",1,""Aceite Grito de Guerra""],[""item"",1,""Cuerda""]]","[{""kind"":""npc"",""id"":11820,""name"":""Locke Okarr"",""seen"":""1440:0.7137:0.6774:8F300843FE""}]",,"¡Andamos cortos de unos cuantos artículos en el Aserradero Grito de Guerra!
 
 Pixie tiene nuestro cargamento de hojas de sierra en el Puesto del Hachazo. Me daré una vuelta por Bahía del Botín para recoger una caja de hachas del maestro de los muelles Lozgil.
@@ -2476,7 +2489,7 @@ Así que si me traes un trabuco mortífero, te entregaré el cargamento de hojas
 6629,esES,Mata a Grundig Nube Negra,18,,,,,,,,,1000,675,,,,,,,,"[[""monster"",1,""Grundig Nube Negra""],[""monster"",6,""Tosco Tótem Siniestro""]]","[{""kind"":""npc"",""id"":11857,""name"":""Makaba Patatleta"",""seen"":""1413:0.3518:0.2782:50F13AD294""}]","[{""kind"":""npc"",""id"":11857,""name"":""Makaba Patatleta"",""seen"":""1413:0.3517:0.2777:50F13AD294""}]","$N, has hecho un buen trabajo matando a esos Tótem Siniestro. Si te atreves, Grundig Nube Negra y su banda personal de brutos son, con diferencia, los peores de todos. Él fue quien lideró el ataque a mi aldea.
 
 Le encontrarás en el Poblado Tótem Siniestro, un poco más adelante del camino, hacia el oeste. Mátale y te lo agradeceré eternamente.","Mata a Grundig Nube Negra y 6 toscos Tótem Siniestro. A continuación, ve a ver a Makaba Patatleta cerca del límite sureste de Espolón.",,"¡Grundig Nube Negra está muerto! $N, te agradeceré eternamente lo que has hecho aquí hoy.","{""text"":2,""objective"":2,""completion"":2}",
-6641,esES,Vorsha la Azotadora,,,,,,,,,,,1850,,"[[17692,1]]",,,,,,,"[{""kind"":""npc"",""id"":12717,""name"":""Muglash"",""seen"":""1440:0.1202:0.3459:E43A2B4A63""}]",,"Vorsha la Azotadora... la monstruosa hidra que recorre los mares...
+6641,esES,Vorsha la Azotadora,,,,,,,,,,,1850,,"[[17692,1]]",,,,,,,"[{""kind"":""npc"",""id"":12717,""name"":""Muglash"",""seen"":""1440:0.1202:0.3459:E43A2B4A63 1440:0.1205:0.3457:2843487B46""}]",,"Vorsha la Azotadora... la monstruosa hidra que recorre los mares...
 
 Ha atacado nuestra avanzada, sin que nadie la provoque, arrasando allá por donde pasa.
 
@@ -2487,9 +2500,11 @@ Los nagas honran la malvada naturaleza de este monstruo con un blandón que perm
 Necesitaremos ayuda, así que asegúrate de traer aliados fuertes contigo.","Mantén a salvo a Muglash en su viaje hacia el blandón. Ayúdalo a apagar el blandón y entonces protégelo frente a los nagas.
 
 Si sales airoso, vuelve a la Avanzada de Zoram'gar e informa al corredor Grito de Guerra sobre la muerte de Vorsha la Azotadora.",,,"{""objective"":2,""text"":2}",
-6921,esES,Entre ruinas,27,,,,81,,1,,,4500,6550,,,,,"[[16762,1]]",,,"[[""item"",1,""Núcleo de las profundidades""]]","[{""kind"":""npc"",""id"":12736,""name"":""Je'neu Sancrea"",""seen"":""1440:0.1161:0.3428:6D7C91D978""}]","[{""kind"":""npc"",""id"":12736,""name"":""Je'neu Sancrea"",""seen"":""1440:0.1163:0.3428:84C6EB49CF""}]","El Azote del Ocaso se ha trasladado a las ruinas del Santuario Lunar de las Cavernas Anegadas. Su presencia solo puede servir para forzar los elementos a actuar contra nosotros. Si no nos ocupamos de ella, esta región caerá en sus manos definitivamente.
+6921,esES,Entre ruinas,27,,,,81,,1,,,4500,6550,,,,,"[[16762,1]]",,,"[[""item"",1,""Núcleo de las profundidades""]]","[{""kind"":""npc"",""id"":12736,""name"":""Je'neu Sancrea"",""seen"":""1440:0.1161:0.3428:6D7C91D978""}]","[{""kind"":""npc"",""id"":12736,""name"":""Je'neu Sancrea"",""seen"":""1440:0.1163:0.3428:84C6EB49CF 1440:0.1161:0.3427:6E05E195A6""}]","El Azote del Ocaso se ha trasladado a las ruinas del Santuario Lunar de las Cavernas Anegadas. Su presencia solo puede servir para forzar los elementos a actuar contra nosotros. Si no nos ocupamos de ella, esta región caerá en sus manos definitivamente.
 
-$N, dirígete a Brazanegra y encuentra la piedra de las profundidades en las ruinas; debería estar cerca del agua. Es un núcleo de sonda, un dispositivo que cuando se lee correctamente, revela la historia de toda actividad elemental. Si lo consigo, y con la ayuda de los miembros del Anillo de la Tierra, ¡quizás podamos detenerlos!","Llévale el núcleo de las profundidades a Je'neu Sancrea de la Avanzada de Zoram'gar, Vallefresno.",¿Has conseguido encontrar el núcleo de las profundidades? Sin él no tendremos ni idea de qué anda tramando el Azote del Ocaso por aquí.,,"{""progress"":2,""text"":2,""objective"":2}",
+$N, dirígete a Brazanegra y encuentra la piedra de las profundidades en las ruinas; debería estar cerca del agua. Es un núcleo de sonda, un dispositivo que cuando se lee correctamente, revela la historia de toda actividad elemental. Si lo consigo, y con la ayuda de los miembros del Anillo de la Tierra, ¡quizás podamos detenerlos!","Llévale el núcleo de las profundidades a Je'neu Sancrea de la Avanzada de Zoram'gar, Vallefresno.",¿Has conseguido encontrar el núcleo de las profundidades? Sin él no tendremos ni idea de qué anda tramando el Azote del Ocaso por aquí.,"Esto es exactamente lo que necesito. Un núcleo de las profundidades es un pozo de información que nos reportará muchas cosas buenas. Sea lo que sea lo que el Azote del Ocaso está tramando ahí dentro, y seguro que no puede ser nada bueno, mis camaradas lo descubrirán.
+
+Lo has hecho muy bien hoy; el Anillo de la Tierra te mira con cariño por ayudarnos. Además has ayudado al conjunto de la Horda y eso es algo que debería enorgullecerte.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 6922,esES,Barón Aquanis,,,,,,,,,,,7250,,,"[[16886,1],[16887,1],[270043,1]]",,"[[16782,1]]",,,,,"[{""kind"":""npc"",""id"":12736,""name"":""Je'neu Sancrea"",""seen"":""1440:0.1163:0.3428:84C6EB49CF""}]",,,"Eh, hola otra vez, $N. Yo por aquí, leyendo las olas, el mar, lo de siempre, vamos. ¿Qué te trae por la avanzada?","Esto... esto es un hallazgo, $N.
 
 ¿Y dices que lo conseguiste del barón Aquanis en Brazanegra? Hace tiempo que se cree que el barón Aquanis es un poder elemental corrupto; este globo demostrará qué fue exactamente lo que lo corrompió. Aunque no nos sorprendería que resultara ser el Martillo Crepuscular, nuestros estudios revelarán también cómo lo hicieron.
@@ -2513,8 +2528,8 @@ Cuando termines, llévale el libro a Cairne Pezuña de Sangre a Cima del Trueno.
 
 Admiro tu interés en nuestra historia, $C. Te deseo lo mejor.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 7791,esES,Un donativo de lana,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":14722,""name"":""Clavicus Knavingham"",""seen"":""1453:0.5392:0.8146:27B422606D""}]",,,,,,,
-7813,esES,Un donativo de lana,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":14729,""name"":""Ralston Farnsley"",""seen"":""1458:0.7192:0.2946:4F9C6D6C76 1458:0.7193:0.2932:89E005E45E""}]",,,,,,,
-7814,esES,Un donativo de seda,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":14729,""name"":""Ralston Farnsley"",""seen"":""1458:0.7193:0.2932:89E005E45E""}]",,,,,,,
+7813,esES,Un donativo de lana,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":14729,""name"":""Ralston Farnsley"",""seen"":""1458:0.7192:0.2946:4F9C6D6C76 1458:0.7193:0.2932:89E005E45E 1458:0.7188:0.2898:E886E6AB6D""}]",,,,,,,
+7814,esES,Un donativo de seda,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":14729,""name"":""Ralston Farnsley"",""seen"":""1458:0.7193:0.2932:89E005E45E 1458:0.7188:0.2898:E886E6AB6D""}]",,,,,,,
 7820,esES,Un donativo de lana,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":14728,""name"":""Rumstag Zangenio"",""seen"":""1456:0.4277:0.4293:92FD48C7FF 1456:0.4324:0.4293:92FD48C7FF""}]",,,,,,,
 7821,esES,Un donativo de seda,60,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":14728,""name"":""Rumstag Zangenio"",""seen"":""1456:0.4277:0.4293:92FD48C7FF 1456:0.4324:0.4293:92FD48C7FF""}]",,,,,,,
 7826,esES,Un donativo de lana,60,,,,,,,,,,,,,,,"[[2592,60]]",,,,"[{""kind"":""npc"",""id"":14726,""name"":""Rashona Straglash"",""seen"":""1454:0.635:0.5124:25001E4760 1454:0.6341:0.5116:45EC4154E7""}]","[{""kind"":""npc"",""id"":14726,""name"":""Rashona Straglash"",""seen"":""1454:0.635:0.5124:25001E4760""}]",,,"Estamos haciendo una colecta de paño de lana. Si nos das 60 piezas de paño de lana, ganarás el reconocimiento de Orgrimmar por tu generosidad. Con 60 piezas por tu parte es suficiente; conseguiremos más por otros medios.
@@ -2557,6 +2572,9 @@ Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te rue
 
 Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.","{""progress"":2,""completion"":2}",
 78145,esES,El manual de sistemas arcánicos,20,,,,,,,,,125,120,,,,,"[[209847,1]]",,,,"[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7375:0.331:CFD575672D""}]","[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7375:0.331:CFD575672D""}]",,,¿Traes algo que añadir a nuestra colección?,"Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.
+
+Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.","{""progress"":2,""completion"":2}",
+78149,esES,La furia de la tierra,,,,,,,,,,125,75,,,,,"[[209851,1]]",,,,"[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7378:0.3311:9FA0EE6279""}]","[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7378:0.3311:9FA0EE6279""}]",,,¿Traes algo que añadir a nuestra colección?,"Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.
 
 Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.","{""progress"":2,""completion"":2}",
 79007,esES,y la nota que has encontrado...,22,,,,,,,,,700,1750,,,,,,,,,"[{""kind"":""object"",""id"":415106,""name"":""Restos carbonizados"",""seen"":""1413:0.4634:0.7394""}]",,"<Cuando se apaga el débil resplandor de las brasas, te topas con los restos de un fuego reciente.
@@ -3158,13 +3176,17 @@ Creo recordar a alguien que puede enseñarte a crear una vela de incienso para t
 Creo recordar a alguien que puede enseñarte a crear un estandarte de facción para tu campamento si dispones de la habilidad necesaria. La inspiración y la moral son fundamentales para el éxito en cualquier campo de batalla, y un estandarte inspirador puede contribuir enormemente a mantener un buen ánimo.",Habla con Bowen Brisboise en el camino que va hacia Rémol desde Camposanto para aprender a crear un objeto de acampada para tu profesión cuando hayas demostrado tu destreza en la habilidad.,,"Ya está. Ahora puedes crear un estandarte de convocación. La mayoría de la gente no ve con buenos ojos que se monten campamentos en plena ciudad, así que tendrás que adentrarte en la espesura si quieres probar este objeto.
 
 Ah, y recuerda: todo campamento que se precie dispone de una hoguera, así que necesitarás una antes de montarlo. Casi todos los cocineros pueden enseñarte a encender una. Si aún no lo has hecho, quizá te convenga buscar a alguien que pueda instruirte en las artes culinarias para aprender lo básico.","{""text"":2,""objective"":2,""completion"":2}",
-97985,esES,Corazones atronadores,33,,,,1,,,,,6500,3300,,,,,,,,"[[""item"",1,""Corazón latiente de Corazón tormentoso""]]","[{""kind"":""npc"",""id"":270038,""name"":""Calder Gray"",""seen"":""1458:0.4924:0.7014:5C41A61F95""}]",,"¿A que son fascinantes? Es la primera vez que tengo acceso a los secretos de la creación de abominaciones.
+97985,esES,Corazones atronadores,33,,,,1,,,,,6500,3300,,,,,"[[279186,1]]",,,"[[""item"",1,""Corazón latiente de Corazón tormentoso""]]","[{""kind"":""npc"",""id"":270038,""name"":""Calder Gray"",""seen"":""1458:0.4924:0.7014:5C41A61F95""}]","[{""kind"":""npc"",""id"":270038,""name"":""Calder Gray"",""seen"":""1458:0.4929:0.7007:72D1D0565B""}]","¿A que son fascinantes? Es la primera vez que tengo acceso a los secretos de la creación de abominaciones.
 
 He estudiado estas notas y parece que necesitamos un corazón. ¡Uno enorme!
 
 Me he enterado de la existencia de un truenagarto de un tamaño impresionante llamado Corazón Atronador que vaga por el borde del cañón en Las Mil Agujas. Con un nombre así, seguro que tiene el corazón perfecto. ¡Lo necesito!
 
-Ah, te recomiendo que vayas con amigos. Corazón Atronador no destaca por su docilidad.",Mata a Corazón Atronador en Las Mil Agujas y consigue su corazón.,,,"{""objective"":2,""text"":2}",
+Ah, te recomiendo que vayas con amigos. Corazón Atronador no destaca por su docilidad.",Mata a Corazón Atronador en Las Mil Agujas y consigue su corazón.,"¡Oh, has vuelto de una pieza! Qué lástima. Si no tuvieras huesos ni lo que te queda de carne, serías material de primera para mis experimentos.","¡Excelente! Apenas puedo contener la emoción. Oh, ¿el corazón todavía emite pulsos eléctricos? ¡Impresionante! ¡No tendré que aplicarle una descarga para reanimarlo!
+
+Este corazón será un añadido magnífico para la abominación y, si las notas son correctas, parece tener exactamente el tamaño indicado.
+
+Ah, me encanta que los planes salgan bien.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",
 98093,esES,Un campo que despejar,23,,,,,,,,,,1850,,,"[[279391,1],[287064,1]]",,,,,"[[""monster"",7,""Acechador Dentecenado""],[""monster"",7,""Tormentero""]]","[{""kind"":""npc"",""id"":14242,""name"":""Sulhasa"",""seen"":""1413:0.479:0.7742:D3C16A7D04""}]","[{""kind"":""npc"",""id"":14242,""name"":""Sulhasa"",""seen"":""1413:0.4799:0.7745:D3C16A7D04""}]","¡Cómo me alegro de que me hayas visto!
 
 Esta mañana hacía un tiempo estupendo, así que me puse a dar un paseo por la Ruta Dorada desde el Campamento Taurajo. Cuando quise volver, no pude hacerlo: me rodeaba una manada de hienas, y unos lagartos tormenteros me bloqueaban la única vía de escape.
