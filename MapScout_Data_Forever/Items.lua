@@ -59,7 +59,7 @@ pack.categories.items = function()
 					{ "vendor", 5870, points = { { 1442, 4624, 5847 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 6929, points = { { 1454, 5412, 6876 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 7485, points = { { 1434, 3217, 2918 } }, price = 25, quantity = 5, faction = "Horde" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 25, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 25, quantity = 5, faction = "Horde" },
 				},
 			},
 			[118] = {
@@ -134,7 +134,7 @@ pack.categories.items = function()
 					{ "vendor", 3158, points = { { 1411, 4259, 6741 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 25, quantity = 5, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 25, quantity = 5, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3400, points = { { 1454, 5749, 5313 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3411, points = { { 1442, 7353, 9540 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 25, quantity = 5, faction = "Horde" },
@@ -164,7 +164,7 @@ pack.categories.items = function()
 					{ "vendor", 8307, points = { { 1413, 5515, 3209 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 25, quantity = 5, faction = "Alliance" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 25, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 248198, points = { { 1413, 4976, 2939 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 25, quantity = 5, faction = "Alliance" },
 				},
@@ -417,7 +417,7 @@ pack.categories.items = function()
 			[765] = {
 				names = { enUS = "Silverleaf", esES = "Hojaplata", esMX = "Hojaplata" },
 				sources = {
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 40, limited = true, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 40, limited = true, faction = "Horde" },
 				},
 			},
 			[768] = {
@@ -479,7 +479,8 @@ pack.categories.items = function()
 			[785] = {
 				names = { enUS = "Mageroyal", esES = "Marregal", esMX = "Marregal" },
 				sources = {
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 80, limited = true, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 80, limited = true, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 80, limited = true, faction = "Horde" },
 				},
 			},
 			[792] = {
@@ -544,11 +545,13 @@ pack.categories.items = function()
 			},
 			[814] = {
 				names = { esES = "Botella de aceite" },
+				subzones = { { 463, 13, 1 } },
 				sources = {
 					{ "npc", 36, areas = { { 1436, 3487, 4693, 3491, 4678, 3590, 4608, 3600, 4602, 3610, 4608, 3647, 4740, 3651, 4755, 3647, 4770, 3637, 4776, 3501, 4714, 3491, 4708 }, { 1436, 4601, 6645, 4605, 6630, 4615, 6624, 4690, 6605, 4700, 6611, 4704, 6626, 4692, 6955, 4688, 6970, 4678, 6976, 4668, 6970, 4609, 6808, 4605, 6793 } }, points = { { 1436, 4840, 6700 }, { 1436, 4857, 3422 } } },
 					{ "npc", 114, areas = { { 1436, 3715, 5153, 3719, 5138, 3729, 5132, 3739, 5138, 3965, 5449, 3969, 5464, 3978, 5557, 3974, 5572, 3964, 5578, 3954, 5572, 3727, 5367, 3723, 5352 }, { 1436, 4357, 3652, 4361, 3637, 4371, 3631, 4613, 3528, 4623, 3534, 4627, 3549, 4623, 3564, 4568, 3664, 4436, 3771, 4426, 3777, 4416, 3771, 4361, 3667 } }, points = { { 1436, 4397, 3440 }, { 1436, 4406, 3308 } } },
 					{ "npc", 480, points = { { 1436, 5775, 1888 } } },
 					{ "npc", 3286, points = { { 1413, 6173, 405 }, { 1413, 6201, 451 } } },
+					{ "npc", 3993, points = { { 1442, 6419, 3966 } }, loots = 3, times = 1 },
 				},
 			},
 			[818] = {
@@ -719,6 +722,7 @@ pack.categories.items = function()
 				names = { enUS = "Cutlass", esES = "Alfanje", esMX = "Alfanje" },
 				sources = {
 					{ "vendor", 2997, points = { { 1456, 4133, 6205 } }, price = 2023, faction = "Horde" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 2023, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 2023, faction = "Horde" },
 					{ "vendor", 3479, points = { { 1413, 5124, 2920 } }, price = 2023, faction = "Horde" },
 					{ "vendor", 3534, points = { { 1421, 4393, 8451 } }, price = 2023 },
@@ -801,6 +805,7 @@ pack.categories.items = function()
 				names = { enUS = "Dacian Falx", esES = "Guadaña dacia", esMX = "Dalle dacio" },
 				sources = {
 					{ "vendor", 225, points = { { 1431, 7370, 4866 } }, price = 12038, faction = "Alliance" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 12038, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 12038, faction = "Horde" },
 				},
 			},
@@ -808,6 +813,7 @@ pack.categories.items = function()
 				names = { enUS = "Longsword", esES = "Espada larga", esMX = "Tizona" },
 				sources = {
 					{ "vendor", 225, points = { { 1431, 7370, 4866 } }, price = 8743, faction = "Alliance" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 8743, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 8743, faction = "Horde" },
 				},
 			},
@@ -846,24 +852,27 @@ pack.categories.items = function()
 			},
 			[929] = {
 				names = { esES = "Poción de curación" },
-				subzones = { { 465, 56, 1 }, { 467, 58, 1 } },
+				subzones = { { 414, 30, 1 }, { 465, 65, 1 }, { 467, 71, 1 } },
 				sources = {
-					{ "npc", 4022, points = { { 1442, 3263, 6396 } }, loots = 9, times = 1 },
+					{ "npc", 3717, points = { { 1440, 1478, 1612 } }, loots = 11, times = 1 },
+					{ "npc", 4022, points = { { 1442, 3263, 6396 } }, loots = 11, times = 1 },
 					{ "npc", 4053, points = { { 1442, 3686, 1535 } }, loots = 3, times = 1 },
 					{ "vendor", 3534, points = { { 1421, 4393, 8451 } }, price = 300, limited = true },
 				},
 			},
 			[954] = {
 				names = { esES = "Pergamino de Fuerza" },
-				subzones = { { 233, 4, 1 } },
+				subzones = { { 233, 4, 1 }, { 2359, 17, 1 } },
 				sources = {
 					{ "npc", 1889, points = { { 1421, 6432, 7715 } }, loots = 1, times = 1 },
+					{ "npc", 3743, points = { { 1440, 5327, 6427 } }, loots = 8, times = 1 },
 					{ "vendor", 1316, points = { { 1453, 5179, 7486 } }, price = 200, limited = true, faction = "Alliance" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 200, limited = true, faction = "Horde" },
 				},
 			},
 			[955] = {
 				names = { esES = "Pergamino de Intelecto" },
-				subzones = { { 636, 19, 1 }, { 2538, 28, 1 }, { 461, 29, 1 }, { 469, 34, 1 } },
+				subzones = { { 636, 22, 1 }, { 2538, 28, 1 }, { 469, 34, 1 }, { 461, 35, 1 } },
 				sources = {
 					{ "npc", 117, points = { { 1436, 4419, 1463 } } },
 					{ "npc", 127, points = { { 1436, 2677, 6719 } } },
@@ -871,6 +880,14 @@ pack.categories.items = function()
 					{ "npc", 11911, points = { { 1442, 7854, 9063 } }, loots = 12, times = 1 },
 					{ "vendor", 1316, points = { { 1453, 5179, 7486 } }, price = 150, limited = true, faction = "Alliance" },
 					{ "vendor", 4581, points = { { 1458, 7727, 3852 } }, price = 150, limited = true, faction = "Horde" },
+				},
+			},
+			[1015] = {
+				names = { esES = "Costillar de lobo magro" },
+				subzones = { { 425, 1, 1 }, { 2457, 41, 3 }, { 432, 45, 3 } },
+				sources = {
+					{ "npc", 3823, points = { { 1440, 7256, 7108 }, { 1440, 7354, 7382 }, { 1440, 7854, 6809 } }, loots = 3, times = 3 },
+					{ "npc", 3824, points = { { 1440, 6016, 7172 } }, loots = 1, times = 1 },
 				},
 			},
 			[1019] = {
@@ -882,18 +899,20 @@ pack.categories.items = function()
 			},
 			[1081] = {
 				names = { esES = "Carne de araña crujiente" },
-				subzones = { { 2541, 13, 5 }, { 1076, 11, 4 }, { 17045, 13, 4 }, { 461, 29, 2 }, { 464, 37, 2 }, { 17044, 81, 4 }, { 2540, 68, 2 } },
+				subzones = { { 415, 3, 2 }, { 2541, 15, 7 }, { 1076, 12, 5 }, { 17045, 13, 4 }, { 461, 35, 3 }, { 463, 13, 1 }, { 464, 46, 3 }, { 17044, 81, 4 }, { 432, 45, 2 }, { 2540, 68, 2 } },
 				sources = {
 					{ "npc", 1195, points = { { 1432, 3395, 3887 } } },
+					{ "npc", 3819, points = { { 1440, 3592, 5637 }, { 1440, 7158, 7601 } }, loots = 3, times = 2 },
 					{ "npc", 4005, points = { { 1442, 6419, 9278 }, { 1442, 6722, 8806 } }, loots = 5, times = 2 },
-					{ "npc", 4007, points = { { 1442, 5371, 7429 }, { 1442, 5927, 6053 } }, loots = 6, times = 2 },
+					{ "npc", 4006, points = { { 1442, 6928, 4074 } }, loots = 1, times = 1 },
+					{ "npc", 4007, points = { { 1442, 5371, 7429 }, { 1442, 5927, 6053 }, { 1442, 6100, 6141 } }, loots = 7, times = 3 },
 					{ "npc", 4264, points = { { 1442, 5367, 7320 } }, loots = 1, times = 1 },
 					{ "npc", 264083, points = { { 1412, 3271, 1260 }, { 1412, 3383, 1006 }, { 1412, 3490, 1105 }, { 1412, 3501, 973 } }, loots = 5, times = 4 },
 				},
 			},
 			[1179] = {
 				names = { esES = "Leche fría como el hielo" },
-				subzones = { { 382, 7, 1 }, { 383, 27, 2 }, { 461, 29, 1 } },
+				subzones = { { 382, 7, 1 }, { 383, 27, 2 }, { 461, 35, 1 } },
 				sources = {
 					{ "npc", 95, points = { { 1436, 4654, 3658 } } },
 					{ "npc", 122, points = { { 1436, 4511, 7837 } } },
@@ -925,7 +944,7 @@ pack.categories.items = function()
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 125, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 125, quantity = 5, faction = "Alliance" },
 					{ "vendor", 2140, points = { { 1421, 4404, 3999 } }, price = 125, quantity = 5, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 125, quantity = 5, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 3411, points = { { 1442, 7353, 9540 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 125, quantity = 5 },
@@ -952,7 +971,7 @@ pack.categories.items = function()
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 125, quantity = 5, faction = "Alliance" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 125, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 125, quantity = 5, faction = "Horde" },
 				},
 			},
 			[1180] = {
@@ -1009,6 +1028,7 @@ pack.categories.items = function()
 				names = { enUS = "Claymore", esES = "Espada claymore", esMX = "Mandoble" },
 				sources = {
 					{ "vendor", 2997, points = { { 1456, 4133, 6205 } }, price = 2676, faction = "Horde" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 2676, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 2676, faction = "Horde" },
 					{ "vendor", 3479, points = { { 1413, 5124, 2920 } }, price = 2676, faction = "Horde" },
 					{ "vendor", 3534, points = { { 1421, 4393, 8451 } }, price = 2676 },
@@ -1040,12 +1060,16 @@ pack.categories.items = function()
 			},
 			[1205] = {
 				names = { esES = "Zumo de melón" },
-				subzones = { { 465, 56, 2 }, { 467, 58, 1 } },
+				subzones = { { 2077, 14, 1 }, { 2078, 14, 1 }, { 414, 30, 2 }, { 2359, 17, 1 }, { 465, 65, 2 }, { 428, 56, 1 }, { 467, 71, 1 } },
 				sources = {
 					{ "npc", 3459, points = { { 1413, 4155, 7967 }, { 1413, 4155, 7967 } } },
-					{ "npc", 4023, points = { { 1442, 3023, 6811 } }, loots = 4, times = 1 },
+					{ "npc", 3713, points = { { 1440, 1507, 2183 } }, loots = 11, times = 1 },
+					{ "npc", 3743, points = { { 1440, 5645, 6231 } }, loots = 8, times = 1 },
+					{ "npc", 3758, points = { { 1440, 6620, 5372 } }, loots = 19, times = 1 },
+					{ "npc", 4023, points = { { 1442, 3023, 6811 } }, loots = 5, times = 1 },
 					{ "npc", 4025, points = { { 1442, 3221, 6463 } }, loots = 8, times = 1 },
 					{ "npc", 4053, points = { { 1442, 3650, 1310 } }, loots = 3, times = 1 },
+					{ "npc", 4789, points = { { 1414, 4415, 3485 } }, loots = 2, times = 1 },
 					{ "npc", 268624, points = { { 1413, 4970, 5083 }, { 1413, 4970, 5083 } } },
 					{ "object", 2850, points = { { 1442, 3499, 6886 } } },
 					{ "vendor", 227, points = { { 1431, 7417, 4480 } }, price = 500, quantity = 5, faction = "Alliance" },
@@ -1056,7 +1080,7 @@ pack.categories.items = function()
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 500, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 500, quantity = 5, faction = "Alliance" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 500, quantity = 5, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 3411, points = { { 1442, 7353, 9540 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 500, quantity = 5 },
 					{ "vendor", 3881, points = { { 1411, 5118, 4266 } }, price = 500, quantity = 5, faction = "Horde" },
@@ -1082,7 +1106,7 @@ pack.categories.items = function()
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 500, quantity = 5, faction = "Alliance" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 500, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 500, quantity = 5, faction = "Horde" },
 				},
 			},
 			[1206] = {
@@ -1145,6 +1169,7 @@ pack.categories.items = function()
 				names = { enUS = "Scroll of Protection II", esES = "Pergamino de Protección II", esMX = "Pergamino de protección II" },
 				sources = {
 					{ "vendor", 1316, points = { { 1453, 5179, 7486 } }, price = 250, limited = true, faction = "Alliance" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 250, limited = true, faction = "Horde" },
 				},
 			},
 			[1528] = {
@@ -1167,7 +1192,7 @@ pack.categories.items = function()
 					{ "vendor", 295, points = { { 1429, 4379, 6585 } }, price = 2000, quantity = 5, faction = "Alliance" },
 					{ "vendor", 465, points = { { 1429, 4387, 6583 } }, price = 2000, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 2000, quantity = 5, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 2000, quantity = 5, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 2000, quantity = 5, faction = "Horde" },
 					{ "vendor", 3411, points = { { 1442, 7353, 9540 } }, price = 2000, quantity = 5, faction = "Horde" },
 					{ "vendor", 3881, points = { { 1411, 5118, 4266 } }, price = 2000, quantity = 5, faction = "Horde" },
 					{ "vendor", 3882, points = { { 1411, 4270, 6726 } }, price = 2000, quantity = 5, faction = "Horde" },
@@ -1191,7 +1216,7 @@ pack.categories.items = function()
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 2000, quantity = 5, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 2000, quantity = 5, faction = "Horde" },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 2000, quantity = 5, faction = "Alliance" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 2000, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 2000, quantity = 5, faction = "Horde" },
 				},
 			},
 			[1707] = {
@@ -1209,7 +1234,7 @@ pack.categories.items = function()
 					{ "vendor", 295, points = { { 1429, 4379, 6585 } }, price = 1000, quantity = 5, faction = "Alliance" },
 					{ "vendor", 465, points = { { 1429, 4387, 6583 } }, price = 1000, quantity = 5, faction = "Alliance" },
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 1000, quantity = 5, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 1000, quantity = 5, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 1000, quantity = 5, faction = "Horde" },
 					{ "vendor", 3411, points = { { 1442, 7353, 9540 } }, price = 1000, quantity = 5, faction = "Horde" },
 					{ "vendor", 3881, points = { { 1411, 5118, 4266 } }, price = 1000, quantity = 5, faction = "Horde" },
 					{ "vendor", 3882, points = { { 1411, 4270, 6726 } }, price = 1000, quantity = 5, faction = "Horde" },
@@ -1233,19 +1258,21 @@ pack.categories.items = function()
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 1000, quantity = 5, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 1000, quantity = 5, faction = "Horde" },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 1000, quantity = 5, faction = "Alliance" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 1000, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 1000, quantity = 5, faction = "Horde" },
 				},
 			},
 			[1711] = {
 				names = { enUS = "Scroll of Stamina II", esES = "Pergamino de Aguante II", esMX = "Pergamino de aguante II" },
 				sources = {
 					{ "vendor", 4581, points = { { 1458, 7727, 3852 } }, price = 300, limited = true, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 300, limited = true, faction = "Horde" },
 				},
 			},
 			[1712] = {
 				names = { esES = "Pergamino de Espíritu II" },
 				sources = {
 					{ "vendor", 4581, points = { { 1458, 7727, 3852 } }, price = 250, limited = true, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 250, limited = true, faction = "Horde" },
 				},
 			},
 			[1835] = {
@@ -1373,6 +1400,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 225, points = { { 1431, 7370, 4866 } }, price = 6078, faction = "Alliance" },
 					{ "vendor", 2997, points = { { 1456, 4133, 6205 } }, price = 6078, faction = "Horde" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 6078, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 6078, faction = "Horde" },
 					{ "vendor", 3491, points = { { 1413, 6224, 3749 } }, price = 6078 },
 					{ "vendor", 4557, points = { { 1458, 6152, 4133 } }, price = 6078, faction = "Horde" },
@@ -1402,6 +1430,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 225, points = { { 1431, 7370, 4866 } }, price = 3815, faction = "Alliance" },
 					{ "vendor", 2997, points = { { 1456, 4133, 6205 } }, price = 3815, faction = "Horde" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 3815, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 3815, faction = "Horde" },
 					{ "vendor", 3491, points = { { 1413, 6224, 3749 } }, price = 3815 },
 					{ "vendor", 4557, points = { { 1458, 6152, 4133 } }, price = 3815, faction = "Horde" },
@@ -1571,42 +1600,48 @@ pack.categories.items = function()
 				names = { enUS = "Polished Scale Belt", esES = "Cinturón de escama pulida", esMX = "Cinturón de escama pulida" },
 				sources = {
 					{ "vendor", 226, points = { { 1431, 7370, 4866 } }, price = 2907, faction = "Alliance" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 2907, faction = "Horde" },
+					{ "vendor", 4085, points = { { 1442, 6275, 4023 } }, price = 2907 },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 2907, faction = "Horde" },
 				},
 			},
 			[2149] = {
 				names = { enUS = "Polished Scale Boots", esES = "Botas de escama pulida", esMX = "Botas de escama pulida" },
 				sources = {
 					{ "vendor", 226, points = { { 1431, 7370, 4866 } }, price = 4397, faction = "Alliance" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 4397, faction = "Horde" },
+					{ "vendor", 4085, points = { { 1442, 6275, 4023 } }, price = 4397 },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 4397, faction = "Horde" },
 				},
 			},
 			[2150] = {
 				names = { enUS = "Polished Scale Bracers", esES = "Brazales de escama pulida", esMX = "Brazales de escama pulida" },
 				sources = {
 					{ "vendor", 226, points = { { 1431, 7370, 4866 } }, price = 2930, faction = "Alliance" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 2930, faction = "Horde" },
+					{ "vendor", 4085, points = { { 1442, 6275, 4023 } }, price = 2930 },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 2930, faction = "Horde" },
 				},
 			},
 			[2151] = {
 				names = { enUS = "Polished Scale Gloves", esES = "Guantes de escama pulida", esMX = "Guantes de escama pulida" },
 				sources = {
 					{ "vendor", 226, points = { { 1431, 7370, 4866 } }, price = 2941, faction = "Alliance" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 2941, faction = "Horde" },
+					{ "vendor", 4085, points = { { 1442, 6275, 4023 } }, price = 2941 },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 2941, faction = "Horde" },
 				},
 			},
 			[2152] = {
 				names = { enUS = "Polished Scale Leggings", esES = "Leotardos de escama pulida", esMX = "Leotardos de escama pulida" },
 				sources = {
 					{ "vendor", 226, points = { { 1431, 7370, 4866 } }, price = 5906, faction = "Alliance" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 5906, faction = "Horde" },
+					{ "vendor", 4085, points = { { 1442, 6275, 4023 } }, price = 5906 },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 5906, faction = "Horde" },
 				},
 			},
 			[2153] = {
 				names = { enUS = "Polished Scale Vest", esES = "Jubón de escama pulida", esMX = "Jubón de escama pulida" },
 				sources = {
 					{ "vendor", 226, points = { { 1431, 7370, 4866 } }, price = 5927, faction = "Alliance" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 5927, faction = "Horde" },
+					{ "vendor", 4085, points = { { 1442, 6275, 4023 } }, price = 5927 },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 5927, faction = "Horde" },
 				},
 			},
 			[2156] = {
@@ -1645,6 +1680,7 @@ pack.categories.items = function()
 				names = { enUS = "Jambiya", esES = "Jambiya", esMX = "Jambiya" },
 				sources = {
 					{ "vendor", 2997, points = { { 1456, 4133, 6205 } }, price = 2390, faction = "Horde" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 2390, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 2390, faction = "Horde" },
 					{ "vendor", 3479, points = { { 1413, 5124, 2920 } }, price = 2390, faction = "Horde" },
 					{ "vendor", 3534, points = { { 1421, 4393, 8451 } }, price = 2390 },
@@ -1658,6 +1694,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 225, points = { { 1431, 7370, 4866 } }, price = 3650, faction = "Alliance" },
 					{ "vendor", 2997, points = { { 1456, 4133, 6205 } }, price = 3650, faction = "Horde" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 3650, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 3650, faction = "Horde" },
 					{ "vendor", 3491, points = { { 1413, 6224, 3749 } }, price = 3650 },
 					{ "vendor", 4557, points = { { 1458, 6152, 4133 } }, price = 3650, faction = "Horde" },
@@ -1667,6 +1704,7 @@ pack.categories.items = function()
 				names = { enUS = "Kris", esES = "Puñal hindú", esMX = "Kris" },
 				sources = {
 					{ "vendor", 225, points = { { 1431, 7370, 4866 } }, price = 7115, faction = "Alliance" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 7115, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 7115, faction = "Horde" },
 				},
 			},
@@ -1679,7 +1717,7 @@ pack.categories.items = function()
 			},
 			[2287] = {
 				names = { esES = "Anca de carne" },
-				subzones = { { 382, 7, 1 }, { 636, 19, 2 }, { 2538, 28, 2 }, { 461, 29, 2 }, { 2537, 16, 1 }, { 469, 34, 2 }, { 381, 27, 1 }, { 383, 27, 1 } },
+				subzones = { { 382, 7, 1 }, { 636, 22, 2 }, { 2538, 28, 2 }, { 2537, 16, 1 }, { 469, 34, 2 }, { 461, 35, 2 }, { 381, 27, 1 }, { 383, 27, 1 } },
 				sources = {
 					{ "npc", 117, points = { { 1436, 5231, 1583 } } },
 					{ "npc", 1165, points = { { 1432, 6983, 5882 }, { 1432, 7070, 6693 } } },
@@ -1710,13 +1748,16 @@ pack.categories.items = function()
 					{ "vendor", 5870, points = { { 1442, 4624, 5847 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 6929, points = { { 1454, 5412, 6876 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 7485, points = { { 1434, 3217, 2918 } }, price = 125, quantity = 5, faction = "Horde" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 125, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 125, quantity = 5, faction = "Horde" },
 				},
 			},
 			[2290] = {
-				names = { enUS = "Scroll of Intellect II", esES = "Pergamino de Intelecto II", esMX = "Pergamino de intelecto II" },
+				names = { esES = "Pergamino de Intelecto II" },
+				subzones = { { 428, 56, 1 } },
 				sources = {
+					{ "npc", 3758, points = { { 1440, 6653, 5591 } }, loots = 19, times = 1 },
 					{ "vendor", 4581, points = { { 1458, 7727, 3852 } }, price = 300, limited = true, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 300, limited = true, faction = "Horde" },
 				},
 			},
 			[2318] = {
@@ -1752,12 +1793,12 @@ pack.categories.items = function()
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 10, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 10, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 10 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 10, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 10, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 10, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 10, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 10, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 10, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 10, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 10, faction = "Horde" },
 					{ "vendor", 256575, points = { { 1413, 4959, 2958 } }, price = 10, faction = "Horde" },
 					{ "vendor", 267327, points = { { 1411, 4079, 6792 } }, price = 10, faction = "Horde" },
 				},
@@ -1782,12 +1823,12 @@ pack.categories.items = function()
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 100, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 100, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 100 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 100, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 100, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 100, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 100, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 100, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 100, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 100, faction = "Horde" },
 					{ "vendor", 256575, points = { { 1413, 4959, 2958 } }, price = 100, faction = "Horde" },
 				},
 			},
@@ -1813,12 +1854,12 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 25, faction = "Horde" },
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 25, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 25, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 25, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 25, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 25, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 25, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 25, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 25, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 25, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 25, faction = "Horde" },
 					{ "vendor", 256575, points = { { 1413, 4959, 2958 } }, price = 25, faction = "Horde" },
 				},
 			},
@@ -1836,7 +1877,7 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 1000 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 1000, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 1000, faction = "Horde" },
@@ -2128,42 +2169,42 @@ pack.categories.items = function()
 				names = { enUS = "Augmented Chain Vest", esES = "Jubón de anillas aumentado", esMX = "Jubón de anillas aumentado" },
 				sources = {
 					{ "vendor", 1381, points = { { 1434, 3252, 2796 } }, price = 15673, faction = "Horde" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 15673, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 15673, faction = "Horde" },
 				},
 			},
 			[2418] = {
 				names = { enUS = "Augmented Chain Leggings", esES = "Leotardos de anillas aumentados", esMX = "Leotardos de anillas aumentados" },
 				sources = {
 					{ "vendor", 1381, points = { { 1434, 3252, 2796 } }, price = 15731, faction = "Horde" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 15731, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 15731, faction = "Horde" },
 				},
 			},
 			[2419] = {
 				names = { enUS = "Augmented Chain Belt", esES = "Cinturón de anillas aumentado", esMX = "Cinturón de anillas aumentado" },
 				sources = {
 					{ "vendor", 1381, points = { { 1434, 3252, 2796 } }, price = 7894, faction = "Horde" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 7894, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 7894, faction = "Horde" },
 				},
 			},
 			[2420] = {
 				names = { enUS = "Augmented Chain Boots", esES = "Botas de anillas aumentadas", esMX = "Botas de anillas aumentadas" },
 				sources = {
 					{ "vendor", 1381, points = { { 1434, 3252, 2796 } }, price = 11937, faction = "Horde" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 11937, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 11937, faction = "Horde" },
 				},
 			},
 			[2421] = {
 				names = { enUS = "Augmented Chain Bracers", esES = "Brazales de anillas aumentadas", esMX = "Brazales de anillas aumentadas" },
 				sources = {
 					{ "vendor", 1381, points = { { 1434, 3252, 2796 } }, price = 7952, faction = "Horde" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 7952, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 7952, faction = "Horde" },
 				},
 			},
 			[2422] = {
 				names = { enUS = "Augmented Chain Gloves", esES = "Guantes de anillas aumentados", esMX = "Guantes de anillas aumentados" },
 				sources = {
 					{ "vendor", 1381, points = { { 1434, 3252, 2796 } }, price = 7981, faction = "Horde" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 7981, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 7981, faction = "Horde" },
 				},
 			},
 			[2429] = {
@@ -2245,40 +2286,44 @@ pack.categories.items = function()
 				names = { enUS = "Kite Shield", esES = "Escudo flor de cardo", esMX = "Escudo oblongo" },
 				sources = {
 					{ "vendor", 226, points = { { 1431, 7370, 4866 } }, price = 6182, faction = "Alliance" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 6182, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 6182, faction = "Horde" },
 				},
 			},
 			[2447] = {
 				names = { esES = "Flor de paz" },
 				sources = {
 					{ "object", 1618, points = { { 1420, 6608, 5063 } } },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 40, limited = true, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 40, limited = true, faction = "Horde" },
 				},
 			},
 			[2448] = {
 				names = { enUS = "Heavy Pavise", esES = "Pavés pesado", esMX = "Pavés pesado" },
 				sources = {
 					{ "vendor", 1381, points = { { 1434, 3252, 2796 } }, price = 16158, faction = "Horde" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 16158, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 16158, faction = "Horde" },
 				},
 			},
 			[2449] = {
 				names = { esES = "Raíz de tierra" },
+				subzones = { { 464, 46, 1 }, { 467, 71, 1 } },
 				sources = {
 					{ "npc", 1956, points = { { 1421, 7840, 2385 } } },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 80, limited = true, faction = "Horde" },
+					{ "npc", 4020, points = { { 1442, 3452, 1979 } }, loots = 20, times = 1 },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 80, limited = true, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 80, limited = true, faction = "Horde" },
 				},
 			},
 			[2453] = {
 				names = { esES = "Hierba cardenal" },
 				sources = {
 					{ "npc", 1956, points = { { 1421, 7468, 2031 }, { 1421, 7672, 2152 } } },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 100, limited = true, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 100, limited = true, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 100, limited = true, faction = "Horde" },
 				},
 			},
 			[2455] = {
 				names = { esES = "Poción de maná menor" },
-				subzones = { { 382, 7, 1 }, { 383, 27, 1 }, { 461, 29, 1 } },
+				subzones = { { 382, 7, 1 }, { 383, 27, 1 }, { 461, 35, 1 }, { 464, 46, 1 }, { 467, 71, 1 } },
 				sources = {
 					{ "npc", 712, points = { { 1433, 1106, 6540 } } },
 					{ "npc", 1866, points = { { 1421, 5354, 1344 } } },
@@ -2293,6 +2338,8 @@ pack.categories.items = function()
 					{ "npc", 3385, points = { { 1413, 6170, 5377 } } },
 					{ "npc", 3655, points = { { 1414, 5216, 5516 }, { 1414, 5216, 5516 } } },
 					{ "npc", 3988, points = { { 1442, 6125, 5180 } }, loots = 3, times = 1 },
+					{ "npc", 4020, points = { { 1442, 3358, 1770 } }, loots = 20, times = 1 },
+					{ "object", 2849, points = { { 1442, 7249, 6310 } } },
 					{ "object", 106319, points = { { 1436, 4263, 1220 } } },
 				},
 			},
@@ -2532,8 +2579,8 @@ pack.categories.items = function()
 					{ "vendor", 1668, points = { { 1436, 5768, 5390 } }, price = 1751, faction = "Alliance" },
 					{ "vendor", 3165, points = { { 1411, 5293, 4097 } }, price = 1751, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 1751, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 1751, faction = "Horde" },
-					{ "vendor", 9549, points = { { 1442, 4534, 5925 } }, price = 1751, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 1751, faction = "Horde" },
+					{ "vendor", 9549, points = { { 1442, 4528, 5920 } }, price = 1751, faction = "Horde" },
 					{ "vendor", 9553, points = { { 1421, 4497, 3940 } }, price = 1751, faction = "Horde" },
 					{ "vendor", 10369, points = { { 1411, 5650, 7321 } }, price = 1751, faction = "Horde" },
 				},
@@ -2542,7 +2589,8 @@ pack.categories.items = function()
 				names = { enUS = "Ornate Blunderbuss", esES = "Trabuco ornamentado", esMX = "Trabuco ornamentado" },
 				sources = {
 					{ "vendor", 2997, points = { { 1456, 4133, 6205 } }, price = 414, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 414, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 414, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 414, faction = "Horde" },
 					{ "vendor", 268238, points = { { 1429, 4205, 6656 } }, price = 414, faction = "Alliance" },
 				},
 			},
@@ -2556,7 +2604,8 @@ pack.categories.items = function()
 				names = { enUS = "Hunter's Boomstick", esES = "Trabuco de cazador", esMX = "Bocarda de cazador" },
 				sources = {
 					{ "vendor", 2997, points = { { 1456, 4133, 6205 } }, price = 1324, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 1324, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 1324, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 1324, faction = "Horde" },
 				},
 			},
 			[2512] = {
@@ -2577,15 +2626,16 @@ pack.categories.items = function()
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 3165, points = { { 1411, 5293, 4097 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 10, quantity = 200, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 10, quantity = 200, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 10, quantity = 200, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 10, quantity = 200, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 10, quantity = 200 },
 					{ "vendor", 4082, points = { { 1442, 4594, 5864 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 10, quantity = 200, faction = "Horde" },
-					{ "vendor", 9549, points = { { 1442, 4534, 5925 } }, price = 10, quantity = 200, faction = "Horde" },
+					{ "vendor", 9549, points = { { 1442, 4528, 5920 } }, price = 10, quantity = 200, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 9553, points = { { 1421, 4497, 3940 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 10369, points = { { 1411, 5650, 7321 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 268238, points = { { 1429, 4205, 6656 } }, price = 10, quantity = 200, faction = "Alliance" },
@@ -2607,15 +2657,16 @@ pack.categories.items = function()
 					{ "vendor", 2140, points = { { 1421, 4404, 3999 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 3015, points = { { 1456, 4655, 4555 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 3165, points = { { 1411, 5293, 4097 } }, price = 50, quantity = 200, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 50, quantity = 200, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 50, quantity = 200, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 50, quantity = 200, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 50, quantity = 200 },
 					{ "vendor", 4082, points = { { 1442, 4594, 5864 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 50, quantity = 200, faction = "Horde" },
-					{ "vendor", 9549, points = { { 1442, 4534, 5925 } }, price = 50, quantity = 200, faction = "Horde" },
+					{ "vendor", 9549, points = { { 1442, 4528, 5920 } }, price = 50, quantity = 200, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 9553, points = { { 1421, 4497, 3940 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 10369, points = { { 1411, 5650, 7321 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 268238, points = { { 1429, 4205, 6656 } }, price = 50, quantity = 200, faction = "Alliance" },
@@ -2633,13 +2684,14 @@ pack.categories.items = function()
 					{ "vendor", 3158, points = { { 1411, 4259, 6741 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 10, quantity = 200, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 10, quantity = 200, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 10, quantity = 200, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 10, quantity = 200, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 10, quantity = 200 },
 					{ "vendor", 4082, points = { { 1442, 4594, 5864 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 10, quantity = 200, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 10, quantity = 200, faction = "Horde" },
 					{ "vendor", 268238, points = { { 1429, 4205, 6656 } }, price = 10, quantity = 200, faction = "Alliance" },
 				},
 			},
@@ -2653,13 +2705,14 @@ pack.categories.items = function()
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 50, quantity = 200, faction = "Alliance" },
 					{ "vendor", 2140, points = { { 1421, 4404, 3999 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 2997, points = { { 1456, 4133, 6205 } }, price = 50, quantity = 200, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 50, quantity = 200, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 50, quantity = 200, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 50, quantity = 200, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 50, quantity = 200 },
 					{ "vendor", 4082, points = { { 1442, 4594, 5864 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 50, quantity = 200, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 50, quantity = 200, faction = "Horde" },
 					{ "vendor", 268238, points = { { 1429, 4205, 6656 } }, price = 50, quantity = 200, faction = "Alliance" },
 				},
 			},
@@ -2667,6 +2720,7 @@ pack.categories.items = function()
 				names = { enUS = "Broadsword", esES = "Sable", esMX = "Espada ancha" },
 				sources = {
 					{ "vendor", 1146, points = { { 1434, 3234, 2798 } }, price = 24628, faction = "Horde" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 24628, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 24628, faction = "Horde" },
 				},
 			},
@@ -2707,6 +2761,7 @@ pack.categories.items = function()
 				names = { enUS = "Main Gauche", esES = "Daga de guardamano", esMX = "Daga de guardamano" },
 				sources = {
 					{ "vendor", 1146, points = { { 1434, 3234, 2798 } }, price = 19336, faction = "Horde" },
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 19336, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 19336, faction = "Horde" },
 				},
 			},
@@ -2723,6 +2778,7 @@ pack.categories.items = function()
 			[2528] = {
 				names = { enUS = "Falchion", esES = "Bracamarte", esMX = "Bracamarte" },
 				sources = {
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 51836, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 51836, faction = "Horde" },
 				},
 			},
@@ -2747,6 +2803,7 @@ pack.categories.items = function()
 			[2534] = {
 				names = { enUS = "Rondel", esES = "Rondel", esMX = "Rondel" },
 				sources = {
+					{ "vendor", 3331, points = { { 1454, 4543, 5575 } }, price = 45431, faction = "Horde" },
 					{ "vendor", 3361, points = { { 1454, 8148, 1916 } }, price = 45431, faction = "Horde" },
 				},
 			},
@@ -2768,7 +2825,7 @@ pack.categories.items = function()
 			[2589] = {
 				names = { esES = "Paño de lino" },
 				quests = { 1921 },
-				subzones = { { 2537, 16, 8 }, { 233, 4, 2 }, { 383, 27, 11 }, { 820, 36, 13 }, { 2538, 28, 10 }, { 469, 34, 12 }, { 819, 37, 13 }, { 382, 7, 2 }, { 636, 19, 3 }, { 381, 27, 4 }, { 2540, 68, 8 }, { 461, 29, 3 }, { 17044, 81, 8 }, { 465, 56, 2 }, { 359, 88, 2 }, { 467, 58, 1 } },
+				subzones = { { 2537, 16, 8 }, { 233, 4, 2 }, { 383, 27, 11 }, { 820, 36, 13 }, { 2538, 28, 10 }, { 469, 34, 12 }, { 819, 37, 13 }, { 382, 7, 2 }, { 381, 27, 4 }, { 636, 22, 3 }, { 2540, 68, 8 }, { 2359, 17, 2 }, { 17044, 81, 8 }, { 461, 35, 3 }, { 463, 13, 1 }, { 465, 65, 2 }, { 2457, 41, 1 }, { 359, 88, 2 }, { 432, 45, 1 }, { 467, 71, 1 } },
 				sources = {
 					{ "npc", 6, points = { { 1429, 4750, 3625 } } },
 					{ "npc", 38, points = { { 1429, 5168, 4708 }, { 1429, 5254, 4744 }, { 1429, 5320, 5068 }, { 1429, 5385, 4912 } } },
@@ -2907,11 +2964,14 @@ pack.categories.items = function()
 					{ "npc", 3533, points = { { 1421, 4435, 7323 } } },
 					{ "npc", 3577, points = { { 1421, 6281, 6499 } } },
 					{ "npc", 3655, points = { { 1414, 5216, 5516 }, { 1414, 5216, 5516 } } },
+					{ "npc", 3743, points = { { 1440, 5291, 6425 } }, loots = 8, times = 1 },
+					{ "npc", 3745, points = { { 1440, 5688, 6292 } }, loots = 2, times = 1 },
 					{ "npc", 3989, points = { { 1442, 6236, 5529 }, { 1442, 6356, 5524 } }, loots = 11, times = 2 },
 					{ "npc", 3991, points = { { 1442, 6646, 5104 } }, loots = 8, times = 1 },
-					{ "npc", 4022, points = { { 1442, 3023, 6310 } }, loots = 9, times = 1 },
-					{ "npc", 4023, points = { { 1442, 2905, 7151 } }, loots = 4, times = 1 },
+					{ "npc", 4022, points = { { 1442, 3023, 6310 } }, loots = 11, times = 1 },
+					{ "npc", 4023, points = { { 1442, 2905, 7151 } }, loots = 5, times = 1 },
 					{ "npc", 4057, points = { { 1442, 3681, 1353 } }, loots = 1, times = 1 },
+					{ "npc", 4070, points = { { 1442, 6285, 4081 } }, loots = 5, times = 1 },
 					{ "npc", 5837, points = { { 1413, 4710, 2351 } } },
 					{ "npc", 10358, points = { { 1420, 7696, 5976 } } },
 					{ "npc", 11858, points = { { 1442, 7350, 8671 } }, loots = 2, times = 1 },
@@ -2922,6 +2982,7 @@ pack.categories.items = function()
 					{ "npc", 11915, points = { { 1442, 5876, 8986 }, { 1442, 5962, 9035 }, { 1442, 6041, 9176 }, { 1442, 6215, 9335 } }, loots = 29, times = 5 },
 					{ "npc", 11917, points = { { 1442, 6002, 9012 } }, loots = 24, times = 1 },
 					{ "npc", 11918, points = { { 1442, 5987, 9232 }, { 1442, 6157, 9340 } }, loots = 10, times = 2 },
+					{ "npc", 12856, points = { { 1440, 7247, 7265 } }, loots = 15, times = 1 },
 					{ "npc", 248474, points = { { 1429, 6145, 4876 } } },
 					{ "npc", 259433, points = { { 1420, 1414, 6834 } } },
 					{ "npc", 259434, points = { { 1420, 1383, 6715 } } },
@@ -2939,7 +3000,7 @@ pack.categories.items = function()
 			},
 			[2592] = {
 				names = { esES = "Paño de lana" },
-				subzones = { { 2540, 68, 13 }, { 381, 27, 5 }, { 17044, 81, 13 }, { 359, 88, 14 }, { 636, 19, 3 }, { 465, 56, 8 }, { 383, 27, 3 }, { 461, 29, 3 }, { 2537, 16, 1 } },
+				subzones = { { 2359, 17, 4 }, { 2540, 68, 13 }, { 381, 27, 5 }, { 636, 22, 4 }, { 465, 65, 11 }, { 17044, 81, 13 }, { 359, 88, 14 }, { 461, 35, 5 }, { 428, 56, 7 }, { 383, 27, 3 }, { 426, 9, 1 }, { 2457, 41, 4 }, { 432, 45, 4 }, { 463, 13, 1 }, { 2077, 14, 1 }, { 2078, 14, 1 }, { 2537, 16, 1 }, { 414, 30, 1 } },
 				sources = {
 					{ "npc", 122, points = { { 1436, 3764, 8228 }, { 1436, 5216, 7432 } } },
 					{ "npc", 423, points = { { 1433, 1128, 6463 } } },
@@ -2974,17 +3035,31 @@ pack.categories.items = function()
 					{ "npc", 3457, points = { { 1413, 4407, 8169 }, { 1413, 4407, 8169 } } },
 					{ "npc", 3459, points = { { 1413, 4155, 7967 }, { 1413, 4155, 7967 }, { 1413, 4180, 8138 }, { 1413, 4180, 8138 } } },
 					{ "npc", 3471, points = { { 1413, 5294, 1061 } } },
+					{ "npc", 3743, points = { { 1440, 5327, 6427 } }, loots = 8, times = 1 },
+					{ "npc", 3746, points = { { 1440, 5458, 6219 } }, loots = 1, times = 1 },
+					{ "npc", 3748, points = { { 1440, 5469, 6227 } }, loots = 2, times = 1 },
+					{ "npc", 3750, points = { { 1440, 5518, 6191 } }, loots = 3, times = 1 },
+					{ "npc", 3758, areas = { { 1440, 6605, 5537, 6618, 5458, 6621, 5449, 6627, 5445, 6633, 5449, 6636, 5458, 6648, 5614, 6645, 5623, 6639, 5627, 6633, 5623, 6630, 5614 } }, loots = 19, times = 3 },
+					{ "npc", 3762, points = { { 1440, 6603, 5264 }, { 1440, 6672, 5244 }, { 1440, 6735, 5469 } }, loots = 13, times = 3 },
+					{ "npc", 3763, points = { { 1440, 6675, 5681 } }, loots = 17, times = 1 },
 					{ "npc", 3989, points = { { 1442, 6390, 5554 }, { 1442, 6433, 5634 }, { 1442, 6510, 5456 } }, loots = 11, times = 3 },
-					{ "npc", 4022, points = { { 1442, 3214, 6421 }, { 1442, 3226, 6604 } }, loots = 9, times = 2 },
-					{ "npc", 4024, points = { { 1442, 2966, 6936 } }, loots = 3, times = 1 },
+					{ "npc", 3999, points = { { 1442, 7378, 6025 } }, loots = 2, times = 1 },
+					{ "npc", 4003, points = { { 1442, 7324, 6098 } }, loots = 2, times = 1 },
+					{ "npc", 4022, points = { { 1442, 3214, 6421 }, { 1442, 3226, 6604 }, { 1442, 3462, 6228 } }, loots = 11, times = 3 },
+					{ "npc", 4024, points = { { 1442, 2966, 6936 }, { 1442, 3712, 6927 } }, loots = 5, times = 2 },
 					{ "npc", 4025, points = { { 1442, 3137, 6656 } }, loots = 8, times = 1 },
 					{ "npc", 4026, points = { { 1442, 3043, 6394 }, { 1442, 3188, 6521 } }, loots = 5, times = 2 },
-					{ "npc", 4027, points = { { 1442, 2791, 6998 }, { 1442, 3588, 6834 } }, loots = 13, times = 2 },
+					{ "npc", 4027, points = { { 1442, 2791, 6998 }, { 1442, 3588, 6834 }, { 1442, 3657, 6967 } }, loots = 14, times = 3 },
+					{ "npc", 4054, points = { { 1440, 6084, 5587 } }, loots = 5, times = 1 },
+					{ "npc", 4070, points = { { 1442, 6407, 3942 } }, loots = 5, times = 1 },
+					{ "npc", 4113, points = { { 1441, 6070, 5670 } }, loots = 1, times = 1 },
+					{ "npc", 4788, points = { { 1414, 4390, 3497 } }, loots = 2, times = 1 },
 					{ "npc", 5847, points = { { 1413, 4679, 8476 }, { 1413, 4679, 8476 } } },
 					{ "npc", 11858, points = { { 1442, 7347, 8664 } }, loots = 2, times = 1 },
 					{ "npc", 11915, areas = { { 1442, 5986, 9227, 5989, 9216, 6025, 9155, 6032, 9151, 6074, 9163, 6081, 9167, 6095, 9200, 6098, 9211, 6095, 9222, 6088, 9226, 5996, 9242, 5989, 9238 } }, points = { { 1442, 5847, 9055 }, { 1442, 5982, 9026 }, { 1442, 6231, 9359 } }, loots = 29, times = 9 },
 					{ "npc", 11917, points = { { 1442, 5956, 9050 }, { 1442, 6109, 9233 } }, loots = 24, times = 2 },
 					{ "npc", 11918, points = { { 1442, 5850, 9140 }, { 1442, 5991, 9168 } }, loots = 10, times = 2 },
+					{ "npc", 12856, points = { { 1440, 7096, 7266 }, { 1440, 7255, 7266 }, { 1440, 7295, 7032 }, { 1440, 7545, 7032 } }, loots = 15, times = 4 },
 					{ "npc", 268624, points = { { 1413, 4874, 5043 }, { 1413, 4874, 5043 }, { 1413, 4977, 5008 }, { 1413, 4977, 5008 }, { 1413, 4978, 5090 }, { 1413, 4978, 5090 } } },
 				},
 			},
@@ -3041,7 +3116,7 @@ pack.categories.items = function()
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 50, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 50, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 50 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 50, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 50, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 50, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 50, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 50, faction = "Horde" },
@@ -3065,7 +3140,7 @@ pack.categories.items = function()
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 100, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 100, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 100 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 100, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 100, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 100, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 100, faction = "Horde" },
@@ -3195,12 +3270,12 @@ pack.categories.items = function()
 					{ "vendor", 4553, points = { { 1458, 6248, 4349 } }, price = 10, quantity = 5, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 10, quantity = 5, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 10, quantity = 5, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 10, quantity = 5, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 10, quantity = 5, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 10, quantity = 5, faction = "Alliance" },
 					{ "vendor", 8307, points = { { 1413, 5515, 3209 } }, price = 10, quantity = 5, faction = "Horde" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 10, quantity = 5, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 10, quantity = 5, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 10, quantity = 5, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 10, quantity = 5, faction = "Horde" },
 					{ "vendor", 248198, points = { { 1413, 4976, 2939 } }, price = 10, quantity = 5, faction = "Horde" },
 					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 10, quantity = 5, faction = "Alliance" },
 				},
@@ -3221,12 +3296,12 @@ pack.categories.items = function()
 					{ "vendor", 4553, points = { { 1458, 6248, 4349 } }, price = 40, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 40, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 40, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 40, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 40, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 40, faction = "Alliance" },
 					{ "vendor", 8307, points = { { 1413, 5515, 3209 } }, price = 40, faction = "Horde" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 40, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 40, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 40, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 40, faction = "Horde" },
 					{ "vendor", 248198, points = { { 1413, 4976, 2939 } }, price = 40, faction = "Horde" },
 					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 40, faction = "Alliance" },
 				},
@@ -3387,13 +3462,13 @@ pack.categories.items = function()
 					{ "vendor", 3556, points = { { 1421, 4322, 4075 } }, price = 100, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 100, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 100, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 100, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 100, faction = "Horde" },
 					{ "vendor", 6298, points = { { 1439, 3821, 4117 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 100, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 100, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 100, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 100, faction = "Horde" },
 				},
 			},
 			[2885] = {
@@ -3421,7 +3496,7 @@ pack.categories.items = function()
 					{ "vendor", 3167, points = { { 1411, 5192, 4117 } }, price = 10, faction = "Horde" },
 					{ "vendor", 3168, points = { { 1411, 5293, 4201 } }, price = 10, faction = "Horde" },
 					{ "vendor", 3187, points = { { 1411, 5637, 7381 } }, price = 10, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 10, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 10, faction = "Horde" },
 					{ "vendor", 3358, points = { { 1454, 7324, 2690 } }, price = 10, faction = "Horde" },
 					{ "vendor", 3367, points = { { 1454, 5274, 3577 } }, price = 10, faction = "Horde" },
 					{ "vendor", 3413, points = { { 1454, 7561, 2512 } }, price = 10, faction = "Horde" },
@@ -3432,14 +3507,14 @@ pack.categories.items = function()
 					{ "vendor", 3556, points = { { 1421, 4322, 4075 } }, price = 10, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 10, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 10, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 10, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 10, faction = "Horde" },
 					{ "vendor", 6298, points = { { 1439, 3821, 4117 } }, price = 10, faction = "Alliance" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 10, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 10, faction = "Alliance" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 10, faction = "Horde" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 10, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 10, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 10, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 10, faction = "Horde" },
 					{ "vendor", 262471, points = { { 1442, 7141, 9954 } }, price = 10 },
 					{ "vendor", 267328, points = { { 1411, 4058, 6812 } }, price = 10, faction = "Horde" },
 				},
@@ -3453,18 +3528,18 @@ pack.categories.items = function()
 					{ "vendor", 1326, points = { { 1453, 7869, 7083 } }, price = 20, faction = "Alliance" },
 					{ "vendor", 3334, points = { { 1454, 4233, 4968 } }, price = 20, faction = "Horde" },
 					{ "vendor", 3367, points = { { 1454, 5274, 3577 } }, price = 20, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 20, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 20, faction = "Horde" },
 					{ "vendor", 3499, points = { { 1413, 6192, 3871 } }, price = 20 },
 					{ "vendor", 3551, points = { { 1421, 4297, 4179 } }, price = 20, faction = "Horde" },
 					{ "vendor", 3556, points = { { 1421, 4322, 4075 } }, price = 20, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 20, faction = "Horde" },
 					{ "vendor", 4585, points = { { 1458, 7554, 5148 } }, price = 20, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 20, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 20, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 20, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 20, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 20, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 20, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 20, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 20, faction = "Horde" },
 				},
 			},
 			[2930] = {
@@ -3473,7 +3548,7 @@ pack.categories.items = function()
 					{ "vendor", 1325, points = { { 1453, 8023, 7013 } }, price = 50, faction = "Alliance" },
 					{ "vendor", 1326, points = { { 1453, 7869, 7083 } }, price = 50, faction = "Alliance" },
 					{ "vendor", 3334, points = { { 1454, 4233, 4968 } }, price = 50, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 50, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 50, faction = "Horde" },
 					{ "vendor", 3551, points = { { 1421, 4297, 4179 } }, price = 50, faction = "Horde" },
 					{ "vendor", 4585, points = { { 1458, 7554, 5148 } }, price = 50, faction = "Horde" },
 				},
@@ -3487,7 +3562,7 @@ pack.categories.items = function()
 					{ "vendor", 2140, points = { { 1421, 4404, 3999 } }, price = 299, faction = "Horde" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 299, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 299, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 299, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 299, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 299, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 299, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 299 },
@@ -3506,7 +3581,7 @@ pack.categories.items = function()
 					{ "vendor", 3158, points = { { 1411, 4259, 6741 } }, price = 42, faction = "Horde" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 42, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 42, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 42, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 42, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 42, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 42, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 42, faction = "Horde" },
@@ -3568,6 +3643,7 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 268624, points = { { 1413, 4874, 5043 }, { 1413, 4874, 5043 } } },
 					{ "vendor", 4581, points = { { 1458, 7727, 3852 } }, price = 200, limited = true, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 200, limited = true, faction = "Horde" },
 				},
 			},
 			[3013] = {
@@ -3580,6 +3656,18 @@ pack.categories.items = function()
 					{ "vendor", 1316, points = { { 1453, 5179, 7486 } }, price = 100, limited = true, faction = "Alliance" },
 				},
 			},
+			[3023] = {
+				names = { enUS = "Large Bore Blunderbuss", esES = "Trabuco pesado grande", esMX = "Trabuco pesado grande" },
+				sources = {
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 3771, faction = "Horde" },
+				},
+			},
+			[3024] = {
+				names = { enUS = "BKP 2700 \"Enforcer\"", esES = "BKP 2700 \"Déspota\"", esMX = "BKP 2700 \"Déspota\"" },
+				sources = {
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 7098, faction = "Horde" },
+				},
+			},
 			[3026] = {
 				names = { enUS = "Reinforced Bow", esES = "Arco reforzado", esMX = "Arco reforzado" },
 				sources = {
@@ -3587,8 +3675,9 @@ pack.categories.items = function()
 					{ "vendor", 1668, points = { { 1436, 5768, 5390 } }, price = 3812, faction = "Alliance" },
 					{ "vendor", 3015, points = { { 1456, 4655, 4555 } }, price = 3812, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 3812, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 3812, faction = "Horde" },
-					{ "vendor", 9549, points = { { 1442, 4534, 5925 } }, price = 3812, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 3812, faction = "Horde" },
+					{ "vendor", 9549, points = { { 1442, 4528, 5920 } }, price = 3812, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 3812, faction = "Horde" },
 					{ "vendor", 9553, points = { { 1421, 4497, 3940 } }, price = 3812, faction = "Horde" },
 				},
 			},
@@ -3596,6 +3685,7 @@ pack.categories.items = function()
 				names = { enUS = "Heavy Recurve Bow", esES = "Arco corvo pesado", esMX = "Arco corvo pesado" },
 				sources = {
 					{ "vendor", 3015, points = { { 1456, 4655, 4555 } }, price = 6349, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 6349, faction = "Horde" },
 				},
 			},
 			[3030] = {
@@ -3608,9 +3698,10 @@ pack.categories.items = function()
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 300, quantity = 200, faction = "Alliance" },
 					{ "vendor", 1462, points = { { 1437, 1110, 5833 } }, price = 300, quantity = 200, faction = "Alliance" },
 					{ "vendor", 3015, points = { { 1456, 4655, 4555 } }, price = 300, quantity = 200, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 300, quantity = 200, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 300, quantity = 200, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 300, quantity = 200, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 300, quantity = 200, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 300, quantity = 200, faction = "Horde" },
 				},
 			},
 			[3033] = {
@@ -3620,9 +3711,10 @@ pack.categories.items = function()
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 300, quantity = 200, faction = "Horde" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 300, quantity = 200, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 300, quantity = 200, faction = "Alliance" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 300, quantity = 200, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 300, quantity = 200, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 300, quantity = 200, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 300, quantity = 200, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 300, quantity = 200, faction = "Horde" },
 				},
 			},
 			[3082] = {
@@ -3640,7 +3732,7 @@ pack.categories.items = function()
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 1830, faction = "Horde" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 1830, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 1830, faction = "Alliance" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 1830, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 1830, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 1830, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 1830 },
 					{ "vendor", 4082, points = { { 1442, 4594, 5864 } }, price = 1830, faction = "Horde" },
@@ -3655,7 +3747,7 @@ pack.categories.items = function()
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 7593, faction = "Horde" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 7593, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 7593, faction = "Alliance" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 7593, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 7593, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 7593, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 7593, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 7593, faction = "Horde" },
@@ -3671,7 +3763,7 @@ pack.categories.items = function()
 					{ "vendor", 3158, points = { { 1411, 4259, 6741 } }, price = 42, faction = "Horde" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 42, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 42, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 42, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 42, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 42, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 42, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 42, faction = "Horde" },
@@ -3686,7 +3778,7 @@ pack.categories.items = function()
 					{ "vendor", 2140, points = { { 1421, 4404, 3999 } }, price = 299, faction = "Horde" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 299, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 299, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 299, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 299, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 299, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 299, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 299 },
@@ -3703,7 +3795,7 @@ pack.categories.items = function()
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 1830, faction = "Horde" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 1830, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 1830, faction = "Alliance" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 1830, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 1830, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 1830, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 1830 },
 					{ "vendor", 4082, points = { { 1442, 4594, 5864 } }, price = 1830, faction = "Horde" },
@@ -3718,7 +3810,7 @@ pack.categories.items = function()
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 7593, faction = "Horde" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 7593, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 7593, faction = "Alliance" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 7593, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 7593, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 7593, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 7593, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 7593, faction = "Horde" },
@@ -3785,7 +3877,7 @@ pack.categories.items = function()
 			},
 			[3174] = {
 				names = { esES = "Icor de araña" },
-				subzones = { { 1076, 11, 5 }, { 2541, 13, 5 }, { 17045, 13, 3 }, { 461, 29, 3 }, { 464, 37, 3 }, { 17044, 81, 3 }, { 2540, 68, 2 } },
+				subzones = { { 1076, 12, 6 }, { 2541, 15, 7 }, { 17045, 13, 3 }, { 461, 35, 4 }, { 464, 46, 4 }, { 463, 13, 1 }, { 17044, 81, 3 }, { 2540, 68, 2 } },
 				sources = {
 					{ "npc", 471, points = { { 1429, 6143, 4737 } } },
 					{ "npc", 1184, points = { { 1432, 6334, 6438 }, { 1432, 6416, 6483 } } },
@@ -3793,15 +3885,17 @@ pack.categories.items = function()
 					{ "npc", 1780, points = { { 1421, 3532, 1274 } } },
 					{ "npc", 1781, points = { { 1421, 3519, 1146 } } },
 					{ "npc", 4005, points = { { 1442, 5579, 7627 }, { 1442, 6520, 8405 } }, loots = 5, times = 2 },
-					{ "npc", 4007, points = { { 1442, 5289, 7212 }, { 1442, 5290, 7290 }, { 1442, 5350, 7498 } }, loots = 6, times = 3 },
+					{ "npc", 4006, points = { { 1442, 6928, 4074 } }, loots = 1, times = 1 },
+					{ "npc", 4007, points = { { 1442, 5289, 7212 }, { 1442, 5290, 7290 }, { 1442, 5350, 7498 }, { 1442, 6100, 6141 } }, loots = 7, times = 4 },
 					{ "npc", 264083, points = { { 1412, 3383, 1006 }, { 1412, 3431, 1039 }, { 1412, 3501, 973 } }, loots = 5, times = 3 },
 				},
 			},
 			[3182] = {
 				names = { esES = "Seda de araña" },
-				subzones = { { 1076, 11, 1 }, { 2541, 13, 1 }, { 461, 29, 1 }, { 464, 37, 1 }, { 17044, 81, 1 } },
+				subzones = { { 415, 3, 1 }, { 1076, 12, 1 }, { 2541, 15, 1 }, { 461, 35, 1 }, { 432, 45, 1 }, { 464, 46, 1 }, { 17044, 81, 1 } },
 				sources = {
-					{ "npc", 4007, points = { { 1442, 5350, 7498 } }, loots = 6, times = 1 },
+					{ "npc", 3819, points = { { 1440, 3592, 5637 } }, loots = 3, times = 1 },
+					{ "npc", 4007, points = { { 1442, 5350, 7498 } }, loots = 7, times = 1 },
 					{ "npc", 264081, points = { { 1412, 3333, 948 } }, loots = 6, times = 1 },
 				},
 			},
@@ -3830,9 +3924,11 @@ pack.categories.items = function()
 				},
 			},
 			[3196] = {
-				names = { esES = "Espada afilada bastarda del oso" },
+				names = { esES = "Espada afilada bastarda de sanación" },
+				subzones = { { 414, 30, 1 } },
 				sources = {
 					{ "npc", 3385, points = { { 1413, 6074, 5536 } } },
+					{ "npc", 3717, points = { { 1440, 1358, 2564 } }, loots = 11, times = 1 },
 				},
 			},
 			[3201] = {
@@ -4027,10 +4123,11 @@ pack.categories.items = function()
 			},
 			[3356] = {
 				names = { esES = "Sangrerregia" },
-				subzones = { { 464, 37, 1 }, { 465, 56, 1 }, { 467, 58, 1 } },
+				subzones = { { 464, 46, 1 }, { 465, 65, 1 }, { 467, 71, 1 } },
 				sources = {
-					{ "npc", 4020, points = { { 1442, 4955, 3422 } }, loots = 12, times = 1 },
-					{ "npc", 4028, points = { { 1442, 3254, 6749 } }, loots = 1, times = 1 },
+					{ "npc", 4020, points = { { 1442, 4955, 3422 } }, loots = 20, times = 1 },
+					{ "npc", 4028, points = { { 1442, 3254, 6749 } }, loots = 2, times = 1 },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 120, limited = true, faction = "Horde" },
 				},
 			},
 			[3371] = {
@@ -4052,7 +4149,7 @@ pack.categories.items = function()
 					{ "vendor", 3367, points = { { 1454, 5274, 3577 } }, price = 20, quantity = 5, faction = "Horde" },
 					{ "vendor", 3405, points = { { 1454, 5500, 3979 } }, price = 20, quantity = 5, faction = "Horde" },
 					{ "vendor", 3482, points = { { 1413, 5169, 3008 } }, price = 20, quantity = 5, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 20, quantity = 5, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 20, quantity = 5, faction = "Horde" },
 					{ "vendor", 3499, points = { { 1413, 6192, 3871 } }, price = 20, quantity = 5 },
 					{ "vendor", 3548, points = { { 1420, 6176, 5012 } }, price = 20, quantity = 5, faction = "Horde" },
 					{ "vendor", 3551, points = { { 1421, 4297, 4179 } }, price = 20, quantity = 5, faction = "Horde" },
@@ -4062,11 +4159,11 @@ pack.categories.items = function()
 					{ "vendor", 4610, points = { { 1458, 5185, 7445 } }, price = 20, quantity = 5, faction = "Horde" },
 					{ "vendor", 4615, points = { { 1458, 5503, 4925 } }, price = 20, quantity = 5, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 20, quantity = 5, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 20, quantity = 5, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 20, quantity = 5, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 20, quantity = 5, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 20, quantity = 5, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 20, quantity = 5, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 20, quantity = 5, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 20, quantity = 5, faction = "Horde" },
 					{ "vendor", 256570, points = { { 1413, 4989, 2958 } }, price = 20, quantity = 5, faction = "Horde" },
 					{ "vendor", 262469, points = { { 1442, 7153, 9987 } }, price = 20, quantity = 5, faction = "Horde" },
 				},
@@ -4084,7 +4181,7 @@ pack.categories.items = function()
 					{ "vendor", 3348, points = { { 1454, 5616, 3437 } }, price = 200, quantity = 5, faction = "Horde" },
 					{ "vendor", 3367, points = { { 1454, 5274, 3577 } }, price = 200, quantity = 5, faction = "Horde" },
 					{ "vendor", 3405, points = { { 1454, 5500, 3979 } }, price = 200, quantity = 5, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 200, quantity = 5, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 200, quantity = 5, faction = "Horde" },
 					{ "vendor", 3499, points = { { 1413, 6192, 3871 } }, price = 200, quantity = 5 },
 					{ "vendor", 3548, points = { { 1420, 6176, 5012 } }, price = 200, quantity = 5, faction = "Horde" },
 					{ "vendor", 3551, points = { { 1421, 4297, 4179 } }, price = 200, quantity = 5, faction = "Horde" },
@@ -4094,12 +4191,20 @@ pack.categories.items = function()
 					{ "vendor", 4610, points = { { 1458, 5185, 7445 } }, price = 200, quantity = 5, faction = "Horde" },
 					{ "vendor", 4615, points = { { 1458, 5503, 4925 } }, price = 200, quantity = 5, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 200, quantity = 5, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 200, quantity = 5, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 200, quantity = 5, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 200, quantity = 5, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 200, quantity = 5, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 200, quantity = 5, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 200, quantity = 5, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 200, quantity = 5, faction = "Horde" },
 					{ "vendor", 256570, points = { { 1413, 4989, 2958 } }, price = 200, quantity = 5, faction = "Horde" },
+				},
+			},
+			[3385] = {
+				names = { esES = "Poción de maná inferior" },
+				subzones = { { 2359, 17, 1 }, { 414, 30, 1 } },
+				sources = {
+					{ "npc", 3717, points = { { 1440, 1479, 1948 } }, loots = 11, times = 1 },
+					{ "npc", 3750, points = { { 1440, 5484, 6301 } }, loots = 3, times = 1 },
 				},
 			},
 			[3419] = {
@@ -4165,7 +4270,7 @@ pack.categories.items = function()
 					{ "vendor", 3495, points = { { 1413, 6265, 3632 } }, price = 2000 },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 2000, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 6298, points = { { 1439, 3821, 4117 } }, price = 2000, faction = "Alliance" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 2000, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 2000, faction = "Alliance" },
@@ -4384,7 +4489,7 @@ pack.categories.items = function()
 					{ "vendor", 4553, points = { { 1458, 6248, 4349 } }, price = 160, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 160, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 160, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 160, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 160, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 160, faction = "Alliance" },
 					{ "vendor", 8307, points = { { 1413, 5515, 3209 } }, price = 160, faction = "Horde" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 160, faction = "Horde" },
@@ -4401,7 +4506,11 @@ pack.categories.items = function()
 			},
 			[3770] = {
 				names = { esES = "Pata de cordero" },
+				subzones = { { 2077, 14, 1 }, { 2078, 14, 1 }, { 428, 56, 2 }, { 414, 30, 1 } },
 				sources = {
+					{ "npc", 3762, points = { { 1440, 6694, 5082 } }, loots = 13, times = 1 },
+					{ "npc", 3763, points = { { 1440, 6637, 5616 } }, loots = 17, times = 1 },
+					{ "npc", 4788, points = { { 1414, 4403, 3461 } }, loots = 2, times = 1 },
 					{ "vendor", 3089, points = { { 1433, 2167, 4333 } }, price = 500, quantity = 5, faction = "Alliance" },
 					{ "vendor", 3312, points = { { 1454, 4477, 6973 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 3368, points = { { 1454, 5736, 5340 } }, price = 500, quantity = 5, faction = "Horde" },
@@ -4414,7 +4523,7 @@ pack.categories.items = function()
 					{ "vendor", 5870, points = { { 1442, 4624, 5847 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 6929, points = { { 1454, 5412, 6876 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 7485, points = { { 1434, 3217, 2918 } }, price = 500, quantity = 5, faction = "Horde" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 500, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 500, quantity = 5, faction = "Horde" },
 				},
 			},
 			[3771] = {
@@ -4432,14 +4541,14 @@ pack.categories.items = function()
 					{ "vendor", 5870, points = { { 1442, 4624, 5847 } }, price = 1000, quantity = 5, faction = "Horde" },
 					{ "vendor", 6929, points = { { 1454, 5412, 6876 } }, price = 1000, quantity = 5, faction = "Horde" },
 					{ "vendor", 7485, points = { { 1434, 3217, 2918 } }, price = 1000, quantity = 5, faction = "Horde" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 1000, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 1000, quantity = 5, faction = "Horde" },
 				},
 			},
 			[3857] = {
 				names = { esES = "Carbón" },
-				subzones = { { 465, 56, 3 } },
+				subzones = { { 465, 65, 3 } },
 				sources = {
-					{ "npc", 4023, points = { { 1442, 2905, 7151 } }, loots = 4, times = 1 },
+					{ "npc", 4023, points = { { 1442, 2905, 7151 } }, loots = 5, times = 1 },
 					{ "npc", 4037, points = { { 1442, 3091, 6740 } }, loots = 3, times = 1 },
 					{ "npc", 4038, points = { { 1442, 3130, 7236 } }, loots = 6, times = 1 },
 					{ "vendor", 790, points = { { 1433, 2485, 4745 } }, price = 500, faction = "Alliance" },
@@ -4452,7 +4561,7 @@ pack.categories.items = function()
 					{ "vendor", 3477, points = { { 1413, 5110, 2899 } }, price = 500, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 500, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 500, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 500, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 500, faction = "Horde" },
 					{ "vendor", 6298, points = { { 1439, 3821, 4117 } }, price = 500, faction = "Alliance" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 500, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 500, faction = "Alliance" },
@@ -4481,7 +4590,7 @@ pack.categories.items = function()
 				names = { enUS = "Augmented Chain Helm", esES = "Yelmo de anillas aumentado", esMX = "Yelmo de anillas aumentado" },
 				sources = {
 					{ "vendor", 1381, points = { { 1434, 3252, 2796 } }, price = 12284, faction = "Horde" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 12284, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 12284, faction = "Horde" },
 				},
 			},
 			[3892] = {
@@ -4525,12 +4634,12 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 50, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 50, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 50 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 50, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 50, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 50, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 50, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 50, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 50, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 50, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 50, faction = "Horde" },
 					{ "vendor", 256575, points = { { 1413, 4959, 2958 } }, price = 50, faction = "Horde" },
 					{ "vendor", 267327, points = { { 1411, 4079, 6792 } }, price = 50, faction = "Horde" },
 				},
@@ -4550,7 +4659,7 @@ pack.categories.items = function()
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 500, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 500, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 500 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 500, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 500, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 500, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 500, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 500, faction = "Horde" },
@@ -4560,14 +4669,21 @@ pack.categories.items = function()
 			},
 			[4306] = {
 				names = { esES = "Paño de seda" },
-				subzones = { { 465, 56, 3 }, { 17044, 81, 1 } },
+				subzones = { { 463, 13, 2 }, { 426, 9, 1 }, { 428, 56, 6 }, { 2457, 41, 2 }, { 465, 65, 3 }, { 432, 45, 2 }, { 17044, 81, 1 } },
 				sources = {
 					{ "npc", 3374, points = { { 1413, 4703, 8446 }, { 1413, 4703, 8446 } } },
 					{ "npc", 3458, points = { { 1413, 4126, 8068 }, { 1413, 4126, 8068 } } },
 					{ "npc", 3459, points = { { 1413, 4206, 7915 }, { 1413, 4206, 7915 } } },
-					{ "npc", 4022, points = { { 1442, 3263, 6396 } }, loots = 9, times = 1 },
+					{ "npc", 3758, points = { { 1440, 6599, 5467 } }, loots = 19, times = 1 },
+					{ "npc", 3759, points = { { 1440, 6675, 5439 }, { 1440, 6734, 5480 } }, loots = 7, times = 2 },
+					{ "npc", 3763, points = { { 1440, 6644, 5455 }, { 1440, 6656, 5659 }, { 1440, 6692, 5468 } }, loots = 17, times = 3 },
+					{ "npc", 3833, points = { { 1440, 6216, 5084 } }, loots = 1, times = 1 },
+					{ "npc", 3993, points = { { 1442, 6275, 4023 } }, loots = 3, times = 1 },
+					{ "npc", 4022, points = { { 1442, 3263, 6396 } }, loots = 11, times = 1 },
 					{ "npc", 4025, points = { { 1442, 3231, 6293 } }, loots = 8, times = 1 },
-					{ "npc", 4027, points = { { 1442, 3658, 6803 } }, loots = 13, times = 1 },
+					{ "npc", 4027, points = { { 1442, 3658, 6803 } }, loots = 14, times = 1 },
+					{ "npc", 4202, points = { { 1442, 6275, 4023 } }, loots = 2, times = 1 },
+					{ "npc", 12856, points = { { 1440, 7221, 7622 }, { 1440, 7622, 7076 } }, loots = 15, times = 2 },
 					{ "npc", 264082, points = { { 1412, 3348, 736 } }, loots = 2, times = 1 },
 				},
 			},
@@ -4585,7 +4701,7 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 350, faction = "Horde" },
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 350, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 350 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 350, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 350, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 350, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 350, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 350, faction = "Horde" },
@@ -4607,7 +4723,7 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 500, faction = "Horde" },
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 500, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 500 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 500, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 500, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 500, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 500, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 500, faction = "Horde" },
@@ -4629,7 +4745,7 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 2500, faction = "Horde" },
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 2500, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 2500 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 2500, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 2500, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 2500, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 2500, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 2500, faction = "Horde" },
@@ -4708,7 +4824,7 @@ pack.categories.items = function()
 					{ "vendor", 3495, points = { { 1413, 6265, 3632 } }, price = 200 },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 200, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 200, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 200, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 200, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 200, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 200, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 200, faction = "Alliance" },
@@ -4725,7 +4841,7 @@ pack.categories.items = function()
 					{ "vendor", 3495, points = { { 1413, 6265, 3632 } }, price = 2000 },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 2000, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 2000, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 2000, faction = "Alliance" },
@@ -4760,7 +4876,7 @@ pack.categories.items = function()
 					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 38, faction = "Alliance" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 38, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 38, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 38, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 38, faction = "Horde" },
 					{ "vendor", 3346, points = { { 1454, 5355, 3825 } }, price = 38, faction = "Horde" },
 					{ "vendor", 3400, points = { { 1454, 5749, 5313 } }, price = 38, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 38, faction = "Horde" },
@@ -4791,7 +4907,7 @@ pack.categories.items = function()
 					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 135, faction = "Alliance" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 135, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 135, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 135, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 135, faction = "Horde" },
 					{ "vendor", 3400, points = { { 1454, 5749, 5313 } }, price = 135, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 135, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 135 },
@@ -4815,7 +4931,7 @@ pack.categories.items = function()
 					{ "vendor", 2140, points = { { 1421, 4404, 3999 } }, price = 500, faction = "Horde" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 500, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 500, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 500, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 500, faction = "Horde" },
 					{ "vendor", 3369, points = { { 1454, 5884, 5286 } }, price = 500, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 500, faction = "Horde" },
 					{ "vendor", 3487, points = { { 1413, 5224, 3201 } }, price = 500, faction = "Horde" },
@@ -4832,7 +4948,7 @@ pack.categories.items = function()
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 20000, faction = "Horde" },
 					{ "vendor", 1448, points = { { 1437, 1075, 5676 } }, price = 20000, faction = "Alliance" },
 					{ "vendor", 1452, points = { { 1437, 1203, 5801 } }, price = 20000, faction = "Alliance" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 20000, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 20000, faction = "Horde" },
 					{ "vendor", 3369, points = { { 1454, 5884, 5286 } }, price = 20000, faction = "Horde" },
 					{ "vendor", 3487, points = { { 1413, 5224, 3201 } }, price = 20000, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 20000, faction = "Horde" },
@@ -4852,7 +4968,7 @@ pack.categories.items = function()
 					{ "vendor", 2140, points = { { 1421, 4404, 3999 } }, price = 2500, faction = "Horde" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 2500, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 2500, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 2500, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 2500, faction = "Horde" },
 					{ "vendor", 3369, points = { { 1454, 5884, 5286 } }, price = 2500, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 2500, faction = "Horde" },
 					{ "vendor", 3487, points = { { 1413, 5224, 3201 } }, price = 2500, faction = "Horde" },
@@ -4886,7 +5002,7 @@ pack.categories.items = function()
 					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 25, quantity = 5, faction = "Alliance" },
 					{ "vendor", 3168, points = { { 1411, 5293, 4201 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3187, points = { { 1411, 5637, 7381 } }, price = 25, quantity = 5, faction = "Horde" },
-					{ "vendor", 3342, points = { { 1454, 3762, 5243 } }, price = 25, quantity = 5, faction = "Horde" },
+					{ "vendor", 3342, points = { { 1454, 3755, 5250 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3367, points = { { 1454, 5274, 3577 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3400, points = { { 1454, 5749, 5313 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3934, points = { { 1413, 5200, 2990 } }, price = 25, quantity = 5, faction = "Horde" },
@@ -4894,7 +5010,7 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 5814, points = { { 1434, 3145, 2967 } }, price = 25, quantity = 5, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 25, quantity = 5, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 8307, points = { { 1413, 5515, 3209 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 25, quantity = 5, faction = "Horde" },
@@ -4914,7 +5030,7 @@ pack.categories.items = function()
 					{ "npc", 11917, points = { { 1442, 6067, 9163 } }, loots = 24, times = 1 },
 					{ "object", 3694, points = { { 1421, 6343, 5682 } } },
 					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 125, quantity = 5, faction = "Alliance" },
-					{ "vendor", 3342, points = { { 1454, 3762, 5243 } }, price = 125, quantity = 5, faction = "Horde" },
+					{ "vendor", 3342, points = { { 1454, 3755, 5250 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 3934, points = { { 1413, 5200, 2990 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 5814, points = { { 1434, 3145, 2967 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 125, quantity = 5, faction = "Horde" },
@@ -4922,11 +5038,12 @@ pack.categories.items = function()
 			},
 			[4538] = {
 				names = { esES = "Sandía Vidrota" },
-				subzones = { { 467, 58, 1 } },
+				subzones = { { 2359, 17, 1 }, { 467, 71, 1 } },
 				sources = {
+					{ "npc", 3746, points = { { 1440, 5458, 6219 } }, loots = 1, times = 1 },
 					{ "npc", 4051, points = { { 1442, 3697, 1523 } }, loots = 1, times = 1 },
 					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 500, quantity = 5, faction = "Alliance" },
-					{ "vendor", 3342, points = { { 1454, 3762, 5243 } }, price = 500, quantity = 5, faction = "Horde" },
+					{ "vendor", 3342, points = { { 1454, 3755, 5250 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 3934, points = { { 1413, 5200, 2990 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 5814, points = { { 1434, 3145, 2967 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 500, quantity = 5, faction = "Horde" },
@@ -4936,7 +5053,7 @@ pack.categories.items = function()
 				names = { enUS = "Goldenbark Apple", esES = "Manzana de Corteza de oro", esMX = "Manzana de Corteza de oro" },
 				sources = {
 					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 1000, quantity = 5, faction = "Alliance" },
-					{ "vendor", 3342, points = { { 1454, 3762, 5243 } }, price = 1000, quantity = 5, faction = "Horde" },
+					{ "vendor", 3342, points = { { 1454, 3755, 5250 } }, price = 1000, quantity = 5, faction = "Horde" },
 					{ "vendor", 3934, points = { { 1413, 5200, 2990 } }, price = 1000, quantity = 5, faction = "Horde" },
 					{ "vendor", 5814, points = { { 1434, 3145, 2967 } }, price = 1000, quantity = 5, faction = "Horde" },
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 1000, quantity = 5, faction = "Horde" },
@@ -4951,7 +5068,7 @@ pack.categories.items = function()
 					{ "vendor", 1670, points = { { 1436, 5771, 5368 } }, price = 25, quantity = 5, faction = "Alliance" },
 					{ "vendor", 3158, points = { { 1411, 4259, 6741 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3291, points = { { 1432, 2662, 2228 } }, price = 25, quantity = 5, faction = "Alliance" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 25, quantity = 5, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3480, points = { { 1413, 5235, 3060 } }, price = 25, quantity = 5, faction = "Horde" },
 					{ "vendor", 3937, points = { { 1429, 4325, 6768 } }, price = 25, quantity = 5, faction = "Alliance" },
 					{ "vendor", 5109, points = { { 1455, 2599, 6141 } }, price = 25, quantity = 5, faction = "Alliance" },
@@ -5076,7 +5193,7 @@ pack.categories.items = function()
 					{ "vendor", 5870, points = { { 1442, 4624, 5847 } }, price = 2000, quantity = 5, faction = "Horde" },
 					{ "vendor", 6929, points = { { 1454, 5412, 6876 } }, price = 2000, quantity = 5, faction = "Horde" },
 					{ "vendor", 7485, points = { { 1434, 3217, 2918 } }, price = 2000, quantity = 5, faction = "Horde" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 2000, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 2000, quantity = 5, faction = "Horde" },
 				},
 			},
 			[4601] = {
@@ -5097,7 +5214,7 @@ pack.categories.items = function()
 				names = { enUS = "Moon Harvest Pumpkin", esES = "Calabaza de cosecha lunar", esMX = "Calabaza de cosecha lunar" },
 				sources = {
 					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 2000, quantity = 5, faction = "Alliance" },
-					{ "vendor", 3342, points = { { 1454, 3762, 5243 } }, price = 2000, quantity = 5, faction = "Horde" },
+					{ "vendor", 3342, points = { { 1454, 3755, 5250 } }, price = 2000, quantity = 5, faction = "Horde" },
 					{ "vendor", 3934, points = { { 1413, 5200, 2990 } }, price = 2000, quantity = 5, faction = "Horde" },
 					{ "vendor", 5814, points = { { 1434, 3145, 2967 } }, price = 2000, quantity = 5, faction = "Horde" },
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 2000, quantity = 5, faction = "Horde" },
@@ -5114,6 +5231,7 @@ pack.categories.items = function()
 					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 80, limited = true, faction = "Alliance" },
 					{ "vendor", 6791, points = { { 1413, 6204, 3941 } }, price = 80, limited = true },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 80, limited = true, faction = "Alliance" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 80, limited = true, faction = "Horde" },
 				},
 			},
 			[4604] = {
@@ -5151,9 +5269,9 @@ pack.categories.items = function()
 			},
 			[4606] = {
 				names = { esES = "Colmenilla esponjosa" },
-				subzones = { { 465, 56, 1 } },
+				subzones = { { 465, 65, 1 } },
 				sources = {
-					{ "npc", 4028, points = { { 1442, 3254, 6749 } }, loots = 1, times = 1 },
+					{ "npc", 4028, points = { { 1442, 3254, 6749 } }, loots = 2, times = 1 },
 					{ "vendor", 3329, points = { { 1454, 4907, 5388 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 3547, points = { { 1420, 6113, 5298 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 4554, points = { { 1458, 6227, 4325 } }, price = 500, quantity = 5, faction = "Horde" },
@@ -5349,6 +5467,24 @@ pack.categories.items = function()
 				names = { enUS = "Blessed Claymore", esES = "Espada claymore bendita", esMX = "Mandoble bendito" },
 				sources = {
 					{ "vendor", 3534, points = { { 1421, 4393, 8451 } }, price = 12311, limited = true },
+				},
+			},
+			[4828] = {
+				names = { enUS = "Nightwind Belt", esES = "Cinturón de viento nocturno", esMX = "Cinturón de viento nocturno" },
+				sources = {
+					{ "vendor", 4085, points = { { 1442, 6275, 4023 } }, price = 3420, limited = true },
+				},
+			},
+			[4830] = {
+				names = { enUS = "Saber Leggings", esES = "Leotardos de dientes de sable", esMX = "Leotardos de dientes de sable" },
+				sources = {
+					{ "vendor", 4085, points = { { 1442, 6275, 4023 } }, price = 9474, limited = true },
+				},
+			},
+			[4835] = {
+				names = { enUS = "Elite Shoulders", esES = "Hombreras de élite", esMX = "Sobrehombros de élite" },
+				sources = {
+					{ "vendor", 4085, points = { { 1442, 6275, 4023 } }, price = 10550, limited = true },
 				},
 			},
 			[4859] = {
@@ -5584,7 +5720,7 @@ pack.categories.items = function()
 					{ "vendor", 2140, points = { { 1421, 4404, 3999 } }, price = 50, faction = "Horde" },
 					{ "vendor", 3164, points = { { 1411, 5433, 4218 } }, price = 50, faction = "Horde" },
 					{ "vendor", 3186, points = { { 1411, 5634, 7346 } }, price = 50, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 50, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 50, faction = "Horde" },
 					{ "vendor", 3481, points = { { 1413, 5164, 2997 } }, price = 50, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 50, faction = "Horde" },
 					{ "vendor", 262469, points = { { 1442, 7153, 9987 } }, price = 50, faction = "Horde" },
@@ -5594,7 +5730,7 @@ pack.categories.items = function()
 				names = { enUS = "Blue Ribboned Wrapping Paper", esES = "Papel para envolver con lazo azul", esMX = "Papel para envolver con lazo azul" },
 				sources = {
 					{ "vendor", 791, points = { { 1433, 2366, 4737 } }, price = 50, faction = "Alliance" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 50, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 50, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 50 },
 					{ "vendor", 4082, points = { { 1442, 4594, 5864 } }, price = 50, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 50, faction = "Horde" },
@@ -5636,7 +5772,7 @@ pack.categories.items = function()
 					{ "vendor", 1325, points = { { 1453, 8023, 7013 } }, price = 1500, faction = "Alliance" },
 					{ "vendor", 1326, points = { { 1453, 7869, 7083 } }, price = 1500, faction = "Alliance" },
 					{ "vendor", 3334, points = { { 1454, 4233, 4968 } }, price = 1500, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 1500, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 1500, faction = "Horde" },
 					{ "vendor", 3551, points = { { 1421, 4297, 4179 } }, price = 1500, faction = "Horde" },
 					{ "vendor", 4585, points = { { 1458, 7554, 5148 } }, price = 1500, faction = "Horde" },
 				},
@@ -5860,18 +5996,18 @@ pack.categories.items = function()
 			},
 			[5116] = {
 				names = { esES = "Pluma de cola larga" },
-				subzones = { { 465, 56, 6 } },
+				subzones = { { 465, 65, 6 } },
 				sources = {
-					{ "npc", 4022, points = { { 1442, 3107, 6344 }, { 1442, 3226, 6604 } }, loots = 9, times = 2 },
+					{ "npc", 4022, points = { { 1442, 3107, 6344 }, { 1442, 3226, 6604 } }, loots = 11, times = 2 },
 					{ "npc", 4026, points = { { 1442, 3032, 6305 }, { 1442, 3083, 6327 }, { 1442, 3188, 6521 } }, loots = 5, times = 3 },
-					{ "npc", 4027, points = { { 1442, 3527, 6868 } }, loots = 13, times = 1 },
+					{ "npc", 4027, points = { { 1442, 3527, 6868 } }, loots = 14, times = 1 },
 				},
 			},
 			[5117] = {
 				names = { esES = "Pluma vibrante" },
-				subzones = { { 465, 56, 1 } },
+				subzones = { { 465, 65, 1 } },
 				sources = {
-					{ "npc", 12579, points = { { 1442, 3082, 6268 } }, loots = 1, times = 1 },
+					{ "npc", 12579, points = { { 1442, 3082, 6268 } }, loots = 2, times = 1 },
 				},
 			},
 			[5134] = {
@@ -5887,7 +6023,7 @@ pack.categories.items = function()
 					{ "vendor", 1325, points = { { 1453, 8023, 7013 } }, price = 25, faction = "Alliance" },
 					{ "vendor", 1326, points = { { 1453, 7869, 7083 } }, price = 25, faction = "Alliance" },
 					{ "vendor", 3334, points = { { 1454, 4233, 4968 } }, price = 25, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 25, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 25, faction = "Horde" },
 					{ "vendor", 3551, points = { { 1421, 4297, 4179 } }, price = 25, faction = "Horde" },
 					{ "vendor", 4585, points = { { 1458, 7554, 5148 } }, price = 25, faction = "Horde" },
 				},
@@ -5920,7 +6056,7 @@ pack.categories.items = function()
 					{ "vendor", 1325, points = { { 1453, 8023, 7013 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 1326, points = { { 1453, 7869, 7083 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 3334, points = { { 1454, 4233, 4968 } }, price = 100, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 100, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 100, faction = "Horde" },
 					{ "vendor", 3551, points = { { 1421, 4297, 4179 } }, price = 100, faction = "Horde" },
 					{ "vendor", 4585, points = { { 1458, 7554, 5148 } }, price = 100, faction = "Horde" },
 				},
@@ -6022,8 +6158,9 @@ pack.categories.items = function()
 					{ "vendor", 3015, points = { { 1456, 4655, 4555 } }, price = 100, faction = "Horde" },
 					{ "vendor", 3165, points = { { 1411, 5293, 4097 } }, price = 100, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 100, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 100, faction = "Horde" },
-					{ "vendor", 9549, points = { { 1442, 4534, 5925 } }, price = 100, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 100, faction = "Horde" },
+					{ "vendor", 9549, points = { { 1442, 4528, 5920 } }, price = 100, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 100, faction = "Horde" },
 					{ "vendor", 9553, points = { { 1421, 4497, 3940 } }, price = 100, faction = "Horde" },
 					{ "vendor", 10369, points = { { 1411, 5650, 7321 } }, price = 100, faction = "Horde" },
 					{ "vendor", 268238, points = { { 1429, 4205, 6656 } }, price = 100, faction = "Alliance" },
@@ -6033,7 +6170,8 @@ pack.categories.items = function()
 				names = { enUS = "Small Shot Pouch", esES = "Faltriquera de pólvora pequeña", esMX = "Faltriquera de pólvora pequeña" },
 				sources = {
 					{ "vendor", 2997, points = { { 1456, 4133, 6205 } }, price = 100, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 100, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 100, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 100, faction = "Horde" },
 					{ "vendor", 268238, points = { { 1429, 4205, 6656 } }, price = 100, faction = "Alliance" },
 				},
 			},
@@ -6085,10 +6223,20 @@ pack.categories.items = function()
 			},
 			[5471] = {
 				names = { esES = "Carne de ciervo" },
-				subzones = { { 464, 37, 7 }, { 467, 58, 8 } },
+				subzones = { { 464, 46, 7 }, { 467, 71, 8 } },
 				sources = {
 					{ "npc", 4018, points = { { 1442, 3495, 1604 }, { 1442, 4558, 2178 }, { 1442, 4674, 3763 }, { 1442, 4681, 3156 }, { 1442, 4717, 3299 }, { 1442, 5051, 3482 }, { 1442, 5090, 3799 } }, loots = 18, times = 7 },
 					{ "npc", 4019, points = { { 1442, 4001, 863 } }, loots = 2, times = 1 },
+				},
+			},
+			[5481] = {
+				names = { esES = "Cuernos de sátiro" },
+				quests = { 6441 },
+				sources = {
+					{ "npc", 3758, areas = { { 1440, 6590, 5467, 6593, 5458, 6599, 5454, 6725, 5432, 6731, 5436, 6734, 5445, 6743, 5507, 6740, 5516, 6734, 5520, 6599, 5480, 6593, 5476 } }, loots = 19, times = 5, onQuest = true },
+					{ "npc", 3759, points = { { 1440, 6653, 5498 }, { 1440, 6675, 5439 } }, loots = 7, times = 2, onQuest = true },
+					{ "npc", 3762, areas = { { 1440, 6594, 5264, 6597, 5255, 6671, 5155, 6677, 5151, 6683, 5155, 6686, 5164, 6666, 5259, 6663, 5268, 6657, 5272, 6603, 5277, 6597, 5273 } }, points = { { 1440, 6633, 5488 }, { 1440, 6707, 5468 } }, loots = 13, times = 5, onQuest = true },
+					{ "npc", 3763, areas = { { 1440, 6629, 5321, 6642, 5268, 6645, 5259, 6651, 5255, 6657, 5259, 6660, 5268, 6651, 5395, 6648, 5404, 6642, 5408, 6636, 5404, 6633, 5395 } }, points = { { 1440, 6675, 5681 } }, loots = 17, times = 4, onQuest = true },
 				},
 			},
 			[5483] = {
@@ -6107,6 +6255,14 @@ pack.categories.items = function()
 				names = { enUS = "Recipe: Crispy Lizard Tail", esES = "Receta: cola de lagarto crujiente", esMX = "Receta: cola de lagarto crujiente" },
 				sources = {
 					{ "vendor", 3482, points = { { 1413, 5169, 3008 } }, price = 400, faction = "Horde" },
+				},
+			},
+			[5490] = {
+				names = { esES = "Cabeza Colafuria" },
+				quests = { 6442 },
+				sources = {
+					{ "npc", 3713, areas = { { 1440, 1432, 1998, 1435, 1989, 1441, 1985, 1447, 1989, 1513, 2174, 1516, 2183, 1513, 2192, 1507, 2196, 1501, 2192, 1461, 2082, 1435, 2007 } }, points = { { 1440, 1375, 2389 }, { 1440, 1453, 1744 }, { 1440, 1453, 2386 }, { 1440, 1472, 1543 }, { 1440, 1527, 1933 }, { 1440, 1555, 1821 }, { 1440, 1556, 1593 } }, loots = 11, times = 10, onQuest = true },
+					{ "npc", 3717, areas = { { 1440, 1404, 2066, 1407, 2057, 1453, 1947, 1459, 1943, 1479, 1935, 1485, 1939, 1488, 1948, 1494, 2093, 1491, 2102, 1485, 2106, 1413, 2079, 1407, 2075 }, { 1440, 1417, 1531, 1420, 1522, 1426, 1518, 1432, 1522, 1545, 1688, 1548, 1697, 1545, 1706, 1539, 1710, 1533, 1706, 1472, 1621, 1420, 1540 } }, points = { { 1440, 1347, 2391 }, { 1440, 1358, 2564 }, { 1440, 1464, 1774 } }, loots = 11, times = 10, onQuest = true },
 				},
 			},
 			[5498] = {
@@ -6128,11 +6284,13 @@ pack.categories.items = function()
 			[5504] = {
 				names = { esES = "Carne de almeja ácida" },
 				sources = {
+					{ "object", 19018, points = { { 1414, 4379, 3460 } } },
 					{ "item", 5524 },
 				},
 			},
 			[5523] = {
 				names = { esES = "Percebe pequeño" },
+				subzones = { { 414, 30, 9 } },
 				sources = {
 					{ "npc", 126, areas = { { 1436, 4306, 902, 4310, 887, 4454, 760, 4464, 754, 4538, 742, 4548, 748, 4552, 763, 4548, 778, 4459, 1020, 4449, 1026, 4439, 1020, 4310, 917 } }, points = { { 1436, 3983, 987 }, { 1436, 4165, 1170 }, { 1436, 4730, 907 } } },
 					{ "npc", 127, points = { { 1436, 3316, 8277 }, { 1436, 3442, 8474 } } },
@@ -6145,12 +6303,16 @@ pack.categories.items = function()
 					{ "npc", 1908, areas = { { 1421, 6495, 4298, 6499, 4285, 6507, 4280, 6562, 4249, 6570, 4254, 6574, 4267, 6560, 4361, 6529, 4475, 6525, 4488, 6517, 4493, 6509, 4488, 6505, 4475 } }, points = { { 1421, 6628, 4850 }, { 1421, 6746, 4734 } } },
 					{ "npc", 1909, areas = { { 1421, 6547, 4550, 6551, 4537, 6559, 4532, 6567, 4537, 6668, 4618, 6672, 4631, 6652, 4737, 6648, 4750, 6640, 4755, 6632, 4750, 6551, 4563 } }, points = { { 1421, 6452, 4382 }, { 1421, 6490, 4765 }, { 1421, 6536, 2177 } } },
 					{ "npc", 3461, areas = { { 1413, 4655, 3916, 4657, 3911, 4660, 3909, 4663, 3911, 4698, 3973, 4700, 3978, 4698, 3983, 4695, 3985, 4681, 3981, 4667, 3972, 4664, 3970, 4662, 3965, 4656, 3945 } }, points = { { 1413, 5487, 4312 } } },
+					{ "npc", 3713, points = { { 1440, 1453, 1744 }, { 1440, 1507, 2183 }, { 1440, 1527, 1933 }, { 1440, 1555, 1821 } }, loots = 11, times = 4 },
+					{ "npc", 3717, points = { { 1440, 1358, 2564 }, { 1440, 1459, 1956 }, { 1440, 1464, 1774 }, { 1440, 1478, 1612 }, { 1440, 1479, 1948 } }, loots = 11, times = 5 },
 				},
 			},
 			[5524] = {
 				names = { esES = "Almeja de concha espesa" },
+				subzones = { { 2077, 14, 2 }, { 2078, 14, 2 } },
 				sources = {
 					{ "npc", 3476, points = { { 1413, 6518, 4701 }, { 1413, 6518, 4701 } } },
+					{ "npc", 4803, points = { { 1414, 4405, 3468 } }, loots = 6, times = 2 },
 				},
 			},
 			[5528] = {
@@ -6164,9 +6326,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 5000, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 5000, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 5000, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 5000, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 5000, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 5000, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 5000, faction = "Horde" },
 				},
 			},
 			[5570] = {
@@ -6192,6 +6355,13 @@ pack.categories.items = function()
 					{ "npc", 10358, points = { { 1420, 7696, 5976 } } },
 				},
 			},
+			[5576] = {
+				names = { esES = "Costal marrón grande" },
+				subzones = { { 2457, 41, 1 }, { 432, 45, 1 } },
+				sources = {
+					{ "npc", 3928, points = { { 1440, 7441, 6991 } }, loots = 23, times = 1 },
+				},
+			},
 			[5578] = {
 				names = { esES = "Diseño: peto de bronce plateado" },
 				sources = {
@@ -6202,7 +6372,7 @@ pack.categories.items = function()
 				names = { esES = "Salvia de Espolón" },
 				quests = { 1058 },
 				sources = {
-					{ "npc", 4020, points = { { 1442, 4768, 3550 }, { 1442, 4830, 3589 }, { 1442, 4999, 3758 } }, loots = 12, times = 4, onQuest = true },
+					{ "npc", 4020, points = { { 1442, 3795, 1757 }, { 1442, 4768, 3550 }, { 1442, 4830, 3589 }, { 1442, 4999, 3758 } }, loots = 14, times = 5, onQuest = true },
 				},
 			},
 			[5583] = {
@@ -6216,7 +6386,7 @@ pack.categories.items = function()
 				names = { esES = "Mostacho del Crepúsculo" },
 				quests = { 1058 },
 				sources = {
-					{ "npc", 4067, points = { { 1442, 3201, 1199 }, { 1442, 3222, 1007 }, { 1442, 3285, 953 }, { 1442, 3420, 916 }, { 1442, 3778, 1661 } }, loots = 17, times = 5, onQuest = true },
+					{ "npc", 4067, areas = { { 1442, 3212, 1007, 3215, 996, 3305, 820, 3312, 816, 3319, 820, 3322, 831, 3295, 953, 3292, 964, 3229, 1018, 3222, 1022, 3215, 1018 } }, points = { { 1442, 3201, 1199 }, { 1442, 3420, 916 }, { 1442, 3778, 1661 } }, loots = 18, times = 6, onQuest = true },
 				},
 			},
 			[5585] = {
@@ -6228,14 +6398,14 @@ pack.categories.items = function()
 			},
 			[5635] = {
 				names = { esES = "Garra afilada" },
-				subzones = { { 468, 19, 2 }, { 465, 56, 3 }, { 467, 58, 2 } },
+				subzones = { { 468, 20, 2 }, { 465, 65, 3 }, { 467, 71, 2 } },
 				sources = {
 					{ "npc", 3241, points = { { 1413, 4446, 1638 } }, loots = 11, times = 1 },
 					{ "npc", 3256, points = { { 1413, 5214, 4641 } } },
 					{ "npc", 3633, points = { { 1414, 5229, 5456 }, { 1414, 5273, 5483 }, { 1414, 5273, 5483 } }, loots = 11, times = 1 },
-					{ "npc", 4024, points = { { 1442, 2990, 7132 } }, loots = 3, times = 1 },
-					{ "npc", 4027, points = { { 1442, 2846, 6792 }, { 1442, 2955, 6937 } }, loots = 13, times = 2 },
-					{ "npc", 4067, points = { { 1442, 3138, 1276 }, { 1442, 3222, 1007 } }, loots = 17, times = 2 },
+					{ "npc", 4024, points = { { 1442, 2990, 7132 } }, loots = 5, times = 1 },
+					{ "npc", 4027, points = { { 1442, 2846, 6792 }, { 1442, 2955, 6937 } }, loots = 14, times = 2 },
+					{ "npc", 4067, points = { { 1442, 3138, 1276 }, { 1442, 3222, 1007 } }, loots = 18, times = 2 },
 				},
 			},
 			[5640] = {
@@ -6257,11 +6427,25 @@ pack.categories.items = function()
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 2000, limited = true, faction = "Horde" },
 				},
 			},
+			[5686] = {
+				names = { esES = "Cabeza de Ordanus" },
+				quests = { 1088 },
+				sources = {
+					{ "npc", 4273, points = { { 1440, 6206, 5129 } }, loots = 1, times = 1, onQuest = true },
+				},
+			},
 			[5734] = {
 				names = { esES = "Planos de la Súper Segadora 6000" },
 				quests = { 1093 },
 				sources = {
 					{ "npc", 3988, points = { { 1442, 6270, 5404 } }, loots = 2, times = 1, onQuest = true },
+				},
+			},
+			[5736] = {
+				names = { esES = "Brazo mecánico de Gerenzo" },
+				quests = { 1096 },
+				sources = {
+					{ "npc", 4202, points = { { 1442, 6353, 3980 } }, loots = 1, times = 1, onQuest = true },
 				},
 			},
 			[5771] = {
@@ -6309,6 +6493,20 @@ pack.categories.items = function()
 					{ "vendor", 3556, points = { { 1421, 4322, 4075 } }, price = 600, faction = "Horde" },
 				},
 			},
+			[5842] = {
+				names = { esES = "Muestra de mineral bruta" },
+				quests = { 1153 },
+				sources = {
+					{ "npc", 4116, points = { { 1441, 6761, 5853 } }, loots = 1, times = 1, onQuest = true },
+				},
+			},
+			[5867] = {
+				names = { esES = "Vial grabado" },
+				subzones = { { 426, 9, 1 } },
+				sources = {
+					{ "npc", 4054, points = { { 1440, 6005, 5569 } }, loots = 5, times = 1 },
+				},
+			},
 			[5880] = {
 				names = { esES = "Cajón con agujeros" },
 				quests = { 1221 },
@@ -6345,12 +6543,12 @@ pack.categories.items = function()
 					{ "vendor", 3556, points = { { 1421, 4322, 4075 } }, price = 18, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 18, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 18, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 18, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 18, faction = "Horde" },
 					{ "vendor", 6300, points = { { 1439, 3813, 4115 } }, price = 18, faction = "Alliance" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 18, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 18, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 18, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 18, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 18, faction = "Horde" },
 					{ "vendor", 262471, points = { { 1442, 7141, 9954 } }, price = 18 },
 					{ "vendor", 267328, points = { { 1411, 4058, 6812 } }, price = 18, faction = "Horde" },
 				},
@@ -6364,7 +6562,13 @@ pack.categories.items = function()
 			[6053] = {
 				names = { enUS = "Recipe: Holy Protection Potion", esES = "Receta: poción de protección Sagrada", esMX = "Receta: poción de Protección contra lo Sagrado" },
 				sources = {
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 800, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 800, faction = "Horde" },
+				},
+			},
+			[6068] = {
+				names = { enUS = "Recipe: Shadow Oil", esES = "Receta: aceite de las Sombras", esMX = "Receta: aceite de las Sombras" },
+				sources = {
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 1500, faction = "Horde" },
 				},
 			},
 			[6148] = {
@@ -6394,11 +6598,11 @@ pack.categories.items = function()
 					{ "vendor", 4617, points = { { 1458, 6198, 6096 } }, price = 124, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 124, faction = "Horde" },
 					{ "vendor", 5695, points = { { 1420, 6175, 5166 } }, price = 124, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 124, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 124, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 124, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 124, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 124, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 124, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 124, faction = "Horde" },
 				},
 			},
 			[6256] = {
@@ -6423,12 +6627,13 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 23, faction = "Horde" },
 					{ "vendor", 4574, points = { { 1458, 8125, 3079 } }, price = 23, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 23, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 23, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 23, faction = "Horde" },
 					{ "vendor", 5942, points = { { 1411, 5611, 7342 } }, price = 23, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 23, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 23, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 23, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 23, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 23, faction = "Horde" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 23, faction = "Horde" },
 				},
 			},
 			[6260] = {
@@ -6451,7 +6656,7 @@ pack.categories.items = function()
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 50, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 50, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 50 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 50, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 50, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 50, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 50, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 50, faction = "Horde" },
@@ -6543,6 +6748,7 @@ pack.categories.items = function()
 					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 20, limited = true, faction = "Alliance" },
 					{ "vendor", 6791, points = { { 1413, 6204, 3941 } }, price = 20, limited = true },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 20, limited = true, faction = "Alliance" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 20, limited = true, faction = "Horde" },
 				},
 			},
 			[6291] = {
@@ -6565,11 +6771,15 @@ pack.categories.items = function()
 					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 20, limited = true, faction = "Alliance" },
 					{ "vendor", 6791, points = { { 1413, 6204, 3941 } }, price = 20, limited = true },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 20, limited = true, faction = "Alliance" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 20, limited = true, faction = "Horde" },
 				},
 			},
 			[6308] = {
 				names = { esES = "Siluro mostacherizo crudo" },
+				subzones = { { 2077, 14, 1 }, { 2078, 14, 1 }, { 414, 30, 1 } },
 				sources = {
+					{ "npc", 3717, points = { { 1440, 1464, 1774 } }, loots = 11, times = 1 },
+					{ "npc", 4803, points = { { 1414, 4403, 3463 } }, loots = 6, times = 1 },
 					{ "object", 35591, points = { { 1414, 5250, 5490 }, { 1414, 5250, 5490 } } },
 					{ "vendor", 1678, points = { { 1433, 2239, 4778 } }, price = 40, limited = true, faction = "Alliance" },
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 40, limited = true, faction = "Alliance" },
@@ -6579,6 +6789,7 @@ pack.categories.items = function()
 					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 40, limited = true, faction = "Alliance" },
 					{ "vendor", 6791, points = { { 1413, 6204, 3941 } }, price = 40, limited = true },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 40, limited = true, faction = "Alliance" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 40, limited = true, faction = "Horde" },
 				},
 			},
 			[6325] = {
@@ -6653,6 +6864,7 @@ pack.categories.items = function()
 					{ "vendor", 5814, points = { { 1434, 3145, 2967 } }, price = 80, limited = true, faction = "Horde" },
 					{ "vendor", 6791, points = { { 1413, 6204, 3941 } }, price = 80, limited = true },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 80, limited = true, faction = "Alliance" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 80, limited = true, faction = "Horde" },
 				},
 			},
 			[6365] = {
@@ -6676,6 +6888,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 2200, faction = "Alliance" },
 					{ "vendor", 4574, points = { { 1458, 8125, 3079 } }, price = 2200, faction = "Horde" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 2200, faction = "Horde" },
 				},
 			},
 			[6377] = {
@@ -6762,12 +6975,13 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 50, faction = "Horde" },
 					{ "vendor", 4574, points = { { 1458, 8125, 3079 } }, price = 50, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 50, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 50, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 50, faction = "Horde" },
 					{ "vendor", 5942, points = { { 1411, 5611, 7342 } }, price = 50, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 50, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 50, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 50, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 50, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 50, faction = "Horde" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 50, faction = "Horde" },
 				},
 			},
 			[6530] = {
@@ -6788,12 +7002,13 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 100, faction = "Horde" },
 					{ "vendor", 4574, points = { { 1458, 8125, 3079 } }, price = 100, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 100, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 100, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 100, faction = "Horde" },
 					{ "vendor", 5942, points = { { 1411, 5611, 7342 } }, price = 100, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 100, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 100, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 100, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 100, faction = "Horde" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 100, faction = "Horde" },
 				},
 			},
 			[6532] = {
@@ -6809,11 +7024,12 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 250, faction = "Horde" },
 					{ "vendor", 4574, points = { { 1458, 8125, 3079 } }, price = 250, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 250, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 250, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 250, faction = "Horde" },
 					{ "vendor", 5942, points = { { 1411, 5611, 7342 } }, price = 250, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 250, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 250, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 250, faction = "Alliance" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 250, faction = "Horde" },
 				},
 			},
 			[6533] = {
@@ -6832,9 +7048,15 @@ pack.categories.items = function()
 					{ "npc", 1915, points = { { 1421, 6316, 6342 } } },
 				},
 			},
+			[6554] = {
+				names = { esES = "Guantes de bardo de la ballena" },
+				sources = {
+					{ "object", 2849, points = { { 1442, 7249, 6310 } } },
+				},
+			},
 			[6584] = {
 				names = { esES = "Túnica de exploración del jabalí" },
-				subzones = { { 461, 29, 1 } },
+				subzones = { { 461, 35, 1 } },
 				sources = {
 					{ "npc", 5932, points = { { 1442, 6238, 5518 } }, loots = 1, times = 1 },
 				},
@@ -6886,7 +7108,7 @@ pack.categories.items = function()
 					{ "vendor", 3158, points = { { 1411, 4259, 6741 } }, price = 10, faction = "Horde" },
 					{ "vendor", 3168, points = { { 1411, 5293, 4201 } }, price = 10, faction = "Horde" },
 					{ "vendor", 3187, points = { { 1411, 5637, 7381 } }, price = 10, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 10, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 10, faction = "Horde" },
 					{ "vendor", 3367, points = { { 1454, 5274, 3577 } }, price = 10, faction = "Horde" },
 					{ "vendor", 3482, points = { { 1413, 5169, 3008 } }, price = 10, faction = "Horde" },
 					{ "vendor", 3499, points = { { 1413, 6192, 3871 } }, price = 10 },
@@ -6894,13 +7116,13 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 10, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 10, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 10 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 10, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 10, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 10, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 10, faction = "Alliance" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 10, faction = "Horde" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 10, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 10, faction = "Alliance" },
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 10, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 10, faction = "Horde" },
 					{ "vendor", 256575, points = { { 1413, 4959, 2958 } }, price = 10, faction = "Horde" },
 					{ "vendor", 267327, points = { { 1411, 4079, 6792 } }, price = 10, faction = "Horde" },
 				},
@@ -6962,7 +7184,7 @@ pack.categories.items = function()
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 2000 },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 6301, points = { { 1439, 3811, 4124 } }, price = 2000, faction = "Alliance" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 2000, faction = "Horde" },
@@ -7004,7 +7226,7 @@ pack.categories.items = function()
 					{ "vendor", 7485, points = { { 1434, 3217, 2918 } }, price = 4000, quantity = 5, faction = "Horde" },
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 4000, quantity = 5, faction = "Horde" },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 4000, quantity = 5, faction = "Alliance" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 4000, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 4000, quantity = 5, faction = "Horde" },
 				},
 			},
 			[8923] = {
@@ -7013,7 +7235,7 @@ pack.categories.items = function()
 					{ "vendor", 1325, points = { { 1453, 8023, 7013 } }, price = 200, faction = "Alliance" },
 					{ "vendor", 1326, points = { { 1453, 7869, 7083 } }, price = 200, faction = "Alliance" },
 					{ "vendor", 3334, points = { { 1454, 4233, 4968 } }, price = 200, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 200, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 200, faction = "Horde" },
 					{ "vendor", 3551, points = { { 1421, 4297, 4179 } }, price = 200, faction = "Horde" },
 					{ "vendor", 4585, points = { { 1458, 7554, 5148 } }, price = 200, faction = "Horde" },
 				},
@@ -7024,7 +7246,7 @@ pack.categories.items = function()
 					{ "vendor", 1325, points = { { 1453, 8023, 7013 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 1326, points = { { 1453, 7869, 7083 } }, price = 100, faction = "Alliance" },
 					{ "vendor", 3334, points = { { 1454, 4233, 4968 } }, price = 100, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 100, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 100, faction = "Horde" },
 					{ "vendor", 3551, points = { { 1421, 4297, 4179 } }, price = 100, faction = "Horde" },
 					{ "vendor", 4585, points = { { 1458, 7554, 5148 } }, price = 100, faction = "Horde" },
 				},
@@ -7040,7 +7262,7 @@ pack.categories.items = function()
 					{ "vendor", 3334, points = { { 1454, 4233, 4968 } }, price = 2500, quantity = 5, faction = "Horde" },
 					{ "vendor", 3348, points = { { 1454, 5616, 3437 } }, price = 2500, quantity = 5, faction = "Horde" },
 					{ "vendor", 3405, points = { { 1454, 5500, 3979 } }, price = 2500, quantity = 5, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 2500, quantity = 5, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 2500, quantity = 5, faction = "Horde" },
 					{ "vendor", 3548, points = { { 1420, 6176, 5012 } }, price = 2500, quantity = 5, faction = "Horde" },
 					{ "vendor", 3551, points = { { 1421, 4297, 4179 } }, price = 2500, quantity = 5, faction = "Horde" },
 					{ "vendor", 4585, points = { { 1458, 7554, 5148 } }, price = 2500, quantity = 5, faction = "Horde" },
@@ -7098,14 +7320,14 @@ pack.categories.items = function()
 					{ "vendor", 5870, points = { { 1442, 4624, 5847 } }, price = 4000, quantity = 5, faction = "Horde" },
 					{ "vendor", 6929, points = { { 1454, 5412, 6876 } }, price = 4000, quantity = 5, faction = "Horde" },
 					{ "vendor", 7485, points = { { 1434, 3217, 2918 } }, price = 4000, quantity = 5, faction = "Horde" },
-					{ "vendor", 12196, points = { { 1440, 7396, 6070 } }, price = 4000, quantity = 5, faction = "Horde" },
+					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 4000, quantity = 5, faction = "Horde" },
 				},
 			},
 			[8953] = {
 				names = { enUS = "Deep Fried Plantains", esES = "Plátano frito", esMX = "Plátano frito" },
 				sources = {
 					{ "vendor", 894, points = { { 1429, 3368, 8291 } }, price = 4000, quantity = 5, faction = "Alliance" },
-					{ "vendor", 3342, points = { { 1454, 3762, 5243 } }, price = 4000, quantity = 5, faction = "Horde" },
+					{ "vendor", 3342, points = { { 1454, 3755, 5250 } }, price = 4000, quantity = 5, faction = "Horde" },
 					{ "vendor", 3934, points = { { 1413, 5200, 2990 } }, price = 4000, quantity = 5, faction = "Horde" },
 					{ "vendor", 5814, points = { { 1434, 3145, 2967 } }, price = 4000, quantity = 5, faction = "Horde" },
 					{ "vendor", 7714, points = { { 1413, 4556, 5901 } }, price = 4000, quantity = 5, faction = "Horde" },
@@ -7122,6 +7344,7 @@ pack.categories.items = function()
 					{ "vendor", 6727, points = { { 1433, 2192, 4486 } }, price = 3200, limited = true, faction = "Alliance" },
 					{ "vendor", 6791, points = { { 1413, 6204, 3941 } }, price = 3200, limited = true },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 3200, limited = true, faction = "Alliance" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 3200, limited = true, faction = "Horde" },
 				},
 			},
 			[9301] = {
@@ -7361,11 +7584,15 @@ pack.categories.items = function()
 					{ "item", 5279 },
 					{ "item", 5310 },
 					{ "item", 5324 },
+					{ "item", 5356 },
 					{ "item", 6477 },
 					{ "item", 6541 },
+					{ "item", 8186 },
 					{ "item", 10919 },
 					{ "item", 12296 },
 					{ "item", 15017 },
+					{ "item", 15241 },
+					{ "item", 15248 },
 					{ "item", 15445 },
 					{ "item", 15452 },
 					{ "item", 16894 },
@@ -7384,6 +7611,7 @@ pack.categories.items = function()
 					{ "item", 2958 },
 					{ "item", 2976 },
 					{ "item", 2983 },
+					{ "item", 3196 },
 					{ "item", 3235 },
 					{ "item", 3283 },
 					{ "item", 3306 },
@@ -7398,6 +7626,7 @@ pack.categories.items = function()
 					{ "item", 4561 },
 					{ "item", 4567 },
 					{ "item", 5299 },
+					{ "item", 5313 },
 					{ "item", 5317 },
 					{ "item", 5323 },
 					{ "item", 5328 },
@@ -7412,21 +7641,26 @@ pack.categories.items = function()
 					{ "item", 6547 },
 					{ "item", 6568 },
 					{ "item", 6584 },
+					{ "item", 6666 },
 					{ "item", 7608 },
 					{ "item", 9747 },
 					{ "item", 9756 },
 					{ "item", 9779 },
 					{ "item", 9780 },
 					{ "item", 9781 },
+					{ "item", 9805 },
 					{ "item", 9811 },
 					{ "item", 10549 },
 					{ "item", 10637 },
 					{ "item", 10821 },
+					{ "item", 11993 },
 					{ "item", 14025 },
 					{ "item", 14113 },
+					{ "item", 14125 },
 					{ "item", 14160 },
 					{ "item", 14561 },
 					{ "item", 14566 },
+					{ "item", 14567 },
 					{ "item", 15012 },
 					{ "item", 15114 },
 					{ "item", 15268 },
@@ -7434,6 +7668,8 @@ pack.categories.items = function()
 					{ "item", 15309 },
 					{ "item", 15449 },
 					{ "item", 15497 },
+					{ "item", 15500 },
+					{ "item", 15515 },
 					{ "item", 15925 },
 					{ "item", 15945 },
 					{ "item", 16607 },
@@ -7459,7 +7695,11 @@ pack.categories.items = function()
 					{ "item", 5306 },
 					{ "item", 6226 },
 					{ "item", 6503 },
+					{ "item", 6554 },
 					{ "item", 10919 },
+					{ "item", 12983 },
+					{ "item", 14129 },
+					{ "item", 271207 },
 					{ "item", 279867 },
 				},
 			},
@@ -7467,17 +7707,20 @@ pack.categories.items = function()
 				names = { esES = "Esencia astral inferior" },
 				sources = {
 					{ "item", 6574 },
+					{ "item", 14747 },
 				},
 			},
 			[11039] = {
 				names = { enUS = "Formula: Enchant Cloak - Minor Agility", esES = "Fórmula: encantar capa: agilidad menor", esMX = "Fórmula: encantar capa: agilidad menor" },
 				sources = {
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 800, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 800, faction = "Horde" },
 				},
 			},
 			[11082] = {
 				names = { esES = "Esencia astral superior" },
 				sources = {
+					{ "item", 6667 },
+					{ "item", 15891 },
 					{ "item", 273654 },
 				},
 			},
@@ -7486,13 +7729,26 @@ pack.categories.items = function()
 				sources = {
 					{ "item", 3324 },
 					{ "item", 5355 },
+					{ "item", 6664 },
+					{ "item", 14163 },
+					{ "item", 14755 },
+					{ "item", 16740 },
+					{ "item", 16990 },
 					{ "item", 281673 },
+				},
+			},
+			[11084] = {
+				names = { esES = "Fragmento con luz trémula grande" },
+				sources = {
+					{ "item", 6901 },
+					{ "item", 6908 },
+					{ "item", 6910 },
 				},
 			},
 			[11101] = {
 				names = { enUS = "Formula: Enchant Bracer - Lesser Strength", esES = "Fórmula: encantar brazal: fuerza inferior", esMX = "Fórmula: encantar brazales: fuerza inferior" },
 				sources = {
-					{ "vendor", 12043, points = { { 1442, 4537, 5937 } }, price = 2500, faction = "Horde" },
+					{ "vendor", 12043, points = { { 1442, 4534, 5929 } }, price = 2500, faction = "Horde" },
 				},
 			},
 			[11119] = {
@@ -7541,9 +7797,10 @@ pack.categories.items = function()
 				names = { enUS = "Accurate Slugs", esES = "Balas precisas", esMX = "Balas de precisión" },
 				sources = {
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 1000, quantity = 200, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 1000, quantity = 200, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 1000, quantity = 200, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 1000, quantity = 200, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 1000, quantity = 200, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 1000, quantity = 200, faction = "Horde" },
 				},
 			},
 			[11285] = {
@@ -7551,9 +7808,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 1000, quantity = 200, faction = "Horde" },
 					{ "vendor", 3015, points = { { 1456, 4655, 4555 } }, price = 1000, quantity = 200, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 1000, quantity = 200, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 1000, quantity = 200, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 1000, quantity = 200, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 1000, quantity = 200, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 1000, quantity = 200, faction = "Horde" },
 				},
 			},
 			[11291] = {
@@ -7568,7 +7826,7 @@ pack.categories.items = function()
 					{ "vendor", 3012, points = { { 1456, 4520, 3887 } }, price = 4500, faction = "Horde" },
 					{ "vendor", 3027, points = { { 1456, 5051, 5189 } }, price = 4500, faction = "Horde" },
 					{ "vendor", 3085, points = { { 1433, 2158, 4341 } }, price = 4500, faction = "Alliance" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 4500, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 4500, faction = "Horde" },
 					{ "vendor", 3346, points = { { 1454, 5355, 3825 } }, price = 4500, faction = "Horde" },
 					{ "vendor", 3400, points = { { 1454, 5749, 5313 } }, price = 4500, faction = "Horde" },
 					{ "vendor", 3498, points = { { 1413, 6192, 3877 } }, price = 4500 },
@@ -7592,8 +7850,15 @@ pack.categories.items = function()
 			[11304] = {
 				names = { enUS = "Fine Longbow", esES = "Arco largo refinado", esMX = "Arco largo refinado" },
 				sources = {
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 4861, limited = true, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 4861, limited = true, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 4861, limited = true, faction = "Horde" },
 					{ "vendor", 9553, points = { { 1421, 4497, 3940 } }, price = 4861, limited = true, faction = "Horde" },
+				},
+			},
+			[11305] = {
+				names = { enUS = "Dense Shortbow", esES = "Arco corto denso", esMX = "Arco corto denso" },
+				sources = {
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 25814, limited = true, faction = "Horde" },
 				},
 			},
 			[11362] = {
@@ -7607,8 +7872,9 @@ pack.categories.items = function()
 					{ "vendor", 3015, points = { { 1456, 4655, 4555 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 3165, points = { { 1411, 5293, 4097 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 1000, faction = "Horde" },
-					{ "vendor", 3488, points = { { 1413, 5112, 2912 } }, price = 1000, faction = "Horde" },
-					{ "vendor", 9549, points = { { 1442, 4534, 5925 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 9549, points = { { 1442, 4528, 5920 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 9553, points = { { 1421, 4497, 3940 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 10369, points = { { 1411, 5650, 7321 } }, price = 1000, faction = "Horde" },
 				},
@@ -7758,6 +8024,13 @@ pack.categories.items = function()
 					{ "npc", 11915, points = { { 1442, 6250, 9345 } }, loots = 29, times = 1 },
 				},
 			},
+			[14163] = {
+				names = { esES = "Brazaletes paganos del águila" },
+				subzones = { { 2359, 17, 1 } },
+				sources = {
+					{ "npc", 3743, points = { { 1440, 5291, 6425 } }, loots = 8, times = 1 },
+				},
+			},
 			[14167] = {
 				names = { esES = "Manteo de bucanero del mono" },
 				sources = {
@@ -7794,16 +8067,24 @@ pack.categories.items = function()
 			},
 			[14566] = {
 				names = { esES = "Hombreras de prospector" },
-				subzones = { { 465, 56, 1 } },
+				subzones = { { 428, 56, 1 }, { 465, 65, 1 } },
 				sources = {
-					{ "npc", 4022, points = { { 1442, 3214, 6421 } }, loots = 9, times = 1 },
+					{ "npc", 3758, points = { { 1440, 6635, 5250 } }, loots = 19, times = 1 },
+					{ "npc", 4022, points = { { 1442, 3214, 6421 } }, loots = 11, times = 1 },
 				},
 			},
 			[14743] = {
 				names = { esES = "Sortijas descomunales" },
-				subzones = { { 464, 37, 1 }, { 467, 58, 1 } },
+				subzones = { { 464, 46, 1 }, { 467, 71, 1 } },
 				sources = {
 					{ "npc", 4018, points = { { 1442, 4954, 3721 } }, loots = 18, times = 1 },
+				},
+			},
+			[14755] = {
+				names = { esES = "Fajín de destripador" },
+				subzones = { { 428, 56, 1 } },
+				sources = {
+					{ "npc", 3762, points = { { 1440, 6657, 5259 } }, loots = 13, times = 1 },
 				},
 			},
 			[15012] = {
@@ -7814,9 +8095,10 @@ pack.categories.items = function()
 			},
 			[15017] = {
 				names = { esES = "Leotardos lupinos del halcón" },
-				subzones = { { 383, 27, 1 } },
+				subzones = { { 383, 27, 1 }, { 414, 30, 1 } },
 				sources = {
 					{ "npc", 3278, points = { { 1413, 3966, 1494 } }, loots = 3, times = 1 },
+					{ "npc", 3713, points = { { 1440, 1556, 1593 } }, loots = 11, times = 1 },
 				},
 			},
 			[15114] = {
@@ -7827,7 +8109,7 @@ pack.categories.items = function()
 			},
 			[15120] = {
 				names = { esES = "Faja robusta de sanación" },
-				subzones = { { 465, 56, 1 } },
+				subzones = { { 465, 65, 1 } },
 				sources = {
 					{ "npc", 4035, points = { { 1442, 3645, 7107 } }, loots = 1, times = 1 },
 				},
@@ -7867,7 +8149,7 @@ pack.categories.items = function()
 				names = { enUS = "Gleaming Throwing Axe", esES = "Hacha arrojadiza reluciente", esMX = "Hacha arrojadiza reluciente" },
 				sources = {
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 24811, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 24811, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 24811, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 24811, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 24811, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 24811, faction = "Horde" },
@@ -7877,7 +8159,7 @@ pack.categories.items = function()
 				names = { enUS = "Wicked Throwing Dagger", esES = "Daga arrojadiza maligna", esMX = "Daga arrojadiza maligna" },
 				sources = {
 					{ "vendor", 1149, points = { { 1434, 3153, 2802 } }, price = 24811, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 24811, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 24811, faction = "Horde" },
 					{ "vendor", 3409, points = { { 1454, 8122, 1844 } }, price = 24811, faction = "Horde" },
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 24811, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 24811, faction = "Horde" },
@@ -7899,6 +8181,13 @@ pack.categories.items = function()
 				names = { esES = "Manteo de bruto del águila" },
 				sources = {
 					{ "npc", 3633, points = { { 1414, 5251, 5451 } }, loots = 11, times = 1 },
+				},
+			},
+			[15891] = {
+				names = { esES = "Escudo descomunal" },
+				subzones = { { 428, 56, 1 } },
+				sources = {
+					{ "npc", 3758, points = { { 1440, 6653, 5591 } }, loots = 19, times = 1 },
 				},
 			},
 			[15903] = {
@@ -7988,6 +8277,13 @@ pack.categories.items = function()
 					{ "vendor", 4305, points = { { 1436, 3620, 9014 } }, price = 12000, faction = "Alliance" },
 				},
 			},
+			[16190] = {
+				names = { esES = "Restos de desgarrador Furia Sangrienta" },
+				quests = { 6283 },
+				sources = {
+					{ "npc", 12579, points = { { 1442, 3140, 6202 } }, loots = 1, times = 1, onQuest = true },
+				},
+			},
 			[16192] = {
 				names = { esES = "Colmillo de Besseleth" },
 				quests = { 6284 },
@@ -8006,6 +8302,20 @@ pack.categories.items = function()
 				names = { enUS = "Formula: Enchant Shield - Greater Stamina", esES = "Fórmula: encantar escudo: aguante superior", esMX = "Fórmula: encantar escudo: aguante superior" },
 				sources = {
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 12000, faction = "Horde" },
+				},
+			},
+			[16304] = {
+				names = { esES = "Cabeza de Shadumbra" },
+				subzones = { { 426, 9, 1 } },
+				sources = {
+					{ "npc", 12677, points = { { 1440, 6218, 5034 } }, loots = 1, times = 1 },
+				},
+			},
+			[16305] = {
+				names = { esES = "Garra de Garrafilada" },
+				subzones = { { 432, 45, 1 } },
+				sources = {
+					{ "npc", 12676, points = { { 1440, 7302, 7139 } }, loots = 1, times = 1 },
 				},
 			},
 			[16312] = {
@@ -8043,9 +8353,99 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 10000, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 10000, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 10000, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 10000, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 10000, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 10000, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 10000, faction = "Horde" },
+				},
+			},
+			[16645] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 1" },
+				subzones = { { 428, 56, 1 } },
+				sources = {
+					{ "npc", 3762, points = { { 1440, 6713, 5514 } }, loots = 13, times = 1 },
+				},
+			},
+			[16646] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 2" },
+				subzones = { { 428, 56, 1 } },
+				sources = {
+					{ "npc", 3759, points = { { 1440, 6642, 5392 } }, loots = 7, times = 1 },
+				},
+			},
+			[16647] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 3" },
+				subzones = { { 428, 56, 2 } },
+				sources = {
+					{ "npc", 3758, points = { { 1440, 6599, 5467 } }, loots = 19, times = 1 },
+					{ "npc", 3762, points = { { 1440, 6603, 5264 } }, loots = 13, times = 1 },
+				},
+			},
+			[16648] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 4" },
+				subzones = { { 428, 56, 1 } },
+				sources = {
+					{ "npc", 3763, points = { { 1440, 6637, 5616 } }, loots = 17, times = 1 },
+				},
+			},
+			[16649] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 5" },
+				subzones = { { 414, 30, 2 } },
+				sources = {
+					{ "npc", 3717, points = { { 1440, 1358, 2564 }, { 1440, 1413, 2066 } }, loots = 11, times = 2 },
+				},
+			},
+			[16650] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 6" },
+				subzones = { { 2359, 17, 1 } },
+				sources = {
+					{ "npc", 3746, points = { { 1440, 5458, 6219 } }, loots = 1, times = 1 },
+				},
+			},
+			[16651] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 7" },
+				subzones = { { 428, 56, 3 } },
+				sources = {
+					{ "npc", 3758, points = { { 1440, 6632, 5505 } }, loots = 19, times = 1 },
+					{ "npc", 3763, points = { { 1440, 6644, 5455 }, { 1440, 6691, 5479 } }, loots = 17, times = 2 },
+				},
+			},
+			[16652] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 8" },
+				subzones = { { 428, 56, 1 } },
+				sources = {
+					{ "npc", 3763, points = { { 1440, 6651, 5268 } }, loots = 17, times = 1 },
+				},
+			},
+			[16654] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 10" },
+				subzones = { { 2457, 41, 1 }, { 432, 45, 1 } },
+				sources = {
+					{ "npc", 12856, points = { { 1440, 7096, 7266 } }, loots = 15, times = 1 },
+				},
+			},
+			[16655] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 11" },
+				subzones = { { 414, 30, 1 }, { 2457, 41, 1 }, { 432, 45, 1 }, { 428, 56, 1 } },
+				sources = {
+					{ "npc", 3713, points = { { 1440, 1453, 1744 } }, loots = 11, times = 1 },
+					{ "npc", 3762, points = { { 1440, 6707, 5468 } }, loots = 13, times = 1 },
+					{ "npc", 3928, points = { { 1440, 7099, 7283 } }, loots = 23, times = 1 },
+				},
+			},
+			[16656] = {
+				names = { esES = "Manual de instrucciones de trituradora: Página 12" },
+				subzones = { { 414, 30, 1 }, { 428, 56, 1 } },
+				sources = {
+					{ "npc", 3713, points = { { 1440, 1375, 2389 } }, loots = 11, times = 1 },
+					{ "npc", 3763, points = { { 1440, 6660, 5238 } }, loots = 17, times = 1 },
+				},
+			},
+			[16744] = {
+				names = { esES = "Aceite Grito de Guerra" },
+				quests = { 6571 },
+				sources = {
+					{ "object", 178195, points = { { 1440, 6656, 5691 } } },
 				},
 			},
 			[16746] = {
@@ -8054,14 +8454,31 @@ pack.categories.items = function()
 					{ "item", 16783 },
 				},
 			},
+			[16784] = {
+				names = { esES = "Zafiro de Aku'Mai" },
+				quests = { 6563 },
+				sources = {
+					{ "object", 178184, points = { { 1414, 4434, 3511 } } },
+					{ "object", 178185, points = { { 1414, 4436, 3492 } } },
+					{ "object", 178186, points = { { 1414, 4382, 3514 }, { 1414, 4392, 3480 }, { 1414, 4418, 3484 }, { 1414, 4436, 3484 } } },
+				},
+			},
+			[16790] = {
+				names = { esES = "Nota mojada" },
+				subzones = { { 2077, 14, 1 }, { 2078, 14, 1 }, { 414, 30, 1 } },
+				sources = {
+					{ "npc", 4802, points = { { 1414, 4394, 3486 } }, loots = 4, times = 1 },
+				},
+			},
 			[17020] = {
 				names = { enUS = "Arcane Powder", esES = "Partículas Arcanas", esMX = "Partículas Arcanas" },
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 1000, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 1000, faction = "Horde" },
 				},
 			},
 			[17021] = {
@@ -8069,9 +8486,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 700, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 700, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 700, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 700, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 700, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 700, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 700, faction = "Horde" },
 				},
 			},
 			[17026] = {
@@ -8079,9 +8497,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 1000, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 1000, faction = "Horde" },
 				},
 			},
 			[17028] = {
@@ -8089,9 +8508,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 700, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 700, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 700, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 700, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 700, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 700, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 700, faction = "Horde" },
 				},
 			},
 			[17029] = {
@@ -8099,9 +8519,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 1000, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 1000, faction = "Horde" },
 				},
 			},
 			[17030] = {
@@ -8109,9 +8530,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 2000, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 2000, faction = "Horde" },
 				},
 			},
 			[17031] = {
@@ -8119,9 +8541,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 1000, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 1000, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 1000, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 1000, faction = "Horde" },
 				},
 			},
 			[17032] = {
@@ -8129,9 +8552,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 2000, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 2000, faction = "Horde" },
 				},
 			},
 			[17033] = {
@@ -8139,9 +8563,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 2000, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 2000, faction = "Horde" },
 				},
 			},
 			[17034] = {
@@ -8149,9 +8574,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 200, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 200, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 200, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 200, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 200, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 200, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 200, faction = "Horde" },
 				},
 			},
 			[17035] = {
@@ -8159,9 +8585,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 400, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 400, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 400, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 400, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 400, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 400, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 400, faction = "Horde" },
 				},
 			},
 			[17036] = {
@@ -8169,9 +8596,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 800, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 800, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 800, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 800, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 800, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 800, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 800, faction = "Horde" },
 				},
 			},
 			[17037] = {
@@ -8179,9 +8607,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 1400, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 1400, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 1400, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 1400, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 1400, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 1400, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 1400, faction = "Horde" },
 				},
 			},
 			[17038] = {
@@ -8189,14 +8618,15 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 2000, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 2000, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 2000, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 2000, faction = "Horde" },
 				},
 			},
 			[17056] = {
 				names = { esES = "Pluma ligera" },
-				subzones = { { 465, 56, 15 }, { 383, 27, 5 }, { 820, 36, 4 }, { 819, 37, 4 } },
+				subzones = { { 465, 65, 16 }, { 383, 27, 5 }, { 820, 36, 4 }, { 819, 37, 4 } },
 				sources = {
 					{ "npc", 199, areas = { { 1436, 5023, 1553, 5027, 1538, 5091, 1455, 5101, 1449, 5111, 1455, 5115, 1470, 5100, 1583, 5096, 1598, 5086, 1604, 5076, 1598, 5027, 1568 } }, points = { { 1436, 4848, 3982 }, { 1436, 4857, 1772 }, { 1436, 5342, 4498 } } },
 					{ "npc", 1109, points = { { 1436, 4503, 4147 }, { 1436, 4674, 4934 }, { 1436, 4675, 4633 }, { 1436, 5103, 6120 } } },
@@ -8210,12 +8640,20 @@ pack.categories.items = function()
 					{ "npc", 3424, points = { { 1413, 4555, 6740 }, { 1413, 4555, 6740 } } },
 					{ "npc", 3630, points = { { 1414, 5197, 5520 }, { 1414, 5197, 5520 } } },
 					{ "npc", 3631, points = { { 1414, 5243, 5517 }, { 1414, 5243, 5517 }, { 1414, 5273, 5498 }, { 1414, 5273, 5498 } } },
-					{ "npc", 4022, points = { { 1442, 3193, 6537 }, { 1442, 3226, 6604 } }, loots = 9, times = 2 },
-					{ "npc", 4023, points = { { 1442, 3023, 6811 } }, loots = 4, times = 1 },
-					{ "npc", 4024, points = { { 1442, 2990, 7132 } }, loots = 3, times = 1 },
+					{ "npc", 4022, points = { { 1442, 3141, 6204 }, { 1442, 3193, 6537 }, { 1442, 3226, 6604 } }, loots = 11, times = 3 },
+					{ "npc", 4023, points = { { 1442, 3023, 6811 } }, loots = 5, times = 1 },
+					{ "npc", 4024, points = { { 1442, 2990, 7132 } }, loots = 5, times = 1 },
 					{ "npc", 4025, points = { { 1442, 3118, 6328 }, { 1442, 3221, 6326 }, { 1442, 3221, 6463 }, { 1442, 3420, 6233 } }, loots = 8, times = 4 },
-					{ "npc", 4027, areas = { { 1442, 2892, 6967, 2895, 6956, 2902, 6952, 2955, 6922, 2962, 6926, 2965, 6937, 2949, 7040, 2946, 7051, 2939, 7055, 2932, 7051, 2895, 6978 } }, points = { { 1442, 2791, 6998 }, { 1442, 3486, 6928 }, { 1442, 3518, 6864 } }, loots = 13, times = 6 },
-					{ "npc", 12579, points = { { 1442, 3082, 6268 } }, loots = 1, times = 1 },
+					{ "npc", 4027, areas = { { 1442, 2892, 6967, 2895, 6956, 2902, 6952, 2955, 6922, 2962, 6926, 2965, 6937, 2949, 7040, 2946, 7051, 2939, 7055, 2932, 7051, 2895, 6978 } }, points = { { 1442, 2791, 6998 }, { 1442, 3486, 6928 }, { 1442, 3518, 6864 } }, loots = 14, times = 6 },
+					{ "npc", 12579, points = { { 1442, 3082, 6268 } }, loots = 2, times = 1 },
+				},
+			},
+			[17057] = {
+				names = { esES = "Escamas de pez lustrosas" },
+				subzones = { { 2077, 14, 5 }, { 2078, 14, 5 }, { 414, 30, 1 } },
+				sources = {
+					{ "npc", 4802, points = { { 1414, 4387, 3505 } }, loots = 4, times = 1 },
+					{ "npc", 4803, points = { { 1414, 4400, 3456 }, { 1414, 4405, 3468 }, { 1414, 4431, 3495 } }, loots = 6, times = 4 },
 				},
 			},
 			[17062] = {
@@ -8223,6 +8661,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3178, points = { { 1437, 804, 5831 } }, price = 2200, faction = "Alliance" },
 					{ "vendor", 4574, points = { { 1458, 8125, 3079 } }, price = 2200, faction = "Horde" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 2200, faction = "Horde" },
 				},
 			},
 			[17183] = {
@@ -8273,69 +8712,69 @@ pack.categories.items = function()
 				names = { enUS = "Metal Buckler", esES = "Rodela de metal", esMX = "Rodela de metal" },
 				sources = {
 					{ "vendor", 1381, points = { { 1434, 3252, 2796 } }, price = 12043, faction = "Horde" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 12043, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 12043, faction = "Horde" },
 				},
 			},
 			[17192] = {
 				names = { enUS = "Reinforced Targe", esES = "Tarja reforzada", esMX = "Tarja reforzada" },
 				sources = {
 					{ "vendor", 226, points = { { 1431, 7370, 4866 } }, price = 4399, faction = "Alliance" },
-					{ "vendor", 6028, points = { { 1440, 7349, 6037 } }, price = 4399, faction = "Horde" },
+					{ "vendor", 6028, points = { { 1440, 7348, 6039 } }, price = 4399, faction = "Horde" },
 				},
 			},
 			[17194] = {
 				names = { enUS = "Holiday Spices", esES = "Especias de vacaciones", esMX = "Especias festivas" },
 				sources = {
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 10, quantity = 5, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 10, quantity = 5, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 10, quantity = 5 },
 				},
 			},
 			[17196] = {
 				names = { enUS = "Holiday Spirits", esES = "Espíritus de vacaciones", esMX = "Licor de fiestas" },
 				sources = {
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 50, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 50, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 50 },
 				},
 			},
 			[17200] = {
 				names = { enUS = "Recipe: Gingerbread Cookie", esES = "Receta: galleta de jengibre", esMX = "Receta: galleta de jengibre" },
 				sources = {
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 25, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 25, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 25 },
 				},
 			},
 			[17201] = {
 				names = { enUS = "Recipe: Egg Nog", esES = "Receta: ponche de huevo", esMX = "Receta: ponche de huevo" },
 				sources = {
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 240, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 240, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 240 },
 				},
 			},
 			[17202] = {
 				names = { enUS = "Snowball", esES = "Bola de nieve", esMX = "Bola de nieve" },
 				sources = {
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 10, quantity = 5, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 10, quantity = 5, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 10, quantity = 5 },
 				},
 			},
 			[17303] = {
 				names = { enUS = "Blue Ribboned Wrapping Paper", esES = "Papel para envolver con lazo azul", esMX = "Papel para envolver con lazo azul" },
 				sources = {
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 10, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 10, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 10 },
 				},
 			},
 			[17304] = {
 				names = { enUS = "Green Ribboned Wrapping Paper", esES = "Papel para envolver con lazos verdes", esMX = "Papel para envolver con lazos verdes" },
 				sources = {
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 10, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 10, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 10 },
 				},
 			},
 			[17307] = {
 				names = { enUS = "Purple Ribboned Wrapping Paper", esES = "Papel de envolver con lazos morados", esMX = "Papel de envolver con lazos morados" },
 				sources = {
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 10, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 10, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 10 },
 				},
 			},
@@ -8343,7 +8782,7 @@ pack.categories.items = function()
 				names = { esES = "Caña de caramelo" },
 				sources = {
 					{ "item", 17685 },
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 25, quantity = 5, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 25, quantity = 5, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 25, quantity = 5 },
 				},
 			},
@@ -8481,9 +8920,10 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 3323, points = { { 1454, 4546, 5676 } }, price = 3000, quantity = 20, faction = "Horde" },
 					{ "vendor", 3335, points = { { 1454, 4606, 4593 } }, price = 3000, quantity = 20, faction = "Horde" },
-					{ "vendor", 3490, points = { { 1413, 5143, 3023 } }, price = 3000, quantity = 20, faction = "Horde" },
+					{ "vendor", 3490, points = { { 1413, 5141, 3024 } }, price = 3000, quantity = 20, faction = "Horde" },
 					{ "vendor", 4562, points = { { 1458, 6942, 3974 } }, price = 3000, quantity = 20, faction = "Horde" },
 					{ "vendor", 4575, points = { { 1458, 8257, 1608 } }, price = 3000, quantity = 20, faction = "Horde" },
+					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 3000, quantity = 20, faction = "Horde" },
 				},
 			},
 			[21215] = {
@@ -8502,6 +8942,18 @@ pack.categories.items = function()
 					{ "vendor", 8307, points = { { 1413, 5515, 3209 } }, price = 5000, faction = "Horde" },
 					{ "vendor", 248198, points = { { 1413, 4976, 2939 } }, price = 5000, faction = "Horde" },
 					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 5000, faction = "Alliance" },
+				},
+			},
+			[21235] = {
+				names = { esES = "Asado del Festival de Invierno" },
+				sources = {
+					{ "item", 21270 },
+				},
+			},
+			[21241] = {
+				names = { esES = "Ponche de huevo del Festival de Invierno" },
+				sources = {
+					{ "item", 21270 },
 				},
 			},
 			[22250] = {
@@ -8524,14 +8976,14 @@ pack.categories.items = function()
 			[34261] = {
 				names = { enUS = "Pattern: Green Winter Clothes", esES = "Patrón: ropa de invierno verde", esMX = "Patrón: ropa de invierno verde" },
 				sources = {
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 5000, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 5000, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 5000 },
 				},
 			},
 			[34262] = {
 				names = { enUS = "Pattern: Winter Boots", esES = "Patrón: botas de invierno", esMX = "Patrón: botas de invierno" },
 				sources = {
-					{ "vendor", 13420, points = { { 1454, 5305, 6589 } }, price = 5000, holiday = 141 },
+					{ "vendor", 13420, points = { { 1454, 5311, 6602 } }, price = 5000, holiday = 141 },
 					{ "vendor", 13429, points = { { 1458, 6832, 3922 } }, price = 5000 },
 				},
 			},
@@ -8597,10 +9049,12 @@ pack.categories.items = function()
 			},
 			[211784] = {
 				names = { esES = "Pergamino: WUBBA WUBBA" },
+				subzones = { { 2457, 41, 1 }, { 432, 45, 1 } },
 				sources = {
 					{ "npc", 171, points = { { 1436, 3422, 2320 } } },
 					{ "npc", 3386, points = { { 1413, 6181, 5491 } } },
 					{ "npc", 3631, points = { { 1414, 5238, 5472 }, { 1414, 5238, 5472 } } },
+					{ "npc", 3823, points = { { 1440, 7354, 7382 } }, loots = 3, times = 1 },
 				},
 			},
 			[211785] = {
@@ -8647,13 +9101,15 @@ pack.categories.items = function()
 			},
 			[211854] = {
 				names = { esES = "Pergamino: OMIT KESA" },
+				subzones = { { 415, 3, 1 }, { 432, 45, 1 } },
 				sources = {
 					{ "npc", 122, points = { { 1436, 4511, 7837 } } },
+					{ "npc", 3819, points = { { 1440, 7451, 7012 } }, loots = 3, times = 1 },
 				},
 			},
 			[211855] = {
 				names = { esES = "Pergamino: STHENIC LUNATE" },
-				subzones = { { 464, 37, 1 }, { 467, 58, 1 } },
+				subzones = { { 464, 46, 1 }, { 467, 71, 1 } },
 				sources = {
 					{ "npc", 1165, points = { { 1432, 7049, 6339 } } },
 					{ "npc", 4018, points = { { 1442, 3979, 1005 } }, loots = 18, times = 1 },
@@ -8775,6 +9231,13 @@ pack.categories.items = function()
 					{ "npc", 3633, points = { { 1414, 5237, 5453 } }, loots = 11, times = 1 },
 				},
 			},
+			[248686] = {
+				names = { esES = "Cajón saqueado: hierbas de oficial" },
+				subzones = { { 465, 65, 1 } },
+				sources = {
+					{ "npc", 4022, points = { { 1442, 3141, 6204 } }, loots = 11, times = 1 },
+				},
+			},
 			[248687] = {
 				names = { esES = "Cajón saqueado: menas de oficial" },
 				sources = {
@@ -8783,9 +9246,9 @@ pack.categories.items = function()
 			},
 			[248688] = {
 				names = { esES = "Cajón saqueado: textiles de oficial" },
-				subzones = { { 468, 19, 1 }, { 467, 58, 1 } },
+				subzones = { { 468, 20, 1 }, { 467, 71, 1 } },
 				sources = {
-					{ "npc", 4067, points = { { 1442, 3311, 971 } }, loots = 17, times = 1 },
+					{ "npc", 4067, points = { { 1442, 3311, 971 } }, loots = 18, times = 1 },
 				},
 			},
 			[248703] = {
@@ -8801,241 +9264,249 @@ pack.categories.items = function()
 					{ "npc", 3638, points = { { 1414, 5248, 5512 }, { 1414, 5248, 5512 } } },
 				},
 			},
+			[248705] = {
+				names = { esES = "Cajón saqueado: tejidos de oficial" },
+				subzones = { { 2359, 17, 1 }, { 2457, 41, 1 }, { 432, 45, 1 } },
+				sources = {
+					{ "npc", 3743, points = { { 1440, 5414, 6308 } }, loots = 8, times = 1 },
+					{ "npc", 3928, points = { { 1440, 7380, 7652 } }, loots = 23, times = 1 },
+				},
+			},
 			[249476] = {
 				names = { enUS = "Formula: Mystic Mushroom", esES = "Fórmula: champiñón místico", esMX = "Fórmula: champiñón místico" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249477] = {
 				names = { enUS = "Formula: Tenets of the Silver Hand", esES = "Fórmula: principios de la Mano de Plata", esMX = "Fórmula: doctrina de la Mano de Plata" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249478] = {
 				names = { enUS = "Formula: Polished Driftwood Icon", esES = "Fórmula: icono de madera a la deriva pulido", esMX = "Fórmula: ícono de madera a la deriva tallada" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249479] = {
 				names = { enUS = "Formula: Enchant Weapon - Insight", esES = "Fórmula: Encantar arma: perspicacia", esMX = "Fórmula: encantar arma: Perspicacia" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249480] = {
 				names = { enUS = "Formula: Enchant Weapon - Recovery", esES = "Fórmula: Encantar arma: recuperación", esMX = "Fórmula: encantar arma: Recuperación" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249481] = {
 				names = { enUS = "Formula: Enchant Weapon - Revelation", esES = "Fórmula: Encantar arma: revelación", esMX = "Fórmula: encantar arma: Revelación" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249482] = {
 				names = { enUS = "Formula: Glimmering Staff", esES = "Fórmula: bastón de luz trémula", esMX = "Fórmula: bastón resplandeciente" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249483] = {
 				names = { enUS = "Formula: Soulstaff", esES = "Fórmula: bastón de las almas", esMX = "Fórmula: bastón de almas" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249484] = {
 				names = { enUS = "Formula: Orb of Mystic Insight", esES = "Fórmula: orbe de perspicacia mística", esMX = "Fórmula: orbe de perspicacia mística" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249485] = {
 				names = { enUS = "Formula: Orb of Souls", esES = "Fórmula: orbe de almas", esMX = "Fórmula: orbe de almas" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249493] = {
 				names = { enUS = "Formula: Talons of Wrath", esES = "Fórmula: garfas de Cólera", esMX = "Fórmula: garfas de cólera" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249494] = {
 				names = { enUS = "Formula: Libram of Invocation", esES = "Fórmula: tratado sobre invocación", esMX = "Fórmula: tratado de invocación" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249495] = {
 				names = { enUS = "Formula: Totem of Ancestral Protection", esES = "Fórmula: Tótem de protección ancestral", esMX = "Fórmula: tótem de protección ancestral" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249496] = {
 				names = { enUS = "Formula: Enchant Necklace - Strength", esES = "Fórmula: Encantar collar: fuerza", esMX = "Fórmula: encantar collar: Fuerza" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249502] = {
 				names = { enUS = "Formula: Enchant Necklace - Spell Power", esES = "Fórmula: Encantar collar: poder con hechizos", esMX = "Fórmula: encantar collar: Poder con hechizos" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249503] = {
 				names = { enUS = "Formula: Enchant Necklace - Healing Power", esES = "Fórmula: Encantar collar: poder de sanación", esMX = "Fórmula: encantar collar: Poder de sanación" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249504] = {
 				names = { enUS = "Formula: Enchant Necklace - Agility", esES = "Fórmula: Encantar collar: agilidad", esMX = "Fórmula: encantar collar: Agilidad" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249505] = {
 				names = { enUS = "Formula: Enchant Necklace - Deflection", esES = "Fórmula: Encantar collar: desvío", esMX = "Fórmula: encantar collar: Desvío" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249506] = {
 				names = { enUS = "Formula: Radiant Staff", esES = "Fórmula: bastón radiante", esMX = "Fórmula: bastón radiante" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249507] = {
 				names = { enUS = "Formula: Dreamstaff", esES = "Fórmula: bastonsueño", esMX = "Fórmula: bastón onírico" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249508] = {
 				names = { enUS = "Formula: Truesilver Conduit", esES = "Fórmula: conducto de veraplata", esMX = "Fórmula: conducto de veraplata" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249509] = {
 				names = { enUS = "Formula: Twisting Essence Jar", esES = "Fórmula: tarro de esencia sinuosa", esMX = "Fórmula: tarro de esencia retorcida" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249510] = {
 				names = { enUS = "Formula: Enchant Chest - Absorption", esES = "Fórmula: Encantar torso: absorción", esMX = "Fórmula: encantar pechera: Absorción" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249525] = {
 				names = { enUS = "Formula: Enchant 2H Weapon - Mighty Spell Power", esES = "Formula: Enchant 2H Weapon - Mighty Spell Power", esMX = "Formula: Enchant 2H Weapon - Mighty Spell Power" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249526] = {
 				names = { enUS = "Formula: Enchant 2H Weapon - Mighty Healing Power", esES = "Formula: Enchant 2H Weapon - Mighty Healing Power", esMX = "Formula: Enchant 2H Weapon - Mighty Healing Power" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249529] = {
 				names = { enUS = "Formula: Idol of the Dream", esES = "Fórmula: ídolo del Sueño", esMX = "Fórmula: ídolo del sueño" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249530] = {
 				names = { enUS = "Formula: Libram of Holy Alacrity", esES = "Fórmula: tratado sobre prontitud sagrada", esMX = "Fórmula: tratado de prontitud sagrada" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249532] = {
 				names = { enUS = "Formula: Totem of Thunder", esES = "Fórmula: tótem de trueno", esMX = "Fórmula: tótem de trueno" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249534] = {
 				names = { enUS = "Formula: Enchant Gloves - Arcane Power", esES = "Fórmula: Encantar guantes: poder Arcano", esMX = "Fórmula: encantar guantes: Poder arcano" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249535] = {
 				names = { enUS = "Formula: Enchant Gloves - Natural Power", esES = "Fórmula: Encantar guantes: poder de la Naturaleza", esMX = "Fórmula: encantar guantes: Poder natural" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249536] = {
 				names = { enUS = "Formula: Enchant Gloves - Holy Power", esES = "Fórmula: Encantar guantes: poder Sagrado", esMX = "Fórmula: encantar guantes: Poder sagrado" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249537] = {
 				names = { enUS = "Formula: Brilliant Wand", esES = "Fórmula: varita brillante", esMX = "Fórmula: varita brillante" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249538] = {
 				names = { enUS = "Formula: Enchant Bracer - Superior Intellect", esES = "Fórmula: Encantar brazales: intelecto excelente", esMX = "Fórmula: encantar brazales: Intelecto excelente" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[249539] = {
 				names = { enUS = "Formula: Enchant Bracer - Superior Deflection", esES = "Fórmula: Encantar brazal: desvío excelente", esMX = "Fórmula: encantar brazales: Desvío superior" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
@@ -9170,6 +9641,13 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 248196, points = { { 1413, 4991, 2956 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256729, points = { { 1433, 1086, 7258 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[250382] = {
+				names = { esES = "Receta: elixir de espíritu" },
+				subzones = { { 465, 65, 1 } },
+				sources = {
+					{ "npc", 4022, points = { { 1442, 3462, 6228 } }, loots = 11, times = 1 },
 				},
 			},
 			[250383] = {
@@ -10282,469 +10760,469 @@ pack.categories.items = function()
 			[253890] = {
 				names = { enUS = "Pattern: Pristine Boots", esES = "Patrón: botas prístinas", esMX = "Patrón: botas prístinas" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253892] = {
 				names = { enUS = "Pattern: Silky Boots", esES = "Patrón: botas sedosas", esMX = "Patrón: botas sedosas" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253894] = {
 				names = { enUS = "Pattern: Flame Boots", esES = "Patrón: botas de llamas", esMX = "Patrón: botas llameantes" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253896] = {
 				names = { enUS = "Pattern: Shadow Boots", esES = "Patrón: botas de las Sombras", esMX = "Patrón: botas sombrías" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253898] = {
 				names = { enUS = "Pattern: Pearly Boots", esES = "Patrón: botas nacaradas", esMX = "Patrón: botas perladas" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253900] = {
 				names = { enUS = "Pattern: Shining Boots", esES = "Patrón: botas brillantes", esMX = "Patrón: botas relucientes" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253914] = {
 				names = { enUS = "Pattern: Pristine Gloves", esES = "Patrón: guantes prístinos", esMX = "Patrón: guantes prístinos" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253916] = {
 				names = { enUS = "Pattern: Silky Gloves", esES = "Patrón: guantes sedosos", esMX = "Patrón: guantes sedosos" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253918] = {
 				names = { enUS = "Pattern: Flame Gloves", esES = "Patrón: guantes de llamas", esMX = "Patrón: guantes llameantes" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253920] = {
 				names = { enUS = "Pattern: Shadow Gloves", esES = "Patrón: guantes de las Sombras", esMX = "Patrón: guantes sombríos" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253922] = {
 				names = { enUS = "Pattern: Pearly Gloves", esES = "Patrón: guantes nacarados", esMX = "Patrón: guantes perlados" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253924] = {
 				names = { enUS = "Pattern: Shining Gloves", esES = "Patrón: guantes brillantes", esMX = "Patrón: guantes relucientes" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253926] = {
 				names = { enUS = "Pattern: Pristine Sash", esES = "Patrón: fajín prístino", esMX = "Patrón: fajín prístino" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253928] = {
 				names = { enUS = "Pattern: Silky Sash", esES = "Patrón: fajín sedoso", esMX = "Patrón: fajín sedoso" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253930] = {
 				names = { enUS = "Pattern: Flame Sash", esES = "Patrón: fajín de llamas", esMX = "Patrón: fajín llameante" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253932] = {
 				names = { enUS = "Pattern: Shadow Sash", esES = "Patrón: fajín de las Sombras", esMX = "Patrón: fajín sombrío" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253934] = {
 				names = { enUS = "Pattern: Pearly Sash", esES = "Patrón: fajín nacarado", esMX = "Patrón: fajín perlado" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253936] = {
 				names = { enUS = "Pattern: Shining Sash", esES = "Patrón: fajín brillante", esMX = "Patrón: fajín reluciente" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253950] = {
 				names = { enUS = "Pattern: Pristine Circlet", esES = "Patrón: diadema prístina", esMX = "Patrón: aro prístino" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253952] = {
 				names = { enUS = "Pattern: Silky Circlet", esES = "Patrón: diadema sedosa", esMX = "Patrón: aro sedoso" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253954] = {
 				names = { enUS = "Pattern: Flame Circlet", esES = "Patrón: diadema de llamas", esMX = "Patrón: aro llameante" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253956] = {
 				names = { enUS = "Pattern: Shadow Circlet", esES = "Patrón: diadema de las Sombras", esMX = "Patrón: aro sombrío" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253958] = {
 				names = { enUS = "Pattern: Pearly Circlet", esES = "Patrón: diadema nacarada", esMX = "Patrón: aro perlado" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253960] = {
 				names = { enUS = "Pattern: Shining Circlet", esES = "Patrón: diadema brillante", esMX = "Patrón: aro reluciente" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253962] = {
 				names = { enUS = "Pattern: Pristine Gown", esES = "Patrón: gonela prístina", esMX = "Patrón: vestido prístino" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253964] = {
 				names = { enUS = "Pattern: Silky Gown", esES = "Patrón: gonela sedosa", esMX = "Patrón: vestido sedoso" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253966] = {
 				names = { enUS = "Pattern: Flame Gown", esES = "Patrón: gonela de llamas", esMX = "Patrón: vestido llameante" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253968] = {
 				names = { enUS = "Pattern: Shadow Gown", esES = "Patrón: gonela de las Sombras", esMX = "Patrón: vestido sombrío" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253970] = {
 				names = { enUS = "Pattern: Pearly Gown", esES = "Patrón: gonela nacarada", esMX = "Patrón: vestido perlado" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253972] = {
 				names = { enUS = "Pattern: Shining Gown", esES = "Patrón: gonela brillante", esMX = "Patrón: vestido reluciente" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253988] = {
 				names = { enUS = "Pattern: Pristine Leggings", esES = "Patrón: leotardos prístinos", esMX = "Patrón: leotardos prístinos" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253990] = {
 				names = { enUS = "Pattern: Silky Leggings", esES = "Patrón: leotardos sedosos", esMX = "Patrón: leotardos sedosos" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253992] = {
 				names = { enUS = "Pattern: Flame Leggings", esES = "Patrón: leotardos de llamas", esMX = "Patrón: leotardos llameantes" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253994] = {
 				names = { enUS = "Pattern: Shadow Leggings", esES = "Patrón: leotardos de las Sombras", esMX = "Patrón: leotardos sombríos" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253996] = {
 				names = { enUS = "Pattern: Pearly Leggings", esES = "Patrón: leotardos nacarados", esMX = "Patrón: leotardos perlados" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[253998] = {
 				names = { enUS = "Pattern: Shining Leggings", esES = "Patrón: leotardos brillantes", esMX = "Patrón: leotardos relucientes" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254024] = {
 				names = { enUS = "Pattern: Frothing Handwraps", esES = "Patrón: manijas rabiosas", esMX = "Patrón: manijas rabiosas" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254026] = {
 				names = { enUS = "Pattern: Fiery Handwraps", esES = "Patrón: manijas ígneas", esMX = "Patrón: manijas ardientes" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254028] = {
 				names = { enUS = "Pattern: Black Handwraps", esES = "Patrón: manijas negras", esMX = "Patrón: manijas negras" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254030] = {
 				names = { enUS = "Pattern: Golden Handwraps", esES = "Patrón: manijas doradas", esMX = "Patrón: manijas doradas" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254032] = {
 				names = { enUS = "Pattern: Radiant Handwraps", esES = "Patrón: manijas radiantes", esMX = "Patrón: manijas radiantes" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254036] = {
 				names = { enUS = "Pattern: Mageweave Reagent Bag", esES = "Patrón: bolsa de componentes de tejido mágico", esMX = "Patrón: bolsa de componentes de tejido mágico" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254050] = {
 				names = { enUS = "Pattern: Nethergeld Shoulders", esES = "Patrón: hombreras de diezmo abisal", esMX = "Patrón: sobrehombros tajoabisales" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254052] = {
 				names = { enUS = "Pattern: Netherfroth Shoulders", esES = "Patrón: hombreras de rabia abisal", esMX = "Patrón: sobrehombros abisarrábicos" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254054] = {
 				names = { enUS = "Pattern: Netherflame Shoulders", esES = "Patrón: hombreras de llama abisal", esMX = "Patrón: sobrehombros de llama abisal" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254056] = {
 				names = { enUS = "Pattern: Netherpearl Shoulders", esES = "Patrón: hombreras de perla abisal", esMX = "Patrón: sobrehombros perlabisales" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254058] = {
 				names = { enUS = "Pattern: Nethershine Shoulders", esES = "Patrón: hombreras de brillo abisal", esMX = "Patrón: sobrehombros brilloabisales" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254060] = {
 				names = { enUS = "Pattern: Netherlight Shoulders", esES = "Patrón: hombreras de Luz Abisal", esMX = "Patrón: sobrehombros de luz abisal" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254062] = {
 				names = { enUS = "Pattern: Nethergeld Cuffs", esES = "Patrón: puños de diezmo abisal", esMX = "Patrón: puños tajoabisales" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254064] = {
 				names = { enUS = "Pattern: Netherfroth Cuffs", esES = "Patrón: puños de rabia abisal", esMX = "Patrón: puños abisarrábicos" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254066] = {
 				names = { enUS = "Pattern: Netherflame Cuffs", esES = "Patrón: puños de llama abisal", esMX = "Patrón: puños de llama abisal" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254068] = {
 				names = { enUS = "Pattern: Netherpearl Cuffs", esES = "Patrón: puños de perla abisal", esMX = "Patrón: puños perlabisales" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254070] = {
 				names = { enUS = "Pattern: Nethershine Cuffs", esES = "Patrón: puños de brillo abisal", esMX = "Patrón: puños brilloabisales" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254072] = {
 				names = { enUS = "Pattern: Netherlight Cuffs", esES = "Patrón: puños de Luz Abisal", esMX = "Patrón: puños de luz abisal" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254080] = {
 				names = { enUS = "Pattern: Runecloth Reagent Bag", esES = "Patrón: bolsa de componentes de paño rúnico", esMX = "Patrón: bolsa de componentes de paño rúnico" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254082] = {
 				names = { enUS = "Pattern: Gilded Waistcord", esES = "Patrón: ceñidor áureo", esMX = "Patrón: correa áurea" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254084] = {
 				names = { enUS = "Pattern: Frothing Waistcord", esES = "Patrón: ceñidor rabioso", esMX = "Patrón: correa rabiosa" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254086] = {
 				names = { enUS = "Pattern: Fiery Waistcord", esES = "Patrón: ceñidor ígneo", esMX = "Patrón: correa ardiente" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254088] = {
 				names = { enUS = "Pattern: Black Waistcord", esES = "Patrón: ceñidor negro", esMX = "Patrón: correa negra" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254090] = {
 				names = { enUS = "Pattern: Golden Waistcord", esES = "Patrón: ceñidor dorado", esMX = "Patrón: correa dorada" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254092] = {
 				names = { enUS = "Pattern: Radiant Waistcord", esES = "Patrón: ceñidor radiante", esMX = "Patrón: correa radiante" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254108] = {
 				names = { enUS = "Pattern: Gilded Sandals", esES = "Patrón: sandalias áureas", esMX = "Patrón: sandalias áureas" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254110] = {
 				names = { enUS = "Pattern: Frothing Sandals", esES = "Patrón: sandalias rabiosas", esMX = "Patrón: sandalias rabiosas" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254112] = {
 				names = { enUS = "Pattern: Fiery Sandals", esES = "Patrón: sandalias ígneas", esMX = "Patrón: sandalias ardientes" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254114] = {
 				names = { enUS = "Pattern: Black Sandals", esES = "Patrón: sandalias negras", esMX = "Patrón: sandalias negras" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254116] = {
 				names = { enUS = "Pattern: Golden Sandals", esES = "Patrón: sandalias doradas", esMX = "Patrón: sandalias doradas" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[254118] = {
 				names = { enUS = "Pattern: Radiant Sandals", esES = "Patrón: sandalias radiantes", esMX = "Patrón: sandalias radiantes" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
@@ -10952,7 +11430,7 @@ pack.categories.items = function()
 			[271624] = {
 				names = { enUS = "Enchanting Certification", esES = "Certificado de encantamiento", esMX = "Certificado de encantamiento" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
@@ -10972,7 +11450,7 @@ pack.categories.items = function()
 			[271627] = {
 				names = { enUS = "Tailoring Certification", esES = "Certificado de sastrería", esMX = "Certificado de sastrería" },
 				sources = {
-					{ "vendor", 248202, points = { { 1413, 4962, 2946 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248202, points = { { 1413, 4961, 2946 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
@@ -11005,6 +11483,7 @@ pack.categories.items = function()
 					{ "vendor", 3572, points = { { 1413, 6199, 3909 } }, price = 300 },
 					{ "vendor", 4574, points = { { 1458, 8125, 3079 } }, price = 300, faction = "Horde" },
 					{ "vendor", 5942, points = { { 1411, 5611, 7342 } }, price = 300, faction = "Horde" },
+					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 300, faction = "Horde" },
 				},
 			},
 			[273658] = {
@@ -11023,35 +11502,35 @@ pack.categories.items = function()
 			[274393] = {
 				names = { enUS = "Formula: Enchant Off Hand - Wisdom", esES = "Fórmula: Encantar mano secundaria - Sabiduría", esMX = "Fórmula: encantar mano izq.: sabiduría" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[274394] = {
 				names = { enUS = "Formula: Enchant 2H Weapon - Spellblasting", esES = "Formula: Enchant 2H Weapon - Spellblasting", esMX = "Formula: Enchant 2H Weapon - Spellblasting" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[274398] = {
 				names = { enUS = "Formula: Enchant Gloves - Superior Strength", esES = "Fórmula: Encantar guantes: fuerza excelente", esMX = "Fórmula: encantar guantes: fuerza excelente" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[274399] = {
 				names = { enUS = "Formula: Enchant Cloak - Agility", esES = "Fórmula: Encantar capa: agilidad", esMX = "Fórmula: encantar capa: agilidad" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
 			[274401] = {
 				names = { enUS = "Formula: Enchant Bracer - Greater Spellpower", esES = "Fórmula: Encantar brazales: poder con hechizos superior", esMX = "Fórmula: encantar brazales: poder con hechizos superior" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
@@ -11205,11 +11684,11 @@ pack.categories.items = function()
 					{ "vendor", 3158, points = { { 1411, 4259, 6741 } }, price = 25, faction = "Horde" },
 					{ "vendor", 3168, points = { { 1411, 5293, 4201 } }, price = 25, faction = "Horde" },
 					{ "vendor", 3187, points = { { 1411, 5637, 7381 } }, price = 25, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 25, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 25, faction = "Horde" },
 					{ "vendor", 3367, points = { { 1454, 5274, 3577 } }, price = 25, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 25, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 25, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 25, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 25, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 25, faction = "Horde" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 25, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 25, faction = "Alliance" },
@@ -11224,11 +11703,11 @@ pack.categories.items = function()
 					{ "vendor", 3158, points = { { 1411, 4259, 6741 } }, price = 25, faction = "Horde" },
 					{ "vendor", 3168, points = { { 1411, 5293, 4201 } }, price = 25, faction = "Horde" },
 					{ "vendor", 3187, points = { { 1411, 5637, 7381 } }, price = 25, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 25, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 25, faction = "Horde" },
 					{ "vendor", 3367, points = { { 1454, 5274, 3577 } }, price = 25, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 25, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 25, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 25, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 25, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 25, faction = "Horde" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 25, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 25, faction = "Alliance" },
@@ -11244,11 +11723,11 @@ pack.categories.items = function()
 					{ "vendor", 3158, points = { { 1411, 4259, 6741 } }, price = 25, faction = "Horde" },
 					{ "vendor", 3168, points = { { 1411, 5293, 4201 } }, price = 25, faction = "Horde" },
 					{ "vendor", 3187, points = { { 1411, 5637, 7381 } }, price = 25, faction = "Horde" },
-					{ "vendor", 3313, points = { { 1454, 4820, 8005 } }, price = 25, faction = "Horde" },
+					{ "vendor", 3313, points = { { 1454, 4809, 8031 } }, price = 25, faction = "Horde" },
 					{ "vendor", 3367, points = { { 1454, 5274, 3577 } }, price = 25, faction = "Horde" },
 					{ "vendor", 4561, points = { { 1458, 6417, 3789 } }, price = 25, faction = "Horde" },
 					{ "vendor", 4775, points = { { 1458, 6390, 4987 } }, price = 25, faction = "Horde" },
-					{ "vendor", 5817, points = { { 1454, 4793, 8002 } }, price = 25, faction = "Horde" },
+					{ "vendor", 5817, points = { { 1454, 4799, 8025 } }, price = 25, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 25, faction = "Horde" },
 					{ "vendor", 8363, points = { { 1456, 4051, 6345 } }, price = 25, faction = "Horde" },
 					{ "vendor", 8934, points = { { 1436, 5224, 5287 } }, price = 25, faction = "Alliance" },
@@ -11396,6 +11875,13 @@ pack.categories.items = function()
 				quests = { 86613 },
 				sources = {
 					{ "object", 665282, points = { { 1432, 6854, 5970 }, { 1432, 6955, 6266 }, { 1432, 7019, 6337 }, { 1432, 7239, 6168 } } },
+				},
+			},
+			[279186] = {
+				names = { esES = "Corazón latiente de Corazón tormentoso" },
+				quests = { 97985 },
+				sources = {
+					{ "npc", 270094, points = { { 1441, 5068, 4769 } }, loots = 1, times = 1, onQuest = true },
 				},
 			},
 			[279991] = {
@@ -11643,7 +12129,7 @@ pack.categories.items = function()
 			[289560] = {
 				names = { enUS = "Formula: Enchant Boots - Speed", esES = "Fórmula: encantar botas: velocidad", esMX = "Fórmula: encantar botas: velocidad" },
 				sources = {
-					{ "vendor", 248199, points = { { 1413, 4970, 2975 } }, extended = true, faction = "Horde" },
+					{ "vendor", 248199, points = { { 1413, 4967, 2974 } }, extended = true, faction = "Horde" },
 					{ "vendor", 256732, points = { { 1433, 1117, 7162 } }, extended = true, faction = "Alliance" },
 				},
 			},
@@ -11991,6 +12477,7 @@ pack.categories.items = function()
 			[3323] = { esES = "Horthus" },
 			[3329] = { esES = "Kor'jus" },
 			[3330] = { esES = "Muragus" },
+			[3331] = { esES = "Kareth" },
 			[3334] = { esES = "Rekkul" },
 			[3335] = { esES = "Hagrus" },
 			[3342] = { esES = "Shan'ti" },
@@ -12088,14 +12575,34 @@ pack.categories.items = function()
 			[3658] = { esES = "Lizzarik" },
 			[3682] = { esES = "Vrang Sangrevaje" },
 			[3705] = { esES = "Garraíz" },
+			[3713] = { esES = "Jinete de olas Colafuria" },
+			[3717] = { esES = "Hechicera Colafuria" },
+			[3743] = { esES = "Guerrero Maderiza" },
+			[3745] = { esES = "Abrecaminos Maderiza" },
+			[3746] = { esES = "Vigilante del cubil Maderiza" },
+			[3748] = { esES = "Chamán Maderiza" },
+			[3750] = { esES = "Totémico Maderiza" },
+			[3758] = { esES = "Sátiro Putredor" },
+			[3759] = { esES = "Pícaro Putredor" },
+			[3762] = { esES = "Jurapenas Putredor" },
+			[3763] = { esES = "Acechasombras Putredor" },
+			[3819] = { esES = "Acechador Espinaferal" },
+			[3823] = { esES = "Corredor Fangarra" },
+			[3824] = { esES = "Aullador Fangarra" },
+			[3833] = { esES = "Vindicador Cenarion" },
 			[3881] = { esES = "Grimtak" },
 			[3882] = { esES = "Zlagk" },
+			[3928] = { esES = "Babosa putrefacta" },
 			[3934] = { esES = "Tabernero Boorand Ventollano" },
 			[3937] = { esES = "Kira Cántico" },
 			[3988] = { esES = "Operador de Ventura y Cía." },
 			[3989] = { esES = "Leñero de Ventura y Cía." },
 			[3991] = { esES = "Deforestador de Ventura y Cía." },
+			[3993] = { esES = "Maquinista de Ventura y Cía." },
+			[3999] = { esES = "Cavador Cortaviento" },
+			[4003] = { esES = "Geomántico Cortaviento" },
 			[4005] = { esES = "Trepador Musgondo" },
+			[4006] = { esES = "Tejerred Musgondo" },
 			[4007] = { esES = "Escupeveneno Musgondo" },
 			[4017] = { esES = "Dragón vidente Wily" },
 			[4018] = { esES = "Antlered Maledictor" },
@@ -12114,10 +12621,17 @@ pack.categories.items = function()
 			[4043] = { esES = "Galthuk" },
 			[4051] = { esES = "Botánico Cenarion" },
 			[4053] = { esES = "Hija de Cenario" },
+			[4054] = { esES = "Hermana sonriente" },
 			[4057] = { esES = "Hijo de Cenarius" },
 			[4067] = { esES = "Corredor Crepuscular" },
+			[4070] = { esES = "Constructor de Ventura y Cía." },
 			[4082] = { esES = "Grawnal" },
+			[4085] = { esES = "Nizzik" },
+			[4113] = { esES = "Cavador Gravamorro" },
+			[4116] = { esES = "Vigilante Gravamorro" },
+			[4202] = { esES = "Gerenzo Silbillave" },
 			[4264] = { esES = "Matriarca Musgondo" },
+			[4273] = { esES = "Vigilante Ordanus" },
 			[4305] = { esES = "Kriggon Talsone" },
 			[4316] = { esES = "Can de manada Kolkar" },
 			[4553] = { esES = "Ronald Burch" },
@@ -12142,6 +12656,11 @@ pack.categories.items = function()
 			[4615] = { esES = "Katrina Estrellaliada" },
 			[4617] = { esES = "Thaddeus Webb" },
 			[4775] = { esES = "Felicia Doan" },
+			[4788] = { esES = "Sátiro Malarraíz" },
+			[4789] = { esES = "Pícaro Malarraíz" },
+			[4802] = { esES = "Sacerdote de las mareas Brazanegra" },
+			[4803] = { esES = "Oráculo Brazanegra" },
+			[4878] = { esES = "Montarr" },
 			[5109] = { esES = "Myra Tyrngaarde" },
 			[5190] = { esES = "Merill Agradablia" },
 			[5611] = { esES = "Posadero Morag" },
@@ -12184,6 +12703,7 @@ pack.categories.items = function()
 			[8934] = { esES = "Christopher Hewen" },
 			[9336] = { esES = "Jefe Encobre" },
 			[9549] = { esES = "Borand" },
+			[9551] = { esES = "Starn" },
 			[9553] = { esES = "Nadia Vernon" },
 			[10358] = { esES = "Sombra de Felicent" },
 			[10369] = { esES = "Trayexir" },
@@ -12200,6 +12720,11 @@ pack.categories.items = function()
 			[12043] = { esES = "Kulwia" },
 			[12196] = { esES = "Tabernero Kaylisk" },
 			[12432] = { esES = "Viejo mentovilo" },
+			[12579] = { esES = "Desgarrador Furia Sangrienta" },
+			[12676] = { esES = "Garrafilada" },
+			[12677] = { esES = "Shadumbra" },
+			[12856] = { esES = "Avanzado de Vallefresno" },
+			[12962] = { esES = "Wik'Tar" },
 			[13418] = { esES = "Kaymard Cobrellizco" },
 			[13420] = { esES = "Penney Cobrellizco" },
 			[13429] = { esES = "Nardstrum Cobrellizco" },
@@ -12254,6 +12779,7 @@ pack.categories.items = function()
 			[268238] = { esES = "Nordun Vistafirme" },
 			[268530] = { esES = "Matriarca Garrasangre" },
 			[268624] = { esES = "Asaltante Crines de Acero" },
+			[270094] = { esES = "Corazón Atronador" },
 			[275437] = { esES = "Déspota oscuro" },
 			[275662] = { esES = "Explorador Látigo de Ira" },
 			[275663] = { esES = "Ayudante Látigo de Ira" },
@@ -12289,6 +12815,7 @@ pack.categories.items = function()
 			[3767] = { esES = "Hoguera" },
 			[3768] = { esES = "Frágil: evitar golpes" },
 			[13891] = { esES = "Reptilia" },
+			[19018] = { esES = "Almeja gigante" },
 			[19020] = { esES = "Caja de colección de piezas" },
 			[19541] = { esES = "Huevos de Musgondo" },
 			[19542] = { esES = "Huevos de Musgondo" },
@@ -12307,6 +12834,9 @@ pack.categories.items = function()
 			[178087] = { esES = "Pico de Thazz'ril" },
 			[178104] = { esES = "Cristal de resonita" },
 			[178106] = { esES = "Cristal de resonita" },
+			[178184] = { esES = "Zafiro de Aku'Mai" },
+			[178186] = { esES = "Zafiro de Aku'Mai" },
+			[178195] = { esES = "Aceite de los Grito de Guerra" },
 			[405879] = { esES = "Manual de la Sociedad de Boticarios" },
 			[407566] = { esES = "Tomo goblin" },
 			[409501] = { esES = "Compendio de Dalaran" },
@@ -12351,7 +12881,14 @@ pack.categories.items = function()
 			[383] = { enUS = "The Dry Hills", esES = "Las Colinas Áridas", esMX = "Las Colinas Áridas" },
 			[386] = { enUS = "The Forgotten Pools", esES = "Las Charcas del Olvido", esMX = "Las Charcas del Olvido" },
 			[387] = { enUS = "Lushwater Oasis", esES = "Oasis Aguaverde", esMX = "Oasis Aguaverde" },
+			[414] = { enUS = "The Zoram Strand", esES = "La Ensenada de Zoram", esMX = "La Ensenada de Zoram" },
+			[415] = { enUS = "Astranaar", esES = "Astranaar", esMX = "Astranaar" },
+			[425] = { enUS = "Moonwell", esES = "Poza de la Luna", esMX = "Poza de la Luna" },
+			[426] = { enUS = "Raynewood Retreat", esES = "Refugio de la Algaba", esMX = "Refugio de la Algaba" },
+			[428] = { enUS = "Night Run", esES = "Senda de la Noche", esMX = "Senda de la Noche" },
+			[432] = { enUS = "The Dor'Danil Barrow Den", esES = "El Túmulo de Dor'danil", esMX = "El Túmulo de Dor'danil" },
 			[461] = { enUS = "Windshear Crag", esES = "Risco Cortaviento", esMX = "Risco Cortaviento" },
+			[463] = { enUS = "Cragpool Lake", esES = "Lago del Peñasco", esMX = "Lago del Peñasco" },
 			[464] = { enUS = "Mirkfallon Lake", esES = "Lago Mirkfallon", esMX = "Lago Mirkfallon" },
 			[465] = { enUS = "The Charred Vale", esES = "La Vega Carbonizada", esMX = "La Vega Carbonizada" },
 			[467] = { enUS = "Stonetalon Peak", esES = "Cima del Espolón", esMX = "Cima del Espolón" },
@@ -12362,6 +12899,10 @@ pack.categories.items = function()
 			[819] = { enUS = "Windfury Ridge", esES = "Cresta Viento Furioso", esMX = "Cresta Viento Furioso" },
 			[820] = { enUS = "The Golden Plains", esES = "Las Llanuras Doradas", esMX = "Las Llanuras Doradas" },
 			[1076] = { enUS = "Webwinder Path", esES = "Senda de las Tejedoras", esMX = "Senda de las Tejedoras" },
+			[2077] = { enUS = "Twilight Vale", esES = "Vega Crepuscular", esMX = "Vega Crepuscular" },
+			[2078] = { enUS = "Twilight Shore", esES = "Orilla Crepuscular", esMX = "Orilla Crepuscular" },
+			[2359] = { enUS = "Greenpaw Village", esES = "Poblado Zarpaverde", esMX = "Poblado Zarpaverde" },
+			[2457] = { enUS = "Nightsong Woods", esES = "Bosque Arrullanoche", esMX = "Bosque Arrullanoche" },
 			[2537] = { enUS = "Grimtotem Post", esES = "Poblado Tótem Siniestro", esMX = "Poblado Tótem Siniestro" },
 			[2538] = { enUS = "Camp Aparaje", esES = "Campamento Aparaje", esMX = "Campamento Aparaje" },
 			[2540] = { enUS = "Boulderslide Ravine", esES = "Barranco del Alud", esMX = "Barranco del Alud" },

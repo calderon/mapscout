@@ -88,6 +88,9 @@ pack.categories.gathering = function()
 				book = {
 					[409711] = { 7441, 8571 },
 				},
+				treasure = {
+					[2849] = { 7249, 6310 },
+				},
 			},
 		},
 		-- [objectID] = { items = { itemID, ... }, quests = { questID, ... } }: what a book gives,

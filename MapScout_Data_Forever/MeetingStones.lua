@@ -27,6 +27,9 @@ pack.categories.meetingstones = function()
 			[1436] = {
 				{ "meetingstone", 4153, 7223, { 799 } },
 			},
+			[1440] = {
+				{ "meetingstone", 1530, 1553, { 801, 1604 } },
+			},
 			[1454] = {
 				{ "meetingstone", 5133, 4923, { 798 } },
 			},
@@ -43,10 +46,12 @@ pack.categories.meetingstones = function()
 			[798] = { enUS = "Ragefire Chasm", esES = "Sima Ígnea", esMX = "Sima Ígnea" },
 			[799] = { enUS = "Deadmines", esES = "Minas de la Muerte", esMX = "Minas de la Muerte" },
 			[800] = { enUS = "Shadowfang Keep", esES = "Castillo de Colmillo Oscuro", esMX = "Castillo de Colmillo Oscuro" },
+			[801] = { enUS = "Blackfathom Deeps", esES = "Cavernas de Brazanegra", esMX = "Cavernas de Brazanegra" },
 			[805] = { enUS = "Scarlet Monastery - Graveyard", esES = "Monasterio Escarlata - Cementerio", esMX = "Monasterio Escarlata - Cementerio" },
 			[827] = { enUS = "Scarlet Monastery - Armory", esES = "Monasterio Escarlata - Armería", esMX = "Monasterio Escarlata - Arsenal" },
 			[828] = { enUS = "Scarlet Monastery - Cathedral", esES = "Monasterio Escarlata - Catedral", esMX = "Monasterio Escarlata - Catedral" },
 			[829] = { enUS = "Scarlet Monastery - Library", esES = "Monasterio Escarlata - Biblioteca", esMX = "Monasterio Escarlata - Biblioteca" },
+			[1604] = { enUS = "Blackfathom Deeps", esES = "Cavernas de Brazanegra", esMX = "Cavernas de Brazanegra" },
 			[1982] = { enUS = "Ruins of Lordaeron", esES = "Ruinas de Lordaeron", esMX = "Ruinas de Lordaeron" },
 			[1983] = { enUS = "City of Dalaran", esES = "Ciudad de Dalaran", esMX = "Ciudad de Dalaran" },
 			[1984] = { enUS = "Hall of Thanes", esES = "Salón de los Feudales", esMX = "Salón de Señores Feudales" },

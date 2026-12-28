@@ -5,7 +5,7 @@
 -- Source: instance 34: harvest (in game, average of 4 entries)
 -- Source: instance 36: DungeonJournal by Exehn (with permission)
 -- Source: instance 43: harvest (in game, average of 4 entries)
--- Source: instance 48: DungeonJournal by Exehn (with permission)
+-- Source: instance 48: harvest (in game, average of 6 entries)
 -- Source: instance 70: DungeonJournal by Exehn (with permission)
 -- Source: instance 90: DungeonJournal by Exehn (with permission)
 -- Source: instance 109: DungeonJournal by Exehn (with permission)
@@ -45,7 +45,7 @@ pack.categories.dungeons = function()
 			[36] = { "dungeon", 1436, 4250, 7170, 16 },
 			[43] = { "dungeon", 1414, 5239, 5523, 17 },
 			[47] = { "dungeon", 1414, 5089, 7035, 24 },
-			[48] = { "dungeon", 1440, 1450, 1420, 22 },
+			[48] = { "dungeon", 1414, 4434, 3485, 22 },
 			[70] = { "dungeon", 1418, 4430, 1200, 35 },
 			[90] = { "dungeon", 1426, 2430, 3980, 25 },
 			[109] = { "dungeon", 1435, 6950, 5350, 45 },

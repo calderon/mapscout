@@ -46,14 +46,14 @@ KINDS = ("bank", "auction", "inn", "mailbox", "stable", "repair", "barber", "tra
 # left out without a report.
 GUARD_WORDS = {
     "bank": ("banco", "bank", "the bank"),
-    "auction": ("casa de subastas", "auction house", "the auction house"),
+    "auction": ("casa de subastas", "la casa de subastas", "auction house", "the auction house"),
     "inn": ("la posada", "posada", "the inn", "inn"),
     "mailbox": ("buzon", "mailbox", "the mailbox"),
-    "stable": ("maestro de establos", "stable master", "the stable master"),
+    "stable": ("maestro de establos", "el maestro de establos", "stable master", "the stable master"),
     "barber": ("peluqueria", "barberia", "barber", "the barber", "barbershop", "barber shop"),
     "transmog": ("transfigurador", "transfiguradora", "transfiguracion", "transmogrifier", "the transmogrifier",
                  "transmogrification"),
-    "guild": ("maestro de la hermandad", "guild master", "the guild master"),
+    "guild": ("maestro de la hermandad", "el maestro de la hermandad", "guild master", "the guild master"),
     "battle": ("maestro de batalla", "maestros de batalla", "battlemaster", "battlemasters", "battle master"),
 }
 # The battlegrounds a battlemaster sends to (the guard's submenu, plain)
@@ -65,6 +65,9 @@ BATTLEGROUNDS = {
 GUARD_LATER = (
     "instructor", "maestro de grifos", "tren subterraneo", "trainer", "gryphon master", "wind rider master",
     "flight master", "deeprun tram", "zeppelin master", "bat handler", "hippogryph master",
+    "maestro de jinetes del viento", "el maestro de jinetes del viento",
+    # an NPC's own options, not a guard's answer (a vendor, a flight master: Orgrimmar, 2026-12-27)
+    "me gustaria comprarte algo.", "necesito un transporte!",
 )
 NPC_SERVICES = {"bank": "bank", "auction": "auction", "innkeeper": "inn", "stable": "stable", "repair": "repair",
                 "guild": "guild", "battlemaster": "battle", "transmog": "transmog"}
