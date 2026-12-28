@@ -23,14 +23,44 @@ when MIN_CONTRIBUTORS players reported it on that map, wherever, with all
 their places (and spawns) in "seen", so the generator marks it as walking
 (roams.py). Places of different spawns are never compared: NPCs that share
 an ID (every Ironforge mountaineer) stand still each on its spot.
+
+Recent reports weigh more (#682): each report's "weight" halves every
+HALF_LIFE_DAYS from the day it was sent (the day in its file's path) to the
+newest report's day (weight(); no day: 1). When reports disagree, the
+heavier side wins: a field's value (a name, a title) is the one with most
+weight; and when one thing has several agreed places, one whose reports are
+all older than every report of a heavier one is left out (it moved: an NPC
+the game put elsewhere). MIN_CONTRIBUTORS still counts players, not weight.
 """
 
+import datetime
 import statistics
 from collections import Counter, OrderedDict
 
 import roams
 
 MIN_CONTRIBUTORS = 2
+HALF_LIFE_DAYS = 90  # a report weighs half as much this many days older than the newest (#682)
+
+
+def weight(day, newest):
+    """A report's weight: 1 on the newest report's day, half every
+    HALF_LIFE_DAYS before it; 1 without days (datetime.date or "YYYY-MM-DD")"""
+    if not day or not newest:
+        return 1.0
+    day, newest = _date(day), _date(newest)
+    if not day or not newest:
+        return 1.0
+    return 0.5 ** (max((newest - day).days, 0) / HALF_LIFE_DAYS)
+
+
+def _date(value):
+    if isinstance(value, datetime.date):
+        return value
+    try:
+        return datetime.date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return None
 
 # Yards within which two reports are the same place, as Core/PackCheck.lua
 YARDS = {"npcs": 10, "objects": 10, "directions": 10, "entrances": 20, "graveyards": 20, "sightings": 10}
@@ -46,7 +76,7 @@ KEYS = {
 }
 
 # Fields that are not the place: the most common value in a group wins
-POSITION = ("uiMap", "x", "y", "seen", "contributor", "at", "key")
+POSITION = ("uiMap", "x", "y", "seen", "contributor", "at", "key", "weight", "day")
 
 
 def groups(rows, yards, distance):
@@ -82,11 +112,53 @@ def middle(group):
     return round(statistics.median(xs), 4), round(statistics.median(ys), 4)
 
 
+def _weight(row):
+    value = row.get("weight")
+    return 1.0 if value in (None, "") else float(value)
+
+
 def _common(group, field):
-    values = Counter(str(r.get(field, "")) for r in group if str(r.get(field, "")) != "")
+    """The value with most weight (#682: recent reports weigh more)"""
+    values = Counter()
+    for r in group:
+        value = str(r.get(field, ""))
+        if value != "":
+            values[value] += _weight(r)
     if not values:
         return ""
     return sorted(values.items(), key=lambda item: (-item[1], item[0]))[0][0]
+
+
+def group_weight(group):
+    """Each player once, with their heaviest (newest) report"""
+    best = {}
+    for row in group:
+        best[row["contributor"]] = max(best.get(row["contributor"], 0), _weight(row))
+    return sum(best.values())
+
+
+def _days(group):
+    return [d for d in (_date(r.get("day")) for r in group if r.get("day")) if d]
+
+
+def current(found):
+    """The groups of one thing that still hold (#682): a group whose reports
+    are all older than every report of a heavier group is left out (the
+    thing moved there). Groups without days all stay."""
+    out = []
+    for group in found:
+        days = _days(group)
+        moved = False
+        for other in found:
+            if other is group:
+                continue
+            other_days = _days(other)
+            if days and other_days and max(days) < min(other_days) and group_weight(group) < group_weight(other):
+                moved = True
+                break
+        if not moved:
+            out.append(group)
+    return out
 
 
 def _summary(group):
@@ -197,7 +269,16 @@ def agree(name, rows, ours, distance, minimum=None):
             for row in by_key[key]:
                 review.append(_review(name, key, [row], "map size unknown"))
             continue
+        # a place left by something that moved goes (#682): only among the
+        # groups with enough players, so a place still without them takes over
+        # only once enough new reports came in
+        enough = [g for g in found if len({r["contributor"] for r in g}) >= minimum]
+        kept = current(enough)
+        stale = [g for g in enough if not any(g is k for k in kept)]
         for group in sorted(found, key=lambda g: (-len({r["contributor"] for r in g}), middle(g))):
+            if any(group is g for g in stale):
+                review.append(_review(name, key, group, "moved: newer reports agree on another place"))
+                continue
             players = len({r["contributor"] for r in group})
             row = _summary(group)
             if _near_ours(name, key, (row["uiMap"], row["x"], row["y"]), ours, distance):

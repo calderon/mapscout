@@ -127,12 +127,16 @@ def _number(value):
 FOLLOWERS = {"objectactivities", "questtext", "questobjective", "questwho"}
 
 
-def reports(texts, others=None, unknown=None):
+def reports(texts, others=None, unknown=None, days=None, weights=None):
     """{harvest file: [row with its "contributor"]} of the places in the
     inner texts, and [problem]. others, when given, gets {kind: [(text ID,
     contributor, saved-like record)]} of the other kinds (see RULES);
-    unknown, {tag: lines} of the kinds with no rule"""
+    unknown, {tag: lines} of the kinds with no rule. days: {text: the day it
+    was sent}; each row gets its "day" and "weight" (consensus.weight, #682),
+    and weights, when given, {text ID: (weight, day)}"""
     out = {name: [] for name, _ in PLACES.values()}
+    days = days or {}
+    newest = max(days.values()) if days else None
     problems = []
     seen_texts = set()
     for text in texts:
@@ -144,6 +148,10 @@ def reports(texts, others=None, unknown=None):
         if text_id in seen_texts:
             continue  # the same text sent twice counts once
         seen_texts.add(text_id)
+        day = days.get(text, "")
+        heft = consensus.weight(day, newest)
+        if weights is not None:
+            weights[text_id] = (heft, day)
         contributor, _, records = parsed
         last = None
         quest = None
@@ -172,21 +180,26 @@ def reports(texts, others=None, unknown=None):
             ui_map, x, y = _number(row["uiMap"]), _number(row["x"]), _number(row["y"])
             if not ui_map or x is None or y is None:
                 continue
-            row.update(uiMap=int(ui_map), x=x, y=y, contributor=contributor)
+            row.update(uiMap=int(ui_map), x=x, y=y, contributor=contributor, weight=heft, day=day)
             out[name].append(row)
             last = row if tag == "object" else None
     return out, problems
 
 
-def read_folder(folder):
+def read_folder(folder, days=None):
     """The inner texts of contributions/**/*.txt (agreed/ apart), and [(file,
-    problem)]"""
+    problem)]. days, when given, gets {text: the day in its file's name}
+    (the Worker names them "2026-12-22-<id>.txt")"""
     texts, problems = [], []
     for path in sorted(glob.glob(os.path.join(folder, "**", "*.txt"), recursive=True)):
         if os.path.relpath(path, folder).split(os.sep)[0] == AGREED:
             continue
         with open(path, encoding="utf-8") as source:
             found, wrong = blocks(source.read())
+        day = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(path))
+        if days is not None and day:
+            for text in found:
+                days.setdefault(text, day.group(1))
         texts += found
         problems += [(os.path.relpath(path, folder), p) for p in wrong]
     return texts, problems
@@ -229,9 +242,10 @@ def import_branch(folder, ref="origin/contributions"):
 def build(folder, harvest_folder, distance):
     """Reads contributions/, applies each kind's rule and writes agreed/ and
     review.csv: ({file: agreed rows}, [review rows], [(file, problem)])"""
-    texts, problems = read_folder(folder)
+    days, weights = {}, {}
+    texts, problems = read_folder(folder, days)
     others, unknown = {}, {}
-    found, wrong = reports(texts, others, unknown)
+    found, wrong = reports(texts, others, unknown, days, weights)
     problems += [("", p) for p in wrong]
     problems += [("", "%d line(s) of kind %r with no rule (newer than this generator?)" % (n, tag))
                  for tag, n in sorted(unknown.items())]
@@ -241,11 +255,12 @@ def build(folder, harvest_folder, distance):
         agreed[name], left = consensus.agree(name, rows, ours, distance)
         review += left
     agreed.update(added(others))
-    agreed["creature_sightings"], left = grouped_sightings(others, harvest_folder, distance)
+    agreed["creature_sightings"], left = grouped_sightings(others, harvest_folder, distance, weights)
     review += left
-    agreed["vendor_items"], left = voted("stock", others, vendors.read(harvest_folder, extra=False))
+    agreed["vendor_items"], left = voted("stock", others, vendors.read(harvest_folder, extra=False), weights=weights)
     review += left
-    agreed["trainer_spells"], left = voted("training", others, trainerspells.read(harvest_folder, extra=False))
+    agreed["trainer_spells"], left = voted("training", others, trainerspells.read(harvest_folder, extra=False),
+                                           weights=weights)
     review += left
     agreed["quests"], left = agreed_quests(others, quests.read(harvest_folder, extra=False))
     review += left
@@ -490,12 +505,13 @@ def added(others):
     return out
 
 
-def grouped_sightings(others, harvest_folder, distance):
+def grouped_sightings(others, harvest_folder, distance, weights=None):
     """(agreed sighting rows, review rows): grouped like NPCs (#177)"""
     rows = []
     for key, row in creatures.sightings_from_saved(_saved(others.get("sighting", []))).items():
         text_id = key.split(":")[1]
         row["contributor"] = _contributors(others, "sighting").get(text_id, text_id)
+        row["weight"], row["day"] = (weights or {}).get(text_id, (1.0, ""))
         rows.append(row)
     ours = list(creatures.read_sightings(harvest_folder, extra=False).values())
     agreed, review = consensus.agree("sightings", rows, ours, distance)
@@ -511,16 +527,26 @@ def _most(values):
     return sorted(counts.items(), key=lambda item: (-item[1], str(item[0])))[0][0]
 
 
-def voted(tag, others, ours, minimum=None):
+def _heaviest(pairs):
+    """The value with most weight of [(value, weight)] (#682)"""
+    totals = Counter()
+    for value, heft in pairs:
+        totals[value] += heft
+    return sorted(totals.items(), key=lambda item: (-item[1], str(item[0])))[0][0]
+
+
+def voted(tag, others, ours, minimum=None, weights=None):
     """(agreed rows {(npc, id): row}, review rows) of a vendor's stock or a
     trainer's spells: a row enters when enough players saw it there; each
-    field keeps the most reported value; ours (the harvest's keys) win"""
+    field keeps the value with most weight (#682: recent reports weigh more;
+    weights: {text ID: (weight, day)}); ours (the harvest's keys) win"""
     minimum = consensus.MIN_CONTRIBUTORS if minimum is None else minimum
     module = vendors if tag == "stock" else trainerspells
     seen = OrderedDict()
-    for _, contributor, record in others.get(tag, []):
+    for text_id, contributor, record in others.get(tag, []):
+        heft = (weights or {}).get(text_id, (1.0, ""))[0]
         for key, row in module.from_saved({record["npc"]: record}).items():
-            seen.setdefault(key, {})[contributor] = row  # a player's latest
+            seen.setdefault(key, {})[contributor] = (row, heft)  # a player's latest
     agreed, review = {}, []
     for key, by_player in seen.items():
         if key in ours:
@@ -530,7 +556,7 @@ def voted(tag, others, ours, minimum=None):
                            "reports": len(by_player), "why": "only %d of %d players" % (len(by_player), minimum)})
             continue
         rows = list(by_player.values())
-        agreed[key] = {column: _most(row.get(column, "") for row in rows) for column in module.COLUMNS}
+        agreed[key] = {column: _heaviest((row.get(column, ""), heft) for row, heft in rows) for column in module.COLUMNS}
     return agreed, review
 
 
