@@ -79,6 +79,42 @@ class Consensus(unittest.TestCase):
                          "contributor": contributor})
         return rows
 
+    def dated(self, *reports):
+        """rows of (contributor, x, y, day, name), weighed as contributions.reports does"""
+        newest = max(r[3] for r in reports)
+        return [{"npc": "2455", "name": name, "services": "bank", "uiMap": 1453, "x": x, "y": y, "contributor": c,
+                 "day": day, "weight": consensus.weight(day, newest)} for c, x, y, day, name in reports]
+
+    def test_a_report_weighs_half_every_half_life(self):
+        self.assertEqual(1.0, consensus.weight("2026-12-28", "2026-12-28"))
+        self.assertAlmostEqual(0.5, consensus.weight("2026-09-29", "2026-12-28"))
+        self.assertAlmostEqual(0.25, consensus.weight("2026-07-01", "2026-12-28"), places=2)
+        self.assertEqual(1.0, consensus.weight("", "2026-12-28"))  # no day: as before
+        self.assertEqual(1.0, consensus.weight("2026-12-28", None))
+
+    def test_a_moved_npc_takes_the_new_place_once_enough_new_reports_come_in(self):
+        old = [("a", 0.2, 0.2, "2026-01-10", "Banquero"), ("b", 0.2, 0.201, "2026-01-12", "Banquero")]
+        one_new = old + [("c", 0.8, 0.8, "2026-12-20", "Banquero")]
+        agreed, _ = consensus.agree("npcs", self.dated(*one_new), [], flat)
+        self.assertEqual([(0.2, 0.2005)], [(r["x"], r["y"]) for r in agreed])  # one player: the old place stays
+        two_new = one_new + [("d", 0.8, 0.801, "2026-12-22", "Banquero")]
+        agreed, review = consensus.agree("npcs", self.dated(*two_new), [], flat)
+        self.assertEqual([(0.8, 0.8005)], [(r["x"], r["y"]) for r in agreed])
+        self.assertIn("moved: newer reports agree on another place", [r["why"] for r in review])
+
+    def test_two_places_reported_at_the_same_time_both_stay(self):
+        rows = self.dated(("a", 0.2, 0.2, "2026-12-01", "Banquero"), ("b", 0.2, 0.2, "2026-12-20", "Banquero"),
+                          ("c", 0.8, 0.8, "2026-12-02", "Banquero"), ("d", 0.8, 0.8, "2026-12-03", "Banquero"),
+                          ("e", 0.8, 0.8, "2026-12-21", "Banquero"))
+        agreed, _ = consensus.agree("npcs", rows, [], flat)
+        self.assertEqual(2, len(agreed[0]["seen"].split()))  # another spawn, not a move
+
+    def test_a_disagreement_goes_to_the_newer_side(self):
+        rows = self.dated(("a", 0.5, 0.5, "2025-12-01", "Banquero viejo"), ("b", 0.5, 0.5, "2025-12-02", "Banquero viejo"),
+                          ("c", 0.5, 0.5, "2026-12-20", "Banquero nuevo"))
+        agreed, _ = consensus.agree("npcs", rows, [], flat)
+        self.assertEqual("Banquero nuevo", agreed[0]["name"])  # two a year old weigh less than one now
+
     def test_two_players_close_together_agree_on_the_median(self):
         rows = self.reports(("a", 0.500, 0.500), ("b", 0.504, 0.502), ("c", 0.502, 0.506))
         agreed, review = consensus.agree("npcs", rows, [], flat)
@@ -309,6 +345,19 @@ class OtherKinds(unittest.TestCase):
         agreed, review, _, _, _ = self.build(seen("a", 0.5), seen("b", 0.502), seen("c", 0.9))
         self.assertEqual([("61", 0.501)], [(r["npc"], r["x"]) for r in agreed["creature_sightings"].values()])
         self.assertEqual(["sightings"], [r["kind"] for r in review])
+
+    def test_the_newer_price_wins_with_the_days_of_the_files(self):
+        root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, root)
+        folder, harvest_folder = os.path.join(root, "contributions"), os.path.join(root, "harvest")
+        harvest.merge(harvest_folder, {name: {} for name in harvest.FILES})
+        for day, contributor, price in (("2025-11-01", "a", 10), ("2025-11-02", "b", 10), ("2026-12-20", "c", 12)):
+            path = os.path.join(folder, day[:4], day[5:7], "%s-%s.txt" % (day, contributor))
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as out:
+                out.write(plain(text(contributor, "stock\t1214\tesES\tAldren\t2320:%d:1::" % price)))
+        agreed, _, _ = contributions.build(folder, harvest_folder, flat)
+        self.assertEqual(12, agreed["vendor_items"][(1214, 2320)]["price"])
 
     def test_a_vendors_item_needs_enough_players_and_keeps_the_most_reported_price(self):
         def stock(c, price):
