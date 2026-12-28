@@ -299,6 +299,35 @@ end
 -- The card's lines of what a creature drops: quest items first, then by name
 -- (not by quality: it comes from the game bit by bit, the list would move),
 -- each with how often it drops when counted (#625)
+-- What drops inside a dungeon (#733): its items, those that drop most first
+function ResultDetails.InsideLines(instanceID, all)
+	local packs, Items = ns.Packs, ns.Items
+	local data = packs and packs.IsBuilt and packs.IsBuilt("items") and packs.Get("items")
+	if not (data and Items and Items.Inside) then
+		return {}
+	end
+	local found = Items.Inside(data, instanceID)
+	local ids = {}
+	for itemID in pairs(found) do
+		ids[#ids + 1] = itemID
+	end
+	local rows = namedItems(ids, data)
+	local function rate(row)
+		return Items.Rate(found[row.id])
+	end
+	table.sort(rows, function(a, b)
+		local ra, rb = rate(a), rate(b)
+		if (ra ~= nil) ~= (rb ~= nil) then
+			return ra ~= nil
+		end
+		if ra and ra.value ~= rb.value then
+			return ra.value > rb.value
+		end
+		return a.name < b.name
+	end)
+	return itemLines(rows, all, nil, rate)
+end
+
 function ResultDetails.DropLines(npcID, all)
 	local found, order, data = ResultDetails.Drops(npcID)
 	local rows = namedItems(order, data)
@@ -611,6 +640,9 @@ function ResultDetails.Build(result, opts)
 	add(L.DETAILS_QUESTS, questLines(result))
 	if creature and type(entry.id) == "number" then
 		add(L.DETAILS_DROPS, ResultDetails.DropLines(entry.id, opts and opts.allSources))
+	end
+	if result.item.provider == "dungeons" and type(entry.instance) == "number" then -- #733
+		add(L.DETAILS_INSIDE, ResultDetails.InsideLines(entry.instance, opts and opts.allSources))
 	end
 	-- a service's or trainer's NPC (#594): what it sells and what it teaches;
 	-- while that data is still being built (right after login), it says so

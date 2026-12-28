@@ -145,6 +145,54 @@ describe("UI/ResultDetails.lua", function()
 			texts)
 	end)
 
+	it("lists what drops inside a dungeon, those that drop most first (#733)", function()
+		StubGlobals({
+			C_Item = {
+				GetItemNameByID = function() return nil end,
+				GetItemQualityByID = function() return 1 end,
+				GetItemIconByID = function() return 133000 end,
+				GetItemInfoInstant = function(id) return id, nil, nil, nil, nil, 7 end,
+			},
+			ITEM_QUALITY_COLORS = { [1] = { hex = "|cffffffff" } },
+		})
+		local DATA = { items = {
+			[5504] = { names = { esES = "Carne de almeja ácida" }, sources = { { "instance", 48, loots = 75, times = 3 } } },
+			[730] = { names = { esES = "Ojo de murloc" }, sources = { { "instance", 48, loots = 75, times = 15 } } },
+			[2589] = { names = { esES = "Paño de lino" }, sources = { { "npc", 116 }, { "instance", 48 } } }, -- no count
+			[7] = { names = { esES = "De otra" }, sources = { { "instance", 33, loots = 9, times = 9 } } },
+		} }
+		ns.Packs = { IsBuilt = function() return true end, Get = function() return DATA end }
+		ns.Index = { Items = function() return {} end }
+		ns.Items = {
+			Rate = function(row) return row and row.loots and { text = row.times .. "/" .. row.loots, value = row.times / row.loots } or nil end,
+			Inside = function(data, id)
+				local found = {}
+				for itemID, item in pairs(data.items) do
+					for _, row in ipairs(item.sources) do
+						if row[1] == "instance" and row[2] == id then
+							found[itemID] = row
+						end
+					end
+				end
+				return found
+			end,
+		}
+		local dungeon = result({ id = 48, instance = 48, name = "Cavernas de Brazanegra", areas = false }, "dungeons")
+		local inside
+		for _, section in ipairs(ns.ResultDetails.Build(dungeon).sections) do
+			if section.title == ns.L.DETAILS_INSIDE then
+				inside = section.lines
+			end
+		end
+		local texts = {}
+		for i, line in ipairs(inside) do
+			texts[i] = line.text .. " | " .. tostring(line.rate)
+		end
+		assert.are.same({ "|T133000:14:14:0:0|t |cffffffffOjo de murloc|r | 15/75",
+			"|T133000:14:14:0:0|t |cffffffffCarne de almeja ácida|r | 3/75",
+			"|T133000:14:14:0:0|t |cffffffffPaño de lino|r | nil" }, texts)
+	end)
+
 	it("lists the quests of the log that ask to kill a creature", function()
 		objectives = { { "Trampero Defias", "12:1" }, { "Trampero Defias", "12:2" }, { "Kobold", "60:1" } }
 		local card = ns.ResultDetails.Build(result())

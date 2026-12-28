@@ -301,10 +301,15 @@ def main(argv=None):
     item_subzones = subzones.rates(in_subzones, subzones.corpses(loot_rows), lootcounts.totals(loot_rows))
     subzone_names = places.area_names({locale: tables.rows("AreaTable", locale) for locale in LOCALES},
                                       {r[0] for found in item_subzones.values() for r in found})
+    # what drops inside dungeons and raids (#733): the dungeon is the source,
+    # at its checked entrance, with the loot counts of the creatures seen inside
+    inside = subzones.creature_instances(found_areas)
+    item_inside = subzones.rates(inside, subzones.corpses(loot_rows), lootcounts.totals(loot_rows))
+    entrances = {e[0]: (e[2], e[3], e[4]) for e in found if e[2]}
     count = items.write_pack(os.path.join(OUT, "Items.lua"), args.build, date,
                              items.pack(found_areas, item_names, items.quests(quest_rows), vendor_sources, sold_names,
-                                        lootcounts.totals(loot_rows)),
-                             found_names, vendors.holiday_names(HARVEST), item_subzones, subzone_names)
+                                        lootcounts.totals(loot_rows), entrances, item_inside),
+                             found_names, vendors.holiday_names(HARVEST), item_subzones, subzone_names, names)
     print("Items.lua: %d subzone rates of %d items" % (sum(len(v) for v in item_subzones.values()),
                                                      len(item_subzones)))
     print("Items.lua: %d items (%d sold by %d vendors)" % (

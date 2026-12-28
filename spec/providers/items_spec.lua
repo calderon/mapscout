@@ -154,6 +154,29 @@ describe("Providers/Items.lua", function()
 		ns.Lookups = nil
 	end)
 
+	it("gives what drops inside a dungeon that dungeon as its source, at its entrance, with its rate (#733)", function()
+		start()
+		local data = {
+			items = { [5504] = { names = { esES = "Carne de almeja ácida" }, sources = {
+				{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4819, 4820, 4821, 99 }, loots = 75, times = 3 },
+			} } },
+			npcs = { [4819] = { esES = "Oráculo Brazanegra" }, [4820] = { esES = "Pescador Aku'mai" },
+				[4821] = { esES = "Tercera" } }, -- 99: no name
+			instances = { [48] = { esES = "Cavernas de Brazanegra", enUS = "Blackfathom Deeps" } },
+		}
+		local cave = ns.Items.Source(data, 5504, data.items[5504].sources[1], "esES")
+		assert.are.equal("Cavernas de Brazanegra", cave.name)
+		assert.are.equal("Dentro de la mazmorra · Oráculo Brazanegra, Pescador Aku'mai y 1 más", cave.subtitle)
+		assert.are.equal("4 %", cave.rate.text)
+		assert.are.equal(1414, cave.mapID) -- its entrance
+		assert.are.equal(ns.Items.SOURCE_ICONS.instance, cave.icon)
+		assert.are.same({ [5504] = data.items[5504].sources[1] }, ns.Items.Inside(data, 48))
+		assert.are.same({}, ns.Items.Inside(data, 33))
+		data.instances = {}
+		assert.are.equal("Una mazmorra", ns.Items.Source(data, 5504, { "instance", 48 }, "esES").name)
+		assert.are.equal("Dentro de la mazmorra", ns.Items.Source(data, 5504, { "instance", 48 }, "esES").subtitle)
+	end)
+
 	it("adds another source's chests and containers only to an item the pack has no source of (#734)", function()
 		start()
 		local chest = ns.Items.DropSource("object", 900, "Cofre maltrecho")

@@ -28,7 +28,7 @@ import lua
 import questitems
 from geo import to_int
 
-KINDS = ("npc", "object", "item", "vendor")
+KINDS = ("npc", "object", "item", "vendor", "instance")  # instance: what drops inside a dungeon (#733)
 VENDOR_FIELDS = ("price", "quantity", "limited", "extended", "faction", "holiday")
 
 
@@ -101,22 +101,38 @@ def rate(rates, npc, item):
     return (loots, times, True)
 
 
-def pack(area_rows, item_names, item_quests=None, vendor_sources=None, sold_names=None, rates=None):
+def pack(area_rows, item_names, item_quests=None, vendor_sources=None, sold_names=None, rates=None, entrances=None,
+         inside_rates=None):
     """{item: {"names", "quests", "sources": [{"kind", "id", "areas",
     "points"}]}} for the pack, from the rows of item_drops.csv and the
     vendors (vendors.sources); items with no name are left out (an item only
     sold is named by sold_names, the client's). Sources sorted by kind and ID.
     rates (lootcounts.totals): a creature's source gets "loots", "times" and
-    "onQuest" (#625)."""
+    "onQuest" (#625). What drops inside a dungeon or raid (#733) is a source
+    of kind "instance": the instance's ID, its entrance as its point
+    (entrances: {instance: (uiMap, x, y)}, 0-10000; none when not checked),
+    the creatures seen dropping it there ("npcs") and, from inside_rates
+    ({item: [[instance, loots, times]]}, subzones.rates of the creatures seen
+    inside), its loots and times."""
     out = {}
     for row in area_rows:
         item = int(row["item"])
         if not item_names.get(item) or row["source"] not in KINDS:
             continue
-        if row["kind"] == "instance":
-            continue  # dropped inside a dungeon or raid (#432): no name nor place there, of no use to a player (#707)
         entry = out.setdefault(item, {"names": item_names[item], "quests": list((item_quests or {}).get(item, [])),
                                       "sources": [], "_by": {}})
+        if row["kind"] == "instance":  # inside a dungeon or raid (#432): the dungeon is the source (#733)
+            instance = int(row["instance"])
+            source = entry["_by"].get(("instance", instance))
+            if source is None:
+                place = (entrances or {}).get(instance)
+                source = {"kind": "instance", "id": instance, "areas": [], "points": [list(place)] if place else [],
+                          "npcs": set()}
+                entry["_by"][("instance", instance)] = source
+                entry["sources"].append(source)
+            if row["source"] == "npc":
+                source["npcs"].add(int(row["sourceID"]))
+            continue
         source_key = (row["source"], int(row["sourceID"]))
         source = entry["_by"].get(source_key)
         if source is None:
@@ -141,7 +157,13 @@ def pack(area_rows, item_names, item_quests=None, vendor_sources=None, sold_name
             entry["sources"].append(dict(source, areas=[], points=list(source["points"])))
     for item, entry in out.items():
         entry.pop("_by", None)
+        inside = {r[0]: r for r in (inside_rates or {}).get(item, [])}
         for source in entry["sources"]:
+            if source["kind"] == "instance":
+                source["npcs"] = sorted(source["npcs"])
+                if source["id"] in inside:
+                    source["loots"], source["times"] = inside[source["id"]][1], inside[source["id"]][2]
+                continue
             found = source["kind"] == "npc" and rate(rates, source["id"], item)
             if found:
                 source["loots"], source["times"] = found[0], found[1]
@@ -163,6 +185,10 @@ def used_names(items, found_names):
             name = found_names.get(kind, {}).get(source["id"])
             if kind in used and name:
                 used[kind][source["id"]] = name
+            for npc in source.get("npcs") or []:  # the creatures seen dropping it inside a dungeon (#733)
+                name = found_names.get("npc", {}).get(npc)
+                if name:
+                    used["npc"][npc] = name
     return used
 
 
@@ -170,11 +196,14 @@ def _names_text(by_locale):
     return "{ %s }" % ", ".join("%s = %s" % (locale, lua.string(name)) for locale, name in sorted(by_locale.items()))
 
 
-def write_pack(path, version, date, items, found_names, holiday_names=None, subzones=None, subzone_names=None):
+def write_pack(path, version, date, items, found_names, holiday_names=None, subzones=None, subzone_names=None,
+               instance_names=None):
     """Writes Items.lua; returns how many items. holiday_names: {holiday id:
     {locale: name}} (vendors.holiday_names), those a vendor source uses go in
     the pack (#595). subzones: subzones.rates ({item: [[areaID, loots,
-    times]]}, #680), with subzone_names ({locale: {areaID: name}})."""
+    times]]}, #680), with subzone_names ({locale: {areaID: name}});
+    instance_names: {locale: {instance: name}} of the dungeons sources are
+    inside (#733)."""
     used = used_names(items, found_names)
     out = [lua.header("items", version, date, [
         "harvest/item_drops.csv, harvest/item_drop_points.csv and harvest/quest_item_drops.csv (where items "
@@ -189,7 +218,8 @@ def write_pack(path, version, date, items, found_names, holiday_names=None, subz
     out.append("\t\t-- [itemID] = { names = { [locale] = name }, quests = { questID, ... },")
     out.append('\t\t--   sources = { { "npc"|"object"|"item", id, areas = { { uiMapID, x1, y1, ... } } (outlines),')
     out.append("\t\t--     points = { { uiMapID, x, y } } } } }")
-    out.append("\t\t--   (\"item\": a container from the bags, no place)")
+    out.append("\t\t--   (\"item\": a container from the bags, no place; \"instance\": inside a dungeon or raid, #733,")
+    out.append("\t\t--   id its instance, its entrance as its point, npcs the creatures seen dropping it there)")
     out.append("\t\t-- an \"npc\" source may have loots (its corpses looted) and times (how many gave it;")
     out.append("\t\t--   onQuest: counted only while its quest needed it): how often it drops (#625)")
     out.append('\t\t-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),')
@@ -214,6 +244,8 @@ def write_pack(path, version, date, items, found_names, holiday_names=None, subz
             for field in ("areas", "points"):
                 if source[field]:
                     parts.append("%s = { %s }" % (field, ", ".join(lua.row(r) for r in source[field])))
+            if source.get("npcs"):
+                parts.append("npcs = %s" % lua.row(source["npcs"]))
             if source.get("loots"):
                 parts.append("loots = %d, times = %d" % (source["loots"], source["times"]))
                 if source.get("onQuest"):
@@ -241,6 +273,14 @@ def write_pack(path, version, date, items, found_names, holiday_names=None, subz
             out.append("\t\t\t[%d] = %s," % (holiday, _names_text(by_locale)))
     out.append("\t\t},")
     areas = sorted({r[0] for item in items for r in (subzones or {}).get(item, [])})
+    used_instances = sorted({s["id"] for entry in items.values() for s in entry["sources"] if s["kind"] == "instance"})
+    out.append("\t\t-- [instanceID] = { [locale] = name }: the dungeons and raids \"instance\" sources are inside (#733)")
+    out.append("\t\tinstances = {")
+    for instance in used_instances:
+        by_locale = {locale: names[instance] for locale, names in (instance_names or {}).items() if names.get(instance)}
+        if by_locale:
+            out.append("\t\t\t[%d] = %s," % (instance, _names_text(by_locale)))
+    out.append("\t\t},")
     out.append("\t\t-- [areaID] = { [locale] = name }: the subzones above (#680)")
     out.append("\t\tsubzoneNames = {")
     for area in areas:

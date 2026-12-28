@@ -68,6 +68,16 @@ def creature_subzones(points, locate):
     return out
 
 
+def creature_instances(area_rows):
+    """{npc: {instance}} of item_drops.csv's rows inside a dungeon or raid
+    (#733): rates() then gives each item's rate per dungeon"""
+    out = {}
+    for row in area_rows:
+        if row.get("kind") == "instance" and row.get("source") == "npc" and row.get("instance") not in (None, ""):
+            out.setdefault(int(row["sourceID"]), set()).add(int(row["instance"]))
+    return out
+
+
 def corpses(loot_rows):
     """{npc: corpses looted} of the loot counts' counters without a quest"""
     out = {}

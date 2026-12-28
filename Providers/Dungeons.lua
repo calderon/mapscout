@@ -119,6 +119,7 @@ function Dungeons.Entries(data, learned)
 		end
 		local entry = {
 			id = id,
+			instance = instance, -- what drops inside it, on its card (#733)
 			name = name,
 			subtitle = what,
 			details = details,
