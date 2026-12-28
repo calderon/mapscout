@@ -16,6 +16,12 @@
 --   MapScoutAPI:Open([text]) -> true/false
 --     Opens the world map with the search box focused; with text, it is
 --     put in the box and searched. false in combat with the map closed.
+--   MapScoutAPI:ShowQuestDetails(questID) -> true/false (2.11, #738)
+--     Opens the world map on MapScout's card for a quest, as "Show details"
+--     does (the live one for a quest of the log, else what is known). When
+--     the map was closed, the card comes a moment later, once the map has
+--     laid out its side panel. false for a bad ID, before READY, or in
+--     combat with the map closed.
 
 local _, ns = ...
 local API = ns.API
@@ -116,6 +122,32 @@ function Utilities.Open(text)
 	return true
 end
 
+Utilities.QUEST_DETAILS_DELAY = 0.1 -- seconds after opening the map, for its side panel
+
+function Utilities.ShowQuestDetails(questID)
+	if not API.IsReady() or type(questID) ~= "number" or questID <= 0 or questID % 1 ~= 0 then
+		return false
+	end
+	local open = ns.QuestOpen and ns.QuestOpen.ShowInMapScout
+	if not open then
+		return false
+	end
+	local wasShown = ns.Map.IsShown()
+	if not Utilities.OpenMap() then
+		return false
+	end
+	if wasShown then
+		open(questID)
+	else
+		C_Timer.After(Utilities.QUEST_DETAILS_DELAY, function()
+			if ns.Map.IsShown() then
+				open(questID)
+			end
+		end)
+	end
+	return true
+end
+
 -- A place of a result's areas or spots, compact (#418): mapID and its points
 -- { x1, y1, x2, y2, ... } (0-1) as one string, a seventh of the memory of
 -- { mapID = ..., points = { ... } }, which is still accepted. nil for a bad call.
@@ -136,3 +168,4 @@ API.Define("Area", Utilities.Area)
 API.Define("Search", Utilities.Search)
 API.Define("ShowResult", Utilities.ShowResult)
 API.Define("Open", Utilities.Open)
+API.Define("ShowQuestDetails", Utilities.ShowQuestDetails)
