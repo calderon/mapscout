@@ -8,6 +8,8 @@
 ## Version: 2.9.0
 # x-release-please-end
 ## Category: Map
+## Category-esES: Mapa
+## Category-esMX: Mapa
 ## IconTexture: Interface\AddOns\MapScout\Media\icon
 ## Dependencies: MapScout, QuestieDB
 
