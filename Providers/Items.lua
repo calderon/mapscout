@@ -40,7 +40,9 @@ Items.SOURCE_ICONS = {
 	object = "Interface\\Icons\\INV_Box_01",
 	item = "Interface\\Icons\\INV_Misc_Bag_08",
 	vendor = "Interface\\Icons\\INV_Misc_Coin_01",
+	instance = "Interface\\Icons\\INV_Misc_Key_03", -- inside a dungeon (#733): Dungeons.ICONS.dungeon
 }
+Items.INSIDE_NAMES = 2 -- creatures named in an "inside a dungeon" source's subtitle (#733)
 -- What is fished comes from the bobber (object 35591: the game tells no
 -- water nor pool, #462): that source is "Fishing", where players fished
 Items.FISHING_BOBBER = 35591
@@ -151,6 +153,8 @@ function Items.SourceName(data, kind, id, locale)
 		return L.ITEMS_SOURCE_FISHING
 	elseif kind == "object" then
 		return ns.LocalName(data.objects and data.objects[id], locale) or L.ITEMS_SOURCE_OBJECT
+	elseif kind == "instance" then -- the dungeon or raid it drops inside (#733)
+		return ns.LocalName(data.instances and data.instances[id], locale) or L.ITEMS_SOURCE_INSTANCE
 	end
 	local item = data.items and data.items[id]
 	return ns.LocalName(item and item.names, locale) or clientItem("GetItemNameByID", id) or L.ITEMS_SOURCE_ITEM
@@ -218,6 +222,11 @@ function Items.Source(data, itemID, row, locale)
 			source.subtitle = season .. " · " .. source.subtitle
 			source.holiday = row.holiday
 		end
+	elseif kind == "instance" then
+		-- inside a dungeon (#733): "Inside the dungeon", with the creatures
+		-- seen dropping it there whose names we know (from outside it)
+		source.subtitle = Items.InsideText(data, row, locale)
+		source.rate = Items.Rate(row)
 	else
 		local creatures = ns.Creatures
 		local levels = kind == "npc" and creatures and Items.CreatureLevels(id)
@@ -280,6 +289,44 @@ function Items.SubzoneText(rows, names, locale)
 	return #parts > 0 and L.ITEMS_DROPS_MOST:format(table.concat(parts, " · ")) or nil
 end
 
+-- An "inside a dungeon" source's subtitle (#733): "Inside the dungeon ·
+-- Blackfathom Oracle, Aku'mai Fisher and 2 more", the creatures seen dropping
+-- it there that the pack names (INSIDE_NAMES at most), or only what it is
+function Items.InsideText(data, row, locale)
+	local names, unnamed = {}, 0
+	for _, npc in ipairs(row.npcs or {}) do
+		local name = ns.LocalName(data.npcs and data.npcs[npc], locale)
+		if name and #names < Items.INSIDE_NAMES then
+			names[#names + 1] = name
+		elseif name then
+			unnamed = unnamed + 1
+		end
+	end
+	local text = L.ITEMS_KIND_INSTANCE
+	if #names > 0 then
+		local who = table.concat(names, ", ")
+		if unnamed > 0 then
+			who = L.ITEMS_INSIDE_MORE:format(who, unnamed)
+		end
+		text = text .. " · " .. who
+	end
+	return text
+end
+
+-- What drops inside a dungeon of the pack (#733): { [itemID] = its row }
+function Items.Inside(data, instanceID)
+	local found = {}
+	for itemID, item in pairs(data and data.items or {}) do
+		for _, row in ipairs(item.sources or {}) do
+			if row[1] == "instance" and row[2] == instanceID then
+				found[itemID] = row
+				break
+			end
+		end
+	end
+	return found
+end
+
 -- An NPC's title ("Tailoring Supplies"), from another source (a connector:
 -- API/Lookups.lua), or nil
 function Items.NpcTitle(npcID)
@@ -315,6 +362,8 @@ function Items.KindText(kind)
 		return L.ITEMS_KIND_OBJECT
 	elseif kind == "item" then
 		return L.ITEMS_FROM_BAGS
+	elseif kind == "instance" then
+		return L.ITEMS_KIND_INSTANCE
 	end
 	return L.ITEMS_KIND_VENDOR
 end

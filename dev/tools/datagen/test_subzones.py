@@ -45,5 +45,32 @@ class Subzones(unittest.TestCase):
         self.assertEqual({2589: [[88, 10, 5], [87, 40, 8]]}, subzones.rates(found, looted, totals))
 
 
+    def test_the_creatures_seen_inside_each_dungeon(self):
+        rows = [{"kind": "instance", "source": "npc", "sourceID": "4819", "instance": "48"},
+                {"kind": "instance", "source": "object", "sourceID": "7", "instance": "48"},  # not a creature
+                {"kind": "area", "source": "npc", "sourceID": "40", "instance": ""}]  # outside
+        self.assertEqual({4819: {48}}, subzones.creature_instances(rows))
+
+
+class InsideDungeons(unittest.TestCase):
+    def test_what_drops_inside_has_the_dungeon_as_its_source_with_its_rate(self):
+        import items
+        rows = [{"item": "5504", "source": "npc", "sourceID": "4819", "kind": "instance", "instance": "48"},
+                {"item": "5504", "source": "npc", "sourceID": "4820", "kind": "instance", "instance": "48"},
+                {"item": "5504", "source": "npc", "sourceID": "40", "kind": "point", "uiMap": "1440",
+                 "outline": "0.5:0.5", "instance": ""},
+                {"item": "730", "source": "npc", "sourceID": "4819", "kind": "instance", "instance": "33"}]
+        names = {5504: {"esES": "Carne de almeja ácida"}, 730: {"esES": "Ojo de murloc"}}
+        found = items.pack(rows, names, entrances={48: (1414, 4434, 3485)}, inside_rates={5504: [[48, 75, 3]]})
+        inside = [s for s in found[5504]["sources"] if s["kind"] == "instance"]
+        self.assertEqual([{"kind": "instance", "id": 48, "areas": [], "points": [[1414, 4434, 3485]],
+                           "npcs": [4819, 4820], "loots": 75, "times": 3}], inside)
+        self.assertEqual("npc", found[5504]["sources"][0]["kind"])  # the creature outside first
+        only_inside = found[730]["sources"]  # an item that only drops inside is a result too
+        self.assertEqual([("instance", 33, [])], [(s["kind"], s["id"], s["points"]) for s in only_inside])
+        used = items.used_names(found, {"npc": {4819: {"esES": "Oráculo"}}})
+        self.assertEqual({"esES": "Oráculo"}, used["npc"][4819])
+
+
 if __name__ == "__main__":
     unittest.main()

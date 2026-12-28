@@ -12,7 +12,8 @@ pack.categories.items = function()
 		-- [itemID] = { names = { [locale] = name }, quests = { questID, ... },
 		--   sources = { { "npc"|"object"|"item", id, areas = { { uiMapID, x1, y1, ... } } (outlines),
 		--     points = { { uiMapID, x, y } } } } }
-		--   ("item": a container from the bags, no place)
+		--   ("item": a container from the bags, no place; "instance": inside a dungeon or raid, #733,
+		--   id its instance, its entrance as its point, npcs the creatures seen dropping it there)
 		-- an "npc" source may have loots (its corpses looted) and times (how many gave it;
 		--   onQuest: counted only while its quest needed it): how often it drops (#625)
 		-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),
@@ -382,6 +383,7 @@ pack.categories.items = function()
 					{ "npc", 1767, points = { { 1421, 5888, 1673 }, { 1421, 6158, 1345 }, { 1421, 6405, 1187 }, { 1421, 6452, 1186 } } },
 					{ "npc", 1908, points = { { 1421, 6467, 4192 }, { 1421, 6548, 4361 }, { 1421, 6628, 4850 }, { 1421, 6746, 4734 } } },
 					{ "npc", 1909, areas = { { 1421, 6576, 4800, 6619, 4656, 6623, 4643, 6631, 4638, 6639, 4643, 6643, 4656, 6652, 4737, 6648, 4750, 6596, 4813, 6588, 4818, 6580, 4813 } }, points = { { 1421, 6454, 4398 }, { 1421, 6536, 2177 } } },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4819 }, loots = 75, times = 1 },
 				},
 			},
 			[731] = {
@@ -799,6 +801,13 @@ pack.categories.items = function()
 					{ "object", 111095, points = { { 1413, 6186, 5493 } } },
 					{ "vendor", 2140, points = { { 1421, 4404, 3999 } }, price = 100, limited = true, faction = "Horde" },
 					{ "vendor", 3548, points = { { 1420, 6176, 5012 } }, price = 100, limited = true, faction = "Horde" },
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250622, 250626 } },
+				},
+			},
+			[888] = {
+				names = { esES = "Guantes de batalla Naga" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4831 }, loots = 75, times = 2 },
 				},
 			},
 			[922] = {
@@ -858,6 +867,7 @@ pack.categories.items = function()
 					{ "npc", 4022, points = { { 1442, 3263, 6396 } }, loots = 11, times = 1 },
 					{ "npc", 4053, points = { { 1442, 3686, 1535 } }, loots = 3, times = 1 },
 					{ "vendor", 3534, points = { { 1421, 4393, 8451 } }, price = 300, limited = true },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4812 }, loots = 75, times = 1 },
 				},
 			},
 			[954] = {
@@ -868,6 +878,7 @@ pack.categories.items = function()
 					{ "npc", 3743, points = { { 1440, 5327, 6427 } }, loots = 8, times = 1 },
 					{ "vendor", 1316, points = { { 1453, 5179, 7486 } }, price = 200, limited = true, faction = "Alliance" },
 					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 200, limited = true, faction = "Horde" },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4807 }, loots = 75, times = 1 },
 				},
 			},
 			[955] = {
@@ -888,6 +899,7 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 3823, points = { { 1440, 7256, 7108 }, { 1440, 7354, 7382 }, { 1440, 7854, 6809 } }, loots = 3, times = 3 },
 					{ "npc", 3824, points = { { 1440, 6016, 7172 } }, loots = 1, times = 1 },
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 4274 }, loots = 26, times = 1 },
 				},
 			},
 			[1019] = {
@@ -972,6 +984,8 @@ pack.categories.items = function()
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 125, quantity = 5, faction = "Alliance" },
 					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 125, quantity = 5, faction = "Horde" },
+					{ "instance", 33, points = { { 1421, 4476, 6784 } } },
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250622, 250624 } },
 				},
 			},
 			[1180] = {
@@ -1107,6 +1121,7 @@ pack.categories.items = function()
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 500, quantity = 5, faction = "Alliance" },
 					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 500, quantity = 5, faction = "Horde" },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4813 }, loots = 75, times = 1 },
 				},
 			},
 			[1206] = {
@@ -1121,6 +1136,7 @@ pack.categories.items = function()
 				names = { esES = "Gema de las Sombras" },
 				sources = {
 					{ "npc", 1893, points = { { 1421, 4366, 7338 } } },
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250626 } },
 				},
 			},
 			[1274] = {
@@ -1157,6 +1173,12 @@ pack.categories.items = function()
 					{ "npc", 476, points = { { 1429, 6110, 4926 } } },
 				},
 			},
+			[1468] = {
+				names = { esES = "Aleta de múrloc" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4820 }, loots = 75, times = 3 },
+				},
+			},
 			[1475] = {
 				names = { esES = "Glándula de veneno pequeña" },
 				subzones = { { 17044, 81, 2 } },
@@ -1170,6 +1192,12 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 1316, points = { { 1453, 5179, 7486 } }, price = 250, limited = true, faction = "Alliance" },
 					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 250, limited = true, faction = "Horde" },
+				},
+			},
+			[1486] = {
+				names = { esES = "Chaqueta ladrido de árbol" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4805 }, loots = 75, times = 1 },
 				},
 			},
 			[1528] = {
@@ -1273,6 +1301,7 @@ pack.categories.items = function()
 				sources = {
 					{ "vendor", 4581, points = { { 1458, 7727, 3852 } }, price = 250, limited = true, faction = "Horde" },
 					{ "vendor", 4878, points = { { 1441, 4513, 5064 } }, price = 250, limited = true, faction = "Horde" },
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3855 }, loots = 26, times = 1 },
 				},
 			},
 			[1835] = {
@@ -1488,6 +1517,7 @@ pack.categories.items = function()
 				names = { esES = "Hachuela enana de magia" },
 				sources = {
 					{ "npc", 3384, points = { { 1413, 6258, 4682 } } },
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250625 } },
 				},
 			},
 			[2075] = {
@@ -1749,6 +1779,7 @@ pack.categories.items = function()
 					{ "vendor", 6929, points = { { 1454, 5412, 6876 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 7485, points = { { 1434, 3217, 2918 } }, price = 125, quantity = 5, faction = "Horde" },
 					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 125, quantity = 5, faction = "Horde" },
+					{ "instance", 389, points = { { 1454, 5333, 4844 } }, npcs = { 11318, 11319, 11322 } },
 				},
 			},
 			[2290] = {
@@ -2341,6 +2372,7 @@ pack.categories.items = function()
 					{ "npc", 4020, points = { { 1442, 3358, 1770 } }, loots = 20, times = 1 },
 					{ "object", 2849, points = { { 1442, 7249, 6310 } } },
 					{ "object", 106319, points = { { 1436, 4263, 1220 } } },
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250626 } },
 				},
 			},
 			[2463] = {
@@ -2996,6 +3028,10 @@ pack.categories.items = function()
 					{ "npc", 275663, points = { { 1411, 5917, 2345 } } },
 					{ "object", 106318, points = { { 1411, 5201, 2537 }, { 1429, 6494, 5634 }, { 1429, 6836, 4480 } } },
 					{ "object", 106319, points = { { 1413, 5285, 4440 }, { 1436, 4263, 1220 }, { 1436, 4840, 6084 } } },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4810, 4813, 4814 }, loots = 75, times = 4 },
+					{ "instance", 389, points = { { 1454, 5333, 4844 } }, npcs = { 11318, 11322, 11323 } },
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250618 } },
+					{ "instance", 3065, points = { { 1455, 2756, 4801 } }, npcs = { 263389 } },
 				},
 			},
 			[2592] = {
@@ -3061,6 +3097,8 @@ pack.categories.items = function()
 					{ "npc", 11918, points = { { 1442, 5850, 9140 }, { 1442, 5991, 9168 } }, loots = 10, times = 2 },
 					{ "npc", 12856, points = { { 1440, 7096, 7266 }, { 1440, 7255, 7266 }, { 1440, 7295, 7032 }, { 1440, 7545, 7032 } }, loots = 15, times = 4 },
 					{ "npc", 268624, points = { { 1413, 4874, 5043 }, { 1413, 4874, 5043 }, { 1413, 4977, 5008 }, { 1413, 4977, 5008 }, { 1413, 4978, 5090 }, { 1413, 4978, 5090 } } },
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3875, 3877 }, loots = 26, times = 2 },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4798, 4799, 4810, 4811, 4813, 4814 }, loots = 75, times = 9 },
 				},
 			},
 			[2593] = {
@@ -3239,6 +3277,18 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 833, points = { { 1436, 3214, 3118 }, { 1436, 5153, 4672 } } },
 					{ "npc", 834, points = { { 1436, 3378, 4297 }, { 1436, 3514, 4310 } } },
+				},
+			},
+			[2674] = {
+				names = { esES = "Carne de reptador" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4821, 4823 }, loots = 75, times = 3 },
+				},
+			},
+			[2675] = {
+				names = { esES = "Garra de reptador" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4823 }, loots = 75, times = 3 },
 				},
 			},
 			[2677] = {
@@ -3619,6 +3669,12 @@ pack.categories.items = function()
 					{ "npc", 1767, points = { { 1421, 6452, 1186 } } },
 				},
 			},
+			[2981] = {
+				names = { esES = "Toga de profeta" },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3875 }, loots = 26, times = 1 },
+				},
+			},
 			[2983] = {
 				names = { esES = "Botas de profeta" },
 				sources = {
@@ -3715,6 +3771,18 @@ pack.categories.items = function()
 					{ "vendor", 4555, points = { { 1458, 6917, 4891 } }, price = 300, quantity = 200, faction = "Horde" },
 					{ "vendor", 8362, points = { { 1456, 3909, 6414 } }, price = 300, quantity = 200, faction = "Horde" },
 					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 300, quantity = 200, faction = "Horde" },
+				},
+			},
+			[3036] = {
+				names = { esES = "Arco corto pesado" },
+				sources = {
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250630 } },
+				},
+			},
+			[3066] = {
+				names = { esES = "Guantes brillantes" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } } },
 				},
 			},
 			[3082] = {
@@ -4205,6 +4273,7 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 3717, points = { { 1440, 1479, 1948 } }, loots = 11, times = 1 },
 					{ "npc", 3750, points = { { 1440, 5484, 6301 } }, loots = 3, times = 1 },
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3875 }, loots = 26, times = 1 },
 				},
 			},
 			[3419] = {
@@ -4524,6 +4593,7 @@ pack.categories.items = function()
 					{ "vendor", 6929, points = { { 1454, 5412, 6876 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 7485, points = { { 1434, 3217, 2918 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 12196, points = { { 1440, 7396, 6071 } }, price = 500, quantity = 5, faction = "Horde" },
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3857 }, loots = 26, times = 1 },
 				},
 			},
 			[3771] = {
@@ -5110,6 +5180,7 @@ pack.categories.items = function()
 					{ "vendor", 6740, points = { { 1453, 6035, 7514 } }, price = 500, quantity = 5, faction = "Alliance" },
 					{ "vendor", 7485, points = { { 1434, 3217, 2918 } }, price = 500, quantity = 5, faction = "Horde" },
 					{ "vendor", 8307, points = { { 1413, 5515, 3209 } }, price = 500, quantity = 5, faction = "Horde" },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4811, 4812 }, loots = 75, times = 2 },
 				},
 			},
 			[4544] = {
@@ -5321,6 +5392,7 @@ pack.categories.items = function()
 				names = { esES = "Capa Vinculahechizo" },
 				sources = {
 					{ "npc", 1782, points = { { 1421, 4596, 2734 } } },
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250625 } },
 				},
 			},
 			[4686] = {
@@ -5340,6 +5412,12 @@ pack.categories.items = function()
 				names = { esES = "Cinturón de caza" },
 				sources = {
 					{ "npc", 504, points = { { 1436, 4908, 2024 } } },
+				},
+			},
+			[4697] = {
+				names = { esES = "Faja bruñida" },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3851 }, loots = 26, times = 1 },
 				},
 			},
 			[4752] = {
@@ -6099,6 +6177,7 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 3633, points = { { 1414, 5266, 5446 }, { 1414, 5266, 5446 } } },
 					{ "npc", 11911, points = { { 1442, 8055, 9509 } }, loots = 12, times = 1 },
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250627 } },
 				},
 			},
 			[5236] = {
@@ -6173,6 +6252,13 @@ pack.categories.items = function()
 					{ "vendor", 3488, points = { { 1413, 5110, 2912 } }, price = 100, faction = "Horde" },
 					{ "vendor", 9551, points = { { 1441, 4501, 5064 } }, price = 100, faction = "Horde" },
 					{ "vendor", 268238, points = { { 1429, 4205, 6656 } }, price = 100, faction = "Alliance" },
+				},
+			},
+			[5442] = {
+				names = { esES = "Cabeza de Arugal" },
+				quests = { 1014 },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 4275 } },
 				},
 			},
 			[5465] = {
@@ -6286,6 +6372,7 @@ pack.categories.items = function()
 				sources = {
 					{ "object", 19018, points = { { 1414, 4379, 3460 } } },
 					{ "item", 5524 },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } } },
 				},
 			},
 			[5523] = {
@@ -6313,6 +6400,7 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 3476, points = { { 1413, 6518, 4701 }, { 1413, 6518, 4701 } } },
 					{ "npc", 4803, points = { { 1414, 4405, 3468 } }, loots = 7, times = 2 },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4807, 4820, 4821, 4823, 4829, 4887 }, loots = 75, times = 10 },
 				},
 			},
 			[5528] = {
@@ -6353,6 +6441,12 @@ pack.categories.items = function()
 					{ "npc", 1508, points = { { 1420, 3164, 6021 } } },
 					{ "npc", 1936, points = { { 1420, 3443, 5176 } } },
 					{ "npc", 10358, points = { { 1420, 7696, 5976 } } },
+				},
+			},
+			[5575] = {
+				names = { esES = "Costal verde grande" },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3873 }, loots = 26, times = 1 },
 				},
 			},
 			[5576] = {
@@ -6476,6 +6570,7 @@ pack.categories.items = function()
 					{ "npc", 517, points = { { 1436, 2676, 7209 }, { 1436, 3436, 8496 } } },
 					{ "npc", 1908, points = { { 1421, 6746, 4734 } } },
 					{ "npc", 1909, points = { { 1421, 6588, 4800 }, { 1421, 6631, 4656 } } },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4819, 4820 }, loots = 75, times = 3 },
 				},
 			},
 			[5786] = {
@@ -6512,6 +6607,13 @@ pack.categories.items = function()
 				quests = { 1221 },
 				sources = {
 					{ "object", 21277, points = { { 1413, 6236, 3765 } } },
+				},
+			},
+			[5881] = {
+				names = { esES = "Cabeza de Kelris" },
+				quests = { 6561 },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4832 } },
 				},
 			},
 			[5897] = {
@@ -6731,6 +6833,13 @@ pack.categories.items = function()
 					{ "vendor", 4577, points = { { 1458, 7072, 2964 } }, price = 800, faction = "Horde" },
 				},
 			},
+			[6283] = {
+				names = { esES = "El libro de Ur" },
+				quests = { 1013 },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } } },
+				},
+			},
 			[6289] = {
 				names = { esES = "Pargo de loco boquilargo crudo" },
 				sources = {
@@ -6791,6 +6900,7 @@ pack.categories.items = function()
 					{ "vendor", 6791, points = { { 1413, 6204, 3941 } }, price = 40, limited = true },
 					{ "vendor", 8931, points = { { 1436, 5283, 5363 } }, price = 40, limited = true, faction = "Alliance" },
 					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 40, limited = true, faction = "Horde" },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4805, 4819 }, loots = 75, times = 2 },
 				},
 			},
 			[6325] = {
@@ -7043,6 +7153,18 @@ pack.categories.items = function()
 					{ "vendor", 5942, points = { { 1411, 5611, 7342 } }, price = 250, limited = true, faction = "Horde" },
 				},
 			},
+			[6537] = {
+				names = { esES = "Botas de sauce de sanación" },
+				sources = {
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250627 } },
+				},
+			},
+			[6542] = {
+				names = { esES = "Manteo de sauce de fuerza" },
+				sources = {
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250625 } },
+				},
+			},
 			[6547] = {
 				names = { esES = "Guanteletes de soldado de intelecto" },
 				sources = {
@@ -7060,6 +7182,12 @@ pack.categories.items = function()
 				subzones = { { 461, 35, 1 } },
 				sources = {
 					{ "npc", 5932, points = { { 1442, 6238, 5518 } }, loots = 1, times = 1 },
+				},
+			},
+			[6633] = {
+				names = { esES = "Rebanadora de carnicero" },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3886 }, loots = 26, times = 1 },
 				},
 			},
 			[6661] = {
@@ -7151,6 +7279,7 @@ pack.categories.items = function()
 				names = { esES = "Jarra de profeta de gran calidad" },
 				sources = {
 					{ "npc", 1889, points = { { 1421, 6550, 5647 } } },
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3877 }, loots = 26, times = 1 },
 				},
 			},
 			[8177] = {
@@ -7169,6 +7298,12 @@ pack.categories.items = function()
 				names = { esES = "Rifle de perdigones" },
 				sources = {
 					{ "npc", 1537, points = { { 1420, 5429, 6859 } } },
+				},
+			},
+			[8186] = {
+				names = { esES = "Varita funesta" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4813 }, loots = 75, times = 1 },
 				},
 			},
 			[8343] = {
@@ -7360,6 +7495,12 @@ pack.categories.items = function()
 					{ "vendor", 4610, points = { { 1458, 5185, 7445 } }, price = 10000, faction = "Horde" },
 				},
 			},
+			[9451] = {
+				names = { esES = "Agua burbujeante" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 12876 }, loots = 75, times = 1 },
+				},
+			},
 			[9742] = {
 				names = { esES = "Cordón simple" },
 				sources = {
@@ -7396,6 +7537,18 @@ pack.categories.items = function()
 				names = { esES = "Calzas de trotamundos del tigre" },
 				sources = {
 					{ "npc", 1896, points = { { 1421, 4527, 7342 } } },
+				},
+			},
+			[9762] = {
+				names = { esES = "Guanteletes de cadete" },
+				sources = {
+					{ "instance", 3065, points = { { 1455, 2756, 4801 } }, npcs = { 263389 } },
+				},
+			},
+			[9780] = {
+				names = { esES = "Guantes de bandido de espíritu" },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } } },
 				},
 			},
 			[9787] = {
@@ -8026,6 +8179,12 @@ pack.categories.items = function()
 					{ "npc", 3386, points = { { 1413, 6131, 5581 } } },
 				},
 			},
+			[14158] = {
+				names = { esES = "Jubón pagano del hechicero" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4813 }, loots = 75, times = 1 },
+				},
+			},
 			[14160] = {
 				names = { esES = "Sortijas paganas del hechicero" },
 				subzones = { { 2540, 68, 1 }, { 17044, 81, 1 } },
@@ -8046,6 +8205,12 @@ pack.categories.items = function()
 					{ "npc", 1973, points = { { 1421, 5839, 7199 } } },
 				},
 			},
+			[14173] = {
+				names = { esES = "Cordón de bucanero de aguante" },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3877 }, loots = 26, times = 1 },
+				},
+			},
 			[14341] = {
 				names = { enUS = "Rune Thread", esES = "Hilo rúnico", esMX = "Hilo rúnico" },
 				sources = {
@@ -8059,6 +8224,27 @@ pack.categories.items = function()
 					{ "vendor", 5783, points = { { 1414, 5190, 5543 } }, price = 5000 },
 					{ "vendor", 5944, points = { { 1413, 4497, 5934 } }, price = 5000, faction = "Horde" },
 					{ "vendor", 256575, points = { { 1413, 4959, 2958 } }, price = 5000, faction = "Horde" },
+				},
+			},
+			[14395] = {
+				names = { esES = "Hechizos de las Sombras" },
+				quests = { 5725 },
+				sources = {
+					{ "instance", 389, points = { { 1454, 5333, 4844 } }, npcs = { 11322 } },
+				},
+			},
+			[14396] = {
+				names = { esES = "Encantamientos desde el infierno" },
+				quests = { 5725 },
+				sources = {
+					{ "instance", 389, points = { { 1454, 5333, 4844 } }, npcs = { 11322 } },
+				},
+			},
+			[14540] = {
+				names = { esES = "Corazón de Taragaman el Hambriento" },
+				quests = { 5761 },
+				sources = {
+					{ "instance", 389, points = { { 1454, 5333, 4844 } }, npcs = { 11520 } },
 				},
 			},
 			[14544] = {
@@ -8087,6 +8273,12 @@ pack.categories.items = function()
 				subzones = { { 464, 46, 1 }, { 467, 71, 1 } },
 				sources = {
 					{ "npc", 4018, points = { { 1442, 4954, 3721 } }, loots = 18, times = 1 },
+				},
+			},
+			[14747] = {
+				names = { esES = "Guanteletes descomunales" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4805 }, loots = 75, times = 1 },
 				},
 			},
 			[14755] = {
@@ -8152,6 +8344,7 @@ pack.categories.items = function()
 				names = { esES = "Arnés feral de aguante" },
 				sources = {
 					{ "npc", 3238, points = { { 1413, 4709, 7759 }, { 1413, 4709, 7759 } } },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4807 }, loots = 75, times = 1 },
 				},
 			},
 			[15326] = {
@@ -8186,10 +8379,22 @@ pack.categories.items = function()
 					{ "npc", 3386, points = { { 1413, 6111, 5407 } } },
 				},
 			},
+			[15500] = {
+				names = { esES = "Coraza de avanzado del jabalí" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4805 }, loots = 75, times = 1 },
+				},
+			},
 			[15508] = {
 				names = { esES = "Manteo de bruto del águila" },
 				sources = {
 					{ "npc", 3633, points = { { 1414, 5251, 5451 } }, loots = 11, times = 1 },
+				},
+			},
+			[15515] = {
+				names = { esES = "Cinturón de anillas con pinchos de la ballena" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4805 }, loots = 75, times = 1 },
 				},
 			},
 			[15891] = {
@@ -8463,6 +8668,19 @@ pack.categories.items = function()
 					{ "item", 16783 },
 				},
 			},
+			[16762] = {
+				names = { esES = "Núcleo de las profundidades" },
+				quests = { 6921 },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } } },
+				},
+			},
+			[16782] = {
+				names = { esES = "Globo de agua extraño" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 12876 }, loots = 75, times = 1 },
+				},
+			},
 			[16784] = {
 				names = { esES = "Zafiro de Aku'Mai" },
 				quests = { 6563 },
@@ -8663,6 +8881,13 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 4802, points = { { 1414, 4387, 3505 } }, loots = 5, times = 1 },
 					{ "npc", 4803, points = { { 1414, 4400, 3456 }, { 1414, 4405, 3468 }, { 1414, 4431, 3495 }, { 1414, 4436, 3486 } }, loots = 7, times = 5 },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4805, 4807, 4815, 4819, 4823, 4827 }, loots = 75, times = 12 },
+				},
+			},
+			[17058] = {
+				names = { esES = "Aceite de pescado" },
+				sources = {
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4819, 4820 }, loots = 75, times = 2 },
 				},
 			},
 			[17062] = {
@@ -9054,6 +9279,7 @@ pack.categories.items = function()
 					{ "npc", 1912, points = { { 1421, 6067, 6318 } } },
 					{ "npc", 3269, points = { { 1413, 5900, 2406 } } },
 					{ "npc", 3273, points = { { 1413, 4361, 2614 } } },
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250622 } },
 				},
 			},
 			[211784] = {
@@ -9106,6 +9332,7 @@ pack.categories.items = function()
 				names = { esES = "Pergamino: VOCE WELL" },
 				sources = {
 					{ "npc", 1165, points = { { 1432, 7082, 6789 } } },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4829 }, loots = 75, times = 1 },
 				},
 			},
 			[211854] = {
@@ -9114,6 +9341,7 @@ pack.categories.items = function()
 				sources = {
 					{ "npc", 122, points = { { 1436, 4511, 7837 } } },
 					{ "npc", 3819, points = { { 1440, 7451, 7012 } }, loots = 3, times = 1 },
+					{ "instance", 48, points = { { 1414, 4434, 3485 } }, npcs = { 4805 }, loots = 75, times = 1 },
 				},
 			},
 			[211855] = {
@@ -10178,6 +10406,12 @@ pack.categories.items = function()
 					{ "vendor", 256734, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
+			[252771] = {
+				names = { esES = "Patrón: armadura de cuero de camorrista" },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3864 }, loots = 26, times = 1 },
+				},
+			},
 			[252777] = {
 				names = { enUS = "Pattern: Brawler's Leather Gloves", esES = "Patrón: guantes de cuero de camorrista", esMX = "Patrón: guantes de cuero de camorrista" },
 				sources = {
@@ -10892,6 +11126,12 @@ pack.categories.items = function()
 					{ "vendor", 256735, points = { { 1433, 997, 7275 } }, extended = true, faction = "Alliance" },
 				},
 			},
+			[253938] = {
+				names = { esES = "Patrón: leotardos prístinos de filigrana" },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3886 }, loots = 26, times = 1 },
+				},
+			},
 			[253950] = {
 				names = { enUS = "Pattern: Pristine Circlet", esES = "Patrón: diadema prístina", esMX = "Patrón: aro prístino" },
 				sources = {
@@ -11369,6 +11609,13 @@ pack.categories.items = function()
 					{ "vendor", 248200, points = { { 1413, 4982, 2969 } }, extended = true, faction = "Horde" },
 				},
 			},
+			[268580] = {
+				names = { esES = "Extremidades intactas" },
+				quests = { 92421 },
+				sources = {
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250618, 250623, 250624, 250630, 250656 } },
+				},
+			},
 			[268801] = {
 				names = { esES = "Botella de elixir susurrante" },
 				quests = { 95314 },
@@ -11408,6 +11655,30 @@ pack.categories.items = function()
 				names = { enUS = "Advertising License Application", esES = "Solicitud de licencia publicitaria", esMX = "Solicitud de licencia publicitaria" },
 				sources = {
 					{ "vendor", 256389, points = { { 1433, 1068, 7117 } }, extended = true, faction = "Alliance" },
+				},
+			},
+			[271205] = {
+				names = { esES = "Huesos de abominación" },
+				sources = {
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250660 } },
+				},
+			},
+			[271209] = {
+				names = { esES = "Leotardos huesóxido" },
+				sources = {
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 256097 } },
+				},
+			},
+			[271211] = {
+				names = { esES = "Botos viles" },
+				sources = {
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 256035 } },
+				},
+			},
+			[271215] = {
+				names = { esES = "Bastón de aguja fría" },
+				sources = {
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250657 } },
 				},
 			},
 			[271343] = {
@@ -11475,6 +11746,18 @@ pack.categories.items = function()
 					{ "vendor", 256731, points = { { 1433, 1086, 7258 } }, price = 200000, faction = "Alliance" },
 				},
 			},
+			[272999] = {
+				names = { esES = "Ballesta barbárica" },
+				sources = {
+					{ "instance", 389, points = { { 1454, 5333, 4844 } }, npcs = { 11517 } },
+				},
+			},
+			[273007] = {
+				names = { esES = "Botos de sima" },
+				sources = {
+					{ "instance", 389, points = { { 1454, 5333, 4844 } }, npcs = { 11519 } },
+				},
+			},
 			[273181] = {
 				names = { esES = "Seda cristalina" },
 				quests = { 96260 },
@@ -11493,6 +11776,12 @@ pack.categories.items = function()
 					{ "vendor", 4574, points = { { 1458, 8125, 3079 } }, price = 300, faction = "Horde" },
 					{ "vendor", 5942, points = { { 1411, 5611, 7342 } }, price = 300, faction = "Horde" },
 					{ "vendor", 12962, points = { { 1440, 1177, 3409 } }, price = 300, faction = "Horde" },
+				},
+			},
+			[273637] = {
+				names = { esES = "Hoja de Filargenta" },
+				sources = {
+					{ "instance", 33, points = { { 1421, 4476, 6784 } }, npcs = { 3887 }, loots = 26, times = 1 },
 				},
 			},
 			[273658] = {
@@ -11571,6 +11860,12 @@ pack.categories.items = function()
 				names = { enUS = "Barrens Basher", esES = "Partecaras de Los Baldíos", esMX = "Azotador de Los Baldíos" },
 				sources = {
 					{ "vendor", 265574, points = { { 1413, 6258, 3755 } }, price = 16516 },
+				},
+			},
+			[275521] = {
+				names = { esES = "Blasón de Lordaeron" },
+				sources = {
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } } },
 				},
 			},
 			[275713] = {
@@ -11947,6 +12242,12 @@ pack.categories.items = function()
 				quests = { 98298 },
 				sources = {
 					{ "npc", 1924, points = { { 1421, 4781, 7885 }, { 1421, 4870, 7785 }, { 1421, 5023, 7954 }, { 1421, 5092, 7941 }, { 1421, 5884, 4107 }, { 1421, 5905, 4179 } } },
+				},
+			},
+			[280438] = {
+				names = { esES = "Cabeza abominable" },
+				sources = {
+					{ "instance", 2999, points = { { 1458, 7290, 1149 } }, npcs = { 250660 } },
 				},
 			},
 			[280697] = {
@@ -12878,6 +13179,14 @@ pack.categories.items = function()
 		-- [holiday] = { [locale] = name }: the game's calendar holidays a vendor sells only during (#595)
 		holidays = {
 			[141] = { esES = "El festín del Festival de Invierno" },
+		},
+		-- [instanceID] = { [locale] = name }: the dungeons and raids "instance" sources are inside (#733)
+		instances = {
+			[33] = { enUS = "Shadowfang Keep", esES = "Castillo de Colmillo Oscuro", esMX = "Castillo de Colmillo Oscuro" },
+			[48] = { enUS = "Blackfathom Deeps", esES = "Cavernas de Brazanegra", esMX = "Cavernas de Brazanegra" },
+			[389] = { enUS = "Ragefire Chasm", esES = "Sima Ígnea", esMX = "Sima Ígnea" },
+			[2999] = { enUS = "Ruins of Lordaeron", esES = "Ruinas de Lordaeron", esMX = "Ruinas de Lordaeron" },
+			[3065] = { enUS = "The Hall of Thanes", esES = "El Salón de los Feudales", esMX = "El Salón de Señores Feudales" },
 		},
 		-- [areaID] = { [locale] = name }: the subzones above (#680)
 		subzoneNames = {

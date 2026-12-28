@@ -81,16 +81,20 @@ class Items(unittest.TestCase):
             self.assertIn('{ "npc", 41, points = { { 1429, 8000, 8000 } }, loots = 8, times = 2, onQuest = true },', text)
             self.assertIn('{ "npc", 40, points = { { 1429, 9000, 9000 } }, loots = 34, times = 15 },', text)
 
-    def test_pack_leaves_out_what_dropped_inside_dungeons(self):
-        # inside a dungeon the game hides the creature's name and place (#432): no use to a player (#707)
+    def test_pack_gives_what_dropped_inside_a_dungeon_that_dungeon_as_its_source(self):
+        # inside a dungeon the game hides the creature's name and place (#432): the dungeon is the source (#733)
         rows = [dict(area(2589, "npc", 263389, "instance"), instance="3065"),
                 dict(area(2589, "npc", 40, "instance"), instance="389"),
                 area(2589, "npc", 40, "point", "0.9:0.9"),
                 dict(area(8343, "npc", 263389, "instance"), instance="3065")]
-        found = items.pack(rows, {2589: {"esES": "Paño de lino"}, 8343: {"esES": "Hilo grueso"}})
-        self.assertEqual([{"kind": "npc", "id": 40, "areas": [], "points": [[1429, 9000, 9000]]}],
-                         found[2589]["sources"])
-        self.assertNotIn(8343, found)  # dropped only inside: not an item of the pack
+        found = items.pack(rows, {2589: {"esES": "Paño de lino"}, 8343: {"esES": "Hilo grueso"}},
+                           entrances={389: (1454, 5200, 5800)})
+        self.assertEqual([
+            {"kind": "npc", "id": 40, "areas": [], "points": [[1429, 9000, 9000]]},
+            {"kind": "instance", "id": 389, "areas": [], "points": [[1454, 5200, 5800]], "npcs": [40]},
+            {"kind": "instance", "id": 3065, "areas": [], "points": [], "npcs": [263389]},  # entrance not checked
+        ], found[2589]["sources"])
+        self.assertEqual(["instance"], [s["kind"] for s in found[8343]["sources"]])  # only inside: a result too
 
     def test_write_pack_names_only_the_sources_used(self):
         folder = tempfile.mkdtemp()
