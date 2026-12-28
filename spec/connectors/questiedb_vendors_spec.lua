@@ -165,6 +165,24 @@ describe("MapScout_QuestieDB/QuestieDBVendors.lua", function()
 		q.QuestieCreatures = nil
 	end)
 
+	it("leaves out a chest or a container of random loot (#734)", function()
+		load(true)
+		assert.are.equal(1, q.QuestieVendors.lootCounts.object[900]) -- counted while the items were looked at
+		assert.are.equal(1, q.QuestieVendors.lootCounts.item[2589])
+		local function ids()
+			local list = {}
+			for _, source in ipairs(q.QuestieVendors.SourcesOf(5000)) do
+				list[#list + 1] = source.id
+			end
+			return list
+		end
+		assert.are.same({ "object:900", "item:2589" }, ids())
+		load(true) -- the sources are made once a session: a new one, where both drop many items
+		local many = q.QuestieVendors.RANDOM_LOOT + 1
+		q.QuestieVendors.lootCounts = { object = { [900] = many }, item = { [2589] = many } } -- a world chest, a lockbox
+		assert.are.same({}, ids())
+	end)
+
 	it("keeps of each item only its names and the maps of its sources (#384)", function()
 		load(true)
 		q.QuestieCreatures = { Zones = function(id) return id == 41 and { 1426 } or nil end }

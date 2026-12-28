@@ -724,18 +724,25 @@ function Items.SubzoneLine(entry)
 	return entry and entry.subzones and Items.SubzoneText(entry.subzones, data and data.subzoneNames, GetLocale())
 end
 
+-- Kinds of source another source adds only to an item the pack has no
+-- source of (#734: our data first): a chest, a container from the bags
+Items.FALLBACK_KINDS = { object = true, item = true }
+
 -- An item's sources when a search needs them (entry.loadSources, through
 -- ns.SourcesOf): those known when it was built, then those its other source
--- works out now (entry.load), without what the pack already has
+-- works out now (entry.load), without what the pack already has; and, when
+-- the pack has sources of it, without another source's chests and containers
 function Items.LoadSources(entry)
 	local list = {}
 	for _, source in ipairs(entry.ownSources or {}) do
 		list[#list + 1] = source
 	end
 	local data = made.data
-	local packed = packedOf(data and data.items and data.items[entry.id])
+	local item = data and data.items and data.items[entry.id]
+	local packed = packedOf(item)
+	local ours = item ~= nil and item.sources ~= nil and #item.sources > 0
 	for _, source in ipairs(entry.load(entry.id) or {}) do
-		if not leftOut(source, made.known, packed) then
+		if not leftOut(source, made.known, packed) and not (ours and Items.FALLBACK_KINDS[source.kind]) then
 			list[#list + 1] = source
 		end
 	end
