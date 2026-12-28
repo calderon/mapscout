@@ -168,6 +168,28 @@ describe("API/Utilities.lua", function()
 		assert.are.same({ 1131, 2841 }, shown)
 	end)
 
+	it("ShowQuestDetails also goes to the quest's place, as a click on its result, when MapScout knows it", function()
+		local order = {}
+		ns.QuestOpen = { ShowInMapScout = function(id) table.insert(order, "card " .. id) end }
+		local known = { item = { entry = { questID = 1131, mapID = 1441, x = 0.5, y = 0.6 } } }
+		ns.ChatLinks = { QuestResult = function(id) return id == 1131 and known or nil end }
+		local went
+		ns.Waypoint.Go = function(result, _, opts)
+			table.insert(order, "place")
+			went = { result = result, quiet = opts and opts.quiet }
+			return true
+		end
+		map:Show()
+		assert.is_true(MapScoutAPI:ShowQuestDetails(1131))
+		assert.are.same({ "place", "card 1131" }, order)
+		assert.are.equal(known, went.result)
+		assert.is_true(went.quiet) -- not remembered, RESULT_CHOSEN not told
+		-- a quest MapScout has no place for: only its card
+		order = {}
+		assert.is_true(MapScoutAPI:ShowQuestDetails(2841))
+		assert.are.same({ "card 2841" }, order)
+	end)
+
 	it("ShowQuestDetails refuses a bad ID, and can't open the map in combat", function()
 		local shown = {}
 		ns.QuestOpen = { ShowInMapScout = function(id) table.insert(shown, id) end }

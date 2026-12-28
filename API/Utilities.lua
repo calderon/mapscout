@@ -18,10 +18,11 @@
 --     put in the box and searched. false in combat with the map closed.
 --   MapScoutAPI:ShowQuestDetails(questID) -> true/false (2.11, #738)
 --     Opens the world map on MapScout's card for a quest, as "Show details"
---     does (the live one for a quest of the log, else what is known). When
---     the map was closed, the card comes a moment later, once the map has
---     laid out its side panel. false for a bad ID, before READY, or in
---     combat with the map closed.
+--     does (the live one for a quest of the log, else what is known), and
+--     goes to the quest's place, highlighted as a click on its result does,
+--     when MapScout knows it. When the map was closed, this comes a moment
+--     later, once the map has laid out its side panel. false for a bad ID,
+--     before READY, or in combat with the map closed.
 
 local _, ns = ...
 local API = ns.API
@@ -132,16 +133,24 @@ function Utilities.ShowQuestDetails(questID)
 	if not open then
 		return false
 	end
+	-- The quest's place first, as a click on its result (map, pin, halo), then its card
+	local function show()
+		local result = ns.ChatLinks and ns.ChatLinks.QuestResult(questID)
+		if result and ns.Waypoint then
+			ns.Waypoint.Go(result, "", { quiet = true })
+		end
+		open(questID)
+	end
 	local wasShown = ns.Map.IsShown()
 	if not Utilities.OpenMap() then
 		return false
 	end
 	if wasShown then
-		open(questID)
+		show()
 	else
 		C_Timer.After(Utilities.QUEST_DETAILS_DELAY, function()
 			if ns.Map.IsShown() then
-				open(questID)
+				show()
 			end
 		end)
 	end
