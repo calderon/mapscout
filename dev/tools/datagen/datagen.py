@@ -44,6 +44,7 @@ import deaths  # noqa: E402
 import searches  # noqa: E402
 import words  # noqa: E402
 import subzones  # noqa: E402
+import impact  # noqa: E402
 import contributions  # noqa: E402
 import trainerspells  # noqa: E402
 import vendors  # noqa: E402
@@ -100,6 +101,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--build", default=BUILD, help="full Forever version, e.g. 1.60.1.71139")
     parser.add_argument("--refresh", action="store_true", help="download the tables again")
+    parser.add_argument("--impact", action="store_true",
+                        help="also write docs/impact/data.json, what contributions added (#681: the weekly import)")
     parser.add_argument("--pending", action="store_true",
                         help="also use manual/*.pending.csv (local tests only: never commit that output)")
     parser.add_argument("--date", help="the build's date (YYYY-MM-DD), when wago.tools can't be reached: "
@@ -117,6 +120,10 @@ def main(argv=None):
     # the harvest (ours wins) by everything below (#177)
     agreed, review, problems = contributions.build(CONTRIBUTIONS, HARVEST, maps.yards)
     harvest.EXTRA[:] = [os.path.join(CONTRIBUTIONS, contributions.AGREED)]
+    if args.impact:
+        impact_path = os.path.join(ROOT, "docs", "impact", "data.json")
+        found = impact.write(impact_path, impact_path, agreed, CONTRIBUTIONS)
+        print("docs/impact/data.json: %d players, %d texts" % (found["totals"]["players"], found["totals"]["texts"]))
     for name, problem in problems:
         print("contributions: %s%s" % (name + ": " if name else "", problem))
     print("contributions: %d rows agreed (%s), %d left for review in contributions/%s" % (

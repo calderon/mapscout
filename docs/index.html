@@ -129,6 +129,7 @@
     #install h3 { font-size: 32px; }
     #install h3 span + span { color: #6b2a10; }
     .panel .button { margin-top: auto; }
+    .panel .more { font-weight: 700; color: inherit; text-underline-offset: 3px; } /* the impact page (#681) */
     .steps { padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
     .panel p, .steps { font-size: 19px; text-wrap: pretty; }
     .steps li { display: flex; gap: 14px; counter-increment: step; }
@@ -323,6 +324,7 @@
         <h2 data-t="helpTitle">Help improve its data</h2>
         <p data-t="helpText">If you want, MapScout notes down what you discover while playing, and you send it from our page. It’s <strong>100% anonymous</strong> and off until you turn it on.</p>
         <a class="button red" href="contribute/" data-t="helpButton">Send what you found</a>
+        <a class="more" href="impact/" data-t="helpImpact">See what players’ data has added</a>
       </section>
       <section id="api" class="frame dark panel">
         <h2 data-t="apiTitle">For addon authors</h2>

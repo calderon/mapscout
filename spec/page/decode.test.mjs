@@ -120,3 +120,8 @@ test("finds the parts in what was pasted, with text around them", () => {
   assert.deepEqual(problems, []);
   assert.equal(readText("contribution\t1\t\tesES").problem.code, "header");
 });
+
+test("gives the text's anonymous ID, for the impact page's link (#681)", async () => {
+  const read = await readAll(plain(`${HEADER}\nquesttime\t12\t14\t5`));
+  assert.equal(read.id, "ab12cd34");
+});

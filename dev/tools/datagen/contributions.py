@@ -557,6 +557,7 @@ def voted(tag, others, ours, minimum=None, weights=None):
             continue
         rows = list(by_player.values())
         agreed[key] = {column: _heaviest((row.get(column, ""), heft) for row, heft in rows) for column in module.COLUMNS}
+        agreed[key]["_contributors"] = sorted(by_player)  # who agreed (#681), never written
     return agreed, review
 
 
@@ -588,6 +589,7 @@ def agreed_quests(others, ours, minimum=None):
             review.append({"kind": "quests", "key": "%d:%s:%s" % (quest_id, locale, field),
                            "contributors": len(rows), "reports": len(rows), "why": "players sent different texts"})
         if row.get("title"):
+            row["_contributors"] = sorted(by_locale[locale])  # who agreed (#681), never written
             agreed[quest_id] = row
     return agreed, review
 

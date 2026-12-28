@@ -240,7 +240,9 @@ def _walking(key, rows, ours, distance, minimum):
             return None, None  # ours wins: it has it on that map
     if players < minimum:
         return None, _review("npcs", key, rows, "walks a route: only %d of %d players" % (players, minimum))
-    return (players, _summary(rows), found), None
+    row = _summary(rows)
+    row["_contributors"] = sorted({r["contributor"] for r in rows})
+    return (players, row, found), None
 
 
 def agree(name, rows, ours, distance, minimum=None):
@@ -286,6 +288,7 @@ def agree(name, rows, ours, distance, minimum=None):
             if players < minimum:
                 review.append(_review(name, key, group, "only %d of %d players" % (players, minimum)))
                 continue
+            row["_contributors"] = sorted({r["contributor"] for r in group})  # who agreed (#681), never written
             if name == "npcs":
                 npcs.setdefault(key[0], []).append((players, row, [(row["uiMap"], row["x"], row["y"], "")]))
                 continue
@@ -295,6 +298,7 @@ def agree(name, rows, ours, distance, minimum=None):
     for npc, found in npcs.items():
         found.sort(key=lambda f: -f[0])  # the place most players agree on first
         row = dict(found[0][1], npc=npc, at=0)
+        row["_contributors"] = sorted({c for _, place, _ in found for c in place.get("_contributors", [])})
         # every agreed place; a walking NPC's with their spawns, so roams.py
         # tells it walks (places of different spawns never count as a route)
         row["seen"] = " ".join("%d:%s:%s" % (m, _num(x), _num(y)) + (":" + spawn if spawn else "")

@@ -156,11 +156,14 @@ describe("Core/Contribute.lua", function()
 		ns.Contribute.SetOn(true)
 		frame:Fire("BANKFRAME_OPENED")
 		SlashCmdList.MAPSCOUT("contribute status")
-		assert.matches("thank you for helping improve MapScout. Right now one entry is saved.", ChatLog[#ChatLog - 1], 1, true)
+		assert.matches("thank you for helping improve MapScout. Right now one entry is saved.", ChatLog[#ChatLog - 2], 1, true)
+		-- the anonymous ID, to look up on the website (#681)
+		assert.are.equal("  Your anonymous ID: " .. _G.MapScoutDB.contribution.id
+			.. ". See what your data added at calderon.github.io/mapscout/impact", ChatLog[#ChatLog])
 		npc.guid = "Creature-0-1-2-3-5000-000"
 		frame:Fire("BANKFRAME_OPENED")
 		SlashCmdList.MAPSCOUT("contribute status")
-		assert.matches("2 entries are saved", ChatLog[#ChatLog - 1], 1, true)
+		assert.matches("2 entries are saved", ChatLog[#ChatLog - 2], 1, true)
 	end)
 
 	describe("shows what was saved", function()
@@ -200,6 +203,8 @@ describe("Core/Contribute.lua", function()
 				"  · Guards' directions: 1 in all, 1 not sent",
 				"  · Dungeon entrances: 1 in all, 0 not sent",
 				"  · Graveyards: 1 in all, 1 not sent",
+				"  Your anonymous ID: " .. _G.MapScoutDB.contribution.id
+					.. ". See what your data added at calderon.github.io/mapscout/impact",
 			}, { unpack(ChatLog, from + 1) })
 			assert.is_true(ns.Contribute.View.OnLink("addon:MapScout:saved"))
 			assert.is_not_nil(opened)
