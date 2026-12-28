@@ -23,6 +23,12 @@
 --     when MapScout knows it. When the map was closed, this comes a moment
 --     later, once the map has laid out its side panel. false for a bad ID,
 --     before READY, or in combat with the map closed.
+--   MapScoutAPI:QuestPlace(questID) -> { mapID, x, y, name } or nil (2.11, #742)
+--     Where to go now for a quest: the place its result stands at, the one
+--     "Set route" on its card uses (for a quest of the log, where the game
+--     puts its objectives, or its turn-in once complete; for one with many
+--     places, the nearest to the player). nil for a bad ID, before READY or
+--     when MapScout knows no place.
 
 local _, ns = ...
 local API = ns.API
@@ -157,6 +163,34 @@ function Utilities.ShowQuestDetails(questID)
 	return true
 end
 
+-- The quests of the log are rebuilt only while the map is open: brought up
+-- to date first, so the place is the current one
+function Utilities.QuestPlace(questID)
+	if not API.IsReady() or type(questID) ~= "number" or questID <= 0 or questID % 1 ~= 0 then
+		return nil
+	end
+	if ns.Quests and ns.Quests.Refresh then
+		ns.Quests.Refresh()
+	end
+	local result = ns.ChatLinks and ns.ChatLinks.QuestResult(questID)
+	local entry = result and result.item and result.item.entry
+	if not entry then
+		return nil
+	end
+	local lists = entry.spots or entry.areas
+	if lists then
+		local mapID, x, y = ns.PlayerMapPosition()
+		local bestMap, bestX, bestY = ns.NearestSpot(lists, mapID, x, y)
+		if bestMap then
+			return { mapID = bestMap, x = bestX, y = bestY, name = entry.name }
+		end
+	end
+	if entry.mapID and entry.x and entry.y then
+		return { mapID = entry.mapID, x = entry.x, y = entry.y, name = entry.name }
+	end
+	return nil
+end
+
 -- A place of a result's areas or spots, compact (#418): mapID and its points
 -- { x1, y1, x2, y2, ... } (0-1) as one string, a seventh of the memory of
 -- { mapID = ..., points = { ... } }, which is still accepted. nil for a bad call.
@@ -178,3 +212,4 @@ API.Define("Search", Utilities.Search)
 API.Define("ShowResult", Utilities.ShowResult)
 API.Define("Open", Utilities.Open)
 API.Define("ShowQuestDetails", Utilities.ShowQuestDetails)
+API.Define("QuestPlace", Utilities.QuestPlace)

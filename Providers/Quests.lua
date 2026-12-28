@@ -118,6 +118,14 @@ function Quests.Rebuild()
 	end
 end
 
+-- Now, if a quest log event came while the map was closed (another addon
+-- asks for a quest's place: MapScoutAPI:QuestPlace)
+function Quests.Refresh()
+	if outOfDate or timer then
+		Quests.Rebuild()
+	end
+end
+
 -- A quest log event: rebuild soon if the map is open, else when it opens
 local function changed()
 	if not ns.Map.IsShown() then
