@@ -201,4 +201,33 @@ describe("API/Utilities.lua", function()
 		RunTimers()
 		assert.are.same({}, shown)
 	end)
+
+	it("QuestPlace gives where its result stands, the log brought up to date first", function()
+		local refreshed = 0
+		ns.Quests = { Refresh = function() refreshed = refreshed + 1 end }
+		local known = { item = { entry = { questID = 1131, name = "Metaleador", mapID = 1441, x = 0.5, y = 0.6 } } }
+		ns.ChatLinks = { QuestResult = function(id) return id == 1131 and known or nil end }
+		assert.are.same({ mapID = 1441, x = 0.5, y = 0.6, name = "Metaleador" }, MapScoutAPI:QuestPlace(1131))
+		assert.are.equal(1, refreshed)
+		assert.is_nil(MapScoutAPI:QuestPlace(2841)) -- no place known
+	end)
+
+	it("QuestPlace gives the nearest place of a quest with many", function()
+		local entry = { questID = 1131, name = "Lobos", spots = { { mapID = 1429, points = { 0.1, 0.1, 0.4, 0.4 } } } }
+		ns.ChatLinks = { QuestResult = function() return { item = { entry = entry } } end }
+		ns.PlayerMapPosition = function() return 1429, 0.45, 0.45 end
+		ns.NearestSpot = function(lists, mapID, x, y)
+			assert.are.equal(entry.spots, lists)
+			assert.are.same({ 1429, 0.45, 0.45 }, { mapID, x, y })
+			return 1429, 0.4, 0.4, 20
+		end
+		assert.are.same({ mapID = 1429, x = 0.4, y = 0.4, name = "Lobos" }, MapScoutAPI:QuestPlace(1131))
+	end)
+
+	it("QuestPlace refuses a bad ID", function()
+		ns.ChatLinks = { QuestResult = function() error("not asked") end }
+		assert.is_nil(MapScoutAPI:QuestPlace("1131"))
+		assert.is_nil(MapScoutAPI:QuestPlace(0))
+		assert.is_nil(MapScoutAPI:QuestPlace(12.5))
+	end)
 end)
