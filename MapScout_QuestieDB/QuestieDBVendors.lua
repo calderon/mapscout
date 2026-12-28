@@ -24,6 +24,10 @@
 -- maps they are found on are kept (the maps' list shared by every item with
 -- the same ones); their sources are worked out when a search finds the item
 -- (Vendors.SourcesOf, through Items.SetExtra), not before.
+-- Random loot (#734): a chest or a container that drops more than
+-- RANDOM_LOOT different items holds random loot (a world chest, a lockbox):
+-- of no use as a place to get one item, so it is no source. Counted while
+-- the items are looked at (Vendors.ItemFor), used when sources are worked out.
 
 local _, ns = ...
 local L = ns.L
@@ -38,6 +42,8 @@ local Vendors = {}
 ns.QuestieVendors = Vendors
 
 Vendors.STEP = 500 -- most items checked per frame
+Vendors.RANDOM_LOOT = 15 -- a chest or container dropping more different items holds random loot (#734)
+Vendors.lootCounts = { object = {}, item = {} } -- how many different items each one drops (the last build's)
 
 -- A source of ours, marked as QuestieDB's for its tooltip (#412)
 local function fromQuestie(source)
@@ -170,11 +176,20 @@ function Vendors.ItemFor(itemID, who, cache)
 			return creatures.Zones(id, who)
 		end, add)
 	end
+	local counts = cache.counts
+	local function count(kind, list)
+		if counts and type(list) == "table" then
+			for _, id in ipairs(list) do
+				counts[kind][id] = (counts[kind][id] or 0) + 1
+			end
+		end
+		return list
+	end
 	if DB.Item.objectDrops then
-		eachOf(DB.Item.objectDrops(itemID), cache.objects, objectZones, add)
+		eachOf(count("object", DB.Item.objectDrops(itemID)), cache.objects, objectZones, add)
 	end
 	if DB.Item.itemDrops then
-		eachOf(DB.Item.itemDrops(itemID), cache.containers, containerKnown, function()
+		eachOf(count("item", DB.Item.itemDrops(itemID)), cache.containers, containerKnown, function()
 			any = true
 		end)
 	end
@@ -269,16 +284,25 @@ function Vendors.SourcesOf(itemID)
 	local function keep(source)
 		list[#list + 1] = source
 	end
+	-- a chest or a container of random loot is no source (#734)
+	local function notRandom(kind, make)
+		return function(id)
+			if (Vendors.lootCounts[kind][id] or 0) > Vendors.RANDOM_LOOT then
+				return false
+			end
+			return make(id)
+		end
+	end
 	if DB.Item.npcDrops then
 		eachOf(DB.Item.npcDrops(itemID), sources.npc, function(id)
 			return Vendors.DropNpc(id, who)
 		end, keep)
 	end
 	if DB.Item.objectDrops then
-		eachOf(DB.Item.objectDrops(itemID), sources.object, Vendors.DropObject, keep)
+		eachOf(DB.Item.objectDrops(itemID), sources.object, notRandom("object", Vendors.DropObject), keep)
 	end
 	if DB.Item.itemDrops then
-		eachOf(DB.Item.itemDrops(itemID), sources.item, Vendors.DropItem, keep)
+		eachOf(DB.Item.itemDrops(itemID), sources.item, notRandom("item", Vendors.DropItem), keep)
 	end
 	eachOf(DB.Item.vendors(itemID), sources.vendor, function(id)
 		return Vendors.Npc(id, who)
@@ -341,6 +365,7 @@ step = function(build)
 		end
 	end
 	Vendors.stats = { items = #build.ids, sold = build.count, vendors = vendors, ms = debugprofilestop() - build.start }
+	Vendors.lootCounts = build.cache.counts
 	if isOn() then
 		MapScoutAPI:SetExtra("items", "questiedb", build.items, Vendors.SourcesOf)
 	end
@@ -354,7 +379,8 @@ function Vendors.Build()
 	sources = { npc = {}, object = {}, item = {}, vendor = {} }
 	local build = {
 		ids = DB.Item.GetAllIds() or {}, index = 1, items = {}, count = 0, who = who,
-		cache = { npcs = {}, creatures = {}, objects = {}, containers = {}, lists = {} },
+		cache = { npcs = {}, creatures = {}, objects = {}, containers = {}, lists = {},
+			counts = { object = {}, item = {} } },
 		start = debugprofilestop(),
 	}
 	building = build

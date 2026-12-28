@@ -154,6 +154,31 @@ describe("Providers/Items.lua", function()
 		ns.Lookups = nil
 	end)
 
+	it("adds another source's chests and containers only to an item the pack has no source of (#734)", function()
+		start()
+		local chest = ns.Items.DropSource("object", 900, "Cofre maltrecho")
+		local box = ns.Items.DropSource("item", 5, "Cofre cerrado pequeño")
+		local wolf = ns.Items.DropSource("npc", 41, "Lobo")
+		local extra = { test = {
+			[2589] = { names = { esES = "Paño de lino" }, zones = { 1426 } },
+			[7] = { names = { esES = "Solo de fuera" }, zones = { 1426 } },
+		} }
+		local built = ns.Items.Entries(PACK, "esES", nil, "Alliance", extra, { test = function() return { chest, box, wolf } end })
+		local function kinds(id)
+			local list = {}
+			for _, e in ipairs(built) do
+				if e.id == id then
+					for _, source in ipairs(ns.SourcesOf(e)) do
+						list[#list + 1] = source.id
+					end
+				end
+			end
+			return list
+		end
+		assert.are.same({ "2589:npc:40", "2589:npc:116", "2589:object:55", "npc:41" }, kinds(2589)) -- ours, and a creature
+		assert.are.same({ "object:900", "item:5", "npc:41" }, kinds(7)) -- nothing of ours: all of theirs
+	end)
+
 	describe("where it drops most, by subzone (#680)", function()
 		local NAMES = {
 			[820] = { enUS = "Saldean's Farm", esES = "Finca de Saldean" },
