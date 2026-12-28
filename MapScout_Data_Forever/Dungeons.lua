@@ -5,7 +5,7 @@
 -- Source: instance 34: harvest (in game, average of 4 entries)
 -- Source: instance 36: DungeonJournal by Exehn (with permission)
 -- Source: instance 43: harvest (in game, average of 4 entries)
--- Source: instance 48: harvest (in game, average of 6 entries)
+-- Source: instance 48: harvest (in game, average of 8 entries)
 -- Source: instance 70: DungeonJournal by Exehn (with permission)
 -- Source: instance 90: DungeonJournal by Exehn (with permission)
 -- Source: instance 109: DungeonJournal by Exehn (with permission)

@@ -28,7 +28,7 @@ pack.categories.meetingstones = function()
 				{ "meetingstone", 4153, 7223, { 799 } },
 			},
 			[1440] = {
-				{ "meetingstone", 1530, 1553, { 801, 1604 } },
+				{ "meetingstone", 1530, 1554, { 801, 1604 } },
 			},
 			[1454] = {
 				{ "meetingstone", 5133, 4923, { 798 } },

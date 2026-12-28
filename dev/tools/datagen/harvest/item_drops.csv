@@ -297,9 +297,11 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 858,object,2850,1442,point,1,0.3499:0.6886,
 858,object,106319,1436,point,1,0.484:0.6084,
 858,object,111095,1413,point,1,0.6186:0.5493,
+888,npc,4831,,instance,0,,48
 929,npc,3717,1440,point,1,0.1478:0.1612,
 929,npc,4022,1442,point,1,0.3263:0.6396,
 929,npc,4053,1442,point,1,0.3686:0.1535,
+929,npc,4812,,instance,0,,48
 954,npc,1889,1421,point,1,0.6432:0.7715,
 954,npc,3743,1440,point,1,0.5327:0.6427,
 954,npc,4807,,instance,0,,48
@@ -1348,6 +1350,7 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 4542,npc,3378,1413,point,1,0.4931:0.8397,
 4542,npc,3378,1413,point,1,0.4931:0.8397,
 4542,npc,4811,,instance,0,,48
+4542,npc,4812,,instance,0,,48
 4542,object,3695,1437,point,1,0.0767:0.5701,
 4561,npc,1186,1432,point,1,0.3402:0.356,
 4566,npc,478,1429,point,1,0.2834:0.8781,
@@ -1763,6 +1766,8 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 5524,npc,4807,,instance,0,,48
 5524,npc,4820,,instance,0,,48
 5524,npc,4821,,instance,0,,48
+5524,npc,4823,,instance,0,,48
+5524,npc,4829,,instance,0,,48
 5524,npc,4887,,instance,0,,48
 5570,object,19541,1442,area,3,0.5316:0.7477 0.5319:0.7466 0.5369:0.7418 0.5376:0.7414 0.5383:0.7418 0.5386:0.7429 0.5371:0.7554 0.5368:0.7565 0.5361:0.7569 0.5354:0.7565 0.5319:0.7488,
 5570,object,19541,1442,point,1,0.5333:0.728,
@@ -1843,6 +1848,7 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 6303,npc,1543,1420,area,3,0.2932:0.4665 0.2935:0.4653 0.3031:0.4549 0.3039:0.4544 0.3047:0.4549 0.305:0.4561 0.3045:0.4595 0.3042:0.4607 0.2951:0.4677 0.2943:0.4682 0.2935:0.4677,
 6303,npc,3103,1411,point,1,0.6145:0.4471,
 6308,npc,3717,1440,point,1,0.1464:0.1774,
+6308,npc,4802,1414,point,1,0.4387:0.3504,
 6308,npc,4803,1414,point,1,0.4403:0.3463,
 6308,npc,4805,,instance,0,,48
 6308,npc,4819,,instance,0,,48
@@ -1919,6 +1925,7 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 8181,npc,3267,1413,point,1,0.5564:0.2712,
 8182,npc,1537,1420,point,1,0.5429:0.6859,
 8186,npc,4813,,instance,0,,48
+9451,npc,12876,,instance,0,,48
 9742,npc,1657,1420,point,1,0.476:0.4238,
 9743,npc,834,1436,point,1,0.3514:0.431,
 9744,object,106319,1436,point,1,0.4605:0.3853,
@@ -1984,6 +1991,7 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 10939,item,15017,,container,0,,
 10939,item,15241,,container,0,,
 10939,item,15248,,container,0,,
+10939,item,15259,,container,0,,
 10939,item,15445,,container,0,,
 10939,item,15452,,container,0,,
 10939,item,16894,,container,0,,
@@ -2049,6 +2057,7 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 10940,item,14567,,container,0,,
 10940,item,15012,,container,0,,
 10940,item,15114,,container,0,,
+10940,item,15115,,container,0,,
 10940,item,15268,,container,0,,
 10940,item,15303,,container,0,,
 10940,item,15309,,container,0,,
@@ -2138,6 +2147,7 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 14119,npc,3633,1414,point,1,0.5272:0.5492,
 14119,npc,3633,1414,point,1,0.5272:0.5492,
 14129,npc,3386,1413,point,1,0.6131:0.5581,
+14158,npc,4813,,instance,0,,48
 14160,npc,11915,1442,point,1,0.625:0.9345,
 14163,npc,3743,1440,point,1,0.5291:0.6425,
 14167,npc,1973,1421,point,1,0.5839:0.7199,
@@ -2215,6 +2225,7 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 16656,npc,3763,1440,point,1,0.666:0.5238,
 16744,object,178195,1440,point,1,0.6656:0.5691,
 16746,item,16783,,container,0,,
+16762,object,177964,,instance,0,,48
 16782,npc,12876,,instance,0,,48
 16784,object,178184,1414,point,1,0.4434:0.3511,
 16784,object,178185,1414,point,1,0.4436:0.3492,
@@ -2279,12 +2290,16 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 17057,npc,4802,1414,point,1,0.4387:0.3505,
 17057,npc,4803,1414,point,1,0.44:0.3456,
 17057,npc,4803,1414,point,1,0.4405:0.3468,
+17057,npc,4803,1414,point,1,0.4436:0.3486,
 17057,npc,4803,1414,point,1,0.4431:0.3495,
 17057,npc,4805,,instance,0,,48
 17057,npc,4807,,instance,0,,48
 17057,npc,4815,,instance,0,,48
 17057,npc,4819,,instance,0,,48
 17057,npc,4823,,instance,0,,48
+17057,npc,4827,,instance,0,,48
+17058,npc,4819,,instance,0,,48
+17058,npc,4820,,instance,0,,48
 17344,item,17685,,container,0,,
 17404,item,17685,,container,0,,
 17406,item,17685,,container,0,,
@@ -2338,8 +2353,10 @@ item,source,sourceID,uiMap,kind,points,outline,instance
 211787,npc,589,1436,point,1,0.4577:0.6923,
 211787,npc,732,1429,point,1,0.7997:0.5677,
 211853,npc,1165,1432,point,1,0.7082:0.6789,
+211853,npc,4829,,instance,0,,48
 211854,npc,122,1436,point,1,0.4511:0.7837,
 211854,npc,3819,1440,point,1,0.7451:0.7012,
+211854,npc,4805,,instance,0,,48
 211855,npc,1165,1432,point,1,0.7049:0.6339,
 211855,npc,4018,1442,point,1,0.3979:0.1005,
 211855,object,2849,1421,point,1,0.6486:0.4202,

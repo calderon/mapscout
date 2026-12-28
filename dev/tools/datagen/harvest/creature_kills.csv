@@ -2459,6 +2459,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3713:1440:153:154,3713,esES,Jinete de olas Colafuria,18,,1440,0.1531,0.1549,hostile
 3713:1440:153:176,3713,esES,Jinete de olas Colafuria,19,,1440,0.1533,0.1769,hostile
 3713:1440:154:158,3713,esES,Jinete de olas Colafuria,19,,1440,0.1548,0.1588,hostile
+3715:1440:123:316,3715,esES,Bruja de mar Colafuria,19,,1440,0.1233,0.316,hostile
 3717:1440:135:261,3717,esES,Hechicera Colafuria,19,,1440,0.1357,0.2613,hostile
 3717:1440:136:241,3717,esES,Hechicera Colafuria,19,,1440,0.1366,0.2417,hostile
 3717:1440:137:151,3717,esES,Hechicera Colafuria,18,,1440,0.137,0.151,hostile
@@ -2926,8 +2927,10 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 4316:1413:537:400,4316,esES,Can de manada Kolkar,13,,1413,0.5377,0.4004,hostile
 4316:1413:539:424,4316,esES,Can de manada Kolkar,13,,1413,0.5391,0.4244,hostile
 4788:1414:438:350,4788,esES,Sátiro Malarraíz,21,,1414,0.4388,0.3501,hostile
+4788:1414:438:351,4788,esES,Sátiro Malarraíz,21,,1414,0.4382,0.3518,hostile
 4788:1414:439:347,4788,esES,Sátiro Malarraíz,20,,1414,0.439,0.347,hostile
 4788:1414:439:349,4788,esES,Sátiro Malarraíz,21,,1414,0.4391,0.3496,hostile
+4788:1414:440:345,4788,esES,Sátiro Malarraíz,21,,1414,0.4401,0.3458,hostile
 4788:1414:440:346,4788,esES,Sátiro Malarraíz,20,,1414,0.4403,0.3462,hostile
 4788:1414:441:348,4788,esES,Sátiro Malarraíz,20,,1414,0.4417,0.3483,hostile
 4789:1414:438:345,4789,esES,Pícaro Malarraíz,22,,1414,0.4389,0.3459,hostile
@@ -2937,6 +2940,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 4789:1414:441:348,4789,esES,Pícaro Malarraíz,21,,1414,0.4417,0.3485,hostile
 4789:1414:442:349,4789,esES,Pícaro Malarraíz,22,,1414,0.4424,0.3492,hostile
 4789:1414:443:348,4789,esES,Pícaro Malarraíz,21,,1414,0.4435,0.3486,hostile
+4789:1414:443:349,4789,esES,Pícaro Malarraíz,21,,1414,0.4435,0.3493,hostile
 4802:1414:438:351,4802,esES,Sacerdote de las mareas Brazanegra,21,,1414,0.4384,0.3511,hostile
 4802:1414:439:345,4802,esES,Sacerdote de las mareas Brazanegra,21,,1414,0.4399,0.3456,hostile
 4802:1414:439:346,4802,esES,Sacerdote de las mareas Brazanegra,20,,1414,0.439,0.3461,hostile
@@ -2951,6 +2955,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 4803:1414:441:347,4803,esES,Oráculo Brazanegra,21,,1414,0.441,0.3478,hostile
 4803:1414:441:348,4803,esES,Oráculo Brazanegra,22,,1414,0.4418,0.3486,hostile
 4803:1414:442:349,4803,esES,Oráculo Brazanegra,22,,1414,0.4428,0.3493,hostile
+4803:1414:443:348,4803,esES,Oráculo Brazanegra,22,,1414,0.4436,0.3486,hostile
 4803:1414:443:349,4803,esES,Oráculo Brazanegra,22,,1414,0.4434,0.3495,hostile
 5780:1414:519:549,5780,esES,Ectoplasma clonado,17,,1414,0.5191,0.5492,hostile
 5780:1414:522:545,5780,esES,Ectoplasma clonado,17,,1414,0.5226,0.5458,hostile
