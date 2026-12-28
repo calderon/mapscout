@@ -1,5 +1,27 @@
 # Changelog
 
+## [2.10.0](https://github.com/calderon/mapscout/compare/v2.9.0...v2.10.0) (2026-12-28)
+
+
+### Features
+
+* ask players again for the new data ([84b4e36](https://github.com/calderon/mapscout/commit/84b4e36d5696568886a19d87918a3008293625f3)), refs [#683](https://github.com/calderon/mapscout/issues/683)
+* find more creatures, items, quests and services ([ca1a50b](https://github.com/calderon/mapscout/commit/ca1a50b03672386e2b3c9678509211e41cd09cc6)), refs [#701](https://github.com/calderon/mapscout/issues/701)
+* find what was harvested in the last session too ([87bdeb1](https://github.com/calderon/mapscout/commit/87bdeb1fc97499de6ef9a0fcf5767a94720edd93)), refs [#701](https://github.com/calderon/mapscout/issues/701)
+* list nearby results across zone borders ([47ee500](https://github.com/calderon/mapscout/commit/47ee500d113d4f3938c632d24902b025a6a03e9b)), refs [#695](https://github.com/calderon/mapscout/issues/695)
+* record how long quests take and where players die ([b242229](https://github.com/calderon/mapscout/commit/b24222989340d1e478218d7954b21e33733236fd)), refs [#677](https://github.com/calderon/mapscout/issues/677)
+* record searches that found nothing ([2b3996f](https://github.com/calderon/mapscout/commit/2b3996fdc8f438cdc13ae91e941938797b99f45b)), refs [#679](https://github.com/calderon/mapscout/issues/679)
+* show how long a quest takes and how dangerous it is ([54eb836](https://github.com/calderon/mapscout/commit/54eb836389f153573df947324e385ca6e9ab7672)), refs [#678](https://github.com/calderon/mapscout/issues/678)
+* show what drops inside dungeons ([6914298](https://github.com/calderon/mapscout/commit/691429858c53686e005abcaa4434d46407b37e7e)), refs [#733](https://github.com/calderon/mapscout/issues/733)
+* show what players' contributions have added ([88d0cc2](https://github.com/calderon/mapscout/commit/88d0cc2a5e5cceb1b986cadc5941d6175ef5e649)), refs [#681](https://github.com/calderon/mapscout/issues/681)
+* show where an item drops most, by subzone ([95667d1](https://github.com/calderon/mapscout/commit/95667d166df18af7b76cee9108699271f5a60f67)), refs [#680](https://github.com/calderon/mapscout/issues/680)
+
+
+### Bug Fixes
+
+* list MapScout under "Mapa" in the Spanish addon list ([a450f4b](https://github.com/calderon/mapscout/commit/a450f4be2fcb28da0579f14d04b7ac2b9209ee51)), refs [#736](https://github.com/calderon/mapscout/issues/736)
+* stop random chests and lockboxes flooding item sources ([478dd31](https://github.com/calderon/mapscout/commit/478dd31d40390d3d792a6383bf2f888a4f720ab2)), refs [#734](https://github.com/calderon/mapscout/issues/734)
+
 ## [2.9.0](https://github.com/calderon/mapscout/compare/v2.8.0...v2.9.0) (2026-12-26)
 
 
