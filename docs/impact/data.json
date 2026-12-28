@@ -1,0 +1,42 @@
+{
+ "updated": "2026-12-28",
+ "totals": {
+  "players": 1,
+  "texts": 1,
+  "agreed": {
+   "creatures": 36,
+   "quests": 0,
+   "items": 67,
+   "places": 20
+  }
+ },
+ "weeks": [
+  {
+   "week": "2026-12-28",
+   "until": "2026-12-28",
+   "players": 1,
+   "texts": 1,
+   "total": {
+    "creatures": 36,
+    "quests": 0,
+    "items": 67,
+    "places": 20
+   },
+   "added": {
+    "creatures": 36,
+    "quests": 0,
+    "items": 67,
+    "places": 20
+   }
+  }
+ ],
+ "ids": {
+  "8badc0e92a762984": {
+   "texts": 1,
+   "records": 535,
+   "agreed": 438,
+   "first": "2026-12-22",
+   "last": "2026-12-22"
+  }
+ }
+}

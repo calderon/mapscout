@@ -31,6 +31,7 @@ const TEXTS = {
     got: "We got it.",
     next: ["Back in the game, press ", "«I sent it»", " so MapScout marks those entries as sent."],
     again: "Send another text",
+    impact: "See what players' data has added, and yours, from next Monday",
     failed: "It couldn't be sent: ",
     check: "Please complete the check above first.",
     other: "Español",
@@ -69,6 +70,7 @@ const TEXTS = {
     got: "Lo hemos recibido.",
     next: ["En el juego, pulsa ", "«Ya lo he enviado»", " para que MapScout marque esos datos como enviados."],
     again: "Enviar otro texto",
+    impact: "Mira lo que han aportado los datos de los jugadores, y los tuyos, desde el lunes",
     failed: "No se ha podido enviar: ",
     check: "Completa antes la comprobación de arriba.",
     other: "English",
@@ -141,6 +143,7 @@ function renderStatic() {
   $("next-button").textContent = s.next[1];
   $("next-after").textContent = s.next[2];
   $("again").textContent = s.again;
+  $("impact").textContent = s.impact;
   $("paste-label").textContent = s.paste;
   $("text").placeholder = s.placeholder;
   $("language").textContent = s.other;
@@ -252,6 +255,8 @@ async function send() {
     });
     const answer = await response.json().catch(() => ({}));
     if (response.ok && answer.ok) {
+      // the impact page finds this player's counts by the ID in the link (#681): nothing is stored here
+      $("impact").href = last.id ? `../impact/#id=${encodeURIComponent(last.id)}` : "../impact/";
       $("text").value = "";
       last = null;
       sent = true;

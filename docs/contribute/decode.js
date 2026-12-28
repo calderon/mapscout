@@ -174,10 +174,11 @@ export function readText(text, partNumber) {
 }
 
 // Everything in a pasted text: { parts, records, byGroup: { group: [names] },
-// newer: { kind: count }, locale, pack, build, contributors, problems }.
+// newer: { kind: count }, locale, pack, build, contributors, id (the first
+// part's anonymous ID, for the impact page's link, #681), problems }.
 // ok: there is something to send and nothing wrong
 export async function readAll(text) {
-  const out = { parts: 0, records: 0, byGroup: {}, newer: {}, locale: "", pack: "", build: "", contributors: 0, problems: [] };
+  const out = { parts: 0, records: 0, byGroup: {}, newer: {}, locale: "", pack: "", build: "", contributors: 0, id: "", problems: [] };
   if (String(text || "").length > MAX_LETTERS) {
     out.problems.push({ code: "long" });
     return finish(out);
@@ -198,6 +199,7 @@ export async function readAll(text) {
     }
     out.parts += 1;
     ids.add(read.id);
+    out.id = out.id || read.id;
     out.locale = out.locale || read.locale;
     out.pack = out.pack || read.pack;
     out.build = out.build || read.build;

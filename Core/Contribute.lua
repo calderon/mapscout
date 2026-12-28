@@ -775,12 +775,21 @@ end
 -- Whether it is on and how much is kept; with something kept, a link to see it
 -- (UI/ContributeView.lua), the link to share when something is not sent yet,
 -- and how many of each group, sent or not
+-- The player's anonymous ID, to look up on the website's impact page (#681)
+local function idLine()
+	local data = saved()
+	if data and data.id then
+		DEFAULT_CHAT_FRAME:AddMessage("  " .. L.CONTRIBUTE_YOUR_ID:format(data.id))
+	end
+end
+
 local function status()
 	local text = Contribute.IsOn() and L.CONTRIBUTE_STATUS_ON or L.CONTRIBUTE_STATUS_OFF
 	local n = Contribute.Count()
 	text = text:format(Contribute.PlacesText(n))
 	if n == 0 or not Contribute.View then
 		ns.Print(text)
+		idLine()
 		return
 	end
 	text = text .. " " .. Contribute.SavedLink()
@@ -792,6 +801,7 @@ local function status()
 	for _, line in ipairs(Contribute.View.CountLines()) do
 		DEFAULT_CHAT_FRAME:AddMessage("  " .. line)
 	end
+	idLine()
 end
 
 ns.RegisterCommand("contribute", function(args)

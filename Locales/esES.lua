@@ -440,6 +440,7 @@ L.CONTRIBUTE_TURNED_ON = "¡gracias! Desde ahora guardamos en este ordenador lo 
 L.CONTRIBUTE_TURNED_OFF = "hemos dejado de guardar información. Lo guardado se conserva; si quieres borrarlo, usa /ms contribute clear."
 L.CONTRIBUTE_STATUS_ON = "gracias por contribuir a mejorar MapScout. Ahora mismo %s."
 L.CONTRIBUTE_STATUS_OFF = "no estás contribuyendo (para empezar: /ms contribute on). Ahora mismo %s."
+L.CONTRIBUTE_YOUR_ID = "Tu identificador anónimo: %s. Mira lo que han aportado tus datos en calderon.github.io/mapscout/impact"
 L.CONTRIBUTE_PLACES_NONE = "no hay ningún dato guardado"
 L.CONTRIBUTE_PLACES_ONE = "hay un dato guardado"
 L.CONTRIBUTE_PLACES = "hay %d datos guardados"

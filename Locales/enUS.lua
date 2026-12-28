@@ -456,6 +456,7 @@ local EN = {
 	CONTRIBUTE_TURNED_OFF = "we have stopped saving information. What was saved is kept; if you want to delete it, use /ms contribute clear.",
 	CONTRIBUTE_STATUS_ON = "thank you for helping improve MapScout. Right now %s.",
 	CONTRIBUTE_STATUS_OFF = "you are not contributing (to start: /ms contribute on). Right now %s.",
+	CONTRIBUTE_YOUR_ID = "Your anonymous ID: %s. See what your data added at calderon.github.io/mapscout/impact",
 	CONTRIBUTE_PLACES_NONE = "nothing is saved yet",
 	CONTRIBUTE_PLACES_ONE = "one entry is saved",
 	CONTRIBUTE_PLACES = "%d entries are saved",

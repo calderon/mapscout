@@ -4,7 +4,8 @@ name: Contributions
 # contribution Worker kept on the "contributions" branch (#175) that main
 # hasn't yet are copied to dev/tools/datagen/contributions/, the generator
 # runs (only what players agree on enters the pack: contributions.py,
-# consensus.py) and one PR against main shows what changed. Weekly, and by
+# consensus.py), docs/impact/data.json counts what they added for the
+# website's impact page (#681), and one PR against main shows what changed. Weekly, and by
 # hand. The PR's branch is made again from main each time: until it is merged,
 # every run brings in all the files main hasn't. A PR made by this workflow
 # starts no other workflow, so the same checks run here first; merging it
@@ -47,7 +48,7 @@ jobs:
           key: datagen-cache-${{ steps.new.outputs.build }}
       - name: Run the generator
         if: steps.new.outputs.count != '0'
-        run: python3 dev/tools/datagen/datagen.py | tee generate.txt
+        run: python3 dev/tools/datagen/datagen.py --impact | tee generate.txt
       - name: Install LuaJIT, luacheck and busted
         if: steps.new.outputs.count != '0'
         run: |
@@ -67,7 +68,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$PR_BRANCH"
-          git add dev/tools/datagen MapScout_Data_Forever
+          git add dev/tools/datagen MapScout_Data_Forever docs/impact
           if git diff --cached --quiet -- MapScout_Data_Forever; then
             title="chore: bring in players' contributions"
           else

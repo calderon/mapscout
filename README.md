@@ -169,6 +169,8 @@ MapScout can help improve its own data while you play. It is **off** until you t
 
 **Send it**: `/ms contribute`, the *Send data* button in the options, or the link in the chat when you log in. A window shows what is new, by group (click one to see what it holds), and a text: copy it and paste it in [MapScout's contribution page](https://calderon.github.io/mapscout/contribute/), in your browser. It shows you what the text holds before you press *Send*. Then press *I sent it* in the game, so the same data is not sent again. If there is a lot, it goes in parts: the next part appears when you send one.
 
+**See what it added**: [the impact page](https://calderon.github.io/mapscout/impact/) shows, week by week, what players' data has added to MapScout. Paste your anonymous ID (`/ms contribute status` shows it) to see how much of yours is in. Only counts, never anyone's data.
+
 * You don't need an account or to sign in, and the page asks only for that text. It sets no cookies of its own and keeps no record of who sends.
 * What you send is kept in MapScout's repository, without your IP address or any name. Nothing reaches MapScout's data until several players agree on it and it has been reviewed.
 * **Nothing leaves your computer unless you send it yourself.**
@@ -386,6 +388,8 @@ MapScout puede ayudar a mejorar sus propios datos mientras juegas. Está **apaga
 **Ver lo guardado**, tal y como se enviará: el botón *Ver datos* de las opciones o el enlace de `/ms contribute status`.
 
 **Enviarlo**: `/ms contribute`, el botón *Enviar datos* de las opciones o el enlace del chat al entrar en el juego. Una ventana te enseña lo nuevo, por grupos (pulsa uno para ver lo que contiene), y un texto: cópialo y pégalo en [la página de contribuciones de MapScout](https://calderon.github.io/mapscout/contribute/), en tu navegador. Te enseña lo que contiene el texto antes de pulsar *Enviar*. Después pulsa *Ya lo he enviado* en el juego, para no enviar dos veces lo mismo. Si hay mucho, va por partes: al enviar una aparece la siguiente.
+
+**Mira lo que ha aportado**: [la página de aportaciones](https://calderon.github.io/mapscout/impact/) enseña, semana a semana, lo que los datos de los jugadores han añadido a MapScout. Pega tu identificador anónimo (te lo enseña `/ms contribute status`) para ver cuánto de lo tuyo ha entrado. Solo recuentos, nunca los datos de nadie.
 
 * No necesitas cuenta ni iniciar sesión, y la página solo te pide ese texto. No pone cookies propias ni guarda quién envía.
 * Lo que envías se guarda en el repositorio de MapScout, sin tu IP ni ningún nombre. Nada llega a los datos de MapScout hasta que varios jugadores coinciden y se ha revisado.
