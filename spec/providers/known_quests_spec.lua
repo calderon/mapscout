@@ -225,4 +225,46 @@ describe("Providers/KnownQuests.lua", function()
 		end
 		assert.are.same({ 7 }, found)
 	end)
+
+	it("knows each dungeon's quests by their log heading: the pack's, then the player's own (#744)", function()
+		start()
+		local data = { quests = {
+			[1] = { level = 35, factions = { "Alliance" }, texts = { esES = { title = "Las guerras", zone = "Gnomeregan" },
+				enUS = { title = "The Platform Wars", zone = "Gnomeregan" } } },
+			[2] = { level = 30, factions = { "Alliance", "Horde" }, texts = { esES = { title = "Un buen lío", zone = "Gnomeregan" } } },
+			[3] = { level = 20, texts = { esES = { title = "Otra", zone = "Los Baldíos" } } },
+		} }
+		local own = { { { questID = 2, title = "Repetida", header = "Gnomeregan" },
+			{ questID = 4, title = "Rescate de datos", level = 30, header = "gnomeregan", faction = "Horde" } } }
+		local zones = ns.KnownQuests.Zones(data, "esES", { own[1] })
+		assert.are.same({
+			{ questID = 1, title = "Las guerras", level = 35, faction = "Alliance" },
+			{ questID = 2, title = "Un buen lío", level = 30 }, -- both factions: nil
+			{ questID = 4, title = "Rescate de datos", level = 30, faction = "Horde" },
+		}, zones[ns.Normalize("Gnomeregan")])
+		assert.are.equal(1, #zones[ns.Normalize("Los Baldíos")])
+	end)
+
+	it("tells a dungeon's quests to other addons, by its name (#744)", function()
+		PACK.quests[10] = { level = 30, texts = { esES = { title = "Artificiales esenciales", zone = "Gnomeregan" } } }
+		start()
+		settle()
+		frame:Fire("PLAYER_ENTERING_WORLD") -- READY
+		settle()
+		LoadAddonFile("API/Utilities.lua", ns)
+		local list = ns.KnownQuests.InZone("Gnomeregan")
+		assert.are.same({ { questID = 10, title = "Artificiales esenciales", level = 30 } }, list)
+		assert.is_nil(ns.KnownQuests.InZone("Ninguna"))
+		PACK.quests[10] = nil
+	end)
+
+	it("knows a dungeon's quests from the player's own records at once (#744)", function()
+		start()
+		settle()
+		ns.KnownQuests.SetOwn("learned", { { questID = 2841, title = "Las guerras de la plataforma", level = 35,
+			header = "Gnomeregan", faction = "Horde" } })
+		settle()
+		assert.are.same({ { questID = 2841, title = "Las guerras de la plataforma", level = 35, faction = "Horde" } },
+			ns.KnownQuests.InZone("Gnomeregan"))
+	end)
 end)

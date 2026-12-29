@@ -141,12 +141,24 @@ end
 -- read from the log), for any other known quest found by its title (#519):
 -- { { questID, title, locale, level, mapID, x, y, origin }, ... }, placed
 -- where their giver was talked to, when it was
+-- The one faction that had a quest, or nil (both, or not known)
+function Learned.FactionOf(factions)
+	local alliance, horde = factions and factions.Alliance, factions and factions.Horde
+	if alliance and not horde then
+		return "Alliance"
+	elseif horde and not alliance then
+		return "Horde"
+	end
+	return nil
+end
+
 function Learned.Quests(data)
 	local list = {}
 	for questID, record in pairs(data.quests or {}) do
 		if record.title and record.title ~= "" then
 			local quest = { questID = tonumber(record.id) or questID, title = record.title, locale = record.locale,
-				level = record.level, origin = Learned.OriginOf(record) }
+				level = record.level, origin = Learned.OriginOf(record),
+				header = record.header, faction = Learned.FactionOf(record.factions) } -- (#744)
 			for _, who in pairs(record.givers or {}) do
 				local spot = who.seen and who.seen[1]
 				if spot and spot[1] and spot[2] and spot[3] then
