@@ -315,6 +315,64 @@ function KnownQuests.Entries(data, locale, elsewhere, own, extra)
 	return entries
 end
 
+-- The quests of each dungeon (or zone) by the quest log's heading they were
+-- under (#743, #744): { [normalized heading] = { { questID, title, level,
+-- faction }, ... } }. From the pack (each quest's texts[locale].zone, its
+-- factions: one of them, else nil for both) and the player's own records
+-- (their header and faction); the pack's first. Pure: tested.
+function KnownQuests.Zones(data, locale, own)
+	local zones, seen = {}, {}
+	local function add(heading, quest)
+		local key = heading and ns.Normalize(heading)
+		if not key or key == "" then
+			return
+		end
+		seen[key] = seen[key] or {}
+		if seen[key][quest.questID] then
+			return
+		end
+		seen[key][quest.questID] = true
+		zones[key] = zones[key] or {}
+		table.insert(zones[key], quest)
+	end
+	for questID, quest in pairs(data and data.quests or {}) do
+		local title = KnownQuests.Titles(quest.texts, locale)
+		local factions = quest.factions or {}
+		local faction = #factions == 1 and factions[1] or nil
+		for _, texts in pairs(quest.texts or {}) do
+			if texts.zone then
+				add(texts.zone, { questID = questID, title = title, level = quest.level, faction = faction })
+			end
+		end
+	end
+	for _, list in ipairs(own or {}) do
+		for _, quest in ipairs(list) do
+			add(quest.header, { questID = quest.questID, title = quest.title, level = quest.level,
+				faction = quest.faction })
+		end
+	end
+	for _, list in pairs(zones) do
+		table.sort(list, function(a, b) return a.questID < b.questID end)
+	end
+	return zones
+end
+
+local zones = {}
+
+-- The quests the quest log puts under this heading (a dungeon's name): a
+-- copy of the list, or nil when none is known
+function KnownQuests.InZone(heading)
+	local list = heading and zones[ns.Normalize(heading)]
+	if not list then
+		return nil
+	end
+	local copy = {}
+	for i, quest in ipairs(list) do
+		copy[i] = { questID = quest.questID, title = quest.title, level = quest.level, faction = quest.faction }
+	end
+	return copy
+end
+
 local provider
 local job, timer
 local own = {} -- source -> the quests the player saw (KnownQuests.SetOwn)
@@ -336,6 +394,7 @@ local function build()
 			lists[#lists + 1] = list
 		end
 		local entries = KnownQuests.Entries(data, GetLocale(), KnownQuests.Elsewhere(), lists, extra)
+		zones = KnownQuests.Zones(data, GetLocale(), lists) -- each dungeon's quests (#744)
 		ns.Packs.Release("quests") -- only the titles stay (the quest window loads it again)
 		if provider:IsEnabled() then
 			provider:SetEntries(entries, { frozen = true })

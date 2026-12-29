@@ -23,6 +23,12 @@
 --     when MapScout knows it. When the map was closed, this comes a moment
 --     later, once the map has laid out its side panel. false for a bad ID,
 --     before READY, or in combat with the map closed.
+--   MapScoutAPI:DungeonQuests(instanceID, name) -> { { questID, title, level, faction } } or nil (2.11, #744)
+--     A dungeon's quests, all of them, by the name the quest log puts them
+--     under (GetInstanceInfo's name: the same): from our pack and the player's
+--     own records (each quest's log heading, #743). faction: "Alliance" or
+--     "Horde" when only one had it, nil for both or not known. nil when
+--     MapScout knows none (or before READY). instanceID is kept for later.
 --   MapScoutAPI:QuestPlace(questID) -> { mapID, x, y, name } or nil (2.11, #742)
 --     Where to go now for a quest: the place its result stands at, the one
 --     "Set route" on its card uses (for a quest of the log, where the game
@@ -191,6 +197,13 @@ function Utilities.QuestPlace(questID)
 	return nil
 end
 
+function Utilities.DungeonQuests(_, name)
+	if not API.IsReady() or type(name) ~= "string" or name == "" or not ns.KnownQuests then
+		return nil
+	end
+	return ns.KnownQuests.InZone(name)
+end
+
 -- A place of a result's areas or spots, compact (#418): mapID and its points
 -- { x1, y1, x2, y2, ... } (0-1) as one string, a seventh of the memory of
 -- { mapID = ..., points = { ... } }, which is still accepted. nil for a bad call.
@@ -213,3 +226,4 @@ API.Define("ShowResult", Utilities.ShowResult)
 API.Define("Open", Utilities.Open)
 API.Define("ShowQuestDetails", Utilities.ShowQuestDetails)
 API.Define("QuestPlace", Utilities.QuestPlace)
+API.Define("DungeonQuests", Utilities.DungeonQuests)

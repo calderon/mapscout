@@ -224,6 +224,14 @@ describe("API/Utilities.lua", function()
 		assert.are.same({ mapID = 1429, x = 0.4, y = 0.4, name = "Lobos" }, MapScoutAPI:QuestPlace(1131))
 	end)
 
+	it("DungeonQuests gives a dungeon's quests by its name, nil without a name or when none is known", function()
+		local list = { { questID = 10, title = "Artificiales esenciales", level = 30 } }
+		ns.KnownQuests = { InZone = function(name) return name == "Gnomeregan" and list or nil end }
+		assert.are.equal(list, MapScoutAPI:DungeonQuests(90, "Gnomeregan"))
+		assert.is_nil(MapScoutAPI:DungeonQuests(90, "Otra"))
+		assert.is_nil(MapScoutAPI:DungeonQuests(90, nil))
+	end)
+
 	it("QuestPlace refuses a bad ID", function()
 		ns.ChatLinks = { QuestResult = function() error("not asked") end }
 		assert.is_nil(MapScoutAPI:QuestPlace("1131"))
