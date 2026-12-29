@@ -10,7 +10,10 @@
 --               frequency, repeatable, tag, elite, dungeon, raid, timed,
 --               objectives ({ type, amount, text: what is asked, without the
 --               player's progress "3/8"; read again a moment later when the
---               game had not loaded an item's name yet), text and objective.
+--               game had not loaded an item's name yet), text and objective;
+--               header (the quest log's heading it is under: its zone, or
+--               its dungeon's name, #743) and faction (the character's,
+--               "Alliance" or "Horde": a quest seen by one only is of hers)
 --               Also every quest already in the log when the recorder starts,
 --               with scan = true and the rewards the log gives (money, xp,
 --               rewards, choices, spells, where the client tells them:
@@ -332,6 +335,18 @@ end
 -- again: the second look, a moment later, for the objectives' texts. fromLog: a
 -- quest already in the log when the recorder started (scan, with the rewards
 -- the log gives: no quest window told them)
+-- The quest log's heading above an entry (its zone or its dungeon's name)
+function Recorder.LogHeader(index)
+	local log = C_QuestLog
+	for i = index - 1, 1, -1 do
+		local info = call(log.GetInfo, i)
+		if info and info.isHeader then
+			return info.title ~= "" and info.title or nil
+		end
+	end
+	return nil
+end
+
 function Recorder.RecordAccept(questID, again, fromLog)
 	local log = C_QuestLog
 	local index = positive(questID) and log and call(log.GetLogIndexForQuestID, questID)
@@ -359,6 +374,9 @@ function Recorder.RecordAccept(questID, again, fromLog)
 	record.text = Recorder.Anonymize(text, words)
 	record.objective = Recorder.Anonymize(objective, words)
 	record.scan = fromLog and true or nil
+	record.header = Recorder.LogHeader(index)
+	local faction = UnitFactionGroup and UnitFactionGroup("player")
+	record.faction = (faction == "Alliance" or faction == "Horde") and faction or nil
 	if missing and not again then
 		C_Timer.After(Recorder.OBJECTIVES_AGAIN, function()
 			if Recorder.IsRunning() then
@@ -749,7 +767,7 @@ end)
 Recorder.QUEST_FIELDS = {
 	"title", "locale", "text", "objective", "progress", "completion", "money", "xp", "rewards", "choices",
 	"spells", "required", "requiredMoney", "level", "group", "frequency", "tag", "elite", "dungeon", "raid",
-	"timed", "repeatable", "objectives", "provided",
+	"timed", "repeatable", "objectives", "provided", "header",
 }
 
 -- The texts that may change with the character's sex
@@ -772,11 +790,21 @@ end
 -- the same NPC is that one's next. Returns the quest's entry and what was new
 -- ({ quest = true, giver = who, ender = who, place = true, fields = true }), or
 -- nil when nothing was.
--- A quest read from the log (record.scan) adds nothing to one already known.
+-- factions has the factions of the characters who had it ({ Alliance = true }).
+-- A quest read from the log (record.scan) adds to one already known only its
+-- header and its faction, when they were missing (#743).
 function Recorder.AddQuest(quests, record)
 	local entry = quests[record.id]
 	if entry and record.scan then
-		return entry, nil
+		local added
+		if entry.header == nil and record.header then
+			entry.header, added = record.header, true
+		end
+		if record.faction and not (entry.factions and entry.factions[record.faction]) then
+			entry.factions = entry.factions or {}
+			entry.factions[record.faction], added = true, true
+		end
+		return entry, added and { fields = true } or nil
 	end
 	local new = {}
 	if not entry then
@@ -801,6 +829,11 @@ function Recorder.AddQuest(quests, record)
 			entry.other[field] = value
 			new.fields = true
 		end
+	end
+	if record.faction and not (entry.factions and entry.factions[record.faction]) then
+		entry.factions = entry.factions or {}
+		entry.factions[record.faction] = true
+		new.fields = true
 	end
 	-- an objective's text that was missing (its item's name had not loaded)
 	if entry.objectives ~= record.objectives then
