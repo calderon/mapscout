@@ -46,7 +46,7 @@ describe("MapScout_QuestieDB/QuestieDB.lua", function()
 		return {
 			contractVersion = contract,
 			RequireContract = function(n) return n == contract end,
-			Enum = { raceMaskById = { [3] = 4 } }, -- dwarf
+			Enum = { raceMaskById = { [3] = 4, [2] = 2 } }, -- dwarf, orc
 			Quest = {
 				GetAllIds = function()
 					local ids = {}
@@ -370,6 +370,34 @@ describe("MapScout_QuestieDB/QuestieDB.lua", function()
 		build()
 		assert.are.same({ "Algo alta", "Con cartel", "De un objeto", "Libro", "Lista", "Previa hecha" }, available())
 		ns.Books = nil
+	end)
+
+	it("gives every quest's zone and side for the dungeons' quests (#749)", function()
+		QUESTS[30] = { name = "Las guerras de la plataforma", level = 35, req = 30, sort = 1537, races = 2 }
+		load(fakeDB(4))
+		local zoned
+		ns.KnownQuests = { SetExtra = function() end }
+		ns.KnownQuestZones = { SetExtra = function(source, list) zoned = { source, list } end }
+		MapScoutAPI:RegisterProvider("knownquests", { name = "Conocidas" })
+		build()
+		assert.are.equal("questiedb", zoned[1])
+		local byID = {}
+		for _, quest in ipairs(zoned[2]) do
+			byID[quest[1]] = quest
+		end
+		-- its area's name from the game; the side whose races alone may take it
+		assert.are.same({ 30, "Las guerras de la plataforma", 35, "Forjaz", "Horde" }, byID[30])
+		assert.is_nil(byID[13]) -- a seasonal sort, not an area
+		QUESTS[30] = nil
+	end)
+
+	it("tells the side of a quest by the races that may take it", function()
+		load(fakeDB(4))
+		local A = q.QuestieAdapter
+		assert.is_nil(A.FactionOf(0))
+		assert.is_nil(A.FactionOf(nil))
+		assert.are.equal("Alliance", A.FactionOf(4)) -- dwarf
+		assert.are.equal("Horde", A.FactionOf(2)) -- orc
 	end)
 
 	it("gives the quests it knows that the character can't take to other known quests, titles only (#556)", function()

@@ -18,6 +18,9 @@
 -- zones by name. Its Forever positions are used as they come (as Questie does).
 -- A giver who walks a route (QuestieDB has its waypoints) carries it: the map
 -- draws the route instead of one exact point.
+-- Every quest's zone (its area's name, from the game) and side go to the
+-- dungeons' quests (MapScoutAPI:SetExtra("knownquestzones"), #749), filling
+-- in what our data and the player's own records lack.
 -- Built in small steps so the game never freezes, and rebuilt after a pause
 -- when the quest log or the level changes, while the map is open or when it opens.
 -- Each one's "!" has the game's quest difficulty color for the character's
@@ -491,6 +494,59 @@ function QuestieAdapter.Known(questID)
 	return { questID, title }
 end
 
+-- Each quest's zone for MapScout's dungeon quests (#749): { questID, title,
+-- level, zone, faction }, zone the name of its area (QuestieDB's zoneOrSort
+-- when it is an area, its name from the game in the player's language: a
+-- dungeon's is the dungeon's), faction "Alliance" or "Horde" when only one
+-- side's races may take it; nil for one with no area or no title
+QuestieAdapter.ALLIANCE_RACES = { 1, 3, 4, 7, 11, 22 } -- Human, Dwarf, Night Elf, Gnome, Draenei, Worgen
+QuestieAdapter.HORDE_RACES = { 2, 5, 6, 8, 9, 10 } -- Orc, Undead, Tauren, Troll, Goblin, Blood Elf
+
+local function maskOf(races)
+	local masks, mask = DB.Enum and DB.Enum.raceMaskById, 0
+	for _, raceID in ipairs(races) do
+		mask = mask + ((masks and masks[raceID]) or 0)
+	end
+	return mask
+end
+
+-- The side whose races alone may take a quest (races: its race mask), or nil
+function QuestieAdapter.FactionOf(races)
+	if not races or races == 0 or not band then
+		return nil
+	end
+	local alliance, horde = band(races, maskOf(QuestieAdapter.ALLIANCE_RACES)) ~= 0,
+		band(races, maskOf(QuestieAdapter.HORDE_RACES)) ~= 0
+	if alliance and not horde then
+		return "Alliance"
+	elseif horde and not alliance then
+		return "Horde"
+	end
+	return nil
+end
+
+local areaNames = {}
+
+local function areaName(area)
+	if areaNames[area] == nil then
+		local name = C_Map and C_Map.GetAreaInfo and C_Map.GetAreaInfo(area)
+		areaNames[area] = type(name) == "string" and name ~= "" and name or false
+	end
+	return areaNames[area] or nil
+end
+
+function QuestieAdapter.Zoned(questID)
+	local Q = DB.Quest
+	local area = Q.zoneOrSort and Q.zoneOrSort(questID)
+	local zone = type(area) == "number" and area > 0 and areaName(area)
+	local title = Q.name(questID)
+	if not zone or type(title) ~= "string" or title == "" then
+		return nil
+	end
+	local level = Q.questLevel(questID)
+	return { questID, title, level and level > 0 and level or nil, zone, QuestieAdapter.FactionOf(Q.requiredRaces(questID)) }
+end
+
 -- True when the NPC also finishes the quest
 local function finishes(questID, npcID)
 	local finishers = DB.Quest.finishedBy and DB.Quest.finishedBy(questID)
@@ -688,6 +744,9 @@ step = function(build)
 		elseif build.known and not build.inLog[questID] then -- found by its title only (#556)
 			build.known[#build.known + 1] = QuestieAdapter.Known(questID)
 		end
+		if build.zoned then -- every quest's zone, for the dungeons' quests (#749)
+			build.zoned[#build.zoned + 1] = QuestieAdapter.Zoned(questID)
+		end
 		i = i + 1
 		if debugprofilestop() - started > budget then
 			break -- the rest on the next frame
@@ -710,6 +769,7 @@ step = function(build)
 		provider:SetEntries(ns.WithOrigin(build.entries, "questiedb"), { frozen = true })
 		MapScoutAPI:SetExtra("books", "questiedb", build.books)
 		MapScoutAPI:SetExtra("knownquests", "questiedb", build.known)
+		MapScoutAPI:SetExtra("knownquestzones", "questiedb", build.zoned)
 	end
 end
 
@@ -723,6 +783,7 @@ function QuestieAdapter.Build()
 		ids = DB.Quest.GetAllIds() or {}, index = 1, entries = {}, unplaced = 0,
 		-- with other known quests on, the rest are found by their titles (#556)
 		known = ns.IsOn("knownquests") and {} or nil,
+		zoned = ns.IsOn("knownquests") and {} or nil, -- each quest's zone (#749)
 		-- with Books on, book quests are books there, not available quests
 		books = (function()
 			return ns.IsOn("books") and {} or nil
@@ -787,6 +848,7 @@ provider = MapScoutAPI:RegisterProvider("questiedb", {
 		building = nil
 		MapScoutAPI:SetExtra("books", "questiedb", nil) -- its books go with it
 		MapScoutAPI:SetExtra("knownquests", "questiedb", nil) -- and its other quests
+		MapScoutAPI:SetExtra("knownquestzones", "questiedb", nil)
 		for _, event in ipairs(EVENTS) do
 			ns.UnregisterEvent(event, "QuestieAdapter")
 		end
