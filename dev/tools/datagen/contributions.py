@@ -425,6 +425,8 @@ def _read_quest(f):
     record["rewards"], record["choices"] = _items(_f(f, 15)), _items(_f(f, 16))
     record["spells"], record["required"] = _ints(_f(f, 17)), _items(_f(f, 18))
     record["provided"] = _items(_f(f, 20))
+    record["header"] = _f(f, 21) or None  # the quest log's heading (#743)
+    record["factions"] = {faction: True for faction in (_f(f, 22) or "").split()}
     return record
 
 
@@ -577,6 +579,10 @@ def agreed_quests(others, ours, minimum=None):
     agreed, review = {}, []
     for quest_id, by_locale in by_quest.items():
         if quest_id in ours:
+            # a quest we know: only its heading (enough players) and the factions (#743)
+            known = _known_quest_row(quest_id, by_locale, minimum)
+            if known:
+                agreed[quest_id] = known
             continue
         locale = sorted(by_locale, key=lambda loc: (-len(by_locale[loc]), loc))[0]
         rows = list(by_locale[locale].values())
@@ -592,6 +598,19 @@ def agreed_quests(others, ours, minimum=None):
             row["_contributors"] = sorted(by_locale[locale])  # who agreed (#681), never written
             agreed[quest_id] = row
     return agreed, review
+
+
+def _known_quest_row(quest_id, by_locale, minimum):
+    """For a quest we know: the quest log's heading enough players sent (in the
+    language most sent it in) and the factions of everyone who had it, or None"""
+    locale = sorted(by_locale, key=lambda loc: (-len(by_locale[loc]), loc))[0]
+    rows = list(by_locale[locale].values())
+    header, _ = _vote_text([r.get("header") for r in rows], minimum)
+    factions = quests.factions_of([f for r in by_locale.values() for row in r.values() for f in row.get("factions") or []])
+    if not header and not factions:
+        return None
+    return {"quest": quest_id, "locale": locale, "header": header, "factions": factions,
+            "_contributors": sorted(by_locale[locale])}
 
 
 def _vote_text(values, minimum):
@@ -661,4 +680,5 @@ def _quest_row(quest_id, locale, rows, minimum):
                     spots += harvest.spots(w.get("seen"))
                 row[role].append({"kind": kind, "id": who_id, "name": _most(w.get("name") or "" for w in reports),
                                   "seen": harvest.spots_text(spots)})
+    row["factions"] = quests.factions_of([f for r in rows for f in r.get("factions") or []])  # (#743)
     return row, sorted(set(differing))

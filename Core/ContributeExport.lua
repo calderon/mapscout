@@ -24,11 +24,13 @@
 --   graveyard  how  npc  uiMap  x  y  continent  cx  cy  died
 --   quest      quest  locale  title  level  group  frequency  repeatable  tag
 --              elite  dungeon  raid  timed  money  xp  requiredMoney  rewards
---              choices  spells  required  next  provided
+--              choices  spells  required  next  provided  header  factions
 --     flags (repeatable, elite, dungeon, raid, timed) 1 or empty; rewards,
 --     choices, required and provided space-separated "item:count"; spells
 --     space-separated IDs; next the quest offered right after it; provided
---     the items received on accepting it. Each quest
+--     the items received on accepting it; header the quest log's heading it
+--     was under (its zone or dungeon); factions "Alliance", "Horde" or both,
+--     of the characters who had it (#743). Each quest
 --     line is followed by its own lines, in this order:
 --   questtext       quest  field  sex  text
 --     field text, objective, progress or completion; sex of the character
@@ -228,6 +230,17 @@ local function itemsText(items)
 	return table.concat(list, " ")
 end
 
+-- The factions that had a quest, "Alliance Horde" (#743)
+local function factionsText(factions)
+	local list = {}
+	for _, faction in ipairs({ "Alliance", "Horde" }) do
+		if factions and factions[faction] then
+			list[#list + 1] = faction
+		end
+	end
+	return table.concat(list, " ")
+end
+
 -- A quest's text: line breaks and backslashes kept as \n and \\
 local function textField(text)
 	return (tostring(text):gsub("\\", "\\\\"):gsub("\r", ""):gsub("\n", "\\n"):gsub("\t", " "))
@@ -295,7 +308,7 @@ local ROWS = {
 		return { e.id, e.locale, e.title, e.level, e.group, e.frequency, flag(e.repeatable), e.tag, flag(e.elite),
 			flag(e.dungeon), flag(e.raid), flag(e.timed), e.money, e.xp, e.requiredMoney, itemsText(e.rewards),
 			itemsText(e.choices), table.concat(e.spells or {}, " "), itemsText(e.required), e.next,
-			itemsText(e.provided) }, 21
+			itemsText(e.provided), e.header, factionsText(e.factions) }, 23
 	end, questLines },
 	{ "questitems", "questitem", function(e)
 		return { e.item, e.locale, e.name, table.concat(e.quests or {}, " "), e.source, e.sourceID, e.sourceName,

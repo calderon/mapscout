@@ -407,6 +407,14 @@ class OtherKinds(unittest.TestCase):
         agreed, review, _, _, _ = self.build(text("a", *self.quest()), text("b", *self.quest()), ours=ours)
         self.assertEqual(({}, []), (agreed["quests"], review))
 
+    def test_a_quest_we_have_takes_its_log_heading_and_factions(self):
+        line = "quest\t12\tesES\tLas Milicias" + "\t" * 18 + "\tElwynn\t%s"
+        ours = {"quests": {12: {"quest": 12, "locale": "esES", "title": "Las Milicias del Pueblo"}}}
+        agreed, _, _, _, _ = self.build(text("a", line % "Alliance"), text("b", line % "Horde"), ours=ours)
+        row = agreed["quests"][12]
+        self.assertEqual(("Elwynn", ["Alliance", "Horde"]), (row["header"], row["factions"]))
+        self.assertIsNone(row.get("title"))  # nothing else about a quest we have
+
     def test_a_kind_with_no_rule_is_reported(self):
         _, _, problems, _, _ = self.build(text("a", "rocket\t1\t2", "rocket\t3"))
         self.assertEqual([("", "2 line(s) of kind 'rocket' with no rule (newer than this generator?)")], problems)

@@ -109,6 +109,31 @@ class Quests(unittest.TestCase):
         self.assertNotIn("completion", texts)
         self.assertEqual({1427: {"esES": "Harlan Bagley"}}, names["npc"])
 
+    def test_the_log_heading_and_the_factions_reach_the_pack(self):
+        saved = {333: dict(SAVED[333], header="Gnomeregan", factions={"Alliance": True})}
+        row = quests.from_saved(saved)[333]
+        self.assertEqual(("Gnomeregan", ["Alliance"]), (row["header"], row["factions"]))
+        merged = quests.merge(row, dict(row, header="Otra", factions=["Horde"]))
+        self.assertEqual(("Gnomeregan", ["Alliance", "Horde"]), (merged["header"], merged["factions"]))
+        found, _ = quests.pack([merged])
+        self.assertEqual("Gnomeregan", found[333]["texts"]["esES"]["zone"])
+        self.assertEqual(["Alliance", "Horde"], found[333]["factions"])
+
+    def test_agreed_rows_only_add_a_missing_heading_and_the_factions_to_ours(self):
+        root = tempfile.mkdtemp()
+        ours = os.path.join(root, "harvest")
+        agreed = os.path.join(root, "agreed")
+        quests.write(ours, {333: {"quest": 333, "locale": "esES", "title": "Harlan", "factions": ["Horde"]}})
+        quests.write(agreed, {333: {"quest": 333, "locale": "esES", "title": "Otro", "header": "Elwynn",
+                                    "factions": ["Alliance"]}})
+        import harvest
+        harvest.EXTRA[:] = [agreed]
+        try:
+            row = quests.read(ours)[333]
+        finally:
+            harvest.EXTRA[:] = []
+        self.assertEqual(("Harlan", "Elwynn", ["Alliance", "Horde"]), (row["title"], row["header"], row["factions"]))
+
     def test_pack_joins_both_sexes_texts(self):
         row = dict(quests.from_saved(SAVED)[333], sexes={"text": 3},
                    other={"text": "Hola, chico.\n\nVe a ver a Rema."})

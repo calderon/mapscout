@@ -311,6 +311,15 @@ describe("Core/RecorderQuests.lua", function()
 			assert.are.equal(2, #scanned())
 		end)
 
+		it("say the log's heading each is under and the character's faction (#743)", function()
+			loadLog()
+			StubGlobals({ UnitFactionGroup = function() return "Horde", "Horda" end })
+			frame:Fire("QUEST_LOG_UPDATE")
+			local list = scanned()
+			assert.are.same({ "Elwynn", "Horde" }, { list[1].header, list[1].faction })
+			assert.are.equal("Elwynn", list[2].header)
+		end)
+
 		it("are read a moment later when no QUEST_LOG_UPDATE comes, and an empty log waits for one", function()
 			RunTimers()
 			assert.are.equal(0, #quests()) -- not loaded yet
@@ -618,6 +627,21 @@ describe("Core/RecorderQuests.lua", function()
 			assert.are.same({ "T", "A", 2 }, { entry.title, entry.text, entry.level }) -- the text first seen stays
 			assert.are.same({ kind = "npc", id = 1427, name = "Harlan", seen = { { 1453, 0.5, 0.7, "AA" } } },
 				entry.givers["npc:1427"])
+		end)
+
+		it("adds to a quest already known, from the log, only its heading and a new faction", function()
+			local kept = {}
+			Recorder.AddQuest(kept, { id = 333, step = "offer", title = "T", text = "A", who = giver })
+			local _, new = Recorder.AddQuest(kept, { id = 333, step = "accept", scan = true, title = "T", text = "Z",
+				header = "Gnomeregan", faction = "Alliance" })
+			assert.is_true(new.fields)
+			assert.are.same({ "A", "Gnomeregan" }, { kept[333].text, kept[333].header })
+			assert.are.same({ Alliance = true }, kept[333].factions)
+			_, new = Recorder.AddQuest(kept, { id = 333, step = "accept", scan = true, header = "Otra", faction = "Alliance" })
+			assert.is_nil(new) -- nothing new
+			Recorder.AddQuest(kept, { id = 333, step = "accept", title = "T", faction = "Horde" })
+			assert.are.same({ Alliance = true, Horde = true }, kept[333].factions)
+			assert.are.equal("Gnomeregan", kept[333].header) -- the first heading stays
 		end)
 
 		it("adds nothing when the same NPC offers the same quest again", function()

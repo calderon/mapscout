@@ -17,6 +17,9 @@ JSON in their cells:
                                 text was seen by (2 male, 3 female)
   other                         {"text": "..."} a text as a character of the
                                 other sex saw it
+  factions                      ["Alliance", "Horde"]: of the characters who
+                                had it (#743); header is the quest log's
+                                heading it was under (its zone or dungeon)
 Texts keep their line breaks; the player's name, race and class are $N, $R,
 $C. gendered() joins the two versions of a text with the game's $g marks.
 """
@@ -31,10 +34,11 @@ import lua
 
 COLUMNS = ["quest", "locale", "title", "level", "group", "frequency", "repeatable", "tag", "elite", "dungeon",
            "raid", "timed", "money", "xp", "requiredMoney", "rewards", "choices", "spells", "required", "provided",
-           "next", "objectives", "givers", "enders", "text", "objective", "progress", "completion", "sexes", "other"]
+           "next", "objectives", "givers", "enders", "text", "objective", "progress", "completion", "sexes", "other",
+           "header", "factions"]
 
 SCALARS = ["locale", "title", "level", "group", "frequency", "repeatable", "tag", "elite", "dungeon", "raid", "timed",
-           "money", "xp", "requiredMoney", "next", "text", "objective", "progress", "completion"]
+           "money", "xp", "requiredMoney", "next", "text", "objective", "progress", "completion", "header"]
 LISTS = ["rewards", "choices", "spells", "required", "provided"]
 FLAGS = ["repeatable", "elite", "dungeon", "raid", "timed"]
 TEXTS = ["text", "objective", "progress", "completion"]
@@ -99,8 +103,19 @@ def from_saved(saved):
         row["givers"], row["enders"] = _who(q.get("givers")), _who(q.get("enders"))
         row["sexes"] = {k: v for k, v in (q.get("sexes") or {}).items() if k in TEXTS}
         row["other"] = {k: v for k, v in (q.get("other") or {}).items() if k in TEXTS}
+        row["factions"] = factions_of(q.get("factions"))
         out[row["quest"]] = row
     return out
+
+
+FACTIONS = ("Alliance", "Horde")
+
+
+def factions_of(value):
+    """The factions of a record: {"Alliance": True} or a list, sorted"""
+    if isinstance(value, dict):
+        value = [k for k, v in value.items() if v]
+    return sorted(f for f in (value or []) if f in FACTIONS)
 
 
 def _merge_who(old, new):
@@ -141,13 +156,14 @@ def merge(old, new):
         merged = dict(new.get(field) or {})
         merged.update(row.get(field) or {})
         row[field] = merged
+    row["factions"] = factions_of((row.get("factions") or []) + (new.get("factions") or []))
     return row
 
 
 # CSV ------------------------------------------------------------------------
 
 def _cell(field, value):
-    if field in LISTS or field in ("objectives", "givers", "enders", "sexes", "other"):
+    if field in LISTS or field in ("objectives", "givers", "enders", "sexes", "other", "factions"):
         return json.dumps(value or ([] if field not in ("sexes", "other") else {}), ensure_ascii=False,
                           separators=(",", ":")) if value else ""
     if field in FLAGS:
@@ -156,7 +172,7 @@ def _cell(field, value):
 
 
 def _value(field, text):
-    if field in LISTS or field in ("objectives", "givers", "enders"):
+    if field in LISTS or field in ("objectives", "givers", "enders", "factions"):
         return json.loads(text) if text else []
     if field in ("sexes", "other"):
         return json.loads(text) if text else {}
@@ -176,7 +192,16 @@ def read(folder, extra=True):
     for path in harvest.paths(folder, "quests.csv", extra):
         with open(path, newline="", encoding="utf-8") as source:
             for r in csv.DictReader(source):
-                out.setdefault(int(r["quest"]), {f: _value(f, r.get(f, "")) for f in COLUMNS})
+                row = {f: _value(f, r.get(f, "")) for f in COLUMNS}
+                known = out.get(row["quest"])
+                if known is None:
+                    out[row["quest"]] = row
+                    continue
+                # ours win; what players agree on only adds a missing heading and
+                # the factions (#743)
+                if not known.get("header") and row.get("header"):
+                    known["header"] = row["header"]
+                known["factions"] = factions_of((known.get("factions") or []) + (row.get("factions") or []))
     return out
 
 
@@ -363,7 +388,11 @@ def pack(rows, play=None, creature_names=None):
         objectives = [[o[0] or "", o[1] or 0] for o in row.get("objectives") or []]
         if any(o[2] for o in row.get("objectives") or []):
             texts["objectives"] = [o[2] or "" for o in row["objectives"]]
+        if row.get("header"):
+            texts["zone"] = row["header"]  # the quest log's heading: its zone or dungeon (#743)
         entry = {"texts": {locale: texts}, "objectives": objectives}
+        if row.get("factions"):
+            entry["factions"] = list(row["factions"])
         for field in ("level", "money", "xp", "requiredMoney", "next"):
             if row.get(field):
                 entry[field] = row[field]
@@ -407,7 +436,9 @@ def write_pack(path, version, date, entries, names):
     out.append("\t\t--   rewards, choices, required = { { itemID, count } },")
     out.append('\t\t--   objectives = { { type ("item", "monster", "object", "event", "log"...), amount } },')
     out.append('\t\t--   givers, enders = { { "npc"|"object", id } },')
-    out.append("\t\t--   texts = { [locale] = { title, text, objective, progress, completion,")
+    out.append("\t\t--   factions = { \"Alliance\", \"Horde\" } (of the players who had it, #743),")
+    out.append("\t\t--   texts = { [locale] = { title, text, objective, progress, completion, zone (the quest")
+    out.append("\t\t--     log's heading: its zone or dungeon, #743),")
     out.append("\t\t--     objectives = { text of each objective, \"\" when unknown } } } }")
     out.append("\t\t--   play = { minutes (the median played from accepting to handing in), handins (timed),")
     out.append("\t\t--     deaths (players killed with it in their log), players (different ones who sent")
@@ -423,6 +454,8 @@ def write_pack(path, version, date, entries, names):
         for field in ("rewards", "choices", "required", "objectives", "givers", "enders"):
             if entry.get(field):
                 out.append("\t\t\t\t%s = { %s }," % (field, ", ".join(lua.row(r) for r in entry[field])))
+        if entry.get("factions"):
+            out.append("\t\t\t\tfactions = %s," % lua.row(entry["factions"]))
         if entry.get("play"):
             out.append("\t\t\t\tplay = { %s }," % ", ".join(
                 "%s = %d" % (field, entry["play"][field]) for field in PLAY if field in entry["play"]))
@@ -430,7 +463,7 @@ def write_pack(path, version, date, entries, names):
         for locale in sorted(entry["texts"]):
             texts = entry["texts"][locale]
             out.append("\t\t\t\t\t%s = {" % locale)
-            for field in ["title"] + TEXTS:
+            for field in ["title"] + TEXTS + ["zone"]:
                 if texts.get(field):
                     out.append("\t\t\t\t\t\t%s = %s," % (field, lua.string(texts[field])))
             if texts.get("objectives"):
