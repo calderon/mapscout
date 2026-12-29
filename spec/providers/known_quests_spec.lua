@@ -267,4 +267,17 @@ describe("Providers/KnownQuests.lua", function()
 		assert.are.same({ { questID = 2841, title = "Las guerras de la plataforma", level = 35, faction = "Horde" } },
 			ns.KnownQuests.InZone("Gnomeregan"))
 	end)
+
+	it("fills in a dungeon's quests from another source, after ours and the player's (#749)", function()
+		start()
+		local data = { quests = { [1] = { level = 35, texts = { esES = { title = "Las guerras", zone = "Gnomeregan" } } } } }
+		local zoned = { questiedb = {
+			{ 1, "Otra versión", 35, "Gnomeregan", "Alliance" }, -- ours wins
+			{ 5, "Artificiales esenciales", 30, "Gnomeregan", nil },
+			{ 6, "Sin zona" }, -- no zone: left out
+		} }
+		local list = ns.KnownQuests.Zones(data, "esES", {}, zoned)[ns.Normalize("Gnomeregan")]
+		assert.are.same({ { questID = 1, title = "Las guerras", level = 35 },
+			{ questID = 5, title = "Artificiales esenciales", level = 30 } }, list)
+	end)
 end)

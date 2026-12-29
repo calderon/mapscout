@@ -25,6 +25,7 @@ Extras.PROVIDERS = {
 	books = { module = "Books" },
 	dungeons = { module = "Dungeons" },
 	knownquests = { module = "KnownQuests" }, -- #556
+	knownquestzones = { module = "KnownQuestZones" }, -- each quest's zone, for DungeonQuests (#749)
 }
 
 local function moduleOf(providerID, field)
