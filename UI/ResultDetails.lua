@@ -386,7 +386,7 @@ end
 -- }, rows { key, questID, title, level, difficulty, state, sub, parts,
 -- current, versions }, parts { questID, state, sub, hint, group }.
 ResultDetails.QUEST_GROUPS = { "ready", "progress", "take", "done", "other" }
-ResultDetails.FOLDED = { done = true, other = true } -- the groups that start folded
+ResultDetails.FOLDED = { done = true, other = true, teach_known = true } -- the groups that start folded
 
 local SIDES = { Horde = "DETAILS_QUEST_ONLY_HORDE", Alliance = "DETAILS_QUEST_ONLY_ALLIANCE" }
 
@@ -1132,7 +1132,7 @@ function ResultDetails.OtherClass(rows, classID)
 	return ""
 end
 
-local KNOWN_COLOR, NOT_YET_COLOR = "|cff1e6e0e", "|cff9e140a" -- the parchment's green and red (#666)
+local NOT_YET_COLOR = "|cff9e140a" -- the parchment's red (#666)
 ResultDetails.PRICE_WIDTH = 80 -- a spell's price, on the right (#666)
 
 -- What a trainer teaches, as the card's lines (#666): each its icon, its
@@ -1140,46 +1140,88 @@ ResultDetails.PRICE_WIDTH = 80 -- a spell's price, on the right (#666)
 -- rank, the level it needs and why they can't learn it yet (red); its price
 -- on the right.
 -- A trainer of another class says so first, and shows no prices.
-function ResultDetails.TeachLines(npcID, all)
+-- What a trainer teaches on its card (#770, Daniel's design
+-- docs/design/cards/07, 08): groups that fold — what the character can learn
+-- now (with what all of it costs), one per level it can be learned at ("At
+-- level 30"), what needs something else (a profession's rank: its reason
+-- below), what it knows (folded) — each spell its icon, its name with its
+-- rank beside it and its cost in coins on the right. Another class's
+-- trainer: a line saying whose, then every spell. Returns the lines and how
+-- many spells (its section's "163 spells").
+local RANK_INK = "|cff8a6a4a"
+
+function ResultDetails.TeachLines(npcID)
 	local rows, professions = ResultDetails.Teaches(npcID)
 	local level = UnitLevel and UnitLevel("player") or 1
 	local classID = UnitClass and select(3, UnitClass("player"))
 	local other = ResultDetails.OtherClass(rows, classID)
-	local lines = {}
-	if other then
-		lines[1] = other ~= "" and L.DETAILS_TEACHES_CLASS:format(other) or L.DETAILS_TEACHES_NOT_YOURS
+	local lines = { count = #rows > 0 and #rows or nil }
+	if #rows == 0 then
+		return lines
 	end
-	for i, row in ipairs(rows) do
-		if i > ResultDetails.MAX_SOURCES and not all then
-			lines[#lines + 1] = { text = L.DETAILS_MORE:format(#rows - ResultDetails.MAX_SOURCES), more = true }
-			break
+	local function cost(row)
+		return ns.Standing and ns.Standing.Price(row.cost, npcID) or row.cost -- with their standing (#618)
+	end
+	local function lineOf(row, why)
+		local line = { text = row.name .. (row.rank and row.rank ~= "" and ("  " .. RANK_INK .. row.rank .. "|r") or ""),
+			icon = row.icon, search = row.name, spellID = row.id, sub = why }
+		if not other and not row.known and row.cost > 0 then
+			line.rate, line.rateWidth = ResultDetails.Coins(cost(row)), ResultDetails.PRICE_WIDTH
 		end
-		-- its icon big on the left, its name, and below "Rank 2 · Level 26 ·
-		-- why not yet"
-		local line = { text = row.name, icon = row.icon, search = row.name, spellID = row.id }
-		if row.known then
-			line.sub = KNOWN_COLOR .. L.DETAILS_TEACHES_KNOWN .. "|r"
-		else
-			local parts = { row.rank }
-			local notYet = not other and ResultDetails.NotYet(row, level, professions)
-			if notYet and row.level > level then
-				parts[#parts + 1] = NOT_YET_COLOR .. notYet .. "|r" -- its level is the reason
+		return line
+	end
+	-- the groups, in order: now, by level, needing something else, known
+	local order, byKey, total = {}, {}, 0
+	local function into(key, title, row, why)
+		if not byKey[key] then
+			byKey[key] = { key = key, title = title, rows = {} }
+			order[#order + 1] = byKey[key]
+		end
+		table.insert(byKey[key].rows, { row = row, why = why })
+	end
+	if other then
+		lines[#lines + 1] = other ~= "" and L.DETAILS_TEACHES_CLASS:format(other) or L.DETAILS_TEACHES_NOT_YOURS
+		for _, row in ipairs(rows) do
+			into("teach_all", L.DETAILS_TEACHES_ALL, row)
+		end
+	else
+		local now, later, needs, known = {}, {}, {}, {}
+		for _, row in ipairs(rows) do
+			local notYet = ResultDetails.NotYet(row, level, professions)
+			if row.known then
+				known[#known + 1] = row
+			elseif notYet and row.level > level then
+				later[#later + 1] = row
+			elseif notYet then
+				needs[#needs + 1] = { row, notYet }
 			else
-				if row.level > 0 then
-					parts[#parts + 1] = L.KNOWNQUESTS_LEVEL:format(row.level)
-				end
-				if notYet then
-					parts[#parts + 1] = NOT_YET_COLOR .. notYet .. "|r"
-				end
-			end
-			line.sub = #parts > 0 and table.concat(parts, " · ") or nil
-			if not other and row.cost > 0 and ns.Items and ns.Items.Money then
-				-- the player's own, with their standing with this trainer (#618)
-				line.rate = ns.Items.Money(ns.Standing and ns.Standing.Price(row.cost, npcID) or row.cost)
-				line.rateWidth = ResultDetails.PRICE_WIDTH
+				now[#now + 1] = row
+				total = total + cost(row)
 			end
 		end
-		lines[#lines + 1] = line
+		for _, row in ipairs(now) do
+			into("teach_now", L.DETAILS_TEACHES_NOW, row)
+		end
+		table.sort(later, function(a, b) return a.level < b.level end) -- stable enough: by name within, as given
+		for _, row in ipairs(later) do
+			into("teach_" .. row.level, L.DETAILS_TEACHES_AT:format(row.level), row)
+		end
+		for _, pair in ipairs(needs) do
+			into("teach_needs", L.DETAILS_TEACHES_NEEDS, pair[1], NOT_YET_COLOR .. pair[2] .. "|r")
+		end
+		for _, row in ipairs(known) do
+			into("teach_known", L.DETAILS_TEACHES_KNOWN_ALL, row)
+		end
+	end
+	for _, group in ipairs(order) do
+		local folded = ResultDetails.IsFolded(group.key)
+		lines[#lines + 1] = { text = group.title:format(#group.rows), group = group.key, folded = folded,
+			note = group.key == "teach_now" and total > 0 and ResultDetails.Coins(total) or nil } -- what all of it costs
+		if not folded then
+			for _, each in ipairs(group.rows) do
+				lines[#lines + 1] = lineOf(each.row, each.why)
+			end
+		end
 	end
 	return lines
 end
@@ -1289,9 +1331,9 @@ function ResultDetails.Build(result, opts)
 			elseif #lines == 0 and not trainer and part[4] and entry.category == "vendor" then
 				lines = { ResultDetails.UnknownLine("SELLS") } -- a vendor we haven't recorded (#769)
 			elseif #lines == 0 and trainer and part[4] then
-				lines = { L.DETAILS_TEACHES_NO_DATA } -- a trainer we haven't recorded: said, not left out
+				lines = { ResultDetails.UnknownLine("TEACHES") } -- a trainer we haven't recorded (#770)
 			end
-			add(part[1], lines)
+			add(part[1], lines, lines.count and trainer and { note = L.DETAILS_TEACHES_COUNT:format(lines.count) } or nil)
 		end
 	end
 	for _, section in ipairs(ns.Details and ns.Details.For(result) or {}) do
@@ -1881,6 +1923,20 @@ function ResultDetails.Render(result)
 				fold:ClearAllPoints()
 				fold:SetPoint("LEFT", frame.Content, "TOPLEFT", 10, (lineTop + y) / 2)
 				fold:Show()
+				if line.note then -- on the group's right: what all of it costs (#770)
+					n = n + 1
+					local note = text(n)
+					note:SetFontObject(rawget(_G, "QuestFont") or "GameFontHighlight")
+					note:SetTextColor(INK[1], INK[2], INK[3])
+					note:SetWidth(TEXT_WIDTH)
+					note:SetJustifyH("RIGHT")
+					note:ClearAllPoints()
+					note:SetPoint("RIGHT", frame.Content, "TOPLEFT", 10 + TEXT_WIDTH, (lineTop + y) / 2)
+					note:SetText(line.note)
+					note:Show()
+					-- the group's title leaves it room
+					fs:SetWidth(math.max(40, TEXT_WIDTH - FOLD_SIZE - 6 - (note:GetStringWidth() or 0) - 10))
+				end
 				local key = line.group
 				clickable(fs, function()
 					ResultDetails.folded[key] = not ResultDetails.IsFolded(key)
