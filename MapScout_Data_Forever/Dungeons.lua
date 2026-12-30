@@ -25,7 +25,7 @@
 -- Source: instance 2970: https://wow.gg/guides/the-drowned-city ; https://conquestcapped.com/guides/wow-forever/wow-forever-the-drowned-city-guide/
 -- Source: instance 2974: DungeonJournal by Exehn (with permission)
 -- Source: instance 2994: DungeonJournal by Exehn (with permission)
--- Source: instance 2998: DungeonJournal by Exehn (with permission)
+-- Source: instance 2998: harvest (in game, average of 28 entries)
 -- Source: instance 2999: harvest (in game, average of 4 entries)
 -- Source: instance 3001: DungeonJournal by Exehn (with permission)
 -- Source: instance 3039: DungeonJournal by Exehn (with permission)
@@ -69,7 +69,7 @@ pack.categories.dungeons = function()
 			[2970] = { "dungeon", 1434, 2140, 2790, 35 },
 			[2974] = { "dungeon", 1447, 3860, 3320, 55 },
 			[2994] = { "dungeon", 1445, 7530, 1410, 48 },
-			[2998] = { "dungeon", 1437, 4770, 5620, 26 },
+			[2998] = { "dungeon", 1437, 4803, 5676, 26 },
 			[2999] = { "dungeon", 1458, 7290, 1149, 15 },
 			[3001] = { "dungeon", 1449, 4810, 610, 60 },
 			[3039] = { "dungeon", 2548, 3750, 3730, 40 },

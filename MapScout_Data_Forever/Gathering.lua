@@ -12,6 +12,7 @@ pack.categories.gathering = function()
 		names = {
 			[1618] = { enUS = "Peacebloom", esES = "Flor de paz" },
 			[2849] = { esES = "Cofre maltrecho" },
+			[19018] = { esES = "Almeja gigante" },
 			[19020] = { esES = "Caja de colección de piezas" },
 			[106318] = { esES = "Cofre maltrecho" },
 			[106319] = { enUS = "Battered Chest", esES = "Cofre maltrecho" },
@@ -50,6 +51,9 @@ pack.categories.gathering = function()
 			[1414] = {
 				book = {
 					[409692] = { 5283, 5471 },
+				},
+				treasure = {
+					[19018] = { 4379, 3460 },
 				},
 			},
 			[1420] = {

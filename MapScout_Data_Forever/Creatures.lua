@@ -829,6 +829,15 @@ pack.categories.creatures = function()
 					{ 1436, 5559, 6040 },
 				},
 			},
+			[1111] = {
+				names = { esES = "Acechador sanguijuela" },
+				levels = { 22, 22 },
+				reaction = "hostile",
+				points = {
+					{ 1437, 5295, 6418 },
+					{ 1437, 5325, 6495 },
+				},
+			},
 			[1165] = {
 				names = { esES = "Geomántico Rompecantos" },
 				levels = { 17, 18 },
@@ -2172,6 +2181,14 @@ pack.categories.creatures = function()
 					{ 1421, 5818, 6577 },
 					{ 1421, 5877, 6601 },
 					{ 1421, 6281, 6499 },
+				},
+			},
+			[2559] = {
+				names = { esES = "Zancudo de las Tierras Altas" },
+				levels = { 30, 30 },
+				reaction = "hostile",
+				points = {
+					{ 1417, 6505, 4661 },
 				},
 			},
 			[2676] = {
@@ -5328,6 +5345,30 @@ pack.categories.creatures = function()
 				points = {
 					{ 1420, 923, 6218 },
 					{ 1420, 953, 6260 },
+				},
+			},
+			[260803] = {
+				names = { esES = "Araña de las Tierras Altas" },
+				levels = { 27, 28 },
+				reaction = "hostile",
+				areas = {
+					{ 1437, 5071, 6136, 5074, 6123, 5083, 6118, 5092, 6123, 5154, 6247, 5216, 6427, 5219, 6440, 5246, 6573, 5243, 6586, 5234, 6591, 5206, 6582, 5197, 6577, 5074, 6149 },
+				},
+			},
+			[260804] = {
+				names = { esES = "Rondador de las Tierras Altas" },
+				levels = { 28, 28 },
+				reaction = "hostile",
+				points = {
+					{ 1437, 4871, 5609 },
+				},
+			},
+			[260809] = {
+				names = { esES = "Tortuga de las Tierras Altas" },
+				levels = { 26, 26 },
+				reaction = "neutral",
+				points = {
+					{ 1437, 4833, 5637 },
 				},
 			},
 			[261368] = {

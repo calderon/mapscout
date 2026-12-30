@@ -622,6 +622,8 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 1109:1436:510:612,1109,esES,Desgarrador,14,,1436,0.5103,0.612,hostile
 1109:1436:520:593,1109,esES,Desgarrador,14,,1436,0.5201,0.5933,hostile
 1109:1436:555:604,1109,esES,Desgarrador,14,,1436,0.5559,0.604,hostile
+1111:1437:529:641,1111,esES,Acechador sanguijuela,22,,1437,0.5295,0.6418,hostile
+1111:1437:532:649,1111,esES,Acechador sanguijuela,22,,1437,0.5325,0.6495,hostile
 1165:1432:667:629,1165,esES,Geomántico Rompecantos,17,,1432,0.6676,0.6291,
 1165:1432:681:626,1165,esES,Geomántico Rompecantos,18,,1432,0.6819,0.6263,
 1165:1432:682:632,1165,esES,Geomántico Rompecantos,17,,1432,0.6821,0.6323,
@@ -1425,6 +1427,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 2540:1421:607:645,2540,esES,Serpiente Dalaran,15,,1421,0.6079,0.6454,hostile
 2540:1421:612:642,2540,esES,Serpiente Dalaran,17,,1421,0.6127,0.6422,hostile
 2540:1421:628:649,2540,esES,Serpiente Dalaran,16,,1421,0.6281,0.6499,hostile
+2559:1417:650:466,2559,esES,Zancudo de las Tierras Altas,30,,1417,0.6505,0.4661,hostile
 2676:1442:628:406,2676,esES,Segador de la cosecha compacto,22,,1442,0.6283,0.4065,hostile
 2676:1442:635:396,2676,esES,Segador de la cosecha compacto,22,,1442,0.6359,0.3968,hostile
 2676:1442:641:396,2676,esES,Segador de la cosecha compacto,22,,1442,0.6419,0.3966,hostile
@@ -3154,6 +3157,15 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 260431:1420:93:626,260431,esES,Rondador sombravalle,11,,1420,0.0935,0.6263,hostile
 260432:1420:92:621,260432,esES,Místico sombravalle,11,,1420,0.0923,0.6218,hostile
 260432:1420:95:626,260432,esES,Místico sombravalle,11,,1420,0.0953,0.626,hostile
+260803:1437:508:613,260803,esES,Araña de las Tierras Altas,28,,1437,0.5083,0.6136,hostile
+260803:1437:514:626,260803,esES,Araña de las Tierras Altas,27,,1437,0.5145,0.626,hostile
+260803:1437:517:637,260803,esES,Araña de las Tierras Altas,27,,1437,0.5179,0.6375,hostile
+260803:1437:519:648,260803,esES,Araña de las Tierras Altas,27,,1437,0.5196,0.6485,hostile
+260803:1437:520:644,260803,esES,Araña de las Tierras Altas,27,,1437,0.5207,0.644,hostile
+260803:1437:520:656,260803,esES,Araña de las Tierras Altas,27,,1437,0.5206,0.6564,hostile
+260803:1437:523:657,260803,esES,Araña de las Tierras Altas,28,,1437,0.5234,0.6573,hostile
+260804:1437:487:560,260804,esES,Rondador de las Tierras Altas,28,,1437,0.4871,0.5609,hostile
+260809:1437:483:563,260809,esES,Tortuga de las Tierras Altas,26,,1437,0.4833,0.5637,neutral
 261368:1413:420:113,261368,esES,Marinero de Kul Tiras,17,,1413,0.4201,0.1132,hostile
 261368:1413:425:160,261368,esES,Marinero de Kul Tiras,16,,1413,0.4258,0.1609,hostile
 262119:1413:417:153,262119,esES,Cabo Adamore,18,,1413,0.4177,0.1537,hostile

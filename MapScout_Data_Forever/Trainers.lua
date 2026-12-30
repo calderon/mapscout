@@ -62,6 +62,7 @@ pack.categories.trainers = function()
 			{ 1413, 5220, 3175, "esES", "Kil'hala", "Oficial de sastrería", "Horde", 3484 },
 			{ 1413, 4491, 5934, "esES", "Mahani", "Experto sastre", "Horde", 3704 },
 			{ 1413, 6270, 3631, "esES", "Manitas de Oro", "Oficial de ingeniería", "", 3494 },
+			{ 1417, 7411, 3378, "esES", "Eskoria", "Carnicero superior", "Horde", 2818 },
 			{ 1420, 2113, 4577, "esES", "Angus Manomartillo", "Herrero", "Horde", 276067 },
 			{ 1420, 5259, 5560, "esES", "Bowen Brisboise", "Oficial de sastrería", "Horde", 3523 },
 			{ 1420, 5946, 5229, "esES", "Carolai Anise", "Oficial alquimista", "Horde", 2132 },
