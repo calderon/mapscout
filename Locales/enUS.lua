@@ -430,6 +430,7 @@ local EN = {
 	DETAILS_QUESTS_DONE = "Done (%d)",
 	DETAILS_QUESTS_OTHER = "Not for your character (%d)",
 	DETAILS_QUESTS_DONE_OF = "%d of %d done",
+	DETAILS_ITEMS_COUNT = "%d items", -- beside what a creature or a dungeon drops (#767)
 	DETAILS_QUEST_READY = "Ready to turn in",
 	DETAILS_QUEST_READY_AT = "Ready: back to %s",
 	DETAILS_QUEST_TAKEN_IN = "Taken in %s",
