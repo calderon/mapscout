@@ -346,7 +346,8 @@ function KnownQuests.Zones(data, locale, own, zoned)
 		local hint = mine and mine.objective or nil
 		for _, texts in pairs(quest.texts or {}) do
 			if texts.zone then
-				add(texts.zone, { questID = questID, title = title, level = quest.level, faction = faction, hint = hint })
+				add(texts.zone, { questID = questID, title = title, level = quest.level, faction = faction, hint = hint,
+					next = quest.next }) -- its chain's next (#754)
 			end
 		end
 	end
@@ -387,7 +388,7 @@ function KnownQuests.InZone(heading)
 	local copy = {}
 	for i, quest in ipairs(list) do
 		copy[i] = { questID = quest.questID, title = quest.title, level = quest.level, faction = quest.faction,
-			hint = quest.hint, repeatable = quest.repeatable }
+			hint = quest.hint, repeatable = quest.repeatable, next = quest.next }
 	end
 	return copy
 end
