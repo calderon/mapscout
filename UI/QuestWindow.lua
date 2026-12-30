@@ -26,7 +26,6 @@ local INK = { 0.18, 0.12, 0.06 } -- text on the parchment
 local HEADER_INK = { 0, 0, 0 }
 local REWARD_INK = { 0.90, 0.79, 0.67 } -- text on the rewards banner
 local NOTE_INK = { 0.35, 0.3, 0.25 }
-local DONE_INK = { 0.45, 0.42, 0.38 } -- an objective already done
 local GOOD_INK = { 0.08, 0.38, 0.05 } -- a reputation the character has (#668)
 local BAD_INK = { 0.62, 0.08, 0.04 } -- one they don't have yet
 local ART = {
@@ -41,6 +40,9 @@ local ART = {
 	readyIcon = "QuestTurnin", -- the "?" of one ready to hand in
 }
 local QUEST_ICON = 40 -- the header's quest icon, as an item's on its card
+local CARDS = "Interface\\AddOns\\MapScout\\Media\\cards\\" -- Daniel's icons (#771)
+local PLACE_INK = { 0.42, 0.2, 0.04 } -- names on the parchment: who gives it, an objective's (#771)
+local CHECK_INK = { 0x1f / 255, 0x5a / 255, 0x12 / 255 } -- a check on the parchment (Daniel's notes)
 local AVAILABLE_ICON = "Interface\\GossipFrame\\AvailableQuestIcon"
 local ACTIVE_ICON = "Interface\\GossipFrame\\ActiveQuestIcon"
 local ICON_BORDER = 651080 -- the item's quality border
@@ -134,6 +136,72 @@ end
 
 local layout -- { parent, y, nLines, nItems }
 
+-- A quest's state for its card (#771, Daniel's design docs/design/cards/12-14,
+-- pure): "ready" (in the log, every objective done), "progress" (in the log),
+-- "done", "hard" (far above the character), "take"; and the line under its
+-- title ("To take · Requires level 18", "In progress", "Ready to turn in")
+local STATES = { ready = "QUEST_STATE_READY", progress = "QUEST_STATE_PROGRESS", done = "QUEST_STATE_DONE",
+	take = "QUEST_STATE_TAKE", hard = "QUEST_STATE_TAKE" }
+
+function QuestWindow.State(info, done, difficulty)
+	local state
+	if info.fromLog then
+		state = "progress"
+		if #info.objectives > 0 then
+			state = "ready"
+			for _, objective in ipairs(info.objectives) do
+				if objective.done ~= true then
+					state = "progress"
+				end
+			end
+		end
+	elseif done then
+		state = "done"
+	else
+		state = difficulty == "impossible" and "hard" or "take"
+	end
+	local parts = { L[STATES[state]] }
+	if (state == "take" or state == "hard") and info.requiredLevel and info.requiredLevel > 1 then
+		parts[#parts + 1] = L.QUEST_WINDOW_REQUIRED:format(info.requiredLevel)
+	end
+	if info.elite then
+		parts[#parts + 1] = L.QUEST_WINDOW_ELITE
+	end
+	return state, table.concat(parts, " · ")
+end
+
+-- An objective's row (pure): its name on the left, its count on the right
+-- ("6", "3/6"), and whether it is done (a check before its count)
+function QuestWindow.ObjectiveParts(objective)
+	local text = objective.text or ""
+	local name, count = text:match("^(.-):%s*(%d+%s*/%s*%d+)$")
+	if name then
+		return name, (count:gsub("%s", "")), objective.done == true
+	end
+	return text, objective.amount and tostring(objective.amount) or nil, objective.done == true
+end
+
+-- Its counts on the right of its objectives' rows, and their checks; its
+-- chain's "1 of 7 done" and each step's icon (reused, #771)
+local counts, checks = {}, {}
+local chainNote
+local chainMarks = {}
+
+-- How many steps of a chain are done, and how many it has (pure): a step is
+-- done when one of its quests is
+function QuestWindow.ChainDone(chain)
+	local done = 0
+	for _, step in ipairs(chain) do
+		for _, quest in ipairs(step) do
+			if quest.state == "done" then
+				done = done + 1
+				break
+			end
+		end
+	end
+	return done, #chain
+end
+
 local function line(parent, text, font, color, gap, width, x)
 	layout.nLines = layout.nLines + 1
 	local fs = lines[layout.nLines]
@@ -155,6 +223,34 @@ local function line(parent, text, font, color, gap, width, x)
 	fs:Show()
 	layout.y = layout.y - fs:GetStringHeight()
 	return fs
+end
+
+-- The card of who gives or takes a quest (#771): its creature's or vendor's
+-- result when the index has it, else a card of its own (its model, and
+-- where it stands when a connector knows); true when one opened
+function QuestWindow.PersonResult(npcID, name)
+	local find = ns.Index and ns.Index.Find
+	for _, key in ipairs({ "creatures:" .. npcID, "services:vendor:" .. npcID }) do
+		local item = find and find(key)
+		if item then
+			return { item = item }
+		end
+	end
+	local entry = { id = npcID, name = name or ("#" .. npcID) }
+	local spot = ns.Lookups and ns.Lookups.Ask("npcSpot", npcID)
+	if type(spot) == "table" and type(spot[1]) == "number" then
+		entry.mapID, entry.x, entry.y = spot[1], spot[2], spot[3]
+		entry.areas = { { mapID = spot[1], points = { spot[2], spot[3] } } }
+	end
+	return { item = { provider = "creatures", key = "creatures:" .. npcID, entry = entry } }
+end
+
+function QuestWindow.OpenPerson(npcID, name)
+	if not ns.ResultDetails then
+		return false
+	end
+	ns.ResultDetails.Open(QuestWindow.PersonResult(npcID, name))
+	return true
 end
 
 -- A line a click acts on (who gives the quest): it searches for that name,
@@ -183,7 +279,9 @@ clickable = function(fs, name, questID, here, tip)
 				return
 			end
 			QuestWindow.Close()
-			if ns.Results and ns.Results.UseSuggestion then
+			-- who gives it or takes it: its card (#771), else a search for it
+			if not (self.person and QuestWindow.OpenPerson(self.person, self.search)) and ns.Results
+				and ns.Results.UseSuggestion then
 				ns.Results.UseSuggestion({ text = self.search })
 			end
 		end)
@@ -205,7 +303,7 @@ clickable = function(fs, name, questID, here, tip)
 		end)
 		clicks[layout.nClicks] = button
 	end
-	button.search, button.quest, button.here, button.tip = name, questID, here, tip
+	button.search, button.quest, button.here, button.tip, button.person = name, questID, here, tip, nil
 	button.Glow:SetShown(not here) -- the quest shown: nothing to open
 	button.Band:SetShown(here == true) -- it stands out instead
 	button:ClearAllPoints()
@@ -364,29 +462,42 @@ local function render(info)
 	-- for the character's level (green: easy)
 	-- the game's sharp atlas when there is one (its small texture blurs this big),
 	-- greyed so the color shows as in the list
-	local atlas = ready and ART.readyIcon or ART.questIcon
-	if hasAtlas(atlas) then
-		icon:SetAtlas(atlas)
+	-- its state's icon on its plate, as the dungeon card's rows (#771); its
+	-- level in a box on the right, in its difficulty's colour
+	local difficulty = info.level and UnitLevel and ns.QuestDifficulty(info.level, info.requiredLevel,
+		UnitLevel("player") or 1, ns.QuestTrivialGap())
+	local log = C_QuestLog
+	local done = info.id and log and log.IsQuestFlaggedCompleted and log.IsQuestFlaggedCompleted(info.id) == true
+	local questState, stateText = QuestWindow.State(info, done, difficulty)
+	local status = ns.ResultDetails and ns.ResultDetails.QUEST_STATUS and ns.ResultDetails.QUEST_STATUS[questState]
+	if status then
+		icon:SetTexture(status.image)
+		icon:SetDesaturated(false)
+		local c = status.color or { 1, 1, 1 }
+		icon:SetVertexColor(c[1], c[2], c[3])
+		icon:SetSize(QUEST_ICON - 10, QUEST_ICON - 10)
+		icon:ClearAllPoints()
+		icon:SetPoint("TOPLEFT", content, "TOPLEFT", 10, -10)
+		panel.Plate:Show()
 	else
+		panel.Plate:Hide()
 		icon:SetTexture(ready and ACTIVE_ICON or AVAILABLE_ICON)
 	end
-	local tint = not ready and info.level and UnitLevel and ns.QuestDifficultyColor(ns.QuestDifficulty(info.level,
-		info.requiredLevel, UnitLevel("player") or 1, ns.QuestTrivialGap()))
-	icon:SetDesaturated(tint ~= nil)
-	icon:SetVertexColor(tint and tint.r or 1, tint and tint.g or 1, tint and tint.b or 1)
 	icon:Show()
-	local x, width = 5 + QUEST_ICON + 8, TEXT_WIDTH - QUEST_ICON - 8
-	line(content, info.title, "QuestTitleFont", HEADER_INK, 5, width, x)
+	local levelBox = panel.LevelBox
+	levelBox:SetShown(info.level ~= nil)
+	local x = 5 + QUEST_ICON + 8
+	local width = TEXT_WIDTH - QUEST_ICON - 8 - (info.level and levelBox:GetWidth() + 6 or 0)
 	if info.level then
-		local level = L.QUEST_WINDOW_LEVEL:format(info.level)
-		if info.elite then
-			level = level .. " · " .. L.QUEST_WINDOW_ELITE
-		end
-		if info.requiredLevel and info.requiredLevel ~= info.level then
-			level = level .. " · " .. L.QUEST_WINDOW_REQUIRED:format(info.requiredLevel)
-		end
-		line(content, level, "QuestFontNormalSmall", INK, 3, width, x)
+		levelBox.text:SetText(info.level)
+		local ink = ns.ResultDetails and ns.ResultDetails.LEVEL_INK and ns.ResultDetails.LEVEL_INK[difficulty]
+			or { 1, 0.82, 0 }
+		levelBox.text:SetTextColor(ink[1], ink[2], ink[3])
+		levelBox:ClearAllPoints()
+		levelBox:SetPoint("TOPRIGHT", content, "TOPLEFT", 5 + TEXT_WIDTH, -10)
 	end
+	line(content, info.title, "QuestTitleFont", HEADER_INK, 5, width, x)
+	line(content, stateText, "QuestFontNormalSmall", INK, 3, width, x)
 	-- the reputation it needs (#668): green when the character has it, else red with theirs
 	local reputation = info.reputation
 	if reputation then
@@ -409,8 +520,11 @@ local function render(info)
 	local first = true
 	for _, list in ipairs({ { info.givers, L.QUEST_WINDOW_GIVER }, { info.enders, L.QUEST_WINDOW_ENDER } }) do
 		for _, person in ipairs(list[1] or {}) do
-			local fs = line(content, list[2]:format(person.name), "QuestFont", INK, first and 12 or 3)
+			-- "Given by: <name>", the name as a link (#771): a click opens its card, else searches it
+			local name = ("|cff%02x%02x%02x%s|r"):format(PLACE_INK[1] * 255, PLACE_INK[2] * 255, PLACE_INK[3] * 255, person.name)
+			local fs = line(content, list[2]:format(name), "QuestFont", INK, first and 12 or 3)
 			clickable(fs, person.name)
+			clicks[layout.nClicks].person = person.kind == "npc" and person.id or nil
 			first = false
 		end
 	end
@@ -429,10 +543,36 @@ local function render(info)
 	if info.objective then
 		line(content, fill(info.objective), "QuestFont", INK, 5)
 	end
+	-- each objective: its name on the left, its count on the right, a check
+	-- before the count when done (#771, Daniel's design)
 	for i, objective in ipairs(objectives) do
-		local amount = objective.amount and objective.amount > 1 and (": " .. objective.amount) or ""
-		line(content, fill(objective.text) .. amount, "QuestFontNormalSmall", objective.done and DONE_INK or INK,
-			i == 1 and (info.objective and 10 or 5) or 2)
+		local name, count, finished = QuestWindow.ObjectiveParts({ text = fill(objective.text), amount = objective.amount,
+			done = objective.done })
+		local fs = line(content, name, "QuestFont", PLACE_INK, i == 1 and (info.objective and 10 or 5) or 4, TEXT_WIDTH - 70)
+		if count then
+			local c = counts[i] or content:CreateFontString(nil, "ARTWORK")
+			counts[i] = c
+			setFont(c, "QuestFont", "GameFontHighlight")
+			c:SetTextColor(INK[1], INK[2], INK[3])
+			c:ClearAllPoints()
+			c:SetPoint("TOPRIGHT", content, "TOPLEFT", 5 + TEXT_WIDTH, select(5, fs:GetPoint(1)))
+			c:SetText(count)
+			c:Show()
+			local check = checks[i] or content:CreateTexture(nil, "ARTWORK")
+			checks[i] = check
+			check:SetTexture(CARDS .. "mision-completada")
+			check:SetVertexColor(CHECK_INK[1], CHECK_INK[2], CHECK_INK[3])
+			check:SetSize(16, 16)
+			check:ClearAllPoints()
+			check:SetPoint("RIGHT", c, "LEFT", -4, 0)
+			check:SetShown(finished)
+		end
+	end
+	for i = #objectives + 1, #counts do
+		counts[i]:Hide()
+		if checks[i] then
+			checks[i]:Hide()
+		end
 	end
 	if info.text then
 		line(content, L.QUEST_WINDOW_DESCRIPTION, "QuestTitleFont", HEADER_INK, 18)
@@ -442,18 +582,71 @@ local function render(info)
 	-- hardly showed on the parchment), this one in black on a soft band; done
 	-- and in the log with the game's icon, said in words on hover; a click on
 	-- another opens its card
+	-- (#771, Daniel's design): "1 of 7 done" beside its title; each step's
+	-- icon on the left: done, a green check on its plate; this one, its
+	-- state's icon on its plate; one of the log, a grey "?"; the rest, a diamond
 	if info.chain then
-		line(content, L.QUEST_WINDOW_CHAIN, "QuestTitleFont", HEADER_INK, 18)
+		local heading = line(content, L.QUEST_WINDOW_CHAIN, "QuestTitleFont", HEADER_INK, 18)
+		local stepsDone, steps = QuestWindow.ChainDone(info.chain)
+		local note = chainNote or content:CreateFontString(nil, "ARTWORK")
+		chainNote = note
+		setFont(note, "QuestFont", "GameFontHighlight")
+		note:SetTextColor(INK[1], INK[2], INK[3])
+		note:ClearAllPoints()
+		note:SetPoint("BOTTOMRIGHT", content, "TOPLEFT", 5 + TEXT_WIDTH, select(5, heading:GetPoint(1))
+			- heading:GetStringHeight() + 2)
+		note:SetText(L.QUEST_WINDOW_CHAIN_DONE_OF:format(stepsDone, steps))
+		note:Show()
+		local n = 0
 		for i, step in ipairs(info.chain) do
 			for j, quest in ipairs(step) do
 				local state = QuestWindow.CHAIN_STATES[quest.state]
-				local text = ("%d. %s"):format(i, quest.title)
-				if state then
-					text = ("%s |T%s:16:16|t"):format(text, state.icon)
-				end
-				local fs = line(content, text, "QuestFont", quest.current and HEADER_INK or INK, i == 1 and j == 1 and 5 or 3)
+				local fs = line(content, ("%d. %s"):format(i, quest.title), "QuestFont", quest.current and HEADER_INK or INK,
+					i == 1 and j == 1 and 10 or 10, TEXT_WIDTH - 30, 33) -- each step a little apart (Daniel)
 				clickable(fs, nil, quest.id, quest.current, state and L[state.text])
+				local hit = clicks[layout.nClicks] -- the whole row, its icon too
+				hit:ClearAllPoints()
+				hit:SetPoint("TOPLEFT", fs, "TOPLEFT", -30, 3)
+				hit:SetPoint("BOTTOMRIGHT", content, "TOPLEFT", 5 + TEXT_WIDTH, select(5, fs:GetPoint(1)) - fs:GetStringHeight() - 3)
+				n = n + 1
+				local mark = chainMarks[n] or { plate = content:CreateTexture(nil, "BORDER"),
+					icon = content:CreateTexture(nil, "ARTWORK") }
+				chainMarks[n] = mark
+				local stepState = quest.current and questState or quest.state == "done" and "done"
+					or quest.state == "log" and "progress" or nil
+				local image = stepState and ns.ResultDetails and ns.ResultDetails.QUEST_STATUS[stepState]
+				mark.plate:SetTexture(CARDS .. "placa")
+				mark.plate:SetSize(20, 20)
+				mark.plate:ClearAllPoints()
+				mark.plate:SetPoint("RIGHT", fs, "LEFT", -6, 0)
+				mark.plate:SetShown(image ~= nil)
+				mark.icon:ClearAllPoints()
+				if image then
+					mark.icon:SetTexture(image.image)
+					local c = image.color or { 1, 1, 1 }
+					mark.icon:SetVertexColor(c[1], c[2], c[3])
+					mark.icon:SetSize(14, 14)
+					mark.icon:SetPoint("CENTER", mark.plate, "CENTER")
+				else
+					mark.icon:SetTexture(CARDS .. "parte-siguiente") -- one still to come
+					mark.icon:SetVertexColor(1, 1, 1)
+					mark.icon:SetSize(14, 14)
+					mark.icon:SetPoint("RIGHT", fs, "LEFT", -9, 0)
+				end
+				mark.icon:Show()
 			end
+		end
+		for k = n + 1, #chainMarks do
+			chainMarks[k].plate:Hide()
+			chainMarks[k].icon:Hide()
+		end
+	else
+		if chainNote then
+			chainNote:Hide()
+		end
+		for _, mark in ipairs(chainMarks) do
+			mark.plate:Hide()
+			mark.icon:Hide()
 		end
 	end
 	-- where its data comes from: the last line of the parchment, small and
@@ -689,6 +882,23 @@ local function build()
 	icon:SetSize(QUEST_ICON, QUEST_ICON)
 	icon:Hide()
 	panel.Icon = icon
+	-- its state's icon on Daniel's plate, and its level in a dark box (#771)
+	local plate = content:CreateTexture(nil, "BORDER")
+	plate:SetTexture(CARDS .. "placa")
+	plate:SetSize(QUEST_ICON + 4, QUEST_ICON + 4)
+	plate:SetPoint("CENTER", icon, "CENTER")
+	plate:Hide()
+	panel.Plate = plate
+	local levelBox = CreateFrame("Frame", nil, content)
+	levelBox:SetSize(44, 24)
+	levelBox.back = levelBox:CreateTexture(nil, "BACKGROUND")
+	levelBox.back:SetAllPoints()
+	levelBox.back:SetColorTexture(0x1a / 255, 0x0f / 255, 0x07 / 255, 1)
+	levelBox.text = levelBox:CreateFontString(nil, "ARTWORK")
+	levelBox.text:SetPoint("CENTER")
+	setFont(levelBox.text, "QuestFont", "GameFontHighlight")
+	levelBox:Hide()
+	panel.LevelBox = levelBox
 	local origin = panel:CreateFontString(nil, "ARTWORK")
 	origin:SetFontObject("GameFontDisableSmall")
 	origin:SetTextColor(NOTE_INK[1], NOTE_INK[2], NOTE_INK[3])
