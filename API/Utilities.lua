@@ -29,6 +29,13 @@
 --     own records (each quest's log heading, #743). faction: "Alliance" or
 --     "Horde" when only one had it, nil for both or not known. nil when
 --     MapScout knows none (or before READY). instanceID is kept for later.
+--   MapScoutAPI:QuestHowToGet(questID) -> table or nil (2.11, #756)
+--     How a quest is got: { after = { { questID, title }, ... } } (the
+--     quests before it, as its card's chain: our pack, then another
+--     source's) or { item = { itemID, name, from = { { name, id }, ... } } }
+--     (started from an item, and who drops it); nil when nothing is known.
+--     An answer is kept once found (the data doesn't change while playing);
+--     none is asked again (a connector may answer later, after login).
 --   MapScoutAPI:QuestPlace(questID) -> { mapID, x, y, name } or nil (2.11, #742)
 --     Where to go now for a quest: the place its result stands at, the one
 --     "Set route" on its card uses (for a quest of the log, where the game
@@ -197,6 +204,43 @@ function Utilities.QuestPlace(questID)
 	return nil
 end
 
+local howToGet = {} -- questID -> the answer found (none is not kept)
+
+function Utilities.QuestHowToGet(questID)
+	if not API.IsReady() or type(questID) ~= "number" or questID <= 0 or questID % 1 ~= 0 then
+		return nil
+	end
+	if howToGet[questID] then
+		return howToGet[questID]
+	end
+	local info, lookups = ns.QuestInfo, ns.Lookups
+	local answer
+	if info and info.Links then
+		local data = ns.Packs and ns.Packs.Get("quests")
+		local before = info.Links(questID, data, function(id)
+			return lookups and lookups.Ask("questChain", id)
+		end)
+		if #before > 0 then
+			answer = { after = {} }
+			for _, id in ipairs(before) do
+				local known = info.Get and info.Get(id)
+				answer.after[#answer.after + 1] = { questID = id, title = known and known.title or ("#" .. id) }
+			end
+		end
+	end
+	if not answer and lookups then
+		local who = lookups.Ask("questWho", questID)
+		for _, giver in ipairs(type(who) == "table" and who.givers or {}) do
+			if giver.kind == "item" and giver.id then
+				answer = { item = { itemID = giver.id, name = giver.name, from = lookups.Ask("itemDroppedBy", giver.id) or {} } }
+				break
+			end
+		end
+	end
+	howToGet[questID] = answer
+	return answer
+end
+
 function Utilities.DungeonQuests(_, name)
 	if not API.IsReady() or type(name) ~= "string" or name == "" or not ns.KnownQuests then
 		return nil
@@ -227,3 +271,4 @@ API.Define("Open", Utilities.Open)
 API.Define("ShowQuestDetails", Utilities.ShowQuestDetails)
 API.Define("QuestPlace", Utilities.QuestPlace)
 API.Define("DungeonQuests", Utilities.DungeonQuests)
+API.Define("QuestHowToGet", Utilities.QuestHowToGet)

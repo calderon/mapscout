@@ -391,6 +391,14 @@ describe("MapScout_QuestieDB/QuestieDB.lua", function()
 		QUESTS[30] = nil
 	end)
 
+	it("tells a few creatures that drop an item (#756)", function()
+		local fake = fakeDB(4)
+		fake.Item = { npcDrops = function(id) return id == 700 and { 200, 100 } or nil end }
+		load(fake)
+		assert.are.same({ { name = "Grunt", id = 200 }, { name = "Brann", id = 100 } }, q.QuestieAdapter.LOOKUPS.itemDroppedBy(700))
+		assert.is_nil(q.QuestieAdapter.LOOKUPS.itemDroppedBy(1))
+	end)
+
 	it("tells the side of a quest by the races that may take it", function()
 		load(fakeDB(4))
 		local A = q.QuestieAdapter

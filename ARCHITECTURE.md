@@ -53,7 +53,7 @@ MapScout/
   API/
     Registry.lua               # providers, categories, query handlers, actions, enabled state, cost
     MapScoutAPI.lua            # the public global MapScoutAPI (thin, versioned layer over Registry)
-    Utilities.lua              # Search, ShowResult, Open, ShowQuestDetails, QuestPlace, DungeonQuests for other addons
+    Utilities.lua              # Search, ShowResult, Open, ShowQuestDetails, QuestPlace, DungeonQuests, QuestHowToGet for other addons
     Discovery.lua              # providers declared in other addons' .toc (## X-MapScout-Provider)
   Providers/                   # built-in providers, registered through MapScoutAPI only
     Coordinates.lua            # query handler: "45.2, 67.8", "45 67", "Elwynn 42 65"
