@@ -238,9 +238,10 @@ def main(argv=None):
         sum(1 for a in found_areas if a["kind"] == "area"), sum(1 for a in found_areas if a["kind"] == "point")))
     creature_names, also = creatures.fixed_names(
         creatures.names(HARVEST), creatures.fixes(os.path.join(MANUAL, "creature_names.csv")))
+    creature_levels = creatures.levels(HARVEST)
     count = creatures.write_pack(os.path.join(OUT, "Creatures.lua"), args.build, date,
                                  creatures.pack(found_areas, creature_names, also, creatures.reactions(HARVEST),
-                                                 creatures.ranks(HARVEST), creatures.levels(HARVEST)))
+                                                 creatures.ranks(HARVEST), creature_levels))
     print("Creatures.lua: %d creatures" % count)
 
     found_opened = opened.points(HARVEST)
@@ -303,9 +304,19 @@ def main(argv=None):
     in_subzones = subzones.creature_subzones(
         list(creatures.read(HARVEST).values()) + list(drops.loot_points(HARVEST)),
         lambda ui_map, x, y: subzones.subzone_of(maps, cells, parent_of, ui_map, x, y))
-    item_subzones = subzones.rates(in_subzones, subzones.corpses(loot_rows), lootcounts.totals(loot_rows))
+    loot_totals = lootcounts.totals(loot_rows)
+    skin_rows = lootcounts.read(HARVEST, file=lootcounts.SKIN_FILE)
+    # farming spots (#720): each subzone's levels and, for those the card shows, its creatures' places;
+    # skinning in rows of its own (#719)
+    item_subzones = subzones.joined(
+        subzones.creature_places(creature_area_rows,
+                                 lambda ui_map, x, y: subzones.subzone_of(maps, cells, parent_of, ui_map, x, y)),
+        subzones.spots(subzones.rates(in_subzones, subzones.corpses(loot_rows), loot_totals), in_subzones,
+                       loot_totals, creature_levels),
+        subzones.spots(subzones.rates(in_subzones, subzones.corpses(skin_rows), skin_rates), in_subzones,
+                       skin_rates, creature_levels, skinned=True))
     subzone_names = places.area_names({locale: tables.rows("AreaTable", locale) for locale in LOCALES},
-                                      {r[0] for found in item_subzones.values() for r in found})
+                                      {r["row"][0] for found in item_subzones.values() for r in found})
     # what drops inside dungeons and raids (#733): the dungeon is the source,
     # at its checked entrance, with the loot counts of the creatures seen inside
     inside = subzones.creature_instances(found_areas)

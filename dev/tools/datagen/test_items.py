@@ -103,6 +103,21 @@ class Items(unittest.TestCase):
                           'points = { { 1426, 5000, 5000 } }, loots = 20, times = 12 },', text)
             self.assertIn('[1131] = { esES = "Lobo" },', text)  # named as a creature
 
+    def test_write_pack_gives_subzones_their_levels_areas_and_skinning(self):
+        # #680 rows, with #720's level range, areas of the shown rows and skinned rows
+        found = items.pack([area(2589, "npc", 40, "point", "0.9:0.9")], {2589: {"esES": "Paño de lino"}})
+        spots = {2589: [{"row": [88, 40, 30, 9, 11], "areas": [[1429, 5, 5]], "skinned": True},
+                        {"row": [87, 40, 4], "areas": [], "skinned": False}, [86, 10, 1]]}
+        names = {"esES": {86: "Uno", 87: "Finca", 88: "Bosque"}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "Items.lua")
+            items.write_pack(path, "1", "2026-12-30", found, {"npc": {}, "object": {}}, None, spots, names)
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
+        self.assertIn("subzones = { { 88, 40, 30, 9, 11, areas = { { 1429, 5, 5 } }, skinned = true }, "
+                      "{ 87, 40, 4 }, { 86, 10, 1 } },", text)
+        self.assertIn('[88] = { esES = "Bosque" },', text)
+
     def test_pack_gives_what_dropped_inside_a_dungeon_that_dungeon_as_its_source(self):
         # inside a dungeon the game hides the creature's name and place (#432): the dungeon is the source (#733)
         rows = [dict(area(2589, "npc", 263389, "instance"), instance="3065"),

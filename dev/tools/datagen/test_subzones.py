@@ -45,6 +45,37 @@ class Subzones(unittest.TestCase):
         self.assertEqual({2589: [[88, 10, 5], [87, 40, 8]]}, subzones.rates(found, looted, totals))
 
 
+    def test_creature_places_go_to_the_subzone_of_their_middle(self):
+        rows = [{"npc": "40", "uiMap": "1429", "kind": "area", "outline": "0.1:0.1 0.3:0.1 0.2:0.3"},
+                {"npc": "40", "uiMap": "1429", "kind": "point", "outline": "0.8:0.8"},
+                {"npc": "41", "uiMap": "1429", "kind": "point", "outline": ""}]
+        found = subzones.creature_places(rows, lambda ui_map, x, y: 87 if x < 0.5 else None)
+        self.assertEqual({(40, 87): [[1429, 1000, 1000, 3000, 1000, 2000, 3000]]}, found)  # 0.8: no subzone
+
+    def test_spots_give_each_subzone_its_levels_and_the_shown_ones_their_places(self):
+        in_subzones = {40: {87}, 41: {87, 88}, 42: {88}, 43: {89}}
+        totals = {(40, 2589, None): (40, 8, 8), (41, 2589, None): (30, 1, 1), (42, 2589, None): (10, 0, 0),
+                  (43, 2589, None): (20, 10, 10)}
+        levels = {40: [5, 6], 41: [7, 9], 42: [20, 20]}
+        rates = {2589: [[87, 70, 9], [89, 20, 10], [88, 40, 1]]}
+        found = subzones.spots(rates, in_subzones, totals, levels)[2589]
+        self.assertEqual([[87, 70, 9, 5, 9], [89, 20, 10], [88, 40, 1, 7, 9]],  # 42 gave none: not its level
+                         [s["row"] for s in found])
+        places = {(40, 87): [[1429, 1, 1]], (41, 87): [[1429, 2, 2]], (41, 88): [[1429, 3, 3]], (43, 89): [[1429, 4, 4]]}
+        joined = subzones.joined(places, {2589: found})[2589]
+        self.assertEqual([[89, 20, 10], [87, 70, 9, 5, 9], [88, 40, 1, 7, 9]], [s["row"] for s in joined])
+        self.assertEqual([[], [[1429, 1, 1], [1429, 2, 2]], [[1429, 3, 3]]],  # 89: too few corpses to show
+                         [s["areas"] for s in joined])
+
+    def test_skinning_rows_join_the_loot_ones_marked_skinned(self):
+        in_subzones = {40: {87}, 1131: {88}}
+        loot = subzones.spots({2318: [[87, 40, 4]]}, in_subzones, {(40, 2318, None): (40, 4, 4)}, {})
+        skin = subzones.spots({2318: [[88, 40, 30]]}, in_subzones, {(1131, 2318, None): (40, 30, 40)},
+                              {1131: [9, 11]}, skinned=True)
+        rows = subzones.joined({(1131, 88): [[1429, 5, 5]]}, loot, skin)[2318]
+        self.assertEqual([([88, 40, 30, 9, 11], True, [[1429, 5, 5]]), ([87, 40, 4], False, [])],
+                         [(s["row"], s["skinned"], s["areas"]) for s in rows])
+
     def test_the_creatures_seen_inside_each_dungeon(self):
         rows = [{"kind": "instance", "source": "npc", "sourceID": "4819", "instance": "48"},
                 {"kind": "instance", "source": "object", "sourceID": "7", "instance": "48"},  # not a creature

@@ -219,6 +219,12 @@ describe("Providers/Items.lua", function()
 			assert.are.equal("Cae más en: Finca de Saldean 12 %", Items.SubzoneText({ { 820, 100, 12 } }, NAMES, "esMX"))
 		end)
 
+		it("leaves out what skinning gives: it doesn't drop (#720)", function()
+			start()
+			local rows = { { 1, 100, 60, 9, 11, skinned = true }, { 820, 100, 12, 9, 11 } }
+			assert.are.equal("Cae más en: Finca de Saldean 12 %", ns.Items.SubzoneText(rows, NAMES, "esES"))
+		end)
+
 		it("says nothing without enough corpses or data", function()
 			start()
 			local Items = ns.Items

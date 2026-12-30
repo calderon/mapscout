@@ -279,6 +279,7 @@ end
 -- Jangolode Mine 8 %", the first SUBZONES of rows ({ areaID, loots, times },
 -- the best first, as the pack has them) with MIN_LOOTS corpses or more;
 -- names: { [areaID] = { [locale] = name } }. nil when none has enough.
+-- A row of what skinning gives (skinned, #720) is left out: it doesn't drop.
 Items.SUBZONES = 3
 
 function Items.SubzoneText(rows, names, locale)
@@ -286,7 +287,7 @@ function Items.SubzoneText(rows, names, locale)
 	for _, row in ipairs(type(rows) == "table" and rows or {}) do
 		local areaID, loots, times = row[1], row[2], row[3]
 		local name = names and ns.LocalName(names[areaID], locale)
-		if name and type(loots) == "number" and loots >= Items.MIN_LOOTS and type(times) == "number" and times > 0 then
+		if not row.skinned and name and type(loots) == "number" and loots >= Items.MIN_LOOTS and type(times) == "number" and times > 0 then
 			local percent = math.floor(times * 100 / loots + 0.5)
 			parts[#parts + 1] = ("%s %s"):format(name,
 				percent < 1 and L.ITEMS_RATE_UNDER_ONE or L.ITEMS_RATE:format(percent))
