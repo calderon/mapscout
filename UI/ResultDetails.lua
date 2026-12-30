@@ -943,22 +943,76 @@ function ResultDetails.Sells(npcID)
 	return ids, byItem, data
 end
 
--- Its lines: by name, each with its price and marks ("Only during Hallow's
--- End", #595) when ours says them
-function ResultDetails.SellLines(npcID, all)
+-- A price in Daniel's coins (#769, Media/cards/moneda-*): "2[silver] 50[copper]"
+-- (pure)
+ResultDetails.COINS = { { 10000, "moneda-oro" }, { 100, "moneda-plata" }, { 1, "moneda-cobre" } }
+
+function ResultDetails.Coins(copper)
+	local parts = {}
+	copper = math.floor(tonumber(copper) or 0)
+	for _, coin in ipairs(ResultDetails.COINS) do
+		local n = math.floor(copper / coin[1])
+		copper = copper - n * coin[1]
+		if n > 0 then
+			parts[#parts + 1] = ("%d |T%s%s:14:14:0:0|t"):format(n, "Interface\\AddOns\\MapScout\\Media\\cards\\", coin[2])
+		end
+	end
+	return table.concat(parts, " ")
+end
+
+-- What a vendor sells on its card (#769, Daniel's design docs/design/cards/09,
+-- 10): two groups that fold, always available and limited stock, each item
+-- with its icon in its quality's border, its name in its quality's colour,
+-- its price in coins on the right ("5 for 2[silver]") and below when it is
+-- sold only during a holiday or for tokens; by name. Nothing known yet: the
+-- "don't know yet" line ({ unknown }). Lines, or {} when it isn't a vendor
+-- we know of.
+function ResultDetails.SellLines(npcID) -- every item: they fold in groups
 	local ids, byItem, data = ResultDetails.Sells(npcID)
 	local rows = namedItems(ids, data)
 	table.sort(rows, function(a, b) return a.name < b.name end)
 	local Items = ns.Items
-	return itemLines(rows, all, function(row)
+	local groups = { always = {}, limited = {} }
+	for _, row in ipairs(rows) do
 		local vendor = byItem[row.id]
-		if not (vendor and Items) then
-			return nil
+		table.insert(groups[vendor and vendor.limited and "limited" or "always"], row)
+	end
+	local lines = {}
+	for _, key in ipairs({ "always", "limited" }) do
+		local list = groups[key]
+		if #list > 0 then
+			local group = "sell_" .. key
+			local folded = ResultDetails.IsFolded(group)
+			lines[#lines + 1] = { text = L["DETAILS_SELLS_" .. key:upper()]:format(#list), group = group, folded = folded }
+			if not folded then
+				for _, line in ipairs(itemLines(list, true)) do
+					local vendor = byItem[line.itemID]
+					if vendor then
+						local price = vendor.extended and nil or (vendor.price or 0) > 0 and ResultDetails.Coins(
+							ns.Standing and ns.Standing.Price(vendor.price, npcID) or vendor.price) or nil
+						if price and (vendor.quantity or 1) > 1 then
+							price = L.ITEMS_PER:format(vendor.quantity, price)
+						end
+						line.rate, line.rateWidth = price, ResultDetails.PRICE_WIDTH
+						local season = Items and Items.HolidayText and Items.HolidayText(data, vendor.holiday, GetLocale())
+						line.sub = season or vendor.extended and L.ITEMS_TOKENS or nil
+					end
+					lines[#lines + 1] = line
+				end
+			end
 		end
-		local price = Items.VendorText and Items.VendorText(vendor)
-		local season = Items.HolidayText and Items.HolidayText(data, vendor.holiday, GetLocale())
-		return season and price and (season .. " · " .. price) or season or price
-	end)
+	end
+	return lines
+end
+
+-- What a card says of a vendor or trainer we know nothing of yet (#769,
+-- #770): "We don't know what it sells yet", how to record it, and a button to
+-- turn on contributing while it is off
+function ResultDetails.UnknownLine(what)
+	local contribute = ns.Contribute
+	local off = contribute and contribute.IsOn and not contribute.IsOn()
+	return { unknown = true, text = L["DETAILS_UNKNOWN_" .. what], sub = L["DETAILS_UNKNOWN_" .. what .. "_HOW"],
+		button = off and L.DETAILS_CONTRIBUTE_ON or nil }
 end
 
 -- The character's professions (#666): Core/Util.lua's ns.Professions
@@ -1232,6 +1286,8 @@ function ResultDetails.Build(result, opts)
 			if #lines == 0 and part[4] and ResultDetails.Loading(part[3]) then
 				lines = { L.RESULTS_LOADING }
 				card.loading = true
+			elseif #lines == 0 and not trainer and part[4] and entry.category == "vendor" then
+				lines = { ResultDetails.UnknownLine("SELLS") } -- a vendor we haven't recorded (#769)
 			elseif #lines == 0 and trainer and part[4] then
 				lines = { L.DETAILS_TEACHES_NO_DATA } -- a trainer we haven't recorded: said, not left out
 			end
@@ -1278,7 +1334,7 @@ local frame, open = nil, false
 -- The text's width for the card's scroll: its whole width but the margins
 local function fitWidth()
 	local scroll = frame and frame.Scroll and frame.Scroll:GetWidth() or 0
-	TEXT_WIDTH = math.max(MIN_TEXT_WIDTH, math.floor(scroll - 8))
+	TEXT_WIDTH = math.max(MIN_TEXT_WIDTH, math.floor(scroll - 20))
 end
 local strings = {} -- reused font strings
 local buttons = {} -- reused click areas over lines
@@ -1856,6 +1912,49 @@ function ResultDetails.Render(result)
 					b:Show()
 					openTop = nil
 				end
+			elseif type(line) == "table" and line.unknown then -- nothing known yet: "?", how to record it, a button (#769)
+				local lineTop = y - 6
+				local indent = LINE_ICON + 6
+				local fs = put(line.text, "QuestFont", "GameFontHighlight", INK, 6, indent)
+				narrow(fs, indent)
+				local last = put(line.sub, "QuestFontNormalSmall", "GameFontNormalSmall", NOTE_INK, 2, indent)
+				narrow(last, indent)
+				boxCount = boxCount + 1
+				local b = box(boxCount)
+				b.edge:Hide()
+				b.text:Hide()
+				b.back:SetTexture(ResultDetails.PLATE)
+				b.back:SetVertexColor(1, 1, 1, 1)
+				b.image:SetTexture(ResultDetails.QUEST_STATUS.progress.image) -- Daniel's "?", grey
+				local c = ResultDetails.QUEST_STATUS.progress.color
+				b.image:SetVertexColor(c[1], c[2], c[3])
+				b.image:SetTexCoord(0, 1, 0, 1)
+				b.image:ClearAllPoints()
+				b.image:SetPoint("TOPLEFT", 3, -3)
+				b.image:SetPoint("BOTTOMRIGHT", -3, 3)
+				b.image:Show()
+				b:SetSize(LINE_ICON - 6, LINE_ICON - 6)
+				b:ClearAllPoints()
+				b:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 12, lineTop)
+				b:Show()
+				if line.button then
+					redCount = redCount + 1
+					local button = redButton(redCount)
+					button:SetText(line.button)
+					button:SetWidth((button:GetFontString() and button:GetFontString():GetStringWidth() or 120) + 28)
+					button:ClearAllPoints()
+					button:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 10 + indent, y - 8)
+					button:SetEnabled(true)
+					button:SetScript("OnClick", function()
+						if ns.Contribute and ns.Contribute.SetOn then
+							ns.Contribute.SetOn(true)
+						end
+						ResultDetails.Render(frame.result)
+					end)
+					button:Show()
+					y = y - 8 - 22
+				end
+				y = math.min(y, lineTop - LINE_ICON) - 4
 			elseif type(line) == "table" and line.part then -- a part of an unfolded quest: its diamond (#754)
 				local lineTop = y - 8 -- each part apart from the one before (Daniel's design)
 				-- a chain's part after its diamond; one quest's text, plain, under its title
