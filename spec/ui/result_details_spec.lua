@@ -404,31 +404,24 @@ describe("UI/ResultDetails.lua", function()
 			assert.are.equal(3, #card.sections[1].lines) -- its group and its two items
 			-- a trainer we haven't recorded says so
 			card = ns.ResultDetails.Build({ item = { provider = "trainers", entry = { name = "Zamja", npcID = 3399 } } })
-			assert.are.same({ { title = ns.L.DETAILS_TEACHES, lines = { ns.L.DETAILS_TEACHES_NO_DATA } } }, card.sections)
+			assert.are.same({ ns.L.DETAILS_TEACHES, ns.L.DETAILS_UNKNOWN_TEACHES }, { card.sections[1].title,
+				card.sections[1].lines[1].text }) -- #770
 		end)
 
-		it("lists what it teaches by the level it needs, with rank, level below and cost", function()
-			StubGlobals({ UnitLevel = function() return 10 end })
-			local lines = ns.ResultDetails.TeachLines(198)
-			assert.are.same({ "Bola de Fuego", "Bola de Fuego" }, texts(lines))
-			assert.are.same({ 135812, 135812 }, { lines[1].icon, lines[2].icon })
-			assert.are.same({ "Rango 1 · " .. ns.L.KNOWNQUESTS_LEVEL:format(1), "1" .. SILVER },
-				{ lines[1].sub, lines[1].rate })
-			assert.are.same({ "Rango 2 · " .. ns.L.KNOWNQUESTS_LEVEL:format(6), "9" .. SILVER },
-				{ lines[2].sub, lines[2].rate })
-			assert.are.same({ 133, "Bola de Fuego" }, { lines[1].spellID, lines[1].search })
-		end)
-
-		it("says in green what the character knows, last, and in red why not yet (#666)", function()
+		it("groups what it teaches: now (with all of it's cost), by level, known folded; rank beside, cost in coins (#770)", function()
 			StubGlobals({ UnitLevel = function() return 3 end, IsPlayerSpell = function(id) return id == 133 end })
+			ns.ResultDetails.folded = {}
 			local lines = ns.ResultDetails.TeachLines(198)
-			assert.are.equal(143, lines[1].spellID)
-			-- its level is the reason: in red, in place of its level
-			assert.are.equal("Rango 2 · |cff9e140a" .. ns.L.DETAILS_TEACHES_LEVEL:format(6) .. "|r", lines[1].sub)
-			assert.are.equal("9" .. SILVER, lines[1].rate) -- its price still
-			assert.are.equal(133, lines[2].spellID)
-			assert.are.equal("|cff1e6e0e" .. ns.L.DETAILS_TEACHES_KNOWN .. "|r", lines[2].sub)
-			assert.is_nil(lines[2].rate)
+			assert.are.equal(2, lines.count) -- its section's "2 spells"
+			assert.are.same({ ns.L.DETAILS_TEACHES_AT:format(6):format(1), "Bola de Fuego  |cff8a6a4aRango 2|r",
+				ns.L.DETAILS_TEACHES_KNOWN_ALL:format(1) }, texts(lines))
+			assert.are.same({ 143, 135812, ns.ResultDetails.Coins(900) }, { lines[2].spellID, lines[2].icon, lines[2].rate })
+			assert.are.same({ "teach_known", true }, { lines[3].group, lines[3].folded }) -- known: folded
+			StubGlobals({ UnitLevel = function() return 10 end, IsPlayerSpell = function() return false end })
+			lines = ns.ResultDetails.TeachLines(198)
+			assert.are.same({ "teach_now", ns.ResultDetails.Coins(1000) },
+				{ lines[1].group, lines[1].note }) -- both now: what all of it costs
+			assert.are.same({ 133, "Bola de Fuego" }, { lines[2].spellID, lines[2].search })
 		end)
 
 		it("says a trainer of another class is, without prices", function()
@@ -438,13 +431,14 @@ describe("UI/ResultDetails.lua", function()
 			StubGlobals({ C_Spell = { GetSpellName = function() return "Renovar" end },
 				UnitClass = function() return "Guerrero", "WARRIOR", 1 end,
 				GetClassInfo = function(id) return id == 5 and "Sacerdote" or "?" end })
+			ns.ResultDetails.folded = {}
 			local lines = ns.ResultDetails.TeachLines(198)
 			assert.are.equal(ns.L.DETAILS_TEACHES_CLASS:format("Sacerdote"), lines[1])
-			assert.is_nil(lines[2].rate)
-			StubGlobals({ UnitClass = function() return "Sacerdote", "PRIEST", 5 end })
+			assert.is_nil(lines[3].rate)
+			StubGlobals({ UnitClass = function() return "Sacerdote", "PRIEST", 5 end, UnitLevel = function() return 10 end })
 			lines = ns.ResultDetails.TeachLines(198)
-			assert.are.equal("table", type(lines[1])) -- theirs: no note
-			assert.are.equal("2" .. SILVER, lines[1].rate)
+			assert.are.equal("teach_now", lines[1].group) -- theirs: no note
+			assert.are.equal(ns.ResultDetails.Coins(200), lines[2].rate)
 		end)
 
 		it("knows a profession's ranks up to the highest the character has", function()
