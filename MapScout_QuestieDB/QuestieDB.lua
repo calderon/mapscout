@@ -495,7 +495,8 @@ function QuestieAdapter.Known(questID)
 end
 
 -- Each quest's zone for MapScout's dungeon quests (#749): { questID, title,
--- level, zone, faction }, zone the name of its area (QuestieDB's zoneOrSort
+-- level, zone, faction, hint, repeatable } (hint: its first objective's
+-- text, #750), zone the name of its area (QuestieDB's zoneOrSort
 -- when it is an area, its name from the game in the player's language: a
 -- dungeon's is the dungeon's), faction "Alliance" or "Horde" when only one
 -- side's races may take it; nil for one with no area or no title
@@ -544,7 +545,12 @@ function QuestieAdapter.Zoned(questID)
 		return nil
 	end
 	local level = Q.questLevel(questID)
-	return { questID, title, level and level > 0 and level or nil, zone, QuestieAdapter.FactionOf(Q.requiredRaces(questID)) }
+	-- what tells it apart from others with the same title (#750): its first
+	-- objective's text, and whether it can be done again
+	local texts = Q.objectivesText and Q.objectivesText(questID)
+	local hint = type(texts) == "table" and type(texts[1]) == "string" and texts[1] ~= "" and texts[1] or nil
+	return { questID, title, level and level > 0 and level or nil, zone, QuestieAdapter.FactionOf(Q.requiredRaces(questID)),
+		hint, isRepeatable(questID) or nil }
 end
 
 -- True when the NPC also finishes the quest

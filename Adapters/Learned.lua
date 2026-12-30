@@ -158,7 +158,8 @@ function Learned.Quests(data)
 		if record.title and record.title ~= "" then
 			local quest = { questID = tonumber(record.id) or questID, title = record.title, locale = record.locale,
 				level = record.level, origin = Learned.OriginOf(record),
-				header = record.header, faction = Learned.FactionOf(record.factions) } -- (#744)
+				header = record.header, faction = Learned.FactionOf(record.factions), -- (#744)
+				hint = record.objective, repeatable = record.repeatable } -- what tells it apart (#750)
 			for _, who in pairs(record.givers or {}) do
 				local spot = who.seen and who.seen[1]
 				if spot and spot[1] and spot[2] and spot[3] then

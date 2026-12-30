@@ -23,7 +23,7 @@
 --     when MapScout knows it. When the map was closed, this comes a moment
 --     later, once the map has laid out its side panel. false for a bad ID,
 --     before READY, or in combat with the map closed.
---   MapScoutAPI:DungeonQuests(instanceID, name) -> { { questID, title, level, faction } } or nil (2.11, #744)
+--   MapScoutAPI:DungeonQuests(instanceID, name) -> { { questID, title, level, faction, hint, repeatable } } or nil (2.11, #744; hint and repeatable: #750)
 --     A dungeon's quests, all of them, by the name the quest log puts them
 --     under (GetInstanceInfo's name: the same): from our pack and the player's
 --     own records (each quest's log heading, #743). faction: "Alliance" or

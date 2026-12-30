@@ -317,7 +317,8 @@ end
 
 -- The quests of each dungeon (or zone) by the quest log's heading they were
 -- under (#743, #744): { [normalized heading] = { { questID, title, level,
--- faction }, ... } }. From the pack (each quest's texts[locale].zone, its
+-- faction, hint, repeatable }, ... } } (hint: its objective's text, to tell
+-- apart quests with the same title, #750). From the pack (each quest's texts[locale].zone, its
 -- factions: one of them, else nil for both), the player's own records (their
 -- header and faction), then other sources' (#749: zoned = { [source] = { {
 -- questID, title, level, zone, faction } } }, QuestieDB's), each only adding
@@ -341,16 +342,18 @@ function KnownQuests.Zones(data, locale, own, zoned)
 		local title = KnownQuests.Titles(quest.texts, locale)
 		local factions = quest.factions or {}
 		local faction = #factions == 1 and factions[1] or nil
+		local mine = quest.texts and (quest.texts[locale] or quest.texts.enUS)
+		local hint = mine and mine.objective or nil
 		for _, texts in pairs(quest.texts or {}) do
 			if texts.zone then
-				add(texts.zone, { questID = questID, title = title, level = quest.level, faction = faction })
+				add(texts.zone, { questID = questID, title = title, level = quest.level, faction = faction, hint = hint })
 			end
 		end
 	end
 	for _, list in ipairs(own or {}) do
 		for _, quest in ipairs(list) do
 			add(quest.header, { questID = quest.questID, title = quest.title, level = quest.level,
-				faction = quest.faction })
+				faction = quest.faction, hint = quest.hint, repeatable = quest.repeatable })
 		end
 	end
 	local sources = {}
@@ -361,7 +364,8 @@ function KnownQuests.Zones(data, locale, own, zoned)
 	for _, source in ipairs(sources) do
 		for _, quest in ipairs(zoned[source]) do
 			if type(quest) == "table" and type(quest[1]) == "number" and type(quest[2]) == "string" then
-				add(quest[4], { questID = quest[1], title = quest[2], level = quest[3], faction = quest[5] })
+				add(quest[4], { questID = quest[1], title = quest[2], level = quest[3], faction = quest[5],
+					hint = quest[6], repeatable = quest[7] })
 			end
 		end
 	end
@@ -382,7 +386,8 @@ function KnownQuests.InZone(heading)
 	end
 	local copy = {}
 	for i, quest in ipairs(list) do
-		copy[i] = { questID = quest.questID, title = quest.title, level = quest.level, faction = quest.faction }
+		copy[i] = { questID = quest.questID, title = quest.title, level = quest.level, faction = quest.faction,
+			hint = quest.hint, repeatable = quest.repeatable }
 	end
 	return copy
 end
