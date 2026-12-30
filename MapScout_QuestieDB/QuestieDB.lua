@@ -174,6 +174,7 @@ do
 		return out
 	end
 
+	QuestieAdapter.DROPPERS = 3 -- who drops an item: the first few (#756)
 	QuestieAdapter.LOOKUPS = {
 		questInfo = function(questID)
 			local title = read(DB.Quest.name, questID)
@@ -227,6 +228,24 @@ do
 		npcSpot = function(npcID)
 			local mapID, x, y = QuestieAdapter.FirstSpawn(read(DB.Npc.spawns, npcID))
 			return mapID and { mapID, x, y } or nil
+		end,
+		-- #756: who drops an item: { { name, id }, ... } (a few), or nil
+		itemDroppedBy = function(itemID)
+			local npcs = DB.Item and read(DB.Item.npcDrops, itemID)
+			if type(npcs) ~= "table" or #npcs == 0 then
+				return nil
+			end
+			local out = {}
+			for _, npcID in ipairs(npcs) do
+				local name = read(DB.Npc.name, npcID)
+				if type(name) == "string" and name ~= "" then
+					out[#out + 1] = { name = name, id = npcID }
+					if #out >= QuestieAdapter.DROPPERS then
+						break
+					end
+				end
+			end
+			return #out > 0 and out or nil
 		end,
 	}
 	for name, fn in pairs(QuestieAdapter.LOOKUPS) do

@@ -232,6 +232,33 @@ describe("API/Utilities.lua", function()
 		assert.is_nil(MapScoutAPI:DungeonQuests(90, nil))
 	end)
 
+	it("QuestHowToGet says the quests before it, else the item it starts from and who drops it (#756)", function()
+		local asked = 0
+		ns.Packs = { Get = function() return nil end }
+		ns.QuestInfo = {
+			Links = function(id) asked = asked + 1 return id == 95697 and { 95664 } or {} end,
+			Get = function(id) return { title = id == 95664 and "Sabiduría ancestral" or "?" } end,
+		}
+		ns.Lookups = { Ask = function(question, id)
+			if question == "questWho" and id == 95664 then
+				return { givers = { { name = "Reliquia titánica", kind = "item", id = 700 } } }
+			elseif question == "itemDroppedBy" and id == 700 then
+				return { { name = "Guardián de piedra", id = 9 } }
+			end
+		end }
+		assert.are.same({ after = { { questID = 95664, title = "Sabiduría ancestral" } } }, MapScoutAPI:QuestHowToGet(95697))
+		assert.are.same({ item = { itemID = 700, name = "Reliquia titánica", from = { { name = "Guardián de piedra", id = 9 } } } },
+			MapScoutAPI:QuestHowToGet(95664))
+		assert.is_nil(MapScoutAPI:QuestHowToGet(12))
+		local before = asked
+		MapScoutAPI:QuestHowToGet(12) -- none is asked again: a connector may answer later
+		assert.are.equal(before + 1, asked)
+		before = asked
+		MapScoutAPI:QuestHowToGet(95697) -- kept: not worked out again
+		assert.are.equal(before, asked)
+		assert.is_nil(MapScoutAPI:QuestHowToGet(0))
+	end)
+
 	it("QuestPlace refuses a bad ID", function()
 		ns.ChatLinks = { QuestResult = function() error("not asked") end }
 		assert.is_nil(MapScoutAPI:QuestPlace("1131"))
