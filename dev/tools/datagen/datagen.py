@@ -324,7 +324,7 @@ def main(argv=None):
     entrances = {e[0]: (e[2], e[3], e[4]) for e in found if e[2]}
     item_entries = items.pack(found_areas, item_names, items.quests(quest_rows), vendor_sources, sold_names,
                               lootcounts.totals(loot_rows), entrances, item_inside)
-    skinned = items.add_skinned(item_entries, skin_rates, creature_area_rows, dict(sold_names, **item_names))
+    skinned = items.add_skinned(item_entries, skin_rates, creature_area_rows, {**sold_names, **item_names})
     print("Items.lua: %d creatures skinned for an item" % skinned)
     count = items.write_pack(os.path.join(OUT, "Items.lua"), args.build, date, item_entries, found_names,
                              vendors.holiday_names(HARVEST), item_subzones, subzone_names, names)
