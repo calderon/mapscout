@@ -18,6 +18,7 @@
 --   stock      what vendors sell (how many items)
 --   training   what trainers teach (how many spells)
 --   loot       what creatures dropped (#624): corpses looted, items seen
+--   skinning   what creatures gave when skinned (#719): corpses skinned, items seen
 --   questtimes how long each quest handed in took (#677)
 --   deaths     where the player was killed, and by what (#677)
 --   nothing    searches that found nothing (#679)
@@ -37,7 +38,7 @@ local LINK_COLOR = "ff71d5ff" -- as the game's links
 local View = {}
 Contribute.View = View
 
-View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "opened", "pools", "drops", "stock", "training", "loot", "questtimes", "deaths", "nothing" }
+View.GROUPS = { "services", "trainers", "objects", "directions", "entrances", "graveyards", "quests", "questitems", "kills", "sightings", "opened", "pools", "drops", "stock", "training", "loot", "skinning", "questtimes", "deaths", "nothing" }
 
 -- Which group a kept record is in (kind as in Contribute.KINDS)
 local function groupOf(kind, entry)
@@ -233,6 +234,17 @@ function LINE.loot(e)
 	end
 	local name = View.CreatureName(e.npc) or L.CONTRIBUTE_LOOT_CREATURE:format(e.npc or 0)
 	local corpses = e.loots == 1 and L.CONTRIBUTE_LOOT_CORPSES_ONE or L.CONTRIBUTE_LOOT_CORPSES:format(e.loots or 0)
+	local items = n == 1 and L.CONTRIBUTE_LOOT_ITEMS_ONE or L.CONTRIBUTE_LOOT_ITEMS:format(n)
+	return ("%s · %s · %s"):format(name, corpses, items)
+end
+
+function LINE.skinning(e)
+	local n = 0
+	for _ in pairs(e.items or {}) do
+		n = n + 1
+	end
+	local name = View.CreatureName(e.npc) or L.CONTRIBUTE_LOOT_CREATURE:format(e.npc or 0)
+	local corpses = e.loots == 1 and L.CONTRIBUTE_SKIN_CORPSES_ONE or L.CONTRIBUTE_SKIN_CORPSES:format(e.loots or 0)
 	local items = n == 1 and L.CONTRIBUTE_LOOT_ITEMS_ONE or L.CONTRIBUTE_LOOT_ITEMS:format(n)
 	return ("%s · %s · %s"):format(name, corpses, items)
 end

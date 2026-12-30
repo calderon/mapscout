@@ -55,6 +55,12 @@
 -- item). A loot window just after skinning or picking a pocket
 -- (GATHER_SPELLS, within GATHER_WINDOW seconds) counts nothing: it is not
 -- what the corpse dropped.
+-- A fourth moment, "skin" (#719), is that window after skinning: what each
+-- creature's corpse gave when skinned, once per corpse (its GUID, remembered
+-- apart from the looted ones, as many):
+--   { npc, items = { { item, units }, ... } }
+-- The game doesn't say the skill a corpse asks for, so it isn't told; picking
+-- a pocket stays left out.
 
 local _, ns = ...
 
@@ -296,11 +302,16 @@ end
 -- Counting loots (#624) -------------------------------------------------------
 
 Recorder.LOOT_MEMORY = 50 -- corpses remembered, so one is counted once
-Recorder.GATHER_SPELLS = { 8613, 921 } -- Skinning, Pick Pocket: by name, any rank
+Recorder.SKINNING = 8613
+Recorder.GATHER_SPELLS = { Recorder.SKINNING, 921 } -- Skinning, Pick Pocket: by name, any rank
 Recorder.GATHER_WINDOW = 2 -- seconds: a loot window this soon after one is theirs
 
-local counted, countedList = {}, {} -- corpse GUID -> true, and in the order counted
-local gatheredAt -- GetTime() of the last skinning or pickpocket
+-- Corpses remembered, so each is counted once: GUID -> true, and in order
+local function memory()
+	return { set = {}, list = {} }
+end
+local counted, skinned = memory(), memory()
+local gatheredAt, gatheredBy -- GetTime() of the last skinning or pickpocket, and which (its GATHER_SPELLS ID)
 
 local function spellName(id)
 	local spell = C_Spell
@@ -317,21 +328,30 @@ function Recorder.NoteCast(unit, _, spellID)
 	local name = spellName(spellID)
 	for _, id in ipairs(Recorder.GATHER_SPELLS) do
 		if name and name == spellName(id) then
-			gatheredAt = GetTime()
+			gatheredAt, gatheredBy = GetTime(), id
 			return
 		end
 	end
 end
 
--- Remembers a corpse as counted; true when it was not yet
-local function firstTime(guid)
-	if counted[guid] then
+-- The GATHER_SPELLS ID cast just before this loot window, or nil
+local function gathering()
+	if gatheredAt and GetTime() - gatheredAt < Recorder.GATHER_WINDOW then
+		return gatheredBy
+	end
+	return nil
+end
+
+-- Remembers a corpse in a memory; true when it was not in it yet
+local function firstTime(guid, remembered)
+	remembered = remembered or counted
+	if remembered.set[guid] then
 		return false
 	end
-	counted[guid] = true
-	countedList[#countedList + 1] = guid
-	if #countedList > Recorder.LOOT_MEMORY then
-		counted[table.remove(countedList, 1)] = nil
+	remembered.set[guid] = true
+	remembered.list[#remembered.list + 1] = guid
+	if #remembered.list > Recorder.LOOT_MEMORY then
+		remembered.set[table.remove(remembered.list, 1)] = nil
 	end
 	return true
 end
@@ -367,7 +387,7 @@ end
 -- counted yet. Returns how many were told.
 function Recorder.CountLoot()
 	local count = call(GetNumLootItems) or 0
-	if count == 0 or not GetLootSourceInfo or (gatheredAt and GetTime() - gatheredAt < Recorder.GATHER_WINDOW) then
+	if count == 0 or not GetLootSourceInfo or gathering() then
 		return 0
 	end
 	local needing = Recorder.QuestsNeedingItems()
@@ -420,9 +440,49 @@ function Recorder.CountLoot()
 	return told
 end
 
--- Forgets the corpses counted (for the tests)
+-- Tells a "skin" moment for each creature's corpse of a loot window opened
+-- just after skinning (#719), not told yet. Returns how many were told.
+function Recorder.CountSkinning()
+	local count = call(GetNumLootItems) or 0
+	if count == 0 or not GetLootSourceInfo or gathering() ~= Recorder.SKINNING then
+		return 0
+	end
+	local corpses, order = {}, {}
+	for slot = 1, count do
+		local link = call(GetLootSlotLink, slot)
+		link = readable(link) and link or nil
+		local itemID = link and tonumber(link:match("|Hitem:(%d+)"))
+		local info = { GetLootSourceInfo(slot) }
+		for i = 1, #info, 2 do -- GUID, quantity, GUID, quantity...
+			local guid, units = info[i], info[i + 1]
+			local kind, npc
+			if readable(guid) then
+				kind, npc = Recorder.ParseGUID(guid)
+			end
+			if itemID and Recorder.LOOT_SOURCES[kind] == "npc" and positive(npc) then
+				local corpse = corpses[guid]
+				if not corpse then
+					corpse = { npc = npc, items = {} }
+					corpses[guid] = corpse
+					order[#order + 1] = guid
+				end
+				corpse.items[#corpse.items + 1] = { item = itemID, units = readable(units) and positive(units) or 1 }
+			end
+		end
+	end
+	local told = 0
+	for _, guid in ipairs(order) do
+		if firstTime(guid, skinned) then
+			Recorder.Tell("skin", corpses[guid])
+			told = told + 1
+		end
+	end
+	return told
+end
+
+-- Forgets the corpses counted and skinned (for the tests)
 function Recorder.ForgetCounted()
-	counted, countedList, gatheredAt = {}, {}, nil
+	counted, skinned, gatheredAt, gatheredBy = memory(), memory(), nil, nil
 end
 
 Recorder.Listen("UNIT_SPELLCAST_SUCCEEDED", function(_, ...)
@@ -434,6 +494,7 @@ end)
 Recorder.Listen("LOOT_OPENED", function()
 	Recorder.RecordLoot()
 	Recorder.CountLoot()
+	Recorder.CountSkinning()
 	if Recorder.RecordOpened then
 		Recorder.RecordOpened()
 		Recorder.RecordPool() -- a fishing pool named just before (#462)

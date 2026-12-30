@@ -19,7 +19,8 @@ contributions/review.csv, for review. Both are made again on each run.
 The other kinds of lines (#486), each with its rule (RULES):
   * added up, every player's (no vote): kills, drops, quest items, objects
     opened, fishing pools (approximate: they only ever make an area), loot
-    counts (each text a batch of its own: a text sent twice counts once),
+    and skinning counts (each text a batch of its own: a text sent twice
+    counts once),
     quest times and deaths (#677: each one a sample), searches that found
     nothing (#679: how many players searched it)
   * grouped like NPCs: sightings of rares and world bosses
@@ -273,7 +274,8 @@ WRITERS = {
     "creature_kills": creatures.write, "creature_sightings": creatures.write_sightings,
     "item_drop_points": drops.write, "quest_item_drops": questitems.write, "opened_objects": opened.write,
     "fishing_pools": pools.write, "vendor_items": vendors.write, "trainer_spells": trainerspells.write,
-    "quests": quests.write, "loot_counts": lootcounts.write, "quest_times": questtimes.write,
+    "quests": quests.write, "loot_counts": lootcounts.write, "skinning": lootcounts.write_skinning,
+    "quest_times": questtimes.write,
     "player_deaths": deaths.write, "empty_searches": searches.write,
 }
 
@@ -394,6 +396,13 @@ def _read_loot(f):
     return {"npc": _f(f, 0), "loots": _f(f, 1), "quests": quests_looted, "items": items}
 
 
+def _read_skin(f):
+    items = {}
+    for each in _parts(_f(f, 2), ["item", "times", "units"]):
+        items[each["item"]] = {"item": each["item"], "times": each["times"], "units": each["units"]}
+    return {"npc": _f(f, 0), "loots": _f(f, 1), "items": items}
+
+
 def _read_questtime(f):
     return {"quest": _f(f, 0), "minutes": _f(f, 1), "level": _f(f, 2)}
 
@@ -466,7 +475,7 @@ def _add_to_quest(quest, tag, fields):
 READERS = {
     "kill": _read_kill, "sighting": _read_sighting, "opened": _read_opened, "pool": _read_pool,
     "drop": _read_drop, "questitem": _read_questitem, "stock": _read_stock, "training": _read_training,
-    "loot": _read_loot, "quest": _read_quest, "questtime": _read_questtime, "death": _read_death,
+    "loot": _read_loot, "skin": _read_skin, "quest": _read_quest, "questtime": _read_questtime, "death": _read_death,
     "nothing": _read_nothing,
 }
 
@@ -474,7 +483,7 @@ READERS = {
 # "voted" (enough players saw it), "texts" (quests)
 RULES = {
     "kill": "added", "drop": "added", "questitem": "added", "opened": "added", "pool": "added",
-    "loot": "added", "questtime": "added", "death": "added", "nothing": "added", "sighting": "grouped", "stock": "voted", "training": "voted", "quest": "texts",
+    "loot": "added", "skin": "added", "questtime": "added", "death": "added", "nothing": "added", "sighting": "grouped", "stock": "voted", "training": "voted", "quest": "texts",
 }
 
 
@@ -504,6 +513,11 @@ def added(others):
         loot += lootcounts.from_saved("contrib:" + text_id, {record["npc"]: record})
     if loot:
         out["loot_counts"] = loot
+    skinning = []
+    for text_id, _, record in others.get("skin", []):  # #719
+        skinning += lootcounts.from_saved("contrib:" + text_id, {record["npc"]: record})
+    if skinning:
+        out["skinning"] = skinning
     return out
 
 

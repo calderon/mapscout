@@ -84,6 +84,11 @@
 --     only those); items space-separated "item:quest:times:units", how many
 --     corpses gave the item and how many units in all (quest empty for one
 --     that isn't a quest item). Counts: a reader adds them up
+--   skin  npc  skins  items
+--     what a creature's corpses gave when skinned, since the last text sent
+--     (#719): skins the corpses skinned; items space-separated
+--     "item:times:units", how many corpses gave the item and how many units
+--     in all. Counts: a reader adds them up
 --   questtime  quest  minutes  level
 --     a quest handed in (#677): the minutes played since accepting it
 --     (sessions added up), and the player's level on handing it in
@@ -222,6 +227,22 @@ local function lootItemsText(items)
 	return table.concat(out, " ")
 end
 
+-- A creature's skinning counts per item: "item:times:units", by item
+local function skinItemsText(items)
+	local list = {}
+	for _, item in pairs(items or {}) do
+		list[#list + 1] = item
+	end
+	table.sort(list, function(a, b)
+		return a.item < b.item
+	end)
+	local out = {}
+	for i, item in ipairs(list) do
+		out[i] = ("%s:%s:%s"):format(field(item.item), field(item.times), field(item.units))
+	end
+	return table.concat(out, " ")
+end
+
 local function itemsText(items)
 	local list = {}
 	for i, item in ipairs(items or {}) do
@@ -337,6 +358,9 @@ local ROWS = {
 	end },
 	{ "loot", "loot", function(e)
 		return { e.npc, e.loots, lootQuestsText(e.quests), lootItemsText(e.items) }, 4
+	end },
+	{ "skinning", "skin", function(e)
+		return { e.npc, e.loots, skinItemsText(e.items) }, 3
 	end },
 	{ "questtimes", "questtime", function(e)
 		return { e.quest, e.minutes, e.level }, 3

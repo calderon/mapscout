@@ -61,6 +61,9 @@
 --        each text carries only what came after the last one sent: a sent
 --        creature looted again starts from zero (a corpse looted between
 --        copying the text and «I sent it» is lost, never counted twice)
+--   skinning  what creatures' corpses gave when skinned (#719), by NPC ID,
+--        counted and sent as loot: corpses skinned ("loots"), per item times
+--        and units
 --   questtimes  the minutes played on each quest handed in (#677): one
 --        record per hand-in { quest, minutes, level }, under a random key
 --   deaths  where the player was killed by a creature (#677): one record per
@@ -75,7 +78,7 @@
 --   ask  the answer to the question asked the first time (Core/ContributeAsk.lua)
 -- Only what the data pack lacks is kept (Core/PackCheck.lua): a service, a
 -- mailbox, an entrance or a graveyard the pack has near that place is not;
--- quests, vendors' stock, trainers' spells, loot counts, quest times,
+-- quests, vendors' stock, trainers' spells, loot and skinning counts, quest times,
 -- deaths and searches that found nothing are not in the pack, so all are kept.
 -- When the pack changes version, what it has gained is dropped, sent or not.
 -- Each kind holds at most MAX records (vendors apart from the other NPCs,
@@ -94,10 +97,10 @@ local Contribute = {}
 ns.Contribute = Contribute
 
 Contribute.KINDS = { "npcs", "objects", "entrances", "directions", "graveyards", "quests", "questitems", "kills",
-	"sightings", "opened", "pools", "drops", "stock", "training", "loot", "questtimes", "deaths", "nothing" }
+	"sightings", "opened", "pools", "drops", "stock", "training", "loot", "skinning", "questtimes", "deaths", "nothing" }
 Contribute.MAX = { npcs = 150, vendors = 150, objects = 100, entrances = 50, directions = 150, graveyards = 50,
 	quests = 150, questitems = 150, kills = 150, sightings = 100, opened = 100, pools = 100, drops = 200, stock = 100,
-	training = 100, loot = 200, questtimes = 150, deaths = 100, nothing = 100 }
+	training = 100, loot = 200, skinning = 100, questtimes = 150, deaths = 100, nothing = 100 }
 Contribute.PRUNE_DELAY = 15 -- seconds after logging in: the pack is checked once it changed version
 Contribute.WAITING = 30 -- most moments kept while in combat
 Contribute.REMIND = { every = 60 * 60, tick = 60 } -- the reminder: after this much play (seconds), counted each tick
@@ -461,16 +464,25 @@ end
 -- What a creature's corpse gave, added to its counts. Once sent, it starts
 -- again from zero: what is sent is added up by whoever reads it. Kept
 -- without a chat line (one per corpse would be too much).
-function keep.loot(record)
-	local loot = store().loot
-	local entry = loot[record.npc]
+local function addCount(kind, record)
+	local counts = store()[kind]
+	local entry = counts[record.npc]
 	if entry and entry.sent then
-		loot[record.npc] = nil
-	elseif not entry and not fits("loot", false) then
+		counts[record.npc] = nil
+	elseif not entry and not fits(kind, false) then
 		return nil
 	end
-	Recorder.AddLoot(loot, record)
+	Recorder.AddLoot(counts, record)
 	return nil
+end
+
+function keep.loot(record)
+	return addCount("loot", record)
+end
+
+-- What a corpse gave when skinned (#719): counted as loot, apart
+function keep.skin(record)
+	return addCount("skinning", { npc = record.npc, quests = {}, items = record.items })
 end
 
 -- How long a quest took and where the player died (#677): every one, under

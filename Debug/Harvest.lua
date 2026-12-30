@@ -41,6 +41,9 @@
 --     (Recorder.AddLoot, #624); lootBatch, a random ID made with them, tells
 --     the generator a later import of the same counts replaces the earlier
 --     one (they are added up only across batches: /ms harvest clear starts one)
+--   * skinning: what creatures' corpses gave when skinned (#719), counted as
+--     loot (corpses skinned as "loots", per item times and units); its
+--     batch, skinBatch, as lootBatch
 --   * questtimes: the minutes played on each quest handed in (#677), one
 --     record per hand-in under a random key
 --   * deaths: where the player was killed by a creature (#677), one record
@@ -249,6 +252,15 @@ function keep.loot(record)
 	Recorder.AddLoot(data.loot, record)
 end
 
+-- What a skinned corpse gave (#719): counted as loot, in its own batch
+function keep.skin(record)
+	local data = store()
+	data.skinning = data.skinning or {}
+	data.skinBatch = data.skinBatch or ("%04x%04x%04x%04x"):format(math.random(0, 0xffff), math.random(0, 0xffff),
+		math.random(0, 0xffff), math.random(0, 0xffff))
+	Recorder.AddLoot(data.skinning, { npc = record.npc, quests = {}, items = record.items })
+end
+
 -- Quest times and deaths (#677): one record each, under a random key
 local function randomKey(prefix)
 	return ("%s:%04x%04x%04x%04x"):format(prefix, math.random(0, 0xffff), math.random(0, 0xffff),
@@ -340,11 +352,11 @@ ns.RegisterCommand("harvest", function(args)
 		store().on = on
 	end
 	local data = store()
-	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d raros, %d objetos abiertos, %d botines, %d vendedores, %d instructores, %d criaturas despojadas, %d misiones cronometradas, %d muertes, %d búsquedas sin resultados"):format(
+	ns.Print(("harvest %s: %d entradas, %d PNJ, %d objetos, %d direcciones, %d cementerios, %d misiones, %d objetos de misión, %d enemigos, %d raros, %d objetos abiertos, %d botines, %d vendedores, %d instructores, %d criaturas despojadas, %d criaturas desolladas, %d misiones cronometradas, %d muertes, %d búsquedas sin resultados"):format(
 		data.on and "|cff00ff00ON|r" or "OFF", count(data.entrances), count(data.npcs), count(data.objects),
 		count(data.directions or {}), count(data.graveyards), count(data.quests or {}), count(data.questitems or {}),
 		count(data.kills or {}), count(data.sightings or {}), count(data.opened or {}), count(data.drops or {}),
-		count(data.stock or {}), count(data.training or {}), count(data.loot or {}),
+		count(data.stock or {}), count(data.training or {}), count(data.loot or {}), count(data.skinning or {}),
 		count(data.questtimes or {}), count(data.deaths or {}), count(data.nothing or {})))
 end)
 

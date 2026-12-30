@@ -322,11 +322,11 @@ end
 PackCheck.PLACELESS = { questitems = true, drops = true }
 
 -- Kinds the pack has nothing of yet: every one is lacking
-PackCheck.NOT_IN_PACK = { quests = true, stock = true, training = true, loot = true, questtimes = true, deaths = true, nothing = true }
+PackCheck.NOT_IN_PACK = { quests = true, stock = true, training = true, loot = true, skinning = true, questtimes = true, deaths = true, nothing = true }
 
 -- Whether an entry has something the pack lacks (kind: "npcs", "objects",
 -- "entrances", "directions", "graveyards", "quests", "questitems", "kills",
--- "sightings", "opened", "drops", "stock", "training" or "loot")
+-- "sightings", "opened", "drops", "stock", "training", "loot" or "skinning")
 function PackCheck.Lacks(kind, entry)
 	if PackCheck.NOT_IN_PACK[kind] then
 		return entry ~= nil

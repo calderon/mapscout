@@ -254,6 +254,18 @@ describe("Providers/Items.lua", function()
 		end)
 	end)
 
+	it("shows a creature skinned for it as a creature's source, skinned, with its rate (#719)", function()
+		start()
+		local row = { "skin", 40, areas = { { 1426, 4000, 4000, 6000, 4000, 6000, 6000 } }, loots = 40, times = 24 }
+		local source = ns.Items.Source(PACK, 2318, row, "esES")
+		assert.are.same({ "2318:skin:40", "Minero kóbold", "npc", true, ns.Items.SOURCE_ICONS.skin, "Desuello" },
+			{ source.id, source.name, source.kind, source.skinned, source.icon, source.subtitle })
+		assert.are.same({ "60 %", "Lo dieron 24 de 40 cuerpos desollados" }, { source.rate.text, source.rate.note })
+		assert.are.equal(1426, source.mapID)
+		local dropped = ns.Items.Source(PACK, 2589, PACK.items[2589].sources[1], "esES")
+		assert.is_nil(dropped.skinned)
+	end)
+
 	it("calls what was fished Fishing, where players fished, with the rod's icon (#462)", function()
 		start()
 		local fished = ns.Items.Source(PACK, 21071, { "object", 35591, points = { { 1432, 4092, 4041 } } }, "esES")

@@ -80,6 +80,8 @@ def import_harvest(path):
     counts["vendor_items"] = vendors.import_saved(HARVEST, saved.get("stock"))
     counts["trainer_spells"] = trainerspells.import_saved(HARVEST, saved.get("training"))
     counts["loot_counts"] = lootcounts.import_saved(HARVEST, saved.get("loot"), saved.get("lootBatch"))
+    counts["skinning"] = lootcounts.import_saved(HARVEST, saved.get("skinning"), saved.get("skinBatch"),
+                                                 lootcounts.SKIN_FILE)
     counts["quest_times"] = questtimes.import_saved(HARVEST, saved.get("questtimes"))
     counts["player_deaths"] = deaths.import_saved(HARVEST, saved.get("deaths"))
     counts["empty_searches"] = searches.import_saved(HARVEST, saved.get("nothing"))
@@ -231,6 +233,7 @@ def main(argv=None):
     for ui_map in unknown:
         print("creatures: map %d has no known size: its points are left out" % ui_map)
     creatures.write_areas(HARVEST, found_areas)
+    creature_area_rows = found_areas  # where each creature stands: a skinned one's places (#719)
     print("harvest/creature_areas.csv: %d areas, %d single points" % (
         sum(1 for a in found_areas if a["kind"] == "area"), sum(1 for a in found_areas if a["kind"] == "point")))
     creature_names, also = creatures.fixed_names(
@@ -282,7 +285,9 @@ def main(argv=None):
         prices=base_prices)
     for npc in unplaced:
         print("vendors: NPC %d has no place in harvest/npcs.csv: what it sells is left out" % npc)
+    skin_rates = lootcounts.totals(lootcounts.read(HARVEST, file=lootcounts.SKIN_FILE))  # #719
     sold_only = [item for item in vendor_sources if item not in item_names]
+    sold_only += sorted({item for (_, item, _) in skin_rates if item not in item_names} - set(sold_only))
     sold_names = items.client_names({locale: tables.rows("ItemSparse", locale) for locale in LOCALES},
                                     sold_only) if sold_only else {}
     found_names = items.source_names(quest_rows, creature_names)
@@ -306,10 +311,12 @@ def main(argv=None):
     inside = subzones.creature_instances(found_areas)
     item_inside = subzones.rates(inside, subzones.corpses(loot_rows), lootcounts.totals(loot_rows))
     entrances = {e[0]: (e[2], e[3], e[4]) for e in found if e[2]}
-    count = items.write_pack(os.path.join(OUT, "Items.lua"), args.build, date,
-                             items.pack(found_areas, item_names, items.quests(quest_rows), vendor_sources, sold_names,
-                                        lootcounts.totals(loot_rows), entrances, item_inside),
-                             found_names, vendors.holiday_names(HARVEST), item_subzones, subzone_names, names)
+    item_entries = items.pack(found_areas, item_names, items.quests(quest_rows), vendor_sources, sold_names,
+                              lootcounts.totals(loot_rows), entrances, item_inside)
+    skinned = items.add_skinned(item_entries, skin_rates, creature_area_rows, dict(sold_names, **item_names))
+    print("Items.lua: %d creatures skinned for an item" % skinned)
+    count = items.write_pack(os.path.join(OUT, "Items.lua"), args.build, date, item_entries, found_names,
+                             vendors.holiday_names(HARVEST), item_subzones, subzone_names, names)
     print("Items.lua: %d subzone rates of %d items" % (sum(len(v) for v in item_subzones.values()),
                                                      len(item_subzones)))
     print("Items.lua: %d items (%d sold by %d vendors)" % (

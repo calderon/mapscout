@@ -1637,6 +1637,27 @@ describe("Core/Contribute.lua", function()
 		end)
 	end)
 
+	describe("skinning counts (#719)", function()
+		it("adds up each corpse skinned apart from its loot, sends a line of its own and shows it", function()
+			session(nil)
+			ns.Contribute.SetOn(true)
+			local before = #ChatLog
+			ns.Contribute.Keep("skin", { npc = 118, items = { { item = 2318, units = 2 } } })
+			ns.Contribute.Keep("skin", { npc = 118, items = { { item = 2318, units = 1 }, { item = 783, units = 1 } } })
+			local entry = _G.MapScoutDB.contribution.skinning[118]
+			assert.are.same({ 2, { item = 2318, times = 2, units = 3 } }, { entry.loots, entry.items["2318"] })
+			assert.is_nil(_G.MapScoutDB.contribution.loot[118])
+			assert.are.equal(before, #ChatLog) -- no chat line
+			local text, n, counts = ns.Contribute.Export.Collect()
+			assert.are.same({ 1, 1 }, { n, counts.skinning })
+			assert.matches("\nskin\t118\t2\t783:1:1 2318:2:3$", text)
+			assert.are.same({ "creature 118 · 2 corpses skinned · 2 items" }, viewGroup("skinning").lines)
+			entry.sent = true
+			ns.Contribute.Keep("skin", { npc = 118, items = {} })
+			assert.are.equal(1, _G.MapScoutDB.contribution.skinning[118].loots) -- only what came after
+		end)
+	end)
+
 	describe("loot counts (#624)", function()
 		local function corpse(items, quests)
 			return { npc = 118, quests = quests or {}, items = items or {} }
