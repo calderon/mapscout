@@ -291,27 +291,45 @@ local function namedItems(ids, data)
 	return rows
 end
 
--- Card rows as lines: icon and name in its quality's color, then what
--- suffix(row) adds (a vendor's price), its tooltip and a click that searches
--- for it, and how often it drops when rate(row) says it (#625); the first
--- MAX_SOURCES, then "Show N more" (all: every one)
+-- An item's quality on the parchment (#767, Daniel's sheet
+-- docs/design/cards/11): its icon's border, and its name in a darker shade
+-- that reads on the parchment (the game's colours are for dark windows)
+local function hexColor(value)
+	return { tonumber(value:sub(1, 2), 16) / 255, tonumber(value:sub(3, 4), 16) / 255, tonumber(value:sub(5, 6), 16) / 255 }
+end
+ResultDetails.QUALITY = {
+	[0] = { border = "9d9d9d", text = "4d4a46" }, -- poor
+	[1] = { border = "ffffff", text = "241204" }, -- common
+	[2] = { border = "1eff00", text = "14520f" }, -- uncommon
+	[3] = { border = "0070dd", text = "0a3c8c" }, -- rare
+	[4] = { border = "a335ee", text = "5a1a8a" }, -- epic
+	[5] = { border = "ff8000", text = "7a3200" }, -- legendary
+}
+
+-- An item's name in its quality's colour on the parchment, and its icon's
+-- border colour (pure)
+function ResultDetails.QualityName(name, quality)
+	local q = ResultDetails.QUALITY[quality] or ResultDetails.QUALITY[1]
+	return "|cff" .. q.text .. name .. "|r", hexColor(q.border)
+end
+
+-- Card rows as lines: its icon on the left, with its quality's border, and
+-- its name in its quality's colour (#767), then what suffix(row) adds (a
+-- vendor's price), its tooltip and a click that searches for it, and how
+-- often it drops when rate(row) says it (#625); the first MAX_SOURCES, then
+-- "Show N more" (all: every one)
 local function itemLines(rows, all, suffix, rate)
-	local lines = {}
+	local lines = { count = #rows > 0 and #rows or nil } -- how many, for the section's title ("5 items", #767)
 	for i, row in ipairs(rows) do
 		if i > ResultDetails.MAX_SOURCES and not all then
 			lines[#lines + 1] = { text = L.DETAILS_MORE:format(#rows - ResultDetails.MAX_SOURCES), more = true }
 			break
 		end
-		local colors = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[row.quality]
-		local name = row.name
-		if colors and colors.hex then
-			name = colors.hex .. name .. "|r"
-		end
+		local name, border = ResultDetails.QualityName(row.name, row.quality)
 		local more = suffix and suffix(row)
-		local text = (row.icon and ("|T%s:14:14:0:0|t "):format(row.icon) or "") .. name
-			.. (more and ("|cff5a4a3a · " .. more .. "|r") or "")
-		lines[#lines + 1] = ResultDetails.AddRate({ text = text, search = row.searched, itemID = row.id }, -- its tooltip, always
-			rate and rate(row))
+		local text = name .. (more and ("|cff5a4a3a · " .. more .. "|r") or "")
+		lines[#lines + 1] = ResultDetails.AddRate({ text = text, search = row.searched, itemID = row.id, -- its tooltip, always
+			item = row.icon and { icon = row.icon, border = border } or nil }, rate and rate(row))
 	end
 	return lines
 end
@@ -1189,10 +1207,12 @@ function ResultDetails.Build(result, opts)
 	end
 	add(L.DETAILS_QUESTS, questLines(result))
 	if creature and type(entry.id) == "number" then
-		add(L.DETAILS_DROPS, ResultDetails.DropLines(entry.id, opts and opts.allSources))
+		local drops = ResultDetails.DropLines(entry.id, opts and opts.allSources)
+		add(L.DETAILS_DROPS, drops, { note = drops.count and L.DETAILS_ITEMS_COUNT:format(drops.count) or nil })
 	end
 	if result.item.provider == "dungeons" and type(entry.instance) == "number" then -- #733
-		add(L.DETAILS_INSIDE, ResultDetails.InsideLines(entry.instance, opts and opts.allSources))
+		local inside = ResultDetails.InsideLines(entry.instance, opts and opts.allSources)
+		add(L.DETAILS_INSIDE, inside, { note = inside.count and L.DETAILS_ITEMS_COUNT:format(inside.count) or nil })
 	end
 	if result.item.provider == "dungeons" then -- its quests, in groups (#750, #753)
 		local section = ResultDetails.DungeonQuestSection(entry.name, ResultDetails.DungeonQuestContext())
@@ -1881,8 +1901,8 @@ function ResultDetails.Render(result)
 					levelBox:SetSize(math.max(34, (levelBox.text:GetStringWidth() or 16) + 10), 26)
 					rateWidth = (rateWidth or 0) + levelBox:GetWidth() + 6
 				end
-				-- a spell's icon, big on the left of its rows (#666); a quest's status (#753)
-				local indent = (line.icon or line.status) and LINE_ICON + 6 or 0
+				-- a spell's icon, big on the left of its rows (#666); a quest's status (#753); an item's (#767)
+				local indent = (line.icon or line.status or line.item) and LINE_ICON + 6 or 0
 				local room = (rateWidth or 0) + indent
 				local fs = put(line.text, "QuestFont", "GameFontHighlight", line.more and PLACE_INK or INK, 4, indent)
 				if room > 0 then
@@ -1895,6 +1915,18 @@ function ResultDetails.Render(result)
 						narrow(last, room)
 					end
 				end
+				-- beside an icon, its text in the middle of it, one line or more (Daniel's design, #767)
+				local tall = (line.icon or line.status or line.item) and LINE_ICON or 0
+				local high = lineTop - y
+				if tall > high then
+					local down = math.floor((tall - high) / 2 + 0.5)
+					for _, each in ipairs(last ~= fs and { fs, last } or { fs }) do
+						local point, relative, relativePoint, px, py = each:GetPoint(1)
+						each:ClearAllPoints()
+						each:SetPoint(point, relative, relativePoint, px, py - down)
+					end
+					y = lineTop - tall
+				end
 				if line.icon then
 					y = math.min(y, lineTop - LINE_ICON)
 					icons = icons + 1
@@ -1904,12 +1936,37 @@ function ResultDetails.Render(result)
 					icon:SetTexture(line.icon)
 					icon:Show()
 				end
+				if line.item then -- its icon in a border of its quality's colour, a thin dark one around it (#767)
+					y = math.min(y, lineTop - LINE_ICON)
+					boxCount = boxCount + 1
+					local b = box(boxCount)
+					b.edge:SetColorTexture(BOX_INK[1], BOX_INK[2], BOX_INK[3], 1)
+					b.edge:Show()
+					b.text:Hide()
+					local c = line.item.border
+					b.back:SetColorTexture(c[1], c[2], c[3], 1)
+					b.image:SetTexture(line.item.icon)
+					b.image:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+					b.image:ClearAllPoints() -- its quality's border, thin: 2 px
+					b.image:SetPoint("TOPLEFT", 2, -2)
+					b.image:SetPoint("BOTTOMRIGHT", -2, 2)
+					b.image:SetVertexColor(1, 1, 1)
+					b.image:Show()
+					b:SetSize(LINE_ICON - 4, LINE_ICON - 4)
+					b:ClearAllPoints()
+					b:SetPoint("LEFT", frame.Content, "TOPLEFT", 10, (lineTop + y) / 2)
+					b:Show()
+				end
 				if line.status then -- a dark square with its glyph or image
 					y = math.min(y, lineTop - LINE_ICON)
 					boxCount = boxCount + 1
 					local b = box(boxCount)
 					b.edge:Hide()
 					b.back:SetTexture(ResultDetails.PLATE) -- its plate, with its border
+					b.image:SetTexCoord(0, 1, 0, 1) -- the whole image (a box may have shown an item's)
+					b.image:ClearAllPoints()
+					b.image:SetPoint("TOPLEFT", 3, -3)
+					b.image:SetPoint("BOTTOMRIGHT", -3, 3)
 					b.back:SetVertexColor(1, 1, 1, 1)
 					b:SetSize(LINE_ICON - 6, LINE_ICON - 6)
 					b:ClearAllPoints()
@@ -1967,10 +2024,15 @@ function ResultDetails.Render(result)
 					end, L.DETAILS_QUEST_HINT, nil, nil, nil, nil, last)
 				elseif line.search or line.itemID or line.spellID then
 					local name = line.search
-					clickable(fs, name and function()
+					local hit = clickable(fs, name and function()
 						ResultDetails.Search(name)
 					end or nil, not (line.itemID or line.spellID) and L.DETAILS_SEARCH_HINT or nil, line.itemID,
 						line.spellID, line.rateNote, rateWidth, last)
+					if indent > 0 then -- a row with its icon: the whole row lights up, the icon too (#767)
+						hit:ClearAllPoints()
+						hit:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 6, lineTop + 3)
+						hit:SetPoint("BOTTOMRIGHT", frame.Content, "TOPLEFT", 14 + TEXT_WIDTH, y - 3)
+					end
 				end
 			else
 				put(line, "QuestFont", "GameFontHighlight", INK, 4)

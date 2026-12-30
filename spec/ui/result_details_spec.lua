@@ -136,6 +136,14 @@ describe("UI/ResultDetails.lua", function()
 		end
 	end)
 
+	it("names an item in its quality's colour on the parchment, its icon with its border (#767)", function()
+		local name, border = ns.ResultDetails.QualityName("Espada rara", 3)
+		assert.are.equal("|cff0a3c8cEspada rara|r", name)
+		assert.are.same({ 0, 0x70 / 255, 0xdd / 255 }, border)
+		assert.are.equal("|cff241204Pan|r", (ns.ResultDetails.QualityName("Pan", nil))) -- unknown: as common
+		assert.are.equal("|cff7a3200Legendaria|r", (ns.ResultDetails.QualityName("Legendaria", 5)))
+	end)
+
 	it("says how often a creature drops each item, when counted (#625)", function()
 		StubGlobals({
 			C_Item = {
@@ -166,8 +174,8 @@ describe("UI/ResultDetails.lua", function()
 		for i, line in ipairs(drops) do
 			texts[i] = line.text .. " | " .. tostring(line.rate)
 		end
-		assert.are.same({ "|T133000:14:14:0:0|t |cffffffffPañuelo rojo|r | 2/6 q",
-			"|T133000:14:14:0:0|t |cffffffffOtra|r | nil", "|T133000:14:14:0:0|t |cffffffffPaño de lino|r | 15/34" },
+		assert.are.same({ "|cff241204Pañuelo rojo|r | 2/6 q",
+			"|cff241204Otra|r | nil", "|cff241204Paño de lino|r | 15/34" },
 			texts)
 	end)
 
@@ -214,9 +222,9 @@ describe("UI/ResultDetails.lua", function()
 		for i, line in ipairs(inside) do
 			texts[i] = line.text .. " | " .. tostring(line.rate)
 		end
-		assert.are.same({ "|T133000:14:14:0:0|t |cffffffffOjo de murloc|r | 15/75",
-			"|T133000:14:14:0:0|t |cffffffffCarne de almeja ácida|r | 3/75",
-			"|T133000:14:14:0:0|t |cffffffffPaño de lino|r | nil" }, texts)
+		assert.are.same({ "|cff241204Ojo de murloc|r | 15/75",
+			"|cff241204Carne de almeja ácida|r | 3/75",
+			"|cff241204Paño de lino|r | nil" }, texts)
 	end)
 
 	it("lists the quests of the log that ask to kill a creature", function()
@@ -272,9 +280,9 @@ describe("UI/ResultDetails.lua", function()
 		for i, line in ipairs(drops) do
 			texts[i] = type(line) == "table" and line.text or line
 		end
-		assert.are.same({ "|T133000:14:14:0:0|t |cffffffffPañuelo rojo|r", "|T133000:14:14:0:0|t |cff0070ddEspada rara|r",
-			"|T133000:14:14:0:0|t |cff1eff00Gema|r", "|T133000:14:14:0:0|t |cffffffffPaño de lino|r",
-			"|T133000:14:14:0:0|t |cffffffffRing|r" }, texts) -- 7 by the search's name meanwhile; 9: nobody names it; 8: the game knows no such item
+		assert.are.same({ "|cff241204Pañuelo rojo|r", "|cff0a3c8cEspada rara|r",
+			"|cff14520fGema|r", "|cff241204Paño de lino|r",
+			"|cff241204Ring|r" }, texts) -- 7 by the search's name meanwhile; 9: nobody names it; 8: the game knows no such item
 		assert.are.equal("Item 884", drops[1].search) -- a click searches for it, by the search's name
 		assert.is_nil(drops[2].search) -- the sword: the search doesn't find it, no click...
 		assert.are.equal(3, drops[2].itemID) -- ...but its tooltip, as every drop's
@@ -350,9 +358,9 @@ describe("UI/ResultDetails.lua", function()
 		end)
 
 		it("lists what it sells, ours with price and season, a connector's when we have none", function()
-			assert.are.same({ "|T133000:14:14:0:0|t Agua refrescante|cff5a4a3a · 25c|r",
-				"|T133000:14:14:0:0|t Calabaza|cff5a4a3a · Solo en Halloween · 10c|r" }, texts(ns.ResultDetails.SellLines(1247)))
-			assert.are.same({ "|T133000:14:14:0:0|t Pan" }, texts(ns.ResultDetails.SellLines(77))) -- QuestieDB's: no price
+			assert.are.same({ "|cff241204Agua refrescante|r|cff5a4a3a · 25c|r",
+				"|cff241204Calabaza|r|cff5a4a3a · Solo en Halloween · 10c|r" }, texts(ns.ResultDetails.SellLines(1247)))
+			assert.are.same({ "|cff241204Pan|r" }, texts(ns.ResultDetails.SellLines(77))) -- QuestieDB's: no price
 			assert.are.equal(159, ns.ResultDetails.SellLines(1247)[1].itemID) -- the game's tooltip
 		end)
 
