@@ -111,6 +111,26 @@ function ResultDetails.AddRate(line, rate)
 	return line
 end
 
+-- Where to farm an item (#721): a line per spot (Items.Spots), its name,
+-- its level below, its rate on the right; hovering it draws it on the map,
+-- a click goes there (place)
+function ResultDetails.SpotLines(spots)
+	local lines = {}
+	for _, spot in ipairs(spots or {}) do
+		local line = { text = spot.name, sub = spot.subtitle, place = spot.mapID and spot or nil }
+		lines[#lines + 1] = ResultDetails.AddRate(line, spot.rate)
+	end
+	return lines
+end
+
+-- A farming spot clicked (#721): the map opens its zone and keeps it drawn
+function ResultDetails.GoToPlace(place)
+	ResultDetails.OpenMap(place.mapID)
+	if ns.Preview then
+		ns.Preview.Pin(place)
+	end
+end
+
 -- Sources that drop it most first (#625): those with a drop rate by it, the
 -- highest first, then the rest in their order (a new list)
 function ResultDetails.ByRate(sources)
@@ -682,10 +702,6 @@ function ResultDetails.Build(result, opts)
 	end
 	-- a vein or herb: the skill it needs, coloured by the character's (#670)
 	card.notes[#card.notes + 1] = ns.Gathering and ns.Gathering.SkillText and ns.Gathering.SkillText(entry, true)
-	-- an item: where it drops most, by subzone (#680)
-	if result.item.provider == "items" and ns.Items and ns.Items.SubzoneLine then
-		card.notes[#card.notes + 1] = ns.Items.SubzoneLine(entry)
-	end
 	for _, line in ipairs(type(entry.details) == "table" and entry.details or {}) do
 		card.notes[#card.notes + 1] = line
 	end
@@ -704,6 +720,9 @@ function ResultDetails.Build(result, opts)
 		end
 	end
 	add(L.DETAILS_SOURCES, sources)
+	if result.item.provider == "items" and ns.Items and ns.Items.SpotsOf then -- where to farm it (#721)
+		add(L.DETAILS_FARM, ResultDetails.SpotLines(ns.Items.SpotsOf(entry)))
+	end
 	if result.item.provider == "items" and ns.Items and ns.Items.Count then -- who has it (#676)
 		add(L.DETAILS_OWNED, ns.Items.CountLines(ns.Items.Count(entry.id)))
 	end
@@ -813,6 +832,9 @@ local function clickButton(i)
 				GameTooltip:SetText(self.hint, 1, 1, 1)
 				GameTooltip:Show()
 			end
+			if self.place and ns.Preview then -- a farming spot (#721): drawn on the map
+				ns.Preview.Show(self.place)
+			end
 			if self.note then -- how often it drops (#625): its counts, last
 				if not (self.itemID or self.spellID or self.hint) then
 					GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
@@ -823,8 +845,11 @@ local function clickButton(i)
 				GameTooltip:Show()
 			end
 		end)
-		button:SetScript("OnLeave", function()
+		button:SetScript("OnLeave", function(self)
 			GameTooltip:Hide()
+			if self.place and ns.Preview then
+				ns.Preview.Hide()
+			end
 		end)
 		buttons[i] = button
 	end
@@ -1098,7 +1123,9 @@ function ResultDetails.Render(result)
 		button:SetPoint("BOTTOMRIGHT", bottom or fs, "BOTTOMRIGHT", 4 + (wider or 0), -2)
 		button.onClick, button.hint, button.itemID, button.spellID = onClick, hint, itemID, spellID
 		button.note = note -- a drop rate's counts, below the rest (#625)
+		button.place = nil
 		button:Show()
+		return button
 	end
 	-- a line's text narrower, leaving room for the drop rate's column and
 	-- its icon (width: both)
@@ -1227,6 +1254,11 @@ function ResultDetails.Render(result)
 						frame.allSources = true
 						ResultDetails.Render(frame.result)
 					end)
+				elseif line.place then -- a farming spot (#721): drawn on hover, gone to on a click
+					local spot = line.place
+					clickable(fs, function()
+						ResultDetails.GoToPlace(spot)
+					end, L.DETAILS_FARM_HINT, nil, nil, line.rateNote, rateWidth, last).place = spot
 				elseif line.questID and ns.QuestOpen then -- a dungeon's quest: its card (#750)
 					local questID = line.questID
 					clickable(fs, function()

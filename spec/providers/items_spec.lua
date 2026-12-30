@@ -202,7 +202,7 @@ describe("Providers/Items.lua", function()
 		assert.are.same({ "object:900", "item:5", "npc:41" }, kinds(7)) -- nothing of ours: all of theirs
 	end)
 
-	describe("where it drops most, by subzone (#680)", function()
+	describe("where to farm it, by subzone (#680, #721)", function()
 		local NAMES = {
 			[820] = { enUS = "Saldean's Farm", esES = "Finca de Saldean" },
 			[819] = { esES = "Mina de Jango" },
@@ -210,27 +210,49 @@ describe("Providers/Items.lua", function()
 			[2] = { esES = "Cuarta" },
 		}
 
-		it("says the best 3 subzones with enough corpses, in the player's language", function()
+		local function names(spots)
+			local list = {}
+			for _, spot in ipairs(spots) do
+				list[#list + 1] = spot.name .. " " .. spot.rate.text
+			end
+			return list
+		end
+
+		it("gives the best 3 subzones with enough corpses, in the player's language (#680, #721)", function()
 			start()
-			local Items = ns.Items
 			local rows = { { 1, 10, 9 }, { 820, 100, 12 }, { 819, 50, 4 }, { 2, 400, 1 }, { 3, 60, 6 } }
-			assert.are.equal("Cae más en: Finca de Saldean 12 % · Mina de Jango 8 % · Cuarta <1 %",
-				Items.SubzoneText(rows, NAMES, "esES")) -- 1: too few corpses; 3: no name
-			assert.are.equal("Cae más en: Finca de Saldean 12 %", Items.SubzoneText({ { 820, 100, 12 } }, NAMES, "esMX"))
+			assert.are.same({ "Finca de Saldean 12 %", "Mina de Jango 8 %", "Cuarta <1 %" },
+				names(ns.Items.Spots(rows, NAMES, "esES"))) -- 1: too few corpses; 3: no name
+			assert.are.same({ "Finca de Saldean 12 %" }, names(ns.Items.Spots({ { 820, 100, 12 } }, NAMES, "esMX")))
 		end)
 
-		it("leaves out what skinning gives: it doesn't drop (#720)", function()
+		it("puts those fitting the player's level first: neither gray nor far above (#721)", function()
 			start()
-			local rows = { { 1, 100, 60, 9, 11, skinned = true }, { 820, 100, 12, 9, 11 } }
-			assert.are.equal("Cae más en: Finca de Saldean 12 %", ns.Items.SubzoneText(rows, NAMES, "esES"))
+			LoadAddonFile("Providers/Creatures.lua", ns)
+			local rows = { { 820, 100, 50, 1, 3 }, { 819, 100, 40, 30, 32 }, { 2, 100, 30, 9, 11 }, { 1, 100, 20 } }
+			local spots = ns.Items.Spots(rows, NAMES, "esES", 10, 6)
+			assert.are.same({ "Cuarta 30 %", "Finca de Saldean 50 %", "Mina de Jango 40 %" }, names(spots))
+			assert.are.same({ true, false, false }, { spots[1].fits, spots[2].fits, spots[3].fits })
+			assert.are.equal("Nivel 9-11", (spots[1].subtitle:gsub("–", "-")))
 		end)
 
-		it("says nothing without enough corpses or data", function()
+		it("gives each spot its places, coloured by level, and says what skinning gives (#721)", function()
+			start()
+			LoadAddonFile("Providers/Creatures.lua", ns)
+			local rows = { { 820, 100, 60, 9, 11, areas = { { 1429, 1000, 1000, 3000, 1000, 2000, 3000 } }, skinned = true } }
+			local spot = ns.Items.Spots(rows, NAMES, "esES", 10, 6)[1]
+			assert.are.same({ 1429, true, true }, { spot.mapID, spot.levelColors, spot.skinned })
+			assert.are.same({ { mapID = 1429, points = { 0.1, 0.1, 0.3, 0.1, 0.2, 0.3 } } }, AsPlaces(spot.areas))
+			assert.are.equal("Desuello · Nivel 9-11", (spot.subtitle:gsub("–", "-")))
+			assert.are.equal("Lo dieron 60 de 100 cuerpos desollados", spot.rate.note)
+		end)
+
+		it("gives nothing without enough corpses or data", function()
 			start()
 			local Items = ns.Items
-			assert.is_nil(Items.SubzoneText({ { 820, 29, 20 } }, NAMES, "esES"))
-			assert.is_nil(Items.SubzoneText(nil, NAMES, "esES"))
-			assert.is_nil(Items.SubzoneText({ { 820, 100, 12 } }, nil, "esES"))
+			assert.are.same({}, Items.Spots({ { 820, 29, 20 } }, NAMES, "esES"))
+			assert.are.same({}, Items.Spots(nil, NAMES, "esES"))
+			assert.are.same({}, Items.Spots({ { 820, 100, 12 } }, nil, "esES"))
 		end)
 	end)
 

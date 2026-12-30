@@ -275,28 +275,58 @@ function Items.Rate(row, skinned)
 	}
 end
 
--- Where an item drops most (#680): "Drops most at: Saldean's Farm 12 % ·
--- Jangolode Mine 8 %", the first SUBZONES of rows ({ areaID, loots, times },
--- the best first, as the pack has them) with MIN_LOOTS corpses or more;
--- names: { [areaID] = { [locale] = name } }. nil when none has enough.
--- A row of what skinning gives (skinned, #720) is left out: it doesn't drop.
+-- Where to farm an item (#721, from "Drops most at", #680): its subzone rows
+-- ({ areaID, loots, times, lowest, highest, areas = { pack rows }, skinned },
+-- the best first, as the pack has them) with MIN_LOOTS corpses or more and a
+-- name (names: { [areaID] = { [locale] = name } }), the first SUBZONES of
+-- them, those fitting the player's level first (their strongest creature
+-- neither gray nor far above: as quests' colours), each { name, subtitle
+-- ("Level 9–11", "Skinned · Level 9–11"), rate (Items.Rate), levels, fits,
+-- skinned, areas (as a result's), mapID, x, y, levelColors }: a place the map
+-- draws and goes to. Empty when none has enough.
 Items.SUBZONES = 3
+Items.FAR_ABOVE = { impossible = true, verydifficult = true }
 
-function Items.SubzoneText(rows, names, locale)
-	local parts = {}
+function Items.Spots(rows, names, locale, playerLevel, trivialGap)
+	local fitting, rest = {}, {}
 	for _, row in ipairs(type(rows) == "table" and rows or {}) do
 		local areaID, loots, times = row[1], row[2], row[3]
 		local name = names and ns.LocalName(names[areaID], locale)
-		if not row.skinned and name and type(loots) == "number" and loots >= Items.MIN_LOOTS and type(times) == "number" and times > 0 then
-			local percent = math.floor(times * 100 / loots + 0.5)
-			parts[#parts + 1] = ("%s %s"):format(name,
-				percent < 1 and L.ITEMS_RATE_UNDER_ONE or L.ITEMS_RATE:format(percent))
-			if #parts == Items.SUBZONES then
-				break
+		if name and type(loots) == "number" and loots >= Items.MIN_LOOTS and type(times) == "number" and times > 0 then
+			local levels = type(row[4]) == "number" and { row[4], type(row[5]) == "number" and row[5] or row[4] } or nil
+			local spot = { name = name, levels = levels, skinned = row.skinned or nil,
+				rate = Items.Rate({ loots = loots, times = times }, row.skinned), areas = {} }
+			local level = levels and ns.Creatures and ns.Creatures.LevelText(levels)
+			spot.subtitle = row.skinned and (level and ("%s · %s"):format(L.ITEMS_KIND_SKIN, level) or L.ITEMS_KIND_SKIN)
+				or level
+			for _, each in ipairs(row.areas or {}) do
+				spot.areas[#spot.areas + 1] = area(each)
+			end
+			if #spot.areas > 0 then
+				spot.mapID = ns.AreaMap(spot.areas[1])
+				spot.x, spot.y = middle(spot.areas[1])
+				spot.levelColors = levels ~= nil or nil -- coloured by its creatures' level (#407)
+			end
+			if levels and playerLevel then
+				local strongest = ns.QuestDifficulty(levels[2], nil, playerLevel, trivialGap or 0)
+				spot.fits = not Items.FAR_ABOVE[strongest] and strongest ~= "trivial"
+			end
+			if spot.fits then
+				fitting[#fitting + 1] = spot
+			else
+				rest[#rest + 1] = spot
 			end
 		end
 	end
-	return #parts > 0 and L.ITEMS_DROPS_MOST:format(table.concat(parts, " · ")) or nil
+	local spots = {}
+	for _, list in ipairs({ fitting, rest }) do
+		for _, spot in ipairs(list) do
+			if #spots < Items.SUBZONES then
+				spots[#spots + 1] = spot
+			end
+		end
+	end
+	return spots
 end
 
 -- An "inside a dungeon" source's subtitle (#733): "Inside the dungeon ·
@@ -779,10 +809,15 @@ end
 -- Items.PackVendors of them), for the sources worked out later
 local made = {}
 
--- The card's line of where an item of the pack drops most (#680), or nil
-function Items.SubzoneLine(entry)
+-- Where to farm an item of the pack (#721), for its card: Items.Spots of
+-- its subzones, for the player's level now
+function Items.SpotsOf(entry)
 	local data = made.data
-	return entry and entry.subzones and Items.SubzoneText(entry.subzones, data and data.subzoneNames, GetLocale())
+	if not (entry and entry.subzones) then
+		return {}
+	end
+	return Items.Spots(entry.subzones, data and data.subzoneNames, GetLocale(), UnitLevel and UnitLevel("player"),
+		ns.QuestTrivialGap and ns.QuestTrivialGap())
 end
 
 -- Kinds of source another source adds only to an item the pack has no

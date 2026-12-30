@@ -1,5 +1,5 @@
-"""Where an item drops most, by subzone (#680): "Drops most at: Saldean's
-Farm 12 % · Jangolode Mine 8 %" on its card.
+"""Where an item drops most, by subzone (#680): its card's best places to
+farm it (#721), "Saldean's Farm · Level 9-11 · 12 %".
 
 Loot counts (lootcounts.py) are per creature, with no place. So a subzone's
 rate is that of the creatures found there: a creature is in every subzone
