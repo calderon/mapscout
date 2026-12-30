@@ -357,11 +357,32 @@ describe("UI/ResultDetails.lua", function()
 			assert.is_nil(ns.ResultDetails.NpcOf({ item = { provider = "services", entry = { id = 1 } } }))
 		end)
 
-		it("lists what it sells, ours with price and season, a connector's when we have none", function()
-			assert.are.same({ "|cff241204Agua refrescante|r|cff5a4a3a · 25c|r",
-				"|cff241204Calabaza|r|cff5a4a3a · Solo en Halloween · 10c|r" }, texts(ns.ResultDetails.SellLines(1247)))
-			assert.are.same({ "|cff241204Pan|r" }, texts(ns.ResultDetails.SellLines(77))) -- QuestieDB's: no price
-			assert.are.equal(159, ns.ResultDetails.SellLines(1247)[1].itemID) -- the game's tooltip
+		it("lists what it sells in groups, each with its price in coins and its season below (#769)", function()
+			ns.ResultDetails.folded = {}
+			local lines = ns.ResultDetails.SellLines(1247)
+			assert.are.same({ "Always available (2)", "|cff241204Agua refrescante|r", "|cff241204Calabaza|r" }, texts(lines))
+			assert.are.equal("sell_always", lines[1].group)
+			assert.are.equal(ns.ResultDetails.Coins(25), lines[2].rate)
+			assert.are.equal("Solo en Halloween", lines[3].sub)
+			assert.are.equal(159, lines[2].itemID) -- the game's tooltip
+			assert.are.same({ "Always available (1)", "|cff241204Pan|r" }, texts(ns.ResultDetails.SellLines(77))) -- QuestieDB's
+			assert.is_nil(ns.ResultDetails.SellLines(77)[2].rate) -- no price known
+		end)
+
+		it("writes a price in Daniel's coins (#769)", function()
+			local text = ns.ResultDetails.Coins(25050)
+			assert.matches("^2 |T.-moneda%-oro:14:14:0:0|t 50 |T.-moneda%-cobre:14:14:0:0|t$", text)
+			assert.are.equal("", ns.ResultDetails.Coins(0))
+		end)
+
+		it("says what it doesn't know yet of a vendor, with a button while contributing is off (#769)", function()
+			ns.Contribute = { IsOn = function() return false end }
+			local line = ns.ResultDetails.UnknownLine("SELLS")
+			assert.are.same({ unknown = true, text = ns.L.DETAILS_UNKNOWN_SELLS, sub = ns.L.DETAILS_UNKNOWN_SELLS_HOW,
+				button = ns.L.DETAILS_CONTRIBUTE_ON }, line)
+			ns.Contribute = { IsOn = function() return true end }
+			assert.is_nil(ns.ResultDetails.UnknownLine("SELLS").button)
+			ns.Contribute = nil
 		end)
 
 		it("says it is still loading while that data is being built (#620)", function()
@@ -380,7 +401,7 @@ describe("UI/ResultDetails.lua", function()
 			built = true
 			card = ns.ResultDetails.Build({ item = { provider = "services", entry = { name = "Trak'gen", npcID = 1247 } } })
 			assert.is_nil(card.loading)
-			assert.are.equal(2, #card.sections[1].lines)
+			assert.are.equal(3, #card.sections[1].lines) -- its group and its two items
 			-- a trainer we haven't recorded says so
 			card = ns.ResultDetails.Build({ item = { provider = "trainers", entry = { name = "Zamja", npcID = 3399 } } })
 			assert.are.same({ { title = ns.L.DETAILS_TEACHES, lines = { ns.L.DETAILS_TEACHES_NO_DATA } } }, card.sections)

@@ -431,6 +431,12 @@ local EN = {
 	DETAILS_QUESTS_OTHER = "Not for your character (%d)",
 	DETAILS_QUESTS_DONE_OF = "%d of %d done",
 	DETAILS_ITEMS_COUNT = "%d items", -- beside what a creature or a dungeon drops (#767)
+	-- a vendor's card (#769): its groups, and what it says while we know nothing of it
+	DETAILS_SELLS_ALWAYS = "Always available (%d)",
+	DETAILS_SELLS_LIMITED = "Limited stock (%d)",
+	DETAILS_UNKNOWN_SELLS = "We don't know what it sells yet",
+	DETAILS_UNKNOWN_SELLS_HOW = "Turn on contributing, talk to it and open its shop: MapScout will keep it.",
+	DETAILS_CONTRIBUTE_ON = "Turn on contributing",
 	DETAILS_QUEST_READY = "Ready to turn in",
 	DETAILS_QUEST_READY_AT = "Ready: back to %s",
 	DETAILS_QUEST_TAKEN_IN = "Taken in %s",
