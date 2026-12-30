@@ -220,6 +220,9 @@ function Items.Source(data, itemID, row, locale)
 		-- its title ("Tailoring Supplies") and price, either, or "Vendor"
 		local title, price = Items.NpcTitle(id), Items.VendorText(row)
 		source.subtitle = title and price and (title .. " · " .. price) or title or price or L.ITEMS_KIND_VENDOR
+		-- for the item card, apart (#768): its title, and its price to show in coins
+		source.title = title
+		source.price, source.quantity, source.extended = row.price, row.quantity, row.extended or nil
 		-- only sold during a holiday (#595): said first, it is what matters
 		local season = Items.HolidayText(data, row.holiday, locale)
 		if season then
@@ -658,18 +661,21 @@ function Items.AuctionText(answer)
 	if not price or price < 1 then
 		return nil
 	end
-	local days = tonumber(answer.days)
-	local seen
+	return L.ITEMS_AUCTION:format(Items.Money(price), Items.AuctionSeen(answer.days))
+end
+
+-- When the price was seen: "today", "yesterday", "2 days ago" (the item card's
+-- auction row says it apart, #768)
+function Items.AuctionSeen(days)
+	days = tonumber(days)
 	if not days or days < 0 then
-		seen = L.ITEMS_AUCTION_OLD
+		return L.ITEMS_AUCTION_OLD
 	elseif days < 1 then
-		seen = L.ITEMS_AUCTION_TODAY
+		return L.ITEMS_AUCTION_TODAY
 	elseif days < 2 then
-		seen = L.ITEMS_AUCTION_DAY
-	else
-		seen = L.ITEMS_AUCTION_DAYS:format(days)
+		return L.ITEMS_AUCTION_DAY
 	end
-	return L.ITEMS_AUCTION:format(Items.Money(price), seen)
+	return L.ITEMS_AUCTION_DAYS:format(days)
 end
 
 -- Its price, asked to whoever knows (nil: nobody answers)

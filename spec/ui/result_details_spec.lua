@@ -110,30 +110,55 @@ describe("UI/ResultDetails.lua", function()
 		}, ns.ResultDetails.Build(item).sections[1].lines)
 	end)
 
-	it("lists where to farm an item, each going there on the map (#721)", function()
-		local spot = { name = "Finca de Saldean", subtitle = "Nivel 9–11", rate = { text = "12 %", note = "12 de 100" },
-			mapID = 1429, x = 0.5, y = 0.5, areas = {} }
-		local plain = { name = "Mina de Jango", rate = { text = "8 %" } } -- no places: nothing to go to
-		ns.Items = { SpotsOf = function(entry) return entry.id == 2589 and { spot, plain } or {} end }
-		local card = ns.ResultDetails.Build(result({ id = 2589, name = "Paño de lino" }, "items"))
-		local farm
-		for _, section in ipairs(card.sections) do
-			if section.title == ns.L.DETAILS_FARM then
-				farm = section.lines
-			end
-		end
-		assert.are.same({ { text = "Finca de Saldean", sub = "Nivel 9–11", place = spot, rate = "12 %", rateNote = "12 de 100" },
-			{ text = "Mina de Jango", rate = "8 %" } }, farm)
+	it("says where to get an item: its auction price, then farming spots and sources in groups (#721, #768)", function()
+		ns.Items = { AuctionSeen = function(days) return "visto hace " .. days .. " días" end }
+		ns.ResultDetails.folded = {}
+		local spot = { name = "Finca de Saldean", levels = { 9, 11 }, rate = { text = "36 %" }, mapID = 1429, x = 0.5, y = 0.5 }
+		local sources = { { name = "Arpía Alabruja", levels = { 14, 15 }, rate = { text = "56 %", value = 0.56 } },
+			{ name = "Un cofre", subtitle = "Objeto" } }
+		local function difficulty(level) return level >= 15 and "verydifficult" or "difficult" end
+		local lines = ns.ResultDetails.ItemWhereLines(sources, { spot }, { price = 20, days = 2 }, difficulty)
+		assert.are.equal(ns.L.DETAILS_AUCTION .. "  |cff8a6a4avisto hace 2 días|r", lines[1].text)
+		assert.are.equal(ns.ResultDetails.Coins(20), lines[1].rate)
+		assert.are.same({ "farm", ns.L.DETAILS_FARM_GROUP:format(1) }, { lines[2].group, lines[2].text })
+		assert.are.same({ "Finca de Saldean", spot, "36 %", { text = "9-11", color = ns.ResultDetails.LEVEL_INK.difficult } },
+			{ lines[3].text, lines[3].place, lines[3].rate, lines[3].level })
+		assert.are.same({ "sources", ns.L.DETAILS_ALL_SOURCES:format(2) }, { lines[4].group, lines[4].text })
+		assert.are.same({ "Arpía Alabruja", "14-15", ns.ResultDetails.LEVEL_INK.verydifficult },
+			{ lines[5].text, lines[5].level.text, lines[5].level.color })
+		assert.are.same({ "Un cofre", "Objeto" }, { lines[6].text, lines[6].sub }) -- no level: what it is
+		local sold = ns.ResultDetails.ItemWhereLines({ { name = "Tunkk", kind = "vendor", price = 90, title = "Peletería",
+			subtitle = "Peletería · 90c" } }, {}, nil, difficulty)
+		assert.are.same({ "Peletería", ns.ResultDetails.Coins(90) }, { sold[2].sub, sold[2].rate }) -- its price in coins
+		assert.are.equal(6, #lines)
+		assert.are.same({}, ns.ResultDetails.ItemWhereLines({}, {}, nil, difficulty))
 		local opened, pinned
 		StubGlobals({ WorldMapFrame = { GetMapID = function() return 947 end,
 			SetMapID = function(_, id) opened = id end } })
 		ns.Preview = { Pin = function(place) pinned = place end }
 		ns.ResultDetails.GoToPlace(spot)
 		assert.are.same({ 1429, spot }, { opened, pinned })
-		ns.Items = { SpotsOf = function() return {} end }
-		for _, section in ipairs(ns.ResultDetails.Build(result({ id = 7, name = "Nada" }, "items")).sections) do
-			assert.are_not.equal(ns.L.DETAILS_FARM, section.title) -- no spots: no section
-		end
+		ns.Items = nil
+	end)
+
+	it("lists each character's bags and bank, the current one first, and what they have in all (#768)", function()
+		ns.Index = { Find = function(key) return key == "services:vendor:3366" and { key = key } or nil end }
+		local opened
+		local open = ns.ResultDetails.Open
+		ns.ResultDetails.Open = function(r) opened = r.item.key end
+		assert.is_true(ns.ResultDetails.OpenSource("2589:vendor:3366")) -- a source's own card (#768)
+		assert.are.equal("services:vendor:3366", opened)
+		assert.is_false(ns.ResultDetails.OpenSource("2589:npc:40")) -- not in the index: a search instead
+		ns.ResultDetails.Open, ns.Index = open, nil
+		local lines, total = ns.ResultDetails.ItemOwnerLines({
+			{ name = "Iggy Fuegoeterno", bags = 17 },
+			{ name = "Baron Sameddi", current = true, bank = 40 },
+			{ name = "Nadie" },
+		})
+		assert.are.equal(57, total)
+		assert.are.same({ ns.L.ITEMS_COUNT_ME:format("Baron Sameddi"), "Iggy Fuegoeterno" }, { lines[1].text, lines[2].text })
+		assert.are.same({ bags = 0, bank = 40 }, lines[1].owner)
+		assert.is_nil(lines[1].rate) -- its bags and bank drawn by the card, faded where it has none
 	end)
 
 	it("names an item in its quality's colour on the parchment, its icon with its border (#767)", function()
@@ -735,7 +760,7 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.same({ "Igual", "3 versions", "q7", true }, { section.lines[2].text, section.lines[2].sub,
 			section.lines[2].unfold, section.lines[2].open })
 		assert.are.same({ part = true, plain = true, questID = 7, text = "Una" }, section.lines[3])
-		assert.are.same({ { kind = "map", questID = 7 }, { kind = "share", questID = 7 } }, section.lines[4].buttons)
+		assert.are.same({ { kind = "card", questID = 7 }, { kind = "share", questID = 7 } }, section.lines[4].buttons)
 		assert.are.equal(4, #section.lines)
 		ns.ResultDetails.unfolded = {}
 		assert.are.equal(2, #ns.ResultDetails.DungeonQuestSection("Gnomeregan", context()).lines) -- folded: the row alone
