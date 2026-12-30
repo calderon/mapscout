@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.12.0](https://github.com/calderon/mapscout/compare/v2.11.0...v2.12.0) (2026-12-30)
+
+
+### Features
+
+* join a dungeon's quests that follow one another and unfold them ([390b08c](https://github.com/calderon/mapscout/commit/390b08c18f483f13f13c41b92aa61640ae8073e9)), refs [#754](https://github.com/calderon/mapscout/issues/754)
+* redesign the dungeon card's quests in groups and rows ([ccedf1e](https://github.com/calderon/mapscout/commit/ccedf1e6d653aa52fdc20bdcf0ff7504ba754d7a)), refs [#753](https://github.com/calderon/mapscout/issues/753)
+* redesign the item card ([da047d4](https://github.com/calderon/mapscout/commit/da047d428cae8734317a5bd6bbf7e692d69725e2)), refs [#768](https://github.com/calderon/mapscout/issues/768)
+* redesign the quest card ([99cb2d2](https://github.com/calderon/mapscout/commit/99cb2d26ba5268d86398b8bd0187067a9e7ef7c6)), refs [#771](https://github.com/calderon/mapscout/issues/771)
+* redesign the trainer card ([4cd9e2b](https://github.com/calderon/mapscout/commit/4cd9e2b977427c8ebe52e9cbf41ddd1a5d7d6f4f)), refs [#770](https://github.com/calderon/mapscout/issues/770)
+* redesign the vendor card ([a398e70](https://github.com/calderon/mapscout/commit/a398e70ba0a1dd0faac9b7b7fdb1dfcd8311d7cf)), refs [#769](https://github.com/calderon/mapscout/issues/769)
+* show items in their quality's colours on the cards ([6a5d46c](https://github.com/calderon/mapscout/commit/6a5d46cbc0508f32ff35d95fbcbdc952ba42d479)), refs [#767](https://github.com/calderon/mapscout/issues/767)
+* show where a creature is before its model on its card ([c1cc5ec](https://github.com/calderon/mapscout/commit/c1cc5ecd8009e8170b2a18b0275e8ffd3c525702)), refs [#767](https://github.com/calderon/mapscout/issues/767)
+
 ## [2.11.0](https://github.com/calderon/mapscout/compare/v2.10.0...v2.11.0) (2026-12-30)
 
 
