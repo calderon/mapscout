@@ -240,7 +240,7 @@ New in MapScout 2.1. A provider can have on/off settings of its own, shown in Ma
 | `MapScoutAPI:AddSettings(providerID, list)` | `true`, or `false` and why | The provider's settings, replacing those it had: `{ { id, name [, tooltip] [, default] }, ... }` (`default`: `true` or `false`, else `false`). Names already in the player's language. |
 | `MapScoutAPI:GetSetting(providerID, settingID)` | `true`/`false` | What the player chose, else its default. |
 | `MapScoutAPI:AddCategories(providerID, list)` | `true`, or `false` and why | More categories for a registered provider (`{ { id, name [, filter] [, filterAliases] }, ... }`), as a connector that brings kinds the provider didn't have. |
-| `MapScoutAPI:ListenProviders(owner, fn)` | `true`/`false` | `fn(what, providerID, ...)` on every change in providers: `"registered"`, `"toggled"` (enabled), `"entries"`, `"categories"`, `"setting"` (settingID), `"invalidate"` (mapID), `"removed"`. Unlike the `PROVIDER_TOGGLED` event, providers turned on at login are told too. One function per owner. |
+| `MapScoutAPI:ListenProviders(owner, fn)` | `true`/`false` | `fn(what, providerID, ...)` on every change in providers: `"registered"`, `"toggled"` (enabled, and `"login"` when turned on at login), `"entries"`, `"categories"`, `"setting"` (settingID), `"invalidate"` (mapID), `"removed"`, and `"started"` (no provider id) once every provider on at login is on (new in 2.11). Unlike the `PROVIDER_TOGGLED` event, providers turned on at login are told too. One function per owner. |
 | `MapScoutAPI:UnlistenProviders(owner)` | — | Stops it. |
 
 ### Answering MapScout's questions

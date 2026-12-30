@@ -835,6 +835,11 @@ QuestieAdapter.Changed = changed
 
 local EVENTS = { "QUEST_ACCEPTED", "QUEST_TURNED_IN", "QUEST_REMOVED", "PLAYER_LEVEL_UP" }
 
+-- Turned on at login, it waits for every provider to be on ("started"):
+-- Books and other known quests change what it builds, and they may come
+-- on after it. Built then, it builds once, not twice (#747).
+local waitingStart = false
+
 local following = false
 local function followMap()
 	if following then
@@ -864,13 +869,15 @@ provider = MapScoutAPI:RegisterProvider("questiedb", {
 	filterAliases = aliases,
 	OnEnable = function()
 		followMap()
-		QuestieAdapter.Build()
+		if not waitingStart then -- at login: built once all are on (#747)
+			QuestieAdapter.Build()
+		end
 		for _, event in ipairs(EVENTS) do
 			ns.RegisterEvent(event, "QuestieAdapter", changed)
 		end
 	end,
 	OnDisable = function()
-		building = nil
+		building, waitingStart = nil, false
 		MapScoutAPI:SetExtra("books", "questiedb", nil) -- its books go with it
 		MapScoutAPI:SetExtra("knownquests", "questiedb", nil) -- and its other quests
 		MapScoutAPI:SetExtra("knownquestzones", "questiedb", nil)
@@ -893,10 +900,20 @@ MapScoutAPI:AddSettings("questiedb", settings)
 
 -- A setting changed in the options (or all restored), Books turned on or
 -- off (book quests go there or come back here), or other known quests (the
--- titles they take, #556): build again
+-- titles they take, #556): build again. Not while it waits for the start.
 local REBUILD_ON = { books = true, knownquests = true }
-ns.ListenProviders(function(what, id)
-	if ((what == "setting" and id == "questiedb") or (what == "toggled" and REBUILD_ON[id])) and provider:IsEnabled() then
+ns.ListenProviders(function(what, id, enabled, how)
+	if what == "toggled" and id == "questiedb" then
+		waitingStart = enabled == true and how == "login" -- told before its OnEnable
+	elseif what == "started" then
+		if waitingStart then
+			waitingStart = false
+			if provider:IsEnabled() then
+				QuestieAdapter.Build()
+			end
+		end
+	elseif ((what == "setting" and id == "questiedb") or (what == "toggled" and REBUILD_ON[id]))
+		and provider:IsEnabled() and not waitingStart then
 		QuestieAdapter.Build()
 	end
 end)

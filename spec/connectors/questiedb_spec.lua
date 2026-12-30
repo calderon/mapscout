@@ -74,8 +74,9 @@ describe("MapScout_QuestieDB/QuestieDB.lua", function()
 	end
 
 	-- db: QuestieDB's library; ask: its GetLibQuestieDB (nil: a QuestieDB from
-	-- before it, read through the LibQuestieDB global)
-	local function load(db, ask)
+	-- before it, read through the LibQuestieDB global); beforeLogin: what else
+	-- happens before the login
+	local function load(db, ask, beforeLogin)
 		ResetWoW()
 		StubGlobals({
 			GetLibQuestieDB = ask,
@@ -119,6 +120,9 @@ describe("MapScout_QuestieDB/QuestieDB.lua", function()
 		q = LoadConnector("MapScout_QuestieDB", { "QuestieDB.lua" })
 		qframe = FakeFrames[made + 1]
 		frame:Fire("ADDON_LOADED", "MapScout")
+		if beforeLogin then
+			beforeLogin()
+		end
 		frame:Fire("PLAYER_LOGIN")
 	end
 
@@ -369,6 +373,25 @@ describe("MapScout_QuestieDB/QuestieDB.lua", function()
 		ns.Registry.SetEnabled("books", false)
 		build()
 		assert.are.same({ "Algo alta", "Con cartel", "De un objeto", "Libro", "Lista", "Previa hecha" }, available())
+		ns.Books = nil
+	end)
+
+	it("builds once at login, after Books comes on later (#747)", function()
+		local builds, given = 0, nil
+		load(fakeDB(4), nil, function()
+			ns.Books = { SetExtra = function(source, books) given = { source, books } end }
+			MapScoutAPI:RegisterProvider("books", { name = "Libros" }) -- turned on after it
+			local real = q.QuestieAdapter.Build
+			q.QuestieAdapter.Build = function()
+				builds = builds + 1
+				real()
+			end
+		end)
+		build()
+		assert.are.equal(1, builds)
+		assert.are.same({ 20 }, given[2][300].quests) -- built with Books on
+		ns.Registry.SetEnabled("books", false) -- later, the player's choice: built again
+		assert.are.equal(2, builds)
 		ns.Books = nil
 	end)
 

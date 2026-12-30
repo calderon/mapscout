@@ -584,7 +584,7 @@ local function uses()
 end
 
 -- Turns on the providers that waited, the most used first, one per frame
--- (all at once in the tests: ns.TESTS)
+-- (all at once in the tests: ns.TESTS); then tells "started", once
 function Registry.ReleaseEnables()
 	local list = holding or {}
 	holding = nil
@@ -604,6 +604,7 @@ function Registry.ReleaseEnables()
 		i = i + 1
 		local record = list[i]
 		if not record then
+			notify("started") -- every provider on at login is on now (#747)
 			return
 		end
 		-- still registered, and still wanted (the player may have turned it off meanwhile)
