@@ -1,5 +1,30 @@
 # Changelog
 
+## [2.11.0](https://github.com/calderon/mapscout/compare/v2.10.0...v2.11.0) (2026-12-30)
+
+
+### Features
+
+* **api:** go to the quest's place when another addon opens its card ([3580d2e](https://github.com/calderon/mapscout/commit/3580d2e697fcc296125cb73fa41127b9a7f4fea6)), refs [#738](https://github.com/calderon/mapscout/issues/738)
+* **api:** let other addons ask for a dungeon's quests ([533806e](https://github.com/calderon/mapscout/commit/533806e53a0b98eb2d623dd78dc09e401d046fbc)), refs [#744](https://github.com/calderon/mapscout/issues/744)
+* **api:** let other addons ask how to get a quest ([8b8ee15](https://github.com/calderon/mapscout/commit/8b8ee1520244912da229e438a223e8f0db1386b5)), refs [#756](https://github.com/calderon/mapscout/issues/756)
+* **api:** let other addons ask where to go for a quest ([469b092](https://github.com/calderon/mapscout/commit/469b09288e239b0151b60afe3c9b53c2f07d63eb)), refs [#742](https://github.com/calderon/mapscout/issues/742)
+* **api:** let other addons open a quest's card ([d8f4280](https://github.com/calderon/mapscout/commit/d8f42809dfeda089867b47c29c845a0d9f3a78d8)), refs [#738](https://github.com/calderon/mapscout/issues/738)
+* find each dungeon's quests in QuestieDB too ([f4434f8](https://github.com/calderon/mapscout/commit/f4434f8baca4b3f5a3d8b480a2c0d91bd2382ea2)), refs [#749](https://github.com/calderon/mapscout/issues/749)
+* give "Drops most at" levels, areas and skinning ([33aaf7c](https://github.com/calderon/mapscout/commit/33aaf7ce58573e331dfb507d8e45d2172cba33d0)), refs [#720](https://github.com/calderon/mapscout/issues/720)
+* record what skinning gives and show it on the item card ([a6bfc6b](https://github.com/calderon/mapscout/commit/a6bfc6b9c4850610fdd5241e81d02e8ba17ed6d1)), refs [#719](https://github.com/calderon/mapscout/issues/719)
+* record which dungeon or zone each quest belongs to ([029d8c7](https://github.com/calderon/mapscout/commit/029d8c769a6eb6670df313f772dae95deb68bc73)), refs [#743](https://github.com/calderon/mapscout/issues/743)
+* show a dungeon's quests on its card ([1a52898](https://github.com/calderon/mapscout/commit/1a52898b76254f559a0f432a9ab4deea35806e4f)), refs [#750](https://github.com/calderon/mapscout/issues/750)
+* show the best places to farm an item on its card ([dd17bf2](https://github.com/calderon/mapscout/commit/dd17bf26ee1a3e4d484f3569b57784df08509b6a)), refs [#721](https://github.com/calderon/mapscout/issues/721)
+* update the data pack for 2.11 ([0d085d5](https://github.com/calderon/mapscout/commit/0d085d55eabc04d4445b2e6fc609b367081918c2)), refs [#722](https://github.com/calderon/mapscout/issues/722)
+
+
+### Bug Fixes
+
+* list a creature searched by its whole name without what it drops ([2297013](https://github.com/calderon/mapscout/commit/2297013b417cc3c6ebd7ed9f0dfcbb7058d91236)), refs [#762](https://github.com/calderon/mapscout/issues/762)
+* name the items only skinned when building the data pack ([a0e7ff4](https://github.com/calderon/mapscout/commit/a0e7ff4e0fc2e170d1deaa84caaa01baae29f728)), refs [#719](https://github.com/calderon/mapscout/issues/719)
+* one "all data loaded" line at login, QuestieDB built once ([405b1e3](https://github.com/calderon/mapscout/commit/405b1e3d2fab7d17b5140aa75169fc01d656c1cf)), refs [#747](https://github.com/calderon/mapscout/issues/747)
+
 ## [2.10.0](https://github.com/calderon/mapscout/compare/v2.9.0...v2.10.0) (2026-12-28)
 
 
