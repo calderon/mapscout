@@ -1183,12 +1183,15 @@ end
 -- can't leave it "loading". Counted in checks, not clock time.
 -- MapScout's own long builds at login (its creatures, the check of a long
 -- list of entries) say they are MapScout (ns.LOADING_SELF, #628).
--- Once nobody is loading, a line in the chat says it, with who loaded and how
--- long it took, only when that was LOADED_NOTICE_AFTER seconds or more (a
--- quick load needs no line).
+-- A load is over once nobody has loaded for LOADED_QUIET seconds more:
+-- providers turn on one by one at login, with gaps, and work that starts
+-- again within that time is the same load (#747). Then a line in the chat
+-- says it, with who loaded and how long it took, only when that was
+-- LOADED_NOTICE_AFTER seconds or more (a quick load needs no line).
 ns.LOADING_CHECK, ns.LOADING_CHECKS = 0.5, 4
 ns.LOADING_SELF = "MapScout"
 ns.LOADED_NOTICE_AFTER = 5
+ns.LOADED_QUIET = 6
 local working, loadingListeners, loadingTicker = {}, {}, nil -- name -> checks since its last step
 local run -- this load, while someone is loading: { started, last (its last step), names = { name = true } }
 
@@ -1212,6 +1215,21 @@ local function loadOver()
 	if text then
 		ns.Print(text)
 	end
+end
+
+-- Nobody is loading: the load is over if nobody starts again for
+-- LOADED_QUIET seconds (its last step is still the same then)
+local function quietThen()
+	if not (C_Timer and C_Timer.After) then
+		loadOver()
+		return
+	end
+	local last = run.last
+	C_Timer.After(ns.LOADED_QUIET, function()
+		if run and run.last == last and next(working) == nil then
+			loadOver()
+		end
+	end)
 end
 
 function ns.Loading()
@@ -1252,7 +1270,7 @@ function ns.CheckLoading()
 		tellLoading()
 	end
 	if next(working) == nil and run then
-		loadOver()
+		quietThen()
 	end
 end
 

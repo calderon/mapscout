@@ -11,6 +11,9 @@ describe("API/Registry.lua", function()
 		Registry = ns.Registry
 		events = {}
 		Registry.Listen(function(what, id, ...)
+			if what == "started" then -- its own test
+				return
+			end
 			events[#events + 1] = table.concat({ what, id, tostring((...)) }, " ")
 		end)
 		_G.MapScoutDB = saved
@@ -386,10 +389,12 @@ describe("API/Registry.lua", function()
 			local a = MapScoutAPI:RegisterProvider("a", { name = "A", OnEnable = function() order[#order + 1] = "a" end })
 			MapScoutAPI:RegisterProvider("b", { name = "B", OnEnable = function() order[#order + 1] = "b" end })
 			MapScoutAPI:RegisterProvider("c", { name = "C", OnEnable = function() order[#order + 1] = "c" end })
-			local hows = {}
+			local hows, started = {}, 0
 			Registry.Listen(function(what, id, _, how)
 				if what == "toggled" then
 					hows[id] = how
+				elseif what == "started" then
+					started = started + 1
 				end
 			end)
 			login()
@@ -400,6 +405,10 @@ describe("API/Registry.lua", function()
 			assert.is_false(a:IsEnabled())
 			RunTimers()
 			assert.are.same({ "b", "c", "a" }, order)
+			assert.are.equal(0, started) -- told once all are on, in the next frame (#747)
+			RunTimers()
+			assert.are.equal(1, started)
+			assert.are.equal(0, PendingTimers())
 			assert.are.equal(1, #Registry.Get("a").entries)
 			-- turned on at login: marked so, and other addons are not told one by one (API/Callbacks.lua)
 			assert.are.same({ a = "login", b = "login", c = "login" }, hows)

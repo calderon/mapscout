@@ -43,6 +43,7 @@ describe("API/Helpers.lua", function()
 		end
 		assert.are.same({}, ns.Loading())
 		assert.are.equal("", heard[#heard])
+		RunTimers() -- the quiet time (#747)
 		assert.are.equal(0, PendingTimers()) -- nothing left ticking
 	end)
 
@@ -55,17 +56,66 @@ describe("API/Helpers.lua", function()
 		MapScoutAPI:SpendFrameBudget(1, ns.LOADING_SELF)
 		now = 112
 		MapScoutAPI:SpendFrameBudget(1, "QuestieDB")
-		for _ = 1, ns.LOADING_CHECKS do
+		for _ = 1, ns.LOADING_CHECKS + 1 do -- and the quiet time
 			RunTimers()
 		end
 		assert.are.same({ ns.L.LOADED_CHAT:format("MapScout, QuestieDB", 12) }, printed)
 		MapScoutAPI:SpendFrameBudget(1, "AllTheThings") -- a later, quick one
 		now = 113
 		MapScoutAPI:SpendFrameBudget(1, "AllTheThings")
-		for _ = 1, ns.LOADING_CHECKS do
+		for _ = 1, ns.LOADING_CHECKS + 1 do
 			RunTimers()
 		end
 		assert.are.equal(1, #printed)
+		_G.GetTime = nil
+	end)
+
+	-- One run of the checks till nobody is loading, then nothing more (the quiet time not over)
+	local function untilNobody()
+		for _ = 1, ns.LOADING_CHECKS do
+			RunTimers()
+		end
+	end
+
+	it("keeps a load that starts again within the quiet time as one, with one line (#747)", function()
+		local now, printed = 100, {}
+		_G.GetTime = function() return now end
+		ns.Print = function(text) printed[#printed + 1] = text end
+		MapScoutAPI:SpendFrameBudget(1, "QuestieDB")
+		now = 108
+		MapScoutAPI:SpendFrameBudget(1, "QuestieDB")
+		untilNobody()
+		assert.are.same({}, ns.Loading())
+		now = 111 -- a gap shorter than the quiet time: the next provider turned on
+		MapScoutAPI:SpendFrameBudget(1, "GatherMate2")
+		now = 113
+		MapScoutAPI:SpendFrameBudget(1, ns.LOADING_SELF)
+		RunTimers() -- the first quiet time ends: the load went on, no line
+		assert.are.same({}, printed)
+		untilNobody()
+		RunTimers() -- this one is quiet
+		assert.are.same({ ns.L.LOADED_CHAT:format("GatherMate2, MapScout, QuestieDB", 13) }, printed)
+		assert.are.equal(0, PendingTimers())
+		_G.GetTime = nil
+	end)
+
+	it("gives a load after the quiet time its own line (#747)", function()
+		local now, printed = 100, {}
+		_G.GetTime = function() return now end
+		ns.Print = function(text) printed[#printed + 1] = text end
+		MapScoutAPI:SpendFrameBudget(1, "QuestieDB")
+		now = 108
+		MapScoutAPI:SpendFrameBudget(1, "QuestieDB")
+		untilNobody()
+		RunTimers() -- quiet for the whole time: over
+		assert.are.same({ ns.L.LOADED_CHAT:format("QuestieDB", 8) }, printed)
+		now = 200 -- a provider turned on much later
+		MapScoutAPI:SpendFrameBudget(1, "AllTheThings")
+		now = 207
+		MapScoutAPI:SpendFrameBudget(1, "AllTheThings")
+		untilNobody()
+		RunTimers()
+		assert.are.same({ ns.L.LOADED_CHAT:format("QuestieDB", 8), ns.L.LOADED_CHAT:format("AllTheThings", 7) }, printed)
 		_G.GetTime = nil
 	end)
 
