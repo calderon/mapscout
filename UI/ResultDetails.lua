@@ -1676,7 +1676,7 @@ function ResultDetails.Render(result)
 	frame.Scroll:SetPoint("BOTTOMRIGHT", -15, actions > 0 and actions or 8)
 	fitWidth() -- the text as wide as the scroll is now
 	-- the rest, scrolling: the model first (a creature's)
-	local n, y, clicks, icons = 0, showModel(result, 0), 0, 0
+	local n, y, clicks, icons = 0, 0, 0, 0
 	local function put(value, font, fallback, color, gap, indent)
 		n = n + 1
 		y = place(text(n), frame.Content, 10 + (indent or 0), y, value, font, fallback, color, gap)
@@ -1760,6 +1760,8 @@ function ResultDetails.Render(result)
 			put(card.zoneNote, "QuestFontNormalSmall", "GameFontNormalSmall", NOTE_INK, 4)
 		end
 	end
+	-- the creature's model, under where it is (Daniel's design, docs/design/cards/07, 09)
+	y = showModel(result, y - (#card.zones > 0 and 6 or 0))
 	-- the kill badges, side by side: how many you killed, how many times it killed you
 	local left, row = 10, 0
 	for _, pair in ipairs({ { frame.Kills, card.kills }, { frame.KilledYou, card.killedYou } }) do
