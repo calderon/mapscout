@@ -348,22 +348,251 @@ function ResultDetails.InsideLines(instanceID, all)
 	return itemLines(rows, all, nil, rate)
 end
 
--- A dungeon's quests on its card (#750, redesigned in #753 after Daniel's
--- design, docs/design/cards/01-04): what MapScoutAPI:DungeonQuests knows (our
--- data, the player's records, QuestieDB's) in groups that fold: ready to
--- turn in, in progress, to take, done (folded), not for your character
--- (folded), each row a status icon, its title, a line below by its state and
--- its level in a box in its difficulty's colour. ctx (pure: tested):
--- { inLog(id), complete(id), done(id), objective(id) (the first one left),
--- faction, difficulty(level), giverZone(id), enderZone(id), blocked(id)
--- ({ reason, level }), before(id) (the quest before's title) }.
+-- A dungeon's quests on its card (#750, redesigned in #753 and #754 after
+-- Daniel's design, docs/design/cards/01-04): what MapScoutAPI:DungeonQuests
+-- knows (our data, the player's records, QuestieDB's) in groups that fold:
+-- ready to turn in, in progress, to take, done (folded), not for your
+-- character (folded), each row a status icon, its title, a line below by its
+-- state and its level in a box in its difficulty's colour.
+-- Quests with the same title (#754): one following another make one row
+-- ("Part 1 of 2", the state of the part to do now: its chain from the pack's
+-- next and ctx.prev); the other side's go to "not for your character"; the
+-- rest that nothing tells apart, one row ("3 versions"). Each row's parts,
+-- shown when it is unfolded.
+-- ctx (pure: tested): { inLog(id), complete(id), done(id), objective(id)
+-- (the first one left), faction, difficulty(level), giverZone(id),
+-- enderZone(id), blocked(id) ({ reason, level }), before(id) (the quest
+-- before's title), prev(id) (the quests before it: { questID, ... }) }.
 -- name: the dungeon's (a door's "Name (Wing)" is tried without its wing).
--- Returns { done, total (those for the character), groups = { { key, rows }
--- } }, rows { questID, title, level, difficulty, state, sub }.
+-- Returns { done, total (rows for the character), groups = { { key, rows } }
+-- }, rows { key, questID, title, level, difficulty, state, sub, parts,
+-- current, versions }, parts { questID, state, sub, hint, group }.
 ResultDetails.QUEST_GROUPS = { "ready", "progress", "take", "done", "other" }
 ResultDetails.FOLDED = { done = true, other = true } -- the groups that start folded
 
 local SIDES = { Horde = "DETAILS_QUEST_ONLY_HORDE", Alliance = "DETAILS_QUEST_ONLY_ALLIANCE" }
+
+-- One quest as a part: its group, state and line below
+local function partOf(quest, ctx)
+	local id = quest.questID
+	local part = { questID = id, title = quest.title or ("#" .. id), level = quest.level, hint = quest.hint,
+		next = quest.next, difficulty = quest.level and ctx.difficulty(quest.level) or nil }
+	local why = ctx.blocked and ctx.blocked(id)
+	if ctx.inLog(id) then
+		if ctx.complete(id) then
+			part.group, part.state = "ready", "ready"
+			local zone = ctx.enderZone and ctx.enderZone(id)
+			part.sub = zone and L.DETAILS_QUEST_READY_AT:format(zone) or L.DETAILS_QUEST_READY
+		else
+			part.group, part.state = "progress", "progress"
+			part.sub = ctx.objective and ctx.objective(id) or L.DETAILS_QUEST_IN_LOG
+		end
+	elseif ctx.done(id) and quest.repeatable then
+		part.group, part.state, part.sub = "take", "repeat", L.DETAILS_QUEST_REPEATABLE
+	elseif ctx.done(id) then
+		part.group, part.state = "done", "done"
+	elseif quest.faction and quest.faction ~= ctx.faction then
+		part.group, part.state = "other", "other"
+		part.sub = SIDES[quest.faction] and L[SIDES[quest.faction]] or L.KNOWNQUESTS_RACE
+	elseif why and (why.reason == "race" or why.reason == "class") then
+		part.group, part.state = "other", "other"
+		part.sub = why.reason == "race" and L.KNOWNQUESTS_RACE or L.KNOWNQUESTS_CLASS
+	elseif why and (why.reason == "prerequisite" or why.reason == "level") then
+		part.group, part.state = "take", "locked"
+		local before = why.reason == "prerequisite" and ctx.before and ctx.before(id)
+		part.sub = before and L.DETAILS_QUEST_BEFORE:format(before)
+			or why.reason == "level" and type(why.level) == "number" and L.KNOWNQUESTS_NEEDS:format(why.level)
+			or L.KNOWNQUESTS_PREREQUISITE
+	elseif part.difficulty == "impossible" then
+		part.group, part.state, part.sub = "take", "hard", L.DETAILS_QUEST_HARD
+	else
+		part.group, part.state = "take", "take"
+		local zone = ctx.giverZone and ctx.giverZone(id)
+		part.sub = zone and L.DETAILS_QUEST_TAKEN_IN:format(zone) or nil
+	end
+	return part
+end
+
+-- Which of two parts says a row's state: the one closest to being handed in
+local RANK = { ready = 1, progress = 2, take = 3, ["repeat"] = 3, hard = 3, locked = 4, done = 5, other = 6 }
+
+-- Of a group of joined parts, the one way through it to show: parallel
+-- chains (Gnomeregan's Destellamatic: one per dirty item) are one row, the
+-- way with the part closest to being handed in (in the log...), else the
+-- first; each part's step its place in it
+local function mainPath(members, before, byID)
+	local after = {}
+	for _, member in ipairs(members) do
+		for _, first in ipairs(before[member.questID]) do
+			after[first] = after[first] or {}
+			table.insert(after[first], member.questID)
+		end
+	end
+	local function better(a, b) -- a part closer to being handed in, else the smaller ID
+		if RANK[a.state] ~= RANK[b.state] then
+			return RANK[a.state] < RANK[b.state]
+		end
+		return a.questID < b.questID
+	end
+	local roots = {}
+	for _, member in ipairs(members) do
+		if member.step == 1 then
+			roots[#roots + 1] = member
+		end
+	end
+	table.sort(roots, function(a, b) return a.questID < b.questID end)
+	local best, bestRank
+	for _, root in ipairs(roots) do
+		local path, id, seen = { root }, root.questID, { [root.questID] = true }
+		while after[id] do
+			local nextPart
+			for _, other in ipairs(after[id]) do
+				if not seen[other] and (not nextPart or better(byID[other], nextPart)) then
+					nextPart = byID[other]
+				end
+			end
+			if not nextPart then
+				break
+			end
+			seen[nextPart.questID] = true
+			path[#path + 1] = nextPart
+			id = nextPart.questID
+		end
+		local rank = math.huge
+		for _, part in ipairs(path) do
+			rank = math.min(rank, RANK[part.state])
+		end
+		if not best or rank < bestRank then
+			best, bestRank = path, rank
+		end
+	end
+	for i, part in ipairs(best) do
+		part.step = i
+	end
+	return best
+end
+
+-- The parts joined by "this one comes after that one" (the pack's next,
+-- ctx.prev), whatever their titles (Daniel's design: when the quest before
+-- is on the card, they go in one row): each group with each part's step
+-- (1 for the first ones, then one more than the step before it); and the
+-- parts nothing joins
+local function chains(parts, ctx)
+	local byID, before = {}, {} -- questID -> part; questID -> { the questIDs before it }
+	for _, part in ipairs(parts) do
+		byID[part.questID] = part
+		before[part.questID] = {}
+	end
+	local linked = {}
+	local function link(first, second)
+		if byID[first] and byID[second] and first ~= second then
+			table.insert(before[second], first)
+			linked[first], linked[second] = true, true
+		end
+	end
+	for _, part in ipairs(parts) do
+		if part.next then
+			link(part.questID, part.next)
+		end
+		for _, id in ipairs(ctx.prev and ctx.prev(part.questID) or {}) do
+			link(id, part.questID)
+		end
+	end
+	-- each part's step: the longest way to it (a loop in the data stops at its size)
+	local step = {}
+	local function stepOf(id, depth)
+		if step[id] then
+			return step[id]
+		end
+		if depth > #parts then
+			return 1
+		end
+		local most = 0
+		for _, first in ipairs(before[id]) do
+			most = math.max(most, stepOf(first, depth + 1))
+		end
+		step[id] = most + 1
+		return step[id]
+	end
+	-- the groups: parts joined either way
+	local group, groups = {}, {}
+	for _, part in ipairs(parts) do
+		if linked[part.questID] and not group[part.questID] then
+			local members, queue = {}, { part.questID }
+			group[part.questID] = members
+			while #queue > 0 do
+				local id = table.remove(queue)
+				members[#members + 1] = byID[id]
+				local near = {}
+				for _, first in ipairs(before[id]) do
+					near[#near + 1] = first
+				end
+				for other, firsts in pairs(before) do
+					for _, first in ipairs(firsts) do
+						if first == id then
+							near[#near + 1] = other
+						end
+					end
+				end
+				for _, other in ipairs(near) do
+					if not group[other] then
+						group[other] = members
+						queue[#queue + 1] = other
+					end
+				end
+			end
+			for _, member in ipairs(members) do
+				member.step = stepOf(member.questID, 0)
+			end
+			groups[#groups + 1] = mainPath(members, before, byID)
+		end
+	end
+	local alone = {}
+	for _, part in ipairs(parts) do
+		if not linked[part.questID] then
+			alone[#alone + 1] = part
+		end
+	end
+	return groups, alone
+end
+
+-- A row of one or more parts. A chain (parts with their steps, in order):
+-- the part to do now is the first step not done, the closest to being handed
+-- in of that step; versions: the one closest to being handed in
+local function rowOf(parts, kind)
+	local current = 1
+	if kind == "chain" then
+		local now
+		for i, part in ipairs(parts) do
+			if part.state ~= "done" and (not now or part.step < parts[now].step
+				or part.step == parts[now].step and RANK[part.state] < RANK[parts[now].state]) then
+				now = i
+			end
+		end
+		current = now or #parts
+	else
+		for i, part in ipairs(parts) do
+			if RANK[part.state] < RANK[parts[current].state] then
+				current = i
+			end
+		end
+	end
+	local now, first = parts[current], parts[1]
+	local row = { key = "q" .. first.questID, questID = now.questID, title = first.title, level = now.level,
+		difficulty = now.difficulty, state = now.state, group = now.group, parts = parts, current = current,
+		versions = kind == "versions" or nil, chain = kind == "chain" or nil }
+	local sub = now.state ~= "locked" and now.sub or nil -- what comes before is on the card: no "Before:"
+	if kind == "chain" and now.state ~= "done" then
+		local part = L.DETAILS_QUEST_PART:format(now.step, parts[#parts].step)
+		row.sub = sub and (part .. " · " .. sub) or part
+	elseif kind == "versions" then
+		local versions = L.DETAILS_QUEST_VERSIONS:format(#parts)
+		row.sub = now.sub and (versions .. " · " .. now.sub) or versions
+	else
+		row.sub = now.sub
+	end
+	return row
+end
 
 function ResultDetails.DungeonQuestGroups(name, ctx)
 	local known = ns.KnownQuests and ns.KnownQuests.InZone
@@ -371,66 +600,43 @@ function ResultDetails.DungeonQuestGroups(name, ctx)
 		return nil
 	end
 	local list = known(name) or known((name:gsub("%s*%b()%s*$", ""))) or {}
-	local titles = {} -- quests with the same title: each says what tells it apart (#750)
+	local rows, mine = {}, {}
 	for _, quest in ipairs(list) do
-		titles[quest.title or ""] = (titles[quest.title or ""] or 0) + 1
+		local part = partOf(quest, ctx)
+		if part.group == "other" then -- not for the character: each on its own, there
+			rows[#rows + 1] = rowOf({ part })
+		else
+			mine[#mine + 1] = part
+		end
 	end
-	local byKey = {}
-	local groups = {}
+	local found, alone = chains(mine, ctx)
+	for _, chain in ipairs(found) do
+		rows[#rows + 1] = rowOf(chain, "chain")
+	end
+	-- those nothing joins: one row each, or one for those with the same title
+	local byTitle, titles = {}, {}
+	for _, part in ipairs(alone) do
+		if not byTitle[part.title] then
+			byTitle[part.title] = {}
+			titles[#titles + 1] = part.title
+		end
+		table.insert(byTitle[part.title], part)
+	end
+	for _, title in ipairs(titles) do
+		local parts = byTitle[title]
+		rows[#rows + 1] = rowOf(parts, #parts > 1 and "versions" or nil)
+	end
+	local byKey, groups = {}, {}
 	for _, key in ipairs(ResultDetails.QUEST_GROUPS) do
 		byKey[key] = {}
 		groups[#groups + 1] = { key = key, rows = byKey[key] }
 	end
 	local done, total = 0, 0
-	for _, quest in ipairs(list) do
-		local id = quest.questID
-		local row = { questID = id, title = quest.title or ("#" .. id), level = quest.level,
-			difficulty = quest.level and ctx.difficulty(quest.level) or nil }
-		local why = ctx.blocked and ctx.blocked(id)
-		local group
-		if ctx.inLog(id) then
-			if ctx.complete(id) then
-				group, row.state = "ready", "ready"
-				local zone = ctx.enderZone and ctx.enderZone(id)
-				row.sub = zone and L.DETAILS_QUEST_READY_AT:format(zone) or L.DETAILS_QUEST_READY
-			else
-				group, row.state = "progress", "progress"
-				row.sub = ctx.objective and ctx.objective(id) or L.DETAILS_QUEST_IN_LOG
-			end
-		elseif ctx.done(id) and quest.repeatable then
-			group, row.state, row.sub = "take", "repeat", L.DETAILS_QUEST_REPEATABLE
-		elseif ctx.done(id) then
-			group, row.state = "done", "done"
-		elseif quest.faction and quest.faction ~= ctx.faction then
-			group, row.state = "other", "other"
-			row.sub = SIDES[quest.faction] and L[SIDES[quest.faction]] or L.KNOWNQUESTS_RACE
-		elseif why and (why.reason == "race" or why.reason == "class") then
-			group, row.state = "other", "other"
-			row.sub = why.reason == "race" and L.KNOWNQUESTS_RACE or L.KNOWNQUESTS_CLASS
-		elseif why and (why.reason == "prerequisite" or why.reason == "level") then
-			group, row.state = "take", "locked"
-			local before = why.reason == "prerequisite" and ctx.before and ctx.before(id)
-			row.sub = before and L.DETAILS_QUEST_BEFORE:format(before)
-				or why.reason == "level" and type(why.level) == "number" and L.KNOWNQUESTS_NEEDS:format(why.level)
-				or L.KNOWNQUESTS_PREREQUISITE
-		else
-			group = "take"
-			if row.difficulty == "impossible" then
-				row.state, row.sub = "hard", L.DETAILS_QUEST_HARD
-			else
-				row.state = "take"
-				local zone = ctx.giverZone and ctx.giverZone(id)
-				row.sub = zone and L.DETAILS_QUEST_TAKEN_IN:format(zone) or nil
-			end
-		end
-		if titles[quest.title or ""] > 1 and group ~= "done" then
-			local apart = quest.hint or ("#" .. id)
-			row.sub = row.sub and (row.sub .. " · " .. apart) or apart
-		end
-		table.insert(byKey[group], row)
-		if group ~= "other" then
+	for _, row in ipairs(rows) do
+		table.insert(byKey[row.group], row)
+		if row.group ~= "other" then
 			total = total + 1
-			done = done + (group == "done" and 1 or 0)
+			done = done + (row.group == "done" and 1 or 0)
 		end
 	end
 	for _, group in ipairs(groups) do
@@ -445,6 +651,22 @@ function ResultDetails.DungeonQuestGroups(name, ctx)
 		end)
 	end
 	return { done = done, total = total, groups = groups }
+end
+
+-- What an unfolded chain's part says (pure): "Part 1: in progress", "Part 2:
+-- after part 1"; anything else, nothing
+local PART_STATES = { ready = "DETAILS_PART_READY", progress = "DETAILS_PART_PROGRESS", done = "DETAILS_PART_DONE" }
+
+function ResultDetails.PartLabel(row, i)
+	local part = row.parts[i]
+	if not row.chain then
+		return nil
+	end
+	local now = row.parts[row.current]
+	if part.state == "done" or part.step <= now.step then
+		return L.DETAILS_PART:format(part.step, L[PART_STATES[part.state] or "DETAILS_PART_TAKE"])
+	end
+	return L.DETAILS_PART:format(part.step, L.DETAILS_PART_AFTER:format(part.step - 1))
 end
 
 -- Each state's icon (Daniel's, Media/cards/, white: tinted as his notes say),
@@ -465,6 +687,7 @@ ResultDetails.QUEST_STATUS = {
 	other = { image = CARDS .. "mision-no-disponible", color = GREY },
 }
 ResultDetails.PLATE = CARDS .. "placa"
+ResultDetails.PART_NOW, ResultDetails.PART_NEXT = CARDS .. "parte-actual", CARDS .. "parte-siguiente" -- #754
 ResultDetails.FOLD = { folded = CARDS .. "grupo-desplegar", open = CARDS .. "grupo-plegar", color = rgb("5a1c08") }
 
 -- The level's colour on its dark box, by difficulty (Daniel's design: brighter
@@ -484,9 +707,14 @@ function ResultDetails.IsFolded(key)
 	return chosen
 end
 
+-- The rows the player unfolded this session (#754), by row key
+ResultDetails.unfolded = {}
+
 -- The card's "Quests" section of a dungeon: { note = "2 of 8 done", progress,
 -- lines }: a header line per group ("Ready to turn in (1)", folding), its rows
--- unless folded (pure, with DungeonQuestGroups' ctx)
+-- unless folded; an unfolded row, its parts ({ part, current }, each opening
+-- its quest card) and its buttons ({ buttons = { { kind = "map" | "share",
+-- questID } } }). Pure, with DungeonQuestGroups' ctx.
 function ResultDetails.DungeonQuestSection(name, ctx)
 	local found = ResultDetails.DungeonQuestGroups(name, ctx)
 	if not found then
@@ -500,9 +728,28 @@ function ResultDetails.DungeonQuestSection(name, ctx)
 				folded = folded }
 			if not folded then
 				for _, row in ipairs(group.rows) do
-					lines[#lines + 1] = { text = row.title, sub = row.sub, questID = row.questID,
+					local open = ResultDetails.unfolded[row.key] == true
+					lines[#lines + 1] = { text = row.title, sub = row.sub, unfold = row.key, open = open,
 						status = ResultDetails.QUEST_STATUS[row.state],
 						level = row.level and { text = tostring(row.level), color = ResultDetails.LEVEL_INK[row.difficulty] } }
+					if open then
+						if not row.chain then -- one quest, or versions nothing tells apart: what the one now asks
+							local now = row.parts[row.current]
+							if now.hint then
+								lines[#lines + 1] = { part = true, plain = true, questID = now.questID, text = now.hint }
+							end
+						end
+						for i, part in ipairs(row.chain and row.parts or {}) do
+							local label = ResultDetails.PartLabel(row, i)
+							-- under its label, its title when it isn't the row's (a chain of other quests), and what it asks
+							local about = part.title ~= row.title and part.title or nil
+							local sub = about and part.hint and (about .. " · " .. part.hint) or about or part.hint
+							lines[#lines + 1] = { part = true, current = i == row.current, questID = part.questID,
+								text = label or part.hint or row.title, sub = label and sub or nil }
+						end
+						lines[#lines + 1] = { buttons = { { kind = "map", questID = row.questID },
+							{ kind = "share", questID = row.questID } } }
+					end
 				end
 			end
 		end
@@ -588,7 +835,47 @@ function ResultDetails.DungeonQuestContext()
 			local after = type(how) == "table" and how.after and how.after[1]
 			return after and after.title or nil
 		end,
+		prev = function(questID) -- the quests before it, to join a chain (#754)
+			local how = api and api.QuestHowToGet and api:QuestHowToGet(questID)
+			local ids = {}
+			for _, before in ipairs(type(how) == "table" and how.after or {}) do
+				ids[#ids + 1] = before.questID
+			end
+			return ids
+		end,
 	}
+end
+
+-- An unfolded quest row's buttons (#754): "See on the map", where its giver
+-- stands (its quest result's place), else the card's own place (a dungeon's
+-- entrance: a quest started by an object inside, as Gnomeregan's
+-- Destellamatic, has no place we know), and "Share", with the group, while it
+-- is in the log and can be shared
+local function questResult(questID)
+	local item = ns.Index and ns.Index.Find and ns.Index.Find("knownquests:" .. questID)
+	return item and { item = item } or { item = { provider = "knownquests", entry = { questID = questID } } }
+end
+
+function ResultDetails.QuestButton(kind, questID, fallback)
+	local result = questResult(questID)
+	if kind == "share" then
+		local actions = ns.QuestActions
+		local can = actions and actions.CanShare(result) and actions.ShareNow(result)
+		return L.CARD_SHARE, can and function()
+			actions.Share(result)
+		end or nil
+	end
+	local entry = result.item.entry
+	if ns.KnownQuests and ns.KnownQuests.Locate and entry.questID and not entry.mapID then
+		ns.KnownQuests.Locate(entry)
+	end
+	local place = entry.mapID and entry.x and entry or fallback and fallback.mapID and fallback.x and fallback or nil
+	return L.DETAILS_SEE_ON_MAP, place and function()
+		ResultDetails.OpenMap(place.mapID)
+		if ns.Preview then
+			ns.Preview.Pin(place)
+		end
+	end or nil
 end
 
 function ResultDetails.DropLines(npcID, all)
@@ -955,7 +1242,9 @@ local KILLS_INK = { 0.5, 0.08, 0.04 } -- the kill count's badge
 local SKULL = "Interface\\TargetingFrame\\UI-TargetingFrame-Skull"
 local KILLED_YOU_INK = { 0.22, 0.2, 0.3 } -- how many times it killed you
 local KILLED_YOU_ICON = "Interface\\Icons\\Ability_Rogue_FeignDeath"
-local TEXT_WIDTH = 270
+local TEXT_WIDTH = 270 -- the least; as wide as the card's scroll lets it (#754: fitWidth)
+local MIN_TEXT_WIDTH = TEXT_WIDTH
+
 local RATE_WIDTH = 44 -- the drop rate's column on the right (#625)
 local MODEL_HEIGHT = 170
 local ART = {
@@ -966,6 +1255,11 @@ local ART = {
 }
 
 local frame, open = nil, false
+-- The text's width for the card's scroll: its whole width but the margins
+local function fitWidth()
+	local scroll = frame and frame.Scroll and frame.Scroll:GetWidth() or 0
+	TEXT_WIDTH = math.max(MIN_TEXT_WIDTH, math.floor(scroll - 8))
+end
 local strings = {} -- reused font strings
 local buttons = {} -- reused click areas over lines
 local ICON_SIZE = 40
@@ -1082,6 +1376,33 @@ local function box(i)
 		b.image:SetPoint("TOPLEFT", 3, -3)
 		b.image:SetPoint("BOTTOMRIGHT", -3, 3)
 		boxes[i] = b
+	end
+	return b
+end
+
+-- The band behind an unfolded quest row, its parts and its buttons (#754:
+-- Daniel's design, darker than the parchment while it is open)
+local bands = {}
+
+local function band(i)
+	local b = bands[i]
+	if not b then
+		b = frame.Content:CreateTexture(nil, "BACKGROUND")
+		b:SetColorTexture(0.36, 0.22, 0.08, 0.16)
+		bands[i] = b
+	end
+	return b
+end
+
+-- The red buttons inside the card (#754: an unfolded quest's "See on the map", "Share")
+local redButtons = {}
+
+local function redButton(i)
+	local b = redButtons[i]
+	if not b then
+		b = CreateFrame("Button", nil, frame.Content, "UIPanelButtonTemplate")
+		b:SetHeight(22)
+		redButtons[i] = b
 	end
 	return b
 end
@@ -1333,6 +1654,7 @@ function ResultDetails.Render(result)
 	frame.Scroll:ClearAllPoints()
 	frame.Scroll:SetPoint("TOPLEFT", 5, top - 4)
 	frame.Scroll:SetPoint("BOTTOMRIGHT", -15, actions > 0 and actions or 8)
+	fitWidth() -- the text as wide as the scroll is now
 	-- the rest, scrolling: the model first (a creature's)
 	local n, y, clicks, icons = 0, showModel(result, 0), 0, 0
 	local function put(value, font, fallback, color, gap, indent)
@@ -1440,7 +1762,8 @@ function ResultDetails.Render(result)
 	for i, note in ipairs(card.notes) do
 		put(note, "QuestFont", "GameFontHighlight", INK, i == 1 and 12 or 3)
 	end
-	local boxCount, barCount, foldCount = 0, 0, 0
+	local boxCount, barCount, foldCount, redCount, bandCount = 0, 0, 0, 0, 0
+	local openTop -- the top of an unfolded row, for its band
 	for _, section in ipairs(card.sections) do
 		local heading = put(section.title, "QuestTitleFont", "GameFontNormalLarge", HEADER_INK, 18)
 		if section.note then -- on the right of its title: "2 of 8 done" (#753)
@@ -1485,6 +1808,58 @@ function ResultDetails.Render(result)
 					ResultDetails.folded[key] = not ResultDetails.IsFolded(key)
 					ResultDetails.Render(frame.result)
 				end)
+			elseif type(line) == "table" and line.buttons then -- an unfolded quest's buttons, side by side (#754)
+				local bx, btop = 10 + LINE_ICON + 6, y - 6
+				for _, spec in ipairs(line.buttons) do
+					local label, onClick = ResultDetails.QuestButton(spec.kind, spec.questID,
+						frame.result and frame.result.item and frame.result.item.entry) -- the card's place, else
+					redCount = redCount + 1
+					local b = redButton(redCount)
+					b:SetText(label)
+					b:SetWidth((b:GetFontString() and b:GetFontString():GetStringWidth() or 80) + 28)
+					b:ClearAllPoints()
+					b:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", bx, btop)
+					b:SetEnabled(onClick ~= nil)
+					b:SetScript("OnClick", onClick)
+					b:Show()
+					bx = bx + b:GetWidth() + 6
+				end
+				y = btop - 22 - 8
+				if openTop then -- the unfolded row's band, from its top to under its buttons
+					bandCount = bandCount + 1
+					local b = band(bandCount)
+					b:ClearAllPoints()
+					b:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 4, openTop + 4)
+					b:SetPoint("BOTTOMRIGHT", frame.Content, "TOPLEFT", 16 + TEXT_WIDTH, y + 2)
+					b:Show()
+					openTop = nil
+				end
+			elseif type(line) == "table" and line.part then -- a part of an unfolded quest: its diamond (#754)
+				local lineTop = y - 8 -- each part apart from the one before (Daniel's design)
+				-- a chain's part after its diamond; one quest's text, plain, under its title
+				local indent = LINE_ICON + 6 + (line.plain and 0 or FOLD_SIZE + 8)
+				local fs = put(line.text, "QuestFont", "GameFontHighlight", line.plain and NOTE_INK or INK, 8, indent)
+				narrow(fs, indent) -- as wide as there is room: its height, measured again
+				local last = fs
+				if line.sub then
+					last = put(line.sub, "QuestFont", "GameFontHighlight", NOTE_INK, 1, indent)
+					narrow(last, indent)
+				end
+				if not line.plain then
+					foldCount = foldCount + 1
+					local diamond = foldButton(foldCount)
+					diamond:SetTexture(line.current and ResultDetails.PART_NOW or ResultDetails.PART_NEXT)
+					diamond:SetVertexColor(1, 1, 1)
+					diamond:ClearAllPoints()
+					diamond:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 10 + LINE_ICON + 6, lineTop - 1)
+					diamond:Show()
+				end
+				local questID = line.questID
+				if ns.QuestOpen then
+					clickable(fs, function()
+						ns.QuestOpen.ShowInMapScout(questID)
+					end, L.DETAILS_QUEST_HINT, nil, nil, nil, nil, last)
+				end
 			elseif type(line) == "table" then
 				local lineTop = y - 4
 				local column, rateWidth
@@ -1572,6 +1947,19 @@ function ResultDetails.Render(result)
 					clickable(fs, function()
 						ResultDetails.GoToPlace(spot)
 					end, L.DETAILS_FARM_HINT, nil, nil, line.rateNote, rateWidth, last).place = spot
+				elseif line.unfold then -- a dungeon's quest row: unfolds its parts and buttons (#754)
+					local key = line.unfold
+					if line.open then
+						openTop = lineTop
+					end
+					local whole = clickable(fs, function()
+						ResultDetails.unfolded[key] = not ResultDetails.unfolded[key] or nil
+						ResultDetails.Render(frame.result)
+					end)
+					-- the whole row lights up, its icon and its level too (Daniel's design)
+					whole:ClearAllPoints()
+					whole:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 6, lineTop + 3)
+					whole:SetPoint("BOTTOMRIGHT", frame.Content, "TOPLEFT", 14 + TEXT_WIDTH, y - 3)
 				elseif line.questID and ns.QuestOpen then -- a dungeon's quest: its card (#750)
 					local questID = line.questID
 					clickable(fs, function()
@@ -1603,6 +1991,12 @@ function ResultDetails.Render(result)
 	end
 	for i = boxCount + 1, #boxes do
 		boxes[i]:Hide()
+	end
+	for i = bandCount + 1, #bands do
+		bands[i]:Hide()
+	end
+	for i = redCount + 1, #redButtons do
+		redButtons[i]:Hide()
 	end
 	for i = foldCount + 1, #folds do
 		folds[i]:Hide()

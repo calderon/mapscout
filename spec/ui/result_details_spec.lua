@@ -608,8 +608,8 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.equal("1 of 2 done", section.note)
 		assert.are.equal(0.5, section.progress)
 		assert.are.same({ text = "In progress (1)", group = "progress", folded = false }, section.lines[1])
-		assert.are.same({ "En curso", "In your log", 1, ns.ResultDetails.QUEST_STATUS.progress, "30",
-			ns.ResultDetails.LEVEL_INK.difficult }, { section.lines[2].text, section.lines[2].sub, section.lines[2].questID,
+		assert.are.same({ "En curso", "In your log", "q1", ns.ResultDetails.QUEST_STATUS.progress, "30",
+			ns.ResultDetails.LEVEL_INK.difficult }, { section.lines[2].text, section.lines[2].sub, section.lines[2].unfold,
 			section.lines[2].status, section.lines[2].level.text, section.lines[2].level.color })
 		assert.matches("mision%-en%-curso$", section.lines[2].status.image) -- Daniel's icon
 		assert.are.same({ text = "Done (1)", group = "done", folded = true }, section.lines[3])
@@ -619,21 +619,103 @@ describe("UI/ResultDetails.lua", function()
 		ns.KnownQuests = nil
 	end)
 
-	it("tells apart a dungeon's quests with the same title (#750)", function()
+	it("joins a chain of quests with the same title in one row, the part to do now saying it (#754)", function()
 		ns.KnownQuests = { InZone = function() return {
-			{ questID = 2951, title = "¡El Destellamatic 5200!", level = 30, hint = "Limpia un anillo de plata" },
-			{ questID = 4601, title = "¡El Destellamatic 5200!", level = 30 },
-			{ questID = 2904, title = "Un buen lío", level = 30, hint = "Nada que distinguir" },
+			{ questID = 2951, title = "¡El Destellamatic 5200!", level = 30, hint = "Inserta un objeto sucio", next = 2952 },
+			{ questID = 2952, title = "¡El Destellamatic 5200!", level = 30, hint = "Recoge el anillo" },
+			{ questID = 2953, title = "El Destellamatic en acción", level = 30 },
+			{ questID = 4603, title = "El Destellamatic en acción", level = 30 },
+			{ questID = 4604, title = "El Destellamatic en acción", level = 30 },
+			{ questID = 5, title = "Uno de la Alianza", level = 30, faction = "Alliance" },
+			{ questID = 6, title = "Uno de la Alianza", level = 30 },
 		} end }
-		local subs = {}
-		for _, group in ipairs(ns.ResultDetails.DungeonQuestGroups("Gnomeregan", context()).groups) do
+		local ctx = context({ inLog = setOf({ 2951 }), objective = function() return "Objeto sucio: 0/1" end,
+			prev = function(id) return id == 4604 and { 4603 } or {} end })
+		local rows = {}
+		for _, group in ipairs(ns.ResultDetails.DungeonQuestGroups("Gnomeregan", ctx).groups) do
 			for _, row in ipairs(group.rows) do
-				subs[row.questID] = row.sub
+				rows[#rows + 1] = row
 			end
 		end
-		assert.are.equal("Limpia un anillo de plata", subs[2951])
-		assert.are.equal("#4601", subs[4601]) -- no objective known: its number
-		assert.is_nil(subs[2904]) -- a title of its own
+		local chain, versions
+		for _, row in ipairs(rows) do
+			if row.title == "¡El Destellamatic 5200!" then
+				chain = row
+			elseif row.title == "El Destellamatic en acción" and row.versions then
+				versions = row
+			end
+		end
+		assert.are.same({ "progress", "Part 1 of 2 · Objeto sucio: 0/1", 2, 1 }, { chain.group, chain.sub, #chain.parts,
+			chain.current })
+		assert.are.equal("Part 1: in progress", ns.ResultDetails.PartLabel(chain, 1))
+		assert.are.equal("Part 2: after part 1", ns.ResultDetails.PartLabel(chain, 2))
+		-- 4603 then 4604 (by prev) is a chain; 2953 alone, nothing tells it apart from it: two rows
+		local titled = 0
+		for _, row in ipairs(rows) do
+			titled = titled + (row.title == "El Destellamatic en acción" and 1 or 0)
+		end
+		assert.are.equal(2, titled)
+		assert.is_nil(versions) -- one chain and one alone: no versions row
+		-- the other side's version goes to "not for your character", the player's stays on its own
+		local sides = {}
+		for _, row in ipairs(rows) do
+			if row.title == "Uno de la Alianza" then
+				sides[#sides + 1] = row.group
+			end
+		end
+		table.sort(sides)
+		assert.are.same({ "other", "take" }, sides)
+		ns.KnownQuests = nil
+	end)
+
+	it("joins quests that follow one another in one row, whatever their titles, versions in a step (#754)", function()
+		ns.KnownQuests = { InZone = function() return {
+			{ questID = 10, title = "Un anillo sucio", level = 34, hint = "Limpia el anillo" },
+			{ questID = 11, title = "La devolución del anillo", level = 34, hint = "Devuélvelo" },
+			{ questID = 20, title = "¡El Destellamatic 5200!", level = 30 },
+			{ questID = 21, title = "¡El Destellamatic 5200!", level = 30 },
+			{ questID = 22, title = "El Destellamatic en acción", level = 30 },
+		} end }
+		local ctx = context({
+			prev = function(id) return ({ [11] = { 10 }, [22] = { 20, 21 } })[id] or {} end,
+			blocked = function(id) return (id == 11 or id == 22) and { reason = "prerequisite" } or nil end,
+			before = function(id) return id == 11 and "Un anillo sucio" or "¡El Destellamatic 5200!" end,
+		})
+		local rows = {}
+		for _, group in ipairs(ns.ResultDetails.DungeonQuestGroups("Gnomeregan", ctx).groups) do
+			for _, row in ipairs(group.rows) do
+				rows[row.title] = row
+			end
+		end
+		local ring = rows["Un anillo sucio"]
+		assert.are.same({ "take", "Part 1 of 2", 2 }, { ring.group, ring.sub, #ring.parts }) -- no "Before:" in it
+		assert.is_nil(rows["La devolución del anillo"]) -- its part 2
+		assert.are.equal("Part 2: after part 1", ns.ResultDetails.PartLabel(ring, 2))
+		-- two ways to part 2 (one per dirty item, in the game): one of them shown, the first
+		local flash = rows["¡El Destellamatic 5200!"]
+		assert.are.same({ 2, "Part 1 of 2", 20, 22 }, { #flash.parts, flash.sub, flash.parts[1].questID,
+			flash.parts[2].questID })
+		assert.are.equal("Part 1: to take", ns.ResultDetails.PartLabel(flash, 1))
+		assert.are.equal("Part 2: after part 1", ns.ResultDetails.PartLabel(flash, 2))
+		assert.is_nil(rows["El Destellamatic en acción"])
+		ns.KnownQuests = nil
+	end)
+
+	it("puts in one row what nothing tells apart, unfolded what the one now asks, with no numbers (#754)", function()
+		ns.KnownQuests = { InZone = function() return {
+			{ questID = 7, title = "Igual", level = 30, hint = "Una" },
+			{ questID = 8, title = "Igual", level = 30, hint = "Otra" },
+			{ questID = 9, title = "Igual", level = 30 },
+		} end }
+		ns.ResultDetails.folded, ns.ResultDetails.unfolded = {}, { q7 = true }
+		local section = ns.ResultDetails.DungeonQuestSection("Gnomeregan", context())
+		assert.are.same({ "Igual", "3 versions", "q7", true }, { section.lines[2].text, section.lines[2].sub,
+			section.lines[2].unfold, section.lines[2].open })
+		assert.are.same({ part = true, plain = true, questID = 7, text = "Una" }, section.lines[3])
+		assert.are.same({ { kind = "map", questID = 7 }, { kind = "share", questID = 7 } }, section.lines[4].buttons)
+		assert.are.equal(4, #section.lines)
+		ns.ResultDetails.unfolded = {}
+		assert.are.equal(2, #ns.ResultDetails.DungeonQuestSection("Gnomeregan", context()).lines) -- folded: the row alone
 		ns.KnownQuests = nil
 	end)
 end)

@@ -28,7 +28,7 @@ local L = ns.L
 local SidePanel = {}
 ns.SidePanel = SidePanel
 
-SidePanel.WIDTH = 308 -- outside the map (the game's quest details are this wide)
+SidePanel.WIDTH = 340 -- outside the map (wider than the game's quest details, 308: the cards' rows, #754)
 SidePanel.TOP_HEIGHT = 36 -- the strip with the box
 SidePanel.TITLE_HEIGHT = 23 -- the map's title bar above its map area (a 22-high bar and its 1-pixel frame)
 SidePanel.BOTTOM_EDGE = 6
