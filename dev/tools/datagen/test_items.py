@@ -81,6 +81,28 @@ class Items(unittest.TestCase):
             self.assertIn('{ "npc", 41, points = { { 1429, 8000, 8000 } }, loots = 8, times = 2, onQuest = true },', text)
             self.assertIn('{ "npc", 40, points = { { 1429, 9000, 9000 } }, loots = 34, times = 15 },', text)
 
+    def test_creatures_skinned_for_an_item_are_its_sources_at_their_places(self):
+        # #719: skinning counts (lootcounts.totals of skinning.csv) and creature_areas.csv rows
+        found = items.pack([area(2589, "npc", 40, "point", "0.9:0.9")], {2589: {"esES": "Paño de lino"}})
+        creature_rows = [{"npc": "1131", "uiMap": "1426", "kind": "area", "outline": "0.1:0.1 0.2:0.1 0.2:0.2"},
+                         {"npc": "1131", "uiMap": "1426", "kind": "point", "outline": "0.5:0.5"}]
+        rates = {(1131, 2318, None): (20, 12, 15), (1131, 2589, None): (20, 1, 1), (99, 4304, None): (3, 3, 3)}
+        added = items.add_skinned(found, rates, creature_rows, {2318: {"esES": "Cuero ligero"}})
+        self.assertEqual(2, added)  # 4304 has no name: left out
+        leather = found[2318]
+        self.assertEqual({"esES": "Cuero ligero"}, leather["names"])
+        self.assertEqual([{"kind": "skin", "id": 1131, "areas": [[1426, 1000, 1000, 2000, 1000, 2000, 2000]],
+                           "points": [[1426, 5000, 5000]], "loots": 20, "times": 12}], leather["sources"])
+        self.assertEqual(["npc", "skin"], [s["kind"] for s in found[2589]["sources"]])  # after the drops
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "Items.lua")
+            items.write_pack(path, "1", "2026-12-30", found, {"npc": {1131: {"esES": "Lobo"}}, "object": {}})
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
+            self.assertIn('{ "skin", 1131, areas = { { 1426, 1000, 1000, 2000, 1000, 2000, 2000 } }, '
+                          'points = { { 1426, 5000, 5000 } }, loots = 20, times = 12 },', text)
+            self.assertIn('[1131] = { esES = "Lobo" },', text)  # named as a creature
+
     def test_pack_gives_what_dropped_inside_a_dungeon_that_dungeon_as_its_source(self):
         # inside a dungeon the game hides the creature's name and place (#432): the dungeon is the source (#733)
         rows = [dict(area(2589, "npc", 263389, "instance"), instance="3065"),

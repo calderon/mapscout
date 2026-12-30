@@ -329,6 +329,17 @@ describe("Debug/Harvest.lua", function()
 		assert.are.equal(1, said)
 	end)
 
+	it("adds up skinning counts per creature apart, silently, in a batch of their own (#719)", function()
+		local before = #ChatLog
+		ns.Harvest.Keep("skin", { npc = 118, items = { { item = 2318, units = 2 } } })
+		ns.Harvest.Keep("skin", { npc = 118, items = {} })
+		local data = ns.db.harvest
+		assert.are.same({ 2, { item = 2318, times = 1, units = 2 } }, { data.skinning[118].loots, data.skinning[118].items["2318"] })
+		assert.matches("^%x+$", data.skinBatch)
+		assert.is_nil(data.loot)
+		assert.are.equal(before, #ChatLog)
+	end)
+
 	it("adds up loot counts per creature, silently, in one batch until cleared (#624)", function()
 		local before = #ChatLog
 		ns.Harvest.Keep("loot", { npc = 118, quests = {}, items = { { item = 2672, units = 2 } } })

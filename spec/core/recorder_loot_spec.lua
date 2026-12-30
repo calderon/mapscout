@@ -148,6 +148,33 @@ describe("Core/RecorderLoot.lua", function()
 			assert.are.equal(1, #told("loot"))
 		end)
 
+		it("tells what a corpse gave when skinned, once, and not as its loot (#719)", function()
+			StubGlobals({ C_Spell = { GetSpellName = function(id) return ({ [8613] = "Desollar", [8617] = "Desollar",
+				[921] = "Robar" })[id] end } })
+			loot = { slot(2672, "Carne fibrosa de lobo", { WOLF, 1 }) }
+			frame:Fire("LOOT_OPENED", false, false) -- looted first
+			Recorder.NoteCast("player", "Cast-1", 8617) -- then skinned (another rank)
+			loot = { slot(2318, "Cuero ligero", { WOLF, 2 }), slot(783, "Pellejo ligero", { WOLF, 1 }) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.equal(1, #told("loot")) -- the skinning is not its loot
+			assert.are.same({ { npc = 118, items = { { item = 2318, units = 2 }, { item = 783, units = 1 } } } },
+				told("skin"))
+			frame:Fire("LOOT_OPENED", false, false) -- the same corpse again
+			assert.are.equal(1, #told("skin"))
+		end)
+
+		it("tells no skinning after picking a pocket, nor long after skinning (#719)", function()
+			StubGlobals({ C_Spell = { GetSpellName = function(id) return ({ [8613] = "Desollar", [921] = "Robar" })[id] end } })
+			Recorder.NoteCast("player", "Cast-1", 921)
+			loot = { slot(5368, "Cosas robadas", { WOLF, 1 }) }
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.same({ 0, 0 }, { #told("skin"), #told("loot") })
+			Recorder.NoteCast("player", "Cast-2", 8613)
+			StubGlobals({ GetTime = function() return 103 end }) -- the window is over
+			frame:Fire("LOOT_OPENED", false, false)
+			assert.are.same({ 0, 1 }, { #told("skin"), #told("loot") })
+		end)
+
 		it("remembers only the last LOOT_MEMORY corpses", function()
 			Recorder.LOOT_MEMORY = 1
 			loot = { slot(2672, "Carne fibrosa de lobo", { WOLF, 1 }) }

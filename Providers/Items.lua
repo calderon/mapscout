@@ -41,6 +41,7 @@ Items.SOURCE_ICONS = {
 	item = "Interface\\Icons\\INV_Misc_Bag_08",
 	vendor = "Interface\\Icons\\INV_Misc_Coin_01",
 	instance = "Interface\\Icons\\INV_Misc_Key_03", -- inside a dungeon (#733): Dungeons.ICONS.dungeon
+	skin = "Interface\\Icons\\INV_Misc_Pelt_Wolf_01", -- skinned (#719): the game's skinning icon
 }
 Items.INSIDE_NAMES = 2 -- creatures named in an "inside a dungeon" source's subtitle (#733)
 -- What is fished comes from the bobber (object 35591: the game tells no
@@ -146,7 +147,7 @@ end
 -- The name of a source: its creature's or object's name in the pack, a
 -- container's item name, or what it is
 function Items.SourceName(data, kind, id, locale)
-	if kind == "npc" or kind == "vendor" then
+	if kind == "npc" or kind == "vendor" or kind == "skin" then
 		return ns.LocalName(data.npcs and data.npcs[id], locale)
 			or (kind == "vendor" and L.ITEMS_SOURCE_VENDOR or L.ITEMS_SOURCE_NPC)
 	elseif kind == "object" and id == Items.FISHING_BOBBER then
@@ -188,7 +189,9 @@ function Items.Places(data, row, seen)
 end
 
 -- One source of an item: { name, subtitle, icon, mapID, x, y, areas } (no
--- place for a container from the bags whose own drops the pack doesn't know)
+-- place for a container from the bags whose own drops the pack doesn't know).
+-- A creature skinned for it (the pack's "skin", #719) is a creature's source
+-- ("npc", skinned = true): coloured by its level and opening its card as one.
 function Items.Source(data, itemID, row, locale)
 	local kind, id = row[1], row[2]
 	local areas = Items.Places(data, row, { [itemID] = true })
@@ -196,7 +199,8 @@ function Items.Source(data, itemID, row, locale)
 		id = ("%d:%s:%d"):format(itemID, kind, id),
 		name = Items.SourceName(data, kind, id, locale),
 		icon = Items.SOURCE_ICONS[kind],
-		kind = kind, -- "npc", "object", "item" or "vendor"
+		kind = kind == "skin" and "npc" or kind, -- "npc", "object", "item" or "vendor"
+		skinned = kind == "skin" or nil,
 		origin = "mapscout", -- our pack's (#412)
 	}
 	if #areas > 0 then
@@ -229,10 +233,14 @@ function Items.Source(data, itemID, row, locale)
 		source.rate = Items.Rate(row)
 	else
 		local creatures = ns.Creatures
-		local levels = kind == "npc" and creatures and Items.CreatureLevels(id)
+		local creature = kind == "npc" or kind == "skin"
+		local levels = creature and creatures and Items.CreatureLevels(id)
 		source.subtitle = levels and creatures.LevelText(levels) or Items.KindText(kind)
+		if kind == "skin" and levels then -- skinned, then its level
+			source.subtitle = ("%s · %s"):format(L.ITEMS_KIND_SKIN, source.subtitle)
+		end
 		source.levels = levels or nil -- its areas' colour on the map (#407)
-		source.rate = kind == "npc" and Items.Rate(row) or nil -- on its card (#625)
+		source.rate = creature and Items.Rate(row, kind == "skin") or nil -- on its card (#625)
 	end
 	if kind == "object" and id == Items.FISHING_BOBBER then -- fished (#462): no "object" about it
 		source.icon, source.subtitle = Items.FISHING_ICON, L.ITEMS_KIND_FISHING
@@ -244,13 +252,14 @@ end
 -- loot counts: { text = "44 %", value = 0.44, note = "Dropped in 15 of 34 corpses
 -- looted" (and "few yet", "only while on the quest" lines), few = true below
 -- MIN_LOOTS (a rough figure, shown softer) }; nil without a count (never 0 %)
-function Items.Rate(row)
+-- skinned: counted on corpses skinned (#719), "Given by 12 of 20 corpses skinned"
+function Items.Rate(row, skinned)
 	local loots, times = type(row) == "table" and row.loots, type(row) == "table" and row.times
 	if type(loots) ~= "number" or loots <= 0 or type(times) ~= "number" or times < 0 then
 		return nil
 	end
 	local percent = math.floor(times * 100 / loots + 0.5)
-	local notes = { L.ITEMS_RATE_NOTE:format(times, loots) }
+	local notes = { (skinned and L.ITEMS_RATE_SKIN_NOTE or L.ITEMS_RATE_NOTE):format(times, loots) }
 	local few = loots < Items.MIN_LOOTS
 	if few then
 		notes[#notes + 1] = L.ITEMS_RATE_FEW
@@ -364,6 +373,8 @@ function Items.KindText(kind)
 		return L.ITEMS_FROM_BAGS
 	elseif kind == "instance" then
 		return L.ITEMS_KIND_INSTANCE
+	elseif kind == "skin" then
+		return L.ITEMS_KIND_SKIN
 	end
 	return L.ITEMS_KIND_VENDOR
 end

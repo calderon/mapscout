@@ -21,6 +21,10 @@ loot_counts.csv: one row per batch and count.
          item's row (its rate is times / the counter of its creature and quest)
   times  an item's row: how many of those corpses gave it
   units  an item's row: how many units in all
+
+What skinning gives (#719) is counted the same way, apart, in
+harvest/skinning.csv (SKIN_FILE): kept by the harvest mode as "skinning",
+with its "skinBatch"; loots are corpses skinned, and quest is always empty.
 """
 
 import csv
@@ -29,6 +33,7 @@ import harvest
 
 COLUMNS = ["batch", "npc", "item", "quest", "loots", "times", "units"]
 FILE = "loot_counts.csv"
+SKIN_FILE = "skinning.csv"
 
 
 def _int(value, default=0):
@@ -73,36 +78,40 @@ def _order(row):
     return (str(row["batch"]), _int(row["npc"]), _int(row["item"]), _int(row["quest"]))
 
 
-def read(folder, extra=True):
-    """The rows of harvest/loot_counts.csv and (extra) of players' texts
-    (#486: each text a batch of its own)"""
+def read(folder, extra=True, file=FILE):
+    """The rows of harvest/loot_counts.csv (or file: SKIN_FILE) and (extra)
+    of players' texts (#486: each text a batch of its own)"""
     rows = []
-    for path in harvest.paths(folder, FILE, extra):
+    for path in harvest.paths(folder, file, extra):
         with open(path, newline="", encoding="utf-8") as source:
             rows += list(csv.DictReader(source))
     return rows
 
 
-def write(folder, rows):
+def write(folder, rows, file=FILE):
     os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, FILE), "w", newline="", encoding="utf-8") as out:
+    with open(os.path.join(folder, file), "w", newline="", encoding="utf-8") as out:
         writer = csv.DictWriter(out, fieldnames=COLUMNS, lineterminator="\n")
         writer.writeheader()
         for row in sorted(rows, key=_order):
             writer.writerow({c: row.get(c, "") for c in COLUMNS})
 
 
-def import_saved(folder, saved, batch):
-    """Puts the harvest's loot counts into harvest/loot_counts.csv, replacing
-    the rows of the same batch: (added, updated), where updated is how many
-    rows the batch had before"""
+def write_skinning(folder, rows):
+    write(folder, rows, SKIN_FILE)
+
+
+def import_saved(folder, saved, batch, file=FILE):
+    """Puts the harvest's loot counts into harvest/loot_counts.csv (or file:
+    SKIN_FILE, its skinning counts), replacing the rows of the same batch:
+    (added, updated), where updated is how many rows the batch had before"""
     if not batch or not saved:
         return (0, 0)
     batch = str(batch)
-    old = read(folder, extra=False)
+    old = read(folder, extra=False, file=file)
     kept = [row for row in old if row.get("batch") != batch]
     new = from_saved(batch, saved)
-    write(folder, kept + new)
+    write(folder, kept + new, file)
     before = len(old) - len(kept)
     return (max(len(new) - before, 0), min(before, len(new)))
 

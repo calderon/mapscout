@@ -339,6 +339,16 @@ class OtherKinds(unittest.TestCase):
         agreed, _, _, folder, ours = self.build(a1, a2)
         self.assertEqual((20, 10, 12), lootcounts.totals(agreed["loot_counts"])[(40, 2589, None)])
 
+    def test_skinning_of_two_texts_adds_up_apart_from_loot(self):
+        a1 = text("a", "skin\t40\t6\t2318:5:7 783:1:1")
+        a2 = text("b", "skin\t40\t4\t2318:3:3")
+        agreed, _, problems, folder, ours = self.build(a1, a2)
+        self.assertEqual([], problems)
+        self.assertEqual((10, 8, 10), lootcounts.totals(agreed["skinning"])[(40, 2318, None)])
+        self.assertNotIn("loot_counts", agreed)
+        rows = lootcounts.read(folder + "/agreed", extra=False, file=lootcounts.SKIN_FILE)
+        self.assertEqual(5, len(rows))  # a counter per text, and its items
+
     def test_sightings_are_grouped_like_npcs(self):
         def seen(c, x):
             return text(c, "sighting\t61\tesES\tThuros\t11\trare\thostile\t1429\t%s\t0.5\t" % x)

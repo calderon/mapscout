@@ -57,6 +57,15 @@ class LootCounts(unittest.TestCase):
             self.assertEqual(8, len(lootcounts.read(folder)))
             self.assertTrue(os.path.exists(os.path.join(folder, "loot_counts.csv")))
 
+    def test_skinning_goes_to_its_own_file(self):
+        skinned = {118: {"npc": 118, "loots": 5, "quests": {}, "items": {"2318": {"item": 2318, "times": 4, "units": 6}}}}
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual((2, 0), lootcounts.import_saved(folder, skinned, "s1", lootcounts.SKIN_FILE))
+            self.assertEqual([], lootcounts.read(folder))  # not the loot counts
+            rows = lootcounts.read(folder, file=lootcounts.SKIN_FILE)
+            self.assertEqual({(118, 2318, None): (5, 4, 6)}, lootcounts.totals(rows))
+            self.assertTrue(os.path.exists(os.path.join(folder, "skinning.csv")))
+
     def test_without_counts_or_a_batch_nothing_is_written(self):
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual((0, 0), lootcounts.import_saved(folder, None, "b1"))

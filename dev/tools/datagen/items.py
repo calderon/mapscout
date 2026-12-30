@@ -22,13 +22,18 @@ looted ("loots") and how many gave the item ("times"), from the loot counts
 (harvest/loot_counts.csv, see lootcounts.py). A quest item counts only the
 corpses looted while its quest needed it ("onQuest"). The game shows "15 of
 34 loots" below its minimum and "~44 %" from it; no count, nothing.
+
+Skinning (#719): a creature skinned for an item is a source of kind "skin",
+at the creature's own places (creature_areas.csv), with the corpses skinned
+("loots") and how many gave the item ("times"), from harvest/skinning.csv.
 """
 
 import lua
 import questitems
 from geo import to_int
 
-KINDS = ("npc", "object", "item", "vendor", "instance")  # instance: what drops inside a dungeon (#733)
+# instance: what drops inside a dungeon (#733); skin: a creature skinned for it (#719)
+KINDS = ("npc", "object", "item", "vendor", "instance", "skin")
 VENDOR_FIELDS = ("price", "quantity", "limited", "extended", "faction", "holiday")
 
 
@@ -176,12 +181,49 @@ def pack(area_rows, item_names, item_quests=None, vendor_sources=None, sold_name
     return out
 
 
+def _places(creature_rows):
+    """{npc: (areas, points)} of the rows of creature_areas.csv"""
+    out = {}
+    for row in creature_rows:
+        if not row.get("outline"):
+            continue
+        coords = []
+        for point in str(row["outline"]).split():
+            x, _, y = point.partition(":")
+            coords += [to_int(float(x)), to_int(float(y))]
+        areas, points = out.setdefault(int(row["npc"]), ([], []))
+        (areas if row["kind"] == "area" else points).append([int(row["uiMap"])] + coords)
+    return out
+
+
+def add_skinned(items, skin_rates, creature_rows, item_names):
+    """Adds to the pack's items (pack) the creatures skinned for each (#719):
+    a "skin" source per creature, at its places (creature_rows, those of
+    creature_areas.csv), with its corpses skinned ("loots") and how many gave
+    the item ("times"), from skin_rates (lootcounts.totals of skinning.csv).
+    An item not in the pack yet is added when item_names names it. Returns
+    how many sources were added."""
+    places, added = _places(creature_rows), 0
+    for (npc, item, _), (loots, times, _) in sorted((skin_rates or {}).items()):
+        entry = items.get(item)
+        if entry is None:
+            if not item_names.get(item):
+                continue
+            entry = items[item] = {"names": item_names[item], "quests": [], "sources": []}
+        areas, points = places.get(npc, ([], []))
+        entry["sources"].append({"kind": "skin", "id": npc, "areas": sorted(areas), "points": sorted(points),
+                                 "loots": loots, "times": times})
+        entry["sources"].sort(key=lambda s: (KINDS.index(s["kind"]), s["id"]))
+        added += 1
+    return added
+
+
 def used_names(items, found_names):
     """Only the names of the sources some item has: {"npc": {...}, "object": {...}}."""
     used = {"npc": {}, "object": {}}
     for entry in items.values():
         for source in entry["sources"]:
-            kind = "npc" if source["kind"] == "vendor" else source["kind"]  # vendors are NPCs
+            kind = "npc" if source["kind"] in ("vendor", "skin") else source["kind"]  # vendors are NPCs, skinned ones too
             name = found_names.get(kind, {}).get(source["id"])
             if kind in used and name:
                 used[kind][source["id"]] = name
@@ -222,6 +264,8 @@ def write_pack(path, version, date, items, found_names, holiday_names=None, subz
     out.append("\t\t--   id its instance, its entrance as its point, npcs the creatures seen dropping it there)")
     out.append("\t\t-- an \"npc\" source may have loots (its corpses looted) and times (how many gave it;")
     out.append("\t\t--   onQuest: counted only while its quest needed it): how often it drops (#625)")
+    out.append("\t\t-- a \"skin\" source: a creature skinned for it (#719), at its places, with loots (its")
+    out.append("\t\t--   corpses skinned) and times (how many gave it)")
     out.append('\t\t-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),')
     out.append('\t\t--   limited, extended (paid with tokens), faction ("Alliance"/"Horde"; none: neutral) and')
     out.append('\t\t--   holiday (the calendar holiday it is only sold during, names in holidays below; #595)')
