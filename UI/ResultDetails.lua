@@ -123,6 +123,116 @@ function ResultDetails.SpotLines(spots)
 	return lines
 end
 
+local RANK_INK = "|cff8a6a4a" -- soft text beside a name: a spell's rank, when a price was seen (#768, #770)
+
+-- A level range in its box, in the colour of its strongest's difficulty for
+-- the character (#768): { text = "14-15", color }, or nil without levels
+function ResultDetails.LevelRange(levels, difficulty)
+	if type(levels) ~= "table" or type(levels[1]) ~= "number" then
+		return nil
+	end
+	local low, high = levels[1], levels[2] or levels[1]
+	return { text = high > low and ("%d-%d"):format(low, high) or tostring(low),
+		color = ResultDetails.LEVEL_INK[difficulty and difficulty(high) or "difficult"] }
+end
+
+-- The item card's "Where to get it" (#768, Daniel's design
+-- docs/design/cards/05, 06): its last auction price first ("Auction house",
+-- when it was seen, the price in coins), then two groups that fold: the best
+-- places to farm it (#721) and all its sources, each row its rate and its
+-- level range in a box; "Show N more". sources: its sources (ns.SourcesOf),
+-- spots: Items.Spots', auction: the "auctionPrice" answer, difficulty(level)
+-- (pure: tested)
+function ResultDetails.ItemWhereLines(sources, spots, auction, difficulty, all)
+	local lines = {}
+	local price = type(auction) == "table" and tonumber(auction.price)
+	if price and price > 0 then
+		local seen = ns.Items and ns.Items.AuctionSeen and ns.Items.AuctionSeen(auction.days)
+		lines[#lines + 1] = { text = L.DETAILS_AUCTION .. (seen and ("  " .. RANK_INK .. seen .. "|r") or ""),
+			rate = ResultDetails.Coins(price), rateWidth = ResultDetails.PRICE_WIDTH }
+	end
+	local function group(key, title, list, each)
+		if #list == 0 then
+			return
+		end
+		local folded = ResultDetails.IsFolded(key)
+		lines[#lines + 1] = { text = title:format(#list), group = key, folded = folded }
+		if folded then
+			return
+		end
+		for i, item in ipairs(list) do
+			if i > ResultDetails.MAX_SOURCES and not all then
+				lines[#lines + 1] = { text = L.DETAILS_MORE:format(#list - ResultDetails.MAX_SOURCES), more = true,
+					inGroup = true }
+				break
+			end
+			local line = each(item)
+			line.inGroup = true
+			lines[#lines + 1] = line
+		end
+	end
+	group("farm", L.DETAILS_FARM_GROUP, spots or {}, function(spot)
+		local line = { text = spot.name, place = spot.mapID and spot or nil, sub = spot.skinned and L.ITEMS_KIND_SKIN or nil,
+			level = ResultDetails.LevelRange(spot.levels, difficulty) }
+		return ResultDetails.AddRate(line, spot.rate)
+	end)
+	group("sources", L.DETAILS_ALL_SOURCES, sources and ResultDetails.ByRate(sources) or {}, function(source)
+		local level = ResultDetails.LevelRange(source.levels, difficulty)
+		local line = { text = source.name or "?", search = source.name, level = level, source = source.id,
+			sub = not level and source.subtitle ~= "" and source.subtitle or nil } -- what it is, when no level says it
+		if source.kind == "vendor" and not source.extended and (source.price or 0) > 0 then
+			-- a vendor: its price in coins on the right (as a vendor's card), its title below
+			local coins = ResultDetails.Coins(source.price)
+			line.rate = (source.quantity or 1) > 1 and L.ITEMS_PER:format(source.quantity, coins) or coins
+			line.rateWidth = ResultDetails.PRICE_WIDTH
+			line.sub = source.holiday and source.subtitle or source.title or L.ITEMS_KIND_VENDOR
+			return line
+		end
+		return ResultDetails.AddRate(line, source.rate)
+	end)
+	return lines
+end
+
+-- The item card's "On your characters" (#768): each one with what it has in
+-- its bags and in its bank, the current one first (pure: the "itemCount"
+-- answer); bags take what is worn too, the bank its mail
+-- Bags and bank on a character's row (drawn by the card): Daniel's icons, at
+-- 45 % when it has none there, each number right-aligned in its column
+ResultDetails.OWNER_WIDTH = 120
+ResultDetails.OWNER_COLUMN = 56 -- one icon and its number
+ResultDetails.OWNER_FADED = 0.45
+ResultDetails.LEVEL_BOX = 44 -- a level box's width, whatever it says
+
+function ResultDetails.ItemOwnerLines(owners)
+	local list = {}
+	for _, owner in ipairs(type(owners) == "table" and owners or {}) do
+		if type(owner) == "table" and type(owner.name) == "string" then
+			local function n(value)
+				return type(value) == "number" and value > 0 and value or 0
+			end
+			local bags, bank = n(owner.bags) + n(owner.equipped), n(owner.bank) + n(owner.mail)
+			if bags + bank > 0 then
+				list[#list + 1] = { name = owner.name, current = owner.current and true or false, bags = bags, bank = bank }
+			end
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.current ~= b.current then
+			return a.current
+		elseif a.bags + a.bank ~= b.bags + b.bank then
+			return a.bags + a.bank > b.bags + b.bank
+		end
+		return a.name < b.name
+	end)
+	local lines, total = {}, 0
+	for _, owner in ipairs(list) do
+		total = total + owner.bags + owner.bank
+		lines[#lines + 1] = { text = owner.current and L.ITEMS_COUNT_ME:format(owner.name) or owner.name,
+			owner = { bags = owner.bags, bank = owner.bank } }
+	end
+	return lines, total
+end
+
 -- A farming spot clicked (#721): the map opens its zone and keeps it drawn
 function ResultDetails.GoToPlace(place)
 	ResultDetails.OpenMap(place.mapID)
@@ -765,7 +875,7 @@ function ResultDetails.DungeonQuestSection(name, ctx)
 							lines[#lines + 1] = { part = true, current = i == row.current, questID = part.questID,
 								text = label or part.hint or row.title, sub = label and sub or nil }
 						end
-						lines[#lines + 1] = { buttons = { { kind = "map", questID = row.questID },
+						lines[#lines + 1] = { buttons = { { kind = "card", questID = row.questID },
 							{ kind = "share", questID = row.questID } } }
 					end
 				end
@@ -864,35 +974,24 @@ function ResultDetails.DungeonQuestContext()
 	}
 end
 
--- An unfolded quest row's buttons (#754): "See on the map", where its giver
--- stands (its quest result's place), else the card's own place (a dungeon's
--- entrance: a quest started by an object inside, as Gnomeregan's
--- Destellamatic, has no place we know), and "Share", with the group, while it
--- is in the log and can be shared
+-- An unfolded quest row's buttons (#754, #768): "See", its quest's card, and
+-- "Share", with the group, while it is in the log and can be shared
 local function questResult(questID)
 	local item = ns.Index and ns.Index.Find and ns.Index.Find("knownquests:" .. questID)
 	return item and { item = item } or { item = { provider = "knownquests", entry = { questID = questID } } }
 end
 
-function ResultDetails.QuestButton(kind, questID, fallback)
-	local result = questResult(questID)
-	if kind == "share" then
-		local actions = ns.QuestActions
-		local can = actions and actions.CanShare(result) and actions.ShareNow(result)
-		return L.CARD_SHARE, can and function()
-			actions.Share(result)
+function ResultDetails.QuestButton(kind, questID)
+	if kind == "card" then
+		return L.DETAILS_SEE, ns.QuestOpen and function()
+			ns.QuestOpen.ShowInMapScout(questID)
 		end or nil
 	end
-	local entry = result.item.entry
-	if ns.KnownQuests and ns.KnownQuests.Locate and entry.questID and not entry.mapID then
-		ns.KnownQuests.Locate(entry)
-	end
-	local place = entry.mapID and entry.x and entry or fallback and fallback.mapID and fallback.x and fallback or nil
-	return L.DETAILS_SEE_ON_MAP, place and function()
-		ResultDetails.OpenMap(place.mapID)
-		if ns.Preview then
-			ns.Preview.Pin(place)
-		end
+	local result = questResult(questID)
+	local actions = ns.QuestActions
+	local can = actions and actions.CanShare(result) and actions.ShareNow(result)
+	return L.CARD_SHARE, can and function()
+		actions.Share(result)
 	end or nil
 end
 
@@ -1148,7 +1247,6 @@ ResultDetails.PRICE_WIDTH = 80 -- a spell's price, on the right (#666)
 -- rank beside it and its cost in coins on the right. Another class's
 -- trainer: a line saying whose, then every spell. Returns the lines and how
 -- many spells (its section's "163 spells").
-local RANK_INK = "|cff8a6a4a"
 
 function ResultDetails.TeachLines(npcID)
 	local rows, professions = ResultDetails.Teaches(npcID)
@@ -1281,7 +1379,8 @@ function ResultDetails.Build(result, opts)
 	end
 	-- a provider's live lines (a book: whether you have it); a creature's are
 	-- its kills, shown above
-	if not creature and type(entry.moreTooltip) == "function" then
+	local itemCard = result.item.provider == "items" and ns.Items ~= nil
+	if not creature and not itemCard and type(entry.moreTooltip) == "function" then -- an item's: in its sections
 		local into = collector()
 		ns.API.SafeCall(entry.moreTooltip, into, entry)
 		for _, line in ipairs(into.lines) do
@@ -1294,12 +1393,25 @@ function ResultDetails.Build(result, opts)
 				progress = extra and extra.progress }
 		end
 	end
-	add(L.DETAILS_SOURCES, sources)
-	if result.item.provider == "items" and ns.Items and ns.Items.SpotsOf then -- where to farm it (#721)
-		add(L.DETAILS_FARM, ResultDetails.SpotLines(ns.Items.SpotsOf(entry)))
-	end
-	if result.item.provider == "items" and ns.Items and ns.Items.Count then -- who has it (#676)
-		add(L.DETAILS_OWNED, ns.Items.CountLines(ns.Items.Count(entry.id)))
+	if itemCard then -- #768: where to get it (auction, farming spots, sources), who has it
+		local level, gap = UnitLevel and UnitLevel("player") or 1, ns.QuestTrivialGap and ns.QuestTrivialGap() or 0
+		local function difficulty(l)
+			return ns.QuestDifficulty(l, nil, level, gap)
+		end
+		local spots = ns.Items.SpotsOf and ns.Items.SpotsOf(entry) or {}
+		local auction = ns.Items.Auction and ns.Items.Auction(entry.id)
+		local srcs = ns.SourcesOf and ns.SourcesOf(entry) or entry.sources
+		add(L.DETAILS_SOURCES, ResultDetails.ItemWhereLines(type(srcs) == "table" and srcs or {}, spots, auction,
+			difficulty, opts and opts.allSources))
+		local owned, total = ResultDetails.ItemOwnerLines(ns.Items.Count and ns.Items.Count(entry.id))
+		add(L.DETAILS_OWNED, owned)
+		if total > 0 then
+			card.what = L.DETAILS_YOU_HAVE:format(total) -- "You have 57", under its name
+		end
+		local quality = C_Item and C_Item.GetItemQualityByID and type(entry.id) == "number" and C_Item.GetItemQualityByID(entry.id)
+		card.iconBorder = select(2, ResultDetails.QualityName("", quality)) -- its icon in its quality's border
+	else
+		add(L.DETAILS_SOURCES, sources)
 	end
 	add(L.DETAILS_QUESTS, questLines(result))
 	if creature and type(entry.id) == "number" then
@@ -1755,7 +1867,14 @@ function ResultDetails.Render(result)
 	frame.Icon:SetShown(card.icon ~= nil)
 	if card.icon then
 		frame.Icon:SetTexture(card.icon)
-		x = 15 + ICON_SIZE + 8
+		x = 22 + ICON_SIZE + 12
+	end
+	-- an item's icon in its quality's border, a thin dark one around it (#768)
+	local border = card.icon and card.iconBorder
+	frame.IconBorder:SetShown(border ~= nil)
+	frame.IconEdge:SetShown(border ~= nil)
+	if border then
+		frame.IconBorder:SetColorTexture(border[1], border[2], border[3], 1)
 	end
 	local top = place(frame.Title, frame, x, -48, card.title, "QuestTitleFont", "GameFontNormalLarge", HEADER_INK, 0)
 	if card.what then
@@ -1764,7 +1883,7 @@ function ResultDetails.Render(result)
 		frame.What:Hide()
 	end
 	if card.icon then
-		top = math.min(top, -48 - ICON_SIZE)
+		top = math.min(top, -52 - ICON_SIZE - 4)
 	end
 	-- the result's actions at the bottom (UI/CardActions.lua)
 	local actions = ns.CardActions and ns.CardActions.Layout(frame, result) or 0
@@ -1919,6 +2038,7 @@ function ResultDetails.Render(result)
 				foldCount = foldCount + 1
 				local fold = foldButton(foldCount)
 				fold:SetTexture(line.folded and ResultDetails.FOLD.folded or ResultDetails.FOLD.open)
+				fold:SetAlpha(1)
 				fold:SetVertexColor(ResultDetails.FOLD.color[1], ResultDetails.FOLD.color[2], ResultDetails.FOLD.color[3])
 				fold:ClearAllPoints()
 				fold:SetPoint("LEFT", frame.Content, "TOPLEFT", 10, (lineTop + y) / 2)
@@ -1945,8 +2065,7 @@ function ResultDetails.Render(result)
 			elseif type(line) == "table" and line.buttons then -- an unfolded quest's buttons, side by side (#754)
 				local bx, btop = 10 + LINE_ICON + 6, y - 6
 				for _, spec in ipairs(line.buttons) do
-					local label, onClick = ResultDetails.QuestButton(spec.kind, spec.questID,
-						frame.result and frame.result.item and frame.result.item.entry) -- the card's place, else
+					local label, onClick = ResultDetails.QuestButton(spec.kind, spec.questID)
 					redCount = redCount + 1
 					local b = redButton(redCount)
 					b:SetText(label)
@@ -2026,6 +2145,7 @@ function ResultDetails.Render(result)
 					foldCount = foldCount + 1
 					local diamond = foldButton(foldCount)
 					diamond:SetTexture(line.current and ResultDetails.PART_NOW or ResultDetails.PART_NEXT)
+					diamond:SetAlpha(1)
 					diamond:SetVertexColor(1, 1, 1)
 					diamond:ClearAllPoints()
 					diamond:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 10 + LINE_ICON + 6, lineTop - 1)
@@ -2055,11 +2175,17 @@ function ResultDetails.Render(result)
 					levelBox.image:Hide()
 					levelBox.edge:Hide() -- the level's box has none
 					levelBox.back:SetColorTexture(BOX_INK[1], BOX_INK[2], BOX_INK[3], 1)
-					levelBox:SetSize(math.max(34, (levelBox.text:GetStringWidth() or 16) + 10), 26)
+					levelBox:SetSize(ResultDetails.LEVEL_BOX, 22) -- always as wide: "9-11" or "26" (Daniel's design)
 					rateWidth = (rateWidth or 0) + levelBox:GetWidth() + 6
+				end
+				if line.owner then -- its bags and bank on the right (#768): their room
+					rateWidth = (rateWidth or 0) + ResultDetails.OWNER_WIDTH
 				end
 				-- a spell's icon, big on the left of its rows (#666); a quest's status (#753); an item's (#767)
 				local indent = (line.icon or line.status or line.item) and LINE_ICON + 6 or 0
+				if line.inGroup then -- a row of a group: under its title, past its fold button (#768)
+					indent = indent + FOLD_SIZE + 6
+				end
 				local room = (rateWidth or 0) + indent
 				local fs = put(line.text, "QuestFont", "GameFontHighlight", line.more and PLACE_INK or INK, 4, indent)
 				if room > 0 then
@@ -2072,8 +2198,10 @@ function ResultDetails.Render(result)
 						narrow(last, room)
 					end
 				end
-				-- beside an icon, its text in the middle of it, one line or more (Daniel's design, #767)
-				local tall = (line.icon or line.status or line.item) and LINE_ICON or 0
+				-- beside an icon, its text in the middle of it, one line or more (Daniel's design, #767);
+				-- a row with a level box, as tall as it and a little apart; a character's, apart too (#768)
+				local tall = (line.icon or line.status or line.item) and LINE_ICON or line.level and 28
+					or line.owner and 24 or 0
 				local high = lineTop - y
 				if tall > high then
 					local down = math.floor((tall - high) / 2 + 0.5)
@@ -2141,6 +2269,30 @@ function ResultDetails.Render(result)
 					end
 					b:Show()
 				end
+				if line.owner then -- [bags] n   [bank] n, each number at its column's right
+					local middle = (lineTop + y) / 2
+					for i, held in ipairs({ { "bolsas", line.owner.bags }, { "banco", line.owner.bank } }) do
+						local right = 10 + TEXT_WIDTH - (2 - i) * ResultDetails.OWNER_COLUMN
+						n = n + 1
+						local count = text(n)
+						count:SetFontObject(rawget(_G, "QuestFont") or "GameFontHighlight")
+						count:SetTextColor(INK[1], INK[2], INK[3])
+						count:SetWidth(30)
+						count:SetJustifyH("RIGHT")
+						count:ClearAllPoints()
+						count:SetPoint("RIGHT", frame.Content, "TOPLEFT", right, middle)
+						count:SetText(held[2])
+						count:Show()
+						foldCount = foldCount + 1
+						local icon = foldButton(foldCount)
+						icon:SetTexture("Interface\\AddOns\\MapScout\\Media\\cards\\" .. held[1])
+						icon:SetVertexColor(1, 1, 1)
+						icon:SetAlpha(held[2] > 0 and 1 or ResultDetails.OWNER_FADED)
+						icon:ClearAllPoints()
+						icon:SetPoint("RIGHT", frame.Content, "TOPLEFT", right - 34, middle)
+						icon:Show()
+					end
+				end
 				if levelBox then
 					levelBox:ClearAllPoints()
 					levelBox:SetPoint("RIGHT", frame.Content, "TOPLEFT", 10 + TEXT_WIDTH, (lineTop + y) / 2)
@@ -2158,9 +2310,15 @@ function ResultDetails.Render(result)
 					end)
 				elseif line.place then -- a farming spot (#721): drawn on hover, gone to on a click
 					local spot = line.place
-					clickable(fs, function()
+					local hit = clickable(fs, function()
 						ResultDetails.GoToPlace(spot)
-					end, L.DETAILS_FARM_HINT, nil, nil, line.rateNote, rateWidth, last).place = spot
+					end, L.DETAILS_FARM_HINT, nil, nil, line.rateNote, rateWidth, last)
+					hit.place = spot
+					if indent > 0 then -- a row of its group: the whole row lights up, as the sources' (#768)
+						hit:ClearAllPoints()
+						hit:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 6, lineTop + 3)
+						hit:SetPoint("BOTTOMRIGHT", frame.Content, "TOPLEFT", 14 + TEXT_WIDTH, y - 3)
+					end
 				elseif line.unfold then -- a dungeon's quest row: unfolds its parts and buttons (#754)
 					local key = line.unfold
 					if line.open then
@@ -2180,9 +2338,12 @@ function ResultDetails.Render(result)
 						ns.QuestOpen.ShowInMapScout(questID)
 					end, L.DETAILS_QUEST_HINT, nil, nil, nil, nil, last)
 				elseif line.search or line.itemID or line.spellID then
-					local name = line.search
+					local name, sourceID, itemID = line.search, line.source, line.itemID
 					local hit = clickable(fs, name and function()
-						ResultDetails.Search(name)
+						-- an item's source, or an item: its own card when we have it (#768), else a search for it
+						if not (sourceID and ResultDetails.OpenSource(sourceID) or itemID and ResultDetails.OpenItem(itemID)) then
+							ResultDetails.Search(name)
+						end
 					end or nil, not (line.itemID or line.spellID) and L.DETAILS_SEARCH_HINT or nil, line.itemID,
 						line.spellID, line.rateNote, rateWidth, last)
 					if indent > 0 then -- a row with its icon: the whole row lights up, the icon too (#767)
@@ -2324,9 +2485,16 @@ local function build()
 	frame.KilledYou = badgeOf(KILLED_YOU_INK, KILLED_YOU_ICON)
 	local icon = frame:CreateTexture(nil, "ARTWORK")
 	icon:SetSize(ICON_SIZE, ICON_SIZE)
-	icon:SetPoint("TOPLEFT", 15, -48)
+	icon:SetPoint("TOPLEFT", 22, -52) -- a margin from the card's corner (Daniel's design, #768)
 	icon:Hide()
 	frame.Icon = icon
+	frame.IconBorder = frame:CreateTexture(nil, "BORDER") -- its quality's (#768)
+	frame.IconBorder:SetPoint("TOPLEFT", icon, "TOPLEFT", -2, 2)
+	frame.IconBorder:SetPoint("BOTTOMRIGHT", icon, "BOTTOMRIGHT", 2, -2)
+	frame.IconEdge = frame:CreateTexture(nil, "BACKGROUND")
+	frame.IconEdge:SetPoint("TOPLEFT", icon, "TOPLEFT", -4, 4)
+	frame.IconEdge:SetPoint("BOTTOMRIGHT", icon, "BOTTOMRIGHT", 4, -4)
+	frame.IconEdge:SetColorTexture(0x1a / 255, 0x0f / 255, 0x07 / 255, 1)
 	frame.Title = frame:CreateFontString(nil, "ARTWORK")
 	frame.What = frame:CreateFontString(nil, "ARTWORK")
 	for _, fs in ipairs({ frame.Title, frame.What }) do
@@ -2458,6 +2626,36 @@ function ResultDetails.OpenMap(mapID)
 	if mapID and WorldMapFrame and WorldMapFrame.SetMapID and WorldMapFrame:GetMapID() ~= mapID then
 		WorldMapFrame:SetMapID(mapID)
 	end
+end
+
+-- An item's card (#768), when the index has it; false otherwise
+function ResultDetails.OpenItem(itemID)
+	local item = ns.Index and ns.Index.Find and ns.Index.Find("items:" .. tostring(itemID))
+	if item then
+		ResultDetails.Open({ item = item })
+		return true
+	end
+	return false
+end
+
+-- An item's source's card (#768): its creature's, or its vendor's ("itemID:kind:id");
+-- false when the index has neither
+function ResultDetails.OpenSource(sourceID)
+	local kind, id = tostring(sourceID):match("^%d+:(%a+):(%d+)$")
+	local find = ns.Index and ns.Index.Find
+	if not (kind and find) then
+		return false
+	end
+	local keys = kind == "vendor" and { "services:vendor:" .. id, "creatures:" .. id }
+		or kind == "npc" and { "creatures:" .. id } or {}
+	for _, key in ipairs(keys) do
+		local item = find(key)
+		if item then
+			ResultDetails.Open({ item = item })
+			return true
+		end
+	end
+	return false
 end
 
 function ResultDetails.Close()
