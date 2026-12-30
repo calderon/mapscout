@@ -531,40 +531,109 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.same({}, menu(result({ questID = 8 })))
 	end)
 
-	it("lists a dungeon's quests: in the log, available (the player's side), done; each opens its card (#750)", function()
+	-- what the game says now, for DungeonQuestGroups (#753)
+	local function context(fields)
+		local ctx = {
+			inLog = function() return false end, complete = function() return false end,
+			done = function() return false end, faction = "Horde",
+			difficulty = function(level) return level >= 40 and "impossible" or "difficult" end,
+		}
+		for k, v in pairs(fields or {}) do
+			ctx[k] = v
+		end
+		return ctx
+	end
+
+	local function setOf(ids)
+		local set = {}
+		for _, id in ipairs(ids) do
+			set[id] = true
+		end
+		return function(id) return set[id] == true end
+	end
+
+	it("groups a dungeon's quests by state, each row with its line, the door's wing left out (#750, #753)", function()
 		local list = {
-			{ questID = 1, title = "Hecha", level = 26 },
-			{ questID = 2, title = "Disponible", level = 30 },
-			{ questID = 3, title = "De la otra facción", level = 30, faction = "Alliance" },
-			{ questID = 4, title = "En el registro", level = 35, faction = "Horde" },
+			{ questID = 1, title = "Rescate de datos", level = 30 },
+			{ questID = 2, title = "La gran traición", level = 35 },
+			{ questID = 3, title = "Gnogaína", level = 27 },
+			{ questID = 4, title = "The Mad King", level = 40 },
+			{ questID = 5, title = "Engranajes esenciales", level = 30 },
+			{ questID = 6, title = "¡Gnomer-yaaaaa!", level = 35, faction = "Alliance" },
+			{ questID = 7, title = "La devolución del anillo", level = 34 },
+			{ questID = 8, title = "Repetida", level = 30, repeatable = true },
 		}
 		local asked = {}
-		ns.KnownQuests = { InZone = function(name) table.insert(asked, name) return name == "Monasterio Escarlata" and list or nil end }
-		local lines = ns.ResultDetails.DungeonQuestLines("Monasterio Escarlata (Biblioteca)",
-			function(id) return id == 4 end, function(id) return id == 1 end, "Horde")
-		assert.are.same({ "Monasterio Escarlata (Biblioteca)", "Monasterio Escarlata" }, asked) -- the door's wing left out
+		ns.KnownQuests = { InZone = function(name)
+			table.insert(asked, name)
+			return name == "Gnomeregan" and list or nil
+		end }
+		local found = ns.ResultDetails.DungeonQuestGroups("Gnomeregan (Puerta)", context({
+			inLog = setOf({ 1, 2 }), complete = setOf({ 1 }), done = setOf({ 5, 8 }),
+			objective = function() return "Termochufe: 0/1" end,
+			enderZone = function() return "Forjaz" end,
+			giverZone = function(id) return id == 3 and "Forjaz" or nil end,
+			blocked = function(id) return id == 7 and { reason = "prerequisite" } or nil end,
+			before = function() return "Un anillo sucio" end,
+		}))
+		assert.are.same({ "Gnomeregan (Puerta)", "Gnomeregan" }, asked)
+		local rows = {}
+		for _, group in ipairs(found.groups) do
+			for _, row in ipairs(group.rows) do
+				rows[#rows + 1] = group.key .. " " .. row.state .. " " .. row.title .. (row.sub and (" | " .. row.sub) or "")
+			end
+		end
 		assert.are.same({
-			{ text = "[35] En el registro", sub = "In your log", questID = 4 },
-			{ text = "[30] Disponible", sub = "Not in your log yet", questID = 2 },
-			{ text = "[26] Hecha", sub = "Done", questID = 1 },
-		}, lines)
+			"ready ready Rescate de datos | Ready: back to Forjaz",
+			"progress progress La gran traición | Termochufe: 0/1",
+			"take take Gnogaína | Taken in Forjaz",
+			"take repeat Repetida | Repeatable",
+			"take locked La devolución del anillo | Before: Un anillo sucio",
+			"take hard The Mad King | Demanding for your level",
+			"done done Engranajes esenciales",
+			"other other ¡Gnomer-yaaaaa! | Alliance only",
+		}, rows)
+		assert.are.same({ 1, 7 }, { found.done, found.total }) -- not counting the other side's
 		ns.KnownQuests = nil
-		assert.are.same({}, ns.ResultDetails.DungeonQuestLines("Gnomeregan", function() end, function() end, "Horde"))
+		assert.is_nil(ns.ResultDetails.DungeonQuestGroups("Gnomeregan", context()))
+	end)
+
+	it("shows the groups with their counts, folding done and not for you, each row opening its quest (#753)", function()
+		ns.KnownQuests = { InZone = function() return {
+			{ questID = 1, title = "En curso", level = 30 },
+			{ questID = 2, title = "Hecha", level = 26 },
+		} end }
+		ns.ResultDetails.folded = {}
+		local section = ns.ResultDetails.DungeonQuestSection("Gnomeregan", context({ inLog = setOf({ 1 }), done = setOf({ 2 }) }))
+		assert.are.equal("1 of 2 done", section.note)
+		assert.are.equal(0.5, section.progress)
+		assert.are.same({ text = "In progress (1)", group = "progress", folded = false }, section.lines[1])
+		assert.are.same({ "En curso", "In your log", 1, ns.ResultDetails.QUEST_STATUS.progress, "30",
+			ns.ResultDetails.LEVEL_INK.difficult }, { section.lines[2].text, section.lines[2].sub, section.lines[2].questID,
+			section.lines[2].status, section.lines[2].level.text, section.lines[2].level.color })
+		assert.matches("mision%-en%-curso$", section.lines[2].status.image) -- Daniel's icon
+		assert.are.same({ text = "Done (1)", group = "done", folded = true }, section.lines[3])
+		assert.are.equal(3, #section.lines) -- the done one folded
+		ns.ResultDetails.folded.done = false -- unfolded by the player
+		assert.are.equal(4, #ns.ResultDetails.DungeonQuestSection("Gnomeregan", context({ inLog = setOf({ 1 }), done = setOf({ 2 }) })).lines)
+		ns.KnownQuests = nil
 	end)
 
 	it("tells apart a dungeon's quests with the same title (#750)", function()
 		ns.KnownQuests = { InZone = function() return {
-			{ questID = 2951, title = "¡El Destellamatic 5200!", level = 30, hint = "Limpia un anillo de plata", repeatable = true },
+			{ questID = 2951, title = "¡El Destellamatic 5200!", level = 30, hint = "Limpia un anillo de plata" },
 			{ questID = 4601, title = "¡El Destellamatic 5200!", level = 30 },
 			{ questID = 2904, title = "Un buen lío", level = 30, hint = "Nada que distinguir" },
 		} end }
 		local subs = {}
-		for _, line in ipairs(ns.ResultDetails.DungeonQuestLines("Gnomeregan", function() end, function() end, "Horde")) do
-			subs[line.questID] = line.sub
+		for _, group in ipairs(ns.ResultDetails.DungeonQuestGroups("Gnomeregan", context()).groups) do
+			for _, row in ipairs(group.rows) do
+				subs[row.questID] = row.sub
+			end
 		end
-		assert.are.equal("Not in your log yet · Repeatable\nLimpia un anillo de plata", subs[2951])
-		assert.are.equal("Not in your log yet\n#4601", subs[4601]) -- no objective known: its number
-		assert.are.equal("Not in your log yet", subs[2904]) -- a title of its own
+		assert.are.equal("Limpia un anillo de plata", subs[2951])
+		assert.are.equal("#4601", subs[4601]) -- no objective known: its number
+		assert.is_nil(subs[2904]) -- a title of its own
 		ns.KnownQuests = nil
 	end)
 end)

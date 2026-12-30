@@ -348,64 +348,170 @@ function ResultDetails.InsideLines(instanceID, all)
 	return itemLines(rows, all, nil, rate)
 end
 
--- A dungeon's quests on its card (#750), from what MapScoutAPI:DungeonQuests
--- knows (our data, the player's records, QuestieDB's): those in the log,
--- then those available (of the player's side, not done), then those done;
--- each "[30] Title" with its state below, a click opens its quest card.
+-- A dungeon's quests on its card (#750, redesigned in #753 after Daniel's
+-- design, docs/design/cards/01-04): what MapScoutAPI:DungeonQuests knows (our
+-- data, the player's records, QuestieDB's) in groups that fold: ready to
+-- turn in, in progress, to take, done (folded), not for your character
+-- (folded), each row a status icon, its title, a line below by its state and
+-- its level in a box in its difficulty's colour. ctx (pure: tested):
+-- { inLog(id), complete(id), done(id), objective(id) (the first one left),
+-- faction, difficulty(level), giverZone(id), enderZone(id), blocked(id)
+-- ({ reason, level }), before(id) (the quest before's title) }.
 -- name: the dungeon's (a door's "Name (Wing)" is tried without its wing).
--- inLog(questID), done(questID) and faction: the player's (pure: tested)
-function ResultDetails.DungeonQuestLines(name, inLog, done, faction)
+-- Returns { done, total (those for the character), groups = { { key, rows }
+-- } }, rows { questID, title, level, difficulty, state, sub }.
+ResultDetails.QUEST_GROUPS = { "ready", "progress", "take", "done", "other" }
+ResultDetails.FOLDED = { done = true, other = true } -- the groups that start folded
+
+local SIDES = { Horde = "DETAILS_QUEST_ONLY_HORDE", Alliance = "DETAILS_QUEST_ONLY_ALLIANCE" }
+
+function ResultDetails.DungeonQuestGroups(name, ctx)
 	local known = ns.KnownQuests and ns.KnownQuests.InZone
 	if not (known and type(name) == "string") then
-		return {}
+		return nil
 	end
 	local list = known(name) or known((name:gsub("%s*%b()%s*$", ""))) or {}
-	local groups = { {}, {}, {} } -- in the log, available, done
+	local titles = {} -- quests with the same title: each says what tells it apart (#750)
 	for _, quest in ipairs(list) do
+		titles[quest.title or ""] = (titles[quest.title or ""] or 0) + 1
+	end
+	local byKey = {}
+	local groups = {}
+	for _, key in ipairs(ResultDetails.QUEST_GROUPS) do
+		byKey[key] = {}
+		groups[#groups + 1] = { key = key, rows = byKey[key] }
+	end
+	local done, total = 0, 0
+	for _, quest in ipairs(list) do
+		local id = quest.questID
+		local row = { questID = id, title = quest.title or ("#" .. id), level = quest.level,
+			difficulty = quest.level and ctx.difficulty(quest.level) or nil }
+		local why = ctx.blocked and ctx.blocked(id)
 		local group
-		if inLog(quest.questID) then
-			group = 1
-		elseif done(quest.questID) then
-			group = 3
-		elseif quest.faction == nil or quest.faction == faction then
-			group = 2
+		if ctx.inLog(id) then
+			if ctx.complete(id) then
+				group, row.state = "ready", "ready"
+				local zone = ctx.enderZone and ctx.enderZone(id)
+				row.sub = zone and L.DETAILS_QUEST_READY_AT:format(zone) or L.DETAILS_QUEST_READY
+			else
+				group, row.state = "progress", "progress"
+				row.sub = ctx.objective and ctx.objective(id) or L.DETAILS_QUEST_IN_LOG
+			end
+		elseif ctx.done(id) and quest.repeatable then
+			group, row.state, row.sub = "take", "repeat", L.DETAILS_QUEST_REPEATABLE
+		elseif ctx.done(id) then
+			group, row.state = "done", "done"
+		elseif quest.faction and quest.faction ~= ctx.faction then
+			group, row.state = "other", "other"
+			row.sub = SIDES[quest.faction] and L[SIDES[quest.faction]] or L.KNOWNQUESTS_RACE
+		elseif why and (why.reason == "race" or why.reason == "class") then
+			group, row.state = "other", "other"
+			row.sub = why.reason == "race" and L.KNOWNQUESTS_RACE or L.KNOWNQUESTS_CLASS
+		elseif why and (why.reason == "prerequisite" or why.reason == "level") then
+			group, row.state = "take", "locked"
+			local before = why.reason == "prerequisite" and ctx.before and ctx.before(id)
+			row.sub = before and L.DETAILS_QUEST_BEFORE:format(before)
+				or why.reason == "level" and type(why.level) == "number" and L.KNOWNQUESTS_NEEDS:format(why.level)
+				or L.KNOWNQUESTS_PREREQUISITE
+		else
+			group = "take"
+			if row.difficulty == "impossible" then
+				row.state, row.sub = "hard", L.DETAILS_QUEST_HARD
+			else
+				row.state = "take"
+				local zone = ctx.giverZone and ctx.giverZone(id)
+				row.sub = zone and L.DETAILS_QUEST_TAKEN_IN:format(zone) or nil
+			end
 		end
-		if group then
-			table.insert(groups[group], quest)
+		if titles[quest.title or ""] > 1 and group ~= "done" then
+			local apart = quest.hint or ("#" .. id)
+			row.sub = row.sub and (row.sub .. " · " .. apart) or apart
+		end
+		table.insert(byKey[group], row)
+		if group ~= "other" then
+			total = total + 1
+			done = done + (group == "done" and 1 or 0)
 		end
 	end
-	local states = { L.DETAILS_QUEST_IN_LOG, L.DETAILS_QUEST_AVAILABLE, L.DETAILS_QUEST_DONE }
-	-- quests with the same title: each says what tells it apart (its objective,
-	-- or its number) and whether it can be done again
-	local titles = {}
-	for _, quests in ipairs(groups) do
-		for _, quest in ipairs(quests) do
-			titles[quest.title or ""] = (titles[quest.title or ""] or 0) + 1
-		end
-	end
-	local lines = {}
-	for g, quests in ipairs(groups) do
-		table.sort(quests, function(a, b)
+	for _, group in ipairs(groups) do
+		table.sort(group.rows, function(a, b)
 			if (a.level or 0) ~= (b.level or 0) then
 				return (a.level or 0) < (b.level or 0)
 			end
-			if (a.title or "") ~= (b.title or "") then
-				return (a.title or "") < (b.title or "")
+			if a.title ~= b.title then
+				return a.title < b.title
 			end
 			return a.questID < b.questID
 		end)
-		for _, quest in ipairs(quests) do
-			local title = quest.title or ("#" .. quest.questID)
-			local sub = states[g]
-			if titles[quest.title or ""] > 1 then
-				sub = sub .. (quest.repeatable and " · " .. L.DETAILS_QUEST_REPEATABLE or "") .. "\n"
-					.. (quest.hint or ("#" .. quest.questID))
+	end
+	return { done = done, total = total, groups = groups }
+end
+
+-- Each state's icon (Daniel's, Media/cards/, white: tinted as his notes say),
+-- on its plate (placa)
+local CARDS = "Interface\\AddOns\\MapScout\\Media\\cards\\"
+local function rgb(value)
+	return { tonumber(value:sub(1, 2), 16) / 255, tonumber(value:sub(3, 4), 16) / 255, tonumber(value:sub(5, 6), 16) / 255 }
+end
+local GOLD, GREY = rgb("ffd21f"), rgb("b9b4ab")
+ResultDetails.QUEST_STATUS = {
+	ready = { image = CARDS .. "mision-para-entregar", color = GOLD },
+	progress = { image = CARDS .. "mision-en-curso", color = GREY },
+	take = { image = CARDS .. "mision-disponible", color = GOLD },
+	["repeat"] = { image = CARDS .. "mision-disponible", color = rgb("6cc4ff") },
+	hard = { image = CARDS .. "mision-calavera", color = rgb("ff7a5c") },
+	locked = { image = CARDS .. "mision-bloqueada", color = GREY },
+	done = { image = CARDS .. "mision-completada", color = rgb("7fd64a") },
+	other = { image = CARDS .. "mision-no-disponible", color = GREY },
+}
+ResultDetails.PLATE = CARDS .. "placa"
+ResultDetails.FOLD = { folded = CARDS .. "grupo-desplegar", open = CARDS .. "grupo-plegar", color = rgb("5a1c08") }
+
+-- The level's colour on its dark box, by difficulty (Daniel's design: brighter
+-- than the game's, for the dark box)
+ResultDetails.LEVEL_INK = { impossible = rgb("ff7a5c"), verydifficult = rgb("ff9d45"), difficult = rgb("ffe04a"),
+	standard = rgb("7fd64a"), trivial = rgb("b9b4ab") }
+
+-- Whether a group of the card is folded: the player's choice this session,
+-- else whether it starts folded
+ResultDetails.folded = {}
+
+function ResultDetails.IsFolded(key)
+	local chosen = ResultDetails.folded[key]
+	if chosen == nil then
+		return ResultDetails.FOLDED[key] == true
+	end
+	return chosen
+end
+
+-- The card's "Quests" section of a dungeon: { note = "2 of 8 done", progress,
+-- lines }: a header line per group ("Ready to turn in (1)", folding), its rows
+-- unless folded (pure, with DungeonQuestGroups' ctx)
+function ResultDetails.DungeonQuestSection(name, ctx)
+	local found = ResultDetails.DungeonQuestGroups(name, ctx)
+	if not found then
+		return { lines = {} }
+	end
+	local lines = {}
+	for _, group in ipairs(found.groups) do
+		if #group.rows > 0 then
+			local folded = ResultDetails.IsFolded(group.key)
+			lines[#lines + 1] = { text = L["DETAILS_QUESTS_" .. group.key:upper()]:format(#group.rows), group = group.key,
+				folded = folded }
+			if not folded then
+				for _, row in ipairs(group.rows) do
+					lines[#lines + 1] = { text = row.title, sub = row.sub, questID = row.questID,
+						status = ResultDetails.QUEST_STATUS[row.state],
+						level = row.level and { text = tostring(row.level), color = ResultDetails.LEVEL_INK[row.difficulty] } }
+				end
 			end
-			lines[#lines + 1] = { text = quest.level and ("[%d] %s"):format(quest.level, title) or title,
-				sub = sub, questID = quest.questID }
 		end
 	end
-	return lines
+	if #lines == 0 then
+		return { lines = {} }
+	end
+	return { lines = lines, note = L.DETAILS_QUESTS_DONE_OF:format(found.done, found.total),
+		progress = found.total > 0 and found.done / found.total or 0 }
 end
 
 local function inLogNow(questID)
@@ -416,6 +522,73 @@ end
 local function doneNow(questID)
 	local log = C_QuestLog
 	return log ~= nil and log.IsQuestFlaggedCompleted ~= nil and log.IsQuestFlaggedCompleted(questID) == true
+end
+
+-- What the game and the data know of a dungeon's quests now, for
+-- DungeonQuestGroups (#753)
+local function logInfo(questID)
+	local log = C_QuestLog
+	local index = log and log.GetLogIndexForQuestID and log.GetLogIndexForQuestID(questID)
+	return index and log.GetInfo and log.GetInfo(index) or nil
+end
+
+-- The zone of a quest's giver (or ender) NPC, when known: its spot's zone
+local function whoZone(questID, field)
+	local who = ns.Lookups and ns.Lookups.Ask("questWho", questID)
+	for _, npc in ipairs(who and who[field] or {}) do
+		if npc.kind == "npc" then
+			local spot = ns.Lookups.Ask("npcSpot", npc.id)
+			local place = type(spot) == "table" and type(spot[1]) == "number" and ns.MapPlace(spot[1])
+			if place then
+				return place.zoneName or place.name
+			end
+		end
+	end
+	return nil
+end
+
+function ResultDetails.DungeonQuestContext()
+	local level = UnitLevel and UnitLevel("player") or 1
+	local gap = ns.QuestTrivialGap and ns.QuestTrivialGap() or 0
+	local api = rawget(_G, "MapScoutAPI")
+	return {
+		inLog = inLogNow, done = doneNow, faction = UnitFactionGroup and UnitFactionGroup("player"),
+		complete = function(questID)
+			local log = C_QuestLog
+			if log and log.IsComplete then
+				return log.IsComplete(questID) == true
+			end
+			local info = logInfo(questID)
+			return info ~= nil and info.isComplete == true
+		end,
+		objective = function(questID) -- the first one left
+			local log = C_QuestLog
+			for _, objective in ipairs(log and log.GetQuestObjectives and log.GetQuestObjectives(questID) or {}) do
+				if not objective.finished and objective.text and objective.text ~= "" then
+					return objective.text
+				end
+			end
+			return nil
+		end,
+		difficulty = function(questLevel)
+			return ns.QuestDifficulty(questLevel, nil, level, gap)
+		end,
+		giverZone = function(questID)
+			return whoZone(questID, "givers")
+		end,
+		enderZone = function(questID)
+			return whoZone(questID, "enders")
+		end,
+		blocked = function(questID)
+			local why = ns.Lookups and ns.Lookups.Ask("questBlocked", questID)
+			return type(why) == "table" and why or nil
+		end,
+		before = function(questID)
+			local how = api and api.QuestHowToGet and api:QuestHowToGet(questID)
+			local after = type(how) == "table" and how.after and how.after[1]
+			return after and after.title or nil
+		end,
+	}
 end
 
 function ResultDetails.DropLines(npcID, all)
@@ -714,9 +887,10 @@ function ResultDetails.Build(result, opts)
 			card.notes[#card.notes + 1] = line
 		end
 	end
-	local function add(title, lines)
+	local function add(title, lines, extra) -- extra: { note, progress } (#753)
 		if #lines > 0 then
-			card.sections[#card.sections + 1] = { title = title, lines = lines }
+			card.sections[#card.sections + 1] = { title = title, lines = lines, note = extra and extra.note,
+				progress = extra and extra.progress }
 		end
 	end
 	add(L.DETAILS_SOURCES, sources)
@@ -733,9 +907,9 @@ function ResultDetails.Build(result, opts)
 	if result.item.provider == "dungeons" and type(entry.instance) == "number" then -- #733
 		add(L.DETAILS_INSIDE, ResultDetails.InsideLines(entry.instance, opts and opts.allSources))
 	end
-	if result.item.provider == "dungeons" then -- its quests (#750)
-		local faction = UnitFactionGroup and UnitFactionGroup("player")
-		add(L.DETAILS_DUNGEON_QUESTS, ResultDetails.DungeonQuestLines(entry.name, inLogNow, doneNow, faction))
+	if result.item.provider == "dungeons" then -- its quests, in groups (#750, #753)
+		local section = ResultDetails.DungeonQuestSection(entry.name, ResultDetails.DungeonQuestContext())
+		add(L.DETAILS_DUNGEON_QUESTS, section.lines, section)
 	end
 	-- a service's or trainer's NPC (#594): what it sells and what it teaches;
 	-- while that data is still being built (right after login), it says so
@@ -882,6 +1056,59 @@ local function lineIcon(i)
 		lineIcons[i] = icon
 	end
 	return icon
+end
+
+-- Boxes on the card (#753): a row's status icon (a glyph or an image on a
+-- dark square) and its level (its number on a dark box); and a section's
+-- progress bar
+local boxes, bars = {}, {}
+local BOX_INK = { 0x1a / 255, 0x0f / 255, 0x07 / 255 } -- Daniel's design: #1a0f07
+local BOX_EDGE = { 0x7d / 255, 0x5a / 255, 0x26 / 255 } -- a status icon's border, #7d5a26
+
+local function box(i)
+	local b = boxes[i]
+	if not b then
+		b = CreateFrame("Frame", nil, frame.Content)
+		b.back = b:CreateTexture(nil, "BACKGROUND")
+		b.back:SetAllPoints()
+		b.back:SetColorTexture(BOX_INK[1], BOX_INK[2], BOX_INK[3], 1)
+		b.edge = b:CreateTexture(nil, "BACKGROUND", nil, -1) -- 2 px around it, for a status icon
+		b.edge:SetPoint("TOPLEFT", -2, 2)
+		b.edge:SetPoint("BOTTOMRIGHT", 2, -2)
+		b.edge:SetColorTexture(BOX_EDGE[1], BOX_EDGE[2], BOX_EDGE[3], 1)
+		b.text = b:CreateFontString(nil, "ARTWORK")
+		b.text:SetPoint("CENTER")
+		b.image = b:CreateTexture(nil, "ARTWORK")
+		b.image:SetPoint("TOPLEFT", 3, -3)
+		b.image:SetPoint("BOTTOMRIGHT", -3, 3)
+		boxes[i] = b
+	end
+	return b
+end
+
+-- A group's fold button (#753): Daniel's plus and minus
+local folds = {}
+local FOLD_SIZE = 16
+
+local function foldButton(i)
+	local t = folds[i]
+	if not t then
+		t = frame.Content:CreateTexture(nil, "ARTWORK")
+		t:SetSize(FOLD_SIZE, FOLD_SIZE)
+		folds[i] = t
+	end
+	return t
+end
+
+local function bar(i)
+	local b = bars[i]
+	if not b then
+		b = { back = frame.Content:CreateTexture(nil, "ARTWORK"), fill = frame.Content:CreateTexture(nil, "OVERLAY") }
+		b.back:SetColorTexture(BOX_INK[1], BOX_INK[2], BOX_INK[3], 0.9)
+		b.fill:SetColorTexture(0.86, 0.62, 0.12, 1)
+		bars[i] = b
+	end
+	return b
 end
 
 local function text(i)
@@ -1153,8 +1380,8 @@ function ResultDetails.Render(result)
 		return column, width
 	end
 	if #card.zones > 0 then
-		put(L.DETAILS_WHERE, "QuestTitleFont", "GameFontNormalLarge", HEADER_INK, 4)
-		-- "Continent › Zone", from the bigger to the smaller: each opens its map
+		-- "Continent › Zone", from the bigger to the smaller, right under what it is,
+		-- with no heading (Daniel's design, #753): each opens its map
 		for _, zone in ipairs(card.zones) do
 			local parts = {}
 			if zone.continent then
@@ -1213,17 +1440,74 @@ function ResultDetails.Render(result)
 	for i, note in ipairs(card.notes) do
 		put(note, "QuestFont", "GameFontHighlight", INK, i == 1 and 12 or 3)
 	end
+	local boxCount, barCount, foldCount = 0, 0, 0
 	for _, section in ipairs(card.sections) do
-		put(section.title, "QuestTitleFont", "GameFontNormalLarge", HEADER_INK, 18)
+		local heading = put(section.title, "QuestTitleFont", "GameFontNormalLarge", HEADER_INK, 18)
+		if section.note then -- on the right of its title: "2 of 8 done" (#753)
+			n = n + 1
+			local note = text(n)
+			note:SetFontObject(rawget(_G, "QuestFont") or "GameFontHighlight")
+			note:SetTextColor(INK[1], INK[2], INK[3])
+			note:SetWidth(TEXT_WIDTH)
+			note:SetJustifyH("RIGHT")
+			note:ClearAllPoints()
+			note:SetPoint("BOTTOMRIGHT", heading, "BOTTOMRIGHT", 0, 2)
+			note:SetText(section.note)
+			note:Show()
+		end
+		if section.progress then -- and a bar under it
+			barCount = barCount + 1
+			local b = bar(barCount)
+			y = y - 6
+			b.back:ClearAllPoints()
+			b.back:SetPoint("TOPLEFT", frame.Content, "TOPLEFT", 10, y)
+			b.back:SetSize(TEXT_WIDTH, 8)
+			b.back:Show()
+			b.fill:ClearAllPoints()
+			b.fill:SetPoint("TOPLEFT", b.back, "TOPLEFT", 1, -1)
+			b.fill:SetSize(math.max(1, (TEXT_WIDTH - 2) * section.progress), 6)
+			b.fill:SetShown(section.progress > 0)
+			y = y - 8
+		end
 		for _, line in ipairs(section.lines) do
-			if type(line) == "table" then
+			if type(line) == "table" and line.group then -- a group that folds: [–] Ready to turn in (1) (#753)
+				local lineTop = y - 8
+				local fs = put(line.text, "QuestFont", "GameFontHighlight", PLACE_INK, 8, FOLD_SIZE + 6)
+				foldCount = foldCount + 1
+				local fold = foldButton(foldCount)
+				fold:SetTexture(line.folded and ResultDetails.FOLD.folded or ResultDetails.FOLD.open)
+				fold:SetVertexColor(ResultDetails.FOLD.color[1], ResultDetails.FOLD.color[2], ResultDetails.FOLD.color[3])
+				fold:ClearAllPoints()
+				fold:SetPoint("LEFT", frame.Content, "TOPLEFT", 10, (lineTop + y) / 2)
+				fold:Show()
+				local key = line.group
+				clickable(fs, function()
+					ResultDetails.folded[key] = not ResultDetails.IsFolded(key)
+					ResultDetails.Render(frame.result)
+				end)
+			elseif type(line) == "table" then
 				local lineTop = y - 4
 				local column, rateWidth
 				if line.rate then
 					column, rateWidth = rateColumn(line)
 				end
-				-- a spell's icon, big on the left of its rows (#666)
-				local indent = line.icon and LINE_ICON + 6 or 0
+				local levelBox -- its level on the right, in its difficulty's colour (#753)
+				if line.level then
+					boxCount = boxCount + 1
+					levelBox = box(boxCount)
+					levelBox.text:SetFontObject(rawget(_G, "QuestFont") or "GameFontHighlight")
+					levelBox.text:SetText(line.level.text)
+					local c = line.level.color or { 1, 0.82, 0 }
+					levelBox.text:SetTextColor(c[1], c[2], c[3])
+					levelBox.text:Show()
+					levelBox.image:Hide()
+					levelBox.edge:Hide() -- the level's box has none
+					levelBox.back:SetColorTexture(BOX_INK[1], BOX_INK[2], BOX_INK[3], 1)
+					levelBox:SetSize(math.max(34, (levelBox.text:GetStringWidth() or 16) + 10), 26)
+					rateWidth = (rateWidth or 0) + levelBox:GetWidth() + 6
+				end
+				-- a spell's icon, big on the left of its rows (#666); a quest's status (#753)
+				local indent = (line.icon or line.status) and LINE_ICON + 6 or 0
 				local room = (rateWidth or 0) + indent
 				local fs = put(line.text, "QuestFont", "GameFontHighlight", line.more and PLACE_INK or INK, 4, indent)
 				if room > 0 then
@@ -1245,9 +1529,38 @@ function ResultDetails.Render(result)
 					icon:SetTexture(line.icon)
 					icon:Show()
 				end
+				if line.status then -- a dark square with its glyph or image
+					y = math.min(y, lineTop - LINE_ICON)
+					boxCount = boxCount + 1
+					local b = box(boxCount)
+					b.edge:Hide()
+					b.back:SetTexture(ResultDetails.PLATE) -- its plate, with its border
+					b.back:SetVertexColor(1, 1, 1, 1)
+					b:SetSize(LINE_ICON - 6, LINE_ICON - 6)
+					b:ClearAllPoints()
+					b:SetPoint("LEFT", frame.Content, "TOPLEFT", 12, (lineTop + y) / 2)
+					local status, c = line.status, line.status.color
+					b.text:SetShown(status.glyph ~= nil)
+					b.image:SetShown(status.image ~= nil)
+					if status.glyph then
+						b.text:SetFontObject(rawget(_G, "QuestTitleFont") or "GameFontNormalLarge")
+						b.text:SetText(status.glyph)
+						b.text:SetTextColor(c[1], c[2], c[3])
+					else
+						b.image:SetTexture(status.image)
+						b.image:SetVertexColor(c and c[1] or 1, c and c[2] or 1, c and c[3] or 1)
+					end
+					b:Show()
+				end
+				if levelBox then
+					levelBox:ClearAllPoints()
+					levelBox:SetPoint("RIGHT", frame.Content, "TOPLEFT", 10 + TEXT_WIDTH, (lineTop + y) / 2)
+					levelBox:Show()
+				end
 				if column then
 					column:ClearAllPoints()
-					column:SetPoint("RIGHT", frame.Content, "TOPLEFT", 10 + TEXT_WIDTH, (lineTop + y) / 2)
+					column:SetPoint("RIGHT", frame.Content, "TOPLEFT", 10 + TEXT_WIDTH - (levelBox and levelBox:GetWidth() + 6 or 0),
+						(lineTop + y) / 2)
 				end
 				if line.more then
 					clickable(fs, function()
@@ -1287,6 +1600,16 @@ function ResultDetails.Render(result)
 	end
 	for i = icons + 1, #lineIcons do
 		lineIcons[i]:Hide()
+	end
+	for i = boxCount + 1, #boxes do
+		boxes[i]:Hide()
+	end
+	for i = foldCount + 1, #folds do
+		folds[i]:Hide()
+	end
+	for i = barCount + 1, #bars do
+		bars[i].back:Hide()
+		bars[i].fill:Hide()
 	end
 	frame.Content:SetSize(TEXT_WIDTH + 20, math.max(1, -y + 10))
 end
