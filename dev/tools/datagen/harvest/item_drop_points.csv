@@ -383,6 +383,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 1015:npc:3823:1440:785:680,1015,esES,Costillar de lobo magro,npc,3823,1440,0.7854,0.6809,,
 1015:npc:3824:1440:601:717,1015,esES,Costillar de lobo magro,npc,3824,1440,0.6016,0.7172,,
 1015:npc:4274:i33:1,1015,esES,Costillar de lobo magro,npc,4274,,,,33,1
+1081:npc:1111:1437:529:640,1081,esES,Carne de araña crujiente,npc,1111,1437,0.5295,0.6409,,
 1081:npc:1195:1432:339:388,1081,esES,Carne de araña crujiente,npc,1195,1432,0.3395,0.3887,,
 1081:npc:3819:1440:359:563,1081,esES,Carne de araña crujiente,npc,3819,1440,0.3592,0.5637,,
 1081:npc:3819:1440:715:760,1081,esES,Carne de araña crujiente,npc,3819,1440,0.7158,0.7601,,
@@ -483,6 +484,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 1528:object:2724:1436:515:319,1528,esES,Un puñado de copos,object,2724,1436,0.5153,0.3191,,
 1528:object:2724:1436:517:143,1528,esES,Un puñado de copos,object,2724,1436,0.5177,0.1432,,
 1529:item:280567,1529,esES,Jade,item,280567,,,,,
+1705:npc:260803:1437:514:626,1705,esES,Piedra lunar inferior,npc,260803,1437,0.5145,0.626,,
 1712:npc:3855:i33:1,1712,esES,Pergamino de Espíritu II,npc,3855,,,,33,1
 1972:npc:474:1429:773:516,1972,esES,Escritura de Páramos de Poniente,npc,474,1429,0.7732,0.5163,,
 2070:npc:38:1429:527:515,2070,esES,Queso azul de Darnassus,npc,38,1429,0.5279,0.5154,,
@@ -508,6 +510,11 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 2075:npc:3415:1413:555:174,2075,esES,Maza de sacerdote del águila,npc,3415,1413,0.5555,0.1745,,
 2140:npc:3268:1413:550:254,2140,esES,Cuchillo de excavar de sanación,npc,3268,1413,0.5504,0.2547,,
 2239:npc:473:1429:710:806,2239,esES,El anillo del coleccionista,npc,473,1429,0.7109,0.8065,,
+2251:npc:1111:1437:529:640,2251,esES,Pata de araña babosa,npc,1111,1437,0.5295,0.6409,,
+2251:npc:1111:1437:532:649,2251,esES,Pata de araña babosa,npc,1111,1437,0.5325,0.6495,,
+2251:npc:260803:i2998:1,2251,esES,Pata de araña babosa,npc,260803,,,,2998,1
+2251:npc:260803:1437:521:645,2251,esES,Pata de araña babosa,npc,260803,1437,0.5211,0.6454,,
+2251:npc:260803:1437:523:657,2251,esES,Pata de araña babosa,npc,260803,1437,0.5234,0.6573,,
 2287:npc:117:1436:523:158,2287,esES,Anca de carne,npc,117,1436,0.5231,0.1583,,
 2287:npc:1165:1432:698:588,2287,esES,Anca de carne,npc,1165,1432,0.6983,0.5882,,
 2287:npc:1165:1432:707:669,2287,esES,Anca de carne,npc,1165,1432,0.707,0.6693,,
@@ -1142,6 +1149,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 2592:npc:268624:1413:487:504,2592,esES,Paño de lana,npc,268624,1413,0.4874,0.5043,,
 2592:npc:268624:1413:497:500,2592,esES,Paño de lana,npc,268624,1413,0.4977,0.5008,,
 2592:npc:268624:1413:497:509,2592,esES,Paño de lana,npc,268624,1413,0.4978,0.509,,
+2592:npc:275044:i2998:1,2592,esES,Paño de lana,npc,275044,,,,2998,1
 2632:npc:456:1436:388:144,2632,esES,Daga curva de poder,npc,456,1436,0.3886,0.1447,,
 2632:npc:1658:1420:523:263,2632,esES,Daga curva del mono,npc,1658,1420,0.5237,0.2634,,
 2636:npc:1165:1432:691:631,2636,esES,Ídolo de piedra grabado,npc,1165,1432,0.6913,0.6311,,
@@ -1357,6 +1365,8 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 3174:npc:264083:1412:350:97,3174,esES,Icor de araña,npc,264083,1412,0.3501,0.0973,,
 3182:npc:3819:1440:359:563,3182,esES,Seda de araña,npc,3819,1440,0.3592,0.5637,,
 3182:npc:4007:1442:535:749,3182,esES,Seda de araña,npc,4007,1442,0.535,0.7498,,
+3182:npc:260803:i2998:1,3182,esES,Seda de araña,npc,260803,,,,2998,1
+3182:npc:260803:1437:517:637,3182,esES,Seda de araña,npc,260803,1437,0.5179,0.6375,,
 3182:npc:264081:1412:333:94,3182,esES,Seda de araña,npc,264081,1412,0.3333,0.0948,,
 3184:npc:1943:1421:652:243,3184,esES,Daga gancho de sanación,npc,1943,1421,0.6522,0.2439,,
 3190:npc:471:1429:611:472,3190,esES,Palo para golpear,npc,471,1429,0.6116,0.4725,,
@@ -1456,6 +1466,13 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 3635:npc:1753:1420:580:300,3635,esES,Garra de ojo de gusano,npc,1753,1420,0.5806,0.3009,,
 3636:npc:391:1436:339:843,3636,esES,Escama de Viejo Ojosombrío,npc,391,1436,0.3393,0.8433,,
 3643:npc:1768:1421:640:119,3643,esES,Brazales Vinculahechizo,npc,1768,1421,0.6404,0.1197,,
+3667:npc:260796:i2998:1,3667,esES,Carne de crocolisco tierna,npc,260796,,,,2998,1
+3667:npc:260797:i2998:1,3667,esES,Carne de crocolisco tierna,npc,260797,,,,2998,1
+3685:npc:2559:1417:650:466,3685,esES,Huevo de raptor,npc,2559,1417,0.6505,0.4661,,
+3685:npc:260799:i2998:1,3685,esES,Huevo de raptor,npc,260799,,,,2998,1
+3685:npc:260800:i2998:1,3685,esES,Huevo de raptor,npc,260800,,,,2998,1
+3685:npc:260801:i2998:1,3685,esES,Huevo de raptor,npc,260801,,,,2998,1
+3685:npc:260802:i2998:1,3685,esES,Huevo de raptor,npc,260802,,,,2998,1
 3770:npc:3762:1440:669:508,3770,esES,Pata de cordero,npc,3762,1440,0.6694,0.5082,,
 3770:npc:3763:1440:663:561,3770,esES,Pata de cordero,npc,3763,1440,0.6637,0.5616,,
 3770:npc:3857:i33:1,3770,esES,Pata de cordero,npc,3857,,,,33,1
@@ -1481,6 +1498,8 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 4306:npc:12856:1440:722:762,4306,esES,Paño de seda,npc,12856,1440,0.7221,0.7622,,
 4306:npc:12856:1440:762:707,4306,esES,Paño de seda,npc,12856,1440,0.7622,0.7076,,
 4306:npc:264082:1412:334:73,4306,esES,Paño de seda,npc,264082,1412,0.3348,0.0736,,
+4306:npc:275044:i2998:1,4306,esES,Paño de seda,npc,275044,,,,2998,1
+4306:npc:275045:i2998:1,4306,esES,Paño de seda,npc,275045,,,,2998,1
 4359:npc:114:1436:527:224,4359,esES,Un puñado de tornillos de cobre,npc,114,1436,0.5275,0.2248,,
 4359:object:19019:1436:265:727,4359,esES,Un puñado de tornillos de cobre,object,19019,1436,0.2653,0.7276,,
 4361:npc:36:1436:485:342,4361,esES,Tubo de cobre,npc,36,1436,0.4857,0.3422,,
@@ -1502,6 +1521,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 4437:npc:1920:1421:627:624,4437,esES,Bastón de canalizador,npc,1920,1421,0.6279,0.6242,,
 4496:npc:38:1429:550:489,4496,esES,Faltriquera marrón pequeña,npc,38,1429,0.5502,0.4899,,
 4496:npc:275663:1411:588:258,4496,esES,Faltriquera marrón pequeña,npc,275663,1411,0.5882,0.2589,,
+4512:npc:2559:1417:650:466,4512,esES,Ojo de raptor de tierra alta,npc,2559,1417,0.6505,0.4661,,
 4536:npc:6:1429:487:362,4536,esES,Manzana roja lustrosa,npc,6,1429,0.4871,0.3625,,
 4536:npc:6:1429:495:358,4536,esES,Manzana roja lustrosa,npc,6,1429,0.4958,0.358,,
 4536:npc:80:1429:484:291,4536,esES,Manzana roja lustrosa,npc,80,1429,0.4843,0.2919,,
@@ -1531,6 +1551,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 4542:npc:3378:1413:493:839,4542,esES,Pan de maíz húmedo,npc,3378,1413,0.4931,0.8397,,
 4542:npc:4811:i48:1,4542,esES,Pan de maíz húmedo,npc,4811,,,,48,1
 4542:npc:4812:i48:1,4542,esES,Pan de maíz húmedo,npc,4812,,,,48,1
+4542:npc:275045:i2998:1,4542,esES,Pan de maíz húmedo,npc,275045,,,,2998,1
 4542:object:3695:1437:76:570,4542,esES,Pan de maíz húmedo,object,3695,1437,0.0767,0.5701,,
 4561:npc:1186:1432:340:356,4561,esES,Tomahawk arrancabelleras del jabalí,npc,1186,1432,0.3402,0.356,,
 4566:npc:478:1429:283:878,4566,esES,Bastón de guerra robusto del bandido,npc,478,1429,0.2834,0.8781,,
@@ -2097,9 +2118,14 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 5635:npc:4027:1442:295:693,5635,esES,Garra afilada,npc,4027,1442,0.2955,0.6937,,
 5635:npc:4067:1442:313:127,5635,esES,Garra afilada,npc,4067,1442,0.3138,0.1276,,
 5635:npc:4067:1442:322:100,5635,esES,Garra afilada,npc,4067,1442,0.3222,0.1007,,
+5635:npc:260799:i2998:1,5635,esES,Garra afilada,npc,260799,,,,2998,1
+5635:npc:260800:i2998:1,5635,esES,Garra afilada,npc,260800,,,,2998,1
+5635:npc:260801:i2998:1,5635,esES,Garra afilada,npc,260801,,,,2998,1
+5635:npc:260802:i2998:1,5635,esES,Garra afilada,npc,260802,,,,2998,1
 5686:npc:4273:1440:620:512,5686,esES,Cabeza de Ordanus,npc,4273,1440,0.6206,0.5129,,
 5734:npc:3988:1442:627:540,5734,esES,Planos de la Súper Segadora 6000,npc,3988,1442,0.627,0.5404,,
 5736:npc:4202:1442:635:398,5736,esES,Brazo mecánico de Gerenzo,npc,4202,1442,0.6353,0.398,,
+5774:npc:260810:i2998:1,5774,esES,Patrón: talega de seda verde,npc,260810,,,,2998,1
 5784:npc:127:1436:344:847,5784,esES,Escama de múrloc babosa,npc,127,1436,0.3442,0.8474,,
 5784:npc:517:1436:267:720,5784,esES,Escama de múrloc babosa,npc,517,1436,0.2676,0.7209,,
 5784:npc:517:1436:343:849,5784,esES,Escama de múrloc babosa,npc,517,1436,0.3436,0.8496,,
@@ -2184,6 +2210,9 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 6547:npc:1915:1421:631:634,6547,esES,Guanteletes de soldado de intelecto,npc,1915,1421,0.6316,0.6342,,
 6554:object:2849:1442:724:631,6554,esES,Guantes de bardo de la ballena,object,2849,1442,0.7249,0.631,,
 6584:npc:5932:1442:623:551,6584,esES,Túnica de exploración del jabalí,npc,5932,1442,0.6238,0.5518,,
+6584:npc:260799:i2998:1,6584,esES,Túnica de exploración de fuerza,npc,260799,,,,2998,1
+6598:npc:260804:i2998:1,6598,esES,Rodela Derviche del tigre,npc,260804,,,,2998,1
+6605:npc:260804:i2998:1,6605,esES,Guantes Derviche del bandido,npc,260804,,,,2998,1
 6633:npc:3886:i33:1,6633,esES,Rebanadora de carnicero,npc,3886,,,,33,1
 6661:npc:3274:1413:524:465,6661,esES,Receta: delicia desviada sabrosa,npc,3274,1413,0.5244,0.4651,,
 6684:object:68865:1413:623:376,6684,esES,Vara de mando de Husmeador,object,68865,1413,0.6236,0.3765,,
@@ -2272,6 +2301,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 10939:item:15017,10939,esES,Esencia mágica superior,item,15017,,,,,
 10939:item:15241,10939,esES,Esencia mágica superior,item,15241,,,,,
 10939:item:15248,10939,esES,Esencia mágica superior,item,15248,,,,,
+10939:item:15249,10939,esES,Esencia mágica superior,item,15249,,,,,
 10939:item:15259,10939,esES,Esencia mágica superior,item,15259,,,,,
 10939:item:15445,10939,esES,Esencia mágica superior,item,15445,,,,,
 10939:item:15452,10939,esES,Esencia mágica superior,item,15452,,,,,
@@ -2344,12 +2374,15 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 10940:item:15309,10940,esES,Polvo extraño,item,15309,,,,,
 10940:item:15449,10940,esES,Polvo extraño,item,15449,,,,,
 10940:item:15497,10940,esES,Polvo extraño,item,15497,,,,,
+10940:item:15498,10940,esES,Polvo extraño,item,15498,,,,,
 10940:item:15500,10940,esES,Polvo extraño,item,15500,,,,,
 10940:item:15515,10940,esES,Polvo extraño,item,15515,,,,,
 10940:item:15925,10940,esES,Polvo extraño,item,15925,,,,,
 10940:item:15945,10940,esES,Polvo extraño,item,15945,,,,,
 10940:item:16607,10940,esES,Polvo extraño,item,16607,,,,,
 10940:item:16981,10940,esES,Polvo extraño,item,16981,,,,,
+10940:item:16985,10940,esES,Polvo extraño,item,16985,,,,,
+10940:item:251486,10940,esES,Polvo extraño,item,251486,,,,,
 10940:item:276887,10940,esES,Polvo extraño,item,276887,,,,,
 10940:item:277289,10940,esES,Polvo extraño,item,277289,,,,,
 10940:item:281267,10940,esES,Polvo extraño,item,281267,,,,,
@@ -2357,6 +2390,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 10940:item:281315,10940,esES,Polvo extraño,item,281315,,,,,
 10940:item:283259,10940,esES,Polvo extraño,item,283259,,,,,
 10940:item:286730,10940,esES,Polvo extraño,item,286730,,,,,
+10978:item:2034,10978,esES,Fragmento de luz trémula pequeño,item,2034,,,,,
 10978:item:3313,10978,esES,Fragmento de luz trémula pequeño,item,3313,,,,,
 10978:item:5306,10978,esES,Fragmento de luz trémula pequeño,item,5306,,,,,
 10978:item:6226,10978,esES,Fragmento de luz trémula pequeño,item,6226,,,,,
@@ -2365,20 +2399,28 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 10978:item:10919,10978,esES,Fragmento de luz trémula pequeño,item,10919,,,,,
 10978:item:12983,10978,esES,Fragmento de luz trémula pequeño,item,12983,,,,,
 10978:item:14129,10978,esES,Fragmento de luz trémula pequeño,item,14129,,,,,
+10978:item:251534,10978,esES,Fragmento de luz trémula pequeño,item,251534,,,,,
 10978:item:271207,10978,esES,Fragmento de luz trémula pequeño,item,271207,,,,,
 10978:item:279867,10978,esES,Fragmento de luz trémula pequeño,item,279867,,,,,
 10998:item:6574,10998,esES,Esencia astral inferior,item,6574,,,,,
+10998:item:9771,10998,esES,Esencia astral inferior,item,9771,,,,,
 10998:item:14747,10998,esES,Esencia astral inferior,item,14747,,,,,
 11082:item:6667,11082,esES,Esencia astral superior,item,6667,,,,,
 11082:item:15891,11082,esES,Esencia astral superior,item,15891,,,,,
+11082:item:270030,11082,esES,Esencia astral superior,item,270030,,,,,
 11082:item:273654,11082,esES,Esencia astral superior,item,273654,,,,,
+11083:item:3069,11083,esES,Polvo de alma,item,3069,,,,,
 11083:item:3324,11083,esES,Polvo de alma,item,3324,,,,,
+11083:item:4705,11083,esES,Polvo de alma,item,4705,,,,,
 11083:item:5355,11083,esES,Polvo de alma,item,5355,,,,,
 11083:item:6664,11083,esES,Polvo de alma,item,6664,,,,,
+11083:item:7415,11083,esES,Polvo de alma,item,7415,,,,,
+11083:item:11995,11083,esES,Polvo de alma,item,11995,,,,,
 11083:item:14163,11083,esES,Polvo de alma,item,14163,,,,,
 11083:item:14755,11083,esES,Polvo de alma,item,14755,,,,,
 11083:item:16740,11083,esES,Polvo de alma,item,16740,,,,,
 11083:item:16990,11083,esES,Polvo de alma,item,16990,,,,,
+11083:item:17695,11083,esES,Polvo de alma,item,17695,,,,,
 11083:item:281673,11083,esES,Polvo de alma,item,281673,,,,,
 11084:item:6901,11084,esES,Fragmento con luz trémula grande,item,6901,,,,,
 11084:item:6908,11084,esES,Fragmento con luz trémula grande,item,6908,,,,,
@@ -2394,6 +2436,9 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 11127:object:164662:1420:318:619,11127,esES,Mercancías desperdiciadas,object,164662,1420,0.3187,0.6196,,
 11127:object:164662:1420:326:612,11127,esES,Mercancías desperdiciadas,object,164662,1420,0.3268,0.6126,,
 11127:object:164662:1420:327:632,11127,esES,Mercancías desperdiciadas,object,164662,1420,0.3278,0.6323,,
+11138:item:16887,11138,esES,Fragmento resplandeciente pequeño,item,16887,,,,,
+11138:item:273027,11138,esES,Fragmento resplandeciente pequeño,item,273027,,,,,
+11138:item:273029,11138,esES,Fragmento resplandeciente pequeño,item,273029,,,,,
 11143:object:161752:1413:557:71,11143,esES,Engranaje,object,161752,1413,0.5575,0.0717,,
 11143:object:161752:1413:560:97,11143,esES,Engranaje,object,161752,1413,0.5601,0.0975,,
 11143:object:161752:1413:564:74,11143,esES,Engranaje,object,161752,1413,0.5648,0.0746,,
@@ -2417,6 +2462,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 11583:object:171938:1411:452:711,11583,esES,Manzana de cactus,object,171938,1411,0.4527,0.7118,,
 11583:object:171938:1411:457:632,11583,esES,Manzana de cactus,object,171938,1411,0.4573,0.6321,,
 11583:object:171938:1411:459:629,11583,esES,Manzana de cactus,object,171938,1411,0.4597,0.6296,,
+12037:npc:260796:i2998:1,12037,esES,Carne misteriosa,npc,260796,,,,2998,1
 12223:npc:1553:1420:576:567,12223,esES,Ala de murciélago carnosa,npc,1553,1420,0.5762,0.5675,,
 12223:npc:1553:1420:586:552,12223,esES,Ala de murciélago carnosa,npc,1553,1420,0.5861,0.5521,,
 12223:npc:1554:1420:756:487,12223,esES,Ala de murciélago carnosa,npc,1554,1420,0.7567,0.4873,,
@@ -2652,6 +2698,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 211787:npc:732:1429:799:567,211787,esES,Pergamino: LOWER PING WHOMEVER,npc,732,1429,0.7997,0.5677,,
 211853:npc:1165:1432:708:678,211853,esES,Pergamino: VOCE WELL,npc,1165,1432,0.7082,0.6789,,
 211853:npc:4829:i48:1,211853,esES,Pergamino: VOCE WELL,npc,4829,,,,48,1
+211853:npc:260803:1437:514:626,211853,esES,Pergamino: VOCE WELL,npc,260803,1437,0.5145,0.626,,
 211854:npc:122:1436:451:783,211854,esES,Pergamino: OMIT KESA,npc,122,1436,0.4511,0.7837,,
 211854:npc:3819:1440:745:701,211854,esES,Pergamino: OMIT KESA,npc,3819,1440,0.7451,0.7012,,
 211854:npc:4805:i48:1,211854,esES,Pergamino: OMIT KESA,npc,4805,,,,48,1
@@ -2780,6 +2827,9 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 269719:object:640104:1413:453:139,269719,esES,Presa de caza atrapada,object,640104,1413,0.4533,0.1398,,
 269719:object:640104:1413:469:131,269719,esES,Presa de caza atrapada,object,640104,1413,0.4696,0.1311,,
 270151:npc:262119:1413:417:153,270151,esES,Órdenes de Benedict,npc,262119,1413,0.4178,0.1537,,
+270866:npc:260326:i2998:1,270866,esES,Reliquia titánica,npc,260326,,,,2998,1
+271100:npc:260800:i2998:1,271100,esES,Carne de raptor de la espesura,npc,260800,,,,2998,1
+271100:npc:260801:i2998:1,271100,esES,Carne de raptor de la espesura,npc,260801,,,,2998,1
 271205:npc:250660:i2999:1,271205,esES,Huesos de abominación,npc,250660,,,,2999,1
 271209:npc:256097:i2999:1,271209,esES,Leotardos huesóxido,npc,256097,,,,2999,1
 271211:npc:256035:i2999:1,271211,esES,Botos viles,npc,256035,,,,2999,1
@@ -2788,6 +2838,10 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 271350:npc:1973:1421:583:719,271350,esES,Alma torturada,npc,1973,1421,0.5839,0.7199,,
 272999:npc:11517:i389:1,272999,esES,Ballesta barbárica,npc,11517,,,,389,1
 273007:npc:11519:i389:1,273007,esES,Botos de sima,npc,11519,,,,389,1
+273024:npc:260322:i2998:1,273024,esES,Zapatillas de ojo brillante,npc,260322,,,,2998,1
+273025:npc:260325:i2998:1,273025,esES,Grebas de garra de raptor,npc,260325,,,,2998,1
+273027:npc:260325:i2998:1,273027,esES,Mirada de raptor,npc,260325,,,,2998,1
+273029:npc:260326:i2998:1,273029,esES,Rifle largo de vista de gólem,npc,260326,,,,2998,1
 273181:npc:264081:1412:323:106,273181,esES,Seda cristalina,npc,264081,1412,0.3239,0.1064,,
 273181:npc:264081:1412:327:88,273181,esES,Seda cristalina,npc,264081,1412,0.3275,0.0887,,
 273181:npc:264081:1412:329:80,273181,esES,Seda cristalina,npc,264081,1412,0.3297,0.0805,,
@@ -2913,6 +2967,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 280911:npc:712:1433:112:641,280911,esES,Collera con pinchos,npc,712,1433,0.1123,0.6419,,
 281300:object:673933:1458:539:492,281300,esES,Hierba ampolla,object,673933,1458,0.5391,0.492,,
 283259:npc:12432:1421:539:516,283259,esES,Mandiletes de piel de oso,npc,12432,1421,0.5396,0.516,,
+284844:npc:275046:i2998:1,284844,esES,Informe Faucedraco,npc,275046,,,,2998,1
 286008:npc:275662:1411:588:224,286008,esES,Aleta espinosa de naga,npc,275662,1411,0.5884,0.2241,,
 286008:npc:275662:1411:588:250,286008,esES,Aleta espinosa de naga,npc,275662,1411,0.588,0.2503,,
 286008:npc:275662:1411:591:249,286008,esES,Aleta espinosa de naga,npc,275662,1411,0.5913,0.2496,,

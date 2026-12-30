@@ -27,6 +27,9 @@ pack.categories.meetingstones = function()
 			[1436] = {
 				{ "meetingstone", 4153, 7223, { 799 } },
 			},
+			[1437] = {
+				{ "meetingstone", 5374, 6601, { 1981 } },
+			},
 			[1440] = {
 				{ "meetingstone", 1530, 1554, { 801, 1604 } },
 			},
@@ -52,6 +55,7 @@ pack.categories.meetingstones = function()
 			[828] = { enUS = "Scarlet Monastery - Cathedral", esES = "Monasterio Escarlata - Catedral", esMX = "Monasterio Escarlata - Catedral" },
 			[829] = { enUS = "Scarlet Monastery - Library", esES = "Monasterio Escarlata - Biblioteca", esMX = "Monasterio Escarlata - Biblioteca" },
 			[1604] = { enUS = "Blackfathom Deeps", esES = "Cavernas de Brazanegra", esMX = "Cavernas de Brazanegra" },
+			[1981] = { enUS = "Excavation Site: Wetlands", esES = "Excavación: Los Humedales", esMX = "Sitio de Excavación: Los Humedales" },
 			[1982] = { enUS = "Ruins of Lordaeron", esES = "Ruinas de Lordaeron", esMX = "Ruinas de Lordaeron" },
 			[1983] = { enUS = "City of Dalaran", esES = "Ciudad de Dalaran", esMX = "Ciudad de Dalaran" },
 			[1984] = { enUS = "Hall of Thanes", esES = "Salón de los Feudales", esMX = "Salón de Señores Feudales" },

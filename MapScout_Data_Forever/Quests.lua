@@ -13,7 +13,9 @@ pack.categories.quests = function()
 		--   rewards, choices, required = { { itemID, count } },
 		--   objectives = { { type ("item", "monster", "object", "event", "log"...), amount } },
 		--   givers, enders = { { "npc"|"object", id } },
-		--   texts = { [locale] = { title, text, objective, progress, completion,
+		--   factions = { "Alliance", "Horde" } (of the players who had it, #743),
+		--   texts = { [locale] = { title, text, objective, progress, completion, zone (the quest
+		--     log's heading: its zone or dungeon, #743),
 		--     objectives = { text of each objective, "" when unknown } } } }
 		--   play = { minutes (the median played from accepting to handing in), handins (timed),
 		--     deaths (players killed with it in their log), players (different ones who sent
@@ -313,11 +315,13 @@ pack.categories.quests = function()
 				xp = 2000,
 				objectives = { { "monster", 12 }, { "event", 1 } },
 				givers = { { "npc", 12737 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Paso del Espolón bloqueado",
 						text = "Si quieres ser de utilidad, ¿por qué no haces algo para remediar la situación cerca de El Paso del Espolón?\n\nEl transporte entre Vallefresno y El Espolón está paralizado porque el lago está cobrando vida y ataca a cualquiera que se acerque... lo que significa a cualquiera que utilice el paso. Lo que sería aún más útil que poner firmes a los elementales de agua allí sería tener a alguien rastreando la glorieta del Lago Mystral, la que tiene una vista ininterrumpida de la avanzada de la Alianza en ese lugar.\n\n¿Te apetece ser útil?",
 						objective = "Envía 12 elementales de agua podrida al Lago Mystral que esperan al este de El Paso del Espolón y al suroeste del Puesto del Hachazo.\n\nExplora la glorieta que está en el Lago Mystral y que domina la cercana avanzada de la Alianza.\n\nVuelve junto a Mastok Sibilante en el Puesto del Hachazo, Vallefresno.",
+						zone = "Vallefresno",
 						objectives = { "Elemental de agua podrida", "Explora la glorieta que está en el Lago Mystral y que domina la cercana avanzada de la Alianza." },
 					},
 				},
@@ -1525,11 +1529,13 @@ pack.categories.quests = function()
 				xp = 1950,
 				objectives = { { "monster", 12 }, { "monster", 12 } },
 				givers = { { "npc", 12757 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Entre una roca y un Piel de Cardo",
 						text = "¡Los furbolgs Piel de Cardo son una amenaza para nuestra expansión! El Poblado Piel de Cardo, al este, obstruye nuestro paso entre este lugar y el Puesto del Hachazo. Es un camino que rodearía el pueblo de Astranaar; sin él, ofrecemos a la Alianza una vía más para la expansión.\n\n$N, no podemos permitir... ¡un hueco en el camino de expansión!\n\nVe al Poblado Piel de Cardo y acaba con los furbolgs. Recibirás una compensación por esta tarea y lo que es más importante, ¡estarás cumpliendo con tu deber para con la Horda!",
 						objective = "Ejecuta a 12 vengadores Piel de Cardo y a 12 chamanes Piel de Cardo; la mayoría se encuentran al este de La Ensenada de Zoram en el Poblado Piel de Cardo. Cuando lo hayas logrado, vuelve junto a Karang Amakkar en la Avanzada de Zoram'gar, Vallefresno.",
+						zone = "Vallefresno",
 						objectives = { "Vengador Piel de Cardo", "Chamán Piel de Cardo" },
 					},
 				},
@@ -3355,6 +3361,80 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[639] = {
+				money = 4000,
+				xp = 2850,
+				givers = { { "npc", 2703 } },
+				texts = {
+					esES = {
+						title = "El sigilo de Strom",
+						text = "En tiempos ancestrales, los trols lucharon contra el Imperio Arathoriano y contra nuestro más temible adversario Lord Ignaeus de Strom, al que llamaban Aterratrols. Acudía a la batalla empuñando a Trol'kalar, verdugo de troles en su antigua lengua.\n\nPero ahora la estirpe de Aterratrols se ha debilitado, su bastión está en ruinas.\n\nLa espada está protegida por varios sigilos que se dividieron entre los supervivientes de Stromgarde, debemos recuperarlos.\n\nLa Hermandad se llevó el primero, lo custodia uno de sus hombres de Stromgarde.",
+						objective = "Consigue el sigilo de Strom para Zengu en Sentencia.",
+					},
+				},
+			},
+			[655] = {
+				level = 34,
+				xp = 270,
+				next = 672,
+				givers = { { "npc", 2792 } },
+				enders = { { "npc", 2706 } },
+				play = { minutes = 1, handins = 1, deaths = 0, players = 1 },
+				texts = {
+					esES = {
+						title = "Sentencia",
+						text = "Lo recuerdo como si fuera ayer... Tantos años sin esperanza. Con la madera y el acero ligándome a este terrible lugar. ¡Y por fin, por fin! Ahí estaba el Jefe. Mazohecatombe, con sus agoreras placas y su martillo de guerra en alto.\n\nFue terrible... Que el golpe asestado por la mano de un cobarde acabara con nuestro héroe más admirado. Cargó por detrás con su caballo y lo atravesó con su lanza... Yo caí de rodillas. ¿Qué esperanza nos quedaba? ¿Qué esperanza nos queda...?",
+						objective = "Habla con Tor'gan en Sentencia.",
+						completion = "Ah, hablas de Gor'mul. Sí, por lo que cuenta, parece que nunca se repuso de la muerte de Martillo Maldito.\n\nGor'mul estuvo cautivo aquí cuando Thrall y Orgrim luchaban para liberar el campamento pero cuando la tierra tembló y nuestros hermanos escaparon, él se quedó atrás. Estuvo vagando en soledad durante años sin rumbo ni objetivo hasta que volvimos para asentarnos aquí en Sentencia.",
+					},
+				},
+			},
+			[671] = {
+				level = 33,
+				xp = 2650,
+				objectives = { { "item", 10 } },
+				givers = { { "npc", 2706 } },
+				enders = { { "npc", 2706 } },
+				texts = {
+					esES = {
+						title = "Magia demoníaca",
+						text = "He notado algo extraño en el aire... un sentimiento que me hace hervir la sangre. Algo sospechaba. Me puse en camino para encontrar el origen de mi desasosiego y descubrí al oeste, en la Mansión Redilnorte, restos residuales de un conjuro demoníaco. Conforme me acercaba, me empezó a hervir la sangre y crecía mi rabia.\n\nDescubrí en el suelo un amuleto de sangrita, que se usa para conjuros demoníacos. Aunque, el que encontré estaba agotado. Necesitaré otro para poder investigar pero no me atrevo a volver a la mansión. ¿Podrías traerme alguno?",
+						objective = "Consigue 10 amuletos de sangrita para Tor'gan en Sentencia.",
+						objectives = { "Amuleto de Petrosangre" },
+					},
+				},
+			},
+			[672] = {
+				level = 34,
+				xp = 2700,
+				objectives = { { "item", 10 } },
+				givers = { { "npc", 2706 } },
+				enders = { { "npc", 2706 } },
+				factions = { "Horde" },
+				texts = {
+					esES = {
+						title = "El despertar de los espíritus",
+						text = "Tratamos de tranquilizarlo, alegrarlo, contarle historias de nuestra poderosa ciudad de Orgrimmar en Kalimdor, pero nada lo motivaba.\n\nRelatos de nuestro joven Jefe de Guerra, Thrall, que lleva la armadura y el martillo de Orgrim... pero, quizás... ¡Quizás! Una prueba de nuestra recién encontrada magia chamán le devolvería la esperanza. ¡Merece la pena intentarlo!\n\nUn pequeño objeto que podríamos hacer para él, sí... Tráeme unos ojos de raptor y veré lo que puedo hacer.",
+						objective = "Consigue 10 ojos de raptor de las Tierras Altas de los zancudos y de los vándalos de las Tierras Altas para Tor'gan en Sentencia.",
+						zone = "Tierras Altas de Arathi",
+						objectives = { "Ojo de raptor de tierra alta" },
+					},
+				},
+			},
+			[677] = {
+				level = 32,
+				xp = 2550,
+				objectives = { { "monster", 10 }, { "monster", 10 }, { "monster", 8 } },
+				givers = { { "npc", 2771 } },
+				texts = {
+					esES = {
+						title = "Un llamamiento a las armas",
+						text = "Los trols Secacorteza y los ogros Puño de Roca de Arathi se han unido para arrebatarnos esta tierra, pero no dejaremos nuestro sino en sus manos ni en las de nadie más. Los ejecutaremos y les demostraremos que este lugar es nuestro hogar.\n\nLos trols nos han traicionado; los ogros nos usarían de comida y de cama si les dejásemos, eso jamás ocurrirá.\n\nEmpezamos el ataque sobre los trols Secacorteza al sur de este lugar. Ejecútalos por docenas y regresa solo cuando sus campamentos estén bañados en sangre.",
+						objective = "Mata a 10 lanzahachas Secacortezas, 10 cazadores de cabezas y 8 médicos brujas y vuelve junto a Bombo Vil en la avanzada de Sentencia.",
+						objectives = { "Lanzahachas Secacorteza", "Rebanacabezas Secacorteza", "Médico brujo Secacorteza" },
+					},
+				},
+			},
 			[744] = {
 				level = 11,
 				xp = 440,
@@ -5008,11 +5088,13 @@ pack.categories.quests = function()
 				choices = { { 6505, 1 }, { 6504, 1 }, { 270018, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 }, { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 5770 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Líderes del Colmillo",
 						text = "Los druidas de las Cuevas de los Lamentos, los Druidas del colmillo, son una aberración. Fueron parte de una orden de nobles druidas que pretendían sanar Los Baldíos, pero ahora tan solo pretender cambiar esta tierra para amoldarla a sus propios y retorcidos sueños.\n\nLos Druidas del comillo tienen cuatro líderes, y cada uno de ellos posee una gema de sueño. ¡Sus rostros aún me siguen atormentando! Derrota a los líderes y tráeme sus gemas. Así Los Baldíos recuperarán la paz.\n\nVete, $N. Los encontrarás escondidos en las profundidades de las Cuevas de los Lamentos.",
 						objective = "Lleva las gemas de Cobrahn, Anacondra, Pythas y Serpentis a Nara Bravacrín en Cima del Trueno.",
+						zone = "Cuevas de los Lamentos",
 						objectives = { "Gema de Cobrah", "Gema de Anacondra", "Gema de Pythas", "Gema de Serpentis" },
 					},
 				},
@@ -5291,11 +5373,13 @@ pack.categories.quests = function()
 				rewards = { { 6669, 1 }, { 6670, 1 }, { 6671, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 4198 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "El Cubil",
 						text = "Los druidas construyeron el Cubil del Espolón, en la Cima del Espolón, y allí guardan poderosos objetos.\n\nDiseñaron un complejo sistema para mantener a estos objetos alejados de manos equivocadas.\n\nPor fortuna, he logrado... extraer algunos detalles de uno al que he interrogado.\n\nEn una antorcha de la entrada al cubil encontrarás la Llave del Guardián. Con ésta podrás abrir los cofres del Cubil. Los objetos que obtengas te permitirán abrir su tesoro, ubicado en una de las zonas centrales.",
 						objective = "Ve a El Cubil, en la Cima del Espolón. Utiliza la Llave del Guardián y consigue los objetos ocultos del druida. Utiliza esos objetos para abrir el tesoro de El Cubil del Espolón.",
+						zone = "Sierra Espolón",
 						objectives = { "Llave de durmiente", "Llave garra", "Llave de la carretilla" },
 					},
 				},
@@ -5431,11 +5515,13 @@ pack.categories.quests = function()
 				choices = { { 4197, 1 }, { 6742, 1 }, { 6725, 1 } },
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 4451 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Un destino vengador",
 						text = "Cairne es un líder noble que ha unido a nuestro pueblo aquí en Cima del Trueno.\n\nPero no puedo perdonar a aquellos que nos han echado de nuestras tierras ancestrales. Mi pueblo habitó en los Baldíos del Sur durante décadas, una tierra que era sagrada para nosotros, hasta que numerosos enemigos nos expulsaron de ellas.\n\nEl destino le depara venganza a Charlga Filonavaja, que tiene a un ejército congregado en Horado Rajacieno.\n\nTráeme el corazón de Filonavaja y podré morir en paz, $N.",
 						objective = "Llévale el corazón de Filonavaja a Auld Picopiedra, que está en Cima del Trueno.",
+						zone = "Horado Rajacieno",
 						objectives = { "Corazón de Filonavaja" },
 					},
 				},
@@ -5445,11 +5531,13 @@ pack.categories.quests = function()
 				xp = 6950,
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 2055 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Guano del Horado",
 						text = "Como puedes comprobar, $N, tenemos unos interesantes experimentos entre manos aquí en la Sociedad Real de Boticarios.\n\nDado que yo soy el maestro aquí, mi trabajo consiste en supervisar nuestros proyectos de alquimia más ambiciosos. ¡Hay tanto trabajo y tan poco tiempo!\n\nParece que tienes muchos kilómetros a tus espaldas, $C, así que quizás puedas ayudarnos.\n\nNecesito una sustancia no muy común y un tanto nauseabunda que proviene de una extraña especie de murciélagos que solo se encuentran en ese agujero apestoso conocido como Horado Rajacieno. Tráeme el guano de los murciélagos del Horado para que podamos ponernos manos a la obra.",
 						objective = "Llévale una pila de guano del Horado al maestro boticario Faranell de Entrañas.",
+						zone = "Horado Rajacieno",
 						objectives = { "Kraul Guano" },
 					},
 				},
@@ -5475,12 +5563,14 @@ pack.categories.quests = function()
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 3441 } },
 				enders = { { "npc", 3441 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Metaleador",
 						text = "A veces se caza para conseguir alimento, otras por honor e incluso se puede cazar para aprender las lecciones que enseña la Madre Tierra.\n\nPero la caza que yo te encargo no pertenece a ninguno de estos tipos. Se trata de matar a una criatura que no cuenta con la bendición de la Madre Tierra.\n\nLa hiena Metaleador vaga por Las Mil Agujas, al sur de Los Baldíos. Es un tirano que intenta atraer a otras hienas y que infunde miedo a otras criaturas más pacíficas, provocando un derramamiento de sangre.\n\nEncuentra a Metaleador, $N. Encuéntralo y derrótalo.",
 						objective = "Llévale la costilla de Metaleador a Melor Pezuñapétrea, que está en Cima del Trueno.",
 						progress = "¿Has derrotado a Metaleador, $N?",
+						zone = "Cima del Trueno",
 						objectives = { "Costilla de Metaleador" },
 					},
 				},
@@ -5562,11 +5652,13 @@ pack.categories.quests = function()
 				choices = { { 4443, 1 }, { 2032, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 4486 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Robar a un ladrón…",
 						text = "¡Desgraciada! ¡Canalla! Kenata sigue viva, y su familia está sana y sigue prosperando mientras yo sufro. ¡Renegados tenían que ser!\n\nMi familia ha muerto debido a la peste. Arruinaron nuestra finca durante la guerra, la saquearon y le plantaron fuego. Y después de todo esto, ella y sus despreciables hijos tuvieron el descaro de robar las únicas posesiones de valor que me quedaban.\n\nYa no me preocupa lo que me fue robado. ¡Lo que quiero ahora son sus cabezas!\n\n¡Mátalos por mí! Ve a la Granja de los Dabyrie en Arathi, al nordeste del Refugio de la Zaga.",
 						objective = "Llévale las cabezas de Kenata, Fardel y Marcel Dabyrie a Genavie Callow, que está en Entrañas.",
+						zone = "Entrañas",
 						objectives = { "Cabeza de Kenata", "Cabeza de Marcel", "Cabeza de Fardel" },
 					},
 				},
@@ -5631,12 +5723,14 @@ pack.categories.quests = function()
 				objectives = { { "item", 6 }, { "item", 1 }, { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 3446 } },
 				enders = { { "npc", 3446 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Los tubérculos hojazul",
 						text = "Los tubérculos hojazul son muy apreciados en todo el mundo. Pero son muy raros. Solo se encuentran aquí, en Los Baldíos, enterrados profundamente en Horado Rajacieno.\n\n¡Y es imposible encontrarlos a no ser que sepas dónde mirar! Por eso he amaestrado husmeadores taltuza para que los busquen. Tienen un olfato extraordinario, huelen los tubérculos a una distancia de 50 pasos.\n\nNo será fácil, pero si me traes tubérculos te pagaré muy bien.",
 						objective = "Coge un cajón agujereado.\nCoge una vara de mando de Husmeador.\nLee el manual del propietario del Husmeador. \n\nCuando llegues a Horado Rajacieno, usa el cajón agujereado para invocar un husmeador taltuza; usa la vara para que busque tubérculos. \n\nLleva 6 tubérculos hojazul, la vara de mando de Husmeador y el cajón agujereado a Mebok Mizzyrix a Trinquete.",
 						progress = "¿Traes los tubérculos?",
+						zone = "Horado Rajacieno",
 						objectives = { "Tubérculo hojazul", "Cajón con agujeros", "Manual de propietario del Husmeador", "Vara de mando de Husmeador" },
 					},
 				},
@@ -5700,11 +5794,13 @@ pack.categories.quests = function()
 				level = 32,
 				xp = 650,
 				givers = { { "npc", 3389 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Los Kolkar de Desolace",
 						text = "Los centauros Kolkar viven en Desolace y sus fuerzas se han extendido hasta Los Baldíos. Es un hecho. Por eso tenemos agentes de la Horda lidiando con ellos allí.\n\nPero mientras los centauros conserven su fuerza en Desolace, seguirán siendo una amenaza. Es hora de que nos deshagamos de esa amenaza.\n\nHabla con Felgur Twocuts. Está en el Campamento del Espíritu Errante, en Desolace. Fue enviado a reunir información sobre los centauros. Él sabrá cuál es la mejor manera de tratar con los Kolkar de Desolace.",
 						objective = "Habla con Felgur Doscortes. Está en el Campamento del Espíritu Errante, en Desolace.",
+						zone = "Desolace",
 					},
 				},
 			},
@@ -5728,11 +5824,13 @@ pack.categories.quests = function()
 				level = 30,
 				xp = 1200,
 				givers = { { "npc", 5640 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Las relaciones de la Alianza",
 						text = "A medida que la Alianza avanza en Kalimdor, podría extenderse la errónea creencia de que la Horda ha pactado con la Legión Ardiente. El Jefe de Guerra no puede permitirlo y me ha autorizado a atajar estas creencias erróneas.\n\nTengo agentes en la región de Desolace, en el Campamento del Espíritu Errante que está al norte del Cementerio de Kodos. Para encontrarlo, ve hacia el sur desde La Vega Carbonizada, en Sierra Espolón. Cuando llegues, busca a Takata Hojacero.",
 						objective = "Habla con Takata Hojacero en Desolace.",
+						zone = "Orgrimmar",
 					},
 				},
 			},
@@ -5779,12 +5877,14 @@ pack.categories.quests = function()
 				objectives = { { "monster", 7 }, { "monster", 7 }, { "monster", 7 }, { "monster", 7 } },
 				givers = { { "npc", 5768 } },
 				enders = { { "npc", 5768 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Erradicación de descarriados",
 						text = "Naralex tiene un fin muy noble.\n\nNuestro gran líder aspiraba a entrar en el Sueño Esmeralda y a ayudar a que estas duras tierras volvieran a convertirse en el exuberante bosque que fueron un día. Pero algo fue terriblemente mal.\n\nEl sueño de Naralex se convirtió en pesadilla y criaturas corruptas comenzaron a habitar las cavernas.\n\nMientras algunos discípulos de Naralex se esfuerzan por despertar a nuestro maestro, yo me ocupo de librar a las cuevas de esas malvadas bestias.\n\nAventúrate a las cavernas, $N, y erradica esa prole descarriada.",
 						objective = "Ebru de las Cuevas de los Lamentos quiere que mates 7 devastadores descarriados, 7 víboras descarriadas, 7 arrastrados descarriados y 7 colminfernos descarriados.",
 						progress = "$N, nosotros, los discípulos de Naralex, necesitamos tu ayuda. Nuestro número se está reduciendo mientras nuestro maestro sigue atrapado en su tormentosa pesadilla. No tenemos las fuerzas necesarias para enfrentarnos a las criaturas corruptas que viven ahora en las cavernas.\n\nTe lo ruego, ¡entra en las cuevas y combate a esas criaturas descarriadas!",
+						zone = "Cuevas de los Lamentos",
 						objectives = { "Devastador descarriado", "Víbora descarriada", "Arrastrado descarriado", "Colminferno descarriado" },
 					},
 				},
@@ -5944,11 +6044,13 @@ pack.categories.quests = function()
 				choices = { { 9623, 1 }, { 9624, 1 }, { 9625, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 3412 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Las guerras de la plataforma",
 						text = "Hasta hace dos años, la tecnología gnómica solo servía para echarse unas risas. Las cosas han cambiado mucho; han construido una plataforma mejor que todas las nuestras juntas. ¡Quiero los planos!\n\nEstán en una caja fuerte cerca del mekigeniero Termochufe. Para empeorar las cosas, él es el único que sabe la combinación.\n\nHaz lo que sea por conseguirla, $N. ¡Tienes que abrir la caja y traerme los planos!",
 						objective = "Consigue la combinación de la caja fuerte de Termochufe en Gnomeregan y lleva los planos de la plataforma a Nogg a Orgrimmar.",
+						zone = "Gnomeregan",
 						objectives = { "Planos de torre", "Combinación de la caja fuerte de Termochufe" },
 					},
 				},
@@ -5956,11 +6058,13 @@ pack.categories.quests = function()
 			[2842] = {
 				level = 35,
 				xp = 280,
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Scooty, ingeniero jefe",
 						text = "En cuanto Kernobee nos avisó de lo de la plataforma gnómica, Scooty y yo empezamos a trabajar en el Transpoliportador 6000. Es el medio más seguro y rápido para ir a Gnomeregan.\n\nYa está a punto para despegar. Si quieres probarlo, ve a Bahía del Botín y habla con Scooty en la alcándara de jinete de Viento. Para ir a Bahía del Botín tienes que coger el barco en Trinquete.\n\nPor supuesto, puedes ir a Gnomeregan cruzando las montañas de Dun Morogh, que están infestadas de enanos.",
 						objective = "Habla con Scooty en Bahía del Botín.",
+						zone = "Gnomeregan",
 					},
 				},
 			},
@@ -6505,12 +6609,14 @@ pack.categories.quests = function()
 				objectives = { { "item", 1 } },
 				givers = { { "object", 176115 } },
 				enders = { { "npc", 10537 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "SE BUSCA: Arnak Tótem Siniestro",
 						text = "Se busca: Arnak Tótem Siniestro\n\nSe busca a Arnak el Paria por los atroces crímenes de asesinato y secuestro. Quienes tengan la valentía de traer a este criminal ante la justicia recibirán una generosa recompensa.\n\nArnak fue visto por última vez en los riscos situados al lado de Cumbre de la Nube Negra. Para reclamar tu recompensa enseña una prueba de tus acciones a Vigiarisco Cuernolargo en Poblado Viento Libre.",
 						objective = "Mata a Arnak Tótem Siniestro y llévale una prueba de tu hazaña a Vigiarisco Cuernolargo, que está en el Poblado Viento Libre.",
 						progress = "¿Sabes algo del peligrosísimo Arnak Tótem Siniestro?",
+						zone = "Las Mil Agujas",
 						objectives = { "Pezuña de Arnak" },
 					},
 				},
@@ -7156,11 +7262,13 @@ pack.categories.quests = function()
 				xp = 1950,
 				objectives = { { "item", 8 } },
 				givers = { { "npc", 12721 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Los talismanes trols",
 						text = "Los de mi especie estaban viajando hacia aquí con muchos talismanes trols sagrados ¡pero los furbolgs Piel de Cardo los atacaron y los mataron antes de que pudieran alcanzar Zoram'gar! ¡Esos malvados furbolgs!\n\nEcho de menos a mis hermanos y hermanas que fueron masacrados pero nos volveremos a encontrar en la otra vida. Aunque sus talismanes trols tienen un gran valor en este mundo. ¡Es un ultraje que estén en manos de los furbolgs!\n\n$N, ¡debes recuperar los talismanes! Están en baúles en el Bastión Piel de Cardo, una cueva al final del Poblado Piel de Cardo, al norte de Astranaar.",
 						objective = "Llévale 8 talismanes trols a Mitsuwa en la Avanzada de Zoram'gar.",
+						zone = "Vallefresno",
 						objectives = { "Talismán trol" },
 					},
 				},
@@ -7277,11 +7385,13 @@ pack.categories.quests = function()
 				choices = { { 16889, 1 }, { 16890, 1 } },
 				objectives = { { "event", 1 } },
 				givers = { { "npc", 12858 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "El asalto de Torek",
 						text = "¡Eh! ¡$C! ¡Ven aquí!\n\nMis asaltantes y yo estamos a punto de atacar la Avanzada Ala de Plata hacia el oeste. Nuestro objetivo es su líder, Duriel Fuegolunar. Según los informes de los exploradores, la avanzada está fuertemente defendida por centinelas y guerreros. ¡La batalla será gloriosa!\n\n¿Quieres ser parte de esta gloria, $N, y ayudarnos? Si así lo deseas, cuando todo acabe, puedes informar de nuestro éxito a mi superior, Ertog Colmillorrabioso en el Hachazo.\n\n¿Qué me dices? ¿Podemos contar contigo?",
 						objective = "Escolta a Torek en su ataque sobre la Avanzada Ala de Plata contra Duriel Fuegolunar e informa después a Ertog Colmillorrabioso en el Puesto del Hachazo.",
+						zone = "Vallefresno",
 						objectives = { "Toma la Avanzada Ala de Plata." },
 					},
 				},
@@ -7439,11 +7549,13 @@ pack.categories.quests = function()
 				choices = { { 16975, 1 }, { 16977, 1 }, { 16978, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 }, { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 11820 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Suministros Grito de Guerra",
 						text = "¡Andamos cortos de unos cuantos artículos en el Aserradero Grito de Guerra!\n\nPixie tiene nuestro cargamento de hojas de sierra en el Puesto del Hachazo. Me daré una vuelta por Bahía del Botín para recoger una caja de hachas del maestro de los muelles Lozgil.\n\nSerá más difícil conseguir nuestro cargamento de aceite y cuerdas. Los furbolgs Piel de Cardo y Corrupto robaron las cuerdas y los sátiros interceptaron el envío de aceite ¡y lo usan ahora en repugnantes ritos en la Senda de la Noche, Satyrnaar y Xavian!\n\n¿Puedes ayudarme?",
 						objective = "Reúne los suministros Grito de Guerra: las hojas de sierra Grito de Guerra, cabo de troncos, aceite de los Grito de Guerra y el envío de hachas de los Grito de Guerra para Locke Okarr en el Puesto del Hachazo.",
+						zone = "Vallefresno",
 						objectives = { "Espadas dentadas Grito de Guerra", "Envío de hachas Grito de Guerra", "Aceite Grito de Guerra", "Cuerda" },
 					},
 				},
@@ -7646,6 +7758,19 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[8170] = {
+				level = 35,
+				money = 7500,
+				xp = 2750,
+				givers = { { "npc", 15021 } },
+				texts = {
+					esES = {
+						title = "La batalla por la Cuenca de Arathi",
+						text = "Como sin duda habrás oído, la Liga de Arathor está enviando un gran número de soldados a la Cuenca de Arathi. Ansiosos por conseguir comida y suministros, estos necios de la Alianza intentarán controlar los abundantes recursos de esa región. Debemos enseñarles que Arathi ¡nunca volverá a ser un hogar de humanos!\n\nVe a la Cuenca de Arathi y asalta la mina, el aserradero, la herrería y el establo. Arría los estandartes enemigos y declara esos territorios dominio de la Horda.\n\nVe, $N. Vuelve para informarme cuando hayas completado esta tarea.",
+						objective = "Ataca la mina de la Cuenca de Arathi, la serrería, la herrería y el establo y vuelve entonces junto al maestro de la muerte Duire en Sentencia.",
+					},
+				},
+			},
 			[8368] = {
 				level = 19,
 				money = 1100,
@@ -7712,6 +7837,24 @@ pack.categories.quests = function()
 						title = "La batalla por Garganta Grito de Guerra",
 						text = "La batalla de la Garganta Grito de Guerra contra las centinelas Ala de Plata tiene una importancia vital. Con la excusa de estar protegiendo un bosque que no les pertenece, la Alianza intenta negar a la Horda una de sus principales fuentes de recursos madereros.\n\n¡No debemos permitirlo, $N! ¡Vuelve a verme cuando puedas demostrar que has servido a la Horda dignamente!",
 						objective = "Entrega 3 marcas de honor de Grito de Guerra a un Belisario de la Horda fuera de los campos de batalla.",
+					},
+				},
+			},
+			[8427] = {
+				level = 39,
+				givers = { { "npc", 15350 } },
+				texts = {
+					esES = {
+						title = "La batalla por Garganta Grito de Guerra",
+					},
+				},
+			},
+			[8436] = {
+				level = 39,
+				givers = { { "npc", 15350 } },
+				texts = {
+					esES = {
+						title = "La conquista de la Cuenca de Arathi",
 					},
 				},
 			},
@@ -7804,11 +7947,13 @@ pack.categories.quests = function()
 				money = 700,
 				xp = 1750,
 				givers = { { "object", 415106 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "y la nota que has encontrado...",
 						text = "<Cuando se apaga el débil resplandor de las brasas, te topas con los restos de un fuego reciente.\n\nEntre las provisiones tiradas por ahí, encuentras una nota medio quemada>.\n\n\"No todo lo que arde se pierde. Busca la tierra gemela, encuentra el lugar\".",
 						objective = "Los restos chamuscados de la nota son tu única guía.",
+						zone = "Los Baldíos",
 					},
 				},
 			},
@@ -8562,12 +8707,14 @@ pack.categories.quests = function()
 				required = { { 264022, 1 }, { 5541, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 } },
 				enders = { { "npc", 257316 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Libranza del artesano: martillo iridiscente",
 						text = "<Escrita con tinta borrosa, la nota solicita 1 martillo iridiscente e incluye detalles sobre la ubicación de entrega y el pago. Al final aparece un texto indicando que esta libranza es transferible>.",
 						objective = "Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción.",
 						progress = "¡AAAH! Uy... Pensar que tú ser monstruo de limo.",
+						zone = "Fabricación",
 						objectives = { "Libranza del artesano: martillo iridiscente", "Martillo iridiscente" },
 					},
 				},
@@ -8576,11 +8723,13 @@ pack.categories.quests = function()
 				level = 60,
 				rewards = { { 284584, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Libranza del artesano: guantes de herborista",
 						text = "<Escrita con tinta borrosa, la nota solicita 1 guantes de herborista e incluye detalles sobre la ubicación de entrega y el pago. Al final aparece un texto indicando que esta libranza es transferible>.",
 						objective = "Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción.",
+						zone = "Fabricación",
 						objectives = { "Libranza del artesano: guantes de herborista", "Guantes de herborista" },
 					},
 				},
@@ -8604,11 +8753,13 @@ pack.categories.quests = function()
 				choices = { { 279876, 1 }, { 279877, 1 } },
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 11835 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "La nueva peste",
 						text = "Bienvenido al corazón de Entrañas: ¡El Apothecarium! Aquí estudiamos a los especímenes más exóticos y virulentos de Azeroth.\n\nMe pillas de buen humor, así que te voy a conceder el honor de participar en mi última investigación. Cuentan que un artrópodo venenoso muy especial merodea por las ruinas de nuestra hermosa ciudad, y parece que sus toxinas consumen incluso la piel de los no-muertos. Qué pasada, ¿verdad?\n\nNecesito verificar esa información. Me encantaría que me trajeras una muestra, aunque procura que no te muerda.",
 						objective = "Consigue la cepa muy tóxica de Colmimarchito en las Ruinas de Lordaeron y llévasela a Theodore Griffs en Entrañas.",
+						zone = "Ruinas de Lordaeron",
 						objectives = { "Cepa muy tóxica" },
 					},
 				},
@@ -8743,6 +8894,58 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[95663] = {
+				level = 31,
+				xp = 550,
+				next = 95682,
+				givers = { { "npc", 2787 } },
+				enders = { { "npc", 13155 } },
+				play = { minutes = 46, handins = 1, deaths = 0, players = 1 },
+				texts = {
+					esES = {
+						title = "Rumores de los Faucedraco",
+						text = "Los Faucedraco son un clan formidable.\n\nSe les conoce por una magia vinculante tan poderosa que somete a los dragones a su servicio, y se rumorea que preparan alguna demostración de ella en Los Humedales. Sea verdad o fanfarronería, los Mortacechadores no pueden actuar basándose en susurros a medio formar. Los símbolos rotos solo me transmitieron eso.\n\nUna agente mortacechadora necesita ayuda en las colinas que dominan el campamento Faucedraco. Reúnete allí con ella. Te revelará los siguientes pasos.",
+						objective = "Viaja a Los Humedales y reúnete con la agente de los Mortacechadores en las colinas sobre el campamento Faucedraco.",
+						completion = "¿Ha llegado el puñado de valientes? Cuidado con vuestras palabras.",
+					},
+				},
+			},
+			[95664] = {
+				level = 31,
+				xp = 1400,
+				objectives = { { "item", 1 } },
+				factions = { "Horde" },
+				texts = {
+					esES = {
+						title = "Sabiduría ancestral",
+						text = "Este peculiar fragmento dispersa la luz como si fuera un prisma viviente. Su naturaleza es incierta, pero su poder parece ancestral. Las mentes más expertas en artefactos de esta época pasada residirán en el Alto de los Ancestros, en Cima del Trueno.",
+						objective = "Lleva la reliquia titánica al Alto de los Ancestros, en Cima del Trueno, y busca a alguien que pueda contarte más acerca de ella.",
+						zone = "Excavación: Los Humedales",
+						objectives = { "Reliquia titánica" },
+					},
+				},
+			},
+			[95682] = {
+				level = 31,
+				xp = 6950,
+				rewards = { { 271745, 1 } },
+				choices = { { 271740, 1 }, { 271732, 1 } },
+				required = { { 284844, 1 } },
+				objectives = { { "monster", 2 }, { "monster", 4 }, { "item", 1 } },
+				givers = { { "npc", 13155 } },
+				enders = { { "npc", 13155 } },
+				play = { minutes = 111, handins = 1, deaths = 0, players = 1 },
+				texts = {
+					esES = {
+						title = "Abre las Fauces",
+						text = "Faucedraco. <Se mofa con tono seco y divertido a la vez>.\n\nLos que quedan del clan de los dragones creen que han encontrado algo que podría llevarlos a recuperar su antiguo poder. ¿A ojos de quién, su falso jefe de guerra?\n\nAcaba con ese desastre de clan en las excavaciones para que nuestros Mortacechadores puedan moverse sin ser detectados.\n\nSi los Faucedraco llevan algo de interés encima, tráemelo. Que esta información quede entre tú, yo y la orden real.",
+						objective = "Mata a las fuerzas de los Faucedraco en las excavaciones y vuelve con la agente de los Mortacechadores fuera con lo que hayas recuperado.",
+						progress = "Hemos venido a cumplir un cometido importante. Si eres capaz de ayudar, demuéstralo.",
+						completion = "Si no te importa, eso me lo quedo yo.\n\nHe reconocido la escritura orca. ¿Esperan apaciguar a Rend? Ya son ganas de desperdiciar su esfuerzo.\n\nDa igual, sigue siendo información muy valiosa para la Dama Oscura.\n\nTen, no pienso llevarme nada de esto... Y no digas ni mu de la misión.",
+						objectives = { "Prende una de las tiendas de la excavación", "Guardián Faucedraco", "Informe Faucedraco" },
+					},
+				},
+			},
 			[95697] = {
 				level = 31,
 				xp = 6950,
@@ -8750,11 +8953,13 @@ pack.categories.quests = function()
 				choices = { { 280766, 1 }, { 280805, 1 } },
 				objectives = { { "item", 4 } },
 				givers = { { "npc", 3368 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Cambio de paladar",
 						text = "Zamja dice que necesitamos más comida casera.\nCree que, si empezamos a vender raptor, vendrán muchos más clientes que no suelen visitar la fosa de lava de Borstan.\n\nNo creo que sea mala idea, pero yo quiero algo que vaya más allá de los olores de nuestros pueblos natales. ¡Estamos en Orgrimmar! Borstan debería ofrecer una versión espectacular de los sabores de siempre.\n\nHace poco, se pasó por aquí un cazador que acababa de llegar de Los Humedales y llevaba una garra gigante de los raptores de la espesura que deambulan por las excavaciones.\n\n¿Te interesaría este encargo?",
 						objective = "Entra en la excavación de Los Humedales y consigue carne de raptor de la espesura.",
+						zone = "Excavación: Los Humedales",
 						objectives = { "Carne de raptor de la espesura" },
 					},
 				},
@@ -9209,11 +9414,13 @@ pack.categories.quests = function()
 				choices = { { 279847, 1 }, { 279848, 1 } },
 				objectives = { { "item", 6 } },
 				givers = { { "npc", 11044 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Fuente de poder",
 						text = "Con Dalaran sitiada por sus propios ensamblajes, esta es la oportunidad perfecta para, digamos, \"tomar prestadas\" unas cuantas muestras.\n\nImagínate un ejército de abominaciones potenciadas con poder Arcano. La Dama Oscura no tendría más remedio que reconocer mi maestría alquímica. ¡Hasta podría ponerme al cargo de la Sociedad Real de Boticarios!\n\nVe a la ciudad y consigue unos cuantos núcleos de ensamblaje. Es poco probable que te los entreguen de buena gana, así que haz lo que tengas que hacer.",
 						objective = "Consigue 6 núcleos de centinela agrietados en la Ciudad de Dalaran para el doctor Martin Felben de Entrañas.",
+						zone = "Ciudad de Dalaran",
 						objectives = { "Núcleo de centinela agrietado" },
 					},
 				},
@@ -9574,6 +9781,19 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[97539] = {
+				level = 36,
+				money = 4000,
+				xp = 2800,
+				givers = { { "npc", 12920 } },
+				texts = {
+					esES = {
+						title = "Suturas sedosas",
+						text = "Este campamento lo han abandonado a su suerte. Las huellas causadas por el asedio perduran, como si nadie tuviera la intención de borrarlas. No pienso permitir que este lugar sufra el mismo destino. La enfermería corre a mi cargo, y voy a asegurarme de que siga operativa.\n\nEstamos casi sin suministros. Voy a necesitar más equipo si queremos cuidar a los obreros y los guardas.\n\nEn situaciones desesperadas, podemos usar seda de araña para suturar heridas.\n\n$C, consigue alguna entre las arañas que merodean por estas tierras altas y tráemelas.",
+						objective = "Entrega 12 sedas de araña quirúrgicas al doctor Gregory Victor en Sentencia, en las Tierras Altas de Arathi.",
+					},
+				},
+			},
 			[97558] = {
 				level = 11,
 				money = 300,
@@ -9886,6 +10106,15 @@ pack.categories.quests = function()
 						progress = "¿Qué dices? ¿Que te ha enviado Leonid? Jo, llevo sin ver a ese soldadete trasnochado desde que Naxxramas nos armó un buen cirio.",
 						completion = "Se agradece la entrega, buen amigo.\n\n¿Cómo? ¿Que te ha prometido una propina? ¡Tendrá jeta el tío! \n\nEstá bien; llévate lo que quieras de objetos perdidos. No sabes la de cosas raras que se dejan los Renegados cuando les cortan el pelo. La gente los llama descerebrados de guasa, pero yo me huelo que a más de uno le falta seso de verdad.",
 						objectives = { "Entrégale la carta lacrada a Glix Xizzix en Entrañas." },
+					},
+				},
+			},
+			[98887] = {
+				level = 39,
+				givers = { { "npc", 15350 } },
+				texts = {
+					esES = {
+						title = "Conflicto en las Islas Lanza Negra",
 					},
 				},
 			},
@@ -10249,12 +10478,14 @@ pack.categories.quests = function()
 				objectives = { { "monster", 3 } },
 				givers = { { "npc", 256386 } },
 				enders = { { "npc", 256386 } },
+				factions = { "Horde" },
 				texts = {
 					esES = {
 						title = "Entregas especiales",
 						text = "Como veo que no te importa arrimar el hombro, ¿te animarías a completar algunos pedidos de fabricación? No tienes que encargarte de fabricar los objetos, basta con que encuentres la manera de conseguirlos, compruebes que sean de una calidad razonable y se los entregues al cliente. De hecho, hace un momento te asigné un pedido.\n\nA diferencia de los nuestros, los encargos de los clientes suelen pagarse en oro. En cualquier caso, estos trabajos también quedan registrados y suponen una excelente oportunidad para ganarse una buena reputación en nuestro humilde gremio.",
 						objective = "Completa 3 libranzas del artesano para clientes de todo el mundo y luego reúnete con Dokimi en el puesto comercial de Suministros y Logística de Durotar, cerca de El Cruce, en Los Baldíos.",
 						progress = "Me alegro de volver a verte.",
+						zone = "Montañas Crestagrana",
 						objectives = { "Libranzas del artesano completadas" },
 					},
 				},
@@ -10368,7 +10599,12 @@ pack.categories.quests = function()
 			[2226] = { esES = "Karos Razok" },
 			[2425] = { esES = "Varimathras" },
 			[2504] = { esES = "Donyal Tovald" },
+			[2703] = { esES = "Zengu" },
+			[2706] = { esES = "Tor'gan" },
+			[2771] = { esES = "Bombo Vil" },
 			[2786] = { esES = "Gerrig Agarrahueso" },
+			[2787] = { esES = "Zaruk" },
+			[2792] = { esES = "Gor'mul" },
 			[2934] = { esES = "Vigilante Bel'dugur" },
 			[2987] = { esES = "Eyahn Garraguilar" },
 			[3024] = { esES = "Tah Pezuña Invernal" },
@@ -10523,6 +10759,8 @@ pack.categories.quests = function()
 			[12863] = { esES = "Corredor Grito de Guerra" },
 			[12864] = { esES = "Escolta Grito de Guerra" },
 			[12867] = { esES = "Kuray'bin" },
+			[12920] = { esES = "Doctor Gregory Víctor" },
+			[13155] = { esES = "Mortacechador Agent" },
 			[13417] = { esES = "Sagorne Zancresta" },
 			[13445] = { esES = "Gran Padre Invierno" },
 			[14242] = { esES = "Sulhasa" },
@@ -10531,6 +10769,7 @@ pack.categories.quests = function()
 			[14728] = { esES = "Rumstag Zangenio" },
 			[14729] = { esES = "Ralston Farnsley" },
 			[14843] = { esES = "Kruban Filoscuro" },
+			[15021] = { esES = "Maestro de la muerte Duire" },
 			[15350] = { esES = "Belisario de la Horda" },
 			[15351] = { esES = "Brigadier general de la Alianza" },
 			[211022] = { esES = "Owen Thadd" },
