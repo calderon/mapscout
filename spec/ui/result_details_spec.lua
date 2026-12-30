@@ -110,6 +110,32 @@ describe("UI/ResultDetails.lua", function()
 		}, ns.ResultDetails.Build(item).sections[1].lines)
 	end)
 
+	it("lists where to farm an item, each going there on the map (#721)", function()
+		local spot = { name = "Finca de Saldean", subtitle = "Nivel 9–11", rate = { text = "12 %", note = "12 de 100" },
+			mapID = 1429, x = 0.5, y = 0.5, areas = {} }
+		local plain = { name = "Mina de Jango", rate = { text = "8 %" } } -- no places: nothing to go to
+		ns.Items = { SpotsOf = function(entry) return entry.id == 2589 and { spot, plain } or {} end }
+		local card = ns.ResultDetails.Build(result({ id = 2589, name = "Paño de lino" }, "items"))
+		local farm
+		for _, section in ipairs(card.sections) do
+			if section.title == ns.L.DETAILS_FARM then
+				farm = section.lines
+			end
+		end
+		assert.are.same({ { text = "Finca de Saldean", sub = "Nivel 9–11", place = spot, rate = "12 %", rateNote = "12 de 100" },
+			{ text = "Mina de Jango", rate = "8 %" } }, farm)
+		local opened, pinned
+		StubGlobals({ WorldMapFrame = { GetMapID = function() return 947 end,
+			SetMapID = function(_, id) opened = id end } })
+		ns.Preview = { Pin = function(place) pinned = place end }
+		ns.ResultDetails.GoToPlace(spot)
+		assert.are.same({ 1429, spot }, { opened, pinned })
+		ns.Items = { SpotsOf = function() return {} end }
+		for _, section in ipairs(ns.ResultDetails.Build(result({ id = 7, name = "Nada" }, "items")).sections) do
+			assert.are_not.equal(ns.L.DETAILS_FARM, section.title) -- no spots: no section
+		end
+	end)
+
 	it("says how often a creature drops each item, when counted (#625)", function()
 		StubGlobals({
 			C_Item = {

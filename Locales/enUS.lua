@@ -274,7 +274,6 @@ local EN = {
 	-- How often a creature drops an item, on the cards (#625)
 	ITEMS_RATE = "%d%%",
 	ITEMS_RATE_UNDER_ONE = "<1%",
-	ITEMS_DROPS_MOST = "Drops most at: %s",
 	ITEMS_RATE_NOTE = "Dropped in %d of %d corpses looted",
 	ITEMS_RATE_SKIN_NOTE = "Given by %d of %d corpses skinned",
 	ITEMS_RATE_FEW = "Few corpses yet: a rough figure",
@@ -413,6 +412,8 @@ local EN = {
 	QUEST_WINDOW_ALSO = "You will also receive:",
 	QUEST_WINDOW_LOADING = "Loading...",
 	DETAILS_SOURCES = "Where to get it",
+	DETAILS_FARM = "Best places to farm", -- an item card's subzones where it drops most (#721)
+	DETAILS_FARM_HINT = "Click to go there on the map",
 	DETAILS_WHERE = "Locations",
 	DETAILS_MORE = "Show %d more",
 	DETAILS_SEARCH_HINT = "Click to search for it",
