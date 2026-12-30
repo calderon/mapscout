@@ -504,4 +504,41 @@ describe("UI/ResultDetails.lua", function()
 		assert.are.same({ "Show details" }, menu(result()))
 		assert.are.same({}, menu(result({ questID = 8 })))
 	end)
+
+	it("lists a dungeon's quests: in the log, available (the player's side), done; each opens its card (#750)", function()
+		local list = {
+			{ questID = 1, title = "Hecha", level = 26 },
+			{ questID = 2, title = "Disponible", level = 30 },
+			{ questID = 3, title = "De la otra facción", level = 30, faction = "Alliance" },
+			{ questID = 4, title = "En el registro", level = 35, faction = "Horde" },
+		}
+		local asked = {}
+		ns.KnownQuests = { InZone = function(name) table.insert(asked, name) return name == "Monasterio Escarlata" and list or nil end }
+		local lines = ns.ResultDetails.DungeonQuestLines("Monasterio Escarlata (Biblioteca)",
+			function(id) return id == 4 end, function(id) return id == 1 end, "Horde")
+		assert.are.same({ "Monasterio Escarlata (Biblioteca)", "Monasterio Escarlata" }, asked) -- the door's wing left out
+		assert.are.same({
+			{ text = "[35] En el registro", sub = "In your log", questID = 4 },
+			{ text = "[30] Disponible", sub = "Not in your log yet", questID = 2 },
+			{ text = "[26] Hecha", sub = "Done", questID = 1 },
+		}, lines)
+		ns.KnownQuests = nil
+		assert.are.same({}, ns.ResultDetails.DungeonQuestLines("Gnomeregan", function() end, function() end, "Horde"))
+	end)
+
+	it("tells apart a dungeon's quests with the same title (#750)", function()
+		ns.KnownQuests = { InZone = function() return {
+			{ questID = 2951, title = "¡El Destellamatic 5200!", level = 30, hint = "Limpia un anillo de plata", repeatable = true },
+			{ questID = 4601, title = "¡El Destellamatic 5200!", level = 30 },
+			{ questID = 2904, title = "Un buen lío", level = 30, hint = "Nada que distinguir" },
+		} end }
+		local subs = {}
+		for _, line in ipairs(ns.ResultDetails.DungeonQuestLines("Gnomeregan", function() end, function() end, "Horde")) do
+			subs[line.questID] = line.sub
+		end
+		assert.are.equal("Not in your log yet · Repeatable\nLimpia un anillo de plata", subs[2951])
+		assert.are.equal("Not in your log yet\n#4601", subs[4601]) -- no objective known: its number
+		assert.are.equal("Not in your log yet", subs[2904]) -- a title of its own
+		ns.KnownQuests = nil
+	end)
 end)

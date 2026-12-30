@@ -328,6 +328,76 @@ function ResultDetails.InsideLines(instanceID, all)
 	return itemLines(rows, all, nil, rate)
 end
 
+-- A dungeon's quests on its card (#750), from what MapScoutAPI:DungeonQuests
+-- knows (our data, the player's records, QuestieDB's): those in the log,
+-- then those available (of the player's side, not done), then those done;
+-- each "[30] Title" with its state below, a click opens its quest card.
+-- name: the dungeon's (a door's "Name (Wing)" is tried without its wing).
+-- inLog(questID), done(questID) and faction: the player's (pure: tested)
+function ResultDetails.DungeonQuestLines(name, inLog, done, faction)
+	local known = ns.KnownQuests and ns.KnownQuests.InZone
+	if not (known and type(name) == "string") then
+		return {}
+	end
+	local list = known(name) or known((name:gsub("%s*%b()%s*$", ""))) or {}
+	local groups = { {}, {}, {} } -- in the log, available, done
+	for _, quest in ipairs(list) do
+		local group
+		if inLog(quest.questID) then
+			group = 1
+		elseif done(quest.questID) then
+			group = 3
+		elseif quest.faction == nil or quest.faction == faction then
+			group = 2
+		end
+		if group then
+			table.insert(groups[group], quest)
+		end
+	end
+	local states = { L.DETAILS_QUEST_IN_LOG, L.DETAILS_QUEST_AVAILABLE, L.DETAILS_QUEST_DONE }
+	-- quests with the same title: each says what tells it apart (its objective,
+	-- or its number) and whether it can be done again
+	local titles = {}
+	for _, quests in ipairs(groups) do
+		for _, quest in ipairs(quests) do
+			titles[quest.title or ""] = (titles[quest.title or ""] or 0) + 1
+		end
+	end
+	local lines = {}
+	for g, quests in ipairs(groups) do
+		table.sort(quests, function(a, b)
+			if (a.level or 0) ~= (b.level or 0) then
+				return (a.level or 0) < (b.level or 0)
+			end
+			if (a.title or "") ~= (b.title or "") then
+				return (a.title or "") < (b.title or "")
+			end
+			return a.questID < b.questID
+		end)
+		for _, quest in ipairs(quests) do
+			local title = quest.title or ("#" .. quest.questID)
+			local sub = states[g]
+			if titles[quest.title or ""] > 1 then
+				sub = sub .. (quest.repeatable and " · " .. L.DETAILS_QUEST_REPEATABLE or "") .. "\n"
+					.. (quest.hint or ("#" .. quest.questID))
+			end
+			lines[#lines + 1] = { text = quest.level and ("[%d] %s"):format(quest.level, title) or title,
+				sub = sub, questID = quest.questID }
+		end
+	end
+	return lines
+end
+
+local function inLogNow(questID)
+	local log = C_QuestLog
+	return log ~= nil and log.GetLogIndexForQuestID ~= nil and log.GetLogIndexForQuestID(questID) ~= nil
+end
+
+local function doneNow(questID)
+	local log = C_QuestLog
+	return log ~= nil and log.IsQuestFlaggedCompleted ~= nil and log.IsQuestFlaggedCompleted(questID) == true
+end
+
 function ResultDetails.DropLines(npcID, all)
 	local found, order, data = ResultDetails.Drops(npcID)
 	local rows = namedItems(order, data)
@@ -643,6 +713,10 @@ function ResultDetails.Build(result, opts)
 	end
 	if result.item.provider == "dungeons" and type(entry.instance) == "number" then -- #733
 		add(L.DETAILS_INSIDE, ResultDetails.InsideLines(entry.instance, opts and opts.allSources))
+	end
+	if result.item.provider == "dungeons" then -- its quests (#750)
+		local faction = UnitFactionGroup and UnitFactionGroup("player")
+		add(L.DETAILS_DUNGEON_QUESTS, ResultDetails.DungeonQuestLines(entry.name, inLogNow, doneNow, faction))
 	end
 	-- a service's or trainer's NPC (#594): what it sells and what it teaches;
 	-- while that data is still being built (right after login), it says so
@@ -1153,6 +1227,11 @@ function ResultDetails.Render(result)
 						frame.allSources = true
 						ResultDetails.Render(frame.result)
 					end)
+				elseif line.questID and ns.QuestOpen then -- a dungeon's quest: its card (#750)
+					local questID = line.questID
+					clickable(fs, function()
+						ns.QuestOpen.ShowInMapScout(questID)
+					end, L.DETAILS_QUEST_HINT, nil, nil, nil, nil, last)
 				elseif line.search or line.itemID or line.spellID then
 					local name = line.search
 					clickable(fs, name and function()
