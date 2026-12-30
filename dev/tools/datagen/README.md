@@ -64,7 +64,9 @@ Tables per output:
 - `Items.lua`: only the harvest (`item_drops.csv`, with the creatures' names of
   `Creatures.lua`'s sources), see `items.py`; where each item drops most by
   subzone (#680, `subzones.py`): the loot counts of the creatures found in
-  each subzone of the terrain, with `AreaTable`'s names; what drops inside a
+  each subzone of the terrain, with `AreaTable`'s names, each with the level
+  range of its creatures and, for the rows the card shows, their places there
+  (#720), and what skinning gives in rows of its own (#719); what drops inside a
   dungeon or raid has the dungeon as its source (#733: kind `instance`, at its
   checked entrance, with the loot counts of the creatures seen inside).
 - `Transport.lua`: `TaxiPathNode`, `AreaTrigger`, `AreaPOI` (enUS, esES, esMX), `UiMap`, `UiMapAssignment`, plus `manual/transport.csv`.

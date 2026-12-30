@@ -234,6 +234,25 @@ def used_names(items, found_names):
     return used
 
 
+def _spot(row):
+    """A subzone row as subzones.joined gives it, from a plain [areaID,
+    loots, times] too"""
+    return row if isinstance(row, dict) else {"row": list(row), "areas": [], "skinned": False}
+
+
+def _subzone_row(row):
+    """{ areaID, loots, times, lowest, highest, areas = {...}, skinned = true }
+    (#720: the level range, the areas of the rows the card shows, and
+    skinned for what skinning gives)"""
+    spot = _spot(row)
+    parts = [str(v) for v in spot["row"]]
+    if spot["areas"]:
+        parts.append("areas = { %s }" % ", ".join(lua.row(r) for r in spot["areas"]))
+    if spot["skinned"]:
+        parts.append("skinned = true")
+    return "{ %s }" % ", ".join(parts)
+
+
 def _names_text(by_locale):
     return "{ %s }" % ", ".join("%s = %s" % (locale, lua.string(name)) for locale, name in sorted(by_locale.items()))
 
@@ -269,8 +288,11 @@ def write_pack(path, version, date, items, found_names, holiday_names=None, subz
     out.append('\t\t-- a "vendor" source also has price (copper, the highest seen), quantity (when not 1),')
     out.append('\t\t--   limited, extended (paid with tokens), faction ("Alliance"/"Horde"; none: neutral) and')
     out.append('\t\t--   holiday (the calendar holiday it is only sold during, names in holidays below; #595)')
-    out.append("\t\t-- subzones = { { areaID, loots, times } }: where it drops most (#680), the best first: the")
-    out.append("\t\t--   corpses looted of the creatures found in that subzone, and how many gave it")
+    out.append("\t\t-- subzones = { { areaID, loots, times, lowest, highest, areas = { outlines },")
+    out.append("\t\t--   skinned = true } }: where it drops most (#680), the best first: the")
+    out.append("\t\t--   corpses looted of the creatures found in that subzone, and how many gave it; the level")
+    out.append("\t\t--   range of those that gave it, and their places there in the rows the card shows (#720);")
+    out.append("\t\t--   skinned: corpses skinned instead (#719)")
     out.append("\t\t-- x, y 0-10000 on the map")
     out.append("\t\titems = {")
     for item in sorted(items):
@@ -281,7 +303,7 @@ def write_pack(path, version, date, items, found_names, holiday_names=None, subz
             out.append("\t\t\t\tquests = %s," % lua.row(entry["quests"]))
         found = (subzones or {}).get(item)
         if found:
-            out.append("\t\t\t\tsubzones = { %s }," % ", ".join(lua.row(r) for r in found))
+            out.append("\t\t\t\tsubzones = { %s }," % ", ".join(_subzone_row(r) for r in found))
         out.append("\t\t\t\tsources = {")
         for source in entry["sources"]:
             parts = [lua.string(source["kind"]), str(source["id"])]
@@ -316,7 +338,7 @@ def write_pack(path, version, date, items, found_names, holiday_names=None, subz
         if by_locale:
             out.append("\t\t\t[%d] = %s," % (holiday, _names_text(by_locale)))
     out.append("\t\t},")
-    areas = sorted({r[0] for item in items for r in (subzones or {}).get(item, [])})
+    areas = sorted({_spot(r)["row"][0] for item in items for r in (subzones or {}).get(item, [])})
     used_instances = sorted({s["id"] for entry in items.values() for s in entry["sources"] if s["kind"] == "instance"})
     out.append("\t\t-- [instanceID] = { [locale] = name }: the dungeons and raids \"instance\" sources are inside (#733)")
     out.append("\t\tinstances = {")

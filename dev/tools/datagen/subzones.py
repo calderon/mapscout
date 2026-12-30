@@ -14,11 +14,23 @@ Only counts without a quest (a quest item drops only while its quest needs
 it, counted apart): an item that is only ever counted on a quest gets none.
 Every subzone is kept: the addon shows the best 3 with Items.MIN_LOOTS
 corpses or more (the pack keeps the real counts, as for drop rates).
+
+Farming spots (#720, epic #718): spots() gives each subzone row the level
+range of its creatures that give the item (creatures.levels) and, for the
+rows the card can show (the best SPOTS with MIN_LOOTS corpses or more), their
+places inside that subzone (creature_areas.csv, each outline in the subzone
+of its middle), to draw and go to on the map. What skinning gives (#719,
+skinning.csv) makes rows of its own, marked skinned: a skinned corpse is not
+a looted one, so their rates are not mixed.
 """
 
 import math
 
 import terrain
+from geo import to_int
+
+SPOTS = 3  # the rows the card shows: Items.SUBZONES
+MIN_LOOTS = 30  # as Items.MIN_LOOTS: fewer corpses, the card leaves the row out
 
 def grid(chunks_by_continent):
     """{continent: {(cell x, cell y): areaID}} of the terrain's chunks"""
@@ -65,6 +77,72 @@ def creature_subzones(points, locate):
         area = locate(ui_map, x, y)
         if area:
             out.setdefault(npc, set()).add(area)
+    return out
+
+
+def creature_places(area_rows, locate):
+    """{(npc, areaID): [[uiMap, x1, y1, ...]]} of creature_areas.csv's rows
+    (outlines and single points, 0-10000), each in the subzone of its middle
+    (locate as for creature_subzones); a row in no subzone is left out"""
+    out = {}
+    for row in area_rows:
+        try:
+            npc, ui_map = int(row["npc"]), int(row["uiMap"])
+            points = [tuple(float(v) for v in p.split(":")) for p in str(row.get("outline") or "").split()]
+        except (TypeError, ValueError, KeyError):
+            continue
+        if not points:
+            continue
+        middle_x, middle_y = sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points)
+        area = locate(ui_map, middle_x, middle_y)
+        if area:
+            out.setdefault((npc, area), []).append([ui_map] + [to_int(v) for p in points for v in p])
+    return out
+
+
+def spots(found, in_subzones, totals, levels, skinned=False):
+    """{item: [{"row": [areaID, loots, times(, lowest, highest)], "npcs":
+    [...], "skinned": bool}]} of rates()' rows (found), in their order: the
+    subzone's creatures that gave the item and their level range (levels:
+    creatures.levels; none known, no range). skinned: the rows come from
+    skinning counts (#719)."""
+    by_area = {}
+    for npc, areas in in_subzones.items():
+        for area in areas:
+            by_area.setdefault(area, set()).add(npc)
+    out = {}
+    for item, rows in found.items():
+        spot_rows = []
+        for row in rows:
+            npcs = sorted(npc for npc in by_area.get(row[0], ())
+                          if (totals.get((npc, item, None)) or (0, 0, 0))[1] > 0)
+            known = [levels[npc] for npc in npcs if npc in levels]
+            spot = {"row": list(row[:3]), "npcs": npcs, "skinned": skinned}
+            if known:
+                spot["row"] += [min(lv[0] for lv in known), max(lv[1] for lv in known)]
+            spot_rows.append(spot)
+        out[item] = spot_rows
+    return out
+
+
+def joined(places, *by_item):
+    """{item: [{"row", "areas", "skinned"}]} of several spots() (loot and
+    skinning): an item's rows of each, the best first (rate, then loots, as
+    rates()), the first SPOTS with MIN_LOOTS corpses or more with their
+    creatures' places in the subzone (places: creature_places)"""
+    out = {}
+    for found in by_item:
+        for item, rows in found.items():
+            out.setdefault(item, []).extend(rows)
+    for rows in out.values():
+        rows.sort(key=lambda s: (-s["row"][2] / s["row"][1], -s["row"][1], s["row"][0], s["skinned"]))
+        shown = 0
+        for spot in rows:
+            area, npcs = spot["row"][0], spot.pop("npcs", [])
+            spot["areas"] = []
+            if shown < SPOTS and spot["row"][1] >= MIN_LOOTS:
+                shown += 1
+                spot["areas"] = sorted(o for npc in npcs for o in places.get((npc, area), []))
     return out
 
 
