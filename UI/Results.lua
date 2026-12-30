@@ -640,6 +640,46 @@ function Results.NamesPlace(result, words)
 	return result.item.provider == "geography" and Results.InName(result, words)
 end
 
+-- The results without what a result the text names in full drops (#762): a
+-- creature searched by its whole name ("Crocolisco gigante de Los
+-- Humedales"), not an item (an item lists its sources below it), finds the
+-- items it drops too, only through it as their source (Engine.SourcePass:
+-- sourceWords); those are left out: the creature is what was asked for, and
+-- its card lists what it drops
+function Results.WithoutDropsOfNamed(results, text, sourceWords)
+	local wanted = type(text) == "string" and ns.Normalize(text) or ""
+	if wanted == "" or not (sourceWords and next(sourceWords)) then
+		return results
+	end
+	local named = false
+	for _, result in ipairs(results) do
+		local entry = result.item.entry
+		if not (entry.sources or entry.loadSources) and ns.Normalize(entry.name or "") == wanted then
+			named = true
+			break
+		end
+	end
+	if not named then
+		return results
+	end
+	local kept = {}
+	for _, result in ipairs(results) do
+		local through = false
+		if sourceWords[result.item] then
+			for _, source in ipairs(ns.SourcesOf(result.item.entry) or {}) do
+				if ns.Normalize(source.name or "") == wanted then
+					through = true
+					break
+				end
+			end
+		end
+		if not through then
+			kept[#kept + 1] = result
+		end
+	end
+	return kept
+end
+
 -- The results without the plants and veins that are already a source of an
 -- item found too (#467: "Silverleaf" the herb inside "Silverleaf" the item),
 -- unless the search asked for nodes (@herb, @ore, @gathering)
@@ -746,7 +786,7 @@ function Results.Build(results, query, stats)
 		end
 		rest = named
 	end
-	results = rest
+	results = Results.WithoutDropsOfNamed(rest, query and query.text, stats and stats.sourceWords)
 
 	local openMapID = ns.Map.GetMapID()
 	local openPlace = ns.MapPlace(openMapID)

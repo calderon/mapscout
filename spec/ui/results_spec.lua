@@ -222,6 +222,33 @@ describe("UI/Results.lua", function()
 			words = { "morogh", "viejo", "elwynn" }, nameCount = 2 } }, { "dun", "morog" }))
 	end)
 
+	it("leaves out what a creature searched by its whole name drops: its card lists it (#762)", function()
+		local croc = { item = { provider = "creatures", key = "creatures:1", name = "crocolisco gigante",
+			entry = { id = 1, name = "Crocolisco gigante", mapID = 1455, x = 0.5, y = 0.5 } } }
+		local function item(id, name, from)
+			return { item = { provider = "items", key = "items:" .. id, name = ns.Normalize(name),
+				entry = { id = id, name = name, mapID = 1455, x = 0.4, y = 0.4,
+					sources = { { name = from, mapID = 1455, x = 0.4, y = 0.4 } } } } }
+		end
+		local skin = item(2, "Piel de crocolisco", "Crocolisco gigante")
+		local other = item(4, "Diente de crocolisco", "Crocolisco gigante viejo")
+		local named = item(5, "Crocolisco gigante", "Un vendedor") -- an item named so: kept
+		local plain = item(6, "Carne de crocolisco", "Crocolisco gigante") -- found by its own name: kept
+		local words = { [skin.item] = { "gigante" }, [other.item] = { "gigante" } }
+		local all = { skin, croc, other, named, plain }
+		assert.are.same({ croc, other, named, plain },
+			ns.Results.WithoutDropsOfNamed(all, "crocolisco gigante", words))
+		assert.are.same(all, ns.Results.WithoutDropsOfNamed(all, "crocolisco", words)) -- not its whole name
+		assert.are.same({ skin, other }, ns.Results.WithoutDropsOfNamed({ skin, other }, "crocolisco gigante", words))
+		local lines = ns.Results.Build({ skin, croc }, ns.Query.Parse("crocolisco gigante"), { sourceWords = words })
+		local texts = {}
+		for i, line in ipairs(lines) do
+			texts[i] = line.kind .. ": " .. line.text
+		end
+		assert.is_nil(table.concat(texts, "\n"):find("Piel de crocolisco", 1, true))
+		assert.is_true(table.concat(texts, "\n"):find("Crocolisco gigante", 1, true) ~= nil)
+	end)
+
 	it("groups a result at many places under the one nearest to the player", function()
 		ns.NearestSpot = function(places, mapID)
 			assert.are.equal(1453, mapID) -- asked from where the player is
