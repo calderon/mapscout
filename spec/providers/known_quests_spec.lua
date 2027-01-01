@@ -132,6 +132,14 @@ describe("Providers/KnownQuests.lua", function()
 		assert.is_nil(entry(831))
 	end)
 
+	it("knows where a quest is given: the player's records first, else a connector's", function()
+		start()
+		ns.KnownQuests.SetOwn("learned", { { questID = 6544, title = "El asalto de Torek", mapID = 1440, x = 0.68, y = 0.75 } })
+		assert.are.same({ 1440, 0.68, 0.75 }, { ns.KnownQuests.GiverSpot(6544) })
+		ns.KnownQuests.SetOwn("learned", nil)
+		assert.is_nil(ns.KnownQuests.GiverSpot(6544)) -- nobody knows
+	end)
+
 	describe("another source's quests (#556)", function()
 		local blocked, info
 

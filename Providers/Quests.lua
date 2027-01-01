@@ -5,8 +5,10 @@
 -- a ready one keeps the game's yellow "?".
 -- Where: the game places each quest on the continent map (its objective area,
 -- or its turn-in when it is complete); each one is then placed in the most
--- precise map there (a zone, a city). A quest without a place is still found,
--- but leads nowhere, and its tooltip says so.
+-- precise map there (a zone, a city). A quest the game doesn't place (one
+-- failed, an escort) stands where it is given, when the player's records or
+-- a connector know (KnownQuests.GiverSpot); else it is still found, but
+-- leads nowhere, and its tooltip says so.
 -- The log changes a lot while playing: on its events the entries are rebuilt
 -- after a short pause (throttle), and only while the map is open; with the map
 -- closed they are marked out of date and rebuilt when it opens. A turned-off
@@ -64,6 +66,29 @@ local function objectives(questID)
 	return lines, pending
 end
 
+-- A quest the game doesn't place, worked out when a search finds it (the
+-- engine calls entry.locate before grouping by place): where it is given
+function Quests.Locate(entry)
+	if entry.located or entry.mapID then
+		return
+	end
+	entry.located = true
+	local known = ns.KnownQuests
+	local mapID, x, y
+	if known and known.GiverSpot then
+		mapID, x, y = known.GiverSpot(entry.questID)
+	end
+	if not mapID then
+		return
+	end
+	entry.mapID, entry.x, entry.y = mapID, x, y
+	for i, line in ipairs(entry.details or {}) do
+		if line == L.QUESTS_NO_PLACE then
+			entry.details[i] = L.QUESTS_AT_GIVER
+		end
+	end
+end
+
 function Quests.Entries()
 	local entries = {}
 	if not (C_QuestLog and C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetInfo) then
@@ -96,6 +121,7 @@ function Quests.Entries()
 				entry.mapID, entry.x, entry.y = place.mapID, place.x, place.y
 			else
 				table.insert(lines, L.QUESTS_NO_PLACE)
+				entry.locate = Quests.Locate
 			end
 			entries[#entries + 1] = entry
 		end
