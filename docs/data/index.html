@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0e2440">
+  <meta name="description" content="Everything MapScout knows about WoW Forever: quests, creatures, items, trainers, services and places, in figures.">
+  <title>MapScout · Everything MapScout knows</title>
+  <link rel="icon" href="../logo/mapscout.svg" type="image/svg+xml">
+  <style>
+    /* The same fonts, colors, bar, frames and buttons as the home page (../home/) */
+    @font-face { font-family: "Grenze"; font-weight: 800; font-display: swap; src: url("../contribute/fonts/grenze-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url("../contribute/fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url("../contribute/fonts/alegreya-sans-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url("../contribute/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Alegreya Sans"; font-weight: 800; font-display: swap; src: url("../contribute/fonts/alegreya-sans-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "DM Mono"; font-weight: 400; font-display: swap; src: url("../contribute/fonts/dm-mono-latin-400-normal.woff2") format("woff2"); }
+    :root {
+      --night: #0e2440;
+      --glass: #6fd0ff;
+      --gold: #ffd35c;
+      --bronze: #a87a2f;
+      --black: #0a0705;
+      --cream: #f0e4c8;
+      --ink: #2b1a0c;
+      --rust: #8f1c10;
+      --blue: #1f4f86;
+      --title: "Grenze", Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      font: 18px/1.45 "Alegreya Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+      font-variant-numeric: lining-nums;
+      color: var(--cream);
+      background: var(--night) url("../home/night.webp");
+    }
+    button { font: inherit; cursor: pointer; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:hover { color: #ffe9a6; }
+    a:focus-visible, button:focus-visible, .bar:focus-visible { outline: 3px solid var(--glass); outline-offset: 3px; }
+    h1, h2, p, ul, figure { margin: 0; }
+    h1, h2 { font-family: var(--title); font-weight: 800; }
+    ul { padding: 0; list-style: none; }
+    .defs { position: absolute; }
+    .wide { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
+
+    header { background: url("../home/dark.webp"); border-bottom: 3px solid var(--bronze); box-shadow: 0 3px 0 var(--black); }
+    header .wide { padding-top: 12px; padding-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 800 30px/1 var(--title); color: var(--gold); text-decoration: none; text-shadow: 0 2px 0 #000; }
+    .brand img { width: 44px; height: 44px; }
+    nav { display: flex; gap: 0 28px; font-weight: 700; }
+    nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 4px 22px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.7);
+      color: #ffdc6b;
+      background: linear-gradient(#1f4f86, #0f2c52);
+      border: 3px solid #c08a34;
+      border-radius: 7px;
+      box-shadow: 0 0 0 2px var(--black), inset 0 2px 0 rgba(255, 255, 255, 0.25), inset 0 -8px 14px rgba(0, 0, 0, 0.4), 0 6px 10px rgba(0, 0, 0, 0.4);
+    }
+    .button:hover { color: #ffe9a6; background: linear-gradient(#2a609c, #143a68); border-color: #f3d98a; }
+    .red { background: linear-gradient(#a8211a, #6e0f0b); }
+    .red:hover { background: linear-gradient(#b82a20, #7d130d); }
+
+    main { padding-top: 48px !important; padding-bottom: 72px !important; display: flex; flex-direction: column; gap: 44px; }
+    .intro { display: flex; flex-direction: column; gap: 18px; }
+    h1 { font-size: clamp(42px, 5.2vw, 66px); line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance; color: var(--gold); text-shadow: 0 4px 0 #05080f, 0 0 34px rgba(255, 190, 70, 0.3); }
+    .intro p { max-width: 38em; font-size: 20px; text-wrap: pretty; }
+
+    .frame { border: 24px solid transparent; border-image: url("../home/frame.svg") 24; background-clip: padding-box; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)); }
+    .paper { color: var(--ink); background-image: url("../home/parchment.webp"); box-shadow: inset 0 0 60px rgba(90, 50, 12, 0.55); }
+    .dark { background-image: url("../home/dark.webp"); }
+
+    /* A chapter for each kind of thing */
+    .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 32px 28px; }
+    .panel { min-width: 0; padding: clamp(14px, 2vw, 26px); display: flex; flex-direction: column; gap: 20px; }
+    .head { display: flex; gap: 18px; align-items: flex-start; }
+    .head div { min-width: 0; }
+    .icon { flex: none; width: 76px; height: 76px; overflow: hidden; border: 3px solid var(--bronze); border-radius: 7px; box-shadow: 0 0 0 2px var(--black); }
+    .head h2 { font-size: 32px; line-height: 1; }
+    .head h2 strong { font-size: 58px; line-height: 0.9; letter-spacing: -0.01em; color: var(--rust); }
+    .dark .head h2, .dark .head h2 strong { color: var(--gold); }
+    .head p { margin-top: 6px; font-weight: 500; text-wrap: pretty; }
+    .facts li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 8px 0; border-top: 1px solid rgba(43, 26, 12, 0.3); }
+    .dark .facts li { border-color: rgba(217, 164, 65, 0.35); }
+    .facts strong { font: 800 27px/1 var(--title); text-align: right; color: var(--rust); }
+    .dark .facts strong { color: var(--gold); }
+
+    /* How many for each five levels */
+    .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; border-bottom: 2px solid var(--ink); }
+    .bar { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+    .bar i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--rust); }
+    [data-levels="quests"] .bar i { background: var(--blue); }
+    .bar:hover i, .bar:focus-visible i { filter: brightness(1.45); }
+    .axis { display: flex; gap: 3px; margin-top: 4px; font-size: 15px; font-weight: 500; }
+    .axis span { flex: 1; text-align: center; white-space: nowrap; }
+    figcaption { margin-bottom: 10px; font-weight: 700; }
+
+    #kinds li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 30px; font-weight: 500; }
+    #kinds div { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+    #kinds i { height: 14px; min-width: 3px; background: var(--rust); border-radius: 0 4px 4px 0; }
+
+    .origin { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start; }
+    .origin > div { flex: 1 1 420px; max-width: 44em; display: flex; flex-direction: column; gap: 12px; }
+    .origin h2 { font-size: 40px; line-height: 1.02; color: var(--gold); text-shadow: 0 3px 0 #05080f; }
+    .origin p { text-wrap: pretty; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 8px; }
+    .links a:last-child { font-weight: 700; }
+
+    footer { font-size: 16px; background: url("../home/dark.webp"); border-top: 3px solid var(--bronze); }
+    footer .wide { padding-top: 24px; padding-bottom: 28px; }
+
+    @media (max-width: 640px) {
+      header nav { order: 3; width: 100%; justify-content: space-between; gap: 4px; }
+      main { padding-top: 32px !important; }
+      .frame { border-width: 16px; }
+      .head { gap: 14px; }
+      .icon { width: 60px; height: 60px; }
+      .head h2 strong { font-size: 48px; }
+      .head h2 { font-size: 28px; }
+      .facts li { grid-template-columns: 50px minmax(0, 1fr); }
+      #kinds li { grid-template-columns: 120px minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" class="defs"><defs><linearGradient id="gold" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff4b8"></stop><stop offset=".4" stop-color="#f2c94c"></stop><stop offset="1" stop-color="#8a5510"></stop></linearGradient><linearGradient id="steel" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".5" stop-color="#b9c6d2"></stop><stop offset="1" stop-color="#4d5c6b"></stop></linearGradient><radialGradient id="bblue" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#4fa6e0"></stop><stop offset="1" stop-color="#08203f"></stop></radialGradient><radialGradient id="bgreen" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#7fb244"></stop><stop offset="1" stop-color="#152a0c"></stop></radialGradient><radialGradient id="bfire" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#ffb13c"></stop><stop offset=".45" stop-color="#b4380f"></stop><stop offset="1" stop-color="#2a0803"></stop></radialGradient><radialGradient id="bviolet" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#a86be8"></stop><stop offset="1" stop-color="#1c0b38"></stop></radialGradient><radialGradient id="bbrown" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#a5713a"></stop><stop offset="1" stop-color="#2a1608"></stop></radialGradient></defs></svg>
+  <header>
+    <div class="wide">
+      <a class="brand" href="../"><img src="../logo/mapscout.svg" alt="">MapScout</a>
+      <nav aria-label="Site">
+        <a href="../" data-t="home"></a>
+        <a href="../api/">API</a>
+        <a href="../contribute/" data-t="contribute"></a>
+        <a href="https://github.com/calderon/mapscout">GitHub</a>
+      </nav>
+      <button id="language" class="button" type="button"></button>
+    </div>
+  </header>
+  <main class="wide">
+    <section class="intro">
+      <h1 data-t="title">Everything MapScout knows</h1>
+      <p data-t="intro"></p>
+    </section>
+
+    <div class="chapters">
+      <section class="frame panel paper" aria-labelledby="quests">
+        <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bblue)"></rect><g stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path d="M16 12H48V46C48 54 44 54 42 54H22C16 54 16 50 16 46Z" fill="#ecd59c"></path><path d="M10 12A6 5 0 0 1 16 7H46A5 5 0 0 1 48 15H16A6 5 0 0 1 10 12Z" fill="#cfae69"></path><path d="M22 54A6 5 0 0 0 28 47H56A7 6 0 0 1 48 55H22Z" fill="#cfae69"></path></g><path d="M22 22H42M22 29H42M22 36H36" stroke="#6b431a" stroke-width="3" stroke-linecap="round"></path></svg><div><h2 id="quests"><strong data-n="quests.total"></strong> <span data-t="quests"></span></h2><p data-t="questsText"></p></div></div>
+        <figure class="chart" data-levels="quests"></figure>
+        <ul class="facts">
+          <li><strong data-n="quests.npcs"></strong><span data-t="questsNpcs"></span></li>
+          <li><strong data-n="quests.chained"></strong><span data-t="questsChained"></span></li>
+          <li><strong data-n="quests.timed"></strong><span data-t="questsTimed"></span></li>
+        </ul>
+      </section>
+      <section class="frame panel paper" aria-labelledby="creatures">
+        <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bfire)"/><g fill="#f7dfa6" stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path d="M32 30C42 30 50 40 48 48C46 55 38 51 32 51S18 55 16 48C14 40 22 30 32 30Z"/><ellipse cx="13" cy="29" rx="5.5" ry="8" transform="rotate(-24 13 29)"/><ellipse cx="25" cy="18" rx="5.5" ry="8.5" transform="rotate(-8 25 18)"/><ellipse cx="39" cy="18" rx="5.5" ry="8.5" transform="rotate(8 39 18)"/><ellipse cx="51" cy="29" rx="5.5" ry="8" transform="rotate(24 51 29)"/></g></svg><div><h2 id="creatures"><strong data-n="creatures.total"></strong> <span data-t="creatures"></span></h2><p data-t="creaturesText"></p></div></div>
+        <figure class="chart" data-levels="creatures"></figure>
+        <ul class="facts">
+          <li><strong data-n="creatures.areas"></strong><span data-t="creaturesAreas"></span></li>
+          <li><strong data-n="creatures.rare"></strong><span data-t="creaturesRare"></span></li>
+          <li><strong data-n="creatures.rareelite"></strong><span data-t="creaturesElite"></span></li>
+          <li><strong data-n="creatures.worldboss"></strong><span data-t="creaturesBoss"></span></li>
+        </ul>
+      </section>
+      <section class="frame panel dark" aria-labelledby="items">
+        <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bbrown)"></rect><g stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path d="M10 32C10 18 18 14 32 14S54 18 54 32Z" fill="#7a3a16"></path><path d="M10 32H54V52H10Z" fill="#5a2a10"></path><path d="M17 16V52M47 16V52" stroke="url(#gold)" stroke-width="5"></path><path d="M10 32H54" stroke-width="4"></path><rect x="26" y="26" width="12" height="15" rx="2" fill="url(#gold)"></rect><circle cx="32" cy="32.5" r="2" fill="#120a04"></circle></g></svg><div><h2 id="items"><strong data-n="items.total"></strong> <span data-t="items"></span></h2><p data-t="itemsText"></p></div></div>
+        <ul class="facts">
+          <li><strong data-n="items.sold"></strong><span data-t="itemsSold"></span></li>
+          <li><strong data-n="items.sellers"></strong><span data-t="itemsSellers"></span></li>
+          <li><strong data-n="items.chance"></strong><span data-t="itemsChance"></span></li>
+          <li><strong data-n="items.farm"></strong><span data-t="itemsFarm"></span></li>
+        </ul>
+      </section>
+      <section class="frame panel dark" aria-labelledby="learn">
+        <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bviolet)"/><g stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path d="M6 16C16 11 26 12 32 18C38 12 48 11 58 16V50C48 45 38 46 32 52C26 46 16 45 6 50Z" fill="#7a3a16"/><path d="M10 15C18 11 27 13 32 19V48C27 42 18 41 10 45Z" fill="#f3e2b4"/><path d="M54 15C46 11 37 13 32 19V48C37 42 46 41 54 45Z" fill="#ecd59c"/></g><path d="M15 23C19 21 23 22 27 25M15 30C19 28 23 29 27 32" fill="none" stroke="#6b431a" stroke-width="2.6" stroke-linecap="round"/><path d="M43 20L45.5 27L52 29L45.5 31.500L43 38L40.5 31.500L36 29L40.5 27Z" fill="#a86be8" stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></svg><div><h2 id="learn"><strong data-n="learn.spells"></strong> <span data-t="learn"></span></h2><p data-t="learnText"></p></div></div>
+        <ul class="facts">
+          <li><strong data-n="learn.classes"></strong><span data-t="learnClasses"></span></li>
+          <li><strong data-n="learn.recipes"></strong><span data-t="learnRecipes"></span></li>
+          <li><strong data-n="learn.trainers"></strong><span data-t="learnTrainers"></span></li>
+        </ul>
+      </section>
+      <section class="frame panel paper" aria-labelledby="services">
+        <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bgreen)"/><g stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path d="M8 38H46C46 46 40 48 36 48V52H42V57H14V52H20V48C14 48 9 45 8 38Z" fill="url(#steel)"/><path d="M46 38H56C55 43 50 45 45 44Z" fill="url(#steel)"/><path d="M27 31L50 14L54 19L31 36Z" fill="#8a4a20"/><path d="M14 20L30 8L40 21L24 33Z" fill="url(#gold)"/></g></svg><div><h2 id="services"><strong data-n="services.total"></strong> <span data-t="services"></span></h2><p data-t="servicesText"></p></div></div>
+        <ul id="kinds"></ul>
+        <ul class="facts">
+          <li><strong data-n="services.vendors"></strong><span data-t="servicesVendors"></span></li>
+          <li><strong data-n="services.healers"></strong><span data-t="servicesHealers"></span></li>
+          <li><strong data-n="services.stones"></strong><span data-t="servicesStones"></span></li>
+        </ul>
+      </section>
+      <section class="frame panel dark" aria-labelledby="world">
+        <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true" class="icon"><rect width="64" height="64" fill="url(#bgreen)"></rect><g stroke="#120a04" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><circle cx="32" cy="32" r="23" fill="url(#gold)"></circle><circle cx="32" cy="32" r="16.5" fill="#f3e2b4"></circle><path d="M42 20L35.5 35.5L28.5 28.500Z" fill="#c8301c"></path><path d="M22 44L28.5 28.500L35.5 35.500Z" fill="url(#steel)"></path></g></svg><div><h2 id="world"><strong data-n="world.instances"></strong> <span data-t="world"></span></h2><p data-t="worldText"></p></div></div>
+        <ul class="facts">
+          <li><strong data-n="world.entrances"></strong><span data-t="worldEntrances"></span></li>
+          <li><strong data-n="world.towns"></strong><span data-t="worldTowns"></span></li>
+          <li><strong data-n="world.places"></strong><span data-t="worldPlaces"></span></li>
+          <li><strong data-n="world.subzones"></strong><span data-t="worldSubzones"></span></li>
+          <li><strong data-n="world.docks"></strong><span data-t="worldDocks"></span></li>
+          <li><strong data-n="world.lifts"></strong><span data-t="worldLifts"></span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="origin" aria-labelledby="origin">
+      <div>
+        <h2 id="origin" data-t="origin"></h2>
+        <p data-t="originText"></p>
+        <p data-t="originGame"></p>
+      </div>
+      <div>
+        <h2 data-t="missing"></h2>
+        <p data-t="missingText"></p>
+        <div class="links"><a class="button red" href="../contribute/" data-t="send"></a><a href="../impact/" data-t="impact"></a></div>
+      </div>
+    </section>
+  </main>
+  <footer><p class="wide"><span data-t="footer"></span> <span id="build"></span></p></footer>
+  <script type="module" src="data.js"></script>
+</body>
+</html>

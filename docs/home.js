@@ -23,6 +23,18 @@ const TEXTS = {
     recommended: "(recommended)",
     appText: "Search for <strong>MapScout</strong> under World of Warcraft (WoW Forever) and click <strong>Install</strong>. The app keeps it up to date.",
     hand: "By hand",
+    data: "Data",
+    known: "What MapScout already knows",
+    knownText: "Noted down one by one while playing WoW Forever. Every version brings more.",
+    knownQuests: "quests",
+    knownQuestsText: "with their text, objectives and rewards",
+    knownCreatures: "creatures",
+    knownCreaturesText: "where they live and what they drop",
+    knownItems: "items",
+    knownItemsText: "where they drop or where to buy them",
+    knownSpells: "spells",
+    knownSpellsText: "who teaches them and for how much",
+    knownMore: "See everything it knows",
     helpTitle: "Help improve its data",
     helpText: "If you want, MapScout notes down what you discover while playing, and you send it from our page. It’s <strong>100% anonymous</strong> and off until you turn it on.",
     helpButton: "Send what you found",
@@ -84,6 +96,18 @@ const TEXTS = {
     recommended: "(recomendado)",
     appText: "Busca <strong>MapScout</strong> en World of Warcraft (WoW Forever) y pulsa <strong>Instalar</strong>. La aplicación lo mantiene al día.",
     hand: "A mano",
+    data: "Datos",
+    known: "Lo que ya sabe MapScout",
+    knownText: "Apuntado uno a uno mientras jugamos a WoW Forever. Cada versión trae más.",
+    knownQuests: "misiones",
+    knownQuestsText: "con su texto, objetivos y recompensas",
+    knownCreatures: "criaturas",
+    knownCreaturesText: "dónde viven y qué sueltan",
+    knownItems: "objetos",
+    knownItemsText: "dónde caen o dónde se compran",
+    knownSpells: "hechizos",
+    knownSpellsText: "quién los enseña y por cuánto",
+    knownMore: "Mira todo lo que sabe",
     helpTitle: "Ayuda a mejorar sus datos",
     helpText: "Si quieres, MapScout apunta lo que descubres jugando y lo envías desde nuestra página. Es <strong>100% anónimo</strong> y está apagado hasta que lo enciendes.",
     helpButton: "Envía lo que has descubierto",
@@ -140,6 +164,7 @@ let language = (navigator.language || "en").toLowerCase().startsWith("es") ? "es
 let chosen = 0;
 let at = { ...SPOTS[0] };
 let frame = 0;
+let known = null;
 
 function renderTexts() {
   const t = TEXTS[language];
@@ -152,7 +177,18 @@ function renderTexts() {
   $("language").textContent = t.other;
   $("language").lang = language === "es" ? "en" : "es";
   rows.forEach((row, i) => { row.lastElementChild.textContent = t.spots[i]; });
+  renderFigures();
   renderChosen();
+}
+
+// The figures of what MapScout knows, from data/data.json; the page has the
+// ones of when it was written, for when that can't be read
+function renderFigures() {
+  for (const node of document.querySelectorAll("[data-n]")) {
+    const [group, name] = node.dataset.n.split(".");
+    const n = known ? known[group][name] : Number(node.textContent.replace(/\D/g, ""));
+    node.textContent = new Intl.NumberFormat(language, { useGrouping: "always" }).format(n);
+  }
 }
 
 function renderChosen() {
@@ -207,3 +243,7 @@ $("language").addEventListener("click", () => {
   renderTexts();
 });
 renderTexts();
+fetch("data/data.json")
+  .then((answer) => (answer.ok ? answer.json() : null))
+  .then((figures) => { known = figures; renderFigures(); })
+  .catch(() => {});
