@@ -222,6 +222,7 @@ function Items.Source(data, itemID, row, locale)
 		source.subtitle = title and price and (title .. " · " .. price) or title or price or L.ITEMS_KIND_VENDOR
 		-- for the item card, apart (#768): its title, and its price to show in coins
 		source.title = title
+		source.npcID = id -- its card says what else it sells
 		source.price, source.quantity, source.extended = row.price, row.quantity, row.extended or nil
 		-- only sold during a holiday (#595): said first, it is what matters
 		local season = Items.HolidayText(data, row.holiday, locale)
