@@ -159,6 +159,10 @@ ender talked to also gets one place (`npcSpots`, `objectSpots`, #784): on
 the map it was seen on most, the middle of its x and its y (`quests.place()`),
 so a quest is found where it is given without another source.
 
+`npm run data` also counts the new pack for the site (`dev/tools/site/data_page.py` →
+`docs/data/data.json`, #789): the home page's figures and the data page read it, and
+GitHub fails when it isn't up to date.
+
 A quest's `next` one is the quest its NPC offered right after the hand-in.
 A quest started by an item can be done out of order, and that NPC then
 offers the quest that should have come first, so `quests.fix_next()` checks

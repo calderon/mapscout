@@ -1,0 +1,87 @@
+{
+ "build": "1.60.1.71139",
+ "quests": {
+  "total": 620,
+  "npcs": 326,
+  "timed": 24,
+  "chained": 248,
+  "levels": [
+   51,
+   114,
+   117,
+   135,
+   82,
+   46,
+   20,
+   6,
+   0,
+   0,
+   0,
+   23
+  ]
+ },
+ "creatures": {
+  "total": 527,
+  "areas": 260,
+  "rare": 18,
+  "rareelite": 4,
+  "worldboss": 6,
+  "levels": [
+   38,
+   125,
+   133,
+   105,
+   88,
+   31,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "items": {
+  "total": 1441,
+  "sold": 907,
+  "sellers": 255,
+  "chance": 171,
+  "farm": 98
+ },
+ "learn": {
+  "spells": 359,
+  "classes": 161,
+  "recipes": 144,
+  "trainers": 77
+ },
+ "services": {
+  "total": 163,
+  "kinds": {
+   "repair": 72,
+   "mailbox": 46,
+   "bank": 13,
+   "inn": 10,
+   "auction": 7,
+   "anvil": 3,
+   "battle": 3,
+   "barber": 2,
+   "guild": 2,
+   "stable": 2,
+   "transmog": 2,
+   "forge": 1
+  },
+  "vendors": 177,
+  "healers": 14,
+  "stones": 10
+ },
+ "world": {
+  "dungeons": 28,
+  "raids": 6,
+  "entrances": 29,
+  "towns": 53,
+  "places": 137,
+  "subzones": 590,
+  "docks": 27,
+  "lifts": 8
+ }
+}
