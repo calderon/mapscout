@@ -106,7 +106,7 @@ Add `level:20-25` (or `level:20`) to keep only the creatures and quests of those
 
 #### Options
 
-Under **What to search**, untick what you don't need (a single kind, or a whole group): it won't show up in the results, and a whole group is not even loaded. **Restore defaults** turns everything back on. Some groups have options of their own, such as which available quests to show. Under **Map**, choose whether the map opens on the search or on the quest log.
+Under **What to search**, untick what you don't need (a single kind, or a whole group): it won't show up in the results, and a whole group is not even loaded. **Restore defaults** turns everything back on. Some groups have options of their own, such as which available quests to show. Under **Map**, choose whether the map opens on the search or on the quest log. Under **Updates**, MapScout tells you in the chat when another player in your group or guild has a newer version (untick it to turn the notice off).
 
 ---
 
@@ -326,7 +326,7 @@ Añade `nivel:20-25` (o `nivel:20`) para quedarte solo con las criaturas y misio
 
 #### Opciones
 
-En **Qué buscar**, desmarca lo que no te interese (un tipo suelto o un grupo entero): no saldrá en los resultados, y un grupo entero ni siquiera se carga. **Valores por defecto** lo vuelve a encender todo. Algunos grupos tienen opciones propias, como qué misiones disponibles enseñar. En **Mapa** eliges si el mapa se abre en la búsqueda o en el registro de misiones.
+En **Qué buscar**, desmarca lo que no te interese (un tipo suelto o un grupo entero): no saldrá en los resultados, y un grupo entero ni siquiera se carga. **Valores por defecto** lo vuelve a encender todo. Algunos grupos tienen opciones propias, como qué misiones disponibles enseñar. En **Mapa** eliges si el mapa se abre en la búsqueda o en el registro de misiones. En **Actualizaciones**, MapScout te avisa en el chat cuando otro jugador de tu grupo o hermandad tiene una versión más nueva (desmárcalo para quitar el aviso).
 
 ---
 

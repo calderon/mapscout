@@ -43,6 +43,7 @@ Core/Contribute.lua
 Core/ContributeExport.lua
 Core/ContributeAsk.lua
 Core/Report.lua
+Core/Versions.lua
 API/MapScoutAPI.lua
 API/Registry.lua
 API/Callbacks.lua
@@ -103,6 +104,7 @@ Options/Contribute.lua
 Options/Categories.lua
 Options/History.lua
 Options/Map.lua
+Options/Updates.lua
 
 #@do-not-package@
 Debug/Sample.lua

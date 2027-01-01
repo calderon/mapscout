@@ -28,6 +28,7 @@ DB.ACCOUNT_DEFAULTS = {
 		maxResults = 50,
 		openOnSearch = true, -- the map opens with MapScout's tab chosen, over the quest log (#484)
 		questDetailsInMapScout = false, -- a map opened on a quest's details shows MapScout's window for it (#550)
+		newVersionNotice = true, -- a line in the chat when another player has a newer version (#791)
 	},
 	aliases = {}, -- alias -> result key
 	blacklist = {}, -- result key -> true
