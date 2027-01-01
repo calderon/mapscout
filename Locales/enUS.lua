@@ -171,6 +171,7 @@ local EN = {
 	QUESTS_ONGOING = "In progress",
 	QUESTS_SUBTITLE = "Level %d · %s",
 	QUESTS_NO_PLACE = "The game doesn't show where this quest is on the map.",
+	QUESTS_AT_GIVER = "The game doesn't show where this quest is: here is where it is given.",
 
 	-- Books: who takes the quest back
 	AVAILABLE_HAND_IN = "Hand in to %s",

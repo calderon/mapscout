@@ -91,6 +91,8 @@ local function done(questID)
 	return C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted and C_QuestLog.IsQuestFlaggedCompleted(questID) == true
 end
 
+local ownLists = {} -- source -> the quests the player saw (KnownQuests.SetOwn)
+
 -- Where a quest with no place yet is given (#556), worked out once, when
 -- a search finds it (the engine calls entry.locate before the list groups
 -- its results by place, #577): its first giver NPC's spot, by a connector,
@@ -111,22 +113,38 @@ local function spotOf(giver)
 	end
 end
 
-function KnownQuests.Locate(entry)
-	if entry.located or entry.mapID then
-		return
+-- Where a quest is given: where the player talked to its giver (their own
+-- records), else where a connector says its giver stands; nil when neither
+-- knows
+function KnownQuests.GiverSpot(questID)
+	for _, list in pairs(ownLists) do
+		for _, quest in ipairs(list) do
+			if quest.questID == questID and quest.mapID and quest.x and quest.y then
+				return quest.mapID, quest.x, quest.y
+			end
+		end
 	end
-	entry.located = true
-	local who = ns.Lookups and ns.Lookups.Ask("questWho", entry.questID)
+	local who = ns.Lookups and ns.Lookups.Ask("questWho", questID)
 	for _, kind in ipairs({ "npc", "item" }) do -- an NPC first
 		for _, giver in ipairs(who and who.givers or {}) do
 			if giver.kind == kind then
 				local mapID, x, y = spotOf(giver)
 				if mapID then
-					entry.mapID, entry.x, entry.y = mapID, x, y
-					return
+					return mapID, x, y
 				end
 			end
 		end
+	end
+end
+
+function KnownQuests.Locate(entry)
+	if entry.located or entry.mapID then
+		return
+	end
+	entry.located = true
+	local mapID, x, y = KnownQuests.GiverSpot(entry.questID)
+	if mapID then
+		entry.mapID, entry.x, entry.y = mapID, x, y
 	end
 end
 
@@ -397,7 +415,6 @@ local zoned = {} -- source -> each quest's zone (#749, KnownQuestZones.SetExtra)
 
 local provider
 local job, timer
-local own = {} -- source -> the quests the player saw (KnownQuests.SetOwn)
 local extra = {} -- source -> another source's quests (KnownQuests.SetExtra)
 
 local function build()
@@ -412,7 +429,7 @@ local function build()
 	job = ns.RunInSteps(function()
 		local data = ns.Packs.Get("quests")
 		local lists = {}
-		for _, list in pairs(own) do
+		for _, list in pairs(ownLists) do
 			lists[#lists + 1] = list
 		end
 		local entries = KnownQuests.Entries(data, GetLocale(), KnownQuests.Elsewhere(), lists, extra)
@@ -448,7 +465,7 @@ end)
 -- level, mapID, x, y, origin }, ... }, nil to drop them): those the pack
 -- lacks are found too, at once (Adapters/Learned.lua)
 function KnownQuests.SetOwn(source, list)
-	own[source] = list
+	ownLists[source] = list
 	changed()
 end
 

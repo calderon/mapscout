@@ -168,6 +168,7 @@ L.QUESTS_READY = "Lista para entregar"
 L.QUESTS_ONGOING = "En curso"
 L.QUESTS_SUBTITLE = "Nivel %d · %s"
 L.QUESTS_NO_PLACE = "El juego no indica en el mapa dónde está esta misión."
+L.QUESTS_AT_GIVER = "El juego no indica dónde está esta misión: te llevamos a donde se toma."
 
 -- Libros: a quién se entrega la misión
 L.AVAILABLE_HAND_IN = "Se entrega a: %s"

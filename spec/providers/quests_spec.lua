@@ -74,6 +74,26 @@ describe("Providers/Quests.lua", function()
 		return byID
 	end
 
+	it("stands a quest the game doesn't place where it is given, when that is known", function()
+		local byID = {}
+		for _, entry in ipairs(ns.Quests.Entries()) do
+			byID[entry.id] = entry
+		end
+		local lost = byID[103]
+		assert.is_nil(lost.mapID)
+		assert.are.equal(ns.Quests.Locate, lost.locate)
+		assert.is_nil(byID[101].locate) -- the game places it
+		ns.KnownQuests = { GiverSpot = function(id) if id == 103 then return 1440, 0.68, 0.75 end end }
+		lost.locate(lost)
+		assert.are.same({ 1440, 0.68, 0.75 }, { lost.mapID, lost.x, lost.y })
+		assert.are.equal(ns.L.QUESTS_AT_GIVER, lost.details[#lost.details])
+		local other = ns.Quests.Entries()[3]
+		ns.KnownQuests = { GiverSpot = function() end }
+		other.locate(other)
+		assert.is_nil(other.mapID) -- nobody knows: as it was
+		assert.are.equal(ns.L.QUESTS_NO_PLACE, other.details[#other.details])
+	end)
+
 	it("tints the \"?\" of a quest still to do by its difficulty, not a ready one", function()
 		StubGlobals({ UnitLevel = function() return 12 end, UnitQuestTrivialLevelRange = function() return 1 end })
 		local byID = {}
