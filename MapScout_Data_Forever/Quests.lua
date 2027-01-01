@@ -315,7 +315,7 @@ pack.categories.quests = function()
 				xp = 2000,
 				objectives = { { "monster", 12 }, { "event", 1 } },
 				givers = { { "npc", 12737 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Paso del Espolón bloqueado",
@@ -1529,7 +1529,7 @@ pack.categories.quests = function()
 				xp = 1950,
 				objectives = { { "monster", 12 }, { "monster", 12 } },
 				givers = { { "npc", 12757 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Entre una roca y un Piel de Cardo",
@@ -3410,7 +3410,7 @@ pack.categories.quests = function()
 				objectives = { { "item", 10 } },
 				givers = { { "npc", 2706 } },
 				enders = { { "npc", 2706 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "El despertar de los espíritus",
@@ -5088,7 +5088,7 @@ pack.categories.quests = function()
 				choices = { { 6505, 1 }, { 6504, 1 }, { 270018, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 }, { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 5770 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Líderes del Colmillo",
@@ -5373,7 +5373,7 @@ pack.categories.quests = function()
 				rewards = { { 6669, 1 }, { 6670, 1 }, { 6671, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 4198 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "El Cubil",
@@ -5515,7 +5515,7 @@ pack.categories.quests = function()
 				choices = { { 4197, 1 }, { 6742, 1 }, { 6725, 1 } },
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 4451 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Un destino vengador",
@@ -5531,7 +5531,7 @@ pack.categories.quests = function()
 				xp = 6950,
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 2055 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Guano del Horado",
@@ -5563,7 +5563,7 @@ pack.categories.quests = function()
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 3441 } },
 				enders = { { "npc", 3441 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Metaleador",
@@ -5652,7 +5652,7 @@ pack.categories.quests = function()
 				choices = { { 4443, 1 }, { 2032, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 4486 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Robar a un ladrón…",
@@ -5723,7 +5723,7 @@ pack.categories.quests = function()
 				objectives = { { "item", 6 }, { "item", 1 }, { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 3446 } },
 				enders = { { "npc", 3446 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Los tubérculos hojazul",
@@ -5794,7 +5794,7 @@ pack.categories.quests = function()
 				level = 32,
 				xp = 650,
 				givers = { { "npc", 3389 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Los Kolkar de Desolace",
@@ -5824,7 +5824,7 @@ pack.categories.quests = function()
 				level = 30,
 				xp = 1200,
 				givers = { { "npc", 5640 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Las relaciones de la Alianza",
@@ -5877,7 +5877,7 @@ pack.categories.quests = function()
 				objectives = { { "monster", 7 }, { "monster", 7 }, { "monster", 7 }, { "monster", 7 } },
 				givers = { { "npc", 5768 } },
 				enders = { { "npc", 5768 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Erradicación de descarriados",
@@ -5954,6 +5954,21 @@ pack.categories.quests = function()
 						progress = "¿Buscas pasaje en el barco siguiente o quieres enviar algo a bordo?",
 						completion = "Una caja lo suficientemente pequeña. Sí, debería encontrar un hueco a bordo para esto. Zarpa con la próxima marea, suficientemente pronto, ¿verdad? Fantástico. Permite que lo registre en mi libro de contabilidad.\n\n¡Ya está todo! Que tengas un buen día, $C.",
 						objectives = { "Llévale el cajón de seguridad a Vertipeluca, el maestro de muelles, en Trinquete." },
+					},
+				},
+			},
+			[1918] = {
+				level = 27,
+				xp = 550,
+				objectives = { { "log", 1 } },
+				factions = { "Horde" },
+				texts = {
+					esES = {
+						title = "El elemento podrido",
+						text = "El elemental caído ha producido un globo de agua de brillo intenso. El contenido del globo es, cuando menos, repulsivo. No me parece descabellado suponer que lo que contaminara el Lago Mystral se encuentra casi con toda seguridad en el agua del globo.\n\nNo es precisamente conocido quién podría estar interesado en semejante hallazgo; quizás la persona que te envió en primer lugar al lago, Mastok Sibilante del Puesto del Hachazo, podría tener una idea.",
+						objective = "Llévale el globo de agua podrida a Mastok Sibilante en el Puesto del Hachazo, Vallefresno.",
+						zone = "Vallefresno",
+						objectives = { "Llévale el globo de agua podrida a Mastok Sibilante en el Puesto del Hachazo, Vallefresno." },
 					},
 				},
 			},
@@ -6044,7 +6059,7 @@ pack.categories.quests = function()
 				choices = { { 9623, 1 }, { 9624, 1 }, { 9625, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 3412 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Las guerras de la plataforma",
@@ -6058,7 +6073,7 @@ pack.categories.quests = function()
 			[2842] = {
 				level = 35,
 				xp = 280,
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Scooty, ingeniero jefe",
@@ -6609,7 +6624,7 @@ pack.categories.quests = function()
 				objectives = { { "item", 1 } },
 				givers = { { "object", 176115 } },
 				enders = { { "npc", 10537 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "SE BUSCA: Arnak Tótem Siniestro",
@@ -7262,7 +7277,7 @@ pack.categories.quests = function()
 				xp = 1950,
 				objectives = { { "item", 8 } },
 				givers = { { "npc", 12721 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Los talismanes trols",
@@ -7289,6 +7304,23 @@ pack.categories.quests = function()
 						progress = "Me temo que si no ponemos fin a esta amenaza inmediatamente, perderemos todo Espolón. De ningún modo se puede igualar el poder de un terráneo. Cuando se despierte, Goggeroc estará debilitado a causa del largo sueño y será la oportunidad perfecta... Tenemos que aprovecharla. Ahora vete, $N.",
 						completion = "¡Traes buenas noticias, $C! Temo las posibilidades de lo que significaría un terráneo para Kalimdor.\n\nMatar a Goggeroc era algo digno de un héroe. Lo has hecho bien; Espolón y Kalimdor están en deuda contigo, noble $C.\n\nAcepta esto como recompensa.",
 						objectives = { "Goggeroc" },
+					},
+				},
+			},
+			[6482] = {
+				level = 24,
+				money = 1700,
+				xp = 1200,
+				objectives = { { "event", 1 } },
+				givers = { { "npc", 12818 } },
+				factions = { "Horde" },
+				texts = {
+					esES = {
+						title = "Liberar a Ruul",
+						text = "¿Qué? ¿Quién eres?\n\n¿$N? No eres un fúrbolg. ¡Están malditos! Pensaba, que era un oso y me capturaron ¡y ahora me matan de hambre! Las fuerzas me fallan...\n\nAyúdame a escapar y después habla con mi hermana Yama en el Puesto del Hachazo hacia el este.\n\n¡$N! ¡Debo escapar!",
+						objective = "Escolta a Ruul y después habla con Yama Pezuñablanca en el Puesto del Hachazo.",
+						zone = "Vallefresno",
+						objectives = { "Escolta a Ruul de los Piel de Cardo." },
 					},
 				},
 			},
@@ -7385,7 +7417,7 @@ pack.categories.quests = function()
 				choices = { { 16889, 1 }, { 16890, 1 } },
 				objectives = { { "event", 1 } },
 				givers = { { "npc", 12858 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "El asalto de Torek",
@@ -7549,7 +7581,7 @@ pack.categories.quests = function()
 				choices = { { 16975, 1 }, { 16977, 1 }, { 16978, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 }, { "item", 1 }, { "item", 1 } },
 				givers = { { "npc", 11820 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Suministros Grito de Guerra",
@@ -7868,6 +7900,36 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[8828] = {
+				level = 1,
+				givers = { { "npc", 15732 } },
+				texts = {
+					esES = {
+						title = "Regalos del invierno",
+					},
+				},
+			},
+			[8861] = {
+				level = 60,
+				money = 900,
+				required = { { 21545, 1 } },
+				objectives = { { "log", 1 } },
+				givers = { { "npc", 15732 } },
+				enders = { { "npc", 6746 } },
+				factions = { "Horde" },
+				play = { minutes = 43, handins = 1, deaths = 0, players = 1 },
+				texts = {
+					esES = {
+						title = "¡Las fiestas de Año Nuevo!",
+						text = "¡Cima del Trueno va a hacer fiesta por año nuevo! Seguro que está muy bien, pero también hay fiesta en la Bahía del Botín y seguro que es mejor.\n\nEn todo caso, Pala, la posadera de Cima del Trueno, necesita comida de Pastos de Bosquehumeante para los juerguistas. ¿Puedes ir tú a llevarsela?\n\n¡Gracias, $N! La posadera Pala está en la posada cerca del puente a Alto de los Cazadores.",
+						objective = "Lleva la comida de Pastos de Bosquehumeante a la posadera Pala de Cima del Trueno.",
+						progress = "¡Buen día, $C!  ¿Has venido a Cima del Trueno por el fesfival o estás descansando entre una cacería y otra?",
+						completion = "¡Oh, estupendo, la comida!\n\nGracias, $N, estoy en deuda contigo. Ten, acepta estas monedas y un consejo: ¡bebe, baila y disfruta!",
+						zone = "Estacional",
+						objectives = { "Lleva la comida de Pastos de Bosquehumeante a la posadera Pala de Cima del Trueno." },
+					},
+				},
+			},
 			[78127] = {
 				level = 20,
 				money = 125,
@@ -7947,7 +8009,7 @@ pack.categories.quests = function()
 				money = 700,
 				xp = 1750,
 				givers = { { "object", 415106 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "y la nota que has encontrado...",
@@ -8707,13 +8769,14 @@ pack.categories.quests = function()
 				required = { { 264022, 1 }, { 5541, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 } },
 				enders = { { "npc", 257316 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Libranza del artesano: martillo iridiscente",
 						text = "<Escrita con tinta borrosa, la nota solicita 1 martillo iridiscente e incluye detalles sobre la ubicación de entrega y el pago. Al final aparece un texto indicando que esta libranza es transferible>.",
 						objective = "Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción.",
 						progress = "¡AAAH! Uy... Pensar que tú ser monstruo de limo.",
+						completion = "¿Este ser mi nuevo martillo?\n\n<El peón te quita el arma de las manos antes de que puedas responder. Lo blande salvajemente tan cerca de donde estás que casi puedes imaginarte el sonido de tu cráneo al romperse>.\n\n¡Sí! Ahora poder luchar. Esta no perder, no.\n\nTú tomar esto. No saber qué, pero criatura de limo soltar.",
 						zone = "Fabricación",
 						objectives = { "Libranza del artesano: martillo iridiscente", "Martillo iridiscente" },
 					},
@@ -8722,15 +8785,35 @@ pack.categories.quests = function()
 			[94240] = {
 				level = 60,
 				rewards = { { 284584, 1 } },
+				required = { { 264040, 1 }, { 7349, 1 } },
 				objectives = { { "item", 1 }, { "item", 1 } },
-				factions = { "Horde" },
+				enders = { { "npc", 257322 } },
+				factions = { "Horde", "Horde" },
+				play = { minutes = 2273, handins = 1, deaths = 2, players = 1, killer = 4803, killerDeaths = 1 },
 				texts = {
 					esES = {
 						title = "Libranza del artesano: guantes de herborista",
 						text = "<Escrita con tinta borrosa, la nota solicita 1 guantes de herborista e incluye detalles sobre la ubicación de entrega y el pago. Al final aparece un texto indicando que esta libranza es transferible>.",
 						objective = "Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción.",
+						progress = "Ah, diría que has venido a hacer una entrega. Tómate un momento para recuperar el aliento.",
+						completion = "<Murache señala hacia la ladera en dirección al lago, donde se puede ver un montón de criaturas vegetales monstruosas>.\n\nEstas bestias son fascinantes. Llevo ya unos días observándolas. Creo que podemos aprender mucho sobre herboristería y técnicas agrícolas de ellas. Los guantes que has traído parecen perfectos para el trabajo. Una vez, intenté tocarlas con las manos desnudas y me pasé horas sacándome espinas de los dedos.\n\nSi descubro algo interesante, me aseguraré de hacértelo saber cuanto antes.",
 						zone = "Fabricación",
 						objectives = { "Libranza del artesano: guantes de herborista", "Guantes de herborista" },
+					},
+				},
+			},
+			[94248] = {
+				level = 60,
+				rewards = { { 284584, 1 } },
+				objectives = { { "item", 1 }, { "item", 1 } },
+				factions = { "Horde" },
+				texts = {
+					esES = {
+						title = "Libranza del artesano: mono azul",
+						text = "<Escrita con tinta borrosa, la nota solicita 1 mono azul e incluye detalles sobre la ubicación de entrega y el pago. Al final aparece un texto indicando que esta libranza es transferible>.",
+						objective = "Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción.",
+						zone = "Fabricación",
+						objectives = { "Libranza del artesano: mono azul", "Mono azul" },
 					},
 				},
 			},
@@ -8753,7 +8836,7 @@ pack.categories.quests = function()
 				choices = { { 279876, 1 }, { 279877, 1 } },
 				objectives = { { "item", 1 } },
 				givers = { { "npc", 11835 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "La nueva peste",
@@ -8913,13 +8996,19 @@ pack.categories.quests = function()
 			[95664] = {
 				level = 31,
 				xp = 1400,
+				next = 98823,
+				required = { { 270866, 1 } },
 				objectives = { { "item", 1 } },
-				factions = { "Horde" },
+				enders = { { "npc", 9087 } },
+				factions = { "Horde", "Horde" },
+				play = { minutes = 1280, handins = 1, deaths = 1, players = 1, killer = 260804, killerDeaths = 1 },
 				texts = {
 					esES = {
 						title = "Sabiduría ancestral",
 						text = "Este peculiar fragmento dispersa la luz como si fuera un prisma viviente. Su naturaleza es incierta, pero su poder parece ancestral. Las mentes más expertas en artefactos de esta época pasada residirán en el Alto de los Ancestros, en Cima del Trueno.",
 						objective = "Lleva la reliquia titánica al Alto de los Ancestros, en Cima del Trueno, y busca a alguien que pueda contarte más acerca de ella.",
+						progress = "Los espíritus te guían, viajero. ¿Qué nos traes?",
+						completion = "Que un extraño se acerque como lo has hecho tú es buena señal. Siento un poder en tu interior... ¿Qué has traído?",
 						zone = "Excavación: Los Humedales",
 						objectives = { "Reliquia titánica" },
 					},
@@ -8951,14 +9040,18 @@ pack.categories.quests = function()
 				xp = 6950,
 				rewards = { { 250185, 1 }, { 250077, 5 } },
 				choices = { { 280766, 1 }, { 280805, 1 } },
+				required = { { 271100, 4 } },
 				objectives = { { "item", 4 } },
 				givers = { { "npc", 3368 } },
-				factions = { "Horde" },
+				enders = { { "npc", 3368 } },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Cambio de paladar",
 						text = "Zamja dice que necesitamos más comida casera.\nCree que, si empezamos a vender raptor, vendrán muchos más clientes que no suelen visitar la fosa de lava de Borstan.\n\nNo creo que sea mala idea, pero yo quiero algo que vaya más allá de los olores de nuestros pueblos natales. ¡Estamos en Orgrimmar! Borstan debería ofrecer una versión espectacular de los sabores de siempre.\n\nHace poco, se pasó por aquí un cazador que acababa de llegar de Los Humedales y llevaba una garra gigante de los raptores de la espesura que deambulan por las excavaciones.\n\n¿Te interesaría este encargo?",
 						objective = "Entra en la excavación de Los Humedales y consigue carne de raptor de la espesura.",
+						progress = "Jabalí de granja, reptador de granja... ¿qué será lo siguiente, raptor de granja?",
+						completion = "¡Pero mira qué carne más tierna! ¿Qué comen para estar así? Gracias por hacer un viaje tan largo por nosotros. Si tienes un momento, te prepararé un festín para celebrarlo. ¡A esta invita a la casa, claro!",
 						zone = "Excavación: Los Humedales",
 						objectives = { "Carne de raptor de la espesura" },
 					},
@@ -9219,6 +9312,23 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[96774] = {
+				level = 40,
+				money = 10000,
+				xp = 8800,
+				objectives = { { "item", 1 } },
+				givers = { { "npc", 264074 } },
+				factions = { "Horde" },
+				texts = {
+					esES = {
+						title = "Un antiguo ídolo Gurubashi",
+						text = "Loh antiguoh Gurubashi de Vega de Tuercehpina dominaban la magia de sangre ohcura. Cuentan lah leyendah que usaban ídoloh de veraplata maciza con ese vudú tan malvado.\n\nAl viejo Mazu'kon le encantaría conseguir uno de esoh ídoloh... Pa suh ehtudioh, por supuehto. ¿Y si reúneh a algunoh de tuh amigoh y oh pasáih por esa ciudad inundada que asoma cerca de la cohta de Vega de Tuercehpina? Matad al $C con peor pinta que veáih, seguro que lleva uno de esoh ídoloh encima.",
+						objective = "Recupera un antiguo ídolo Gurubashi en la Ciudad Sumergida.",
+						zone = "La Ciudad Sumergida",
+						objectives = { "Antiguo ídolo Gurubashi" },
+					},
+				},
+			},
 			[96821] = {
 				level = 6,
 				xp = 270,
@@ -9414,7 +9524,7 @@ pack.categories.quests = function()
 				choices = { { 279847, 1 }, { 279848, 1 } },
 				objectives = { { "item", 6 } },
 				givers = { { "npc", 11044 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Fuente de poder",
@@ -9993,6 +10103,46 @@ pack.categories.quests = function()
 					},
 				},
 			},
+			[98251] = {
+				level = 23,
+				money = 800,
+				xp = 700,
+				next = 98252,
+				objectives = { { "monster", 6 }, { "monster", 6 } },
+				givers = { { "npc", 267214 } },
+				enders = { { "npc", 267214 } },
+				factions = { "Horde" },
+				play = { minutes = 7, handins = 1, deaths = 0, players = 1 },
+				texts = {
+					esES = {
+						title = "No pienso volver",
+						text = "¡Aghhh!\n\nMenudo enfado llevo encima. Dijeron que es fácil orientarse por Vallefresno. ¿Fácil para quién? ¿Las bestias? ¿Los pájaros?\n\nEstaba recogiendo hierbas y, sin darme cuenta, voy y acabo en este barranco del que no puedo salir. ¿De verdad tengo que rodear medio bosque para volver al lugar en el que estaba hace unos instantes?\n\nCuando me pongo así, mis hechizos se vuelven volátiles y me comporto... de otra forma.\n\n¿Podrías liquidar la fauna cercana? Hasta el ruido de sus estúpidas pezuñas me saca de quicio. Odio este maldito bosque.",
+						objective = "Mata 6 venados Necraste y 6 osos de Vallefresno y vuelve con Vax'ug Fuegoinquina al noroeste del Lago Cielo Estrellado.",
+						completion = "¡Chupaos esa, bestias asquerosas!\n\nGracias. No sabes cuánto me has ayudado.",
+						zone = "Cima del Trueno",
+						objectives = { "Venado Necraste", "Oso de Vallefresno" },
+					},
+				},
+			},
+			[98252] = {
+				level = 23,
+				xp = 460,
+				objectives = { { "monster", 1 } },
+				givers = { { "npc", 267214 } },
+				enders = { { "npc", 271181 } },
+				factions = { "Horde" },
+				play = { minutes = 2, handins = 1, deaths = 0, players = 1 },
+				texts = {
+					esES = {
+						title = "Un camino vacío",
+						text = "Muéstrale a mi ojo de Kilrogg el camino para salir de este barranco y así poder volver a Vallefresno. Continúa, yo te seguiré en cuanto vea que el camino está despejado.\n\nMientras tanto, me quedaré aquí; uno de nosotros debe cuidar nuestras cosas. No pienso dejar que los dos deambulemos a ciegas por este maldito bosque.\n\nPuedo canalizar el hechizo durante cuatro minutos. Ni un segundo más. Así que llega al camino antes de que se interrumpa. Si no lo consigues a tiempo, vuelve conmigo para intentarlo de nuevo.",
+						objective = "Muestra al ojo de Kilrogg de Va'xug el camino de vuelta a la carretera principal de Vallefresno.",
+						completion = "<Oyes resonar la voz de Va'xug en el ojo flotante>.\n\n¿Ya está? ¿Tan fácil era? Da igual. Esta visión me ayudará a guiar a mi abisario por el camino correcto cuando vuelva a invocarlo. Gracias, y ten cuidado al aventurarte por este maldito bosque.\n\n<El ojo de Kilrogg comienza a desvanecerse>.",
+						zone = "Vallefresno",
+						objectives = { "Ojo de Kilrogg guiado hasta el camino" },
+					},
+				},
+			},
 			[98282] = {
 				level = 22,
 				xp = 1750,
@@ -10106,6 +10256,29 @@ pack.categories.quests = function()
 						progress = "¿Qué dices? ¿Que te ha enviado Leonid? Jo, llevo sin ver a ese soldadete trasnochado desde que Naxxramas nos armó un buen cirio.",
 						completion = "Se agradece la entrega, buen amigo.\n\n¿Cómo? ¿Que te ha prometido una propina? ¡Tendrá jeta el tío! \n\nEstá bien; llévate lo que quieras de objetos perdidos. No sabes la de cosas raras que se dejan los Renegados cuando les cortan el pelo. La gente los llama descerebrados de guasa, pero yo me huelo que a más de uno le falta seso de verdad.",
 						objectives = { "Entrégale la carta lacrada a Glix Xizzix en Entrañas." },
+					},
+				},
+			},
+			[98823] = {
+				level = 31,
+				money = 6000,
+				xp = 6950,
+				choices = { { 271766, 1 }, { 271767, 1 }, { 271719, 1 } },
+				required = { { 287958, 1 } },
+				objectives = { { "log", 1 } },
+				givers = { { "npc", 9087 } },
+				enders = { { "npc", 259118 } },
+				factions = { "Horde" },
+				play = { minutes = 7, handins = 1, deaths = 0, players = 1 },
+				texts = {
+					esES = {
+						title = "Eco terráneo",
+						text = "Se trata de un objeto de lo más fascinante.\n\nVeo indicios de que se trata de mucho más que una mera talla o escultura.\n\nPuede que los ancianos tengan interés en observar el artefacto, pero el Anillo de la Tierra son quienes saben más acerca de nuestras ruinas enterradas y tierras olvidadas. Busca a Muln Furiatierra, pues un enfoque más directo encaja más con la importancia de lo que portas.\n\nTanto él como otros miembros del consejo del Anillo de la Tierra se encuentran en la Meseta de Miracielos de Mulgore.",
+						objective = "Entrega la reliquia titánica a Muln Furiatierra, que está en la Meseta de Miracielos de Mulgore.",
+						progress = "Ven. Busca y recibe.",
+						completion = "Interesante... Este fragmento vibra con la voz del propio mundo. La luz que hay en su interior es un recuerdo del pasado que brilla con destellos de la historia. Esta maquinaria de los titanes parece llevar siglos a la espera de ser comprendida.\n\nHas hecho bien en traérnosla. El Anillo de la Tierra la protegerá, la estudiará y compartirá las verdades que encierra cuando podamos recibir sus mensajes.\n\nHoy has honrado a los elementos, y te damos las gracias por ello.",
+						zone = "Excavación: Los Humedales",
+						objectives = { "Entrega la reliquia titánica a Muln Furiatierra, que está en la Meseta de Miracielos de Mulgore." },
 					},
 				},
 			},
@@ -10478,7 +10651,7 @@ pack.categories.quests = function()
 				objectives = { { "monster", 3 } },
 				givers = { { "npc", 256386 } },
 				enders = { { "npc", 256386 } },
-				factions = { "Horde" },
+				factions = { "Horde", "Horde" },
 				texts = {
 					esES = {
 						title = "Entregas especiales",
@@ -10702,6 +10875,7 @@ pack.categories.quests = function()
 			[6389] = { esES = "Guardia de la Muerte Podrig" },
 			[6569] = { esES = "Gnoarn" },
 			[6579] = { esES = "Shoni el Shilenshioso" },
+			[6746] = { esES = "Tabernero Pala" },
 			[6774] = { esES = "Falkhaan Isenzancas" },
 			[6784] = { esES = "Calvin Montague" },
 			[6786] = { esES = "Ukor" },
@@ -10754,6 +10928,7 @@ pack.categories.quests = function()
 			[12737] = { esES = "Mastok Sibilante" },
 			[12757] = { esES = "Karang Amakkar" },
 			[12816] = { esES = "Xen'Zilla" },
+			[12818] = { esES = "Ruul Nevopezuña" },
 			[12858] = { esES = "Torek" },
 			[12862] = { esES = "Explorador Grito de Guerra" },
 			[12863] = { esES = "Corredor Grito de Guerra" },
@@ -10772,6 +10947,7 @@ pack.categories.quests = function()
 			[15021] = { esES = "Maestro de la muerte Duire" },
 			[15350] = { esES = "Belisario de la Horda" },
 			[15351] = { esES = "Brigadier general de la Alianza" },
+			[15732] = { esES = "Operador Formavillosa" },
 			[211022] = { esES = "Owen Thadd" },
 			[211033] = { esES = "Garion Wendell" },
 			[244808] = { esES = "Aramis Manomartillo" },
@@ -10790,8 +10966,10 @@ pack.categories.quests = function()
 			[253395] = { esES = "Ozwin Ferropiñón" },
 			[256386] = { esES = "Dokimi" },
 			[257316] = { esES = "Peón cobarde" },
+			[257322] = { esES = "Murache" },
 			[259118] = { esES = "Muln Furiatierra" },
 			[259190] = { esES = "Ephram Barbaro" },
+			[260804] = { esES = "Rondador de las Tierras Altas" },
 			[261366] = { esES = "Walton" },
 			[264072] = { esES = "Yorn Tótem Siniestro" },
 			[264074] = { esES = "Mazu'kon" },
@@ -10802,12 +10980,14 @@ pack.categories.quests = function()
 			[266940] = { esES = "Turroc" },
 			[267008] = { esES = "Leonid Barthalomew el Venerado" },
 			[267009] = { esES = "Hadric Harlson" },
+			[267214] = { esES = "Va'xug Fuegoinquina" },
 			[267310] = { esES = "Gur'ak" },
 			[268682] = { esES = "Migi" },
 			[268684] = { esES = "Thra" },
 			[268701] = { esES = "Thatog" },
 			[269068] = { esES = "Eylah Solecuerno" },
 			[270038] = { esES = "Calder Gray" },
+			[271181] = { esES = "Ojo de Kilrogg" },
 			[271613] = { esES = "Abominación a medio hacer" },
 			[272526] = { esES = "Glix Xizzix" },
 			[275657] = { esES = "Heglan Ojoumbrío" },
@@ -10983,7 +11163,7 @@ pack.categories.quests = function()
 			[3341] = { 1413, 0.4612, 0.7788 },
 			[3347] = { 1454, 0.5676, 0.3333 },
 			[3348] = { 1454, 0.5621, 0.344 },
-			[3368] = { 1454, 0.5737, 0.5331 },
+			[3368] = { 1454, 0.5737, 0.534 },
 			[3387] = { 1413, 0.4483, 0.591 },
 			[3388] = { 1413, 0.658, 0.4381 },
 			[3389] = { 1413, 0.4532, 0.2844 },
@@ -11048,6 +11228,7 @@ pack.categories.quests = function()
 			[6389] = { 1421, 0.4347, 0.4158 },
 			[6569] = { 1455, 0.6934, 0.5072 },
 			[6579] = { 1453, 0.6273, 0.3424 },
+			[6746] = { 1456, 0.4555, 0.6422 },
 			[6774] = { 1429, 0.4555, 0.478 },
 			[6784] = { 1420, 0.382, 0.5678 },
 			[6786] = { 1411, 0.5206, 0.6825 },
@@ -11061,7 +11242,7 @@ pack.categories.quests = function()
 			[8385] = { 1421, 0.4301, 0.42 },
 			[8582] = { 1413, 0.4815, 0.0541 },
 			[8965] = { 1433, 0.2425, 0.5358 },
-			[9087] = { 1456, 0.7072, 0.3348 },
+			[9087] = { 1456, 0.7075, 0.3391 },
 			[9296] = { 1429, 0.5071, 0.3945 },
 			[9316] = { 1413, 0.4902, 0.1116 },
 			[9317] = { 1454, 0.7628, 0.2462 },
@@ -11100,6 +11281,7 @@ pack.categories.quests = function()
 			[12737] = { 1440, 0.7359, 0.6006 },
 			[12757] = { 1440, 0.1192, 0.3449 },
 			[12816] = { 1442, 0.7128, 0.9494 },
+			[12818] = { 1440, 0.4149, 0.3456 },
 			[12858] = { 1440, 0.6832, 0.7533 },
 			[12862] = { 1440, 0.7105, 0.683 },
 			[12863] = { 1440, 0.1222, 0.3419 },
@@ -11118,6 +11300,7 @@ pack.categories.quests = function()
 			[15021] = { 1417, 0.7331, 0.2982 },
 			[15350] = { 1456, 0.5788, 0.7669 },
 			[15351] = { 1453, 0.8121, 0.3827 },
+			[15732] = { 1420, 0.6096, 0.5936 },
 			[211022] = { 1458, 0.7372, 0.3299 },
 			[211033] = { 1453, 0.4912, 0.8664 },
 			[244808] = { 1420, 0.3106, 0.6635 },
@@ -11135,8 +11318,9 @@ pack.categories.quests = function()
 			[253092] = { 1436, 0.5248, 0.5303 },
 			[253395] = { 1436, 0.5157, 0.3224 },
 			[256386] = { 1413, 0.5014, 0.2933 },
-			[257316] = { 1440, 0.784, 0.6892 },
-			[259118] = { 1412, 0.3344, 0.2248 },
+			[257316] = { 1440, 0.7841, 0.6892 },
+			[257322] = { 1440, 0.6475, 0.801 },
+			[259118] = { 1412, 0.3344, 0.225 },
 			[259190] = { 1420, 0.2022, 0.4656 },
 			[261366] = { 1413, 0.4202, 0.1143 },
 			[264072] = { 1412, 0.3254, 0.2009 },
@@ -11148,12 +11332,14 @@ pack.categories.quests = function()
 			[266940] = { 1411, 0.54, 0.427 },
 			[267008] = { 1420, 0.2201, 0.448 },
 			[267009] = { 1420, 0.6586, 0.6109 },
+			[267214] = { 1440, 0.4043, 0.615 },
 			[267310] = { 1413, 0.5262, 0.2907 },
 			[268682] = { 1454, 0.3686, 0.2899 },
 			[268684] = { 1454, 0.3488, 0.2898 },
 			[268701] = { 1454, 0.557, 0.7215 },
 			[269068] = { 1456, 0.3827, 0.5614 },
 			[270038] = { 1458, 0.4929, 0.7014 },
+			[271181] = { 1440, 0.4308, 0.5718 },
 			[271613] = { 1458, 0.4599, 0.6231 },
 			[272526] = { 1458, 0.6979, 0.4687 },
 			[275657] = { 1411, 0.5861, 0.457 },

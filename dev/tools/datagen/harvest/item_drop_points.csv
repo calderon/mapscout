@@ -368,6 +368,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 858:object:111095:1413:618:549,858,esES,Poción de Curación inferior,object,111095,1413,0.6186,0.5493,,
 888:npc:4831:i48:1,888,esES,Guantes de batalla Naga,npc,4831,,,,48,1
 929:npc:3717:1440:147:161,929,esES,Poción de curación,npc,3717,1440,0.1478,0.1612,,
+929:npc:3748:1440:549:620,929,esES,Poción de curación,npc,3748,1440,0.5495,0.6203,,
 929:npc:4022:1442:326:639,929,esES,Poción de curación,npc,4022,1442,0.3263,0.6396,,
 929:npc:4053:1442:368:153,929,esES,Poción de curación,npc,4053,1442,0.3686,0.1535,,
 929:npc:4812:i48:1,929,esES,Poción de curación,npc,4812,,,,48,1
@@ -441,6 +442,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 1205:npc:4813:i48:1,1205,esES,Zumo de melón,npc,4813,,,,48,1
 1205:npc:268624:1413:497:508,1205,esES,Zumo de melón,npc,268624,1413,0.497,0.5083,,
 1205:object:2850:1442:349:688,1205,esES,Zumo de melón,object,2850,1442,0.3499,0.6886,,
+1205:object:3659:1440:342:388,1205,esES,Zumo de melón,object,3659,1440,0.3429,0.3881,,
 1206:item:280567,1206,esES,Ágata musgosa,item,280567,,,,,
 1206:npc:1943:1421:652:240,1206,esES,Ágata musgosa,npc,1943,1421,0.6526,0.2405,,
 1206:npc:1973:1421:600:721,1206,esES,Ágata musgosa,npc,1973,1421,0.6001,0.7212,,
@@ -956,6 +958,8 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 2589:npc:3655:1414:521:551,2589,esES,Paño de lino,npc,3655,1414,0.5216,0.5516,,
 2589:npc:3743:1440:529:642,2589,esES,Paño de lino,npc,3743,1440,0.5291,0.6425,,
 2589:npc:3745:1440:568:629,2589,esES,Paño de lino,npc,3745,1440,0.5688,0.6292,,
+2589:npc:3921:1440:403:334,2589,esES,Paño de lino,npc,3921,1440,0.403,0.334,,
+2589:npc:3925:1440:310:448,2589,esES,Paño de lino,npc,3925,1440,0.3108,0.4488,,
 2589:npc:3989:1442:623:552,2589,esES,Paño de lino,npc,3989,1442,0.6236,0.5529,,
 2589:npc:3989:1442:635:552,2589,esES,Paño de lino,npc,3989,1442,0.6356,0.5524,,
 2589:npc:3991:1442:664:510,2589,esES,Paño de lino,npc,3991,1442,0.6646,0.5104,,
@@ -1091,8 +1095,10 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 2592:npc:3459:1413:418:813,2592,esES,Paño de lana,npc,3459,1413,0.418,0.8138,,
 2592:npc:3471:1413:529:106,2592,esES,Paño de lana,npc,3471,1413,0.5294,0.1061,,
 2592:npc:3743:1440:532:642,2592,esES,Paño de lana,npc,3743,1440,0.5327,0.6427,,
+2592:npc:3743:1440:560:631,2592,esES,Paño de lana,npc,3743,1440,0.56,0.6319,,
 2592:npc:3746:1440:545:621,2592,esES,Paño de lana,npc,3746,1440,0.5458,0.6219,,
 2592:npc:3748:1440:546:622,2592,esES,Paño de lana,npc,3748,1440,0.5469,0.6227,,
+2592:npc:3748:1440:549:620,2592,esES,Paño de lana,npc,3748,1440,0.5495,0.6203,,
 2592:npc:3750:1440:551:619,2592,esES,Paño de lana,npc,3750,1440,0.5518,0.6191,,
 2592:npc:3758:1440:661:553,2592,esES,Paño de lana,npc,3758,1440,0.6614,0.5537,,
 2592:npc:3758:1440:662:545,2592,esES,Paño de lana,npc,3758,1440,0.6627,0.5458,,
@@ -1103,6 +1109,11 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 2592:npc:3763:1440:667:568,2592,esES,Paño de lana,npc,3763,1440,0.6675,0.5681,,
 2592:npc:3875:i33:1,2592,esES,Paño de lana,npc,3875,,,,33,1
 2592:npc:3877:i33:1,2592,esES,Paño de lana,npc,3877,,,,33,1
+2592:npc:3921:1440:412:342,2592,esES,Paño de lana,npc,3921,1440,0.412,0.342,,
+2592:npc:3924:1440:305:428,2592,esES,Paño de lana,npc,3924,1440,0.3051,0.4281,,
+2592:npc:3925:1440:321:392,2592,esES,Paño de lana,npc,3925,1440,0.3217,0.3926,,
+2592:npc:3925:1440:371:332,2592,esES,Paño de lana,npc,3925,1440,0.371,0.3321,,
+2592:npc:3925:1440:385:364,2592,esES,Paño de lana,npc,3925,1440,0.3852,0.3642,,
 2592:npc:3989:1442:639:555,2592,esES,Paño de lana,npc,3989,1442,0.639,0.5554,,
 2592:npc:3989:1442:643:563,2592,esES,Paño de lana,npc,3989,1442,0.6433,0.5634,,
 2592:npc:3989:1442:651:545,2592,esES,Paño de lana,npc,3989,1442,0.651,0.5456,,
@@ -1146,6 +1157,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 2592:npc:12856:1440:725:726,2592,esES,Paño de lana,npc,12856,1440,0.7255,0.7266,,
 2592:npc:12856:1440:729:703,2592,esES,Paño de lana,npc,12856,1440,0.7295,0.7032,,
 2592:npc:12856:1440:754:703,2592,esES,Paño de lana,npc,12856,1440,0.7545,0.7032,,
+2592:npc:12897:1440:648:753,2592,esES,Paño de lana,npc,12897,1440,0.648,0.7536,,
 2592:npc:268624:1413:487:504,2592,esES,Paño de lana,npc,268624,1413,0.4874,0.5043,,
 2592:npc:268624:1413:497:500,2592,esES,Paño de lana,npc,268624,1413,0.4977,0.5008,,
 2592:npc:268624:1413:497:509,2592,esES,Paño de lana,npc,268624,1413,0.4978,0.509,,
@@ -1468,11 +1480,13 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 3643:npc:1768:1421:640:119,3643,esES,Brazales Vinculahechizo,npc,1768,1421,0.6404,0.1197,,
 3667:npc:260796:i2998:1,3667,esES,Carne de crocolisco tierna,npc,260796,,,,2998,1
 3667:npc:260797:i2998:1,3667,esES,Carne de crocolisco tierna,npc,260797,,,,2998,1
+3685:npc:2559:1417:624:477,3685,esES,Huevo de raptor,npc,2559,1417,0.6246,0.4775,,
 3685:npc:2559:1417:650:466,3685,esES,Huevo de raptor,npc,2559,1417,0.6505,0.4661,,
 3685:npc:260799:i2998:1,3685,esES,Huevo de raptor,npc,260799,,,,2998,1
 3685:npc:260800:i2998:1,3685,esES,Huevo de raptor,npc,260800,,,,2998,1
 3685:npc:260801:i2998:1,3685,esES,Huevo de raptor,npc,260801,,,,2998,1
 3685:npc:260802:i2998:1,3685,esES,Huevo de raptor,npc,260802,,,,2998,1
+3730:npc:3809:1440:417:680,3730,esES,Carne de oso grande,npc,3809,1440,0.4172,0.6804,,
 3770:npc:3762:1440:669:508,3770,esES,Pata de cordero,npc,3762,1440,0.6694,0.5082,,
 3770:npc:3763:1440:663:561,3770,esES,Pata de cordero,npc,3763,1440,0.6637,0.5616,,
 3770:npc:3857:i33:1,3770,esES,Pata de cordero,npc,3857,,,,33,1
@@ -1483,6 +1497,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 4306:npc:3374:1413:470:844,4306,esES,Paño de seda,npc,3374,1413,0.4703,0.8446,,
 4306:npc:3458:1413:412:806,4306,esES,Paño de seda,npc,3458,1413,0.4126,0.8068,,
 4306:npc:3459:1413:420:791,4306,esES,Paño de seda,npc,3459,1413,0.4206,0.7915,,
+4306:npc:3743:1440:555:630,4306,esES,Paño de seda,npc,3743,1440,0.5555,0.6309,,
 4306:npc:3758:1440:659:546,4306,esES,Paño de seda,npc,3758,1440,0.6599,0.5467,,
 4306:npc:3759:1440:667:543,4306,esES,Paño de seda,npc,3759,1440,0.6675,0.5439,,
 4306:npc:3759:1440:673:548,4306,esES,Paño de seda,npc,3759,1440,0.6734,0.548,,
@@ -1490,6 +1505,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 4306:npc:3763:1440:665:565,4306,esES,Paño de seda,npc,3763,1440,0.6656,0.5659,,
 4306:npc:3763:1440:669:546,4306,esES,Paño de seda,npc,3763,1440,0.6692,0.5468,,
 4306:npc:3833:1440:621:508,4306,esES,Paño de seda,npc,3833,1440,0.6216,0.5084,,
+4306:npc:3924:1440:328:424,4306,esES,Paño de seda,npc,3924,1440,0.3284,0.4241,,
 4306:npc:3993:1442:627:402,4306,esES,Paño de seda,npc,3993,1442,0.6275,0.4023,,
 4306:npc:4022:1442:326:639,4306,esES,Paño de seda,npc,4022,1442,0.3263,0.6396,,
 4306:npc:4025:1442:323:629,4306,esES,Paño de seda,npc,4025,1442,0.3231,0.6293,,
@@ -1519,6 +1535,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 4364:object:19020:1413:475:857,4364,esES,Pólvora burda,object,19020,1413,0.4753,0.8579,,
 4371:object:19020:1413:473:851,4371,esES,Tubo de bronce,object,19020,1413,0.4734,0.8517,,
 4437:npc:1920:1421:627:624,4437,esES,Bastón de canalizador,npc,1920,1421,0.6279,0.6242,,
+4461:npc:2559:1417:650:462,4461,esES,Pellejo de raptor,npc,2559,1417,0.6509,0.4627,,
 4496:npc:38:1429:550:489,4496,esES,Faltriquera marrón pequeña,npc,38,1429,0.5502,0.4899,,
 4496:npc:275663:1411:588:258,4496,esES,Faltriquera marrón pequeña,npc,275663,1411,0.5882,0.2589,,
 4512:npc:2559:1417:650:466,4512,esES,Ojo de raptor de tierra alta,npc,2559,1417,0.6505,0.4661,,
@@ -1543,6 +1560,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 4537:npc:11917:1442:606:916,4537,esES,Banana Tel'Abim,npc,11917,1442,0.6067,0.9163,,
 4537:object:3694:1421:634:568,4537,esES,Banana Tel'Abim,object,3694,1421,0.6343,0.5682,,
 4538:npc:3746:1440:545:621,4538,esES,Sandía Vidrota,npc,3746,1440,0.5458,0.6219,,
+4538:npc:3926:1440:337:387,4538,esES,Sandía Vidrota,npc,3926,1440,0.3379,0.3877,,
 4538:npc:4051:1442:369:152,4538,esES,Sandía Vidrota,npc,4051,1442,0.3697,0.1523,,
 4540:object:2843:1429:529:475,4540,esES,Mendrugo de pan duro,object,2843,1429,0.5296,0.4757,,
 4540:object:106318:1411:514:108,4540,esES,Mendrugo de pan duro,object,106318,1411,0.5147,0.1083,,
@@ -2238,6 +2256,9 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 8181:npc:3267:1413:556:271,8181,esES,Rifle de caza,npc,3267,1413,0.5564,0.2712,,
 8182:npc:1537:1420:542:685,8182,esES,Rifle de perdigones,npc,1537,1420,0.5429,0.6859,,
 8186:npc:4813:i48:1,8186,esES,Varita funesta,npc,4813,,,,48,1
+9451:npc:3917:1440:504:717,9451,esES,Agua burbujeante,npc,3917,1440,0.5047,0.7173,,
+9451:npc:3917:1440:506:701,9451,esES,Agua burbujeante,npc,3917,1440,0.5063,0.7019,,
+9451:npc:12759:1440:496:710,9451,esES,Agua burbujeante,npc,12759,1440,0.4965,0.7108,,
 9451:npc:12876:i48:1,9451,esES,Agua burbujeante,npc,12876,,,,48,1
 9742:npc:1657:1420:476:423,9742,esES,Cordón simple,npc,1657,1420,0.476,0.4238,,
 9743:npc:834:1436:351:431,9743,esES,Zapatos simples,npc,834,1436,0.3514,0.431,,
@@ -2436,6 +2457,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 11127:object:164662:1420:318:619,11127,esES,Mercancías desperdiciadas,object,164662,1420,0.3187,0.6196,,
 11127:object:164662:1420:326:612,11127,esES,Mercancías desperdiciadas,object,164662,1420,0.3268,0.6126,,
 11127:object:164662:1420:327:632,11127,esES,Mercancías desperdiciadas,object,164662,1420,0.3278,0.6323,,
+11134:item:280805,11134,esES,Esencia mística inferior,item,280805,,,,,
 11138:item:16887,11138,esES,Fragmento resplandeciente pequeño,item,16887,,,,,
 11138:item:273027,11138,esES,Fragmento resplandeciente pequeño,item,273027,,,,,
 11138:item:273029,11138,esES,Fragmento resplandeciente pequeño,item,273029,,,,,
@@ -2463,6 +2485,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 11583:object:171938:1411:457:632,11583,esES,Manzana de cactus,object,171938,1411,0.4573,0.6321,,
 11583:object:171938:1411:459:629,11583,esES,Manzana de cactus,object,171938,1411,0.4597,0.6296,,
 12037:npc:260796:i2998:1,12037,esES,Carne misteriosa,npc,260796,,,,2998,1
+12184:npc:2559:1417:624:477,12184,esES,Carne de raptor,npc,2559,1417,0.6246,0.4775,,
 12223:npc:1553:1420:576:567,12223,esES,Ala de murciélago carnosa,npc,1553,1420,0.5762,0.5675,,
 12223:npc:1553:1420:586:552,12223,esES,Ala de murciélago carnosa,npc,1553,1420,0.5861,0.5521,,
 12223:npc:1554:1420:756:487,12223,esES,Ala de murciélago carnosa,npc,1554,1420,0.7567,0.4873,,
@@ -2542,6 +2565,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 16312:npc:4038:1442:338:710,16312,esES,Incendritas,npc,4038,1442,0.338,0.71,,
 16332:object:178087:1411:437:538,16332,esES,Pico de Thazz'ril,object,178087,1411,0.4376,0.5382,,
 16333:npc:1919:1420:366:615,16333,esES,Restos de Samuel,npc,1919,1420,0.3666,0.6153,,
+16408:npc:12759:1440:496:710,16408,esES,Globo de agua contaminada,npc,12759,1440,0.4965,0.7108,,
 16581:object:178104:1442:592:899,16581,esES,Cristal de resonita,object,178104,1442,0.5926,0.8998,,
 16581:object:178104:1442:599:925,16581,esES,Cristal de resonita,object,178104,1442,0.5995,0.9254,,
 16581:object:178104:1442:600:899,16581,esES,Cristal de resonita,object,178104,1442,0.6002,0.8999,,
@@ -2551,6 +2575,15 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 16581:object:178106:1442:601:906,16581,esES,Cristal de resonita,object,178106,1442,0.6019,0.9066,,
 16581:object:178106:1442:601:911,16581,esES,Cristal de resonita,object,178106,1442,0.6018,0.9116,,
 16581:object:178106:1442:606:909,16581,esES,Cristal de resonita,object,178106,1442,0.6065,0.9093,,
+16602:object:178144:1440:399:341,16602,esES,Talismán trol,object,178144,1440,0.3991,0.3411,,
+16602:object:178144:1440:400:324,16602,esES,Talismán trol,object,178144,1440,0.4,0.3244,,
+16602:object:178144:1440:403:331,16602,esES,Talismán trol,object,178144,1440,0.4035,0.3319,,
+16602:object:178144:1440:404:323,16602,esES,Talismán trol,object,178144,1440,0.4048,0.3236,,
+16602:object:178144:1440:404:343,16602,esES,Talismán trol,object,178144,1440,0.4042,0.3433,,
+16602:object:178144:1440:409:337,16602,esES,Talismán trol,object,178144,1440,0.4094,0.337,,
+16602:object:178144:1440:413:341,16602,esES,Talismán trol,object,178144,1440,0.413,0.341,,
+16602:object:178144:1440:415:348,16602,esES,Talismán trol,object,178144,1440,0.4155,0.3481,,
+16602:object:178144:1440:416:357,16602,esES,Talismán trol,object,178144,1440,0.4165,0.3572,,
 16645:npc:3762:1440:671:551,16645,esES,Manual de instrucciones de trituradora: Página 1,npc,3762,1440,0.6713,0.5514,,
 16646:npc:3759:1440:664:539,16646,esES,Manual de instrucciones de trituradora: Página 2,npc,3759,1440,0.6642,0.5392,,
 16647:npc:3758:1440:659:546,16647,esES,Manual de instrucciones de trituradora: Página 3,npc,3758,1440,0.6599,0.5467,,
@@ -2563,12 +2596,14 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 16651:npc:3763:1440:664:545,16651,esES,Manual de instrucciones de trituradora: Página 7,npc,3763,1440,0.6644,0.5455,,
 16651:npc:3763:1440:669:547,16651,esES,Manual de instrucciones de trituradora: Página 7,npc,3763,1440,0.6691,0.5479,,
 16652:npc:3763:1440:665:526,16652,esES,Manual de instrucciones de trituradora: Página 8,npc,3763,1440,0.6651,0.5268,,
+16654:npc:3743:1440:560:631,16654,esES,Manual de instrucciones de trituradora: Página 10,npc,3743,1440,0.56,0.6319,,
 16654:npc:12856:1440:709:726,16654,esES,Manual de instrucciones de trituradora: Página 10,npc,12856,1440,0.7096,0.7266,,
 16655:npc:3713:1440:145:174,16655,esES,Manual de instrucciones de trituradora: Página 11,npc,3713,1440,0.1453,0.1744,,
 16655:npc:3762:1440:670:546,16655,esES,Manual de instrucciones de trituradora: Página 11,npc,3762,1440,0.6707,0.5468,,
 16655:npc:3928:1440:709:728,16655,esES,Manual de instrucciones de trituradora: Página 11,npc,3928,1440,0.7099,0.7283,,
 16656:npc:3713:1440:137:238,16656,esES,Manual de instrucciones de trituradora: Página 12,npc,3713,1440,0.1375,0.2389,,
 16656:npc:3763:1440:666:523,16656,esES,Manual de instrucciones de trituradora: Página 12,npc,3763,1440,0.666,0.5238,,
+16743:npc:3749:1440:560:632,16743,esES,Cuerda,npc,3749,1440,0.5603,0.6329,,
 16744:object:178195:1440:665:569,16744,esES,Aceite Grito de Guerra,object,178195,1440,0.6656,0.5691,,
 16746:item:16783,16746,esES,Informe Grito de Guerra,item,16783,,,,,
 16762:object:177964:i48:1,16762,esES,Núcleo de las profundidades,object,177964,,,,48,1
@@ -2698,6 +2733,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 211787:npc:732:1429:799:567,211787,esES,Pergamino: LOWER PING WHOMEVER,npc,732,1429,0.7997,0.5677,,
 211853:npc:1165:1432:708:678,211853,esES,Pergamino: VOCE WELL,npc,1165,1432,0.7082,0.6789,,
 211853:npc:4829:i48:1,211853,esES,Pergamino: VOCE WELL,npc,4829,,,,48,1
+211853:npc:12759:1440:496:710,211853,esES,Pergamino: VOCE WELL,npc,12759,1440,0.4965,0.7108,,
 211853:npc:260803:1437:514:626,211853,esES,Pergamino: VOCE WELL,npc,260803,1437,0.5145,0.626,,
 211854:npc:122:1436:451:783,211854,esES,Pergamino: OMIT KESA,npc,122,1436,0.4511,0.7837,,
 211854:npc:3819:1440:745:701,211854,esES,Pergamino: OMIT KESA,npc,3819,1440,0.7451,0.7012,,
@@ -2798,6 +2834,7 @@ key,item,locale,name,source,sourceID,uiMap,x,y,instance,difficulty
 255010:npc:114:1436:435:352,255010,esES,Giroestabilizador de cosechador,npc,114,1436,0.4352,0.3529,,
 255010:npc:114:1436:447:369,255010,esES,Giroestabilizador de cosechador,npc,114,1436,0.4478,0.3692,,
 255010:npc:114:1436:462:342,255010,esES,Giroestabilizador de cosechador,npc,114,1436,0.4622,0.342,,
+262888:npc:3925:1440:338:393,262888,esES,Libranza del oficial sellada,npc,3925,1440,0.3383,0.393,,
 268580:npc:250618:i2999:1,268580,esES,Extremidades intactas,npc,250618,,,,2999,1
 268580:npc:250623:i2999:1,268580,esES,Extremidades intactas,npc,250623,,,,2999,1
 268580:npc:250624:i2999:1,268580,esES,Extremidades intactas,npc,250624,,,,2999,1

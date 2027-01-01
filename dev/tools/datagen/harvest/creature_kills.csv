@@ -1427,6 +1427,8 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 2540:1421:607:645,2540,esES,Serpiente Dalaran,15,,1421,0.6079,0.6454,hostile
 2540:1421:612:642,2540,esES,Serpiente Dalaran,17,,1421,0.6127,0.6422,hostile
 2540:1421:628:649,2540,esES,Serpiente Dalaran,16,,1421,0.6281,0.6499,hostile
+2559:1417:624:477,2559,esES,Zancudo de las Tierras Altas,30,,1417,0.6246,0.4775,hostile
+2559:1417:650:462,2559,esES,Zancudo de las Tierras Altas,31,,1417,0.6509,0.4627,hostile
 2559:1417:650:466,2559,esES,Zancudo de las Tierras Altas,30,,1417,0.6505,0.4661,hostile
 2676:1442:628:406,2676,esES,Segador de la cosecha compacto,22,,1442,0.6283,0.4065,hostile
 2676:1442:635:396,2676,esES,Segador de la cosecha compacto,22,,1442,0.6359,0.3968,hostile
@@ -2477,22 +2479,38 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3717:1440:155:164,3717,esES,Hechicera Colafuria,19,,1440,0.1553,0.1645,hostile
 3743:1440:530:637,3743,esES,Guerrero Maderiza,24,,1440,0.53,0.6379,hostile
 3743:1440:542:634,3743,esES,Guerrero Maderiza,23,,1440,0.5422,0.6348,hostile
+3743:1440:544:626,3743,esES,Guerrero Maderiza,23,,1440,0.5446,0.626,hostile
 3743:1440:544:629,3743,esES,Guerrero Maderiza,24,,1440,0.5446,0.6296,hostile
 3743:1440:549:629,3743,esES,Guerrero Maderiza,23,,1440,0.5491,0.6299,hostile
+3743:1440:553:626,3743,esES,Guerrero Maderiza,24,,1440,0.5535,0.6265,hostile
+3743:1440:555:630,3743,esES,Guerrero Maderiza,24,,1440,0.5555,0.6309,hostile
+3743:1440:560:631,3743,esES,Guerrero Maderiza,23,,1440,0.5604,0.6313,hostile
 3743:1440:562:621,3743,esES,Guerrero Maderiza,23,,1440,0.5622,0.6219,hostile
 3743:1440:571:645,3743,esES,Guerrero Maderiza,23,,1440,0.5716,0.6458,hostile
+3743:1440:572:643,3743,esES,Guerrero Maderiza,23,,1440,0.5724,0.6438,hostile
 3743:1440:577:643,3743,esES,Guerrero Maderiza,23,,1440,0.5775,0.6434,hostile
 3745:1440:549:622,3745,esES,Abrecaminos Maderiza,24,,1440,0.5494,0.6221,hostile
 3745:1440:571:632,3745,esES,Abrecaminos Maderiza,24,,1440,0.5717,0.632,hostile
 3746:1440:545:623,3746,esES,Vigilante del cubil Maderiza,24,,1440,0.5454,0.6232,hostile
+3746:1440:562:630,3746,esES,Vigilante del cubil Maderiza,24,,1440,0.562,0.6306,hostile
+3746:1440:567:636,3746,esES,Vigilante del cubil Maderiza,24,,1440,0.5678,0.636,hostile
 3748:1440:545:623,3748,esES,Chamán Maderiza,25,,1440,0.5454,0.6232,hostile
+3748:1440:546:620,3748,esES,Chamán Maderiza,24,,1440,0.5465,0.6209,hostile
+3748:1440:549:621,3748,esES,Chamán Maderiza,24,,1440,0.5499,0.6216,hostile
 3748:1440:550:618,3748,esES,Chamán Maderiza,25,,1440,0.5501,0.6181,hostile
+3748:1440:563:629,3748,esES,Chamán Maderiza,25,,1440,0.5635,0.6298,hostile
+3748:1440:570:641,3748,esES,Chamán Maderiza,24,,1440,0.5705,0.6415,hostile
 3749:1440:545:623,3749,esES,Ursa Maderiza,24,,1440,0.5454,0.6232,hostile
 3749:1440:551:618,3749,esES,Ursa Maderiza,24,,1440,0.551,0.618,hostile
+3749:1440:560:634,3749,esES,Ursa Maderiza,25,,1440,0.5601,0.6347,hostile
+3749:1440:568:640,3749,esES,Ursa Maderiza,25,,1440,0.5689,0.6406,hostile
+3750:1440:533:638,3750,esES,Totémico Maderiza,24,,1440,0.5339,0.6383,hostile
 3750:1440:539:626,3750,esES,Totémico Maderiza,23,,1440,0.5391,0.6262,hostile
 3750:1440:548:623,3750,esES,Totémico Maderiza,23,,1440,0.5489,0.6238,hostile
 3750:1440:552:617,3750,esES,Totémico Maderiza,23,,1440,0.5528,0.6176,hostile
 3750:1440:565:622,3750,esES,Totémico Maderiza,23,,1440,0.5659,0.6226,hostile
+3750:1440:572:643,3750,esES,Totémico Maderiza,23,,1440,0.5724,0.6438,hostile
+3750:1440:574:644,3750,esES,Totémico Maderiza,23,,1440,0.5745,0.6446,hostile
 3758:1440:661:548,3758,esES,Sátiro Putredor,25,,1440,0.661,0.5481,hostile
 3758:1440:662:541,3758,esES,Sátiro Putredor,26,,1440,0.6629,0.5416,hostile
 3758:1440:663:527,3758,esES,Sátiro Putredor,25,,1440,0.6638,0.5277,hostile
@@ -2543,10 +2561,35 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3763:1440:671:554,3763,esES,Acechasombras Putredor,27,,1440,0.6712,0.5543,hostile
 3763:1440:673:552,3763,esES,Acechasombras Putredor,26,,1440,0.6734,0.5523,hostile
 3763:1440:681:543,3763,esES,Acechasombras Putredor,27,,1440,0.6812,0.5438,hostile
+3809:1440:323:427,3809,esES,Oso de Vallefresno,22,,1440,0.3233,0.4274,hostile
+3809:1440:363:699,3809,esES,Oso de Vallefresno,21,98251:2,1440,0.3634,0.6997,hostile
+3809:1440:369:680,3809,esES,Oso de Vallefresno,22,98251:2,1440,0.3697,0.6808,hostile
+3809:1440:379:390,3809,esES,Oso de Vallefresno,22,,1440,0.379,0.3903,hostile
+3809:1440:379:681,3809,esES,Oso de Vallefresno,21,98251:2,1440,0.3792,0.6815,hostile
+3809:1440:392:678,3809,esES,Oso de Vallefresno,22,98251:2,1440,0.3924,0.6788,hostile
+3809:1440:399:662,3809,esES,Oso de Vallefresno,22,,1440,0.3999,0.6624,hostile
+3809:1440:399:705,3809,esES,Oso de Vallefresno,22,98251:2,1440,0.3992,0.7058,hostile
+3809:1440:402:630,3809,esES,Oso de Vallefresno,22,98251:2,1440,0.4025,0.6304,hostile
+3809:1440:414:666,3809,esES,Oso de Vallefresno,21,,1440,0.4145,0.6664,hostile
+3809:1440:416:680,3809,esES,Oso de Vallefresno,22,98251:2,1440,0.4166,0.6802,hostile
+3809:1440:417:683,3809,esES,Oso de Vallefresno,22,98251:2,1440,0.4171,0.6838,hostile
+3809:1440:431:571,3809,esES,Oso de Vallefresno,21,,1440,0.4314,0.5714,hostile
+3809:1440:435:685,3809,esES,Oso de Vallefresno,22,,1440,0.4354,0.6852,hostile
 3815:1440:621:512,3815,esES,Dragón relampagueador,26,,1440,0.621,0.512,neutral
+3817:1440:360:692,3817,esES,Venado Necraste,23,98251:1,1440,0.36,0.6925,neutral
+3817:1440:374:679,3817,esES,Venado Necraste,23,98251:1,1440,0.3742,0.6798,neutral
+3817:1440:385:679,3817,esES,Venado Necraste,23,98251:1,1440,0.3855,0.6797,neutral
+3817:1440:388:680,3817,esES,Venado Necraste,23,98251:1,1440,0.3886,0.6804,neutral
+3817:1440:391:697,3817,esES,Venado Necraste,23,98251:1,1440,0.3919,0.6974,neutral
+3817:1440:394:659,3817,esES,Venado Necraste,22,98251:1,1440,0.3941,0.6592,neutral
+3817:1440:417:680,3817,esES,Venado Necraste,23,98251:1,1440,0.4172,0.6804,neutral
+3819:1440:359:391,3819,esES,Acechador Espinaferal,20,,1440,0.3593,0.3914,hostile
 3819:1440:359:563,3819,esES,Acechador Espinaferal,21,,1440,0.3592,0.5637,hostile
+3819:1440:371:393,3819,esES,Acechador Espinaferal,20,,1440,0.3713,0.3931,hostile
+3819:1440:681:744,3819,esES,Acechador Espinaferal,21,,1440,0.6816,0.7449,hostile
 3819:1440:715:760,3819,esES,Acechador Espinaferal,21,,1440,0.7158,0.7601,hostile
 3819:1440:745:701,3819,esES,Acechador Espinaferal,21,,1440,0.7451,0.7012,hostile
+3820:1440:581:651,3820,esES,Escupeveneno Espinaferal,25,,1440,0.5819,0.6518,hostile
 3820:1440:668:471,3820,esES,Escupeveneno Espinaferal,24,,1440,0.6685,0.4719,hostile
 3823:1440:187:327,3823,esES,Corredor Fangarra,20,,1440,0.1873,0.3279,hostile
 3823:1440:727:711,3823,esES,Corredor Fangarra,20,,1440,0.7273,0.7113,hostile
@@ -2556,6 +2599,64 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 3833:1440:619:509,3833,esES,Vindicador Cenarion,26,,1440,0.6194,0.509,hostile
 3833:1440:621:507,3833,esES,Vindicador Cenarion,26,,1440,0.6214,0.5077,hostile
 3844:1413:412:806,3844,esES,Tutor sanador IV,24,,1413,0.4126,0.8068,hostile
+3917:1440:466:695,3917,esES,Elemental de agua podrida,24,25:1,1440,0.4665,0.6951,hostile
+3917:1440:484:723,3917,esES,Elemental de agua podrida,23,25:1,1440,0.4844,0.723,hostile
+3917:1440:490:714,3917,esES,Elemental de agua podrida,23,25:1,1440,0.4905,0.7141,hostile
+3917:1440:492:690,3917,esES,Elemental de agua podrida,25,25:1,1440,0.492,0.6905,hostile
+3917:1440:501:716,3917,esES,Elemental de agua podrida,23,25:1,1440,0.5017,0.7162,hostile
+3917:1440:504:717,3917,esES,Elemental de agua podrida,24,25:1,1440,0.5047,0.7173,hostile
+3917:1440:505:711,3917,esES,Elemental de agua podrida,24,25:1,1440,0.5059,0.7111,hostile
+3917:1440:507:700,3917,esES,Elemental de agua podrida,24,25:1,1440,0.5071,0.7009,hostile
+3917:1440:520:685,3917,esES,Elemental de agua podrida,25,25:1,1440,0.5204,0.6858,hostile
+3921:1440:398:315,3921,esES,Ursa Piel de Cardo,23,,1440,0.3983,0.3151,hostile
+3921:1440:402:334,3921,esES,Ursa Piel de Cardo,23,,1440,0.4025,0.3343,hostile
+3921:1440:402:337,3921,esES,Ursa Piel de Cardo,24,,1440,0.4026,0.3379,hostile
+3921:1440:404:326,3921,esES,Ursa Piel de Cardo,24,,1440,0.4049,0.3268,hostile
+3921:1440:411:346,3921,esES,Ursa Piel de Cardo,23,,1440,0.4117,0.3469,hostile
+3921:1440:412:341,3921,esES,Ursa Piel de Cardo,24,,1440,0.4125,0.3415,hostile
+3921:1440:412:350,3921,esES,Ursa Piel de Cardo,23,,1440,0.4124,0.3506,hostile
+3921:1440:415:330,3921,esES,Ursa Piel de Cardo,24,,1440,0.4154,0.3308,hostile
+3921:1440:417:335,3921,esES,Ursa Piel de Cardo,24,,1440,0.4178,0.335,hostile
+3922:1440:398:315,3922,esES,Totémico Piel de Cardo,24,,1440,0.3983,0.3151,hostile
+3922:1440:401:332,3922,esES,Totémico Piel de Cardo,23,,1440,0.4018,0.3322,hostile
+3922:1440:412:346,3922,esES,Totémico Piel de Cardo,24,,1440,0.4126,0.3467,hostile
+3922:1440:414:348,3922,esES,Totémico Piel de Cardo,23,,1440,0.4148,0.3483,hostile
+3922:1440:419:338,3922,esES,Totémico Piel de Cardo,23,,1440,0.4197,0.3383,hostile
+3923:1440:401:319,3923,esES,Vigilante del cubil Piel de Cardo,23,,1440,0.4011,0.3197,hostile
+3923:1440:403:338,3923,esES,Vigilante del cubil Piel de Cardo,23,,1440,0.4035,0.3385,hostile
+3923:1440:412:347,3923,esES,Vigilante del cubil Piel de Cardo,23,,1440,0.4126,0.3478,hostile
+3923:1440:412:350,3923,esES,Vigilante del cubil Piel de Cardo,24,,1440,0.4124,0.3506,hostile
+3923:1440:415:330,3923,esES,Vigilante del cubil Piel de Cardo,24,,1440,0.4154,0.3308,hostile
+3924:1440:305:429,3924,esES,Chamán Piel de Cardo,24,216:2,1440,0.3055,0.4293,hostile
+3924:1440:307:409,3924,esES,Chamán Piel de Cardo,24,216:2,1440,0.3074,0.4099,hostile
+3924:1440:311:442,3924,esES,Chamán Piel de Cardo,24,216:2,1440,0.3112,0.4428,hostile
+3924:1440:312:434,3924,esES,Chamán Piel de Cardo,24,216:2,1440,0.3125,0.434,hostile
+3924:1440:312:437,3924,esES,Chamán Piel de Cardo,24,216:2,1440,0.3122,0.4372,hostile
+3924:1440:318:433,3924,esES,Chamán Piel de Cardo,24,216:2,1440,0.3188,0.433,hostile
+3924:1440:323:427,3924,esES,Chamán Piel de Cardo,23,216:2,1440,0.3233,0.4274,hostile
+3924:1440:329:425,3924,esES,Chamán Piel de Cardo,24,216:2,1440,0.3291,0.4257,hostile
+3924:1440:334:396,3924,esES,Chamán Piel de Cardo,24,216:2,1440,0.334,0.3961,hostile
+3924:1440:335:393,3924,esES,Chamán Piel de Cardo,23,216:2,1440,0.3352,0.3931,hostile
+3924:1440:338:392,3924,esES,Chamán Piel de Cardo,23,216:2,1440,0.3387,0.3923,hostile
+3924:1440:370:338,3924,esES,Chamán Piel de Cardo,23,216:2,1440,0.3702,0.3389,hostile
+3924:1440:371:341,3924,esES,Chamán Piel de Cardo,23,216:2,1440,0.3716,0.3414,hostile
+3924:1440:385:363,3924,esES,Chamán Piel de Cardo,23,216:2,1440,0.3855,0.3634,hostile
+3925:1440:310:448,3925,esES,Vengador Piel de Cardo,23,216:1,1440,0.3108,0.4488,hostile
+3925:1440:311:401,3925,esES,Vengador Piel de Cardo,24,216:1,1440,0.3115,0.4014,hostile
+3925:1440:311:452,3925,esES,Vengador Piel de Cardo,24,216:1,1440,0.3119,0.452,hostile
+3925:1440:315:397,3925,esES,Vengador Piel de Cardo,23,216:1,1440,0.3153,0.3976,hostile
+3925:1440:321:392,3925,esES,Vengador Piel de Cardo,24,216:1,1440,0.3217,0.3926,hostile
+3925:1440:323:425,3925,esES,Vengador Piel de Cardo,23,216:1,1440,0.3234,0.425,hostile
+3925:1440:335:393,3925,esES,Vengador Piel de Cardo,23,216:1,1440,0.3352,0.3931,hostile
+3925:1440:338:392,3925,esES,Vengador Piel de Cardo,23,216:1,1440,0.3387,0.3923,hostile
+3925:1440:370:338,3925,esES,Vengador Piel de Cardo,24,216:1,1440,0.3702,0.3389,hostile
+3925:1440:371:330,3925,esES,Vengador Piel de Cardo,24,216:1,1440,0.3718,0.33,hostile
+3925:1440:383:360,3925,esES,Vengador Piel de Cardo,23,216:1,1440,0.3833,0.3604,hostile
+3925:1440:385:363,3925,esES,Vengador Piel de Cardo,23,216:1,1440,0.3855,0.3634,hostile
+3926:1440:338:392,3926,esES,Abrecaminos Piel de Cardo,24,,1440,0.3384,0.3924,hostile
+3926:1440:359:391,3926,esES,Abrecaminos Piel de Cardo,23,,1440,0.3593,0.3914,hostile
+3926:1440:370:339,3926,esES,Abrecaminos Piel de Cardo,23,,1440,0.3704,0.3396,hostile
+3926:1440:385:363,3926,esES,Abrecaminos Piel de Cardo,23,,1440,0.3855,0.3634,hostile
 3928:1440:705:754,3928,esES,Babosa putrefacta,22,,1440,0.7055,0.7543,hostile
 3928:1440:707:747,3928,esES,Babosa putrefacta,22,,1440,0.7076,0.7471,hostile
 3928:1440:709:728,3928,esES,Babosa putrefacta,21,,1440,0.7099,0.7283,hostile
@@ -3095,6 +3196,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 12579:1442:314:620,12579,esES,Desgarrador Furia Sangrienta,26,,1442,0.314,0.6202,hostile
 12676:1440:730:713,12676,esES,Garrafilada,31,,1440,0.7302,0.7139,hostile
 12677:1440:621:503,12677,esES,Shadumbra,28,,1440,0.6218,0.5034,hostile
+12759:1440:496:710,12759,esES,Tideress,27,,1440,0.4965,0.7108,hostile
 12856:1440:709:728,12856,esES,Avanzado de Vallefresno,24,6503:1,1440,0.7099,0.7283,hostile
 12856:1440:713:760,12856,esES,Avanzado de Vallefresno,24,6503:1,1440,0.7135,0.7606,hostile
 12856:1440:723:762,12856,esES,Avanzado de Vallefresno,23,6503:1,1440,0.723,0.7627,hostile
@@ -3114,6 +3216,7 @@ key,npc,locale,name,level,quests,uiMap,x,y,reaction
 12896:1440:656:750,12896,esES,Centinela Ala de Plata,23,,1440,0.6564,0.7501,hostile
 12896:1440:659:747,12896,esES,Centinela Ala de Plata,22,,1440,0.659,0.747,hostile
 12897:1440:646:752,12897,esES,Guerrero Ala de Plata,22,,1440,0.6467,0.7529,hostile
+12897:1440:646:754,12897,esES,Guerrero Ala de Plata,21,,1440,0.6468,0.7543,hostile
 12897:1440:649:753,12897,esES,Guerrero Ala de Plata,22,,1440,0.6491,0.7533,hostile
 12897:1440:651:753,12897,esES,Guerrero Ala de Plata,22,,1440,0.6512,0.7531,hostile
 12922:1411:520:253,12922,esES,Esbirro Diablillo,10,,1411,0.5201,0.2537,hostile
