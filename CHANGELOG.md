@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.12.1](https://github.com/calderon/mapscout/compare/v2.12.0...v2.12.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* show what a vendor sells when opened from an item ([93c377e](https://github.com/calderon/mapscout/commit/93c377e6aa0e9ec67687188d9fcf0d6d8138bc49)), refs [#780](https://github.com/calderon/mapscout/issues/780)
+
 ## [2.12.0](https://github.com/calderon/mapscout/compare/v2.11.0...v2.12.0) (2026-12-30)
 
 
