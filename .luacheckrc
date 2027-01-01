@@ -85,7 +85,7 @@ read_globals = {
 	"SelectTrainerService",
 	-- Frames and UI
 	"UIParent", "WorldFrame", "WorldMapFrame", "GameTooltip", "MenuUtil", "Settings", "UiMapPoint",
-	"ChatFrame_OpenChat", "OpenWorldMap", "ToggleWorldMap", "SendChatMessage", "IsInGroup", "IsInRaid", "IsInGuild", "IsInInstance",
+	"ChatFrame_OpenChat", "OpenWorldMap", "ToggleWorldMap", "SendChatMessage", "IsInGroup", "IsInRaid", "IsInGuild", "IsInInstance", "LE_PARTY_CATEGORY_INSTANCE",
 	"GetUnitName", "Ambiguate", "DEFAULT_CHAT_FRAME", "EventRegistry", "UISpecialFrames",
 	-- the old drop-down menu, where MenuUtil is missing (UI/Menu.lua)
 	"UIDropDownMenu_Initialize", "UIDropDownMenu_CreateInfo", "UIDropDownMenu_AddButton", "ToggleDropDownMenu",
