@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.13.0](https://github.com/calderon/mapscout/compare/v2.12.1...v2.13.0) (2027-01-01)
+
+
+### Features
+
+* find more creatures, items, quests and services ([60fae20](https://github.com/calderon/mapscout/commit/60fae20bce6fd2df4b8775eb1ed0480de5d82f40)), refs [#779](https://github.com/calderon/mapscout/issues/779)
+* find quests where they are given from our own data ([e8fd325](https://github.com/calderon/mapscout/commit/e8fd32517836c62f43a9a3d906f763f69bdbe803)), refs [#784](https://github.com/calderon/mapscout/issues/784)
+* open the contribution page from the site's menu ([5276839](https://github.com/calderon/mapscout/commit/52768391949397ca9fcdc2af5ffe1dd6420d4b75)), refs [#792](https://github.com/calderon/mapscout/issues/792)
+* show on the site what MapScout knows ([32296e6](https://github.com/calderon/mapscout/commit/32296e62f640aee36d3dee8afcee6d02c2bd4504)), refs [#789](https://github.com/calderon/mapscout/issues/789)
+* tell the player when a new version is out ([14b189c](https://github.com/calderon/mapscout/commit/14b189c37eeab2ba866a17e61394e4e1c981b3ec)), refs [#791](https://github.com/calderon/mapscout/issues/791)
+
+
+### Bug Fixes
+
+* place a log quest the game doesn't at its giver ([148e30e](https://github.com/calderon/mapscout/commit/148e30eb4a469d77f48011981b530cda3dbd6034)), refs [#783](https://github.com/calderon/mapscout/issues/783)
+
 ## [2.12.1](https://github.com/calderon/mapscout/compare/v2.12.0...v2.12.1) (2027-01-01)
 
 
