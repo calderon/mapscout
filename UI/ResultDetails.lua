@@ -1440,7 +1440,7 @@ function ResultDetails.Build(result, opts)
 			if #lines == 0 and part[4] and ResultDetails.Loading(part[3]) then
 				lines = { L.RESULTS_LOADING }
 				card.loading = true
-			elseif #lines == 0 and not trainer and part[4] and entry.category == "vendor" then
+			elseif #lines == 0 and not trainer and part[4] and (entry.category == "vendor" or entry.kind == "vendor") then
 				lines = { ResultDetails.UnknownLine("SELLS") } -- a vendor we haven't recorded (#769)
 			elseif #lines == 0 and trainer and part[4] then
 				lines = { ResultDetails.UnknownLine("TEACHES") } -- a trainer we haven't recorded (#770)
@@ -2584,12 +2584,20 @@ function ResultDetails.Resolve(result)
 	if entry and parent and parent.item and parent.item.provider == "creatures" and entry.kind == nil then
 		return parent
 	end
-	if not (entry and parent and entry.kind == "npc") then
+	if not (entry and parent and (entry.kind == "npc" or entry.kind == "vendor")) then
 		return result
 	end
+	-- a vendor's: its service's card (what it sells), else its creature's
 	local npc = tonumber(tostring(entry.id or ""):match("(%d+)$"))
-	local item = npc and ns.Index and ns.Index.Find and ns.Index.Find("creatures:" .. npc)
-	return item and { item = item } or result
+	local find = npc and ns.Index and ns.Index.Find
+	local keys = entry.kind == "vendor" and { "services:vendor:", "creatures:" } or { "creatures:" }
+	for _, key in ipairs(find and keys or {}) do
+		local item = find(key .. npc)
+		if item then
+			return { item = item }
+		end
+	end
+	return result
 end
 
 function ResultDetails.Open(result)
