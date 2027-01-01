@@ -154,7 +154,10 @@ characters of both sexes is kept twice (`other`, with `sexes`), and
 `Quests.lua` is made from them (`quests.pack()`): per quest, what a quest
 window shows (level, money, XP, rewards, choices, required items and money,
 objectives, givers and enders) and, per language, its texts, with both sexes'
-versions joined (the one seen when they can't be joined).
+versions joined (the one seen when they can't be joined). Each giver and
+ender talked to also gets one place (`npcSpots`, `objectSpots`, #784): on
+the map it was seen on most, the middle of its x and its y (`quests.place()`),
+so a quest is found where it is given without another source.
 
 A quest's `next` one is the quest its NPC offered right after the hand-in.
 A quest started by an item can be done out of order, and that NPC then

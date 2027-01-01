@@ -175,6 +175,27 @@ class Quests(unittest.TestCase):
         self.assertIn('objectives = { "", "Trozo de carne de jabalí" },', text)
         self.assertIn('[1427] = { esES = "Harlan Bagley" },', text)
 
+    def test_a_giver_stands_in_the_middle_of_where_it_was_talked_to(self):  # #784
+        self.assertIsNone(quests.place([]))
+        seen = [(1440, 0.6832, 0.7535, "a"), (1440, 0.6829, 0.7523, "b"), (1440, 0.6832, 0.7533, "c"),
+                (1439, 0.1, 0.1, "")]  # once on another map: the one seen most wins
+        self.assertEqual((1440, 0.6832, 0.7533), quests.place(seen))
+
+    def test_the_givers_places_reach_the_pack(self):  # #784
+        row = {"quest": 6544, "locale": "esES", "title": "El asalto de Torek", "level": 24,
+               "givers": [{"kind": "npc", "id": 12858, "name": "Torek", "seen": "1440:0.6832:0.7535:A 1440:0.6829:0.7523:B"}],
+               "enders": [{"kind": "npc", "id": 12877, "name": "Ertog"}]}
+        found, names = quests.pack([row])
+        self.assertEqual({12858: (1440, 0.6832, 0.7535)}, names["spots"]["npc"])  # never seen: no place
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "Quests.lua")
+            quests.write_pack(path, "1.60.1.71139", "2026-11-25", found, names)
+            with open(path, encoding="utf-8") as source:
+                text = source.read()
+        self.assertIn("npcSpots = {\n\t\t\t[12858] = { 1440, 0.6832, 0.7535 },", text)
+        self.assertIn("objectSpots = {\n\t\t},", text)
+
+
 class ItemChains(unittest.TestCase):
     """A quest started by an item, done out of order (#714): The Broodmother
     (96261) asks to kill Valraxx (264082), who drops the letter (273658) that

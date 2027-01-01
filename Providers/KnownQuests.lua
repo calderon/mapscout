@@ -8,9 +8,9 @@
 -- one result each (a quest in the log or available is left out here).
 -- Its subtitle says why it can't be taken when we know (done; the level it
 -- needs, from a connector's answer), else its level. It stands where its
--- giver does when a connector knows where that NPC is (API/Lookups.lua
--- "npcSpot"); otherwise it is found but leads nowhere, as a log quest with
--- no place. The player's own quest records add those the pack lacks yet
+-- giver does: where players talked to it (the pack's npcSpots, #784), else
+-- where a connector says that NPC is (API/Lookups.lua "npcSpot"); otherwise
+-- it is found but leads nowhere, as a log quest with no place. The player's own quest records add those the pack lacks yet
 -- (KnownQuests.SetOwn, from Adapters/Learned.lua), placed where their giver
 -- was talked to: a quest just handed in is found at once. "Show details" opens MapScout's quest window, as for any quest.
 -- Another source's quests (KnownQuests.SetExtra, #556: QuestieDB's, those
@@ -92,6 +92,26 @@ local function done(questID)
 end
 
 local ownLists = {} -- source -> the quests the player saw (KnownQuests.SetOwn)
+local givenAt = {} -- questID -> { mapID, x, y }: where the pack says it is given (#784)
+
+-- Where each quest of the pack is given (#784): its first giver the pack
+-- has a place for (npcSpots, objectSpots: where players talked to it), an
+-- NPC first (pure)
+function KnownQuests.GivenAt(data)
+	local found = {}
+	local places = { npc = data and data.npcSpots or {}, object = data and data.objectSpots or {} }
+	for questID, quest in pairs(data and data.quests or {}) do
+		for _, kind in ipairs({ "npc", "object" }) do
+			for _, giver in ipairs(quest.givers or {}) do
+				local spot = giver[1] == kind and places[kind][giver[2]]
+				if not found[questID] and type(spot) == "table" and type(spot[1]) == "number" then
+					found[questID] = { spot[1], spot[2], spot[3] }
+				end
+			end
+		end
+	end
+	return found
+end
 
 -- Where a quest with no place yet is given (#556), worked out once, when
 -- a search finds it (the engine calls entry.locate before the list groups
@@ -114,8 +134,8 @@ local function spotOf(giver)
 end
 
 -- Where a quest is given: where the player talked to its giver (their own
--- records), else where a connector says its giver stands; nil when neither
--- knows
+-- records), else where our pack says (#784), else where a connector says
+-- its giver stands; nil when none knows
 function KnownQuests.GiverSpot(questID)
 	for _, list in pairs(ownLists) do
 		for _, quest in ipairs(list) do
@@ -123,6 +143,10 @@ function KnownQuests.GiverSpot(questID)
 				return quest.mapID, quest.x, quest.y
 			end
 		end
+	end
+	local ours = givenAt[questID]
+	if ours then
+		return ours[1], ours[2], ours[3]
 	end
 	local who = ns.Lookups and ns.Lookups.Ask("questWho", questID)
 	for _, kind in ipairs({ "npc", "item" }) do -- an NPC first
@@ -199,8 +223,9 @@ function KnownQuests.Describe(entry)
 	return level and L.KNOWNQUESTS_LEVEL:format(level) or nil
 end
 
--- One result for a quest of the pack, or nil (no title, or found elsewhere)
-function KnownQuests.Entry(questID, quest, locale, elsewhere)
+-- One result for a quest of the pack, or nil (no title, or found elsewhere).
+-- given: where the pack says it is given (KnownQuests.GivenAt), or nil
+function KnownQuests.Entry(questID, quest, locale, elsewhere, given)
 	if elsewhere[questID] or inLog(questID) then
 		return nil
 	end
@@ -219,8 +244,11 @@ function KnownQuests.Entry(questID, quest, locale, elsewhere)
 		weight = KnownQuests.WEIGHT,
 		origin = "mapscout",
 	}
-	-- where its giver stands, when a connector knows
-	for _, giver in ipairs(quest.givers or {}) do
+	-- where its giver stands: ours (#784), else a connector's
+	if given then
+		entry.mapID, entry.x, entry.y = given[1], given[2], given[3]
+	end
+	for _, giver in ipairs(not entry.mapID and quest.givers or {}) do
 		local spot = giver[1] == "npc" and ns.Lookups and ns.Lookups.Ask("npcSpot", giver[2])
 		if spot and type(spot[1]) == "number" and type(spot[2]) == "number" and type(spot[3]) == "number" then
 			entry.mapID, entry.x, entry.y = spot[1], spot[2], spot[3]
@@ -289,13 +317,14 @@ function KnownQuests.Entries(data, locale, elsewhere, own, extra)
 	elsewhere = elsewhere or {}
 	local entries, seen = {}, {}
 	local ids = {}
+	local given = KnownQuests.GivenAt(data)
 	for questID in pairs(data and data.quests or {}) do
 		ids[#ids + 1] = questID
 	end
 	table.sort(ids)
 	for _, questID in ipairs(ids) do
 		seen[questID] = true
-		entries[#entries + 1] = KnownQuests.Entry(questID, data.quests[questID], locale, elsewhere)
+		entries[#entries + 1] = KnownQuests.Entry(questID, data.quests[questID], locale, elsewhere, given[questID])
 		ns.StepPause()
 	end
 	for _, list in ipairs(own or {}) do
@@ -432,6 +461,7 @@ local function build()
 		for _, list in pairs(ownLists) do
 			lists[#lists + 1] = list
 		end
+		givenAt = KnownQuests.GivenAt(data) -- kept: the log's quests the game doesn't place (#784)
 		local entries = KnownQuests.Entries(data, GetLocale(), KnownQuests.Elsewhere(), lists, extra)
 		zones = KnownQuests.Zones(data, GetLocale(), lists, zoned) -- each dungeon's quests (#744, #749)
 		ns.Packs.Release("quests") -- only the titles stay (the quest window loads it again)

@@ -132,6 +132,30 @@ describe("Providers/KnownQuests.lua", function()
 		assert.is_nil(entry(831))
 	end)
 
+	it("knows where each quest of the pack is given, an NPC first (#784)", function()
+		start()
+		local given = ns.KnownQuests.GivenAt({
+			quests = { [1] = { givers = { { "object", 7 }, { "npc", 12858 } } }, [2] = { givers = { { "npc", 5 } } },
+				[3] = { givers = { { "object", 7 } } } },
+			npcSpots = { [12858] = { 1440, 0.6832, 0.7533 } },
+			objectSpots = { [7] = { 1411, 0.5, 0.5 } },
+		})
+		assert.are.same({ 1440, 0.6832, 0.7533 }, given[1]) -- its NPC, though the object comes first
+		assert.is_nil(given[2]) -- never talked to
+		assert.are.same({ 1411, 0.5, 0.5 }, given[3])
+		assert.are.same({}, ns.KnownQuests.GivenAt(nil))
+	end)
+
+	it("stands a quest where the pack says it is given, before a connector (#784)", function()
+		PACK.npcSpots = { [823] = { 1436, 0.2, 0.3 } }
+		start()
+		local garrick = entry(6)
+		PACK.npcSpots = nil
+		assert.are.same({ 1436, 0.2, 0.3 }, { garrick.mapID, garrick.x, garrick.y }) -- not the connector's 1429
+		logged[6] = true -- in the log, and the game doesn't place it: still ours
+		assert.are.same({ 1436, 0.2, 0.3 }, { ns.KnownQuests.GiverSpot(6) })
+	end)
+
 	it("knows where a quest is given: the player's records first, else a connector's", function()
 		start()
 		ns.KnownQuests.SetOwn("learned", { { questID = 6544, title = "El asalto de Torek", mapID = 1440, x = 0.68, y = 0.75 } })

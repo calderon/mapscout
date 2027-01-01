@@ -376,6 +376,7 @@ def pack(rows, play=None, creature_names=None):
     questtimes.stats() (#678), each quest's under "play", its killer's name
     (creature_names: {npc: {locale: name}}) with the NPCs' names."""
     out, names = {}, {"npc": {}, "object": {}}
+    seen = {"npc": {}, "object": {}}  # every place each giver and ender was talked to
     for row in rows:
         locale = row.get("locale")
         if not row.get("title") or not locale:
@@ -406,6 +407,7 @@ def pack(rows, play=None, creature_names=None):
                 entry[role].append([who["kind"], int(who["id"])])
                 if who.get("name"):
                     names[who["kind"]].setdefault(int(who["id"]), {})[locale] = who["name"]
+                seen[who["kind"]].setdefault(int(who["id"]), []).extend(harvest.spots(who.get("seen")))
             entry[role].sort()
         found = (play or {}).get(int(row["quest"]))
         if found:
@@ -414,7 +416,24 @@ def pack(rows, play=None, creature_names=None):
             if killer and (creature_names or {}).get(killer):
                 names["npc"].setdefault(killer, {}).update(creature_names[killer])
         out[row["quest"]] = entry
+    names["spots"] = {kind: {who: spot for who, found in by_id.items() for spot in [place(found)] if spot}
+                      for kind, by_id in seen.items()}
     return out, names
+
+
+def place(found):
+    """One place of a giver or ender from where it was talked to ([(uiMap,
+    x, y, spawn)]): on the map it was seen on most, the middle of its x and
+    its y (a walking one is found about there); None if never seen."""
+    if not found:
+        return None
+    maps = {}
+    for spot in found:
+        maps[spot[0]] = maps.get(spot[0], 0) + 1
+    best = max(sorted(maps), key=lambda m: maps[m])
+    xs = sorted(s[1] for s in found if s[0] == best)
+    ys = sorted(s[2] for s in found if s[0] == best)
+    return best, round(xs[len(xs) // 2], 4), round(ys[len(ys) // 2], 4)
 
 
 def _names_text(by_locale):
@@ -478,6 +497,15 @@ def write_pack(path, version, date, entries, names):
         out.append("\t\t%s = {" % field)
         for who in sorted(names[kind]):
             out.append("\t\t\t[%d] = %s," % (who, _names_text(names[kind][who])))
+        out.append("\t\t},")
+    for kind, field in (("npc", "npcSpots"), ("object", "objectSpots")):
+        out.append("\t\t-- [%s] = { uiMapID, x, y } (0-1): where players talked to it, one place (#784)" % (
+            "npcID" if kind == "npc" else "objectID"))
+        out.append("\t\t%s = {" % field)
+        spots = names.get("spots", {}).get(kind, {})
+        for who in sorted(spots):
+            m, x, y = spots[who]
+            out.append("\t\t\t[%d] = { %d, %s, %s }," % (who, m, harvest._num(x), harvest._num(y)))
         out.append("\t\t},")
     out.append("\t}")
     out.append("end")
