@@ -63,7 +63,7 @@ El transporte entre Vallefresno y El Espolón está paralizado porque el lago es
 
 Explora la glorieta que está en el Lago Mystral y que domina la cercana avanzada de la Alianza.
 
-Vuelve junto a Mastok Sibilante en el Puesto del Hachazo, Vallefresno.",,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde""]"
+Vuelve junto a Mastok Sibilante en el Puesto del Hachazo, Vallefresno.",,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde"",""Horde""]"
 33,esES,Los lobos cruzan la frontera,2,,,,,,,,,,85,,,"[[80,1],[6070,1]]",,"[[750,8]]",,,"[[""item"",8,""Carne de lobo dura""]]","[{""kind"":""npc"",""id"":196,""name"":""Eagan Desollapelambres"",""seen"":""1429:0.4894:0.4012:488FA5976E""}]","[{""kind"":""npc"",""id"":196,""name"":""Eagan Desollapelambres"",""seen"":""1429:0.4893:0.4007:488FA5976E""}]","¡Condenados lobos Fauces de Madera! Pero me gustan los filetes de lobo, la verdad. Tráeme carne dura de lobo y te la cambiaré por algo que te será útil.
 
 Conseguirás la carne de los lobos y lobeznos Fauces de Madera que andan por la campiña de Villanorte.",Lleva 8 piezas de carne dura de lobo a Eagan Desollapieles junto a la Abadía de Villanorte.,"Oye, $N, tengo hambre... ¿Y la carne dura de lobo?","¡Estupendo! Qué ganas de hincarle el diente...
@@ -362,7 +362,7 @@ Dicho esto, quiero que elimines tantos miembros Defias de alto rango como puedas
 
 $N, no podemos permitir... ¡un hueco en el camino de expansión!
 
-Ve al Poblado Piel de Cardo y acaba con los furbolgs. Recibirás una compensación por esta tarea y lo que es más importante, ¡estarás cumpliendo con tu deber para con la Horda!","Ejecuta a 12 vengadores Piel de Cardo y a 12 chamanes Piel de Cardo; la mayoría se encuentran al este de La Ensenada de Zoram en el Poblado Piel de Cardo. Cuando lo hayas logrado, vuelve junto a Karang Amakkar en la Avanzada de Zoram'gar, Vallefresno.",,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde""]"
+Ve al Poblado Piel de Cardo y acaba con los furbolgs. Recibirás una compensación por esta tarea y lo que es más importante, ¡estarás cumpliendo con tu deber para con la Horda!","Ejecuta a 12 vengadores Piel de Cardo y a 12 chamanes Piel de Cardo; la mayoría se encuentran al este de La Ensenada de Zoram en el Poblado Piel de Cardo. Cuando lo hayas logrado, vuelve junto a Karang Amakkar en la Avanzada de Zoram'gar, Vallefresno.",,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde"",""Horde""]"
 217,esES,En defensa de las tierras del rey,17,,,,,,,,,,1600,,,"[[1436,1],[6187,1],[1832,1]]",,,,,"[[""monster"",1,""Gromug""],[""monster"",1,""Rechín""],[""monster"",1,""Camorrista""]]",,,"$N, nuestros rasteadores han identificado al jefe de la incursión trogg. Parece que estas bestias de Loch Modan siguen a un jefe llamado Grawmug. Y lo tienen muy bien protegido. Siempre va acompañadp de dos de sus mejores guardias, Gnasher y Brawler.
 
 Si te vez capaz, $N, quiero que dirijas el asesinato de Grawmug y sus dos matones. Si hacemos caer al líder trogg, puede que tengamos una oportunidad de rechazar a estas bestias.","Mata al jefe trol, Grawmug, y a sus dos matones, Rechín y Camorrista. Informa al capitán Rugelfuss en la torre de vigilancia sur.",,,"{""objective"":2,""text"":2}",,,
@@ -994,7 +994,7 @@ Descubrí en el suelo un amuleto de sangrita, que se usa para conjuros demoníac
 
 Relatos de nuestro joven Jefe de Guerra, Thrall, que lleva la armadura y el martillo de Orgrim... pero, quizás... ¡Quizás! Una prueba de nuestra recién encontrada magia chamán le devolvería la esperanza. ¡Merece la pena intentarlo!
 
-Un pequeño objeto que podríamos hacer para él, sí... Tráeme unos ojos de raptor y veré lo que puedo hacer.",Consigue 10 ojos de raptor de las Tierras Altas de los zancudos y de los vándalos de las Tierras Altas para Tor'gan en Sentencia.,,,"{""objective"":2,""text"":2}",,Tierras Altas de Arathi,"[""Horde""]"
+Un pequeño objeto que podríamos hacer para él, sí... Tráeme unos ojos de raptor y veré lo que puedo hacer.",Consigue 10 ojos de raptor de las Tierras Altas de los zancudos y de los vándalos de las Tierras Altas para Tor'gan en Sentencia.,,,"{""objective"":2,""text"":2}",,Tierras Altas de Arathi,"[""Horde"",""Horde""]"
 677,esES,Un llamamiento a las armas,32,,,,,,,,,,2550,,,,,,,,"[[""monster"",10,""Lanzahachas Secacorteza""],[""monster"",10,""Rebanacabezas Secacorteza""],[""monster"",8,""Médico brujo Secacorteza""]]","[{""kind"":""npc"",""id"":2771,""name"":""Bombo Vil"",""seen"":""1417:0.7418:0.3378:583BD3775A 1417:0.7419:0.3384:3B0D515E7D""}]",,"Los trols Secacorteza y los ogros Puño de Roca de Arathi se han unido para arrebatarnos esta tierra, pero no dejaremos nuestro sino en sus manos ni en las de nadie más. Los ejecutaremos y les demostraremos que este lugar es nuestro hogar.
 
 Los trols nos han traicionado; los ogros nos usarían de comida y de cama si les dejásemos, eso jamás ocurrirá.
@@ -1658,7 +1658,7 @@ Ahora debes seguir adelante.","{""progress"":2,""text"":2,""objective"":2,""comp
 
 Los Druidas del comillo tienen cuatro líderes, y cada uno de ellos posee una gema de sueño. ¡Sus rostros aún me siguen atormentando! Derrota a los líderes y tráeme sus gemas. Así Los Baldíos recuperarán la paz.
 
-Vete, $N. Los encontrarás escondidos en las profundidades de las Cuevas de los Lamentos.","Lleva las gemas de Cobrahn, Anacondra, Pythas y Serpentis a Nara Bravacrín en Cima del Trueno.",,,"{""objective"":2,""text"":2}",,Cuevas de los Lamentos,"[""Horde""]"
+Vete, $N. Los encontrarás escondidos en las profundidades de las Cuevas de los Lamentos.","Lleva las gemas de Cobrahn, Anacondra, Pythas y Serpentis a Nara Bravacrín en Cima del Trueno.",,,"{""objective"":2,""text"":2}",,Cuevas de los Lamentos,"[""Horde"",""Horde""]"
 924,esES,La Semilla del Demonio,14,,,,,,,,,,1250,,"[[5420,1]]",,,,,,"[[""object"",1,""Destruye la Semilla del Demonio""]]","[{""kind"":""npc"",""id"":3521,""name"":""Ak'Zeloth"",""seen"":""1413:0.6236:0.2005:7831298B9C 1413:0.6236:0.2008:33ADC76A2C""}]","[{""kind"":""npc"",""id"":3521,""name"":""Ak'Zeloth"",""seen"":""1413:0.6236:0.2003:7831298B9C 1413:0.6237:0.2004:33ADC76A2C""}]","La Semilla del Demonio es una poderosa herramienta para la Legión Ardiente. Se encuentra en una caverna en la Cima Calígine, sobre un altar de fuego demoníaco.
 
 He preparado piedras de energía que cuando se colocan cerca de la semilla interfieren en su conexión con la Legión.
@@ -1783,7 +1783,7 @@ Diseñaron un complejo sistema para mantener a estos objetos alejados de manos e
 
 Por fortuna, he logrado... extraer algunos detalles de uno al que he interrogado.
 
-En una antorcha de la entrada al cubil encontrarás la Llave del Guardián. Con ésta podrás abrir los cofres del Cubil. Los objetos que obtengas te permitirán abrir su tesoro, ubicado en una de las zonas centrales.","Ve a El Cubil, en la Cima del Espolón. Utiliza la Llave del Guardián y consigue los objetos ocultos del druida. Utiliza esos objetos para abrir el tesoro de El Cubil del Espolón.",,,"{""objective"":2,""text"":2}",,Sierra Espolón,"[""Horde""]"
+En una antorcha de la entrada al cubil encontrarás la Llave del Guardián. Con ésta podrás abrir los cofres del Cubil. Los objetos que obtengas te permitirán abrir su tesoro, ubicado en una de las zonas centrales.","Ve a El Cubil, en la Cima del Espolón. Utiliza la Llave del Guardián y consigue los objetos ocultos del druida. Utiliza esos objetos para abrir el tesoro de El Cubil del Espolón.",,,"{""objective"":2,""text"":2}",,Sierra Espolón,"[""Horde"",""Horde""]"
 1090,esES,Órdenes de Gerenzo,22,,,,1,,,,,1400,1750,,,,,,,1092,"[[""event"",1,""Mantén a salvo a Piznik mientras extrae el misterioso mineral""]]",,"[{""kind"":""npc"",""id"":4276,""name"":""Piznik"",""seen"":""1442:0.7179:0.6011:177C275AB2""}]","¿Sabes? Una vez fui la segunda persona más importante de este lugar. Pero todo cambió con la llegada de Gerenzo. Despidió a mi jefe, Ziz Fizziks, y me envió a trabajar a las minas. Sin embargo, Ziz me dijo que permaneciese aquí y reuniese algo de información. Su nuevo jefe nos pagará bien si podemos descubrir los planes de Gerenzo. 
 
 De todas formas, lo que sí sé es que Gerenzo ha ordenado excavar grandes cantidades de su mineral dorado verdoso. Puedo conseguirte una muestra para que se la lleves a Ziz, pero tendrás que vigilar por si aparecen patrullas mientras lo hago.",Consigue el misterioso mineral de Piznik cuando termine de extraerlo.,,"Gracias, $N. La situación parecía algo complicada y, probablemente, habíamos atraído demasiada atención.
@@ -1835,14 +1835,14 @@ Pero no puedo perdonar a aquellos que nos han echado de nuestras tierras ancestr
 
 El destino le depara venganza a Charlga Filonavaja, que tiene a un ejército congregado en Horado Rajacieno.
 
-Tráeme el corazón de Filonavaja y podré morir en paz, $N.","Llévale el corazón de Filonavaja a Auld Picopiedra, que está en Cima del Trueno.",,,"{""objective"":2,""text"":2}",,Horado Rajacieno,"[""Horde""]"
+Tráeme el corazón de Filonavaja y podré morir en paz, $N.","Llévale el corazón de Filonavaja a Auld Picopiedra, que está en Cima del Trueno.",,,"{""objective"":2,""text"":2}",,Horado Rajacieno,"[""Horde"",""Horde""]"
 1109,esES,Guano del Horado,33,,,,81,,1,,,,6950,,,,,,,,"[[""item"",1,""Kraul Guano""]]","[{""kind"":""npc"",""id"":2055,""name"":""Maestro boticario Faranell"",""seen"":""1458:0.4902:0.6935:A3B512E78F""}]",,"Como puedes comprobar, $N, tenemos unos interesantes experimentos entre manos aquí en la Sociedad Real de Boticarios.
 
 Dado que yo soy el maestro aquí, mi trabajo consiste en supervisar nuestros proyectos de alquimia más ambiciosos. ¡Hay tanto trabajo y tan poco tiempo!
 
 Parece que tienes muchos kilómetros a tus espaldas, $C, así que quizás puedas ayudarnos.
 
-Necesito una sustancia no muy común y un tanto nauseabunda que proviene de una extraña especie de murciélagos que solo se encuentran en ese agujero apestoso conocido como Horado Rajacieno. Tráeme el guano de los murciélagos del Horado para que podamos ponernos manos a la obra.",Llévale una pila de guano del Horado al maestro boticario Faranell de Entrañas.,,,"{""objective"":2,""text"":2}",,Horado Rajacieno,"[""Horde""]"
+Necesito una sustancia no muy común y un tanto nauseabunda que proviene de una extraña especie de murciélagos que solo se encuentran en ese agujero apestoso conocido como Horado Rajacieno. Tráeme el guano de los murciélagos del Horado para que podamos ponernos manos a la obra.",Llévale una pila de guano del Horado al maestro boticario Faranell de Entrañas.,,,"{""objective"":2,""text"":2}",,Horado Rajacieno,"[""Horde"",""Horde""]"
 1130,esES,Melor Pezuñapétrea,30,,,,,,,,,,,,,,,,,1131,,"[{""kind"":""npc"",""id"":3387,""name"":""Jorn Videncielo"",""seen"":""1413:0.4483:0.591:DE029A5947""}]","[{""kind"":""npc"",""id"":3441,""name"":""Melor Pezuñapétrea"",""seen"":""1456:0.6131:0.8059:5C1044799F""}]","$N, Melor Pezuñapétrea ha oído hablar de tus hazañas y ha trazado un camino para ti.
 
 Si deseas seguirlo, ve a Cima del Trueno y habla con Melor. Lo encontrarás en el Alto de los Cazadores.",Habla con Melor Pezuñapétrea en Cima del Trueno.,,"Has venido, $N. ¿Estás preparado para tu viaje por tierras lejanas?
@@ -1854,7 +1854,7 @@ Pero la caza que yo te encargo no pertenece a ninguno de estos tipos. Se trata d
 
 La hiena Metaleador vaga por Las Mil Agujas, al sur de Los Baldíos. Es un tirano que intenta atraer a otras hienas y que infunde miedo a otras criaturas más pacíficas, provocando un derramamiento de sangre.
 
-Encuentra a Metaleador, $N. Encuéntralo y derrótalo.","Llévale la costilla de Metaleador a Melor Pezuñapétrea, que está en Cima del Trueno.","¿Has derrotado a Metaleador, $N?",,"{""objective"":2,""text"":2,""progress"":2}",,Cima del Trueno,"[""Horde""]"
+Encuentra a Metaleador, $N. Encuéntralo y derrótalo.","Llévale la costilla de Metaleador a Melor Pezuñapétrea, que está en Cima del Trueno.","¿Has derrotado a Metaleador, $N?",,"{""objective"":2,""text"":2,""progress"":2}",,Cima del Trueno,"[""Horde"",""Horde""]"
 1145,esES,El enjambre crece,33,,,,,,,,,,1300,,,,,"[[5846,1]]","[[5846,1]]",1146,"[[""log"",1,""Entrégale la nota sellada de Korran a Belgrom Destrozarroca en Orgrimmar.""]]","[{""kind"":""npc"",""id"":3428,""name"":""Korran"",""seen"":""1413:0.5107:0.2961:7CB38F0EF0""}]","[{""kind"":""npc"",""id"":4485,""name"":""Belgrom Destrozarroca"",""seen"":""1454:0.751:0.341:B241BB4600""}]","Muchos viajeros que han pasado por El Cruce me han ayudado a recoger huevos de la Tierra de Gigantes y muchos de ellos podrán contarte historias de lo peligrosas que son esas bestias. Yo ya he oído las suficientes como para poder afirmar que esos insectos representan una amenaza mayor de lo que mis maestros pensaban.
 
 Necesito enviar a un mensajero a Orgrimmar, a ver a Belgrom Destrozarroca. No se trata de un asunto cualquiera por eso necesito que vaya alguien que se tome esta tarea en serio.
@@ -1889,7 +1889,7 @@ Mi familia ha muerto debido a la peste. Arruinaron nuestra finca durante la guer
 
 Ya no me preocupa lo que me fue robado. ¡Lo que quiero ahora son sus cabezas!
 
-¡Mátalos por mí! Ve a la Granja de los Dabyrie en Arathi, al nordeste del Refugio de la Zaga.","Llévale las cabezas de Kenata, Fardel y Marcel Dabyrie a Genavie Callow, que está en Entrañas.",,,"{""objective"":2,""text"":2}",,Entrañas,"[""Horde""]"
+¡Mátalos por mí! Ve a la Granja de los Dabyrie en Arathi, al nordeste del Refugio de la Zaga.","Llévale las cabezas de Kenata, Fardel y Marcel Dabyrie a Genavie Callow, que está en Entrañas.",,,"{""objective"":2,""text"":2}",,Entrañas,"[""Horde"",""Horde""]"
 1195,esES,La llama Sagrada,25,,,,,,,,,3500,2550,,,,,"[[5868,1]]",,1196,"[[""item"",1,""Ampolla grabada llena""]]","[{""kind"":""npc"",""id"":4721,""name"":""Zangen Pezuñapétrea"",""seen"":""1456:0.5512:0.5181:1E3973FF03""}]","[{""kind"":""npc"",""id"":4721,""name"":""Zangen Pezuñapétrea"",""seen"":""1456:0.5494:0.5204:D66D4FC9B3""}]","Los centauros Galak de Las Mil Agujas custodian un artefacto desde el comienzo de sus tiempos.
 
 Nos gustaría arrebatárselo pero para ello necesitamos una ampolla de agua de una de las pozas de la luna de los elfos de la noche.
@@ -1913,7 +1913,7 @@ Lee el manual del propietario del Husmeador.
 
 Cuando llegues a Horado Rajacieno, usa el cajón agujereado para invocar un husmeador taltuza; usa la vara para que busque tubérculos. 
 
-Lleva 6 tubérculos hojazul, la vara de mando de Husmeador y el cajón agujereado a Mebok Mizzyrix a Trinquete.",¿Traes los tubérculos?,,"{""objective"":2,""text"":2,""progress"":2}",,Horado Rajacieno,"[""Horde""]"
+Lleva 6 tubérculos hojazul, la vara de mando de Husmeador y el cajón agujereado a Mebok Mizzyrix a Trinquete.",¿Traes los tubérculos?,,"{""objective"":2,""text"":2,""progress"":2}",,Horado Rajacieno,"[""Horde"",""Horde""]"
 1358,esES,Muestra para Helbrim,15,,,,,,,,,,1050,,,"[[10637,1],[10638,1]]",,"[[6016,1]]",,848,"[[""log"",1,""Lleva la muestra de corazón de lobo al boticario Helbrim en Los Baldíos.""]]","[{""kind"":""npc"",""id"":5204,""name"":""Boticaria Zinge"",""seen"":""1458:0.5009:0.6838:A628116FD2""}]","[{""kind"":""npc"",""id"":3390,""name"":""Boticario Helbrim"",""seen"":""1413:0.5147:0.3016:F13B6A8AA4""}]","Un colega de Kalimdor, el boticario Helbrim, está investigando los efectos de las toxinas de Lordaeron en las bestias de Kalimdor. Estaría muy interesado en una muestra de los corazones de lobo que Renferrel me envió.
 
 Helbrim está en Los Baldíos, en una aldea conocida como El Cruce. Para llegar a él, deberás viajar en zepelín hasta la capital orca de Orgrimmar y, a continuación, dirigirte a pie hacia Durotar. Sigue en dirección oeste por Los Baldíos y pronto llegarás a la aldea El Cruce.",Lleva la muestra de corazón de lobo al boticario Helbrim en Los Baldíos.,¿Tienes un paquete para mí?,"Ah, muy bien. Si los informes iniciales son ciertos, la toxicidad de estos corazones podría llevarnos a progresar en nuestro conocimiento sobre venenos.
@@ -1929,7 +1929,7 @@ Y afila bien tus armas. Desolace está en guerra.",Habla con Regthar Portamorta.
 
 Pero mientras los centauros conserven su fuerza en Desolace, seguirán siendo una amenaza. Es hora de que nos deshagamos de esa amenaza.
 
-Habla con Felgur Twocuts. Está en el Campamento del Espíritu Errante, en Desolace. Fue enviado a reunir información sobre los centauros. Él sabrá cuál es la mejor manera de tratar con los Kolkar de Desolace.","Habla con Felgur Doscortes. Está en el Campamento del Espíritu Errante, en Desolace.",,,"{""objective"":2,""text"":2}",,Desolace,"[""Horde""]"
+Habla con Felgur Twocuts. Está en el Campamento del Espíritu Errante, en Desolace. Fue enviado a reunir información sobre los centauros. Él sabrá cuál es la mejor manera de tratar con los Kolkar de Desolace.","Habla con Felgur Doscortes. Está en el Campamento del Espíritu Errante, en Desolace.",,,"{""objective"":2,""text"":2}",,Desolace,"[""Horde"",""Horde""]"
 1431,esES,Las relaciones de la Alianza,30,,,,,,,,,,600,,,,,,,1432,,"[{""kind"":""npc"",""id"":5639,""name"":""Craven Drok"",""seen"":""1454:0.4976:0.5153:A5DFFB1300""}]","[{""kind"":""npc"",""id"":5640,""name"":""Keldran"",""seen"":""1454:0.2244:0.529:0281C04271""}]","Guarda silencio, $C, y deja que te hable de algo que tiene mucha importancia para mi gente.
 
 Somos orgullosos y la guerra con los humanos ha impacientado incluso a Thrall. Verás, nuestro Jefe de Guerra es sabio y prudente y siempre piensa primero en su pueblo. También es diplomático y aprendió mucho de los humanos cuando estuvo con ellos.
@@ -1943,7 +1943,7 @@ Siéntate y escucha por qué necesitamos tu ayuda.
 Todo está relacionado con las apariencias, $N, con cómo la Horda se ve a sí misma. Y cómo la ven los enemigos.","{""text"":2,""objective"":2,""completion"":2}",,,
 1432,esES,Las relaciones de la Alianza,30,,,,,,,,,,1200,,,,,,,,,"[{""kind"":""npc"",""id"":5640,""name"":""Keldran"",""seen"":""1454:0.2244:0.529:0281C04271""}]",,"A medida que la Alianza avanza en Kalimdor, podría extenderse la errónea creencia de que la Horda ha pactado con la Legión Ardiente. El Jefe de Guerra no puede permitirlo y me ha autorizado a atajar estas creencias erróneas.
 
-Tengo agentes en la región de Desolace, en el Campamento del Espíritu Errante que está al norte del Cementerio de Kodos. Para encontrarlo, ve hacia el sur desde La Vega Carbonizada, en Sierra Espolón. Cuando llegues, busca a Takata Hojacero.",Habla con Takata Hojacero en Desolace.,,,"{""objective"":2,""text"":2}",,Orgrimmar,"[""Horde""]"
+Tengo agentes en la región de Desolace, en el Campamento del Espíritu Errante que está al norte del Cementerio de Kodos. Para encontrarlo, ve hacia el sur desde La Vega Carbonizada, en Sierra Espolón. Cuando llegues, busca a Takata Hojacero.",Habla con Takata Hojacero en Desolace.,,,"{""objective"":2,""text"":2}",,Orgrimmar,"[""Horde"",""Horde""]"
 1483,esES,Ziz Fizziks,21,,,,,,,,,,420,,,,,,,1093,,"[{""kind"":""npc"",""id"":3442,""name"":""Petardol"",""seen"":""1413:0.6298:0.3717:C53CFE2229""}]","[{""kind"":""npc"",""id"":4201,""name"":""Ziz Fizziks"",""seen"":""1442:0.5899:0.625:05020653FE""}]","Ventura y Cía. se quedó con muchos de los cerebros goblins más brillantes pero de vez en cuando, conseguimos robarle alguno.
 
 Hace algún tiempo, la delegación de Ventura y Cía. en Sierra Espolón contrató a Gerenzo Silbillave, ¡un gnomo! Esto afectó tanto a su otro ingeniero, Ziz Fizziks, que me rogó que le encontrara un nuevo empleo con el sindicato de manitas. Le asigné unas tareas pero puede que necesite ayuda.
@@ -1968,7 +1968,7 @@ Mientras algunos discípulos de Naralex se esfuerzan por despertar a nuestro mae
 
 Aventúrate a las cavernas, $N, y erradica esa prole descarriada.","Ebru de las Cuevas de los Lamentos quiere que mates 7 devastadores descarriados, 7 víboras descarriadas, 7 arrastrados descarriados y 7 colminfernos descarriados.","$N, nosotros, los discípulos de Naralex, necesitamos tu ayuda. Nuestro número se está reduciendo mientras nuestro maestro sigue atrapado en su tormentosa pesadilla. No tenemos las fuerzas necesarias para enfrentarnos a las criaturas corruptas que viven ahora en las cavernas.
 
-Te lo ruego, ¡entra en las cuevas y combate a esas criaturas descarriadas!",,"{""objective"":2,""text"":2,""progress"":2}",,Cuevas de los Lamentos,"[""Horde""]"
+Te lo ruego, ¡entra en las cuevas y combate a esas criaturas descarriadas!",,"{""objective"":2,""text"":2,""progress"":2}",,Cuevas de los Lamentos,"[""Horde"",""Horde""]"
 1489,esES,Hamuul Runatótem,16,,,,81,,1,,,,290,,,,,,,1490,,"[{""kind"":""npc"",""id"":3448,""name"":""Tonga Runatótem"",""seen"":""1413:0.5223:0.3195:A1115791C7""}]","[{""kind"":""npc"",""id"":5769,""name"":""Archidruida Hamuul Runatótem"",""seen"":""1456:0.7829:0.2849:F5E6D7C814""}]","Los caparazones que me has traído están contaminados, nunca había visto algo así. Estoy seguro de que el agua de los oasis es la causa, y puedo sentir la confusión que causan en esta tierra. Es como si la tierra soñara y no pudiera despertar.
 
 Las Cuevas de los Lamentos deben de ser la fuente de la contaminación. Pero antes de ir allí habla con Hamuul Runatótem, el druida anciano. Ya le hice saber lo que está ocurriendo en Los Baldíos. Es sabio y podrá ofrecerte consejo.
@@ -1993,6 +1993,9 @@ Gracias, $N. Esto es para ti, y cuando me haga rico, te enviaré más, ¡prometi
 Si puedes, lleva esto al maestro de los muelles Vertipeluca. Se asegurará de que sale en el primer barco hacia Cala Aguasnegras.","Llévale el cajón de seguridad a Vertipeluca, el maestro de muelles, en Trinquete.",¿Buscas pasaje en el barco siguiente o quieres enviar algo a bordo?,"Una caja lo suficientemente pequeña. Sí, debería encontrar un hueco a bordo para esto. Zarpa con la próxima marea, suficientemente pronto, ¿verdad? Fantástico. Permite que lo registre en mi libro de contabilidad.
 
 ¡Ya está todo! Que tengas un buen día, $C.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,,
+1918,esES,El elemento podrido,27,,,,,,,,,,550,,,,,,,,"[[""log"",1,""Llévale el globo de agua podrida a Mastok Sibilante en el Puesto del Hachazo, Vallefresno.""]]",,,"El elemental caído ha producido un globo de agua de brillo intenso. El contenido del globo es, cuando menos, repulsivo. No me parece descabellado suponer que lo que contaminara el Lago Mystral se encuentra casi con toda seguridad en el agua del globo.
+
+No es precisamente conocido quién podría estar interesado en semejante hallazgo; quizás la persona que te envió en primer lugar al lago, Mastok Sibilante del Puesto del Hachazo, podría tener una idea.","Llévale el globo de agua podrida a Mastok Sibilante en el Puesto del Hachazo, Vallefresno.",,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde""]"
 1921,esES,Recolección de materiales,15,,,,,,,,,,800,,,,,"[[2589,10],[7249,6]]",,,"[[""item"",10,""Paño de lino""],[""item"",6,""Gema cargada de la falla""]]",,"[{""kind"":""npc"",""id"":1309,""name"":""Wynne Larson"",""seen"":""1453:0.5195:0.8368:7CC451F7D5 1453:0.5206:0.8362:8A33532E72""}]","Has servido bien a tus compañeros magos y ha llegado el momento de vestir tu túnica de $C. Wynne Larson te hará la túnica, pero debes llevarle los materiales necesarios.
 
 La túnica lleva lino, que es muy fácil de encontrar, pero también debes traer gemas cargadas de la falla que solo encontrarás en la Mina de Fuenteplata de Loch Modan, en los cajones de la Liga de Mineros enanos.
@@ -2024,12 +2027,12 @@ Y no olvides ir a descansar a la posada. Seguro que estás deseando comerte el m
 
 Están en una caja fuerte cerca del mekigeniero Termochufe. Para empeorar las cosas, él es el único que sabe la combinación.
 
-Haz lo que sea por conseguirla, $N. ¡Tienes que abrir la caja y traerme los planos!",Consigue la combinación de la caja fuerte de Termochufe en Gnomeregan y lleva los planos de la plataforma a Nogg a Orgrimmar.,,,"{""objective"":2,""text"":2}",,Gnomeregan,"[""Horde""]"
+Haz lo que sea por conseguirla, $N. ¡Tienes que abrir la caja y traerme los planos!",Consigue la combinación de la caja fuerte de Termochufe en Gnomeregan y lleva los planos de la plataforma a Nogg a Orgrimmar.,,,"{""objective"":2,""text"":2}",,Gnomeregan,"[""Horde"",""Horde""]"
 2842,esES,"Scooty, ingeniero jefe",35,,,,,,,,,,280,,,,,,,,,,,"En cuanto Kernobee nos avisó de lo de la plataforma gnómica, Scooty y yo empezamos a trabajar en el Transpoliportador 6000. Es el medio más seguro y rápido para ir a Gnomeregan.
 
 Ya está a punto para despegar. Si quieres probarlo, ve a Bahía del Botín y habla con Scooty en la alcándara de jinete de Viento. Para ir a Bahía del Botín tienes que coger el barco en Trinquete.
 
-Por supuesto, puedes ir a Gnomeregan cruzando las montañas de Dun Morogh, que están infestadas de enanos.",Habla con Scooty en Bahía del Botín.,,,"{""objective"":2,""text"":2}",,Gnomeregan,"[""Horde""]"
+Por supuesto, puedes ir a Gnomeregan cruzando las montañas de Dun Morogh, que están infestadas de enanos.",Habla con Scooty en Bahía del Botín.,,,"{""objective"":2,""text"":2}",,Gnomeregan,"[""Horde"",""Horde""]"
 2922,esES,¡Salva el cerebro de Techrobot!,,,,,,,,,,2000,4750,,,,,,,,,"[{""kind"":""npc"",""id"":7944,""name"":""Maestro manitas Sobrechispa"",""seen"":""1455:0.6934:0.5072:D7C46DF1F7""}]",,"Supongo que mi pobre techrobot recibió algún chispazo perdido cuando cayó nuestra amada Gnomeregan. Antes nos era muy útil gracias a sus incontables funciones y su capacidad ilimitada de almacenaje de información, pero su cerebro positrónico se ha polarizado. Ahora es negatrónico y la conducta del techrobot se ha invertido. ¡Anda descontrolado por Gnomeregan!
 
 Pero quizás podamos recuperarlo. Si me trajeras el procesador central de memoria del techrobot, podría descubrir la causa de la polarización y repararlo.
@@ -2207,7 +2210,7 @@ Pero ya contaremos esa historia en otra ocasión. Te prometí información. Te p
 
 Se busca a Arnak el Paria por los atroces crímenes de asesinato y secuestro. Quienes tengan la valentía de traer a este criminal ante la justicia recibirán una generosa recompensa.
 
-Arnak fue visto por última vez en los riscos situados al lado de Cumbre de la Nube Negra. Para reclamar tu recompensa enseña una prueba de tus acciones a Vigiarisco Cuernolargo en Poblado Viento Libre.","Mata a Arnak Tótem Siniestro y llévale una prueba de tu hazaña a Vigiarisco Cuernolargo, que está en el Poblado Viento Libre.",¿Sabes algo del peligrosísimo Arnak Tótem Siniestro?,,"{""objective"":2,""text"":2,""progress"":2}",,Las Mil Agujas,"[""Horde""]"
+Arnak fue visto por última vez en los riscos situados al lado de Cumbre de la Nube Negra. Para reclamar tu recompensa enseña una prueba de tus acciones a Vigiarisco Cuernolargo en Poblado Viento Libre.","Mata a Arnak Tótem Siniestro y llévale una prueba de tu hazaña a Vigiarisco Cuernolargo, que está en el Poblado Viento Libre.",¿Sabes algo del peligrosísimo Arnak Tótem Siniestro?,,"{""objective"":2,""text"":2,""progress"":2}",,Las Mil Agujas,"[""Horde"",""Horde""]"
 5441,esES,Peones vagos,4,,,,,,,,,,220,,,,,"[[16114,1]]","[[16114,1]]",6394,"[[""monster"",5,""Has despertado a los peones""]]","[{""kind"":""npc"",""id"":11378,""name"":""Supervisor Thazz'ril"",""seen"":""1411:0.4468:0.6867:5A5AB0862D""}]","[{""kind"":""npc"",""id"":11378,""name"":""Supervisor Thazz'ril"",""seen"":""1411:0.4459:0.6867:5A5AB0862D""}]","¡Malditos peones! Trabajan muy duro recogiendo madera de los árboles del valle, ¡pero siempre se están echando siestas! Necesito a alguien que me ayude a mantener firmes a esos peones.
 
 Pareces el $R adecuado para esta tarea. Toma, coge esta cachiporra y utilízala con los perezosos peones que encontrarás durmiendo por ahí durante el trabajo. ¡Un buen golpe y volverán al trabajo! Devuélveme la cachiporra cuando hayas terminado.
@@ -2414,7 +2417,7 @@ Muchas gracias, $N. Estamos en deuda contigo eternamente.","{""text"":2,""object
 
 Echo de menos a mis hermanos y hermanas que fueron masacrados pero nos volveremos a encontrar en la otra vida. Aunque sus talismanes trols tienen un gran valor en este mundo. ¡Es un ultraje que estén en manos de los furbolgs!
 
-$N, ¡debes recuperar los talismanes! Están en baúles en el Bastión Piel de Cardo, una cueva al final del Poblado Piel de Cardo, al norte de Astranaar.",Llévale 8 talismanes trols a Mitsuwa en la Avanzada de Zoram'gar.,,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde""]"
+$N, ¡debes recuperar los talismanes! Están en baúles en el Bastión Piel de Cardo, una cueva al final del Poblado Piel de Cardo, al norte de Astranaar.",Llévale 8 talismanes trols a Mitsuwa en la Avanzada de Zoram'gar.,,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde"",""Horde""]"
 6481,esES,El despertar del terráneo,20,,,,1,,,,,,925,,,"[[16981,1],[1306,1],[270010,1]]",,"[[16603,1]]",,,"[[""monster"",1,""Goggeroc""]]","[{""kind"":""npc"",""id"":11861,""name"":""Mor'rogal"",""seen"":""1442:0.4713:0.6408:72CC0D486C""}]","[{""kind"":""npc"",""id"":11861,""name"":""Mor'rogal"",""seen"":""1442:0.4719:0.6412:72CC0D486C""}]","Has descubierto una oscura amenaza para la tierra, $C. El barril de resonita que has encontrado en esa cueva, contiene a un terráneo dormido llamado Goggeroc.
 
 He cambiado la mezcla de los cristales de resonita que encontraste con mis poderes chamanísticos. Coge el cristal de resonita encantado y abre el barril de resonita que contiene al terráneo.
@@ -2424,6 +2427,13 @@ Al despertarse, Goggeroc estará debilitado... ¡Mátale, $N!","Abre el barril d
 Matar a Goggeroc era algo digno de un héroe. Lo has hecho bien; Espolón y Kalimdor están en deuda contigo, noble $C.
 
 Acepta esto como recompensa.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,,
+6482,esES,Liberar a Ruul,24,,,,,,,,,1700,1200,,,,,,,,"[[""event"",1,""Escolta a Ruul de los Piel de Cardo.""]]","[{""kind"":""npc"",""id"":12818,""name"":""Ruul Nevopezuña"",""seen"":""1440:0.4149:0.3456:04BE05B65F""}]",,"¿Qué? ¿Quién eres?
+
+¿$N? No eres un fúrbolg. ¡Están malditos! Pensaba, que era un oso y me capturaron ¡y ahora me matan de hambre! Las fuerzas me fallan...
+
+Ayúdame a escapar y después habla con mi hermana Yama en el Puesto del Hachazo hacia el este.
+
+¡$N! ¡Debo escapar!",Escolta a Ruul y después habla con Yama Pezuñablanca en el Puesto del Hachazo.,,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde""]"
 6503,esES,Avanzada de Vallefresno,24,,,,,,,,,,1950,,,,,,,,"[[""monster"",9,""Avanzado de Vallefresno""]]","[{""kind"":""npc"",""id"":12867,""name"":""Kuray'bin"",""seen"":""1440:0.711:0.682:60A206D6FA""}]","[{""kind"":""npc"",""id"":12867,""name"":""Kuray'bin"",""seen"":""1440:0.7116:0.6812:D7C87E977E""}]","Recibimos informes de que los mensajeros de Vallefresno abandonaron la Avanzada Ala de Plata no hace mucho y se ocultaban cerca de nuestros territorios en el bosque. ¡No nos conviene que reúnan datos sobre nuestras defensas!
 
 Adéntrate sigilosamente al sur de nuestra avanzada y al este de la Avanzada Ala de Plata de la Alianza. Encuentra a los mensajeros, ejecútalos y vuelve aquí.",Mata a 9 avanzados de Vallefresno y vuelve junto a Kuray'bin en el Puesto del Hachazo.,,"Muy bien, $N. Tu habilidad para la caza es impresionante...
@@ -2449,7 +2459,7 @@ Mis asaltantes y yo estamos a punto de atacar la Avanzada Ala de Plata hacia el 
 
 ¿Quieres ser parte de esta gloria, $N, y ayudarnos? Si así lo deseas, cuando todo acabe, puedes informar de nuestro éxito a mi superior, Ertog Colmillorrabioso en el Hachazo.
 
-¿Qué me dices? ¿Podemos contar contigo?",Escolta a Torek en su ataque sobre la Avanzada Ala de Plata contra Duriel Fuegolunar e informa después a Ertog Colmillorrabioso en el Puesto del Hachazo.,,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde""]"
+¿Qué me dices? ¿Podemos contar contigo?",Escolta a Torek en su ataque sobre la Avanzada Ala de Plata contra Duriel Fuegolunar e informa después a Ertog Colmillorrabioso en el Puesto del Hachazo.,,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde"",""Horde""]"
 6545,esES,Novedades del corredor Grito de Guerra,19,,,,,,,,,,,,"[[16763,1]]",,,"[[16746,1]]",,,,"[{""kind"":""npc"",""id"":12863,""name"":""Corredor Grito de Guerra"",""seen"":""1440:0.1222:0.3416:84F9844E74 1440:0.1218:0.3419:663EF7EC9E""}]","[{""kind"":""npc"",""id"":12863,""name"":""Corredor Grito de Guerra"",""seen"":""1440:0.1222:0.3416:84F9844E74 1440:0.1218:0.3419:663EF7EC9E""}]",,,"¿Has vuelto con mis órdenes? Siempre es bueno ver a nuevos reclutas con una naturaleza desbordante y resueltos. 
 
 Más vale que aprendas rápido si esperas seguir a la altura aquí. Aumenta la amenaza de los nagasss, $N. He estado observando y hemos reforzado las defensas frente a varios ataques sobre esta avanzada desde que llegué.
@@ -2503,7 +2513,7 @@ Pixie tiene nuestro cargamento de hojas de sierra en el Puesto del Hachazo. Me d
 
 Será más difícil conseguir nuestro cargamento de aceite y cuerdas. Los furbolgs Piel de Cardo y Corrupto robaron las cuerdas y los sátiros interceptaron el envío de aceite ¡y lo usan ahora en repugnantes ritos en la Senda de la Noche, Satyrnaar y Xavian!
 
-¿Puedes ayudarme?","Reúne los suministros Grito de Guerra: las hojas de sierra Grito de Guerra, cabo de troncos, aceite de los Grito de Guerra y el envío de hachas de los Grito de Guerra para Locke Okarr en el Puesto del Hachazo.",,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde""]"
+¿Puedes ayudarme?","Reúne los suministros Grito de Guerra: las hojas de sierra Grito de Guerra, cabo de troncos, aceite de los Grito de Guerra y el envío de hachas de los Grito de Guerra para Locke Okarr en el Puesto del Hachazo.",,,"{""objective"":2,""text"":2}",,Vallefresno,"[""Horde"",""Horde""]"
 6581,esES,Las hojas de sierra Grito de Guerra,27,,,,,,,,,,,,,,,"[[4369,1]]",,,,"[{""kind"":""npc"",""id"":12724,""name"":""Pixie"",""seen"":""1440:0.7311:0.615:7A90C49AED 1440:0.7313:0.6145:A8C9E7EDC7""}]","[{""kind"":""npc"",""id"":12724,""name"":""Pixie"",""seen"":""1440:0.7311:0.615:7A90C49AED 1440:0.7313:0.6145:A8C9E7EDC7""}]",,,"¡Directamente desde Trinquete, las hojas de sierra de los Grito de Guerra! Sí, las tengo aquí mismo.
 
 ¿Pero cómo piensas pagarme? No te las puedes quedar y ya está, ¿sabes? ¡Mi tiempo no es barato!
@@ -2594,6 +2604,14 @@ Si la Alianza se alza con la victoria, tendremos más espadas y picos para nuest
 8767,esES,Un regalo un poco agitado,,,,,,,,,,,,,"[[21270,1]]",,,,,,,,"[{""kind"":""object"",""id"":180746,""name"":""Regalo ligeramente agitado"",""seen"":""1454:0.5187:0.6924""}]",,,,"Parece que han agitado este regalo un par de veces. Su etiqueta dice:
 
 Para un $R $C muy especial.","{""completion"":2}",,,
+8828,esES,Regalos del invierno,1,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":15732,""name"":""Operador Formavillosa"",""seen"":""1420:0.6096:0.5936:BAD8A4302C 1411:0.5002:0.1366:675262F891""}]",,,,,,,,,
+8861,esES,¡Las fiestas de Año Nuevo!,60,,,,,,,,,900,,,,,,"[[21545,1]]",,,"[[""log"",1,""Lleva la comida de Pastos de Bosquehumeante a la posadera Pala de Cima del Trueno.""]]","[{""kind"":""npc"",""id"":15732,""name"":""Operador Formavillosa"",""seen"":""1420:0.6096:0.5936:BAD8A4302C""}]","[{""kind"":""npc"",""id"":6746,""name"":""Tabernero Pala"",""seen"":""1456:0.4555:0.6422:6A52DD9A3D""}]","¡Cima del Trueno va a hacer fiesta por año nuevo! Seguro que está muy bien, pero también hay fiesta en la Bahía del Botín y seguro que es mejor.
+
+En todo caso, Pala, la posadera de Cima del Trueno, necesita comida de Pastos de Bosquehumeante para los juerguistas. ¿Puedes ir tú a llevarsela?
+
+¡Gracias, $N! La posadera Pala está en la posada cerca del puente a Alto de los Cazadores.",Lleva la comida de Pastos de Bosquehumeante a la posadera Pala de Cima del Trueno.,"¡Buen día, $C!  ¿Has venido a Cima del Trueno por el fesfival o estás descansando entre una cacería y otra?","¡Oh, estupendo, la comida!
+
+Gracias, $N, estoy en deuda contigo. Ten, acepta estas monedas y un consejo: ¡bebe, baila y disfruta!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,Estacional,"[""Horde""]"
 78127,esES,El compendio de Dalaran,20,,,,,,,,,125,160,,,,,"[[209844,1]]",,,,"[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7372:0.3299:B6225640F6""}]","[{""kind"":""npc"",""id"":211022,""name"":""Owen Thadd"",""seen"":""1458:0.7372:0.3299:B6225640F6""}]",,,¿Traes algo que añadir a nuestra colección?,"Gracias, $N. Nuestros conocimientos aumentan gracias a tus esfuerzos.
 
 Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te ruego que me las traigas.","{""progress"":2,""completion"":2}",,,
@@ -2613,7 +2631,7 @@ Si descubres más obras mágicas que tengan cabida en nuestra biblioteca, te rue
 
 Entre las provisiones tiradas por ahí, encuentras una nota medio quemada>.
 
-""No todo lo que arde se pierde. Busca la tierra gemela, encuentra el lugar"".",Los restos chamuscados de la nota son tu única guía.,,,"{""objective"":2,""text"":2}",,Los Baldíos,"[""Horde""]"
+""No todo lo que arde se pierde. Busca la tierra gemela, encuentra el lugar"".",Los restos chamuscados de la nota son tu única guía.,,,"{""objective"":2,""text"":2}",,Los Baldíos,"[""Horde"",""Horde""]"
 79008,esES,y la nota que has encontrado...,22,,,,,,,,,,,,,,,,,,,"[{""kind"":""object"",""id"":415107,""name"":"""",""seen"":""1436:0.3746:0.5069""}]",,"<Cuando se apaga el débil resplandor de las brasas, te topas con los restos de un fuego reciente.
 
 Entre las provisiones tiradas por ahí, encuentras una nota medio quemada>.
@@ -2798,8 +2816,19 @@ Ah, y te pido que no le menciones mi implicación a tu amiga elfa.",Llévale el 
 Me enteré de que unos cosechadores estaban aterrorizando los campos de los Páramos de Poniente, así que viajé hacia allí desde Forjaz para ver si podía recalibrarlos. Pero eran más agresivos de lo que había anticipado con mis cálculos ¡y me persiguieron hasta este establo!
 
 Si tuviera unos cuantos isomuelles y giroestabilizadores de los cosechadores, podría construir un dispositivo para huir. ¿Te importaría conseguirme las piezas?","Ozwin Ferropiñón, en la Granja de Saldean, quiere que le lleves 14 isomuelles de gólem y 5 giroestabilizadores de cosechador.","¡Qué desastre lo de ahí fuera, $N! ¿Me has conseguido las piezas que necesito?","¡Muchísimas gracias! Me pondré a elaborar un plan de escape. Mientras tanto, ¡toma esto!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,,
-94222,esES,Libranza del artesano: martillo iridiscente,60,,,,,,,,,,,,"[[284584,1]]",,,"[[264022,1],[5541,1]]",,,"[[""item"",1,""Libranza del artesano: martillo iridiscente""],[""item"",1,""Martillo iridiscente""]]",,"[{""kind"":""npc"",""id"":257316,""name"":""Peón cobarde"",""seen"":""1440:0.784:0.6892:9CA978DC23""}]","<Escrita con tinta borrosa, la nota solicita 1 martillo iridiscente e incluye detalles sobre la ubicación de entrega y el pago. Al final aparece un texto indicando que esta libranza es transferible>.",Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción.,¡AAAH! Uy... Pensar que tú ser monstruo de limo.,,"{""objective"":2,""text"":2,""progress"":2}",,Fabricación,"[""Horde""]"
-94240,esES,Libranza del artesano: guantes de herborista,60,,,,,,,,,,,,"[[284584,1]]",,,,,,"[[""item"",1,""Libranza del artesano: guantes de herborista""],[""item"",1,""Guantes de herborista""]]",,,"<Escrita con tinta borrosa, la nota solicita 1 guantes de herborista e incluye detalles sobre la ubicación de entrega y el pago. Al final aparece un texto indicando que esta libranza es transferible>.",Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción.,,,"{""objective"":2,""text"":2}",,Fabricación,"[""Horde""]"
+94222,esES,Libranza del artesano: martillo iridiscente,60,,,,,,,,,,,,"[[284584,1]]",,,"[[264022,1],[5541,1]]",,,"[[""item"",1,""Libranza del artesano: martillo iridiscente""],[""item"",1,""Martillo iridiscente""]]",,"[{""kind"":""npc"",""id"":257316,""name"":""Peón cobarde"",""seen"":""1440:0.784:0.6892:9CA978DC23 1440:0.7841:0.689:E0028305C1""}]","<Escrita con tinta borrosa, la nota solicita 1 martillo iridiscente e incluye detalles sobre la ubicación de entrega y el pago. Al final aparece un texto indicando que esta libranza es transferible>.",Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción.,¡AAAH! Uy... Pensar que tú ser monstruo de limo.,"¿Este ser mi nuevo martillo?
+
+<El peón te quita el arma de las manos antes de que puedas responder. Lo blande salvajemente tan cerca de donde estás que casi puedes imaginarte el sonido de tu cráneo al romperse>.
+
+¡Sí! Ahora poder luchar. Esta no perder, no.
+
+Tú tomar esto. No saber qué, pero criatura de limo soltar.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,Fabricación,"[""Horde"",""Horde""]"
+94240,esES,Libranza del artesano: guantes de herborista,60,,,,,,,,,,,,"[[284584,1]]",,,"[[264040,1],[7349,1]]",,,"[[""item"",1,""Libranza del artesano: guantes de herborista""],[""item"",1,""Guantes de herborista""]]",,"[{""kind"":""npc"",""id"":257322,""name"":""Murache"",""seen"":""1440:0.6475:0.801:ECE2B28ABD""}]","<Escrita con tinta borrosa, la nota solicita 1 guantes de herborista e incluye detalles sobre la ubicación de entrega y el pago. Al final aparece un texto indicando que esta libranza es transferible>.",Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción.,"Ah, diría que has venido a hacer una entrega. Tómate un momento para recuperar el aliento.","<Murache señala hacia la ladera en dirección al lago, donde se puede ver un montón de criaturas vegetales monstruosas>.
+
+Estas bestias son fascinantes. Llevo ya unos días observándolas. Creo que podemos aprender mucho sobre herboristería y técnicas agrícolas de ellas. Los guantes que has traído parecen perfectos para el trabajo. Una vez, intenté tocarlas con las manos desnudas y me pasé horas sacándome espinas de los dedos.
+
+Si descubro algo interesante, me aseguraré de hacértelo saber cuanto antes.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,Fabricación,"[""Horde"",""Horde""]"
+94248,esES,Libranza del artesano: mono azul,60,,,,,,,,,,,,"[[284584,1]]",,,,,,"[[""item"",1,""Libranza del artesano: mono azul""],[""item"",1,""Mono azul""]]",,,"<Escrita con tinta borrosa, la nota solicita 1 mono azul e incluye detalles sobre la ubicación de entrega y el pago. Al final aparece un texto indicando que esta libranza es transferible>.",Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción.,,,"{""objective"":2,""text"":2}",,Fabricación,"[""Horde""]"
 95204,esES,El blasón de Lordaeron,,,,,,,,,,,5450,,,"[[280567,1]]",,"[[275521,1]]",,,,,"[{""kind"":""npc"",""id"":7825,""name"":""Oran Contorpiente"",""seen"":""1458:0.7335:0.3261:1F5E41D02B 1458:0.7345:0.3283:1F5E41D02B""}]",,,"¿Qué llevas ahí, $C? ¿Un bocado sabroso?","<Orban muerde el blasón para asegurarse de su autenticidad>.
 
 Esto sí que no me lo esperaba: una reliquia de nuestro hogar. Y en buen estado. Hay que tratarla con mucho cuidado.
@@ -2809,7 +2838,7 @@ Gracias por recuperar un trocito de nuestra historia, $C. Me aseguraré personal
 
 Me pillas de buen humor, así que te voy a conceder el honor de participar en mi última investigación. Cuentan que un artrópodo venenoso muy especial merodea por las ruinas de nuestra hermosa ciudad, y parece que sus toxinas consumen incluso la piel de los no-muertos. Qué pasada, ¿verdad?
 
-Necesito verificar esa información. Me encantaría que me trajeras una muestra, aunque procura que no te muerda.",Consigue la cepa muy tóxica de Colmimarchito en las Ruinas de Lordaeron y llévasela a Theodore Griffs en Entrañas.,,,"{""objective"":2,""text"":2}",,Ruinas de Lordaeron,"[""Horde""]"
+Necesito verificar esa información. Me encantaría que me trajeras una muestra, aunque procura que no te muerda.",Consigue la cepa muy tóxica de Colmimarchito en las Ruinas de Lordaeron y llévasela a Theodore Griffs en Entrañas.,,,"{""objective"":2,""text"":2}",,Ruinas de Lordaeron,"[""Horde"",""Horde""]"
 95314,esES,El elixir verde de Sombravalle,10,,,,,,,,,350,850,,,,,"[[268801,8]]",,,"[[""item"",8,""Botella de elixir susurrante""]]","[{""kind"":""npc"",""id"":2132,""name"":""Carolai Anise"",""seen"":""1420:0.5946:0.5226:FC78FCF1AC""}]","[{""kind"":""npc"",""id"":2132,""name"":""Carolai Anise"",""seen"":""1420:0.5946:0.5229:1E487D99F7""}]","Antes de la invasión de la Plaga, la apartada aldea de Sombravalle era famosa por su elixir susurrante. Este elixir se destilaba a partir de unas hierbas que solo se encontraban en Caída de Tyr, y era codiciado por boticarios, místicos y envenenadores por igual, incluso después de que lo prohibieran en la ciudad.
 
 He recibido peticiones de varios compradores deseosos de hacerse con un poco de aquel elixir. Viaja hasta las ruinas de Sombravalle, en lo más profundo del Bosque Susurrante, al oeste. Te ofreceré una recompensa considerable si consigues traerme algunas botellas.",Recoge 8 botellas de elixir susurrante en Sombravalle y después ve a ver a Carolai Anise en Rémol.,Espero que no te hayas perdido.,"¿Dices que el mal anida en Sombravalle? Reconozco que no me sorprende. Los habitantes del bosque eran un grupo extraño y no veían con buenos ojos a los visitantes. Hay quien cree que el Bosque Susurrante está maldito y que el elixir que se destila a partir de sus raíces carga con esa misma maldición...
@@ -2848,7 +2877,7 @@ No sé por qué están tan lejos de Tiragarde, pero no puede ser nada bueno.","A
 Se les conoce por una magia vinculante tan poderosa que somete a los dragones a su servicio, y se rumorea que preparan alguna demostración de ella en Los Humedales. Sea verdad o fanfarronería, los Mortacechadores no pueden actuar basándose en susurros a medio formar. Los símbolos rotos solo me transmitieron eso.
 
 Una agente mortacechadora necesita ayuda en las colinas que dominan el campamento Faucedraco. Reúnete allí con ella. Te revelará los siguientes pasos.",Viaja a Los Humedales y reúnete con la agente de los Mortacechadores en las colinas sobre el campamento Faucedraco.,,¿Ha llegado el puñado de valientes? Cuidado con vuestras palabras.,"{""text"":2,""objective"":2,""completion"":2}",,,
-95664,esES,Sabiduría ancestral,31,,,,81,,1,,,,1400,,,,,,,,"[[""item"",1,""Reliquia titánica""]]",,,"Este peculiar fragmento dispersa la luz como si fuera un prisma viviente. Su naturaleza es incierta, pero su poder parece ancestral. Las mentes más expertas en artefactos de esta época pasada residirán en el Alto de los Ancestros, en Cima del Trueno.","Lleva la reliquia titánica al Alto de los Ancestros, en Cima del Trueno, y busca a alguien que pueda contarte más acerca de ella.",,,"{""objective"":2,""text"":2}",,Excavación: Los Humedales,"[""Horde""]"
+95664,esES,Sabiduría ancestral,31,,,,81,,1,,,,1400,,,,,"[[270866,1]]",,98823,"[[""item"",1,""Reliquia titánica""]]",,"[{""kind"":""npc"",""id"":9087,""name"":""Bashana Tótem de Runa"",""seen"":""1456:0.7075:0.3391:E4EB04E2C9""}]","Este peculiar fragmento dispersa la luz como si fuera un prisma viviente. Su naturaleza es incierta, pero su poder parece ancestral. Las mentes más expertas en artefactos de esta época pasada residirán en el Alto de los Ancestros, en Cima del Trueno.","Lleva la reliquia titánica al Alto de los Ancestros, en Cima del Trueno, y busca a alguien que pueda contarte más acerca de ella.","Los espíritus te guían, viajero. ¿Qué nos traes?",Que un extraño se acerque como lo has hecho tú es buena señal. Siento un poder en tu interior... ¿Qué has traído?,"{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,Excavación: Los Humedales,"[""Horde"",""Horde""]"
 95682,esES,Abre las Fauces,31,,,,81,,1,,,,6950,,"[[271745,1]]","[[271740,1],[271732,1]]",,"[[284844,1]]",,,"[[""monster"",2,""Prende una de las tiendas de la excavación""],[""monster"",4,""Guardián Faucedraco""],[""item"",1,""Informe Faucedraco""]]","[{""kind"":""npc"",""id"":13155,""name"":""Mortacechador Agent"",""seen"":""1437:0.5147:0.5938:8EF6207958""}]","[{""kind"":""npc"",""id"":13155,""name"":""Mortacechador Agent"",""seen"":""1437:0.5147:0.5938:C09A82AD47 1437:0.5141:0.5933:D70915F9EA""}]","Faucedraco. <Se mofa con tono seco y divertido a la vez>.
 
 Los que quedan del clan de los dragones creen que han encontrado algo que podría llevarlos a recuperar su antiguo poder. ¿A ojos de quién, su falso jefe de guerra?
@@ -2862,14 +2891,14 @@ He reconocido la escritura orca. ¿Esperan apaciguar a Rend? Ya son ganas de des
 Da igual, sigue siendo información muy valiosa para la Dama Oscura.
 
 Ten, no pienso llevarme nada de esto... Y no digas ni mu de la misión.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,,
-95697,esES,Cambio de paladar,31,,,,81,,1,,,,6950,,"[[250185,1],[250077,5]]","[[280766,1],[280805,1]]",,,,,"[[""item"",4,""Carne de raptor de la espesura""]]","[{""kind"":""npc"",""id"":3368,""name"":""Borstan"",""seen"":""1454:0.5736:0.534:2DD1F0F0D8""}]",,"Zamja dice que necesitamos más comida casera.
+95697,esES,Cambio de paladar,31,,,,81,,1,,,,6950,,"[[250185,1],[250077,5]]","[[280766,1],[280805,1]]",,"[[271100,4]]",,,"[[""item"",4,""Carne de raptor de la espesura""]]","[{""kind"":""npc"",""id"":3368,""name"":""Borstan"",""seen"":""1454:0.5736:0.534:2DD1F0F0D8""}]","[{""kind"":""npc"",""id"":3368,""name"":""Borstan"",""seen"":""1454:0.5736:0.534:220CA45CC5""}]","Zamja dice que necesitamos más comida casera.
 Cree que, si empezamos a vender raptor, vendrán muchos más clientes que no suelen visitar la fosa de lava de Borstan.
 
 No creo que sea mala idea, pero yo quiero algo que vaya más allá de los olores de nuestros pueblos natales. ¡Estamos en Orgrimmar! Borstan debería ofrecer una versión espectacular de los sabores de siempre.
 
 Hace poco, se pasó por aquí un cazador que acababa de llegar de Los Humedales y llevaba una garra gigante de los raptores de la espesura que deambulan por las excavaciones.
 
-¿Te interesaría este encargo?",Entra en la excavación de Los Humedales y consigue carne de raptor de la espesura.,,,"{""objective"":2,""text"":2}",,Excavación: Los Humedales,"[""Horde""]"
+¿Te interesaría este encargo?",Entra en la excavación de Los Humedales y consigue carne de raptor de la espesura.,"Jabalí de granja, reptador de granja... ¿qué será lo siguiente, raptor de granja?","¡Pero mira qué carne más tierna! ¿Qué comen para estar así? Gracias por hacer un viaje tan largo por nosotros. Si tienes un momento, te prepararé un festín para celebrarlo. ¡A esta invita a la casa, claro!","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,Excavación: Los Humedales,"[""Horde"",""Horde""]"
 95774,esES,Se llama Olgra,20,,,,,,,,,900,1550,,,,,"[[277277,4]]",,,"[[""item"",4,""Adornos de Olgra""]]","[{""kind"":""npc"",""id"":3432,""name"":""Mankrik"",""seen"":""1413:0.5197:0.3162:46E1375AD3""}]","[{""kind"":""npc"",""id"":3432,""name"":""Mankrik"",""seen"":""1413:0.5198:0.316:96FDC1FECE""}]","La sanadora que me salvó no pudo salvarla a ella, y ha muerto en combate. Se llamaba Olgra, y nunca la olvidaré.
 
 ¿No viste los adornos en su cuerpo? Llevaba numerosas joyas de hueso pulido.
@@ -2961,6 +2990,9 @@ Cocinar no solo consiste en preparar platos sabrosos; es la piedra angular de tu
 Mejora tu habilidad en cocina y quizá consigas aprender a hacer hogueras aún más grandes.
 
 Ah, ¡y también puedes aprender otras habilidades comerciales de los instructores de oficio si dominas sus habilidades!","{""text"":2,""objective"":2,""completion"":2}",,,
+96774,esES,Un antiguo ídolo Gurubashi,40,,,,81,,1,,,10000,8800,,,,,,,,"[[""item"",1,""Antiguo ídolo Gurubashi""]]","[{""kind"":""npc"",""id"":264074,""name"":""Mazu'kon"",""seen"":""1412:0.3255:0.207:AA2B339C4E""}]",,"Loh antiguoh Gurubashi de Vega de Tuercehpina dominaban la magia de sangre ohcura. Cuentan lah leyendah que usaban ídoloh de veraplata maciza con ese vudú tan malvado.
+
+Al viejo Mazu'kon le encantaría conseguir uno de esoh ídoloh... Pa suh ehtudioh, por supuehto. ¿Y si reúneh a algunoh de tuh amigoh y oh pasáih por esa ciudad inundada que asoma cerca de la cohta de Vega de Tuercehpina? Matad al $C con peor pinta que veáih, seguro que lleva uno de esoh ídoloh encima.",Recupera un antiguo ídolo Gurubashi en la Ciudad Sumergida.,,,"{""objective"":2,""text"":2}",,La Ciudad Sumergida,"[""Horde""]"
 96821,esES,"Pies, para qué os quiero",6,,,,,,,,,,270,,,,,,,,"[[""monster"",6,""Trepador crestasombra""],[""monster"",6,""Rondador crestasombra""]]","[{""kind"":""npc"",""id"":3194,""name"":""Colmillo Vel'rin"",""seen"":""1411:0.5593:0.7398:10CA61DE45""}]","[{""kind"":""npc"",""id"":3139,""name"":""Gar'Thok"",""seen"":""1411:0.5189:0.4352:812DAE7CED""}]","Cada vez vemos a menos viajeros de Cerrotajo. Los escórpidos nunca han sido especialmente agradables, pero ahora tengo entendido que hay arañas haciendo sus nidos junto a la carretera.
 
 Si tus viajes te llevan al norte, acaba con algunas de esas arañas por el camino. Después, informa en Cerrotajo de que la ruta es un poco más segura.","Mata a 6 trepadores crestasombra y a 6 rondadores crestasombra en la parte sur de Durotar. Después, informa a Gar'thok en Cerrotajo.",,"Hace tiempo que los peones tienen miedo a viajar al sur, $N. Ahora que has despejado un poco el camino, creo que podemos volver al trabajo.","{""text"":2,""objective"":2,""completion"":2}",,,
@@ -2998,7 +3030,7 @@ Incluso ha bautizado la fortaleza en honor a... a un amigo común.","{""text"":2
 
 Imagínate un ejército de abominaciones potenciadas con poder Arcano. La Dama Oscura no tendría más remedio que reconocer mi maestría alquímica. ¡Hasta podría ponerme al cargo de la Sociedad Real de Boticarios!
 
-Ve a la ciudad y consigue unos cuantos núcleos de ensamblaje. Es poco probable que te los entreguen de buena gana, así que haz lo que tengas que hacer.",Consigue 6 núcleos de centinela agrietados en la Ciudad de Dalaran para el doctor Martin Felben de Entrañas.,,,"{""objective"":2,""text"":2}",,Ciudad de Dalaran,"[""Horde""]"
+Ve a la ciudad y consigue unos cuantos núcleos de ensamblaje. Es poco probable que te los entreguen de buena gana, así que haz lo que tengas que hacer.",Consigue 6 núcleos de centinela agrietados en la Ciudad de Dalaran para el doctor Martin Felben de Entrañas.,,,"{""objective"":2,""text"":2}",,Ciudad de Dalaran,"[""Horde"",""Horde""]"
 97003,esES,Chol'aruk el Devorador,21,,,,1,,,,,5000,4100,,,"[[276886,1],[276887,1],[276888,1],[276889,1]]",,"[[276070,1]]",,,"[[""item"",1,""Cabeza de Chol'aruk""]]","[{""kind"":""npc"",""id"":267310,""name"":""Gur'ak"",""seen"":""1413:0.5262:0.2905:186922CDF7""}]","[{""kind"":""npc"",""id"":267310,""name"":""Gur'ak"",""seen"":""1413:0.5262:0.2907:879352026A""}]","Tú, $C. Necesito tu ayuda. Hay rumores sobre una bestia que tiene su guarida en las profundidades de una cueva en la Colina Espinosa, al noreste de aquí. Los Crines de Acero la llaman Chol'aruk, o ""el Devorador"". Se dice que es cinco veces más grande que un jabaespín normal y que tiene una sed de sangre insaciable.
 
 La mayoría no se cree esas historias, pero yo sí... porque ya me he enfrentado a criaturas como esa antes.
@@ -3272,6 +3304,26 @@ Junto al texto hay el boceto de un mapa que muestra la zona cercana al destino m
 Lo único que te pedimos es que nos ayudes con los envíos extraviados que encuentres durante tus viajes. Cuando lo hagas, recibirás una compensación en forma de favor de mercader, que te permitirá adquirir los productos y servicios que ofrecemos aquí. ¡Toma un poco para empezar!
 
 Por cierto, ¿tienes la caja a la que estaba pegada?","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,,
+98251,esES,No pienso volver,23,,,,,,,,,800,700,,,,,,,98252,"[[""monster"",6,""Venado Necraste""],[""monster"",6,""Oso de Vallefresno""]]","[{""kind"":""npc"",""id"":267214,""name"":""Va'xug Fuegoinquina"",""seen"":""1440:0.4043:0.6151:A92F017A8F""}]","[{""kind"":""npc"",""id"":267214,""name"":""Va'xug Fuegoinquina"",""seen"":""1440:0.4043:0.615:A92F017A8F""}]","¡Aghhh!
+
+Menudo enfado llevo encima. Dijeron que es fácil orientarse por Vallefresno. ¿Fácil para quién? ¿Las bestias? ¿Los pájaros?
+
+Estaba recogiendo hierbas y, sin darme cuenta, voy y acabo en este barranco del que no puedo salir. ¿De verdad tengo que rodear medio bosque para volver al lugar en el que estaba hace unos instantes?
+
+Cuando me pongo así, mis hechizos se vuelven volátiles y me comporto... de otra forma.
+
+¿Podrías liquidar la fauna cercana? Hasta el ruido de sus estúpidas pezuñas me saca de quicio. Odio este maldito bosque.",Mata 6 venados Necraste y 6 osos de Vallefresno y vuelve con Vax'ug Fuegoinquina al noroeste del Lago Cielo Estrellado.,,"¡Chupaos esa, bestias asquerosas!
+
+Gracias. No sabes cuánto me has ayudado.","{""text"":2,""objective"":2,""completion"":2}",,Cima del Trueno,"[""Horde""]"
+98252,esES,Un camino vacío,23,,,,,,,,1,,460,,,,,,,,"[[""monster"",1,""Ojo de Kilrogg guiado hasta el camino""]]","[{""kind"":""npc"",""id"":267214,""name"":""Va'xug Fuegoinquina"",""seen"":""1440:0.4043:0.615:A92F017A8F""}]","[{""kind"":""npc"",""id"":271181,""name"":""Ojo de Kilrogg"",""seen"":""1440:0.4308:0.5718:9606A5226B""}]","Muéstrale a mi ojo de Kilrogg el camino para salir de este barranco y así poder volver a Vallefresno. Continúa, yo te seguiré en cuanto vea que el camino está despejado.
+
+Mientras tanto, me quedaré aquí; uno de nosotros debe cuidar nuestras cosas. No pienso dejar que los dos deambulemos a ciegas por este maldito bosque.
+
+Puedo canalizar el hechizo durante cuatro minutos. Ni un segundo más. Así que llega al camino antes de que se interrumpa. Si no lo consigues a tiempo, vuelve conmigo para intentarlo de nuevo.",Muestra al ojo de Kilrogg de Va'xug el camino de vuelta a la carretera principal de Vallefresno.,,"<Oyes resonar la voz de Va'xug en el ojo flotante>.
+
+¿Ya está? ¿Tan fácil era? Da igual. Esta visión me ayudará a guiar a mi abisario por el camino correcto cuando vuelva a invocarlo. Gracias, y ten cuidado al aventurarte por este maldito bosque.
+
+<El ojo de Kilrogg comienza a desvanecerse>.","{""text"":2,""objective"":2,""completion"":2}",,Vallefresno,"[""Horde""]"
 98282,esES,Los peligros de la alquimia,22,,,,,,,,,,1750,,"[[6453,5]]",,,,,,"[[""item"",1,""Glándula de acechador sin grietas""]]","[{""kind"":""npc"",""id"":1480,""name"":""Caitlin Grassman"",""seen"":""1437:0.1191:0.5878:F00A769AEB""}]",,"Algunas recetas de alquimia requieren ingredientes que solo puedes conseguir en lugares peligrosos. ¡Y en su mayoría se trata solo de hierbas que sirven como base! ¡Con los otros ingredientes es aún peor!
 
 He de fabricar más antídoto antes de partir. El veneno recorre hasta el último rincón de esta ciénaga, así que hay que andarse con cuidado.
@@ -3323,6 +3375,17 @@ Has de dar con un goblin, de nombre Glix Xizzix, que frecuenta el Barrio del Com
 ¿Cómo? ¿Que te ha prometido una propina? ¡Tendrá jeta el tío! 
 
 Está bien; llévate lo que quieras de objetos perdidos. No sabes la de cosas raras que se dejan los Renegados cuando les cortan el pelo. La gente los llama descerebrados de guasa, pero yo me huelo que a más de uno le falta seso de verdad.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,,
+98823,esES,Eco terráneo,31,,,,81,,1,,,6000,6950,,,"[[271766,1],[271767,1],[271719,1]]",,"[[287958,1]]","[[287958,1]]",,"[[""log"",1,""Entrega la reliquia titánica a Muln Furiatierra, que está en la Meseta de Miracielos de Mulgore.""]]","[{""kind"":""npc"",""id"":9087,""name"":""Bashana Tótem de Runa"",""seen"":""1456:0.7075:0.3391:E4EB04E2C9""}]","[{""kind"":""npc"",""id"":259118,""name"":""Muln Furiatierra"",""seen"":""1412:0.3344:0.2252:71A23D66D3""}]","Se trata de un objeto de lo más fascinante.
+
+Veo indicios de que se trata de mucho más que una mera talla o escultura.
+
+Puede que los ancianos tengan interés en observar el artefacto, pero el Anillo de la Tierra son quienes saben más acerca de nuestras ruinas enterradas y tierras olvidadas. Busca a Muln Furiatierra, pues un enfoque más directo encaja más con la importancia de lo que portas.
+
+Tanto él como otros miembros del consejo del Anillo de la Tierra se encuentran en la Meseta de Miracielos de Mulgore.","Entrega la reliquia titánica a Muln Furiatierra, que está en la Meseta de Miracielos de Mulgore.",Ven. Busca y recibe.,"Interesante... Este fragmento vibra con la voz del propio mundo. La luz que hay en su interior es un recuerdo del pasado que brilla con destellos de la historia. Esta maquinaria de los titanes parece llevar siglos a la espera de ser comprendida.
+
+Has hecho bien en traérnosla. El Anillo de la Tierra la protegerá, la estudiará y compartirá las verdades que encierra cuando podamos recibir sus mensajes.
+
+Hoy has honrado a los elementos, y te damos las gracias por ello.","{""progress"":2,""text"":2,""objective"":2,""completion"":2}",,Excavación: Los Humedales,"[""Horde""]"
 98887,esES,Conflicto en las Islas Lanza Negra,39,,,,,,,,,,,,,,,,,,,"[{""kind"":""npc"",""id"":15350,""name"":""Belisario de la Horda"",""seen"":""1417:0.7358:0.2925:BEE9DC2DB7""}]",,,,,,,,,
 99048,esES,La Mano desaparecida,9,,,,,,,,,,40,,,,,,,99049,,"[{""kind"":""npc"",""id"":3142,""name"":""Orgnil Escaralma"",""seen"":""1411:0.5228:0.4311:EA862805F3""}]","[{""kind"":""npc"",""id"":275657,""name"":""Heglan Ojoumbrío"",""seen"":""1411:0.5861:0.457:F24961CE3C""}]","Una miembro de los Mano Destrozada, un grupo de combatientes más... sutil, vigilaba el Fuerte de Tiragarde desde cierta distancia. De pronto, sus informes han dejado de llegar.
 
@@ -3435,4 +3498,4 @@ Cuando termine de revisar estas entregas, hablaré con Jornah para asegurarme de
 Gracias, $N.","{""text"":2,""objective"":2,""completion"":2}",,,
 100363,esES,Entregas especiales,60,,,,,,,,,,,,,"[[262888,1],[262889,1],[262890,1]]",,,,,"[[""monster"",3,""Libranzas del artesano completadas""]]","[{""kind"":""npc"",""id"":256386,""name"":""Dokimi"",""seen"":""1413:0.5014:0.2933:22B3D5FDEF""}]","[{""kind"":""npc"",""id"":256386,""name"":""Dokimi"",""seen"":""1413:0.5013:0.2932:F4469FFBCA""}]","Como veo que no te importa arrimar el hombro, ¿te animarías a completar algunos pedidos de fabricación? No tienes que encargarte de fabricar los objetos, basta con que encuentres la manera de conseguirlos, compruebes que sean de una calidad razonable y se los entregues al cliente. De hecho, hace un momento te asigné un pedido.
 
-A diferencia de los nuestros, los encargos de los clientes suelen pagarse en oro. En cualquier caso, estos trabajos también quedan registrados y suponen una excelente oportunidad para ganarse una buena reputación en nuestro humilde gremio.","Completa 3 libranzas del artesano para clientes de todo el mundo y luego reúnete con Dokimi en el puesto comercial de Suministros y Logística de Durotar, cerca de El Cruce, en Los Baldíos.",Me alegro de volver a verte.,,"{""objective"":2,""text"":2,""progress"":2}",,Montañas Crestagrana,"[""Horde""]"
+A diferencia de los nuestros, los encargos de los clientes suelen pagarse en oro. En cualquier caso, estos trabajos también quedan registrados y suponen una excelente oportunidad para ganarse una buena reputación en nuestro humilde gremio.","Completa 3 libranzas del artesano para clientes de todo el mundo y luego reúnete con Dokimi en el puesto comercial de Suministros y Logística de Durotar, cerca de El Cruce, en Los Baldíos.",Me alegro de volver a verte.,,"{""objective"":2,""text"":2,""progress"":2}",,Montañas Crestagrana,"[""Horde"",""Horde""]"
